@@ -37,6 +37,8 @@ def measure(m):
     cnt['P1c0=r:%s P1q=r:%s' % (T.e.par(1, c0) == r, C.e.par(1, q) == r)] += 1
     Eq = sumN([ONE] + bq); Ec = sumN([ONE] + bc)
     cnt['exp_q<exp_c0=%s' % lt(Eq, Ec)] += 1
+    cnt['sib: vT(c0)==vM(c0)=%s' % (T.v(c0) == C.v(c0))] += 1
+    cnt['sib: vM(q)<=vM(c0)=%s' % le(C.v(q), C.v(c0))] += 1
     qk = [d for d in C.ch(q) if d < x]
     if qk:
         cnt['R: qkids_leaf=%s' % all(not C.ch(d) for d in qk)] += 1
