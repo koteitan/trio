@@ -29,6 +29,14 @@ def measure(m):
         if kind == 'last':
             idx = cl.index(e); B = C.pre(c, cl[:idx]); s, y, _ = C.o(e)
             trig = ' trig' if (lt(B, y) and lt((C.v(c), Z, Z), (s, y, Z))) else ' notrig'
+        if kind in ('bumpchild', 'uncounted'):
+            argc = C.o(c)[1]
+            cnt['t%d %s arg(c)=0:%s e last child:%s' % (t, kind, argc == Z, C.ch(c)[-1] == e)] += 1
+        if kind == 'last' and trig == ' trig':
+            s_, y_, _ = C.o(e)
+            import ytosk_eval as YY
+            hi = YY.cut(YY.add(s_, (Z, Z, Z)), y_)
+            cnt['t%d trig lowpart nonzero:%s' % (t, hi != y_)] += 1
         same = tc == te
         key = 't%d %s%s %s->%s' % (t, kind, trig, te, tc) if not same else 't%d %s%s same' % (t, kind, trig)
         if e == x: key = 'atX ' + key
