@@ -47,6 +47,27 @@ def measure(m):
     hlt = lt(Bp, hd)
     cnt[kind + ' B<head(y2)=%s gap=%s' % (hlt, g)] += 1
     hy = (y[0], y[1], Z)
+    if kind == 'D':
+        clc = C.CL(c); e1 = clc[0]
+        def anc0(a, i):
+            while i is not None and i > a: i = C.e.par(0, i)
+            return i == a
+        inE1 = anc0(e1, x - 1)
+        oe1 = C.o(e1)
+        src = 'o(e1)' if hy == oe1 else ('H' if hy != oe1 else '?')
+        cnt['D ncl(c)=%d x-1 in subT(e1)=%s head same=%s' % (min(len(clc), 3), inE1, hd == hy)] += 1
+        cnt['D head(y) src=%s' % src] += 1
+        cnt['D B<head(y)=%s' % lt(Bp, hy)] += 1
+    clc = C.CL(c)
+    if clc:
+        e1 = clc[0]; d = cl[-3] if len(cl) >= 3 else None
+        if d is not None:
+            vd, ve = C.v(d), C.v(e1)
+            rel = 'vd<ve1' if lt(vd, ve) else ('vd=ve1' if vd == ve else 'vd>ve1')
+            cnt[kind + ' ' + rel] += 1
+            cnt[kind + ' vT(e1)=vM(e1)=%s' % (T.v(e1) == ve)] += 1
+            if rel != 'vd<ve1' and (kind + rel) not in ex:
+                ex[kind + rel] = (''.join('(%d,%d,%d)' % t for t in M), 'd', d, 'c', c, 'e1', e1, Y.tstr(vd), Y.tstr(ve))
     cnt[kind + ' head(y2)==head(y)=%s' % (hd == hy)] += 1
     if not g and not hlt and kind not in ex:
         ex[kind] = (''.join('(%d,%d,%d)' % t for t in M), Y.tstr(Bp), Y.tstr(y), Y.tstr(y2))
