@@ -41,6 +41,10 @@ def measure(m):
     ok3 = y2 != Z and y2[0] == vd and (y2[1] != Z or y2[2] != Z)
     for k, v in (('i', ok1), ('ii', ok2), ('iii', ok3), ('Blt_y2', lt(Bp, y2)), ('oT==oM', oT == oM)):
         cnt['%s=%s' % (k, v)] += 1
+    ux = C.upg(x - 1)
+    cnt['upg(x-1)=%s oT==oM=%s' % ('none' if ux is None else 'some', oT == oM)] += 1
+    if ux is None:
+        cnt['upgnone: all_o_agree=%s' % all(T.o(i) == C.o(i) and T.v(i) == C.v(i) for i in range(x))] += 1
     clc = C.CL(c)
     if clc:
         e = clc[0]
