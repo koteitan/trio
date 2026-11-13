@@ -37,12 +37,14 @@ print('terms', len(allt), file=sys.stderr)
 bad = 0; tot = 0; ex = None
 PREFIX = len(sys.argv) > 2 and sys.argv[2] == 'prefix'
 for V in allt:
+    DOM = len(sys.argv) > 2 and sys.argv[2] == 'dom'
     cand = [V2 for V2 in allt if summ(V2)[:len(summ(V))] == summ(V) and V2 != V] if PREFIX else allt
     for V2 in cand:
         if not isOT(V2) or not lt(V, V2): continue
         for a in allt:
             if not le(V, a): continue
             fa = shf(V, V2, a)
+            if DOM and not all(any(le(g, g2) for g2 in comps(u0, V2)) for u0 in [Z] for g in comps(u0, V)): pass
             if not isOT(fa): continue
             for u in allt:
                 if not le(u, V): continue

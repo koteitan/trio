@@ -31,7 +31,8 @@ for n in range(1, N + 1):
                         t = (a, b, c)
                         if isOT(t): out.append(t)
     terms[n] = out; allt += out
-PREFIX = len(sys.argv) > 2 and sys.argv[2] == 'prefix'
+PREFIX = len(sys.argv) > 2 and sys.argv[2] in ('prefix', 'prefix2')
+PREFIX2 = len(sys.argv) > 2 and sys.argv[2] == 'prefix2'
 bad = 0; tot = 0; ex = None
 for V in allt:
     for V2 in allt:
@@ -39,6 +40,7 @@ for V in allt:
         if PREFIX and summ(V2)[:len(summ(V))] != summ(V): continue
         for a in allt:
             if not le(V, a): continue
+            if PREFIX2 and summ(a)[:len(summ(V))] != summ(V): continue
             fa = shf(V, V2, a)
             if not isOT(fa): continue
             for u in allt:
