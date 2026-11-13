@@ -13,6 +13,11 @@ def isOT(t):
     if not (isOT(a) and isOT(b) and isOT(c)): return False
     if c != Z and not le((c[0], c[1], Z), (a, b, Z)): return False
     return all(lt(g, b) for g in comps(a, b))
+def summ(t):
+    out = []
+    while t != Z:
+        out.append((t[0], t[1])); t = t[2]
+    return out
 def size(t): return 0 if t == Z else 1 + size(t[0]) + size(t[1]) + size(t[2])
 terms = {0: [Z]}
 allt = [Z]
@@ -30,9 +35,11 @@ for n in range(1, N + 1):
     terms[n] = out; allt += out
 print('terms', len(allt), file=sys.stderr)
 bad = 0; tot = 0; ex = None
+PREFIX = len(sys.argv) > 2 and sys.argv[2] == 'prefix'
 for V in allt:
-    for V2 in allt:
-        if not lt(V, V2): continue
+    cand = [V2 for V2 in allt if summ(V2)[:len(summ(V))] == summ(V) and V2 != V] if PREFIX else allt
+    for V2 in cand:
+        if not isOT(V2) or not lt(V, V2): continue
         for a in allt:
             if not le(V, a): continue
             fa = shf(V, V2, a)
