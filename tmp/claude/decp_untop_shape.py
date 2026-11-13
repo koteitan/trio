@@ -37,6 +37,12 @@ def measure(m):
     cnt['P1c0=r:%s P1q=r:%s' % (T.e.par(1, c0) == r, C.e.par(1, q) == r)] += 1
     Eq = sumN([ONE] + bq); Ec = sumN([ONE] + bc)
     cnt['exp_q<exp_c0=%s' % lt(Eq, Ec)] += 1
+    qk = [d for d in C.ch(q) if d < x]
+    if qk:
+        cnt['R: qkids_leaf=%s' % all(not C.ch(d) for d in qk)] += 1
+        cnt['R: qkids_allbump=%s' % all(M[d] == C.e.bump(q) for d in qk)] += 1
+    else:
+        cnt['A-or-nonadj: between=%d' % min(len(sibs), 3)] += 1
     # first bump term comparison
     bq1 = [t for t in bq if t != Z]; bc1 = [t for t in bc if t != Z]
     if bq1 and bc1:
