@@ -57,7 +57,7 @@ No children. This lemma is a leaf.
   field of `SInv`, `SInvX` and every carried value field of `Inv3V3` (`cons`, `good`, `rank`, `vs`, `fc`, `fo`,
   `kd`, `td`, `ph`, `fc3`, `rootS`, `rootP`; `vra` has no instance); every proper prefix of `N₁` is standard. The
   frame is in `D` of the last column (`t = 1`, `q ≠ r`). Checked with `tmp/wf/WfInvX/audit.py` and
-  `tools/probe_leafg.py`; found by `../probe_nonstd.py` (`../nonstd_leaf.json`: mutations of 50 standard matrices
+  `tools/probe_leafg.py`; found by `../probe_nonstd.py` (`../nonstd_leaf2.json`: mutations of 50 standard matrices
   of `cbadext` with leaf pairs; on the 523 non-standard matrices with all carried fields, 671 leaf pairs, 10
   failures of `TP1LeafG`, 360 pairs where `s` is not a sum-prefix of `k`). So `TP1LeafG N` does not follow from
   `Inv3V3` of `N` without its frame fields, nor from the prefixes of `N` being standard. A proof has to use how

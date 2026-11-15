@@ -55,7 +55,7 @@ Lean: `HFrameLeaf`, `TP1LeafPfx`, `HFrameLeafPfx`, `tp1LeafG_of_pfx`, `hFrameLea
   吸収する）。`N₁` は標準形でない（`bms -s`）。`SInv`・`SInvX` の構造の欄と、`Inv3V3` の運ばれる値の欄（`cons`・`good`・
   `rank`・`vs`・`fc`・`fo`・`kd`・`td`・`ph`・`fc3`・`rootS`・`rootP`。`vra` は実例がない）をすべて満たす。`N₁` の真の接頭辞は
   すべて標準形である。この枠は最後の列（`t = 1`・`q ≠ r`）の `D` に入る。`tmp/wf/WfInvX/audit.py` と
-  `tools/probe_leafg.py` で確かめた。見つけたのは `../probe_nonstd.py`（`../nonstd_leaf.json`: `cbadext` の、葉の組を
+  `tools/probe_leafg.py` で確かめた。見つけたのは `../probe_nonstd.py`（`../nonstd_leaf2.json`: `cbadext` の、葉の組を
   持つ標準形 50 個の変異。運ばれる欄をすべて満たす非標準形 523 個の上で、葉の組 671 個、`TP1LeafG` の例外 10 個、
   `s` が `k` の和の接頭辞でない組 360 個）。だから `TP1LeafG N` は、枠の欄を除いた `N` の `Inv3V3` からも、`N` の
   接頭辞が標準形であることからも出ない。証明は `N` の最後の列がどう生じたか（`N` を作った展開、または最後の列を
