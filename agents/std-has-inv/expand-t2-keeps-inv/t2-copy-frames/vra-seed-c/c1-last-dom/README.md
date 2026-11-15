@@ -12,7 +12,7 @@ Case C1: `P_0(x) = q ≠ r`, `q` is not the last counted child of `r`, and `upg 
 
 `g ≤ Ω_{s′}`, or `g ≤ X₁`, or `g` is below a component of `V` at `u`.
 
-Lean: `T2VRACDomT`, `t2VRASeedCLast_of_dom` (`V3ACpFSeedCDom.lean`), `qnS`, `t2X1`, `seed_last_CV3` (`V3SeedVF.lean`)
+Lean: `T2VRACDomT`, `t2VRASeedCLast_of_dom` (`V3ACpFSeedCDom.lean`), `qnS`, `t2X1`, `seed_last_CV3` (`V3SeedVF.lean`); the second route: `C1Lit`, `C1LevT`, `x1_high`, `x1_closed`, `t2VRASeedCLast_of_lit`, `hSC_res_lit` (`V3ACpFSeedCLit.lean`)
 
 ## Tree
 
@@ -26,4 +26,9 @@ No children. This lemma is a leaf.
 - At the frames of `q` in `M[n]` with a trigger, every component of `s′` at a level of `r` in `M[n]` is at most the state before `q` (field BL): 95,884 components, 0 failures. So the second alternative alone holds in every measured case. This is not a statement about all components: at the level `0`, which is not a level of `r` in general, 32 of 113,128 components are above the state (field B0).
 - Structure of C1 recorded in `Ytosk/redesign.md` (proved in Lean there; not checked again here): `x = bump q`; `q` is the last child of `r` and is not counted in `M` and `M.take x` (an upgrade target that is topped); the siblings from the last counted child `c₀` of `r` to `q` have the same column, and `v(w) > qnS` for each of them before `q` (`decP`, `c_hi_of_decP`, `decPColEq_holds`).
 - The frame of `c₀` almost never has a trigger with a nonzero high part (6 pairs (frame, level) of 3,460), so `VSmallRAll` at the frame of `c₀` does not give the bound.
-- No proof was attempted.
+- A second route, with one step proved (`V3ACpFSeedCLit.lean`). Let `T = M.take x`.
+  - Proved (`x1_high`, `x1_closed`): every summand of `X₁` is at least `Ω_{V+1}` (from `decP`), `r` is an ancestor of the last column of `T`, so every level `u` of `r` in `T` is `v_T(k)` for a column `k` with `o_T(k) = ψ_u(X₁)` (the lemmas `frame_up`, `path_arg` of agent QN, `V3AQNPath.lean`, repeated in `Ytosk.ACpF`), and the standard form of `o_T(k)` gives: every component of `X₁` at `u` is below `X₁`.
+  - Then the frame of `q` in `M[n]` follows (`t2VRASeedCLast_of_lit`, `hSC_res_lit`) from two residuals: `C1Lit` (a component of `s′` at a level `u ≤ V` of `r` in `T` is a component of `V` or of `X₁` at `u`; about `M` and `T` only, no inequality) and `C1LevT` (a level `u ≤ V` of `r` in `M[n]` is a level of `r` in `T`). `T2VRACDomT` and `T2VRAPre` are not used on this route.
+  - Measured with `probe_c1.py` on capped samples of the 79 sets below 100 MB (1,500 matrices per set, 3,105 matrices in C1; `c1_small_cap1500.log`): `C1Lit`, 116,092 components, 0 failures; `C1LevT`, 6,210 cases (`n = 2, 3`), 0 failures; every level `u ≤ V` of `r` in `M` is a level of `r` in `T`, 0 failures of 3,105. On the grafted matrices of agent QN (1,093 in C1; `c1_graft3.log`): `C1Lit`, 18,320 components, 0 failures; `C1LevT`, 2,186 cases, 0 failures.
+  - `C1LevT` goes against the easy direction: the value of `r` in `T` is below its value in `M[n]`, and a frame above `r` rewrites when its state `B` is below the argument passed on (`X₁` in `T`, `σ^{n−1} X₁` in `M[n]`). Measured with `probe_sw.py` (`sw_small_cap1500.log`), at the first ancestor of `r`: `B = 0` in 2,681 matrices, `B < X₁` in 1,054, `B ≥ σ² X₁` in 441, and `X₁ ≤ B < σ² X₁` in 21. In these 21 the frame rewrites in `M[3]` and not in `T`; no level `u ≤ V` arises there (`C1LevT` has 0 failures on the same sample).
+- Neither `T2VRACDomT` nor `C1Lit`, `C1LevT` was attacked further.

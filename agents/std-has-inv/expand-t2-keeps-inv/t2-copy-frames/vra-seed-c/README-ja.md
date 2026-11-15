@@ -10,7 +10,7 @@ C の場合: `M[n]` での `r` の枠が `VSmallRAll` の条件を満たす（`T
 
 C の場合（`P_0(x) = q ≠ r` で、`q` は `r` の最後の数える子でない）、`n ≥ 2`、`σ` を `N = M[n]` の評価で `Good3` を満たすものとする。`N` での `r` のすべての枠（`CL N r = Lc ++ c :: R`）と、`N` での `r` のすべての段 `u` について: `QVRAt (v_N(r)) (Lc.map o_N) (o_N(c)) u`。
 
-Lean: `T2VRASeedC`, `T2SVc0`, `t2VRASeedSVC_of` (`V3T2VRASV.lean`)。帰着: `t2VRASeedC_of_last`, `hSC_of_last` (`V3ACpFSeedCLast.lean`), `t2VRASeedCLast_of_dom`, `hSC_of_dom` (`V3ACpFSeedCDom.lean`), `hSC_res` (`V3ACpFChain.lean`)
+Lean: `T2VRASeedC`, `T2SVc0`, `t2VRASeedSVC_of` (`V3T2VRASV.lean`)。帰着: `t2VRASeedC_of_last`, `hSC_of_last` (`V3ACpFSeedCLast.lean`), `t2VRASeedCLast_of_dom`, `hSC_of_dom` (`V3ACpFSeedCDom.lean`), `hSC_res` (`V3ACpFChain.lean`), `t2VRASeedCLast_of_lit`, `hSC_res_lit` (`V3ACpFSeedCLit.lean`)
 
 ## ツリー
 
@@ -34,3 +34,6 @@ Lean: `T2VRASeedC`, `T2SVc0`, `t2VRASeedSVC_of` (`V3T2VRASV.lean`)。帰着: `t2
   - 形（`CL_N(r) = CL_M(r) ++ [q]`、`v_N(r) = v_M(r)`）: 3,216 件で失敗 0。`N` での `r` の段は `M` での `r` の段: 失敗 0。`o_N(q)` の添字は `qnS`: 失敗 0。
   - `QVRAt`: すべての枠と段で失敗 0。前提（引き金、`hi(y) ≠ 0`、その段に成分がある）が成り立つのは、子 `q` の（枠, 段）の対 3,474 個、`M` の最後の子の 6 個、その前の子の 12 個である。この主張の中身は `q` の枠である。
 - `T2VRASeedC` の以前の測定: 86 集合で失敗 0、72.2 万件（`Ytosk/redesign.md`）。
+- 同じ測定を集合ごとに行列 3,000 個で行った（C1 の行列 5,850 個、C2 の行列 1,302 個。`seedc_small_cap3000.log`）: 形・段・添字・`QVRAt` のどれも失敗 0。
+- エージェント QN は、展開で `VSmallRAll` が破れる標準形（接ぎ木、26 列以上）を qn の配置で見つけた（`../vra-qn-dom/README-ja.md`）。そのエージェントの接ぎ木の行列 4,793 個（`../../t2-seed-frames/qn-dom-f/graft3_matrices.txt`。うち C1 が 1,093 個、C2 が 8 個）で、このディレクトリの主張は失敗 0 である（`probe_txt.py`・`seedc_graft3.log`）。
+- C1 の部分のもう 1 つの帰着が c1-last-dom にある: `q` の枠を、成分の包含と段についての主張から出す。標準形を通る段は証明済みである（`hSC_res_lit`）。

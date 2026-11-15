@@ -10,7 +10,7 @@ Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 Case C (`P_0(x) = q ≠ r`, `q` not the last counted child of `r`), `n ≥ 2`, `σ` a valuation of `N = M[n]` with `Good3`. For every frame of `r` in `N` (`CL N r = Lc ++ c :: R`) and every level `u` of `r` in `N`: `QVRAt (v_N(r)) (Lc.map o_N) (o_N(c)) u`.
 
-Lean: `T2VRASeedC`, `T2SVc0`, `t2VRASeedSVC_of` (`V3T2VRASV.lean`). The reduction: `t2VRASeedC_of_last`, `hSC_of_last` (`V3ACpFSeedCLast.lean`), `t2VRASeedCLast_of_dom`, `hSC_of_dom` (`V3ACpFSeedCDom.lean`), `hSC_res` (`V3ACpFChain.lean`)
+Lean: `T2VRASeedC`, `T2SVc0`, `t2VRASeedSVC_of` (`V3T2VRASV.lean`). The reduction: `t2VRASeedC_of_last`, `hSC_of_last` (`V3ACpFSeedCLast.lean`), `t2VRASeedCLast_of_dom`, `hSC_of_dom` (`V3ACpFSeedCDom.lean`), `hSC_res` (`V3ACpFChain.lean`), `t2VRASeedCLast_of_lit`, `hSC_res_lit` (`V3ACpFSeedCLit.lean`)
 
 ## Tree
 
@@ -34,3 +34,6 @@ Depends on (not a child): [t2-below](../../t2-below/README.md), [sibling-v-le](.
   - the shape (`CL_N(r) = CL_M(r) ++ [q]`, `v_N(r) = v_M(r)`): 3,216 cases, 0 failures; the levels of `r` in `N` are levels of `r` in `M`: 0 failures; the subscript of `o_N(q)` is `qnS`: 0 failures;
   - `QVRAt`: 0 failures at every frame and level. The premise (trigger, `hi(y) ≠ 0`, a component at the level) holds at 3,474 pairs (frame, level) of the child `q`, at 6 of the last child of `M` and at 12 of the children before it. The content of the statement is the frame of `q`.
 - Earlier measurement of `T2VRASeedC`: 0 failures on the 86 sets, 722 thousand cases (`Ytosk/redesign.md`).
+- The same probe with 3,000 matrices per set (5,850 matrices in C1, 1,302 in C2; `seedc_small_cap3000.log`): 0 failures of the shape, the levels, the subscript and `QVRAt`.
+- Agent QN found standard matrices (grafted, 26 columns and more) at whose expansions `VSmallRAll` fails, in the configuration qn (`../vra-qn-dom/README.md`). On the 4,793 grafted matrices of that agent (`../../t2-seed-frames/qn-dom-f/graft3_matrices.txt`; 1,093 of them are in C1 and 8 in C2) the statements of this directory have 0 failures (`probe_txt.py`, `seedc_graft3.log`).
+- A second reduction of the C1 part is in c1-last-dom: the frame of `q` from a containment of components and a statement about levels, with the step through the standard form proved (`hSC_res_lit`).
