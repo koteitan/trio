@@ -9,6 +9,8 @@ M below SRO, x = last column (a,0,0), r = P_0(x), g = P_0(r), p = P_0(g), T = M.
   T0SeedAbsG (S2 configuration): AbsAt M N g for n = 2, 3 -- every summand q of v(P_1 g) with omega^2 <= q,
              W_N(g) <= q < W_M(g) satisfies q <| W_M(g)
   T0SeedAbsP (S3 configuration): the same at p
+  T0SeedAbsDropG / T0SeedAbsDropP (V3AT0Abs.lean): the drop side at the seed column -- every summand q of v(P_1 i)
+             with W_T(i) <= q < W_M(i) satisfies q <| W_M(i)   (the T-window; it contains the windows of AbsAt)
 N is evaluated only if a summand q with omega^2 <= q < W_M exists (a necessary condition for a window).
 usage: CAP=0 nice -n 15 python3 resid.py NPROC OUT.log set1.pkl ...   (appends one line per set to OUT.log)"""
 from common import *
@@ -83,7 +85,14 @@ def measure(m):
             cnt['S3 weak: r = x-1 = %s' % (r == x - 1)] += 1
         seedcols.append(('P', p))
     for nm, i in seedcols:
-        WM = C.bumpW(i)
+        WM = C.bumpW(i); WT = T.bumpW(i)
+        tw = [q for q in summ(C.vOpt1(i)) if not lt(q, WT) and lt(q, WM)]
+        if tw:
+            k2 = 'T0SeedAbsDrop%s: nonempty T-window' % nm
+            cnt[k2] += 1
+            if k2 not in ex or len(M) < ex[k2][0]: ex[k2] = (len(M), mstr(M), str((i,)))
+            note('T0SeedAbsDrop%s: every T-window summand q <| W_M' % nm, all(lhd(q, WM) for q in tw), (i,))
+        else: cnt['T0SeedAbsDrop%s: T-window empty' % nm] += 1
         cand = [q for q in summ(C.vOpt1(i)) if not lt(q, W2) and lt(q, WM)]
         if not cand:
             cnt['T0SeedAbs%s: no summand of v(P_1) in [omega^2, W_M)' % nm] += 1; continue
