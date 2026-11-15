@@ -10,7 +10,7 @@ Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 At a step (`StepCtx3 M ρ rk`) whose last column `x` has type `t = 1`, with `SibColW M ρ`, let `n ≥ 2` and `σ` be a valuation of `N = M[n]` with `Inv3V3`. Let `u < w` be children of `p` in `N` with the hypotheses of `SibColU4` in `N`: no child of `p` between them, `col u = col w ≠ bump N p`, not both counted, `w` has a bump child that has a child, and not (`w − 1` upgrades to `w` and `u` is topped). If `x ≤ w`, then `σ.v w ≤ σ.v u`.
 
-Proved from `StepMonoSib1`: `sibCopyU1_of_mono` (`V3ASibCopy1.lean`).
+Proved from `StepMonoSib1`: `sibCopyU1_of_mono` (`V3ASibCopy1.lean`). `StepMonoSib1` follows from the other residuals (`stepMonoSib1_of_N`, `stepMonoSib1N_of_qn`: the sibling `pair-before-copies` and the case `P_0(x) = P_1(x)`).
 
 Lean: `sibCopyU1_of_mono`, `sibCopy_t1_step`, `sibColW_expand_t1`, `copy_vals_t1`, `v_stable_of_read`, `gexp_take_prev` (`V3ASibCopy1.lean`); `SibCopyU1`, `sibCopyU12_of_1`, `sibCopy_t2_step`, `sibColW_expand_t2` (`V3ASibCopy2.lean`); `SibCopyU12`, `sibCopyU4_of_12`, `sibCopy_t0` (`V3ASibCopy0.lean`); `SibCopyU4`, `SibCopyV3`, `sibStepV3_of_U4` (`V3ASibStep.lean`)
 

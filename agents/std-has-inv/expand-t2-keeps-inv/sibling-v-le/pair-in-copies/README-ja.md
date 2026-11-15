@@ -10,7 +10,7 @@
 
 最後の列 `x` の型が `t = 1` で、`SibColW M ρ` を持つ歩（`StepCtx3 M ρ rk`）で、`n ≥ 2`、`σ` を `Inv3V3` を持つ `N = M[n]` の付値とする。`u < w` を `N` での `p` の子で、`N` で `SibColU4` の仮定を満たすものとする: その間に `p` の子がなく、`col u = col w ≠ bump N p`、両方が数える子ではなく、`w` が「子を持つ bump の子」を持ち、(`w − 1` が `w` に上げられ、かつ `u` が topped) ではない。`x ≤ w` ならば `σ.v w ≤ σ.v u`。
 
-`StepMonoSib1` から証明されている: `sibCopyU1_of_mono`（`V3ASibCopy1.lean`）。
+`StepMonoSib1` から証明されている: `sibCopyU1_of_mono`（`V3ASibCopy1.lean`）。`StepMonoSib1` はほかの残りから出る（`stepMonoSib1_of_N`、`stepMonoSib1N_of_qn`: 兄弟の `pair-before-copies` と、場合 `P_0(x) = P_1(x)`）。
 
 Lean: `sibCopyU1_of_mono`, `sibCopy_t1_step`, `sibColW_expand_t1`, `copy_vals_t1`, `v_stable_of_read`, `gexp_take_prev` (`V3ASibCopy1.lean`); `SibCopyU1`, `sibCopyU12_of_1`, `sibCopy_t2_step`, `sibColW_expand_t2` (`V3ASibCopy2.lean`); `SibCopyU12`, `sibCopyU4_of_12`, `sibCopy_t0` (`V3ASibCopy0.lean`); `SibCopyU4`, `SibCopyV3`, `sibStepV3_of_U4` (`V3ASibStep.lean`)
 
