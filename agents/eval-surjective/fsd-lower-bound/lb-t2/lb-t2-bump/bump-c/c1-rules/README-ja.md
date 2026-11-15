@@ -2,7 +2,7 @@
 
 # c1-rules
 
-場合 C1: 流れの 2 つの枠の規則（`C1RuleC`・`C1RuleB`）
+場合 C1: 最後の bump の子の規則と、最後の数える子の規則のための項についての 2 つの主張（`C1RuleB`・`TermTCo`・`TermTCarg`）
 
 状態: 🚨 未証明
 
@@ -13,14 +13,21 @@
 - `SVk d`: `fsD(v_M(d), k) < shf^k(v_T(d))`、
 - `SAk d`: `d ≠ r` なら `fsD(o_M(d), k) < sh^k(o_T(d))`。`d = r` なら `fsD(X_M, k) < sh^k(X_1)`（`X_M`・`X_1` は `o_M(r)`・`o_T(r)` の引数）。
 
-2 つの主張:
+2 つの規則:
 
 - `C1RuleC`（最後の数える子）: `j < x` が `w < x` の子で、`T` で数える子であり、`w` のそれより後の `x` より前の子は `T` で数える子でなく、`j` は高い列（`HighD M r j`）で、（`v(j)` が変わり、`SVk j`、`CL T j = []`）または（`o(j)` が変わり、`SAk j`）ならば、`SAk w`。
 - `C1RuleB`（最後の bump の子）: `w < x` が高い列で、`w ≠ q`、`j ≠ q` が `w` の `x` より前の子のうち最後の bump の子、`k′` が `j` の最後の子、`k′` が高い列で、`k′` で同じ選言が成り立つならば、`SVk w`。
 
-「変わる」は `V3Chg.lean` の集合 `ChgX M x`。`bumpC1Star_of_rules` は、この 2 つの主張と `C1Form`（`X_M ≠ 0`、`X_M` は後続でない）から `BumpC1Star` を証明する。`C1Form` は証明済み（`c1Form_holds`）。
+「変わる」は `V3Chg.lean` の集合 `ChgX M x`。`bumpC1Star_of_rules` は、この 2 つの規則と `C1Form`（`X_M ≠ 0`、`X_M` は後続でない）から `BumpC1Star` を証明する。`C1Form` は証明済み（`c1Form_holds`）。
 
-Lean: `ALbB.SVk`, `ALbB.SAk`, `ALbB.C1RuleC`, `ALbB.C1RuleB`, `ALbB.C1Form`, `ALbB.bumpC1Star_of_rules` (`V3ALbBFlow.lean`); `ALbB.c1Form_holds`, `ALbB.hCntRoot2Bump_of_leaves3` (`V3ALbBForm.lean`)
+`C1RuleC` は、標準形の項についての 2 つの主張から証明される（`c1RuleC_of_terms`）。`V < V′`、`sh = sh V V′`、`a = ψ_s(y)`、`a₂ = ψ_{s₂}(y₂)`、`V < s₂`、`a₂ ≤ a`、`fsD(a, k) < sh^k(a₂)` のとき
+
+- `TermTCo`: `V < v` なら `fsD(ψ_v(step(v, pre, a)), k) < sh^k(ψ_v(step(v, pre, a₂)))`、
+- `TermTCarg`: `fsD(step(V, pre, a), k) < sh^k(step(V, pre, a₂))`。
+
+未証明: `C1RuleB`・`TermTCo`・`TermTCarg`。
+
+Lean: `ALbB.SVk`, `ALbB.SAk`, `ALbB.C1RuleC`, `ALbB.C1RuleB`, `ALbB.C1Form`, `ALbB.bumpC1Star_of_rules` (`V3ALbBFlow.lean`); `ALbB.c1Form_holds`, `ALbB.hCntRoot2Bump_of_leaves3` (`V3ALbBForm.lean`); `ALbB.TermTCo`, `ALbB.TermTCarg`, `ALbB.sib_before_unchanged`, `ALbB.c1RuleC_of_terms` (`V3ALbBRuleC.lean`); `ALbB.hCntRoot2Bump_fin` (`V3ALbBFin.lean`)
 
 ## ツリー
 
@@ -42,6 +49,7 @@ Lean: `ALbB.SVk`, `ALbB.SAk`, `ALbB.C1RuleC`, `ALbB.C1RuleB`, `ALbB.C1Form`, `AL
   - TC-arg（`v = V`）: `fsD(step(V, pre, a), k) < sh^k(step(V, pre, a₂))`。74,450 件と 70,745 件で例外 0。
   - TB（`V ≤ A`）: `fsD(A + ω^(S + ω^(K + a)), k) < shf^k(A + ω^(S + ω^(K + a₂)))`。`y` が後続でなく `a ≠ 1` の 415,242 件で例外 0。その条件を外すと偽（396,600 件中 11,441 件。最小: `V = 0`、`V′ = 2`、`A = Ω_1`、`S = 1`、`K = 0`、`a = ψ_1(1)`、`a₂ = Ω_1`、`k = 0`）。
   - 前提と結論を `≤` にすると、TB は `k = 0` で前提が等号のとき偽（69,828 件中 37 件。`V = 0`、`V′ = ψ_{Ω_{Ω_1}}(0)`、`A = ω`、`S = 1 + 2`、`K = 0`、`a = ψ_1(Ω_1)`、`a₂ = Ω_1`）。`SVk`・`SAk` を狭義にしたのはこのためである。
-- 未検証、項の主張から規則を証明するのに要るもの: `w` の枠が `M` と `T` で同じこと（`cnt_eqNG`・`children_take`）。`v(w)` が変わらないこと（値の変わる `v` は `T` で数える子を持たない: `chg_struct`・`TopC`）。`w` の行 1 の親が変わらないこと（`TopC`: 値の変わる `v` は `P_1` の子を持たない）。`w` の子で `j` より前のものが変わらないこと（議論: そういう子の下の変化は、次の兄弟への上げを通って入る（`ICC`）。その兄弟は上げの的で topped なので、`T` で数える子でない。これを繰り返すと `j` に届くが、`j` は `T` で数える子である）。TB には鎖の子の引数が後続でないことが要るが、`SAk` はまだそれを運んでいない。
+- `c1RuleC_of_terms`（証明済み）: `C1RuleC` の行列の部分。`sib_before_unchanged`: `j` が `w` の子で `T` で数える子なら、`w` のそれより前の子の下の呼び出しは変わらない（そういう子の下の変化は、その部分木の次の列への上げを通って入る（`ICC`）。その列は `w` の子で、上げの的であり、`T` で topped（`TopC`）なので、`j` ではない。`j` までの距離についての帰納法）。`w` の数える子は `M` と `T` で同じ（`cnt_eqNG`。`q` は `r` でどちらでも数える子でない）、`v(w)` は変わらない（`TopC`）、前の数える子は変わらない（`chg_off`）、`o_T(j) ≤ o_M(j)`（`PO.le`）、`V < v_T(j)`（`high_v`）。
+- 未検証、項の主張 TB から `C1RuleB` を証明するのに要るもの: `w` の行 1 の親が変わらないこと（`TopC`: 値の変わる `v` は `P_1` の子を持たない）。`w` のほかの bump の子の子と、`j` の子で `k′` より前のものが変わらないこと（`sib_before_unchanged` はそのままでは使えない: 後ろの子が `T` で数える子であることを要るが、`j` は bump の子である。`j` の前の子は、`k′` が `T` で `j` の数える子なら扱える）。`w` の枠が `M` と `T` で同じこと（`children_take`）。`o_M(k′)` の引数が後続でないこと（選言肢 `SAk k′` の場合。これがないと TB は偽）。`SAk` はそれを運んでいない。
   - 大きさ 5（標本 300,000 個、`test_rules_5_300000_5.log`）: `y` の条件つきの 3 つの狭義の主張は、51,469 件・54,372 件・310,680 件で例外 0。
 - 測定: `p8_rules.py`・`test_rules.py`。ログ: `p8_rules_all_cap6000.log`・`test_rules_4_600000_3.log`・`test_rules_5_300000_5.log`・`test_rules_nosucc_4_500000_7.log`（`y` の条件なし）。

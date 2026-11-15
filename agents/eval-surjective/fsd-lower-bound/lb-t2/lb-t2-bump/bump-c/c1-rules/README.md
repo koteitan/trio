@@ -2,7 +2,7 @@
 
 # c1-rules
 
-case C1: the two frame rules of the flow (`C1RuleC`, `C1RuleB`)
+case C1: the rule of the last bump child, and two statements about terms for the rule of the last counted child (`C1RuleB`, `TermTCo`, `TermTCarg`)
 
 Status: 🚨 open
 
@@ -13,14 +13,21 @@ Case C1 of class bump at a `t = 2` step of a standard `M` with last column `x`: 
 - `SVk d`: `fsD(v_M(d), k) < shf^k(v_T(d))`,
 - `SAk d`: `fsD(o_M(d), k) < sh^k(o_T(d))` for `d ≠ r`; for `d = r`: `fsD(X_M, k) < sh^k(X_1)`, with `X_M`, `X_1` the arguments of `o_M(r)`, `o_T(r)`.
 
-Two statements:
+Two rules:
 
 - `C1RuleC` (the last counted child): if `j < x` is a child of `w < x`, counted in `T`, no later child `< x` of `w` is counted in `T`, `j` is high (`HighD M r j`), and (`v(j)` changes, `SVk j`, `CL T j = []`) or (`o(j)` changes, `SAk j`), then `SAk w`.
 - `C1RuleB` (the last bump child): if `w < x` is high, `w ≠ q`, `j ≠ q` is the last bump child of `w` among its children `< x`, `k′` is the last child of `j`, `k′` is high, and the same alternative holds at `k′`, then `SVk w`.
 
-"Changes" is the set `ChgX M x` of `V3Chg.lean`. `bumpC1Star_of_rules` proves `BumpC1Star` from the two statements and `C1Form` (`X_M ≠ 0`, `X_M` not a successor), which is proved (`c1Form_holds`).
+"Changes" is the set `ChgX M x` of `V3Chg.lean`. `bumpC1Star_of_rules` proves `BumpC1Star` from the two rules and `C1Form` (`X_M ≠ 0`, `X_M` not a successor), which is proved (`c1Form_holds`).
 
-Lean: `ALbB.SVk`, `ALbB.SAk`, `ALbB.C1RuleC`, `ALbB.C1RuleB`, `ALbB.C1Form`, `ALbB.bumpC1Star_of_rules` (`V3ALbBFlow.lean`); `ALbB.c1Form_holds`, `ALbB.hCntRoot2Bump_of_leaves3` (`V3ALbBForm.lean`)
+`C1RuleC` is proved from two statements about standard terms (`c1RuleC_of_terms`). With `V < V′`, `sh = sh V V′`, `a = ψ_s(y)`, `a₂ = ψ_{s₂}(y₂)`, `V < s₂`, `a₂ ≤ a` and `fsD(a, k) < sh^k(a₂)`:
+
+- `TermTCo`: for `V < v`, `fsD(ψ_v(step(v, pre, a)), k) < sh^k(ψ_v(step(v, pre, a₂)))`,
+- `TermTCarg`: `fsD(step(V, pre, a), k) < sh^k(step(V, pre, a₂))`.
+
+Open: `C1RuleB`, `TermTCo`, `TermTCarg`.
+
+Lean: `ALbB.SVk`, `ALbB.SAk`, `ALbB.C1RuleC`, `ALbB.C1RuleB`, `ALbB.C1Form`, `ALbB.bumpC1Star_of_rules` (`V3ALbBFlow.lean`); `ALbB.c1Form_holds`, `ALbB.hCntRoot2Bump_of_leaves3` (`V3ALbBForm.lean`); `ALbB.TermTCo`, `ALbB.TermTCarg`, `ALbB.sib_before_unchanged`, `ALbB.c1RuleC_of_terms` (`V3ALbBRuleC.lean`); `ALbB.hCntRoot2Bump_fin` (`V3ALbBFin.lean`)
 
 ## Tree
 
@@ -42,6 +49,7 @@ No children. This lemma is a leaf.
   - TC-arg (`v = V`): `fsD(step(V, pre, a), k) < sh^k(step(V, pre, a₂))`: 0 failures in 74,450 and in 70,745 instances.
   - TB (`V ≤ A`): `fsD(A + ω^(S + ω^(K + a)), k) < shf^k(A + ω^(S + ω^(K + a₂)))`: 0 failures in 415,242 instances with `y` not a successor and `a ≠ 1`; without that condition it is false (11,441 of 396,600; smallest: `V = 0`, `V′ = 2`, `A = Ω_1`, `S = 1`, `K = 0`, `a = ψ_1(1)`, `a₂ = Ω_1`, `k = 0`).
   - With `≤` in the premise and in the conclusion TB is false at `k = 0` when the premise is an equality (37 of 69,828; `V = 0`, `V′ = ψ_{Ω_{Ω_1}}(0)`, `A = ω`, `S = 1 + 2`, `K = 0`, `a = ψ_1(Ω_1)`, `a₂ = Ω_1`). This is why `SVk`, `SAk` are strict.
-- Not verified, what a proof of the rules from the term statements needs: the frame of `w` is the same in `M` and `T` (`cnt_eqNG`, `children_take`); `v(w)` is unchanged (a changed `v` has no counted child in `T`: `chg_struct`, `TopC`); the row-1 parent of `w` is unchanged (`TopC`: a changed `v` has no `P_1`-child); the children of `w` before `j` are unchanged (argument: a change below such a child enters through an upgrade into the next sibling, `ICC`; that sibling is an upgrade target and topped, so uncounted in `T`; repeating this reaches `j`, which is counted in `T`); for TB the argument of the chain child must not be a successor, which `SAk` does not carry yet.
+- `c1RuleC_of_terms` (proved): the matrix part of `C1RuleC`. `sib_before_unchanged`: if `j` is a child of `w` counted in `T`, no call below an earlier child of `w` changes (a change below such a child enters through an upgrade into the next column after its subtree, `ICC`; that column is a child of `w`, an upgrade target and topped in `T`, `TopC`, so it is not `j`; induction on the distance to `j`). The counted children of `w` are the same in `M` and `T` (`cnt_eqNG`; `q` is uncounted at `r` in both), `v(w)` is unchanged (`TopC`), the earlier counted children are unchanged (`chg_off`), `o_T(j) ≤ o_M(j)` (`PO.le`), `V < v_T(j)` (`high_v`).
+- Not verified, what a proof of `C1RuleB` from the term statement TB needs: the row-1 parent of `w` is unchanged (`TopC`: a changed `v` has no `P_1`-child); the children of the other bump children of `w` and the children of `j` before `k′` are unchanged (`sib_before_unchanged` does not apply as it is: it needs the later child to be counted in `T`, and `j` is a bump child; the earlier children of `j` are covered when `k′` is counted at `j` in `T`); the frame of `w` is the same in `M` and `T` (`children_take`); the argument of `o_M(k′)` is not a successor (in the alternative `SAk k′`; TB is false without it), which `SAk` does not carry.
   - Size 5 (300,000 samples, `test_rules_5_300000_5.log`): the three strict statements with the condition on `y`: 0 failures in 51,469, 54,372 and 310,680 instances.
 - Probes: `p8_rules.py`, `test_rules.py`. Logs: `p8_rules_all_cap6000.log`, `test_rules_4_600000_3.log`, `test_rules_5_300000_5.log`, `test_rules_nosucc_4_500000_7.log` (without the condition on `y`).
