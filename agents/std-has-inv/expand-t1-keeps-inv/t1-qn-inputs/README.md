@@ -16,7 +16,8 @@ Lean: `HQNInputsV3`, `QnInputsV3` (`V3T1V3.lean`); `hQN_of_res`, `HQNResV3`, `Qn
 
 ## Tree
 
-- 🚨 [qn-bad-calls](qn-bad-calls/README.md) — the facts at a bad call and at a witness of a failing comparison: `V < A`, the bump grandchildren in `D` are at or after `r`, the window summands are `◁ A` (`wita`, `vlt`, `kids`, `window`)
+- 🚨 [qn-witness](qn-witness/README.md) — at a witness of a failing comparison above `P_0(i)`, `V_i < A` (`wita`, `QnWitA`)
+- 🚨 [qn-bad-calls](qn-bad-calls/README.md) — the facts at a bad call: `V < A`, the bump grandchildren in `D` are at or after `r`, the window summands are `◁ A` (`vlt`, `kids`, `window`)
 - 🚨 [qn-closure-frames](qn-closure-frames/README.md) — the three conditions at the frames of the closure of the bad calls in `M[n]` (`rest`, `ResT1Bv`)
 - 🚨 [qn-carry](qn-carry/README.md) — with a bad call at the seed level: the 8 carried fields and the order of the roots at `M[n]` (`carry`, `StepT1Carry`)
 
@@ -60,7 +61,7 @@ Depends on (not a child): [frame-holds](../../frame-holds/README.md)
 - Measured in this run (`probe_bad.py`, `probe_cand.py`, `probe_wit.py`; logs `*_cap6000.log`: the first 6,000 matrices of each of the 79 sets below 100 MB, 352,927 matrices, 119,521 sources):
   - A candidate is a column `i < x` with `v(i) ∈ D`, the bad shape and `W_i = A` (no window condition). 10,133 candidates, in 42 of the sets. At every candidate: row 2 of `i` is nonzero; `r = i + 2`; `i + 1` is the bump child of `i`; `r` is the only bump grandchild of `i` in `D`.
   - 5,620 bad calls (all in `graftQ1`, `graftQ2`). At every bad call: it is the only bad call of the matrix; `V_i` is a single summand; the window contains exactly this summand; `V_i < A`; `V_i ◁ A`.
-  - `QnWit`: 11,240 witness pairs, the witness is a bad call in all of them. On the whole of `graftQ1` and `graftQ2` (33,904 matrices, `probe_wit_graftQ12_full.log`): 37,786 witness pairs, 0 failures.
+  - `QnWit`: 11,240 witness pairs, the witness is a bad call in all of them. On the whole of `graftQ1`, `graftQ2`, `graftQ3` (249,554 matrices, `probe_wit_graftQ12_full.log`, `probe_wit_graftQ3_full.log`): 346,042 witness pairs (the same number as in the audit), the witness is a bad call and `V_i < A` in all; half of the pairs have `c = P_0(i)`, the other half `c` a proper ancestor of `P_0(i)` with `v(c) = v(P_0(i))`.
 - False forms (measured, `probe_cand_cap6000.log`):
   - "`V_i < A` at every candidate" is false: 330 of 10,133 candidates. Smallest: `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(9,0,0)(10,1,1)(11,1,0)(12,1,0)(13,0,0)(10,0,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,0)(8,1,0)`, `i = 19`, `r = 21`. So `vlt` needs the window condition, and `QnWit` cannot be replaced by a statement about all candidates.
   - "every summand `q < A` of `V_i` satisfies `q ◁ A`, at every candidate" is false: 3,183 of 11,786 summands. Smallest: `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,0)`, `i = 6`, `r = 8`.

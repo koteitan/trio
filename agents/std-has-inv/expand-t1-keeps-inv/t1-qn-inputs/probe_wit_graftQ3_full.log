@@ -1,0 +1,14 @@
+{"set": "graftQ3.pkl", "n": 215650, "cum": {"qn.sources": 215650, "bad.before.cases": 154128, "bad.kids.cases": 154128, "bad.kideq.cases": 154128, "wit: c a proper ancestor of P0(i)": 154128, "wit: proper ancestor, v(c) = v(P0 i)": 154128, "wit.bad.cases": 308256, "wit.vlt.cases": 308256, "wit.e2.cases": 308256, "inn.cases": 308256, "wit: c = P0(i)": 154128}}
+=== totals over 1 sets, 215650 matrices (CAP=0)
+bad.before.cases 154128
+bad.kideq.cases 154128
+bad.kids.cases 154128
+inn.cases 308256
+qn.sources 215650
+wit.bad.cases 308256
+wit.e2.cases 308256
+wit.vlt.cases 308256
+wit: c = P0(i) 154128
+wit: c a proper ancestor of P0(i) 154128
+wit: proper ancestor, v(c) = v(P0 i) 154128
+=== smallest failures
