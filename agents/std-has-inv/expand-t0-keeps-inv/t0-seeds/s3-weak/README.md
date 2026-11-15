@@ -1,0 +1,36 @@
+[← Back](../README.md) | [English](README.md) | [Japanese](README-ja.md)
+
+# s3-weak
+
+S3 when the drop at `r` is weak, or the drop-side absorption fails at `p` (`T0SeedS3R`)
+
+Status: 🚨 open
+
+## Lemma
+
+At a step of type `t = 0`, let `g = P_0(r)` be the bump child of `p = P_0(g)` (rows 1 and 2 of `p` are nonzero), `τ` a valuation of `T = M.take x`, `n ≥ 2`, `σ` a valuation of `N = M[n]`. Assume one of:
+
+- the drop at `r` is weak: not `o_τ(r) ◁ o_M(r)`,
+- the drop-side absorption fails at `p`: some summand `q` of `v(P_1 p)` with `W_T(p) ≤ q < W_M(p)` does not satisfy `q ◁ W_M(p)`.
+
+Then `v_N(p) ◁ v_M(p)`.
+
+Outside these two cases S3 is proved (`t0SeedS3_of_R`).
+
+Lean: `T0SeedS3R`, `t0SeedS3_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`); finer residuals `T0S3Sum` (`V3AT0S23.lean`), `T0SeedAbsPW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`
+
+## Tree
+
+No children. This lemma is a leaf.
+
+## Points
+
+- The statement is the field S3 of `T0SeedsN` restricted to two cases. S3 itself was measured with 0 failures on all 86 sets (348,832 instances, `tmp/codex/inv3v3_inputs_audit_20261101.py`).
+- How often the cases occur (`../resid.py`, the 79 sets below 100 MB, 90,801 S3 configurations): a weak drop at `r` in 914 configurations, always with `r = x − 1` and `o_τ(r) = ψ_{w′}(0)`; a failing drop-side absorption at `p` in 1 configuration (the 38-column matrix in the parent README), where the summand is below `W_N(p)` for `n = 2, 3`, so the window of `AbsAt M N p` is empty.
+- A finer route, proved in Lean (`hSeeds_of_weak`): S3 follows from two narrower statements.
+  - `T0S3Sum`: with a weak drop at `r`, still `omid + o_τ(r) ◁ o_M(r)`. Measured: holds in all 914 configurations. It speaks of `M` and `T` only.
+  - `T0SeedAbsPW`: where the drop-side absorption fails at `p`, still `AbsAt M N p`. Measured: 1 configuration, holds for `n = 2, 3`.
+- In all 914 weak configurations the component form holds as well: every component of `w′ = v_τ(r)` at a level `u ≤ w′` is `0` or at most a component of `v_M(r)`. It gives `T0S3Sum` by `lhd_sum_weak` (`V3T0BadS3.lean`).
+- The weak drop at `r = x − 1` is the lost upgrade: `x − 1` upgrades to an ancestor `k` in `M` and has no upgrade in `T`, so `v_τ(r) = v(P_1 r) + 1` and `v_M(r) = v(P_1 r) + (the last summand of v(k))`. The weak case of the drop conclusion carries `UpgBad` (`CntX`, `V3DropMain.lean`): the strong absorption at the upgrade fails, that is, some summand of `v(P_1 r)` below that last summand is absorbed in `v_M(r)` without being `◁` it. The parent `g` of `r` is the bump child of `p`: this is the grafted bad shape `Bad2` (`V3InvW.lean`) with `r = x − 1`.
+- Routes that failed for the same statement on `Bad2` matrices, in the earlier chain of residuals (`V3T0BadS3.lean`, the notes at the top of `V3TopT2B.lean`): the component form was derived from `HUAC` (the components of `v(P_1 n)` are bounded by those of `v(n)` when `n` upgrades to an ancestor). `HUAC` is false on a standard 32-column matrix (`V3HUACFalse.lean`); its restriction to steps `B2Step` is false on a standard 28-column `Bad2` matrix (`WfB2SFalse.lean`). In the 32-column matrix the failing column is not in an S3 configuration (`../graft2.py`: its row-0 parent is not a bump child).
+- The drop inputs do not give the component form: the field `ua` of `HDropInputsV3` has the alternative `WCSP2`, which bounds the components of `v_τ(r)` only by `ψ_{w′}(0)` or by components of `v(g)`, not of `v_M(r)`.
