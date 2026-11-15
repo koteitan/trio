@@ -1,0 +1,184 @@
+  -- the subscripts at `g`
+  have hvD : ¬ DepX M (r + L) false g := fun hv =>
+    uncnt_of_depv hx hR0 hZ2 hSD hZ1 hUAT hUAB he2 hp (by omega) hv hrg hcnt
+  have hσvg : σ.v g = ρ.v g := (hoffD g hgr).2 hvD
+  have hchT : children (M.take (r + L)) g = children M g := by
+    rw [children_take]
+    apply List.filter_eq_self.mpr
+    intro d hd
+    have hdl := (mem_children hd).2
+    have hdx : d ≠ r + L := by
+      intro h
+      rw [h] at hd
+      have := (mem_children_iff.mp hd).2
+      rw [hp] at this
+      have := Option.some.inj this
+      omega
+    simp only [decide_eq_true_eq]; omega
+  have hvT : τ.v g = ρ.v g := by
+    apply (hoff g (by omega)).2
+    intro hCv
+    have hTop := ((chg_struct hx hR0 hZ2 hSD hZ1 hUAT hUAB hCv).1 rfl (by omega)).1
+    have hl : (children (M.take (r + L)) g).getLast? = some r := by rw [hchT, hchM]; simp
+    unfold topped at hTop
+    rw [hl] at hTop
+    have hTop' : col (M.take (r + L)) r = bump (M.take (r + L)) g := by simpa using hTop
+    rw [col_take M (show r < r + L by omega), bump_take M (show g < r + L by omega)] at hTop'
+    exact hcnt.1 hTop'
+  -- the counted children of `g` before `r` in `M.take x`
+  have hcntF : ∀ d ∈ F, (Counted (M.take (r + L)) g d ↔ Counted M g d) := by
+    intro d hd
+    have hdr : d < r := by simpa using (List.mem_filter.mp hd).2
+    have hdM : d ∈ children M g := (List.mem_filter.mp hd).1
+    constructor
+    · intro h
+      exact hcnt_t1 hlen hR0 hZ2 hSD hZ1 hUAT g d (by omega) (by rw [hchT]; exact hdM) h
+    · intro h
+      have hxd : r + L ∉ children M d := by
+        intro hxd
+        have := (mem_children_iff.mp hxd).2
+        rw [hp] at this
+        have := Option.some.inj this
+        omega
+      exact cnt_take_of_M hx (show g < r + L by omega) (show d < r + L by omega) hxd h
+  have hF' : F.filter (fun d => decide (Counted (M.take (r + L)) g d)) = Lc := by
+    apply List.filter_congr
+    intro d hd
+    simp only [decide_eq_decide]
+    exact hcntF d hd
+  set a := ρ.v g with ha
+  set B := spArg a z (sumN (Lc.map ρ.o)) with hB
+  have hoN : σ.o g = psi a (spArg a z (sumN (Lc.map ρ.o ++ List.replicate Cm.length (omid M r L ρ) ++
+      [τ.o r]))) z := by
+    rw [o_cl_loc hCN hgN (by rw [hσvg]; exact hG.ot_v g hgM) hsCL hpN0, hclN]
+    simp only [List.map_append, List.map_singleton]
+    rw [hLcv, hCmv, hσlast, hσvg]
+  have hp1 := List.pairwise_append.mp hpN
+  have hp2 := List.pairwise_append.mp hp1.1
+  have hLs := sumN_dec (Lc.map ρ.o) (fun t ht => hsM t (List.mem_append_left _ ht)) (List.pairwise_append.mp hpM).1
+  have hBot : isOT B = true := isOT_spArg a _ _ rfl hLs.1
+  obtain ⟨sT, yT, hτr⟩ := hsLr.2
+  have hτrot : isOT (psi sT yT z) = true := by rw [← hτr]; exact hsLr.1
+  by_cases hcT : Counted (M.take (r + L)) g r
+  · -- `r` is counted in `M.take x`
+    have hclT : CL (M.take (r + L)) g = Lc ++ [r] := by
+      unfold CL
+      rw [hchT, hchM, List.filter_append, hF']
+      simp only [List.filter_cons, List.filter_nil, decide_eq_true_eq, if_pos hcT]
+    have hrT' : r ∈ children (M.take (r + L)) g := by rw [hchT]; exact hrg
+    have hsameT : ∀ d ∈ Lc, τ.o d = ρ.o d := fun d hd => by
+      have hdF := (List.mem_filter.mp hd).1
+      have hdr : d < r := by simpa using (List.mem_filter.mp hdF).2
+      have hdM := (List.mem_filter.mp hdF).1
+      exact o_same_before_cnt hx hR0 hZ2 hSD hZ1 hUAT hUAB hC hG hC1 hRk1
+        (by rw [hchT]; exact hdM) hrT' hdr hcT
+    obtain ⟨hsT, hpT⟩ := cl_vals hC1 hGT hgT
+    rw [hclT] at hsT hpT
+    simp only [List.map_append, List.map_singleton] at hsT hpT
+    rw [List.map_congr_left hsameT] at hsT hpT
+    have hoT : τ.o g = psi a (step a B sT yT z) z := by
+      rw [o_cl_eq hC1 hGT hgT, hclT, hvT]
+      simp only [List.map_append, List.map_singleton]
+      rw [List.map_congr_left hsameT, sumN_append_dec hsT hpT, sumN_singleton (hsT _ (by simp)),
+        spArg_app, hτr, spArg_single]
+    have hSR : isOT (sumN (List.replicate Cm.length (omid M r L ρ))) = true :=
+      isOT_sumN _ (fun t ht => by rw [(List.mem_replicate.mp ht).2]; exact hsO0.1)
+    have hoN' : σ.o g = psi a (step a (spArg a B (sumN (List.replicate Cm.length (omid M r L ρ)))) sT yT z) z := by
+      rw [hoN, sumN_append_dec hsN hpN, sumN_append_dec (fun t ht => hsN t (List.mem_append_left _ ht)) hp1.1,
+        sumN_singleton (hsN _ (by simp)), spArg_app, spArg_app, hτr, spArg_single]
+    rw [hoT, hoN']
+    apply psi_le_psi_arg
+    exact step_mono_state (isOT_spArg a _ _ hBot hSR) hτrot (le_spArg a _ _ hSR)
+  · -- `r` is not counted in `M.take x`
+    have hclT : CL (M.take (r + L)) g = Lc := by
+      unfold CL
+      rw [hchT, hchM, List.filter_append, hF']
+      simp only [List.filter_cons, List.filter_nil, decide_eq_true_eq, if_neg hcT, List.append_nil]
+    have hS2 : isOT (sumN (List.replicate Cm.length (omid M r L ρ) ++ [τ.o r])) = true :=
+      isOT_sumN _ (fun t ht => by
+        rcases List.mem_append.mp ht with h | h
+        · rw [(List.mem_replicate.mp h).2]; exact hsO0.1
+        · simp at h; rw [h]; exact hsLr.1)
+    have hoN' : σ.o g = psi a (spArg a B (sumN (List.replicate Cm.length (omid M r L ρ) ++ [τ.o r]))) z := by
+      rw [hoN, List.append_assoc, sumN_append_dec (by rw [← List.append_assoc]; exact hsN)
+        (by rw [← List.append_assoc]; exact hpN), spArg_app]
+    rcases nil_or_snoc Lc with hnil | ⟨Lc', dl, hLc'⟩
+    · -- no counted child in `M.take x`
+      have hoT : τ.o g = psi a z z := by
+        rw [o_cl_eq hC1 hGT hgT, hclT, hnil, hvT]; rfl
+      rw [hoT, hoN]
+      exact psi_le_psi_arg (z_le _)
+    · -- the last counted child `dl` in `M.take x`
+      have hdlLc : dl ∈ Lc := by rw [hLc']; simp
+      have hdlF := (List.mem_filter.mp hdlLc).1
+      have hdlr : dl < r := by simpa using (List.mem_filter.mp hdlF).2
+      have hdlM : dl ∈ children M g := (List.mem_filter.mp hdlF).1
+      have hdlcM : Counted M g dl := by simpa using (List.mem_filter.mp hdlLc).2
+      have hdlcT : Counted (M.take (r + L)) g dl := (hcntF dl hdlF).mpr hdlcM
+      have hdlT : dl < (M.take (r + L)).length := by rw [hlT]; omega
+      have hdlT' : dl ∈ children (M.take (r + L)) g := by rw [hchT]; exact hdlM
+      have hLcS : Lc.Pairwise (· < ·) := ((children_sorted M g).filter _).filter _
+      rw [hLc'] at hLcS
+      have hsameT : ∀ d ∈ Lc', τ.o d = ρ.o d := fun d hd => by
+        have hdLc : d ∈ Lc := by rw [hLc']; exact List.mem_append_left _ hd
+        have hdF := (List.mem_filter.mp hdLc).1
+        have hdM := (List.mem_filter.mp hdF).1
+        have hddl : d < dl := (List.pairwise_append.mp hLcS).2.2 d hd dl (by simp)
+        exact o_same_before_cnt hx hR0 hZ2 hSD hZ1 hUAT hUAB hC hG hC1 hRk1
+          (by rw [hchT]; exact hdM) hdlT' hddl hdlcT
+      obtain ⟨hsT, hpT⟩ := cl_vals hC1 hGT hgT
+      rw [hclT, hLc'] at hsT hpT
+      simp only [List.map_append, List.map_singleton] at hsT hpT
+      rw [List.map_congr_left hsameT] at hsT hpT
+      obtain ⟨_, sD, yD, hτd⟩ := hsT (τ.o dl) (by simp)
+      have hsMc : ∀ t ∈ Lc'.map ρ.o ++ [ρ.o dl], Single t := by
+        intro t ht
+        apply hsM t
+        apply List.mem_append_left
+        rw [hLc']; simpa using ht
+      have hpMc : (Lc'.map ρ.o ++ [ρ.o dl]).Pairwise (fun a b => b ≤ a) := by
+        have h := (List.pairwise_append.mp hpM).1
+        rw [hLc'] at h
+        simpa using h
+      obtain ⟨_, sR, yR, hρd⟩ := hsMc (ρ.o dl) (by simp)
+      set B' := spArg a z (sumN (Lc'.map ρ.o)) with hB'
+      have hoT : τ.o g = psi a (step a B' sD yD z) z := by
+        rw [o_cl_eq hC1 hGT hgT, hclT, hLc', hvT]
+        simp only [List.map_append, List.map_singleton]
+        rw [List.map_congr_left hsameT, sumN_append_dec hsT hpT, sumN_singleton (hsT _ (by simp)),
+          spArg_app, hτd, spArg_single]
+      have hBeq : B = step a B' sR yR z := by
+        rw [hB, hLc']
+        simp only [List.map_append, List.map_singleton]
+        rw [sumN_append_dec hsMc hpMc, sumN_singleton (hsMc _ (by simp)), spArg_app, hρd, spArg_single]
+      rw [hoT, hoN']
+      apply psi_le_psi_arg
+      refine le_trans ?_ (le_spArg a _ _ hS2)
+      rw [hBeq]
+      have hτdot : isOT (psi sD yD z) = true := by rw [← hτd]; exact hGT.ot_o dl hdlT
+      have hρdot : isOT (psi sR yR z) = true := by rw [← hρd]; exact hG.ot_o dl (by omega)
+      have hdle : psi sD yD z ≤ psi sR yR z := by
+        rw [← hτd, ← hρd]; exact (hdrop dl (by omega)).1.le
+      apply step_mono_mix hτdot hρdot hdle
+      by_cases hCv : ChgX M (r + L) false dl
+      · left
+        have hTop := (chg_struct hx hR0 hZ2 hSD hZ1 hUAT hUAB hCv).1 rfl (show dl < r + L by omega)
+        have hleaf : τ.o dl = psi (τ.v dl) z z :=
+          o_of_no_counted hC1 hdlT (hGT.ot_v dl hdlT) hTop.2.1
+        rw [hτd] at hleaf
+        simp only [psi.injEq] at hleaf
+        exact hleaf.2.1
+      · right
+        have hvcT : τ.v dl = ρ.v dl := (hoff dl (by omega)).2 hCv
+        obtain ⟨y1, hy1⟩ := o_psi_sub hC1 hdlT
+        rw [sf_ot (hGT.ot_v dl hdlT), hvcT, hτd] at hy1
+        obtain ⟨y2, hy2⟩ := o_psi_sub hC (show dl < M.length by omega)
+        rw [sf_ot (hG.ot_v dl (by omega)), hρd] at hy2
+        simp only [psi.injEq] at hy1 hy2
+        rw [hy1.1, hy2.1]
+
+end
+
+end Ytosk.AT0
+
+#print axioms Ytosk.AT0.t0_mono_base

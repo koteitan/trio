@@ -1,0 +1,85 @@
+/-
+**The base of the monotone engine of `t = 0`: `o_T(g) ≤ o_N(g)` when `r` is a counted child of `g`
+（2026-11-16、agents/…/t0-absorb/bump-mono、gen_obase.py で生成）。**
+
+`T = M.take x`（付値 `τ`）、`N = M[n]`（付値 `σ`）、`g = P_0(r)`、`r` は `M` で `g` の数える子。
+`Lc` = `r` より前の `g` の数える子。`N` での `g` の数える子は `Lc`、数える途中の写しの根（値 `omid`）、最後の写しの根（値 `o_T(r)`）。
+
+- `r` が `T` でも数える子のとき: `o_T(g) = ψ_a(step(B, o_T(r)))`、`o_N(g) = ψ_a(step(B₂, o_T(r)))`、
+  `B₂ = spArg(B, 途中の写しの和) ≥ B`。状態についての単調性 `step_mono_state`。
+- `r` が `T` で数える子でないとき（`r − 1` が `r` に上げを持ち、`x` を落とすと `r` が topped になる）:
+  `T` での `g` の数える子は `Lc`。`Lc` が空なら `o_T(g) = ψ_a(0)`。そうでなければ最後の `dl` について
+  `o_T(g) = ψ_a(step(B′, o_T(dl)))`、`o_N(g) = ψ_a(spArg(step(B′, o_M(dl)), …)) ≥ ψ_a(step(B′, o_M(dl)))`、
+  `o_T(dl) ≤ o_M(dl)` は落とす側の結論。`v(dl)` が変わるなら `o_T(dl)` は葉、変わらないなら添字が同じ（`step_mono_mix`）。
+- どちらの場合も `v_T(g) = v_M(g)`: `v(g)` が変わるなら `g` は `T` で topped だが、`g` の最後の子 `r` は bump の子ではない。
+-/
+import Ytosk.V3AT0OMono
+
+namespace Ytosk.AT0
+
+open T Ytosk Ytosk.V3Main Ytosk.WfAbsW Ytosk.WfT2X
+
+set_option linter.unusedSectionVars false
+set_option linter.unusedVariables false
+
+/-- A list is empty or has a last element. -/
+theorem nil_or_snoc {α : Type} : ∀ l : List α, l = [] ∨ ∃ L b, l = L ++ [b]
+  | [] => Or.inl rfl
+  | a :: l => by
+    rcases nil_or_snoc l with h | ⟨L, b, h⟩
+    · exact Or.inr ⟨[], a, by rw [h]; rfl⟩
+    · exact Or.inr ⟨a :: L, b, by rw [h]; rfl⟩
+
+/-- **One step is monotone in a child that is a leaf or has the same subscript.** -/
+theorem step_mono_mix {a B sT yT sN yN : T} (hT : isOT (psi sT yT z) = true) (hN : isOT (psi sN yN z) = true)
+    (hle : psi sT yT z ≤ psi sN yN z) (hcase : yT = z ∨ sT = sN) :
+    step a B sT yT z ≤ step a B sN yN z := by
+  rcases hcase with h | h
+  · rw [h, step_leaf]
+    have h1 : add B (psi sT z z) ≤ add B (psi sN yN z) := by
+      apply add_le_add_left
+      rw [h] at hle
+      exact hle
+    exact le_trans h1 (add_le_step hN)
+  · rw [← h] at hN hle ⊢
+    have hyy : yT ≤ yN := by
+      rcases (le_iff _ _).mp hle with h' | h'
+      · rcases psi_lt_psi_z_iff.mp h' with h'' | ⟨_, h''⟩
+        · exact absurd h'' (lt_irrefl' _)
+        · exact le_of_lt h''
+      · simp only [psi.injEq] at h'; rw [h'.2.1]
+    exact step_mono_child hT hN hyy
+
+section
+variable {M : Mat} {r L n : Nat} (hlen : r + L + 1 = M.length) (hL : 0 < L)
+  (hp : par M 0 (r + L) = some r) (hn : 1 ≤ n)
+  (hR0 : R0P M) (hZ2 : Z2 M) (hSD : SibDec M) (hZ1 : Z1C M) (hUAT : UAT M) (hUAB : UAB M)
+  (he1 : entry M 1 (r + L) = 0) (he2 : entry M 2 (r + L) = 0) (hn2 : 2 ≤ n)
+  {ρ σ : Valn} (hC : Cons M ρ) (hG : Good3 M ρ)
+  (hCN : Cons (TRIO.gexp M r L 0 0 n) σ)
+include hlen hL hp hn hR0 hZ2 hSD hZ1 hUAT hUAB he1 he2 hn2 hC hG hCN
+
+/-- **The base of the monotone engine**: `o_T(g) ≤ o_N(g)` when `r` is a counted child of `g` in `M`. -/
+theorem t0_mono_base {g : Nat} (hg : par M 0 r = some g) (hR12 : R12 M)
+    {rk : Bool → Nat → Nat} {τ : Valn} (hC1 : Cons (M.take (r + L)) τ) (hGT : Good3 (M.take (r + L)) τ)
+    (hRk1 : Rk (M.take (r + L)) rk)
+    (hdrop : ∀ k, k < r + L → PO ρ τ k ∧ PV2 M ρ τ k)
+    (hoffD : ∀ i, i < r → (¬ DepX M (r + L) true i → σ.o i = ρ.o i) ∧
+      (¬ DepX M (r + L) false i → σ.v i = ρ.v i))
+    (hσmid : ∀ k, k + 1 < n → σ.o (r + k * L) = omid M r L ρ)
+    (hσlast : σ.o (r + (n - 1) * L) = τ.o r)
+    (hle : τ.o r ≤ omid M r L ρ)
+    (hcnt : Counted M g r) : τ.o g ≤ σ.o g := by
+  classical
+  have hx : r + L + 1 = M.length := hlen
+  have hlN := lenN0 hlen hn (M := M) (L := L)
+  have hnL : L ≤ n * L := Nat.le_mul_of_pos_left L hn
+  have hgr : g < r := par_lt M 0 r g hg
+  have hgM : g < M.length := by omega
+  have hgN : g < (TRIO.gexp M r L 0 0 n).length := by rw [hlN]; omega
+  have hlT : (M.take (r + L)).length = r + L := by rw [List.length_take]; omega
+  have hgT : g < (M.take (r + L)).length := by rw [hlT]; omega
+  have hrT : r < (M.take (r + L)).length := by rw [hlT]; omega
+  have hrg : r ∈ children M g := mem_children_iff.mpr ⟨by omega, hg⟩
+  have hLast := counted_last0 hlen hL hp he1 hR0 hZ2 hSD hZ1 hUAB hR12 hn2 hg hcnt
+  have hoff := chg_off (show r + L + 1 = M.length from hlen) hC hG hC1 hRk1
