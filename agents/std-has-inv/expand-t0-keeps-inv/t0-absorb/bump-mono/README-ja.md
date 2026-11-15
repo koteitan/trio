@@ -20,7 +20,7 @@ Lean: `T0BumpMono` (`V3T0AbW.lean`), `bumpW_prefix_le`, `t0_mono_seedG`, `t0_mon
 
 ## ポイント
 
-- 失敗 0 と測定（`../absorb.py`、16 集合、各 3,000 行列まで、13,048 歩、`n = 2, 3`）: 列の事例 285,560 件。142,780 列のうち 17,280 列で `W_T(i) ≠ W_M(i)`。
+- 失敗 0 と測定（`../absorb.py`、100 MB 未満の 79 集合、各 10,000 行列まで、112,654 歩、`n = 2, 3`。ログ `../absorb_cap10000.log`）: 列の事例 2,449,888 件。1,224,944 列のうち 139,315 列で `W_T(i) ≠ W_M(i)`。
 - [t0-seeds](../../t0-seeds/README-ja.md) の 2 つの種の列では、未証明の補題なしで Lean で証明済み: `r` が bump の子であるときの `g`（`t0_mono_seedG`）、`g` が bump の子であるときの `p`（`t0_mono_seedP`）。そこでは bump の子の下の値が `x` に依存する列を通らない。
 - 一般の道具（`bumpW_prefix_le`）: 接頭辞 `N.take k`（付値 `τ`）と `N`（付値 `σ`）について、`i` の bump の子の子 `e < k` で `τ.o e ≤ σ.o e` であり、bump の子の下の値 `σ.o e` が標準形なら、`bumpW (N.take k) τ i ≤ bumpW N σ i`。
 - Lean で証明した帰着（`t0BumpMono_of_oMono`）: `T0BumpMono` は `T0OMonoDep` から出る: `o` が `x` に依存する `e < r`（`DepX M x true e`）ごとに、`o_T(e) ≤ o_N(e)` かつ `o_N(e)` は標準形。ほかの列は分かっている: `r` より前で依存しない列は `o_N = o_M ≥ o_T`。最初の写しでは `o_N(r) = omid ≥ o_T(r)`、`o_N(r + q) = o_M(r + q) ≥ o_T(r + q)`。

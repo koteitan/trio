@@ -20,7 +20,7 @@ No children. This lemma is a leaf.
 
 ## Points
 
-- Measured with 0 failures (`../absorb.py`, 16 sets, at most 3,000 matrices each, 13,048 steps, `n = 2, 3`): 285,560 column instances; `W_T(i) ≠ W_M(i)` at 17,280 of the 142,780 columns.
+- Measured with 0 failures (`../absorb.py`, the 79 sets below 100 MB, at most 10,000 matrices each, 112,654 steps, `n = 2, 3`; log `../absorb_cap10000.log`): 2,449,888 column instances; `W_T(i) ≠ W_M(i)` at 139,315 of the 1,224,944 columns.
 - Proved in Lean, with no open lemma, at the two seed columns of [t0-seeds](../../t0-seeds/README.md): `g` when `r` is its bump child (`t0_mono_seedG`), `p` when `g` is its bump child (`t0_mono_seedP`). There the values under the bump children do not pass through a column that depends on `x`.
 - General tool (`bumpW_prefix_le`): for a prefix `N.take k` with valuation `τ` and `N` with valuation `σ`, `bumpW (N.take k) τ i ≤ bumpW N σ i` if `τ.o e ≤ σ.o e` for the children `e < k` of the bump children of `i`, and the values `σ.o e` under the bump children are in standard form.
 - Reduction, proved in Lean (`t0BumpMono_of_oMono`): `T0BumpMono` follows from `T0OMonoDep`: for every `e < r` whose `o` depends on `x` (`DepX M x true e`), `o_T(e) ≤ o_N(e)` and `o_N(e)` is in standard form. The other columns are known: before `r` and not dependent, `o_N = o_M ≥ o_T`; in the first copy, `o_N(r) = omid ≥ o_T(r)` and `o_N(r + q) = o_M(r + q) ≥ o_T(r + q)`.
