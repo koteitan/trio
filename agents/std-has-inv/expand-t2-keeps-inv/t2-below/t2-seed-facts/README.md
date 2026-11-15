@@ -1,0 +1,43 @@
+[← Back](../README.md) | [English](README.md) | [Japanese](README-ja.md)
+
+# t2-seed-facts
+
+at the seed `r` of every `M[n]`: the relation `SeedRel` between the arguments of `o_M(r)` and `o_N(r)`; in the case C also the decrease of the counted children of `r` (`T2BelowSeedAtE`)
+
+Status: 🚨 open
+
+## Lemma
+
+At a step of type `t = 2` (`r = P_2(x)`, `V = v_M(r)`), for `n ≥ 2` (with `Good3` of `M[m]` for `1 ≤ m < n`), every valuation `σ` of `N = M[n]` whose values at the columns `≥ x` are in standard form and with `v_N(r) = V` (this is given; it is proved by `vr_N`):
+
+- `SeedRel ρ σ r`: there are `X`, `X′` with `o_M(r) = ψ_V(X)`, `o_N(r) = ψ_V(X′)` and
+  - `X′ < X`, and `X′` is in standard form,
+  - every summand of `X` and every summand of `X′` is at least `Ω_{V+1}`,
+  - `REr X X′`: `X = P + ψ_a(b)` and `X′ = P + T′` with `T′ ≠ 0`,
+  - `RelR V X′ X`: for every level `u ≤ V`, every `c` with `X′ < c ≤ X` and every `g ∈ comps u X′`: `g < X′`, or `g ≤ d` for some `d` in `{0} ∪ comps u c ∪ comps u V`;
+- in the case C (`q = P_0(x) ≠ r` and `q` is not the last counted child of `r` in `M`): the values of the counted children of `r` in `N` do not increase from left to right.
+
+Lean: `SeedRel`, `T2BelowSeedAtE`, `seedFactsD_of_rel`, `t2Below_of_seedE_abs` (`V3ABlwRel.lean`); the earlier forms `T2BelowSeedAt` (`V3ABlwSplit.lean`), `T2BelowSeedAtC` (`V3ABlwDec.lean`), `T2BelowSeedAtD`, `RwAbove` (`V3ABlwRw.lean`)
+
+## Tree
+
+No children. This lemma is a leaf.
+
+## Points
+
+- What `SeedRel` gives (proved, `seedFactsD_of_rel`): `RClaimU U ρ σ r` for every `U`, `REr`, `o_N(r) ◁ o_M(r)`, and the standard form of `o_N(r)`. `H V X = X` and `H V X′ = X′` because the summands are high (`H_of_high`); `RelR` gives `RelRU`, where a component dominated by a component `d` of `V` is handled by the premise of `RClaimU`; `RelR V X′ X` gives `PRelA V X′ X`, hence `◁` (`lhdE_psi_of_prelA`); the standard form is Buchholz's Lemma 3.4 (`closed_of_relR`).
+- Two weaker forms are also proved to suffice, in case `SeedRel` turns out to be too strong somewhere: `T2BelowSeedAtC` (the four fields of `t2-below` as they are, the decrease only in the case C), and `T2BelowSeedAtD` (in addition `RClaimU` only if `RwAbove M ρ r`: `r` is the last counted child of some `k` and the frame of `k` at `r` rewrites in `M`; otherwise `r` has no path level and `RClaimU` is vacuous, `rclaimU_vacuous`).
+- Measurement of `SeedRel`, field by field (`../probe_rel.py`; `relR` is decided exactly with `tools/lhd_exact.py`): the 79 sets below 100 MB with 6000 matrices sampled from each (`../rel_small_cap6000.log`) and the 7 larger sets with 20000 sampled from each (`../rel_big_cap20000.log`), `n = 2, 3`: 276,218 instances, 0 failures in every field. In 262,078 of them every component of `X′` at the levels `≤ V` is below `X′` (so `RelR` holds by its first alternative); 14,140 need the domination by the components of `c` or of `V`. The decrease in the case C: 12,002 + 1,870 instances, 0 failures (`../probe_fields.py`).
+- Measured structure, by case (`../probe_fields.py`, `../probe_seed.py`; the 79 sets, 103,638 steps, 207,276 instances):
+  - in every instance `X = P + t` and `X′ = P + t′` with single summands `t′ < t`. The subscript of `t′` is below the subscript of `t` in all instances of qr and qn, and in most of sv, C1, C2; it is equal in 4,356 of 18,372 (sv), 560 of 9,964 (C1), 62 of 2,038 (C2);
+  - qr: `CL_N(r) = CL_M(r)`, the earlier children keep their `o`, `o_N(x) < o_M(x)`. `X′ ◁ X` at all levels holds in 59,336 instances and fails in 54,546 (smallest: `(0,0,0)(1,1,1)(1,1,1)`, `n = 2`); `RelR V X′ X` holds in all;
+  - qn: `CL_N(r) = CL_M(r)`, the earlier children keep their `o`, `o_N(q) < o_M(q)` and never `o_N(q) ◁ o_M(q)` (the subscript of `o(q)` changes: `v_N(q) = V + ω^E`, `v_M(q) = V + ω^{E+1}`); the frame of `r` at `q` does not rewrite in `M` and rewrites in `N`, always;
+  - sv: `CL_N(r) = CL_M(r) ++ [x]`; C1, C2: `CL_N(r) = CL_M(r) ++ [q]`. In these three cases some earlier child of `r` has different `o` in `N` and in `M` (in sv and C1 they are the values of `M.take x`: `data_sv`, `data_C`);
+  - `RwAbove M ρ r` holds in 50,014 of the 103,638 steps.
+- False form: "`X = P + t`, `X′ = P + t′`, and every component of `t′` at a level `u ≤ V` is at most `X′` or at most a component of `P` or of `V` at the level `u`" (`../probe_tail.py`, field `dom`). It fails in the case C1; there the domination needs the components of the terms `c` between `X′` and `X`. See `../tail_small_cap6000.log` for the counts and the smallest counterexample found.
+- The decrease of the counted children of `r` outside the case C is proved (`seed_dec_notC`, see `../README.md`). In the case C1 it would follow from `data_C` and `CRel.decP` (the last counted child of `r` in `M.take x` has a subscript above `v_N(q)`); `CRel.decP` comes from the open lemmas `HSibColV3` and `SeedVFResV3R21`. Not done. The case C2 has no such lemma yet.
+- The known route to the core (`X′ < X`, `REr`, `RelR`) is by closed forms; it was not tried here. What exists, read in the Lean sources:
+  - `seed_r_value_qrV3`, `seed_r_value_qnV3`, `seed_r_value_svV3`, `seed_r_value_CV3` (`V3SeedPF.lean`) give `o_N(r)` in closed form (iterates of the shift `sh V V′`) from the bundles `QRRel`, `QNRel`, `SVRel`, `CRel`;
+  - `SVRel` is proved in the step context (`sv_rw_ofV3`, `t2SVStrict_holds`). `QRRel.w1` comes from `QRNoSwitchD` (lemma `qr-no-switch`); `QNRel.σB` and `CRel.decP` come from `HSibColV3` (lemma `sibling-v-le`). So this route is free of other open lemmas only in the case sv. The chain `seedPFResV3R18_of` … `seedPFResV3_of` that produces these bundles does not use `t2-below`; the chain of `SeedVFResV3R*` does (`seedVFResV3R8_of`), so it cannot be used here;
+  - in the old context the `◁` at the seed was derived from closed-form residuals that were never proved: `T2SeedQRRes.vs`, `T2SeedQRRes.dom` (`seqZ_lhd`), `T2SeedQNRes.base` for `k ≥ 1`, `T2SeedSVRes.lhd`, `T2SeedCRes.lhd` (`seedL_qr`, `seedL_qn`, `seedL_sv`, `seedL_C`), and the standard form from `T2SeedQROT`, `T2SeedQNOT`, `T2SeedSVOT`, `T2SeedCOT`;
+  - the case C2 has no closed form; the open lemmas `c2-kids` and `c2-root-rel` describe the children and the argument of `r` there.

@@ -1,0 +1,43 @@
+[← Back](../README.md) | [English](README.md) | [Japanese](README-ja.md)
+
+# t2-seed-facts
+
+各 `M[n]` の種 `r` で: `o_M(r)` と `o_N(r)` の引数の関係 `SeedRel`。C の場合は `r` の数える子の減少も（`T2BelowSeedAtE`）
+
+状態: 🚨 未証明
+
+## 補題
+
+型 `t = 2` の歩（`r = P_2(x)`、`V = v_M(r)`）で、`n ≥ 2`（`1 ≤ m < n` で `M[m]` の `Good3` を仮定）、`x` 以上の列の値が標準形で `v_N(r) = V` である `N = M[n]` の付値 `σ` について（`v_N(r) = V` は与えられる。`vr_N` で証明済み）:
+
+- `SeedRel ρ σ r`: `o_M(r) = ψ_V(X)`、`o_N(r) = ψ_V(X′)` となる `X`・`X′` があり、
+  - `X′ < X`、`X′` は標準形
+  - `X` の加数も `X′` の加数も、すべて `Ω_{V+1}` 以上
+  - `REr X X′`: `X = P + ψ_a(b)`、`X′ = P + T′`、`T′ ≠ 0`
+  - `RelR V X′ X`: 段 `u ≤ V`、`X′ < c ≤ X` である `c`、`g ∈ comps u X′` のすべてについて、`g < X′`、または `{0} ∪ comps u c ∪ comps u V` のある `d` で `g ≤ d`
+- C の場合（`q = P_0(x) ≠ r` で、`q` が `M` での `r` の最後の数える子でない）: `N` での `r` の数える子の値は左から右へ増えない
+
+Lean: `SeedRel`, `T2BelowSeedAtE`, `seedFactsD_of_rel`, `t2Below_of_seedE_abs` (`V3ABlwRel.lean`)。以前の形 `T2BelowSeedAt` (`V3ABlwSplit.lean`), `T2BelowSeedAtC` (`V3ABlwDec.lean`), `T2BelowSeedAtD`, `RwAbove` (`V3ABlwRw.lean`)
+
+## ツリー
+
+子はない。この補題は葉である。
+
+## ポイント
+
+- `SeedRel` から出るもの（証明済み、`seedFactsD_of_rel`）: すべての `U` での `RClaimU U ρ σ r`、`REr`、`o_N(r) ◁ o_M(r)`、`o_N(r)` の標準形。加数が高いので `H V X = X`、`H V X′ = X′`（`H_of_high`）。`RelR` から `RelRU` が出る。`V` の成分 `d` で押さえられる成分は、`RClaimU` の前提で処理する。`RelR V X′ X` から `PRelA V X′ X`、よって `◁`（`lhdE_psi_of_prelA`）。標準形は Buchholz 氏の補題 3.4（`closed_of_relR`）。
+- `SeedRel` がどこかで強すぎると分かった場合のために、弱い形 2 つでも足りることを証明してある: `T2BelowSeedAtC`（`t2-below` の 4 欄そのまま、減少は C の場合だけ）と、`T2BelowSeedAtD`（さらに `RClaimU` は `RwAbove M ρ r` のときだけ。`RwAbove` は、`r` がある `k` の最後の数える子で、`k` の `r` での枠が `M` で書き換えること。そうでなければ `r` に道の段がなく、`RClaimU` は前件が空で成り立つ。`rclaimU_vacuous`）。
+- `SeedRel` の欄ごとの測定（`../probe_rel.py`。`relR` は `tools/lhd_exact.py` で厳密に判定）: 100 MB 未満の 79 集合から各 6000 行列を抽出（`../rel_small_cap6000.log`）、大きい 7 集合から各 20000 行列を抽出（`../rel_big_cap20000.log`）、`n = 2, 3`: 276,218 件、どの欄も失敗 0。そのうち 262,078 件では、`V` 以下の段での `X′` の成分がすべて `X′` より小さい（`RelR` は第 1 の選択肢で成り立つ）。14,140 件は `c` か `V` の成分による押さえが要る。C の場合の減少: 12,002 + 1,870 件、失敗 0（`../probe_fields.py`）。
+- 測定した構造、場合ごと（`../probe_fields.py`・`../probe_seed.py`。79 集合、103,638 歩、207,276 件）:
+  - すべての件で `X = P + t`、`X′ = P + t′`、`t′ < t` は加数 1 つずつ。`t′` の添字は、qr・qn のすべての件と、sv・C1・C2 の大半で、`t` の添字より小さい。等しいのは sv の 18,372 件中 4,356 件、C1 の 9,964 件中 560 件、C2 の 2,038 件中 62 件
+  - qr: `CL_N(r) = CL_M(r)`、前の子は `o` を保つ、`o_N(x) < o_M(x)`。すべての段での `X′ ◁ X` は 59,336 件で成り立ち、54,546 件で成り立たない（最小: `(0,0,0)(1,1,1)(1,1,1)`、`n = 2`）。`RelR V X′ X` はすべてで成り立つ
+  - qn: `CL_N(r) = CL_M(r)`、前の子は `o` を保つ、`o_N(q) < o_M(q)` で、`o_N(q) ◁ o_M(q)` は一度も成り立たない（`o(q)` の添字が変わる: `v_N(q) = V + ω^E`、`v_M(q) = V + ω^{E+1}`）。`r` の `q` での枠は、いつも、`M` で書き換えず `N` で書き換える
+  - sv: `CL_N(r) = CL_M(r) ++ [x]`。C1・C2: `CL_N(r) = CL_M(r) ++ [q]`。この 3 つの場合、`r` の前の子のどれかの `o` が `N` と `M` で違う（sv と C1 では `M.take x` の値である: `data_sv`・`data_C`）
+  - `RwAbove M ρ r` は 103,638 歩のうち 50,014 歩で成り立つ
+- 偽の形: 「`X = P + t`、`X′ = P + t′` で、段 `u ≤ V` での `t′` の成分はどれも、`X′` 以下か、段 `u` での `P` か `V` の成分以下」（`../probe_tail.py` の欄 `dom`）。C1 の場合に破れる。そこでは、`X′` と `X` の間の項 `c` の成分による押さえが要る。件数と、見つかった最小の反例は `../tail_small_cap6000.log` にある。
+- C の場合以外の `r` の数える子の減少は証明済み（`seed_dec_notC`。`../README-ja.md`）。C1 の場合は `data_C` と `CRel.decP`（`M.take x` での `r` の最後の数える子の添字が `v_N(q)` より大きい）から出るはずである。`CRel.decP` は未証明の補題 `HSibColV3` と `SeedVFResV3R21` から来る。行っていない。C2 の場合には、そのような補題がまだない。
+- 核心（`X′ < X`、`REr`、`RelR`）への既知の道は閉じた形によるもの。ここでは試していない。Lean のソースを読んで分かった、今あるもの:
+  - `seed_r_value_qrV3`・`seed_r_value_qnV3`・`seed_r_value_svV3`・`seed_r_value_CV3`（`V3SeedPF.lean`）が、束 `QRRel`・`QNRel`・`SVRel`・`CRel` から `o_N(r)` の閉じた形（シフト `sh V V′` の反復）を与える
+  - `SVRel` は歩の文脈で証明済み（`sv_rw_ofV3`・`t2SVStrict_holds`）。`QRRel.w1` は `QRNoSwitchD`（補題 `qr-no-switch`）から、`QNRel.σB` と `CRel.decP` は `HSibColV3`（補題 `sibling-v-le`）から来る。だから、この道がほかの未証明の補題によらないのは sv の場合だけである。これらの束を作る鎖 `seedPFResV3R18_of` … `seedPFResV3_of` は `t2-below` を使わない。`SeedVFResV3R*` の鎖は使う（`seedVFResV3R8_of`）ので、ここでは使えない
+  - 古い文脈では、種での `◁` を、証明されなかった閉じた形の残りから導いていた: `T2SeedQRRes.vs`・`T2SeedQRRes.dom`（`seqZ_lhd`）、`k ≥ 1` の `T2SeedQNRes.base`、`T2SeedSVRes.lhd`、`T2SeedCRes.lhd`（`seedL_qr`・`seedL_qn`・`seedL_sv`・`seedL_C`）。標準形は `T2SeedQROT`・`T2SeedQNOT`・`T2SeedSVOT`・`T2SeedCOT` から
+  - C2 の場合には閉じた形がない。未証明の補題 `c2-kids` と `c2-root-rel` が、そこでの `r` の子と引数を述べている

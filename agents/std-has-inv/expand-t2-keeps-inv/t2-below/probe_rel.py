@@ -95,6 +95,7 @@ if __name__ == '__main__':
                 tot.update(c)
                 for k, v in e.items():
                     if k not in exs or v[0] < exs[k][0]: exs[k] = v
-        print('# done', f, flush=True)
+        print('# done', f, 'matrices', len(data), 'cum instances', sum(v for k, v in tot.items() if k.endswith(' form ok')),
+              'cum FAIL', sum(v for k, v in tot.items() if k.endswith(' FAIL')), flush=True)
     for k, v in sorted(tot.items()): print(v, k)
     for k, v in sorted(exs.items()): print('EX', k, v)

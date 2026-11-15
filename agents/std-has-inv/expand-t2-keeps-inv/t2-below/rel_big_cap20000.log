@@ -1,0 +1,43 @@
+# done /home/koteitan/proofs/trio/tmp/wf/WfInvA/graftA3.pkl
+# done /home/koteitan/proofs/trio/tmp/wf/WfQnA/graftQ3.pkl
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/expPt2.pkl
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2.pkl
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2n2.pkl
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/std_b.pkl
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/t2ext.pkl
+1870 C1 form ok
+1870 C1 hiX ok
+1870 C1 hiX' ok
+1870 C1 lt ok
+1870 C1 otX' ok
+1870 C1 relR ok
+2 C1 relR.how=cover
+1868 C1 relR.how=self
+1870 C1 rer ok
+11820 qn form ok
+11820 qn hiX ok
+11820 qn hiX' ok
+11820 qn lt ok
+11820 qn otX' ok
+11820 qn relR ok
+148 qn relR.how=cover
+11672 qn relR.how=self
+11820 qn rer ok
+52948 qr form ok
+52948 qr hiX ok
+52948 qr hiX' ok
+52948 qr lt ok
+52948 qr otX' ok
+52948 qr relR ok
+1284 qr relR.how=cover
+51664 qr relR.how=self
+52948 qr rer ok
+2304 sv form ok
+2304 sv hiX ok
+2304 sv hiX' ok
+2304 sv lt ok
+2304 sv otX' ok
+2304 sv relR ok
+2304 sv relR.how=self
+2304 sv rer ok
+exit 0
