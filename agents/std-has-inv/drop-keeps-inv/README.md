@@ -4,27 +4,45 @@
 
 the inputs of the drop lemma hold at the last column of every standard matrix (`HDropInputsV3`)
 
-Status: 🚨 open
+Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 ## Lemma
 
-For every standard `M` (`≠ SRO`, length `≥ 2`) with `Inv3V3 M ρ rk`, the five inputs of the drop lemma hold at the last column `x` (`DropInputsV3 M ρ rk`):
+For every standard `M` (`≠ SRO`, length `≥ 2`) with `Inv3V3 M ρ rk`, the five inputs of the drop lemma hold at the last column `x` (`DropInputsV3 M ρ rk`). Here `ρ′ = drop1 M x rk` is the canonical valuation of `M.take x`, and `o′`, `v′` are its values.
 
 - `hard` (`HardArg`): in a frame of `M.take x` whose last counted child is in the `⊴` relation with the same subscript `s > v(i)`, where the old and the new child both rewrite the state and the high parts differ, the components of the new argument at the level `v(i)` are at most `H s y′`,
 - `vst` (`VSmallNew`): the same for a last counted child of `M.take x` whose `v` changes,
 - `ws` (`BumpWeakSrcB2`) and `ab` (`BumpAbsCB2`): the strong absorption, or the weak route, at the bump terms,
 - `ua`: if `x − 1` upgrades to `k` and `v(k) = v(P_1(x − 1)) + W` with `W ≠ 0`, then every summand `q < W` of `v(P_1(x − 1))` satisfies `q ◁ W`, or the weak condition `WCSP2` holds.
 
-Lean: `HDropInputsV3`, `DropInputsV3`, `dropV3_of_inputs`, `hDropV3_of_inputs` (`V3DropV3.lean`), `HardArg` (`V3DropStrong.lean`), `VSmallNew` (`V3DropMain.lean`), `BumpWeakSrcB2` (`WfSdP2.lean`), `BumpAbsCB2` (`WfSdH4.lean`)
+`hDropInputsV3_of_parts` proves `HDropInputsV3` from four residuals, one for each of `hard`, `ws`, `ab`, `ua` (the open children). The input `vst` is proved. The four residuals follow from `HDropInputsV3` (`parts_of_hDropInputsV3`): none of them is stronger than the input it replaces.
+
+Lean: `HDropInputsV3`, `DropInputsV3`, `dropV3_of_inputs`, `hDropV3_of_inputs` (`V3DropV3.lean`), `hDropInputsV3_of_parts`, `parts_of_hDropInputsV3`, `hDropInputsV3_of_I`, `HDropInputsI`, `drop_all_hardWIB` (`V3ADrDrop.lean`), `HardArg` (`V3DropStrong.lean`), `VSmallNew` (`V3DropMain.lean`), `BumpWeakSrcB2` (`WfSdP2.lean`), `BumpAbsCB2` (`WfSdH4.lean`)
 
 ## Tree
 
-No children. This lemma is a leaf.
+- ✅ [vst-from-drop](vst-from-drop/README.md) — the input `vst` (`VSmallNew`) follows from the drop conclusion at the child and `VSmallF` of `M`
+- 🚨 [hard-gap](hard-gap/README.md) — in a rewriting frame whose child lowers its high part, the components of the new argument above the old child are at most the new state (`HHardGap`)
+- 🚨 [bump-weak-src](bump-weak-src/README.md) — a weak source under a bump child has the bad shape, and a weakly changed `v′` has the weak component condition (`HBumpWeakSrc`)
+- 🚨 [bump-abs](bump-abs/README.md) — at a bump term that changes, the summands of `v(P_1 i)` are absorbed by `◁`, or the weak route holds (`HBumpAbs`)
+- 🚨 [upg-abs](upg-abs/README.md) — at the lost upgrade of `x − 1`, the summands of `v(P_1(x − 1))` are absorbed by `◁`, or the weak condition holds (`HUpgAbsC`)
 
 ## Points
 
-- The drop lemma itself is proved (`drop_all_hardW2B`): from these inputs it gives `DropV3 M ρ rk`, the relation between the values of `M.take x` and of `M`. What is open is the five inputs.
+- The drop lemma itself is proved (`drop_all_hardW2B`): from the inputs it gives `DropV3 M ρ rk`, the relation between the values of `M.take x` and of `M`. What is open is the inputs.
 - The conclusion `HDropV3` is used in many places: `prefix_inv`, the context `ctx3`, and the lower bounds of the surjectivity side (`hEngPath_of`, `hCntAtG0_of`).
+- Where each input is used (read in `WfDrE1.lean`, `WfSdP2.lean`, 2026-11-15):
+  - `hard`: once, in the `o` step `po_of_hard2`, through `node_ot_hard` (`V3DropStrong.lean`). It gives that `o′(i) = ψ_{v(i)}(H s y′)` is standard in the case "both rewrite, same subscript, `v(i) < s`, different high parts".
+  - `vst`: in `po_of_hard2` (the components of the subscript of the new last child), and it is passed to the conclusion `DropV3` (used by `drop_presD2` for `VSmallF` of the prefix).
+  - `ws`, first part (`BumpWeakShapeSrcB`): in `bump_relB2`, weak case, when `x` is a counted child of `i`: it gives the third alternative of `CntX`.
+  - `ws`, second part (`WeakCS2`): in `bump_relB2`, weak case (the component condition of `v′(i)` at a bump-type `i`), and in `pv_of_hardW2` at a column `i` with `i + 1 < x` that upgrades to `k` when `v(k)` changes weakly.
+  - `ab`: in `bump_relB2`, strong case (`StrongG`), when the bump term is not below `ε_0`.
+  - `ua`: in `pv_of_hardW2` at `i = x − 1` when the upgrade of `x − 1` is lost and the absorption fails.
+- Nothing is known about `ρ′` beforehand. The invariant of `M.take x` is derived from the drop lemma (`prefix_inv`). When the inputs are proved, the available facts are `Inv3V3 M ρ rk`, the structure `SInv M`, `Cons (M.take x) ρ′`, `chg_off` (outside `ChgX` the values agree) and `chg_struct`.
+- Method that worked (2026-11-15). The drop lemma is an induction on the rank of the calls of `M.take x`. An input is used at one call, where the conclusion (`PO`, `PV2`) at every call of smaller rank is known. So an input can be replaced by its inductive form, with these facts as premises, and an input that follows from them is not an input. `V3ADrDrop.lean` contains copies of the three theorems of the induction (`po_of_hardI`, `pv_of_hardWI`, `drop_all_hardWI`, from `po_of_hard2`, `pv_of_hardW2`, `drop_all_hardW2` of `WfDrE1.lean`) with this change: `VSmallNew` is no longer a hypothesis, and `HardArg` is replaced by `HardArgI`. After the induction, `VSmallNew` and `HardArg` themselves are recovered from the conclusion (`vsmallNew_of_drop`, `hardArg_of_I`), which gives the exact type `HDropInputsV3`.
+- Not done: the same change for `ws` and `ab`. They are used in the bump frame (`g_levelB2`, `bump_relB2`, `bump_dropB2` in `WfSdP2.lean`, about 450 lines), which is used unchanged. There the conclusion at the grandchildren under the bump children is at hand (`hIH`). Copies of these three theorems would give the inductive forms.
+- The term lemma `comps_small_of_lhd` (`V3ADrDrop.lean`): if `v′ ◁ v`, `v′` is standard, and every component of `v` at a level `a` is at most `Ω_v` or at most `B`, then every component of `v′` at the level `a` is at most `Ω_{v′}` or at most `B`. The proof is a descent on the size of a bad component, choosing `c` in the definition of `◁` as the head subscript of the bad component. The same descent, with `c` the bad component itself, proves `hard_descent`.
+- Measured in the present form, field by field (`probe_inputs.py`; a random sample of at most 3,000 matrices of each set, the first 20 sets of the list, 49,213 matrices): `hard` 97,387 instances, `vst` 127,007, `ws` shape 1,691, `ws` component condition 16,090, `ab` 2,426, `ua` 23,004; 0 failures in every field. Log: `log_inputs_cap3000_first20.txt`. The run over all sets below 100 MB is `log_inputs_cap3000.txt`.
 - False forms found earlier: the strong absorption at an upgrade (`UpgAbsX`), and the shape `HDropU`, which fails on expanded matrices of the special family `Bad2`. The present inputs use the weakened conditions (`WCS2`, `BumpAbsCB2`).
-- Probe written for an earlier form: `tools/probe_dropres.py`.
+- Probes in this directory: `probe_inputs.py` (the five inputs in the present form), `probe_vst.py`, `probe_hard.py`, `probe_gap.py`, `probe_ua.py` (classes of the instances), `bf_hard.py` (brute force of the term form of `hard`), `show_hard.py`, `show_hard2.py`, `show_ua.py` (instances with their terms). `run_bg.sh` starts a background job and writes its pid. Probe written for an earlier form: `tools/probe_dropres.py`.
 - The core of the order side (see `expand-t2-keeps-inv/t2-seed-frames/qr-no-switch`) is also a statement about how the change of the last leaf propagates in a drop.

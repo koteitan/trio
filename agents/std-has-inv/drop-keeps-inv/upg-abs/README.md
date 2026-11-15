@@ -1,0 +1,36 @@
+[← Back](../README.md) | [English](README.md) | [Japanese](README-ja.md)
+
+# upg-abs
+
+at the lost upgrade of `x − 1`, the summands of `v(P_1(x − 1))` are absorbed by `◁`, or the weak condition holds (`HUpgAbsC`)
+
+Status: 🚨 open
+
+## Lemma
+
+Let `M` be standard (`≠ SRO`, length `≥ 2`) with `Inv3V3 M ρ rk`, and `x` its last column. Assume `x − 1` upgrades to `k`. Write `V = v(P_1(x − 1))` and `W = bumpW M ρ k`, the bump term of `k`; then `v(x − 1) = v(k) = V + W`. One of the following holds (`UpgAbsC M ρ`).
+
+- Strong: every summand `q` of `V` with `q < W` satisfies `q ◁ W`.
+- Weak: `WCSP2 M ρ (x − 1) (V + 1)`, that is, `CS (V + 1)` (every component of `V + 1` at the level `0` is below `Ω_1`) or `WCS2 (v(P_0(x − 1))) (V + 1)` (at every level `u ≤ v(P_0(x − 1))`, a component of `V + 1` is at most `Ω_{V+1}` or at most a component of `v(P_0(x − 1))`).
+
+`ua_of_upgAbsC` gives the input `ua` of `DropInputsV3` (which is stated for every `W` with `v(k) = V + W`, `W ≠ 0`) from this.
+
+Lean: `HUpgAbsC`, `UpgAbsC`, `ua_of_upgAbsC`, `UpgSide`, `UpgSide.toC` (`V3ADrDrop.lean`), `WCSP2`, `WCS2` (`WfDrE1.lean`), `upg_target_val` (`V3GroupA.lean`), `add_right_injective` (`V3T2UpgAbs.lean`)
+
+## Tree
+
+No children. This lemma is a leaf.
+
+## Points
+
+- Where it is used: once, in the `v` step of the drop lemma at `i = x − 1` with row 2 zero (`pv_of_hardWI`). In `M.take x` the column `x − 1` is last and has no upgrade, so `v′(x − 1) = V + 1`. The strong alternative gives `V + 1 ⊴ V + W` (`v_frame_xm1`). Otherwise the weak alternative of `PV2` at `x − 1` needs `WCSP2 M ρ (x − 1) (V + 1)`.
+- Proved: the quantifier over the decompositions is not needed. `W = bumpW M ρ k` is the only `W` with `v(k) = V + W` (`upg_target_val`, `add_right_injective`). Measured as well: 1 decomposition in each of 106,944 instances.
+- Measured classes (`probe_ua.py`; random samples of at most 3,000 matrices of each of the 79 sets below 100 MB; 106,944 instances, 0 failures; log `log_ua_cap3000.txt`):
+  - no summand of `V` is below `W`: 69,616; all such summands are `◁ W`: 4,834; the absorption fails: 32,494.
+  - where it fails: `CS (V + 1)` holds in 31,118, only `WCS2` in 1,376.
+  - `k = x` in 5,928 instances, `k` an ancestor of `x − 1` in 101,016. `P_0(x − 1) ≠ P_1(x − 1)` in all instances.
+- Measured stronger form (`UpgSide`): the weak alternative `WCSP2 M ρ (x − 1) (V + 1)` holds in all 106,944 instances, also where the absorption is strong or vacuous. `UpgSide.toC` gives `UpgAbsC` from it. So the residual can be taken as the single statement "whenever `x − 1` upgrades, `V + 1` has the weak component condition", with no `◁`. It is not measured on the 7 sets above 100 MB.
+- What `WCS2 (v(P_0(x − 1))) (V + 1)` says. `P_1(x − 1)` lies on the `P_1` chain of `p = P_0(x − 1)`, so `v(p)` is `V` followed by the last terms of the columns of the chain, with absorption. A summand of `V` that survives in `v(p)` contributes the same components to both sides. So the condition is about the summands of `V` that are absorbed on the chain: their components must be at most `Ω_{V+1}` or at most a component of `v(p)`. In the measured examples the absorbing terms contain `V` as a subscript (`show_ua.py`), which gives the domination. No invariant of `Inv3V3` states this.
+- The second part of `bump-weak-src` (`WeakCS2`) at `i = x − 1` is the weak alternative here, under the premise that `V + 1` is not `⊴ v(x − 1)`.
+- False form found earlier: the strong alternative alone (`UpgAbsX`).
+- Earlier probes: `tmp/wf/WfInvD/invd.py`, `tmp/wf/WfReM/hdropB.py` (an earlier form with one more conjunct).

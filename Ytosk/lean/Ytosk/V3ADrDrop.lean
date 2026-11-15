@@ -763,6 +763,14 @@ theorem ua_of_upgAbsC {M : Mat} {ρ : Valn} (hC : Cons M ρ) (hG : Good3 M ρ) (
   rw [hWe]
   exact h i k hi hu
 
+/-- **The weak side alone** (a stronger form of `UpgAbsC`; measured with 0 failures, see `agents/std-has-inv/
+drop-keeps-inv/upg-abs`): whenever `x − 1` upgrades, `v(P_1(x − 1)) + 1` has the weak component condition. -/
+def UpgSide (M : Mat) (ρ : Valn) : Prop :=
+  ∀ i k, i + 1 = M.length - 1 → upg M i = some k → WCSP2 M ρ i (add (vOpt ρ (par M 1 i)) one)
+
+theorem UpgSide.toC {M : Mat} {ρ : Valn} (h : UpgSide M ρ) : UpgAbsC M ρ :=
+  fun i k hi hu => Or.inr (h i k hi hu)
+
 /-- Residual `hard`: the gap form of the inductive `HardArg` at the last column of every standard matrix. -/
 def HHardGap : Prop :=
   ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk →

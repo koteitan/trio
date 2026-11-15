@@ -1,0 +1,20 @@
+SET graftM36.pkl 3000 67 {"ab.cases": 1100, "hard.cases": 13220, "n": 3000, "ua.cases": 1505, "vst.cases": 17208, "wsC.cases": 567}
+SET graftM36x.pkl 3000 152 {"ab.cases": 394, "hard.cases": 11528, "n": 3000, "ua.cases": 1093, "vst.cases": 14995, "wsC.cases": 1091, "wsS.cases": 54}
+SET lift1.pkl 3000 208 {"hard.cases": 8165, "n": 3000, "ua.cases": 2868, "vst.cases": 9054, "wsC.cases": 2501, "wsS.cases": 408}
+SET lift2.pkl 3000 248 {"hard.cases": 7841, "n": 3000, "ua.cases": 2902, "vst.cases": 6784, "wsC.cases": 1596, "wsS.cases": 22}
+SET g36_1.pkl 1102 253 {"ab.cases": 45, "hard.cases": 731, "n": 1102, "ua.cases": 226, "vst.cases": 2805, "wsC.cases": 60}
+SET g36_2.pkl 3000 291 {"ab.cases": 32, "hard.cases": 2437, "n": 3000, "ua.cases": 855, "vst.cases": 8510, "wsC.cases": 165, "wsS.cases": 2}
+SET hunt_found.pkl 10 291 {"hard.cases": 28, "n": 10, "ua.cases": 10, "vst.cases": 22, "wsC.cases": 10}
+SET graft36.pkl 100 292 {"ab.cases": 22, "hard.cases": 93, "n": 100, "ua.cases": 36, "vst.cases": 398, "wsC.cases": 21}
+SET graft36b.pkl 3000 326 {"ab.cases": 256, "hard.cases": 2676, "n": 3000, "ua.cases": 1037, "vst.cases": 9739, "wsC.cases": 235}
+SET graft36c.pkl 3000 363 {"ab.cases": 167, "hard.cases": 2454, "n": 3000, "ua.cases": 1129, "vst.cases": 8188, "wsC.cases": 129}
+SET cex36.pkl 1 363 {"ab.cases": 1, "hard.cases": 1, "n": 1, "ua.cases": 1, "vst.cases": 6, "wsC.cases": 1}
+SET graft4.pkl 3000 388 {"hard.cases": 5996, "n": 3000, "ua.cases": 1355, "vst.cases": 4633, "wsC.cases": 1299, "wsS.cases": 154}
+SET graft5.pkl 3000 399 {"hard.cases": 5586, "n": 3000, "ua.cases": 1225, "vst.cases": 3201, "wsC.cases": 157, "wsS.cases": 3}
+SET graft2.pkl 3000 433 {"ab.cases": 3, "hard.cases": 8494, "n": 3000, "ua.cases": 2199, "vst.cases": 9329, "wsC.cases": 2348, "wsS.cases": 448}
+SET graft3.pkl 3000 464 {"ab.cases": 1, "hard.cases": 8161, "n": 3000, "ua.cases": 2399, "vst.cases": 8801, "wsC.cases": 2365, "wsS.cases": 355}
+SET graftQ1.pkl 3000 489 {"ab.cases": 219, "hard.cases": 11843, "n": 3000, "ua.cases": 189, "vst.cases": 6286, "wsC.cases": 2210, "wsS.cases": 82}
+SET graftH.pkl 3000 510 {"ab.cases": 116, "hard.cases": 2401, "n": 3000, "ua.cases": 1019, "vst.cases": 8671, "wsC.cases": 118}
+SET graftD.pkl 3000 535 {"ab.cases": 70, "hard.cases": 4671, "n": 3000, "ua.cases": 1317, "vst.cases": 6147, "wsC.cases": 1097, "wsS.cases": 163}
+SET graftF.pkl 3000 537 {"hard.cases": 7, "n": 3000, "ua.cases": 666, "vst.cases": 1126, "wsC.cases": 120}
+SET graftG.pkl 3000 540 {"hard.cases": 1054, "n": 3000, "ua.cases": 973, "vst.cases": 1104}
