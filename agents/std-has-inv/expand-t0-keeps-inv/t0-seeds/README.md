@@ -14,28 +14,35 @@ At a step of type `t = 0`, for every `n ≥ 2`, every valuation `σ` of `N = M[n
 - S2: if `r` is the bump child of `g` (rows 1 and 2 of `g` are nonzero), then `v_N(g) ◁ v_M(g)`,
 - S3: if `g` is the bump child of `p = P_0(g)` (rows 1 and 2 of `p` are nonzero), then `v_N(p) ◁ v_M(p)`.
 
-The hypothesis `hSeeds` of `translation_order_res30`, in exactly its form, is proved from the children:
-`hSeeds_of_S2_S3` (from the two fields S2 and S3) and `hSeeds_of_sums` (from the four residuals of the open children).
+The hypothesis `hSeeds` of `translation_order_res30`, in exactly its form, is proved by `hSeeds_of_R` from `HDropInputsV3` and the two open children: S1 is proved, and S2, S3 remain only in their exceptional cases.
 
-Lean: `T0SeedsN` (`V3T0Bad.lean`), `RClaimU` (`V3RelRU.lean`), `T0SeedS2`, `T0SeedS3`, `hSeeds_of_S2_S3` (`V3AT0Seeds.lean`), `hSeeds_of_sums` (`V3AT0S23.lean`)
+Lean: `T0SeedsN` (`V3T0Bad.lean`), `RClaimU` (`V3RelRU.lean`), `T0SeedS2`, `T0SeedS3`, `hSeeds_of_S2_S3` (`V3AT0Seeds.lean`), `hSeeds_of_sums` (`V3AT0S23.lean`), `hSeeds_of_sumsW` (`V3AT0S2W.lean`), `hSeeds_of_R`, `hSeeds_of_weak` (`V3AT0SeedMono.lean`)
 
 ## Tree
 
 - ✅ [s1-node](s1-node/README.md) — S1: `o(g)` drops as a node with `RClaimU` when `r` is a counted child of `g` (`t0_S1_step`)
-- 🚨 [s2-sum](s2-sum/README.md) — S2: the sum-level fact `ω^{G0} + ω^{G0′} ◁ ω^{G0+1}` at the bump child `r` (`T0S2Sum`)
-- 🚨 [s3-sum](s3-sum/README.md) — S3: the sum-level fact `omid + o_T(r) ◁ o_M(r)` when the drop at `r` is weak (`T0S3Sum`)
-- 🚨 [seed-abs](seed-abs/README.md) — the absorption `AbsAt` at the seed columns `g` (S2) and `p` (S3) (`T0SeedAbsG`, `T0SeedAbsP`)
+- 🚨 [s2-weak](s2-weak/README.md) — S2 when a child of `r` changes weakly in `M.take x`, or the drop-side absorption fails at `g` (`T0SeedS2R`)
+- 🚨 [s3-weak](s3-weak/README.md) — S3 when the drop at `r` is weak, or the drop-side absorption fails at `p` (`T0SeedS3R`)
+
+Depends on (not a child): [drop-keeps-inv](../../drop-keeps-inv/README.md) (the field `ws` of `HDropInputsV3`, used for S2)
 
 ## Points
 
-- Fields and the places that use them. S1 (full node: forms, standard form, `◁`, `RClaimU`): the engines `t0_otdG2` (`WfDrL4.lean`), `V3T0OTDAbsU.lean`, `V3T0OTDAbsU0.lean`. S1 (only `◁`), S2, S3: the engine `t0_dep_lhdU` through `t0_coreG2` and `V3T0CoreAbsU.lean`. The upper bounds of the lower-bound side: S1 in `hCntAtG0_of` (`V3LBT0Main.lean`), S2 in `hT0BaseB_of`, S3 in `hT0BaseP_of` (`V3LBT0B.lean`, only `<`).
-- The present form was measured field by field on all 86 sets by `tmp/codex/inv3v3_inputs_audit_20261101.py` (exact `◁`, `n = 2, 3`): S1 7,814,666 instances, S2 530,410, S3 348,832, 0 failures; `RClaimU` certified in every instance by a sufficient condition.
-- Classification for the proof (`probes/cls.py`, 8 sets, at most 6,000 matrices each, 14,258 steps, `n = 2, 3`, exact `◁`; log `probes/cls_cap6000.log`). `T` = `M.take x`.
-  - The drop at `r` is strong (`o_T(r) ◁ o_M(r)`) in 13,669 steps and weak in 589. In every weak step `o_T(r) = ψ_{w′}(0)` with `w′ < v(r)`; `r = x − 1` in 111 of them and `r ≠ x − 1` (a bump-type `r` above `x − 1`) in 478.
-  - S1: strong 21,858 instances, weak with `v(r) ≤ v(g)` 222, weak with `v(r) > v(g)` 956. The first copy root is not counted at `g` in `N` in 326 instances, all strong.
-  - S2: 2,240 instances, all with a strong drop at `r`. The old hypothesis `ω^{G0′} ⊴ ω^{G0}` of `t0_S2G` fails in 512 of them; the sum-level fact holds in all.
-  - S3: strong 1,396, weak 180; the sum-level fact holds in all.
-  - No window of `AbsAt` (a summand `q` of `v(P_1 i)` with `ω² ≤ q`, `W_N(i) ≤ q < W_M(i)`) occurs in this sample at any column.
-- The explicit forms computed for the lower bounds (`t0_og_forms`, `t0_base_B`, `t0_base_P`) assume `Good3` of `N`, which is an output of the step that takes `hSeeds` as input. They cannot be used here. The proofs use the context `T0NCtx` of an arbitrary valuation of `N`, built from the drop conclusion alone (`t0NCtx2`, `V3AT0S1.lean`).
-- The older lemmas `t0_S2G` (`V3T0G.lean`) and `t0_S3` (`V3T0S3.lean`) assume the strong absorption `AbsWN` at every column before `r` (false on a standard 39-column matrix, `V3T0AbsFalse.lean`) and the strong forms `ω^{G0′} ⊴ ω^{G0}`, `o_T(r) ◁ o_M(r)` (false in 512 and 180 instances of the sample above). The proofs here use `t0_S2GW`, `t0_S3W` (`V3T0BadS2.lean`, `V3T0BadS3.lean`), copied with the absorption only at the one column where it is used.
-- Graft tests (`probes/graft1.py`, `probes/graft2.py`): the two known matrices where `AbsWN` fails at `t = 0`, and the 32-column counterexample to `HUAC`, cut at every column and closed by a column `(a,0,0)`: no failure of S1, S2, S3 and no window at a seed column.
+- Notation here: `T = M.take x` with valuation `τ`; `W_M(i)`, `W_T(i)`, `W_N(i)` are the bump terms `bumpW` of the column `i` in `M`, `T`, `N`; `G0`, `G0′` are the sums of `o_M(k)`, `o_T(k)` over the children `k < x` of `r`; `omid = ψ_{v(r)}(Y0)` when `o_M(r) = ψ_{v(r)}(Y0 + 1)`.
+- Fields and the places that use them. S1 (full node): the engines `t0_otdG2` (`WfDrL4.lean`), `V3T0OTDAbsU.lean`, `V3T0OTDAbsU0.lean`. S1 (only `◁`), S2, S3: the engine `t0_dep_lhdU` through `t0_coreG2` and `V3T0CoreAbsU.lean`. The upper bounds of the lower-bound side: S1 in `hCntAtG0_of` (`V3LBT0Main.lean`), S2 in `hT0BaseB_of`, S3 in `hT0BaseP_of` (`V3LBT0B.lean`, only `<`).
+- The present form was measured field by field on all 86 sets by `tmp/codex/inv3v3_inputs_audit_20261101.py` (exact `◁`, `n = 2, 3`): S1 7,814,666 instances, S2 530,410, S3 348,832, 0 failures.
+- How S2 and S3 are proved outside the exceptional cases (`V3AT0S23.lean`, `V3AT0S2W.lean`, `V3AT0SeedMono.lean`):
+  - S2 follows from the sum-level fact `ω^{G0} + ω^{G0′} ◁ ω^{G0+1}` and the absorption `AbsAt M N g` (`t0_S2_sum2`, a copy of `t0_S2_of_sum` with the absorption at the one column `g` and with `PV2`). S3 follows from `omid + o_T(r) ◁ o_M(r)` and `AbsAt M N p` (`t0_S3_sum2`).
+  - The sum-level fact of S2 holds when no child of `r` changes weakly: the drop input `ws` gives the strong relation `BRelS G0′ (G0 + 1)` (`g_levelB2`), and `s2Sum_of_brel` turns it into the fact. The sum-level fact of S3 holds when the drop at `r` is strong (`lhd_sum_of_lhd`).
+  - `AbsAt M N i` at a seed column follows from the drop-side absorption `AbsDropAt` (the summands `q` of `v(P_1 i)` with `W_T(i) ≤ q < W_M(i)` satisfy `q ◁ W_M(i)`) and `W_T(i) ≤ W_N(i)`. At the seed columns `W_T(i) ≤ W_N(i)` is proved outright (`t0_mono_seedG`, `t0_mono_seedP`): the values under the bump children of a seed column do not pass through a column that depends on `x`.
+- The context of an arbitrary valuation of `N` is `T0NCtx`, built from the drop conclusion alone (`t0NCtx2`). The explicit forms computed for the lower bounds (`t0_og_forms`, `t0_base_B`, `t0_base_P`) assume `Good3` of `N`, an output of the step that takes `hSeeds`; they cannot be used here.
+- False form: the drop-side absorption at the seed column of S3 (`AbsDropAt M x ρ τ p` for every S3 configuration). It fails on the standard 38-column matrix `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,2,1)(11,1,0)(12,0,0)(13,1,1)(14,1,1)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,2,1)(14,0,0)` at `p = 33` (measured with exact `◁`, `resid.py`; S3 itself holds there, because the summand is below `W_N(p)`). For this reason the residuals keep `AbsAt M N` where the drop side fails.
+- False forms of the older lemmas: `t0_S2G` (`V3T0G.lean`) and `t0_S3` (`V3T0S3.lean`) assume the strong absorption `AbsWN` at every column before `r` (false on a standard 39-column matrix, `V3T0AbsFalse.lean`), `ω^{G0′} ⊴ ω^{G0}` (false in 1,562 of 126,796 S2 configurations of the measurement below) and `o_T(r) ◁ o_M(r)` (false in 914 of 78,671 S3 configurations).
+- Measurement of the pieces (`resid.py`, exact `◁`, all matrices of the 71 sets finished so far of the 79 sets below 100 MB, 4,724,292 matrices, 1,260,145 steps; log `resid_v2.log`, sum by `resid_sum.py`):
+  - S2: 126,796 configurations; the sum-level fact holds in all; a child of `r` changes weakly in 9,295, and then it is `x − 1` alone.
+  - S3: 78,671 configurations; the drop at `r` is weak in 914, always with `r = x − 1` and `o_T(r) = ψ_{w′}(0)`; the sum-level fact holds in all 914.
+  - Drop-side window (a summand in `[W_T, W_M)`) at the seed column: S2 181 configurations, all with `q ◁ W_M`; S3 29 configurations, 28 with `q ◁ W_M` and the one failure above.
+  - Window of `AbsAt` (a summand in `[W_N, W_M)`, `n = 2, 3`) at the seed column: S2 85 instances, S3 1 instance, all with `q ◁ W_M`. Smallest S2 example: `(0,0,0)(1,1,1)(2,1,1)(3,0,0)(1,1,1)(2,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,1)(5,0,0)`, `n = 2`, `g = 8`.
+- Classification of S1 (`cls.py`, 8 sets, at most 6,000 matrices each; log `cls_cap6000.log`): strong 21,858 instances, weak with `v(r) ≤ v(g)` 222, weak with `v(r) > v(g)` 956; the drop at `r` is weak in 589 of 14,258 steps, with `r = x − 1` in 111 and a bump-type `r` above `x − 1` in 478.
+- Graft tests (`graft1.py`, `graft2.py`): the two known matrices where `AbsWN` fails at `t = 0`, and the 32-column counterexample to `HUAC` (`V3HUACFalse.lean`), cut at every column and closed by a column `(a,0,0)`: no failure of S1, S2, S3.
+- The Lean files `V3AT0S1.lean`, `V3AT0S23.lean`, `V3AT0SeedMono.lean` are generated by `gen_s1.py`, `gen_s23.py`, `gen_mono.py` from line ranges of existing files (copies with `PV2`/`WCS2` and with the absorption at one column). If the source files change, check the ranges and generate again.

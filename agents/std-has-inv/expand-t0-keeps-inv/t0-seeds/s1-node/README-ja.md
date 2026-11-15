@@ -1,4 +1,4 @@
-[← Back](../README-ja.md) | [English](README.md) | [Japanese](README-ja.md)
+[← Back](../README.md) | [English](README.md) | [Japanese](README-ja.md)
 
 # s1-node
 
@@ -25,5 +25,5 @@ Lean: `t0_S1_step`, `t0_S1_core`, `t0NCtx2`, `weak_seed2`, `t0_S1AW_node2`, `s1_
   - 弱い葉で `v(r) > v(g)`: `t0_S1AW_nodeHi2`。数える中間の写しは何個でもよく、0 個でもよい
 - 旧い証明 `t0_S1N_cnt`（`V3T0BadNode.lean`）は落とす補題の結論を `PV` で受けていて、成分の条件は `WCS`（`g < Ω_1`）だった。今の結論は `PV2` で `WCS2`（`g ≤ ψ_{w′}(0)`）。補題を `WCS2` で写した。`g < Ω_1` を使っていた所で要るのは `X′ = B′ + ψ_{w′}(0)` に対する `g < X′` だけ。`w′` の成分 `g` は `ψ_{w′}(0)` より大きさが小さいので、`g ≤ ψ_{w′}(0)` から `g < ψ_{w′}(0) ≤ X′` が出る（`comp_lt_psi`）。
 - `N` の任意の付値の文脈（`T0NCtx`: 写しの上の値、`o_T(r) < o_M(r)`、`o_T(r) ≤ omid`）は `T0DropF2` から `t0NCtx2` で作る（`V3T0BadSeed.lean` の `t0NCtx_of` の写し）。`N` の `Good3` は使わない。
-- ファイルは `../gen/gen_s1.py` が `V3T0ArgB.lean`・`V3T0BadNode.lean`・`V3T0BadSeed.lean` の行範囲から生成する。これらのファイルが変わったら、範囲を確かめて生成し直す。
-- 測定した類は親を見よ（`../probes/cls_cap6000.log`）: 強い 21,858 件、弱くて `v(r) ≤ v(g)` 222 件、弱くて `v(r) > v(g)` 956 件。
+- ファイルは `../gen_s1.py` が `V3T0ArgB.lean`・`V3T0BadNode.lean`・`V3T0BadSeed.lean` の行範囲から生成する。これらのファイルが変わったら、範囲を確かめて生成し直す。
+- 測定した類は親を見よ（`../cls_cap6000.log`）: 強い 21,858 件、弱くて `v(r) ≤ v(g)` 222 件、弱くて `v(r) > v(g)` 956 件。

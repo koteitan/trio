@@ -12,7 +12,7 @@
 - `t0NCtx2`: `N = M[n]` の任意の評価 `σ` の文脈 `T0NCtx`（V3T0BadSeed）を `T0DropF2` から（`t0NCtx_of` の写し）。
 - `t0_S1_core`: `Inv3C`・`T0DropF2` から S1（`t0_S1N_cnt` の写し、数える最初の写しの根は `counted_first0G`）。
 
-生成: agents/std-has-inv/expand-t0-keeps-inv/t0-seeds/gen/gen_s1.py
+生成: agents/std-has-inv/expand-t0-keeps-inv/t0-seeds/gen_s1.py
 -/
 import Ytosk.V3T0CarrierV3
 import Ytosk.V3T0BadS2

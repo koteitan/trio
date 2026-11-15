@@ -11,7 +11,7 @@ For every bump-type column i < r (rows 1 and 2 nonzero), W_M = bumpW M i, W_T = 
 Positions: 'S2 seed' (i = g, r its bump child), 'S3 seed' (i = p, g its bump child), 'other'.
 usage: CAP=3000 nice -n 15 python3 absorb.py NPROC OUT.log set1.pkl ..."""
 import sys
-sys.path.insert(0, '/home/koteitan/proofs/trio/agents/std-has-inv/expand-t0-keeps-inv/t0-seeds/probes')
+sys.path.insert(0, '/home/koteitan/proofs/trio/agents/std-has-inv/expand-t0-keeps-inv/t0-seeds')
 from common import *
 from pv2 import load
 from lhd_exact import comps as comps_x, indices

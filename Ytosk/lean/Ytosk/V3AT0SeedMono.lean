@@ -1,5 +1,5 @@
 /-
-**The bump term of the seed columns grows from `M.take x` to `M[n]`（2026-11-15、agents/…/t0-seeds/seed-abs）。**
+**The bump term of the seed columns grows from `M.take x` to `M[n]`（2026-11-15、agents/…/t0-seeds）。**
 
 `T = M.take x = N.take x`（`N = M[n]`）。種の列 `g`（S2: `r` が `g` の bump の子）・`p`（S3: `g` が `p` の bump の子）では、
 bump の子の下の列の値が `T` から `N` で減らないことが具体的に分かる（依存する列を通らない）:
@@ -15,7 +15,7 @@ bump の子の下の列の値が `T` から `N` で減らないことが具体�
 - `hSeeds_of_R`: `HDropInputsV3` と `T0SeedS2R`・`T0SeedS3R` から `hSeeds`。
 - `hSeeds_of_weak`: `HDropInputsV3` と `T0S2SumW`・`T0SeedAbsGW`・`T0S3Sum`・`T0SeedAbsPW` から `hSeeds`。
 
-生成: agents/std-has-inv/expand-t0-keeps-inv/t0-seeds/gen/gen_mono.py
+生成: agents/std-has-inv/expand-t0-keeps-inv/t0-seeds/gen_mono.py
 -/
 import Ytosk.V3AT0Abs
 import Ytosk.V3AT0S2W

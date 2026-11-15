@@ -3,7 +3,7 @@ matrix from the sum-level facts and the absorption AbsAt at the seed column only
 Copies of V3T0BadS3.t0_S3W / t0_S3_of_sum and V3T0BadS2.t0_S2GW / t0_S2_of_sum with
   AbsWN (all columns before r)  ->  AbsAt at the one column that is used,
   T0DropF (PV)                  ->  T0DropF2 (PV2).
-usage: python3 gen_s23.py > ../draft_V3AT0S23.lean"""
+usage: python3 gen_s23.py > draft_V3AT0S23.lean"""
 D = '/home/koteitan/proofs/trio/Ytosk/lean/Ytosk/'
 def lines(f, a, b):
     L = open(D + f).read().split('\n')
@@ -25,7 +25,7 @@ out.append('''/-
   - `T0SeedAbsG`・`T0SeedAbsP`: 種の列 `g`（S2）・`p`（S3）での `AbsAt M M[n]`。
 - `t0SeedS3_of`・`t0SeedS2_of`・`hSeeds_of_sums`: 残りから `T0SeedS3`・`T0SeedS2`・`hSeeds`。
 
-生成: agents/std-has-inv/expand-t0-keeps-inv/t0-seeds/gen/gen_s23.py
+生成: agents/std-has-inv/expand-t0-keeps-inv/t0-seeds/gen_s23.py
 -/
 import Ytosk.V3AT0Seeds
 import Ytosk.V3T0AbsUpg

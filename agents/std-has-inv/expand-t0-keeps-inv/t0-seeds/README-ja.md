@@ -4,7 +4,7 @@
 
 `g = P_0(r)` のまわりの値は `M[n]` で `◁` の意味で下がる（`T0SeedsN`）
 
-状態: 🟡 還元済み（未証明の補題から Lean で証明済み）
+状態: 🟡 帰着済み（まだ未証明の補題から Lean で証明済み）
 
 ## 補題
 
@@ -14,28 +14,35 @@
 - S2: `r` が `g` の bump の子（`g` の行 1・2 が 0 でない）なら、`v_N(g) ◁ v_M(g)`
 - S3: `g` が `p = P_0(g)` の bump の子（`p` の行 1・2 が 0 でない）なら、`v_N(p) ◁ v_M(p)`
 
-`translation_order_res30` の仮定 `hSeeds` は、その型のまま、子から証明してある:
-`hSeeds_of_S2_S3`（2 つの欄 S2・S3 から）と `hSeeds_of_sums`（未証明の子の 4 つの残りから）。
+`translation_order_res30` の仮定 `hSeeds` は、その型のまま、`hSeeds_of_R` で `HDropInputsV3` と未証明の 2 つの子から証明してある。S1 は証明済みで、S2・S3 は例外の場合だけが残る。
 
-Lean: `T0SeedsN` (`V3T0Bad.lean`), `RClaimU` (`V3RelRU.lean`), `T0SeedS2`, `T0SeedS3`, `hSeeds_of_S2_S3` (`V3AT0Seeds.lean`), `hSeeds_of_sums` (`V3AT0S23.lean`)
+Lean: `T0SeedsN` (`V3T0Bad.lean`), `RClaimU` (`V3RelRU.lean`), `T0SeedS2`, `T0SeedS3`, `hSeeds_of_S2_S3` (`V3AT0Seeds.lean`), `hSeeds_of_sums` (`V3AT0S23.lean`), `hSeeds_of_sumsW` (`V3AT0S2W.lean`), `hSeeds_of_R`, `hSeeds_of_weak` (`V3AT0SeedMono.lean`)
 
 ## ツリー
 
 - ✅ [s1-node](s1-node/README-ja.md) — S1: `r` が `g` の数える子のとき、`o(g)` は節として `RClaimU` つきで下がる（`t0_S1_step`）
-- 🚨 [s2-sum](s2-sum/README-ja.md) — S2: bump の子 `r` での和の段の事実 `ω^{G0} + ω^{G0′} ◁ ω^{G0+1}`（`T0S2Sum`）
-- 🚨 [s3-sum](s3-sum/README-ja.md) — S3: `r` での落としが弱いときの和の段の事実 `omid + o_T(r) ◁ o_M(r)`（`T0S3Sum`）
-- 🚨 [seed-abs](seed-abs/README-ja.md) — 種の列 `g`（S2）・`p`（S3）での吸収 `AbsAt`（`T0SeedAbsG`・`T0SeedAbsP`）
+- 🚨 [s2-weak](s2-weak/README-ja.md) — `r` の子が `M.take x` で弱く変わるとき、または `g` で落とす側の吸収が破れるときの S2（`T0SeedS2R`）
+- 🚨 [s3-weak](s3-weak/README-ja.md) — `r` での落としが弱いとき、または `p` で落とす側の吸収が破れるときの S3（`T0SeedS3R`）
+
+依存（子ではない）: [drop-keeps-inv](../../drop-keeps-inv/README-ja.md)（`HDropInputsV3` の欄 `ws`。S2 で使う）
 
 ## ポイント
 
-- 欄と、それを使う場所。S1（節の全体: 形・標準形・`◁`・`RClaimU`）: エンジン `t0_otdG2`（`WfDrL4.lean`）、`V3T0OTDAbsU.lean`、`V3T0OTDAbsU0.lean`。S1（`◁` だけ）・S2・S3: エンジン `t0_dep_lhdU`（`t0_coreG2` と `V3T0CoreAbsU.lean` 経由）。下界の側の上界: S1 は `hCntAtG0_of`（`V3LBT0Main.lean`）、S2 は `hT0BaseB_of`、S3 は `hT0BaseP_of`（`V3LBT0B.lean`、`<` だけ）。
-- 今の形は `tmp/codex/inv3v3_inputs_audit_20261101.py` が 86 集合すべてで欄ごとに測定している（厳密な `◁`、`n = 2, 3`）: S1 7,814,666 件、S2 530,410 件、S3 348,832 件、失敗 0。`RClaimU` は全件で十分条件により確認。
-- 証明のための分類（`probes/cls.py`、8 集合、各 6,000 行列まで、14,258 歩、`n = 2, 3`、厳密な `◁`。ログ `probes/cls_cap6000.log`）。`T` = `M.take x`。
-  - `r` での落としは 13,669 歩で強く（`o_T(r) ◁ o_M(r)`）、589 歩で弱い。弱い歩ではいつも `o_T(r) = ψ_{w′}(0)`、`w′ < v(r)`。そのうち `r = x − 1` が 111、`r ≠ x − 1`（`x − 1` より上の bump 型の `r`）が 478。
-  - S1: 強い 21,858 件、弱くて `v(r) ≤ v(g)` 222 件、弱くて `v(r) > v(g)` 956 件。最初の写しの根が `N` で `g` の数える子でないのは 326 件で、すべて強い場合。
-  - S2: 2,240 件、すべて `r` での落としが強い。`t0_S2G` の旧い仮定 `ω^{G0′} ⊴ ω^{G0}` はそのうち 512 件で偽。和の段の事実は全件で成り立つ。
-  - S3: 強い 1,396 件、弱い 180 件。和の段の事実は全件で成り立つ。
-  - この標本では、`AbsAt` の窓（`v(P_1 i)` の加数 `q` で `ω² ≤ q`、`W_N(i) ≤ q < W_M(i)`）はどの列にも現れない。
-- 下界のために計算した具体的な形（`t0_og_forms`・`t0_base_B`・`t0_base_P`）は `N` の `Good3` を仮定している。それは `hSeeds` を入力にとる歩の出力なので、ここでは使えない。証明では、落とす補題の結論だけから作った `N` の任意の付値の文脈 `T0NCtx`（`t0NCtx2`、`V3AT0S1.lean`）を使う。
-- 旧い補題 `t0_S2G`（`V3T0G.lean`）・`t0_S3`（`V3T0S3.lean`）は、`r` より前のすべての列での強い吸収 `AbsWN`（39 列の標準形で偽、`V3T0AbsFalse.lean`）と、強い形 `ω^{G0′} ⊴ ω^{G0}`・`o_T(r) ◁ o_M(r)`（上の標本の 512 件・180 件で偽）を仮定している。ここの証明は `t0_S2GW`・`t0_S3W`（`V3T0BadS2.lean`・`V3T0BadS3.lean`）を、吸収を実際に使う 1 列だけにして写したものを使う。
-- 接ぎ木の試験（`probes/graft1.py`・`probes/graft2.py`）: `t = 0` で `AbsWN` が偽になる既知の 2 つの行列と、`HUAC` の 32 列の反例を、各列で切って列 `(a,0,0)` で閉じた行列。S1・S2・S3 の失敗はなく、種の列に窓もない。
+- ここでの記法: `T = M.take x`、その付値を `τ`。`W_M(i)`・`W_T(i)`・`W_N(i)` は列 `i` の bump の項 `bumpW`（`M`・`T`・`N` での値）。`G0`・`G0′` は `r` の子 `k < x` についての `o_M(k)`・`o_T(k)` の和。`o_M(r) = ψ_{v(r)}(Y0 + 1)` のとき `omid = ψ_{v(r)}(Y0)`。
+- 欄と、それを使う場所。S1（節の全体）: エンジン `t0_otdG2`（`WfDrL4.lean`）、`V3T0OTDAbsU.lean`、`V3T0OTDAbsU0.lean`。S1（`◁` だけ）・S2・S3: エンジン `t0_dep_lhdU`（`t0_coreG2` と `V3T0CoreAbsU.lean` 経由）。下界の側の上界: S1 は `hCntAtG0_of`（`V3LBT0Main.lean`）、S2 は `hT0BaseB_of`、S3 は `hT0BaseP_of`（`V3LBT0B.lean`、`<` だけ）。
+- 今の形は `tmp/codex/inv3v3_inputs_audit_20261101.py` が 86 集合すべてで欄ごとに測定している（厳密な `◁`、`n = 2, 3`）: S1 7,814,666 件、S2 530,410 件、S3 348,832 件、失敗 0。
+- 例外の場合の外で S2・S3 を証明する方法（`V3AT0S23.lean`・`V3AT0S2W.lean`・`V3AT0SeedMono.lean`）:
+  - S2 は、和の段の事実 `ω^{G0} + ω^{G0′} ◁ ω^{G0+1}` と吸収 `AbsAt M N g` から出る（`t0_S2_sum2`。`t0_S2_of_sum` を、吸収を列 `g` の 1 列だけにして `PV2` で写したもの）。S3 は `omid + o_T(r) ◁ o_M(r)` と `AbsAt M N p` から出る（`t0_S3_sum2`）。
+  - S2 の和の段の事実は、`r` の子が弱く変わらなければ成り立つ: 落とす補題の入力 `ws` が強い関係 `BRelS G0′ (G0 + 1)` を与え（`g_levelB2`）、`s2Sum_of_brel` がそれを和の段の事実にする。S3 の和の段の事実は、`r` での落としが強ければ成り立つ（`lhd_sum_of_lhd`）。
+  - 種の列での `AbsAt M N i` は、落とす側の吸収 `AbsDropAt`（`v(P_1 i)` の加数 `q` で `W_T(i) ≤ q < W_M(i)` のものが `q ◁ W_M(i)`）と `W_T(i) ≤ W_N(i)` から出る。種の列では `W_T(i) ≤ W_N(i)` をそのまま証明してある（`t0_mono_seedG`・`t0_mono_seedP`）: 種の列の bump の子の下の値は、`x` に依存する列を通らない。
+- `N` の任意の付値の文脈は `T0NCtx` で、落とす補題の結論だけから作る（`t0NCtx2`）。下界のために計算した具体的な形（`t0_og_forms`・`t0_base_B`・`t0_base_P`）は `N` の `Good3` を仮定していて、それは `hSeeds` を入力にとる歩の出力なので、ここでは使えない。
+- 偽の形: S3 の種の列での落とす側の吸収（すべての S3 の配置で `AbsDropAt M x ρ τ p`）。標準形の 38 列の行列 `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,2,1)(11,1,0)(12,0,0)(13,1,1)(14,1,1)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,2,1)(14,0,0)` の `p = 33` で破れる（厳密な `◁` で測定、`resid.py`。そこでも S3 そのものは成り立つ。その加数は `W_N(p)` より小さいから）。このため残りでは、落とす側が破れる所に `AbsAt M N` を残してある。
+- 旧い補題の偽の形: `t0_S2G`（`V3T0G.lean`）・`t0_S3`（`V3T0S3.lean`）は、`r` より前のすべての列での強い吸収 `AbsWN`（39 列の標準形で偽、`V3T0AbsFalse.lean`）、`ω^{G0′} ⊴ ω^{G0}`（下の測定の S2 の配置 126,796 件のうち 1,562 件で偽）、`o_T(r) ◁ o_M(r)`（S3 の配置 78,671 件のうち 914 件で偽）を仮定している。
+- 部品の測定（`resid.py`、厳密な `◁`、100 MB 未満の 79 集合のうち終わった 71 集合の全行列、4,724,292 行列、1,260,145 歩。ログ `resid_v2.log`、合計は `resid_sum.py`）:
+  - S2: 126,796 配置。和の段の事実は全件で成り立つ。`r` の子が弱く変わるのは 9,295 件で、そのときその子は `x − 1` だけ。
+  - S3: 78,671 配置。`r` での落としが弱いのは 914 件で、いつも `r = x − 1`、`o_T(r) = ψ_{w′}(0)`。和の段の事実は 914 件すべてで成り立つ。
+  - 種の列での落とす側の窓（`[W_T, W_M)` の加数）: S2 は 181 配置で、すべて `q ◁ W_M`。S3 は 29 配置で、28 件が `q ◁ W_M`、1 件が上の反例。
+  - 種の列での `AbsAt` の窓（`[W_N, W_M)` の加数、`n = 2, 3`）: S2 は 85 件、S3 は 1 件、すべて `q ◁ W_M`。S2 の最小の例: `(0,0,0)(1,1,1)(2,1,1)(3,0,0)(1,1,1)(2,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,1)(5,0,0)`、`n = 2`、`g = 8`。
+- S1 の分類（`cls.py`、8 集合、各 6,000 行列まで。ログ `cls_cap6000.log`）: 強い 21,858 件、弱くて `v(r) ≤ v(g)` 222 件、弱くて `v(r) > v(g)` 956 件。`r` での落としが弱いのは 14,258 歩のうち 589 歩で、`r = x − 1` が 111、`x − 1` より上の bump 型の `r` が 478。
+- 接ぎ木の試験（`graft1.py`・`graft2.py`）: `t = 0` で `AbsWN` が偽になる既知の 2 つの行列と、`HUAC` の 32 列の反例（`V3HUACFalse.lean`）を、各列で切って列 `(a,0,0)` で閉じた行列。S1・S2・S3 の失敗はない。
+- Lean のファイル `V3AT0S1.lean`・`V3AT0S23.lean`・`V3AT0SeedMono.lean` は `gen_s1.py`・`gen_s23.py`・`gen_mono.py` が既存のファイルの行範囲から生成する（`PV2`/`WCS2` にした写しと、吸収を 1 列にした写し）。元のファイルが変わったら、範囲を確かめて生成し直す。

@@ -1,7 +1,7 @@
 """Generate Ytosk/lean/Ytosk/V3AT0SeedMono.lean (2026-11-15, agent T0): the bump term of the seed columns grows from
 M.take x to M[n] (explicitly, no open lemma), so the absorption at the seed columns follows from the drop side.
 The prefixes of the two structural proofs are copied from V3T0BadS2.t0_S2_of_sum and V3T0BadS3.t0_S3_of_sum.
-usage: python3 gen_mono.py > ../seed-abs/draft_V3AT0SeedMono.lean"""
+usage: python3 gen_mono.py > draft_V3AT0SeedMono.lean"""
 D = '/home/koteitan/proofs/trio/Ytosk/lean/Ytosk/'
 HERE = '/home/koteitan/proofs/trio/agents/std-has-inv/expand-t0-keeps-inv/t0-seeds/'
 def lines(f, a, b):
@@ -10,12 +10,12 @@ def lines(f, a, b):
 def rep(t, a, b, cnt=1):
     assert t.count(a) == cnt, (a, t.count(a))
     return t.replace(a, b)
-pre = open(HERE + 'seed-abs/draft_pre.lean').read()
+pre = open(HERE + 'draft_pre.lean').read()
 i0 = pre.index('/-- A sorted list splits at a bound. -/'); i1 = pre.index('end Ytosk.AT0')
 general = pre[i0:i1]
 out = []
 out.append('''/-
-**The bump term of the seed columns grows from `M.take x` to `M[n]`（2026-11-15、agents/…/t0-seeds/seed-abs）。**
+**The bump term of the seed columns grows from `M.take x` to `M[n]`（2026-11-15、agents/…/t0-seeds）。**
 
 `T = M.take x = N.take x`（`N = M[n]`）。種の列 `g`（S2: `r` が `g` の bump の子）・`p`（S3: `g` が `p` の bump の子）では、
 bump の子の下の列の値が `T` から `N` で減らないことが具体的に分かる（依存する列を通らない）:
@@ -31,7 +31,7 @@ bump の子の下の列の値が `T` から `N` で減らないことが具体�
 - `hSeeds_of_R`: `HDropInputsV3` と `T0SeedS2R`・`T0SeedS3R` から `hSeeds`。
 - `hSeeds_of_weak`: `HDropInputsV3` と `T0S2SumW`・`T0SeedAbsGW`・`T0S3Sum`・`T0SeedAbsPW` から `hSeeds`。
 
-生成: agents/std-has-inv/expand-t0-keeps-inv/t0-seeds/gen/gen_mono.py
+生成: agents/std-has-inv/expand-t0-keeps-inv/t0-seeds/gen_mono.py
 -/
 import Ytosk.V3AT0Abs
 import Ytosk.V3AT0S2W

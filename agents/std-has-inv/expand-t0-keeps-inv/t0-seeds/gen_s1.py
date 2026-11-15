@@ -2,7 +2,7 @@
 from the drop conclusion with PV2 / WCS2.  Copies of existing lemmas with WCS replaced by WCS2:
   V3T0ArgB.weak_seed, V3T0ArgB.t0_S1AW_node, V3T0BadNode.s1_core_weakG, V3T0BadNode.weak_seed_hiG,
   V3T0BadNode.t0_S1AW_nodeHi, V3T0BadSeed.t0NCtx_of, V3T0BadNode.t0_S1N_cnt.
-usage: python3 gen_s1.py > ../draft_V3AT0S1.lean"""
+usage: python3 gen_s1.py > draft_V3AT0S1.lean"""
 import re
 D = '/home/koteitan/proofs/trio/Ytosk/lean/Ytosk/'
 def lines(f, a, b):
@@ -23,7 +23,7 @@ out.append('''/-
 - `t0NCtx2`: `N = M[n]` の任意の評価 `σ` の文脈 `T0NCtx`（V3T0BadSeed）を `T0DropF2` から（`t0NCtx_of` の写し）。
 - `t0_S1_core`: `Inv3C`・`T0DropF2` から S1（`t0_S1N_cnt` の写し、数える最初の写しの根は `counted_first0G`）。
 
-生成: agents/std-has-inv/expand-t0-keeps-inv/t0-seeds/gen/gen_s1.py
+生成: agents/std-has-inv/expand-t0-keeps-inv/t0-seeds/gen_s1.py
 -/
 import Ytosk.V3T0CarrierV3
 import Ytosk.V3T0BadS2
