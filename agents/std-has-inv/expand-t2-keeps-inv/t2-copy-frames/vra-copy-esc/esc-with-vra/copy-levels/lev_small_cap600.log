@@ -1,0 +1,29 @@
+FINAL
+3216 C pairs (M, n)
+2 C rN_in_P.fail
+1164 C rootN P-level of r
+3216 C rootN V
+2 C rootN other <V
+3216 C rootN other >V
+15272 qn pairs (M, n)
+2183 qn rN_in_P.fail
+12127 qn rootN P-level of r
+15272 qn rootN V
+2787 qn rootN other <V
+15272 qn rootN other >V
+40936 qr pairs (M, n)
+2586 qr rN_in_P.fail
+9270 qr rootN P-level of r
+20468 qr rootN V
+6002 sv pairs (M, n)
+1330 sv rootN P-level of r
+6002 sv rootN V
+EX C rootN other <V {"matrix": [[0, 0, 0], [1, 1, 1], [2, 1, 1], [3, 1, 0], [1, 1, 1], [2, 1, 1], [3, 1, 0], [1, 1, 1], [2, 1, 0], [3, 2, 1], [4, 2, 1], [5, 2, 0], [3, 2, 1], [4, 2, 1], [5, 1, 0], [4, 2, 1]], "n": 2, "u": "0", "V": "p(1)", "V2": "p_{p(1)}(0)", "vq": "p_{p(1)}(0)"}
+EX C rootN other >V {"matrix": [[0, 0, 0], [1, 1, 1], [2, 1, 1], [2, 1, 0], [1, 1, 1], [2, 1, 1]], "n": 2, "u": "p(1)", "V": "0", "V2": "p(1)", "vq": "p(1)"}
+EX qn rootN other <V {"matrix": [[0, 0, 0], [1, 1, 1], [2, 1, 1], [3, 1, 0], [1, 1, 1], [2, 1, 0], [3, 2, 1], [4, 2, 1], [5, 1, 0], [4, 2, 1]], "n": 2, "u": "0", "V": "p(1)", "V2": "p_{p(1)}(0)", "vq": "p_{p(1)}(0)"}
+EX qn rootN other >V {"matrix": [[0, 0, 0], [1, 1, 1], [2, 1, 1], [2, 1, 1]], "n": 2, "u": "p(1+1)", "V": "0", "V2": "p(1+1)", "vq": "p(1+1)"}
+EX rN_in_P {"matrix": [[0, 0, 0], [1, 1, 1], [2, 1, 0], [3, 2, 1]], "n": 2, "N": ["0", "p(1)"], "P": []}
+
+real	3m17.745s
+user	6m19.402s
+sys	0m0.823s
