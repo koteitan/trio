@@ -10,13 +10,13 @@ Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 At a step of type `t = 1` with `P_0(x) ≠ r`, and for `br` with `o_M(r) = ψ_{v(r)}(br)`, the bundle `QnInputsV3 M ρ rk r L d0 br` holds: the seven inputs `inn`, `vlt`, `before`, `kids`, `window`, `rest`, `step` of the `q ≠ r` engine.
 
-`hQN_of_res2` proves it from the frame lemma `HFrameV3` and the narrower bundle `HQNRes2V3` (six fields: `wit`, `vlt`, `kids`, `window`, `rest`, `carry`, where `carry` is asked only if there is a bad call at the seed level). The children of this directory are the fields of `HQNRes2V3`. On a matrix without bad calls at the seed level only `wit` is left.
+`hQN_of_res4` proves it from the frame lemma `HFrameV3` and the narrower bundle `HQNRes4V3` (six fields: `wita`, `vlt`, `kids`, `window`, `rest`, `carry`, where `carry` is asked only if there is a bad call at the seed level). The children of this directory are the fields of `HQNRes4V3`. On a matrix without bad calls at the seed level only `wita` is left.
 
-Lean: `HQNInputsV3`, `QnInputsV3` (`V3T1V3.lean`); `hQN_of_res`, `HQNResV3`, `QnResV3`, `QnWit`, `StepT1Carry`, `bad_before`, `climb`, `tpLoSXIn_of_wit`, `stepT1B_of_carry` (`V3AT1QnInn.lean`); `hQN_of_res2`, `HQNRes2V3`, `QnRes2V3`, `qn_setup`, `qn_chain_o_r`, `bad_seed`, `qn_glue`, `qn_chain_fm`, `carry_clean` (`V3AT1QnCarry.lean`); namespace `Ytosk.AT1`
+Lean: `HQNInputsV3`, `QnInputsV3` (`V3T1V3.lean`); `hQN_of_res`, `HQNResV3`, `QnWit`, `StepT1Carry`, `bad_before`, `climb`, `tpLoSXIn_of_wit`, `stepT1B_of_carry` (`V3AT1QnInn.lean`); `hQN_of_res2`, `HQNRes2V3`, `qn_setup`, `qn_chain_o_r`, `bad_seed`, `qn_glue`, `qn_chain_fm`, `carry_clean` (`V3AT1QnCarry.lean`); `hQN_of_res4`, `HQNRes4V3`, `QnRes4V3`, `QnWitA`, `QnWitV`, `cand_e2`, `cand_before`, `qnWit_of_V`, `qnWitV_of_A` (`V3AT1QnWit.lean`); namespace `Ytosk.AT1`
 
 ## Tree
 
-- 🚨 [qn-bad-calls](qn-bad-calls/README.md) — the facts at a bad call: the witness of a failing comparison is a bad call, `V < A`, the bump grandchildren in `D` are at or after `r`, the window summands are `◁ A` (`wit`, `vlt`, `kids`, `window`)
+- 🚨 [qn-bad-calls](qn-bad-calls/README.md) — the facts at a bad call and at a witness of a failing comparison: `V < A`, the bump grandchildren in `D` are at or after `r`, the window summands are `◁ A` (`wita`, `vlt`, `kids`, `window`)
 - 🚨 [qn-closure-frames](qn-closure-frames/README.md) — the three conditions at the frames of the closure of the bad calls in `M[n]` (`rest`, `ResT1Bv`)
 - 🚨 [qn-carry](qn-carry/README.md) — with a bad call at the seed level: the 8 carried fields and the order of the roots at `M[n]` (`carry`, `StepT1Carry`)
 
@@ -50,8 +50,13 @@ Depends on (not a child): [frame-holds](../../frame-holds/README.md)
   - `qn_chain_fm`: `FrameMapT1` for every valuation of `M[n]` (a third engine run; base `frameMapT1_takeG3`, whose two hypotheses are vacuous for `q ≠ r`).
   - `carry_clean`: on the glue the old producers apply (`expStep_frameClosed_t1S`, `expStep_frameOT_t1`, `expStep_bumpDec_t1`, `expStep_rootP_t1`, `G.expStep_ph3c_t1S`, `G.expStep_fc3_t1S`, `expStep_frameMapT1` with `vsmallRAll_of_mapT1`, `expStep_vsmallFS`), and the 9 conjuncts pass to the valuation by congruence. The residual `VSFRes` of `expStep_vsmallFS` is `vsf_frameS` with `PassRootRes`, which is a theorem at a standard matrix (`passRootRes_of_S1`, `s1Std`). No residual is left in this case.
   - `hQN_of_res2`: `HFrameV3 → HQNRes2V3 → HQNInputsV3`.
+- Proved in `V3AT1QnWit.lean` (green, same axioms): the witness residual `QnWit` in a local form.
+  - `cand_e2`: a candidate is a bump column (row 2 nonzero); otherwise it upgrades to `i + 1`, is a leaf, and its bump term is `ω`, while `cof br = Ω_{μ+1}`. `cand_before`: a candidate lies before `r` (the proof of `bad_before` uses neither the window nor the bad shape).
+  - `qnWit_of_V`: `QnWit` from `QnWitV` ("at a witness, `V_i < A`"), by `WfQnA19.witness_bad`.
+  - `qnWitV_of_A`: `QnWitV` holds when `c = P_0(i)`: the subscript `s` of `o(c)` is then `V_i`, and `s < a = A` because the argument of `o(c)` has no part below `Ω_{s+1}` and ends with `Ω_a` (`last_ge_of_lo_z`). The residual `QnWitA` is `QnWitV` at the proper ancestors `c` of `P_0(i)`.
+  - `hQN_of_res4`: `HFrameV3 → HQNRes4V3 → HQNInputsV3`.
 - Measured before this run, all 86 sets (83 non-empty, 19,687,193 matrices, 4,384,740 sources with `q ≠ r`, `n = 2, 3`; `tmp/codex/inv3v3_frame_qn_full_20261101.jsonl`, probe `tmp/codex/inv3v3_frame_qn_audit_20261101.py`), 0 failures in every field: `before`, `kids`, `vlt`, `window` 173,021 bad calls each; `inn` 346,042 witness pairs; `rest` 304,711 instances of the first condition, 676,252 of the second, 0 of the third (its antecedent never holds); `step` each of the 23 fields of `Inv3V3` at `M[n]` (for example `vs` 304,387,097, `vra` 227,180,790, `rootP` 8,769,480).
-- Bad calls occur only in the three grafted sets `graftQ1`, `graftQ2`, `graftQ3` (397 + 18,496 + 154,128 = 173,021 instances). In the other 80 non-empty sets there is no bad call and no witness pair: there the fields `vlt`, `before`, `kids`, `window`, `rest` are vacuous, `step` is proved (`carry_clean`), and `inn` says that no witness pair exists (the residual `wit`).
+- Bad calls occur only in the three grafted sets `graftQ1`, `graftQ2`, `graftQ3` (397 + 18,496 + 154,128 = 173,021 instances). In the other 80 non-empty sets there is no bad call and no witness pair: there the fields `vlt`, `before`, `kids`, `window`, `rest` are vacuous, `step` is proved (`carry_clean`), and `inn` says that no witness pair exists (the residual `wita`).
 - Measured in this run (`probe_bad.py`, `probe_cand.py`, `probe_wit.py`; logs `*_cap6000.log`: the first 6,000 matrices of each of the 79 sets below 100 MB, 352,927 matrices, 119,521 sources):
   - A candidate is a column `i < x` with `v(i) ∈ D`, the bad shape and `W_i = A` (no window condition). 10,133 candidates, in 42 of the sets. At every candidate: row 2 of `i` is nonzero; `r = i + 2`; `i + 1` is the bump child of `i`; `r` is the only bump grandchild of `i` in `D`.
   - 5,620 bad calls (all in `graftQ1`, `graftQ2`). At every bad call: it is the only bad call of the matrix; `V_i` is a single summand; the window contains exactly this summand; `V_i < A`; `V_i ◁ A`.

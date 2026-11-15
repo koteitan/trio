@@ -2,6 +2,9 @@
 ancestor k: o(k)=o(r) nocand 30542
 ancestors of r in D 557351
 o(p)=o(r) counted nocand 30542
+o(p)=o(r): P1(p)=P0(p), e2(p)=1 30542
+o(p)=o(r): r upgrades to p 30542
+o(p)=o(r): v(r) != 0 30542
 p exists counted cand 10133
 p exists counted nocand 67387
 qn.sources 119521
@@ -11,6 +14,9 @@ v(p)=v(r) counted, r later counted child of p 1615
 === smallest examples
 ancestor k: o(k)=o(r) nocand (5, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(4,2,0)', '(1, 2, 4)')
 o(p)=o(r) counted nocand (5, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(4,2,0)', '(1, 2, 4)')
+o(p)=o(r): P1(p)=P0(p), e2(p)=1 (5, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(4,2,0)', '(1, 2, 4)')
+o(p)=o(r): r upgrades to p (5, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(4,2,0)', '(1, 2, 4)')
+o(p)=o(r): v(r) != 0 (5, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(4,2,0)', '(1, 2, 4)')
 v(p)=v(r) counted nocand (5, '(0,0,0)(1,1,1)(1,0,0)(2,1,0)(3,1,0)', '(0, 2, 4)')
 v(p)=v(r) counted, r first counted child of p (5, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(4,2,0)', '(1, 2, 4)')
 v(p)=v(r) counted, r later counted child of p (5, '(0,0,0)(1,1,1)(1,0,0)(2,1,0)(3,1,0)', '(0, 2, 4)')

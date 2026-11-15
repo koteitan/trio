@@ -3,6 +3,7 @@ For every source (standard M below SRO, last column x of type t = 1, P_0(x) != r
   'o(p)=o(r)'           : o(p) == o(r)
   'v(p)=v(r)'           : v(p) == v(r)
   split by: r counted at p or not; a candidate exists or not.
+  When o(p) = o(r): does r upgrade to p; is v(r) = 0; is P_1(p) = P_0(p), and row 2 of p.
 Also, for every proper row-0 ancestor k of r with o(k) in D: o(k) == o(r)?
 usage: CAP=6000 NP=2 [SETS=a,b] python3 probe_por.py"""
 import sys, json, collections, os
@@ -31,7 +32,11 @@ def one(M):
     if p is not None:
         ct = 'counted' if C.counted(p, r) else 'uncounted'
         cnt['p exists %s %s' % (ct, tag)] += 1
-        if C.o(p) == Ar: note('o(p)=o(r) %s %s' % (ct, tag), (p, r, x))
+        if C.o(p) == Ar:
+            note('o(p)=o(r) %s %s' % (ct, tag), (p, r, x))
+            note('o(p)=o(r): r upgrades to p' if C.upg(r) == p else 'o(p)=o(r): r does not upgrade to p', (p, r, x))
+            note('o(p)=o(r): v(r) %s 0' % ('=' if C.v(r) == () else '!='), (p, r, x))
+            note('o(p)=o(r): P1(p)%sP0(p), e2(p)=%d' % ('=' if C.e.par(1, p) == C.e.par(0, p) else '!=', M[p][2]), (p, r, x))
         if C.v(p) == C.v(r): note('v(p)=v(r) %s %s' % (ct, tag), (p, r, x))
         if C.v(p) == C.v(r) and ct == 'counted': 
             cl = C.CL(p)
