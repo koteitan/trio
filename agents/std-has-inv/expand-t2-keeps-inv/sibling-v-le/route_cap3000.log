@@ -1,0 +1,119 @@
+grafts_ab 0
+ext2b2Sf 0
+graftAb 0
+cex36 0
+std_ab2S 0
+hunt_found 0
+std_ab2G 0
+std_ab2 0
+b2t0test 0
+graft36 0
+graftBb2Sf 0
+graftBb 0
+g36_1 0
+ext2b2G 0
+shapegrow 0
+ext2b2S 0
+ext2b2St 0
+graftBb2St_x2 0
+graftBb2St_x0 0
+graftBb2St_g2 0
+graftBb2St_p0 0
+cbadext 0
+graftBb2St_g0 0
+graftBb2St_p1 0
+graftC 0
+graft_sib 0
+ext2b2 0
+graft36b 0
+graftBb2St_x1 0
+g36_2 0
+graftBb2St_g1 0
+graft3 0
+graftQ1 0
+b2grow1 0
+graftA 0
+graftAn 0
+graft_b2 0
+graft5 0
+graft2 0
+graftF_a 0
+graftF_b 0
+d3s 0
+graftw1 0
+graft36c 0
+graftH 0
+b2grow2 0
+graft4 0
+lift2 0
+graftG 0
+graftF 0
+graftBb2St 0
+graftBb2S 0
+lift1 0
+std_a 0
+std_an2 0
+graftU 0
+graftD 0
+graftM36x 0
+graftBb2G 0
+graftR 0
+graftw2 0
+graftM36 0
+graftE 0
+graftBn2 0
+graftQ2 0
+graftBb2 0
+graftA1 0
+deep3 0
+deep2 0
+t0ext 0
+graftA2 0
+ext1x 0
+graftBn 0
+graftB 0
+e3exp 0
+Cprime 0
+ext3s 0
+ext1 0
+expP 0
+87918 t0 G o_N(i)<=o_M(i) all i<x=True
+87918 t0 G v_N(i)<=v_M(i) all i<x=True
+900 t0 a
+900 t0 a pair of P=True
+900 t0 a u>=x=True
+900 t0 a v_P(w-L)<=v_P(u-L)=True
+858 t0 b
+858 t0 b loc v_N(u)=v_M(u)=True
+858 t0 b mono v_N(w)<=v_M(w)=True
+858 t0 b pair of M=True
+170 t0 b v_N(w)<v_M(w)
+688 t0 b v_N(w)=v_M(w)
+1410 t0 c
+1410 t0 c u=w-L=True
+1410 t0 c v_N(w)=v_P(w-L)=True
+1410 t0 c v_P(u)<=v_N(u)=True
+180306 t1 G o_N(i)<=o_M(i) all i<x=True
+180306 t1 G v_N(i)<=v_M(i) all i<x=True
+2660 t1 a
+2660 t1 a pair of P=True
+2660 t1 a u>=x=True
+2660 t1 a v_P(w-L)<=v_P(u-L)=True
+2268 t1 b
+2268 t1 b loc v_N(u)=v_M(u)=True
+2268 t1 b mono v_N(w)<=v_M(w)=True
+2268 t1 b pair of M=True
+1080 t1 b v_N(w)<v_M(w)
+1188 t1 b v_N(w)=v_M(w)
+119666 t2 G o_N(i)<=o_M(i) all i<x=True
+119666 t2 G v_N(i)<=v_M(i) all i<x=True
+792 t2 a
+792 t2 a pair of P=True
+792 t2 a u>=x=True
+792 t2 a v_P(w-L)<=v_P(u-L)=True
+910 t2 b
+910 t2 b loc v_N(u)=v_M(u)=True
+910 t2 b mono v_N(w)<=v_M(w)=True
+910 t2 b pair of M=True
+162 t2 b v_N(w)<v_M(w)
+748 t2 b v_N(w)=v_M(w)
