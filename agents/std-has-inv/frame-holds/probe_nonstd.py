@@ -10,6 +10,10 @@ defined, and all the fields above hold.
 
 usage: nice -n 15 python3 probe_nonstd.py OUT.json CAP MAXLEN NPROC SETFILE...
   env T1ONLY=1: only seeds whose last column has type t = 1.
+  env BADONLY=1: only seeds on which AbsDS (without the bad-shape disjunct) fails.
+  env LEAFONLY=1: only seeds with a limit leaf pair of TP1LeafG.
+Tags: CARRY_OK (every carried field holds), GOOD3 carry_bad (cons, rank, good hold, another carried field
+fails), good3_bad.
 """
 import sys, os, json, collections, random, time
 for p in ['/home/koteitan/proofs/trio/tmp/wf/WfExQ', '/home/koteitan/proofs/trio/tmp/wf/WfInvX',
@@ -64,8 +68,18 @@ def measure(M):
     cnt['nonstd struct_ok'] += 1
     for f in bad: cnt['nonstd carry fail: ' + f] += 1
     c2, e2 = F.measure(M)
-    tag = 'CARRY_OK' if not bad else 'carry_bad'
+    g = not any(f in bad for f in ('cons', 'good', 'rank'))
+    tag = 'CARRY_OK' if not bad else ('GOOD3 carry_bad' if g else 'good3_bad')
     cnt['nonstd ' + tag] += 1
+    for k, v in c2.items():
+        if '|' in k and (k.split('|')[1].startswith(('E:', 'P:', 'seed', 'Dframe', 'bad')) or k.startswith('tp1D')):
+            cnt['%s %s' % (tag, k)] += v
+            if 'needs more' in k or 'nonpfx' in k or 'seed<E' in k:
+                ex['%s %s' % (tag, k)] = (len(M), F.ms(M), '')
+    for f in ('tp1D',):
+        if c2.get(f + '.cases', 0): cnt['%s %s.cases' % (tag, f)] += c2[f + '.cases']
+        if c2.get(f + '.fail', 0):
+            cnt['%s %s.fail' % (tag, f)] += c2[f + '.fail']; ex['%s %s.fail' % (tag, f)] = (len(M), F.ms(M), '')
     for f in LIVE + DEAD:
         if c2.get(f + '.cases', 0):
             cnt['%s %s.mats' % (tag, f)] += 1
@@ -98,7 +112,12 @@ if __name__ == '__main__':
         t0 = time.time()
         mats = [[tuple(c) for c in m] for m in A.load(f) if 2 <= len(m) <= maxlen]
         if os.environ.get('T1ONLY'): mats = [m for m in mats if m[-1][1] != 0 and m[-1][2] == 0]
+        if os.environ.get('LEAFONLY'):  # only seeds with a limit leaf pair of TP1LeafG
+            mats = [m for m in mats if F.measure(m)[0].get('leaf.cases', 0)]
+        if os.environ.get('BADONLY'):   # only seeds where the form without the bad-shape disjunct fails
+            mats = [m for m in mats if F.measure(m)[0].get('ads.old.fail', 0)]
         random.seed(11)
+        if cap and len(mats) > cap and not os.environ.get('LEAFONLY'): mats = random.sample(mats, cap)
         if cap and len(mats) > cap: mats = random.sample(mats, cap)
         cands = set()
         for m in mats: cands |= mutations(m)

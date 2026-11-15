@@ -1,0 +1,70 @@
+{
+ "maxlen": 7,
+ "sec": 120,
+ "cnt": {
+  "len 1": 1,
+  "len 2": 4,
+  "len 3": 23,
+  "len 4": 158,
+  "len 5": 1209,
+  "len 6": 10055,
+  "len 7": 89364,
+  "nonstd CARRY_OK": 711,
+  "nonstd CARRY_OK trigs.cases": 21,
+  "nonstd CARRY_OK trigs.mats": 21,
+  "nonstd carry_bad": 78253,
+  "nonstd carry_bad adn0.cases": 2,
+  "nonstd carry_bad adn0.mats": 2,
+  "nonstd carry_bad adsx.cases": 275,
+  "nonstd carry_bad adsx.mats": 225,
+  "nonstd carry_bad aus.cases": 2,
+  "nonstd carry_bad aus.mats": 2,
+  "nonstd carry_bad leaf.cases": 46,
+  "nonstd carry_bad leaf.fail": 3,
+  "nonstd carry_bad leaf.fmats": 3,
+  "nonstd carry_bad leaf.mats": 46,
+  "nonstd carry_bad leafw.lim.cases": 3,
+  "nonstd carry_bad leafw.lim.mats": 3,
+  "nonstd carry_bad leafw.succ.cases": 2,
+  "nonstd carry_bad leafw.succ.fail": 2,
+  "nonstd carry_bad leafw.succ.fmats": 2,
+  "nonstd carry_bad leafw.succ.mats": 2,
+  "nonstd carry_bad tplon.cases": 4,
+  "nonstd carry_bad tplon.mats": 2,
+  "nonstd carry_bad tploq.cases": 594,
+  "nonstd carry_bad tploq.mats": 96,
+  "nonstd carry_bad tplosx.cases": 862,
+  "nonstd carry_bad tplosx.mats": 413,
+  "nonstd carry_bad trigs.cases": 2936,
+  "nonstd carry_bad trigs.fail": 669,
+  "nonstd carry_bad trigs.fmats": 669,
+  "nonstd carry_bad trigs.mats": 2936,
+  "std CARRY_OK": 21850,
+  "std CARRY_OK tplon.cases": 7,
+  "std CARRY_OK tplon.mats": 7,
+  "std CARRY_OK tploq.cases": 85,
+  "std CARRY_OK tploq.mats": 23,
+  "std CARRY_OK tplosx.cases": 14,
+  "std CARRY_OK tplosx.mats": 13,
+  "std CARRY_OK trigs.cases": 253,
+  "std CARRY_OK trigs.mats": 253,
+  "struct_ok": 100814
+ },
+ "ex": {
+  "nonstd carry_bad trigs.fail": [
+   4,
+   "(0,0,0)(1,0,0)(1,0,0)(2,1,0)",
+   "{'matrix': [(0, 0, 0), (1, 0, 0), (1, 0, 0), (2, 1, 0)], 'i': 0, 'c': 2, 'dOf_c': 0}"
+  ],
+  "nonstd carry_bad leafw.succ.fail": [
+   7,
+   "(0,0,0)(1,1,1)(1,0,0)(2,1,1)(3,1,1)(4,0,0)(5,1,0)",
+   "(0, 2)"
+  ],
+  "nonstd carry_bad leaf.fail": [
+   7,
+   "(0,0,0)(1,1,1)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)",
+   "(0, 2, 'p(1)', 'p_{1}(0)')"
+  ]
+ }
+}

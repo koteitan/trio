@@ -1,0 +1,81 @@
+maxlen 8 sec 1302
+    1 len 1
+    4 len 2
+    23 len 3
+    158 len 4
+    1209 len 5
+    10055 len 6
+    89364 len 7
+    838907 len 8
+    6839 nonstd CARRY_OK
+    12 nonstd CARRY_OK tploq.cases
+    3 nonstd CARRY_OK tploq.mats
+    1 nonstd CARRY_OK tplosx.cases
+    1 nonstd CARRY_OK tplosx.mats
+    152 nonstd CARRY_OK trigs.cases
+    152 nonstd CARRY_OK trigs.mats
+    422537 nonstd GOOD3 carry_bad
+    55 nonstd GOOD3 carry_bad adn0.cases
+    49 nonstd GOOD3 carry_bad adn0.mats
+    1597 nonstd GOOD3 carry_bad adsx.cases
+    1169 nonstd GOOD3 carry_bad adsx.mats
+    28 nonstd GOOD3 carry_bad aus.cases
+    25 nonstd GOOD3 carry_bad aus.mats
+    29 nonstd GOOD3 carry_bad leafw.succ.cases
+    29 nonstd GOOD3 carry_bad leafw.succ.fail
+    29 nonstd GOOD3 carry_bad leafw.succ.fmats
+    29 nonstd GOOD3 carry_bad leafw.succ.mats
+    155 nonstd GOOD3 carry_bad tplon.cases
+    87 nonstd GOOD3 carry_bad tplon.mats
+    4317 nonstd GOOD3 carry_bad tploq.cases
+    579 nonstd GOOD3 carry_bad tploq.mats
+    4534 nonstd GOOD3 carry_bad tplosx.cases
+    1807 nonstd GOOD3 carry_bad tplosx.mats
+    11356 nonstd GOOD3 carry_bad trigs.cases
+    11356 nonstd GOOD3 carry_bad trigs.mats
+    366584 nonstd good3_bad
+    7 nonstd good3_bad adn0.cases
+    7 nonstd good3_bad adn0.mats
+    1244 nonstd good3_bad adsx.cases
+    1022 nonstd good3_bad adsx.mats
+    6 nonstd good3_bad aus.cases
+    6 nonstd good3_bad aus.mats
+    550 nonstd good3_bad leaf.cases
+    38 nonstd good3_bad leaf.fail
+    37 nonstd good3_bad leaf.fmats
+    540 nonstd good3_bad leaf.mats
+    64 nonstd good3_bad leafw.lim.cases
+    3 nonstd good3_bad leafw.lim.fail
+    3 nonstd good3_bad leafw.lim.fmats
+    64 nonstd good3_bad leafw.lim.mats
+    9 nonstd good3_bad leafw.succ.cases
+    9 nonstd good3_bad leafw.succ.fail
+    9 nonstd good3_bad leafw.succ.fmats
+    9 nonstd good3_bad leafw.succ.mats
+    38 nonstd good3_bad tplon.cases
+    31 nonstd good3_bad tplon.mats
+    2418 nonstd good3_bad tploq.cases
+    434 nonstd good3_bad tploq.mats
+    3727 nonstd good3_bad tplosx.cases
+    1866 nonstd good3_bad tplosx.mats
+    13194 nonstd good3_bad trigs.cases
+    5236 nonstd good3_bad trigs.fail
+    5236 nonstd good3_bad trigs.fmats
+    13194 nonstd good3_bad trigs.mats
+    143761 std CARRY_OK
+    2 std CARRY_OK adsx.cases
+    2 std CARRY_OK adsx.mats
+    48 std CARRY_OK tplon.cases
+    48 std CARRY_OK tplon.mats
+    476 std CARRY_OK tploq.cases
+    129 std CARRY_OK tploq.mats
+    76 std CARRY_OK tplosx.cases
+    74 std CARRY_OK tplosx.mats
+    1555 std CARRY_OK trigs.cases
+    1555 std CARRY_OK trigs.mats
+    939721 struct_ok
+   EX nonstd GOOD3 carry_bad leafw.succ.fail (7, '(0,0,0)(1,1,1)(1,0,0)(2,1,1)(3,1,1)(4,0,0)(5,1,0)', '(0, 2)')
+   EX nonstd good3_bad leaf.fail (7, '(0,0,0)(1,1,1)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)', "(0, 2, 'p(1)', 'p_{1}(0)')")
+   EX nonstd good3_bad leafw.lim.fail (8, '(0,0,0)(1,1,1)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)', '(0, 2)')
+   EX nonstd good3_bad leafw.succ.fail (8, '(0,0,0)(1,0,0)(2,1,1)(1,0,0)(2,1,1)(3,1,1)(4,0,0)(5,1,0)', '(0, 3)')
+   EX nonstd good3_bad trigs.fail (4, '(0,0,0)(1,0,0)(1,0,0)(2,1,0)', "{'matrix': [(0, 0, 0), (1, 0, 0), (1, 0, 0), (2, 1, 0)], 'i': 0, 'c': 2, 'dOf_c': 0}")

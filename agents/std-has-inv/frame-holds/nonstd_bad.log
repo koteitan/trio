@@ -1,0 +1,68 @@
+graftQ1.pkl@60,len<=40 seeds 60 cands 24179 sec 52
+    219 CARRY_OK adsx.cases
+    121 CARRY_OK adsx.mats
+    98 CARRY_OK adsx|E:ok at E
+    121 CARRY_OK adsx|bad-disjunct
+    121 CARRY_OK frame|seed>=E
+    244 CARRY_OK tp1D.cases
+    74 CARRY_OK tp1D|B other
+    170 CARRY_OK tp1D|B=0
+    363 CARRY_OK tplosx.cases
+    121 CARRY_OK tplosx.mats
+    121 CARRY_OK tplosx|E:ok at E
+    49 CARRY_OK tplosx|P:gap
+    72 CARRY_OK tplosx|P:pfx
+    242 CARRY_OK tplosx|bad-disjunct
+    22489 below_SRO
+    24179 cand
+    4513 carry_bad adsx.cases
+    2180 carry_bad adsx.mats
+    57 carry_bad adsx|E:needs more than E
+    2452 carry_bad adsx|E:ok at E
+    2004 carry_bad adsx|bad-disjunct
+    2181 carry_bad frame|seed>=E
+    180 carry_bad leaf.cases
+    180 carry_bad leaf.fail
+    180 carry_bad leaf.fmats
+    180 carry_bad leaf.mats
+    180 carry_bad leafw.lim.cases
+    180 carry_bad leafw.lim.fail
+    180 carry_bad leafw.lim.fmats
+    180 carry_bad leafw.lim.mats
+    180 carry_bad leaf|Dframe (t=1, q!=r)
+    180 carry_bad leaf|P:nonpfx
+    5766 carry_bad tp1D.cases
+    180 carry_bad tp1D.fail
+    2575 carry_bad tp1D|B other
+    3191 carry_bad tp1D|B=0
+    6783 carry_bad tplosx.cases
+    2181 carry_bad tplosx.mats
+    114 carry_bad tplosx|E:needs more than E
+    2661 carry_bad tplosx|E:ok at E
+    144 carry_bad tplosx|P:<b[0]
+    72 carry_bad tplosx|P:<b[1]
+    1385 carry_bad tplosx|P:gap
+    1174 carry_bad tplosx|P:pfx
+    4008 carry_bad tplosx|bad-disjunct
+    2591 eval_failed
+    121 nonstd CARRY_OK
+    60 nonstd carry fail: fc
+    252 nonstd carry fail: fc3
+    116 nonstd carry fail: fo
+    1420 nonstd carry fail: good
+    217 nonstd carry fail: kd
+    783 nonstd carry fail: ph
+    356 nonstd carry fail: rootS
+    439 nonstd carry fail: td
+    22 nonstd carry fail: vs
+    2181 nonstd carry_bad
+    2302 nonstd struct_ok
+    2604 standard
+    14992 struct_fail
+    4906 struct_ok
+   EX carry_bad adsx|E:needs more than E (25, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,0)(9,0,0)(10,1,1)(11,1,0)(12,1,0)(13,0,0)(10,0,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)', '')
+   EX carry_bad leaf.fail (25, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(9,0,0)(10,1,1)(11,1,1)(11,1,0)(12,1,0)(10,0,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)', "(0, 4, 'p(p_{p(p_{p(p_{p(1+1)}(p_{p(1+1)}(p_{1}(0)))+p(p_{p(1+1)}(p_{p(1+1)}(p_{1}(0)))+p(p_{p(1+1)}(p_{p(1+1)}(p_{1}(0)))+1)))}(0))}(0))', 'p(p_{p_{1}(0)}(0))')")
+   EX carry_bad leafw.lim.fail (25, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(9,0,0)(10,1,1)(11,1,1)(11,1,0)(12,1,0)(10,0,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)', '(0, 4)')
+   EX carry_bad leaf|P:nonpfx (25, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(9,0,0)(10,1,1)(11,1,1)(11,1,0)(12,1,0)(10,0,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)', '')
+   EX carry_bad tp1D.fail (25, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(9,0,0)(10,1,1)(11,1,1)(11,1,0)(12,1,0)(10,0,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)', '')
+   EX carry_bad tplosx|E:needs more than E (25, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,0)(9,0,0)(10,1,1)(11,1,0)(12,1,0)(13,0,0)(10,0,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)', '')

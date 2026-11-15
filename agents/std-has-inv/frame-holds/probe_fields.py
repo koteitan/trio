@@ -54,6 +54,11 @@ def gapcls(c, b):
 
 def live(M, C, note, cls):
     n = len(M)
+    # the calls of D when the last column has type t = 1, q != r (for the tag 'Dframe' of the leaf pairs)
+    DQN = None
+    if n >= 2 and M[n - 1][1] != 0 and M[n - 1][2] == 0:
+        r0 = C.e.par(1, n - 1)
+        if r0 is not None and C.e.par(0, n - 1) != r0: DQN = A._dep(C, n - 1)
     # TP1LeafG / TP1WLeafG : every frame
     for i in range(n):
         vi = C.v(i); cl = C.CL(i)
@@ -73,6 +78,8 @@ def live(M, C, note, cls):
                     cls('leaf', 's<k[0]' if lt(s, fsD(k, Z)) else ('s<k[1]' if lt(s, fsD(k, ONE)) else 'needs-eta'))
                     cls('leaf', 'last' if idx == len(cl) - 1 and i == C.e.par(0, n - 1) else 'inner')
                     cls('leaf', 'P:' + ('pfx' if pfx(s, k) else 'nonpfx'))
+                    if DQN is not None and (True, i) in DQN and (True, c) in DQN:
+                        cls('leaf', 'Dframe (t=1, q!=r)')
                     if w: note('leafw.lim', lt(s, fsD(k, ONE)), (i, c))
                 if w and isSucc(k) and lt(t1, k):
                     note('leafw.succ', lt((t1, Z, Z), ONE), (i, c))
@@ -90,6 +97,20 @@ def live(M, C, note, cls):
     mu, br, _ = Aor
     D = A._dep(C, x)
     cls('frame', 'qn')
+    EM = (mu, ((succ(mu), Z, Z)), Z)          # E = psi_mu(Omega_{mu+1}) <= seed (seed_arg_ge)
+    cls('frame', 'seed>=E' if le(EM, seed) else 'seed<E')
+    for i in range(x):
+        if (True, i) not in D: continue
+        vi = C.v(i); cl = C.CL(i)
+        for idx, c in enumerate(cl):
+            if (True, c) not in D: continue
+            o = C.o(c)
+            if not o or o[2] != Z: continue
+            s, y, _ = o
+            B = spa(vi, sumN([C.o(d) for d in cl[:idx]]))
+            if not lt(B, y) or not lt((vi, Z, Z), (s, y, Z)) or not ohole(y): continue
+            note('tp1D', lt(B, fsD(y, (holelev(y), ONE, Z))), (i, c))
+            cls('tp1D', 'B=0' if B == Z else ('B prefix of y' if pfx(B, y) else 'B other'))
     for i in range(x):
         if (False, i) not in D: continue
         k = C.upg(i)
@@ -100,6 +121,8 @@ def live(M, C, note, cls):
                 for t in summ(C.vOpt1(i)):
                     if lt(t, W):
                         note('aus', lt(t, F), (i, k, Y.tstr(t), Y.tstr(W)))
+                        cls('aus', 'E:' + ('ok at E' if lt(t, fsD(W, EM)) else 'needs more than E'))
+                        cls('aus', 'S:' + ('seed>=E' if le(EM, seed) else 'seed<E'))
                         cls('aus', ('sub<' if lt(t, (W[0], Z, Z)) else 'sub=') + (' W=A' if W == Aor else ' W!=A'))
                         if W[1] == Z: cls('aus', 'G:W=Om_a ' + ('t<W[0]' if lt(t, fsD(W, Z)) else ('t<W[1]' if lt(t, fsD(W, ONE)) else 'gap')))
                         elif not lt(t, (W[0], Z, Z)): cls('aus', 'G:sub= ' + gapcls(t[1], W[1]))
@@ -120,6 +143,7 @@ def live(M, C, note, cls):
                             if W[1] == Z: cls('adsx', 'G:W=Om_a ' + ('t<W[0]' if lt(t, fsD(W, Z)) else ('t<W[1]' if lt(t, fsD(W, ONE)) else 'gap')))
                             elif not lt(t, (W[0], Z, Z)): cls('adsx', 'G:sub= ' + gapcls(t[1], W[1]))
                         note('adsx', ok, (i, Y.tstr(t), Y.tstr(W)))
+                        if lt(t, F): cls('adsx', 'E:' + ('ok at E' if lt(t, fsD(W, EM)) else 'needs more than E'))
     bad = None
     for c in range(x):
         if (True, c) not in D: continue
@@ -142,6 +166,7 @@ def live(M, C, note, cls):
             cls('tplosx', 's<a[0]' if lt(s, fsD(a, Z)) else ('s<a[1]' if lt(s, fsD(a, ONE)) else 'needs-seed'))
             cls('tplosx', 'c=x-1' if c == x - 1 else ('c=q' if c == q0 else ('c=r' if c == r else 'c other')))
             cls('tplosx', 'P:' + gapcls(s, a))
+            cls('tplosx', 'E:' + ('ok at E' if lt(s, fsD(a, EM)) else 'needs more than E'))
         note('tplosx', ok, (c, Y.tstr(s), Y.tstr(a)))
 
 def measure(M):
