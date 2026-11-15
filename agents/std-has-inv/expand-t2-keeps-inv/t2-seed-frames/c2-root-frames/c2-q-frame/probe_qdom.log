@@ -1,0 +1,11 @@
+files ['c2mats.json', 'gen_c2_s11.json', 'gen_c2_s12.json', 'gen_up_1.json', 'gen_up_11.json', 'gen_up_12.json'] distinct matrices 4960 nmax 4
+4959 C2 matrices
+14877 H(s', Y) < X_M.True
+14877 QDom (all levels u <= V).True
+10077 number of levels u <= V tested: 2
+1338 number of levels u <= V tested: 3
+1506 number of levels u <= V tested: 4
+1578 number of levels u <= V tested: 5
+378 number of levels u <= V tested: 6
+14877 o_N(r) = psi_V(H(s', Y)) when the frame rewrites.True
+14877 pairs (M, n)

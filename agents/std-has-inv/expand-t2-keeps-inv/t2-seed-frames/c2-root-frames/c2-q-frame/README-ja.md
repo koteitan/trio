@@ -2,21 +2,20 @@
 
 # c2-q-frame
 
-C2 の場合: `M[n]` での `r` における `q` の枠（`C2QFrameW`）
+C2 の場合: `M[n]` での `r` における `q` の枠（`C2QFrameD`）
 
 状態: 🚨 未証明
 
 ## 補題
 
-C2 の場合、`n ≥ 2`、展開 `M[m]`（`1 ≤ m < n`）の `Good3`、`Good3` を満たす `N = M[n]` の付値 `σ`。`V = v_M(r)`、状態のリストを `Lv = (o_N(c))_{c ∈ CL M r}`（`N` で `q` より前にある `r` の数える子）、`X' = spArg(V, 0, Σ Lv)`、`o_N(q) = ψ_s'(Y)` とする。このとき
+C2 の場合、`n ≥ 2`、展開 `M[m]`（`1 ≤ m < n`）の `Good3`、`Good3` を満たす `N = M[n]` の付値 `σ`。`V = v_M(r)`、状態のリストを `Lv = (o_N(c))_{c ∈ CL M r}`（`N` で `q` より前にある `r` の数える子）、`X' = spArg(V, 0, Σ Lv)`、`s' = v_N(q) = qnS M ρ r L q`、`o_N(q) = ψ_s'(Y)` とする。このとき
 
 1. `QPHs V Lv (o_N(q))`: 枠が書き換え（`X' < Y`。`V < s'` なので `Ω_V < ψ_s'(Y)` は成り立つ）、かつ `X' ≠ 0` ならば、`X'` と、`Y` を `Ω_{s'+1}` で分けたものとが `eq`・`pre`・`cut` のどれかの種類である（`PH3cKindG`）。
-2. `QFC V Lv (o_N(q))`: 枠が書き換えるならば `FrameDom V X' s' (H s' Y)`。
-3. `QVSF V Lv (o_N(q))`（段 `V` での `s'` のどの成分も `≤ Ω_s'` か `≤ X'`）。ただし求めるのは、枠が「`Y` の高い部分が 0 でない書き換え」をしないときだけ。
+2. どの段 `u ≤ V` でも、段 `u` での `s'` のどの成分 `g` も、`≤ Ω_s'`、または `≤ X'`、または段 `u` での `V` のある成分以下である。
 
-`C2QFrame` は `QVSF` をいつも求める同じ主張で、`c2QFrame_of_W` が `C2QFrameW` と `T2VRASeedC`（`../../../t2-copy-frames/vra-seed-c`）から証明する。
+`C2QFrame` は、この枠が `QPHs`・`QVSF`・`QFC` を持つという主張で、`c2QFrame_of_D` が `C2QFrameD`、`T2C2RootRel4`（`../../../c2-root-rel`）、`T2BelowAtV3U2` から証明する。
 
-Lean: `C2QFrameW`, `C2QFrame`, `c2QFrame_of_W`, `hQf_of_W`, `C2_qvalue`, `C2_qvalue_V` (`V3AC2Root.lean`, 名前空間 `Ytosk.AC2`); `seedFr_QPF_C2`・`seedFr_QVF_C2` が使う
+Lean: `C2QFrameD`, `C2QFrame`, `c2QFrame_of_D`, `hQf_of_D`, `C2QFrameW`, `c2QFrame_of_W`, `hQf_of_W`, `C2_qvalue`, `C2_qvalue_V` (`V3AC2Root.lean`, 名前空間 `Ytosk.AC2`); `seedFr_QPF_C2`・`seedFr_QVF_C2` が使う
 
 ## ツリー
 
@@ -24,10 +23,11 @@ Lean: `C2QFrameW`, `C2QFrame`, `c2QFrame_of_W`, `hQf_of_W`, `C2_qvalue`, `C2_qva
 
 ## ポイント
 
-- 測定で失敗 0（`../../../c2-root-rel/probe_c2res.py`、ログはそこの `probe_c2res_86sets.log`・`probe_c2res_gen.log`。`../probe_c2r.py` も）: 欄 1 と欄 2 は 7,386 組（86 集合の C2 の行列 2,462 個、`n = 2, 3, 4`）と 6,002 組（生成した C2 の行列 3,001 個、`n = 2, 3`）。欄 3 は該当なし: 13,388 組すべてで、枠は高い部分が 0 でない書き換えをする。`QVSF` そのものはそのすべてで成り立つ。
+- 測定で失敗 0。欄 1: 7,386 組（86 集合の C2 の行列 2,462 個、`n = 2, 3, 4`）と 6,002 組（生成した C2 の行列 3,001 個、`n = 2, 3`）。`../../../c2-root-rel/probe_c2res.py`（ログはそこの `probe_c2res_86sets.log`・`probe_c2res_gen.log`）。欄 2: 14,877 組（C2 の行列 4,959 個、`n = 2, 3, 4`）。段は `s'`・`V`・`X'` の添字のうち `u ≤ V` のものすべて（`probe_qdom.py`、ログ `probe_qdom.log`）。
+- 証明済み（`c2QFrame_of_D`、緑、公理は `propext`・`Classical.choice`・`Quot.sound`）: 枠の `QVSF` と `QFC` を、欄 2・`T2C2RootRel4`・`T2BelowAtV3U2` から。`QVSF` は段 `u = V` での欄 2（`comps V V = []`）。`FrameDom V X' s' (H s' Y)` のうち `s'` の成分は欄 2 で押さえる。`X'` の成分は、区間のどの `C` でも押さえられる。`X'` は `M` での `r` の状態 `X_M` と等しいか `◁` で（`T2C2RootRel4`）、`H(s', Y) < X_M` だからである: 枠が書き換えるとき `o_N(r) = ψ_V(H(s', Y))` で、`o_N(r) ◁ o_M(r) = ψ_V(X_M)` は `T2BelowAtV3U2` の種の事実である。
+- 別の残りの形 `C2QFrameW`: `QPHs`、`QFC`、および、枠が「`Y` の高い部分が 0 でない書き換え」をしないときだけの `QVSF`。`c2QFrame_of_W` が、これと `T2VRASeedC`（`../../../t2-copy-frames/vra-seed-c`）から `C2QFrame` を証明する: 枠が高い部分が 0 でない書き換えをするとき、`QVSF` は段 `v(r)` での `QVRAt` である（C1 の `t2SeedCDomR_of` と同じ）。測定した 13,388 組すべてで、枠は高い部分が 0 でない書き換えをする。
+- 欄 2 は第 1 の選択肢だけには減らせない: 「段 `V` での `s'` のどの成分も `≤ Ω_s'`」は、測定した 4,959 個の行列のうち 3,346 個で偽（`probe_qframe.log`）。qn と C1 の場合にも同じ型の残りがある（`../../qn-dom-f` の `T2SeedQNDomF`、`../../../t2-copy-frames/vra-qn-dom` の `T2VRAQNDom`、`T2SeedCDom`）。
 - 測定したすべての組で、枠は書き換え、`X' ≠ 0`、種類は `cut`、`Y` の低い部分は 0。
-- 証明済み（`c2QFrame_of_W`、緑、公理は `propext`・`Classical.choice`・`Quot.sound`）: 枠が高い部分が 0 でない書き換えをするとき、`QVSF` は段 `v(r)` での `QVRAt` で、これは未証明の補題 `T2VRASeedC` の欄である（`comps V V = []`）。C1 の `t2SeedCDomR_of` と同じ。
-- `QVSF` は第 1 の選択肢だけには減らせない: 「段 `V` での `s'` のどの成分も `≤ Ω_s'`」は、測定した 4,959 個の行列のうち 3,346 個で偽（`probe_qframe.log`）。
 - 証明済み（`C2_qvalue`・`C2_qvalue_V`、緑）: `N = M[n]` での `q` の値を、`P = M[n − 1]` での `r` の値から。`v_N(q) = s' = qnS M ρ r L q = V + ω^E`、`v_P(r) = V`、`o_N(q) = ψ_s'(step(s', 0, s', σ(X_P)))`。ここで `σ = sh V s'`、`X_P` は `o_P(r)` の引数（`P` での `r` の状態。`n = 2` のとき `P = M.take x`）。`N` での `q` の数える子は `r` の最初の写し `x' = r + L` だけで（`C_qframe`）、写しの事実により `o_N(x') = ψ_s'(σ(X_P))`（`o_copy_root`、`copy_facts_gexp`）。これは `C_frameV3` のうち C1 の条件 `un` を使わない部分である。
 - 明示的な形の測定（`probe_qframe.py`、ログ `probe_qframe.log`。C2 の行列 4,959 個、`n = 2, 3, 4`、14,877 組、失敗 0）。`σ = sh V s'`、`X_m` = `M[m]` での `r` の状態（`X_1` は `M.take x` でのもの）、`Y_n` = `o_N(q)` の引数とする。このとき `s'` と `X'` は `n` によらない。`o_N(x')` の引数は `σ(X_{n−1})`。`Y_n = step(s', 0, s', σ(X_{n−1})) = σ(X_{n−1})`。`Y_n` の `Ω_{s'+1}` での低い部分は 0。`X' < Y_n`。`X_n = H(s', Y_n) = Y_n`。だから `X_n = σ^{n−1}(X_1)`: `r` の状態は C1 の場合と同じ反復で、`q` の枠は状態 `X'` と子 `ψ_s'(σ^{n−1}(X_1))` からなる。
 - `q` の前の状態とこの反復との関係の測定（同じ probe、`n = 2`、4,959 個）: `X_1 < X'`、`X' ◁ σ(X_1)`（真に `◁`、厳密な判定）、`σ(X_1) < X_M`（`M` での `r` の状態）。
