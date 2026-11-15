@@ -1,0 +1,8 @@
+files ['c2mats.json', 'gen_c2_s11.json', 'gen_c2_s12.json', 'gen_c2_s13.json', 'gen_up_1.json', 'gen_up_11.json', 'gen_up_12.json'] distinct matrices 6056 nmax 4
+6055 C2 matrices
+18165 KindM kind: cut, low part of X_M is 0: True
+18165 KindM: PH3cKindG X' (split X_M) s'.True
+18165 X' != 0.True
+18165 X' < X_M.True
+18165 Y_n <= X_M.True
+18165 pairs (M, n)

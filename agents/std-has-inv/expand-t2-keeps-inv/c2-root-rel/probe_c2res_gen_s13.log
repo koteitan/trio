@@ -1,0 +1,33 @@
+files ['gen_c2_s13.json'] distinct matrices 1441 nmax 3
+1441 C2 matrices
+734 C2LastRw.True
+18 C2LastRwHi, one level down: CL_N(c0) = CL_M(c0): True, same v(c0): True, same subscript of c: True, high parts of the arguments of o(c) equal: False
+18 C2LastRwHi.True
+18 C2LastRwHi: lo_M = 0: True, lo_N = 0: True, rewrites in N: True, the frame of the last child of c0 rewrites in M: True, LhdE(y_N, y_M): True
+2882 C2LastShape: LhdE(o_N c0, o_M c0).True
+2110 C2LastShape: v changed -> Lhd(v_N c0, v_M c0).True
+2110 C2LastShape: v changed -> o_M c0 = psi(v_M c0, 0).True
+2882 C2QFrame: QFC.True
+2882 C2QFrame: QPHs.True
+2882 C2QFrame: QVSF.True
+2882 C2QFrameW: instances of the QVSF field (the frame does not rewrite with a nonzero high part): 0
+2882 T2C2Kids: CL_N(r) = CL_M(r) ++ [q].True
+772 T2C2Kids: field 2.True
+2882 T2C2Kids: o_N = o_M on Lc0.True
+2882 T2C2Kids: v_N(r) = v_M(r).True
+2882 T2C2RootRel4.True
+18 c0 rewrites in M: hi_M = 0: False, hi_N = hi_M: False, lo_M = 0: True, lo_N = 0: True, s_N = s_M: True
+54 c0 rewrites in M: hi_M = 0: False, hi_N = hi_M: True, lo_M = 0: False, lo_N = 0: False, s_N = s_M: True
+662 c0 rewrites in M: hi_M = 0: True, hi_N = hi_M: True, lo_M = 0: False, lo_N = 0: False, s_N = s_M: True
+2882 c0: o_N = o_M: False
+2148 c0: rewrites in M False, in N False
+734 c0: rewrites in M True, in N True
+2882 pairs (M, n)
+2882 q: kind cut
+2882 q: rewrites True
+19 shape: frame of c0 rewrites in M: False, B = 0: False
+1055 shape: frame of c0 rewrites in M: False, B = 0: True
+367 shape: frame of c0 rewrites in M: True, B = 0: True
+1422 shape: len(Lc0) = 0
+11 shape: len(Lc0) = 1
+8 shape: len(Lc0) = 2
