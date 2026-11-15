@@ -8,8 +8,9 @@ frames that rewrite (with a nonzero high part). In the case qn the frame `(r, Lc
 `(r, Lc, q)`. By the term lemmas of `V3AQNTerm` (the components of `s′ = V + ω^S` against those of
 `v_M(q) = V + ω^(S+1)`), `QNVqDom` gives `T2VRAQNDom` (`t2VRAQNDom_of_vqDom`).
 
-`VSmallRU` is not a field of `Inv3V3`. It is recorded as a candidate: measured with 0 failures on capped samples
-(`agents/…/qn-dom-f/qn7.py`).
+`VSmallRU` is not a field of `Inv3V3`, and it is false in general: 0 failures on capped samples of the 86 sets, but it
+fails at the standard matrix `Ytosk.AQN.CexV.M` of `V3AQNCexQN.lean`, at the frame `(4, 11)` at the level `0`
+(measured: `agents/…/qn-dom-f/qn7.py`, `cex_check.py`). The implications below stay valid.
 -/
 import Ytosk.V3AQNLow
 
@@ -21,7 +22,7 @@ set_option linter.unusedSectionVars false
 
 /-- **The untriggered form of `VSmallRAll`**: at every counted child `c` of every column `k`, at every level `u ≤ v(k)`
 of `k`, the components of `v(c)` are below `Ω_{v(c)}`, below the state before `c`, or below a component of `v(k)`.
-(A candidate field; not part of `Inv3V3`.) -/
+(Not part of `Inv3V3`; false at `Ytosk.AQN.CexV.M`.) -/
 def VSmallRU (M : Mat) (ρ : Valn) : Prop :=
   ∀ k c (Lc R : List Nat), CL M k = Lc ++ c :: R →
     ∀ u, LevAt M ρ k u → ¬ lt (ρ.v k) u = true → ∀ g ∈ comps u (ρ.v c),
