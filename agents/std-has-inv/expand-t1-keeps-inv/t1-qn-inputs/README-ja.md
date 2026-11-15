@@ -10,19 +10,19 @@ Status: 🟡 帰着済み（まだ開いている補題から Lean で証明済�
 
 型 `t = 1` で `P_0(x) ≠ r` の段で、`o_M(r) = ψ_{v(r)}(br)` となる `br` に対し、束 `QnInputsV3 M ρ rk r L d0 br` が成り立つ。`q ≠ r` のエンジンの 7 個の入力 `inn`、`vlt`、`before`、`kids`、`window`、`rest`、`step` である。
 
-`hQN_of_res6` が、枠の補題 `HFrameV3` と、より狭い束 `HQNRes6V3` からこれを証明する。`HQNRes6V3` の欄は 2 つである:
+`hQN_of_res7` が、枠の補題 `HFrameV3` と、より狭い束 `HQNRes7V3` からこれを証明する。`HQNRes7V3` の欄は 2 つである:
 
 - `upgR`（`QnUpgR`）。`D` の `v` の呼び出しでバンプ項が `o(r)` のものがあるときだけ求める: `o(P_0 r)` が `D` に入って `o(r)` に等しいなら、`r` は `P_0(r)` へ上げる。
-- `bad`。種の段に悪い呼び出しがあるときだけ求める: 4 欄 `vlt`、`window`、`rest`、`carry`。
+- `bad`。種の段に悪い呼び出しがあるときだけ求める: 3 欄 `window`、`rest`、`carry`（欄 `vlt` は証明済み、`bad_vlt`）。
 
 このディレクトリの子はこれらの欄である。種の段に悪い呼び出しがない行列では、残るのは `upgR` だけである。`upgR` は、標準形のすべての枠についての主張（`KeepUpg`、`qn-upg-parent` の子; `hQN_of_keep`）から出る。
 
-Lean: `HQNInputsV3`、`QnInputsV3`（`V3T1V3.lean`）; `hQN_of_res`、`HQNResV3`、`QnWit`、`StepT1Carry`、`bad_before`、`climb`、`tpLoSXIn_of_wit`、`stepT1B_of_carry`（`V3AT1QnInn.lean`）; `hQN_of_res2`、`qn_setup`、`qn_chain_o_r`、`bad_seed`、`qn_glue`、`qn_chain_fm`、`carry_clean`（`V3AT1QnCarry.lean`）; `hQN_of_res3`、`hQN_of_res4`、`QnWitV`、`cand_e2`、`cand_before`、`qnWit_of_V`、`qnWitV_of_A`（`V3AT1QnWit.lean`）; `hQN_of_res6`、`HQNRes6V3`、`QnRes6V3`、`QnBadRes`、`QnUpgR`、`cand_kid_o`、`o_eq_parent`、`wcand_grand`、`wcand_unique`、`kids_of_upgR`、`upg_chain_bump`、`wit_core`、`qnWitV_of_upgR`、`rest_clean`（`V3AT1QnKids.lean`）; `qnInputs_of_res6`、`qnInputs_of_noCand`、`qnInputs_of_clean`、`expOut1_of_res6`（`V3AT1QnSrc.lean`）; 名前空間 `Ytosk.AT1`; `KeepUpg`、`HKeepUpg`、`HQNBadV3`、`qnUpgR_of_keep`、`hQN_of_keep`、`EqUpg`、`HEqUpg`、`qnUpgR_of_eq`、`hQN_of_eq`、`keep_of_eq`、`eq_of_keep`（`V3AT1QnKeep.lean`）
+Lean: `HQNInputsV3`、`QnInputsV3`（`V3T1V3.lean`）; `hQN_of_res`、`HQNResV3`、`QnWit`、`StepT1Carry`、`bad_before`、`climb`、`tpLoSXIn_of_wit`、`stepT1B_of_carry`（`V3AT1QnInn.lean`）; `hQN_of_res2`、`qn_setup`、`qn_chain_o_r`、`bad_seed`、`qn_glue`、`qn_chain_fm`、`carry_clean`（`V3AT1QnCarry.lean`）; `hQN_of_res3`、`hQN_of_res4`、`QnWitV`、`cand_e2`、`cand_before`、`qnWit_of_V`、`qnWitV_of_A`（`V3AT1QnWit.lean`）; `hQN_of_res6`、`HQNRes6V3`、`QnRes6V3`、`QnBadRes`、`QnUpgR`、`cand_kid_o`、`o_eq_parent`、`wcand_grand`、`wcand_unique`、`kids_of_upgR`、`upg_chain_bump`、`wit_core`、`qnWitV_of_upgR`、`rest_clean`（`V3AT1QnKids.lean`）; `qnInputs_of_res6`、`qnInputs_of_noCand`、`qnInputs_of_clean`、`expOut1_of_res6`（`V3AT1QnSrc.lean`）; 名前空間 `Ytosk.AT1`; `KeepUpg`、`HKeepUpg`、`HQNBadV3`、`qnUpgR_of_keep`、`hQN_of_keep`、`EqUpg`、`HEqUpg`、`qnUpgR_of_eq`、`hQN_of_eq`、`keep_of_eq`、`eq_of_keep`（`V3AT1QnKeep.lean`）; `bad_vlt_seed`、`bad_vlt`、`HQNRes7V3`、`HQNBad7V3`、`hQN_of_res7`、`hQN_of_keep7`、`hQN_of_eq7`（`V3AT1QnVlt.lean`）
 
 ## Tree
 
 - 🟡 [qn-upg-parent](qn-upg-parent/README-ja.md) — `D` の `v` の呼び出しでバンプ項が `o(r)` のものがあり、`o(P_0 r)` が `D` に入って `o(r)` に等しいなら、`r` は `P_0(r)` へ上げる（`upgR`、`QnUpgR`）
-- 🚨 [qn-bad-calls](qn-bad-calls/README-ja.md) — 種の段に悪い呼び出しがあるとき: 悪い呼び出しで `V < A`、窓の項は `◁ A`（`vlt`、`window`）
+- 🚨 [qn-bad-calls](qn-bad-calls/README-ja.md) — 種の段に悪い呼び出しがあるとき: 悪い呼び出しでの窓の項は `◁ A`（`window`）
 - 🚨 [qn-closure-frames](qn-closure-frames/README-ja.md) — 種の段に悪い呼び出しがあるとき: `M[n]` で、悪い呼び出しの閉包の枠での 3 条件（`rest`、`ResT1Bv`）
 - 🚨 [qn-carry](qn-carry/README-ja.md) — 種の段に悪い呼び出しがあるとき: `M[n]` での、運ぶ 8 欄と根の順序（`carry`、`StepT1Carry`）
 
@@ -68,12 +68,13 @@ Lean: `HQNInputsV3`、`QnInputsV3`（`V3T1V3.lean`）; `hQN_of_res`、`HQNResV3`
   - `hQN_of_res6`: `HFrameV3 → HQNRes6V3 → HQNInputsV3`。
 - `V3AT1QnSrc.lean` で証明済み（緑、公理は同じ）: 同じ主張を 1 つの源について述べたもの。`qnInputs_of_noCand`: `D` の `v` の呼び出しでバンプ項が `o(r)` のものがなければ、その源で `QnInputsV3` が `HFrameV3` だけから成り立つ。`qnInputs_of_clean`: 種に悪い呼び出しがなければ、`HFrameV3` と `QnUpgR` から。`expOut1_of_res6`: 段 `ExpOutV3 1` を `HFrameV3`、`HQRInputsStepV3`、`HQNRes6V3` から。
 - `V3AT1QnKeep.lean` で証明済み（緑、公理は同じ）: `qnUpgR_of_keep`: `KeepUpg` から `QnUpgR`（`KeepUpg`: `i` の数える子 `c` が `o(c) = ψ_{v(i)}(y)`、`y ≠ 0`、`c` の前の状態が `y` より小さく、`y` に `Ω_{v(i)+1}` より小さい項がないなら、`c` は `i` へ上げる）。`hQN_of_keep`: `HFrameV3 → HKeepUpg → HQNBadV3 → HQNInputsV3`。`HQNBadV3` は欄 `bad` だけである。`qnUpgR_of_eq`、`hQN_of_eq`: 同じことを `EqUpg`（親と同じ `o` の値を持つ数える子は、親へ上げる）から。`keep_of_eq`、`eq_of_keep`: 最後の数える子では、`KeepUpg` の仮定と `EqUpg` の仮定は同じである。`KeepUpg` と `EqUpg` は `upgR` より強い。すべての枠での実測（例外 0）と、監査した不変条件を満たしながらこれらを破る標準形でない行列は、`qn-upg-parent/keep-upg` にある。
+- `V3AT1QnVlt.lean` で証明済み（緑、公理は同じ）: 欄 `vlt`。開いた仮定なし（`bad_vlt`）。不変条件の欄 `tplosx` を、悪い呼び出し `i` の列 `m = P_0(i)` に使う: `o(i) = Ω_{v(i)}` で、`i` は `m` の最後の数える子なので、`o(m)` の引数は `Ω_a`（`a = v(i) = V_i + A`）で終わり、`Ω_{v(m)+1}` より小さい部分を持たない。`tplosx` の 1 番目の場合は `a[seed] > v(m)` を言うが、`V_i = v(m)` の窓の項 `q` から `a[seed] ≤ v(m)` が出るので成り立たない（`add_prefix`、`fsD_app`）。2 番目の場合は `a` がバンプ項 `A` であることを言うので、`V_i + A = A`、したがって `V_i < A`（`lt_of_add_absorb`）。`hQN_of_res7`: `HFrameV3 → HQNRes7V3 → HQNInputsV3`。`hQN_of_keep7`、`hQN_of_eq7`: 欄 `upgR` の代わりに `HKeepUpg` または `HEqUpg` を使う形。
 - この実行より前の実測。86 集合すべて（空でない 83 集合、19,687,193 行列、`q ≠ r` の源 4,384,740 個、`n = 2, 3`; `tmp/codex/inv3v3_frame_qn_full_20261101.jsonl`、測定 `tmp/codex/inv3v3_frame_qn_audit_20261101.py`）で、どの欄も失敗 0: `before`、`kids`、`vlt`、`window` は悪い呼び出し 173,021 個ずつ; `inn` は証人の対 346,042 個; `rest` は第 1 条件 304,711 件、第 2 条件 676,252 件、第 3 条件 0 件（前件が成り立たない）; `step` は `M[n]` での `Inv3V3` の 23 欄それぞれ（例: `vs` 304,387,097、`vra` 227,180,790、`rootP` 8,769,480）。
 - 悪い呼び出しは接ぎ木の 3 集合 `graftQ1`、`graftQ2`、`graftQ3` にしか現れない（397 + 18,496 + 154,128 = 173,021 件）。残りの空でない 80 集合には悪い呼び出しも証人の対もない。そこでは欄 `vlt`、`kids`、`window` は空虚で、`before`、`rest`、`step` は証明済み（`bad_before`、`rest_clean`、`carry_clean`）、`inn` は「証人の対が存在しない」という主張になる（残り `upgR` から出る）。
 - 源の 3 つの場合と、この実行の上限つき標本での個数（源 119,521 個; `probe_wcand_cap6000.log`、`probe_vsf_cap6000.log`）:
   - `D` の `v` の呼び出しでバンプ項が `o(r)` のものがない: 源 102,837 個。`HQNInputsV3` は `HFrameV3` だけから出る。
   - そういう呼び出しがあり（高々 1 個）、種に悪い呼び出しがない: 源 13,251 個。残り `upgR` が要る。
-  - 種に悪い呼び出しがある: 源 3,433 個、すべて `graftQ1`、`graftQ2`。`bad` の 4 欄も要る。
+  - 種に悪い呼び出しがある: 源 3,433 個、すべて `graftQ1`、`graftQ2`。`bad` の 3 欄も要る。
 - この実行での実測（`probe_bad.py`、`probe_cand.py`、`probe_wit.py`; 記録 `*_cap6000.log`: 100 MB 未満の 79 集合それぞれの先頭 6,000 行列、352,927 行列、源 119,521 個）:
   - 候補とは、`v(i) ∈ D`、悪い形、`W_i = A` をみたす列 `i < x`（窓の条件なし）。候補は 10,133 個で、42 集合に現れる。どの候補でも: `i` の行 2 は 0 でない; `r = i + 2`; `i + 1` は `i` のバンプの子; `D` に入る `i` のバンプの孫は `r` だけ。
   - 悪い呼び出しは 5,620 個（すべて `graftQ1`、`graftQ2`）。どの悪い呼び出しでも: その行列の悪い呼び出しはそれ 1 個だけ; `V_i` は 1 項; 窓に入るのはちょうどその項; `V_i < A`; `V_i ◁ A`。
