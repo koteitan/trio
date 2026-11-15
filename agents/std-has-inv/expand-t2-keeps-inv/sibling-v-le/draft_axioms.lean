@@ -1,8 +1,10 @@
-import Ytosk.V3ASibMonoN
+import Ytosk.V3ASibCpF
 import Ytosk.V3KAG2Prefix
 /-! Axioms of the main theorems, printed without `open Classical` (full names), the types of the final theorems,
-and a type check that `hSibColV3_of_others` fits the place of `hSib3` in `translation_order_res30` and
-`translation_surj_res30` (two `example`s; no top theorem is created or changed). -/
+and type checks (`example`s; no top theorem is created or changed):
+- `hSibColV3_of_others` fits the place of `hSib3` in `translation_order_res30` and `translation_surj_res30`;
+- with `hSibColV3_of_others_CpF`, `ACpF.hSC_res` and `ACpF.hCopy_res2`, the order theorem follows from the residuals
+  other than `hSib3`, `hSC`, `hCopy` and the three narrower residuals of agent CpF, without a cycle. -/
 #print axioms Ytosk.ASib.hSibColV3_of_4
 #print axioms Ytosk.ASib.hSibColV3_iff_R
 #print axioms Ytosk.ASib.sibColW_prefix
@@ -21,7 +23,22 @@ and a type check that `hSibColV3_of_others` fits the place of `hSib3` in `transl
 #print axioms Ytosk.ASib.hSibColV3_of_route7
 #print axioms Ytosk.ASib.stepMonoSib1N_of_qn
 #print axioms Ytosk.ASib.hSibColV3_of_others
+#print axioms Ytosk.ASib.stepMonoV3_all
+#print axioms Ytosk.ASib.inv3V3_sib_of_engines
+#print axioms Ytosk.ASib.hSibColV3_of_engines
+#print axioms Ytosk.ASib.inv3V3_sib_of_others
+#print axioms Ytosk.ASib.expOut2_at
+#print axioms Ytosk.ASib.stepMono_t2_at
+#print axioms Ytosk.ASib.inv3V3_sib_of_localS
+#print axioms Ytosk.ASib.hSibColV3_of_localS
+#print axioms Ytosk.ASib.seedPF_at
+#print axioms Ytosk.ASib.seedVF_at
+#print axioms Ytosk.ASib.copyEsc2_at
+#print axioms Ytosk.ASib.inv3V3_sib_of_others_CpF
+#print axioms Ytosk.ASib.hSibColV3_of_others_CpF
 #check @Ytosk.ASib.hSibColV3_of_others
+#check @Ytosk.ASib.hSibColV3_of_engines
+#check @Ytosk.ASib.hSibColV3_of_others_CpF
 #check @Ytosk.ASib.stepMonoV3_t1
 #check @Ytosk.ASib.stepMonoV3_t0
 #check @Ytosk.ASib.stepMonoV3_t2
@@ -64,6 +81,41 @@ example (hFS : EvalFSNZ 2) {t : T} (hot : isOT t = true) {n : Nat} {tN : T}
   translation_surj_res30 hDI hF hAbsU hSeeds hQR hQN hBXU2
     (Ytosk.ASib.hSibColV3_of_others hDI hF hAbsU hSeeds hQR hQN hBXU2 hVF21 hK6 hC2R4 hFD hQNd hSC hCopy hVD hAGP)
     hVF21 hK6 hC2R4 hFD hQNd hSC hCopy hVD hAGP hFS hot hvN hlt
+
+end
+
+section
+variable (hDI : HDropInputsV3) (hF : HFrameV3)
+    (hAbsU : T0AtV3 (fun M ρ r L => T0AbsWU M r L ρ))
+    (hSeeds : T0AtV3 (fun M ρ r L => ∀ n, 2 ≤ n → ∀ σ,
+      Cons (TRIO.gexp M r L 0 0 n) σ → T0SeedsN M ρ r L n σ))
+    (hQR : HQRInputsStepV3) (hQN : HQNInputsV3)
+    (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
+    (hVF21 : T2AtV3 (fun M ρ => SeedVFResV3R21 M ρ))
+    (hK6 : T2AtV3 (fun M ρ => C2Kids6 M ρ))
+    (hC2R4 : T2AtV3 (fun M ρ => ∀ r L q k,
+      r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
+      (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = some k → T2C2RootRel4 M ρ r L q))
+    (hFD : T2AtV3 (fun M _ => T2CopyK FDshAt M))
+    (hQNd : T2AtV3 (fun M ρ => ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r →
+      par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
+    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hAGP : T2AtV3 (fun M _ => T2VRAK KAG2P M))
+    (hDom : T2AtV3 (fun M ρ => Ytosk.ACpF.T2VRACDomT M ρ))
+    (hLast2 : T2AtV3 (fun M ρ => Ytosk.ACpF.T2VRASeedCLast2 M ρ))
+    (hE3 : T2AtV3 (fun M _ => Ytosk.ACpF.T2VRACopyEsc3 M))
+
+include hDI hF hAbsU hSeeds hQR hQN hBXU2 hVF21 hK6 hC2R4 hFD hQNd hVD hAGP hDom hLast2 hE3 in
+/-- The order theorem without `hSib3`, `hSC`, `hCopy` (type check only): `HSibColV3` first, then the reductions of
+agent CpF that take it. -/
+example {A B : Mat} (hA : Std A) (hB : Std B) (hAS : A ≠ SRO) (hBE : B ≠ []) (hlt : TRIO.seqlex B A) :
+    ∃ tA tB, Val A tA ∧ Val B tB ∧ isOT tA = true ∧ isOT tB = true ∧ tB < tA :=
+  have hSib : HSibColV3 := Ytosk.ASib.hSibColV3_of_others_CpF hDI hF hAbsU hSeeds hQR hQN hBXU2 hVF21 hK6 hC2R4
+    hFD hQNd hVD hAGP hDom hLast2 hE3
+  translation_order_res30 hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib hVF21 hK6 hC2R4 hFD hQNd
+    (Ytosk.ACpF.hSC_res hBXU2 hSib hVF21 hK6 hDom hLast2)
+    (Ytosk.ACpF.hCopy_res2 hBXU2 hSib hVF21 hK6 hQNd hDom hLast2 hVD hAGP hE3)
+    hVD hAGP hA hB hAS hBE hlt
 
 end
 
