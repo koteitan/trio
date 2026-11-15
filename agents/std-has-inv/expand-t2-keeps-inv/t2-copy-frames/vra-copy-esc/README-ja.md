@@ -16,7 +16,7 @@ Lean: `T2VRACopyEsc2` (`V3T2SmallV3U2.lean`), `t2VRACopyEsc2_of`。帰着: `T2VR
 
 ## ツリー
 
-- 🚨 [esc-with-vra](esc-with-vra/README-ja.md) — `M[n − 1]` の `VSmallRAll` を仮定に加えた、写しの列の段についての主張（`T2VRACopyEsc4`）
+- 🟡 [esc-with-vra](esc-with-vra/README-ja.md) — `M[n − 1]` の `VSmallRAll` を仮定に加えた、写しの列の段についての主張（`T2VRACopyEsc4`）
 
 依存（子ではない）: [vra-qn-dom](../vra-qn-dom/README-ja.md)、[vra-seed-c](../vra-seed-c/README-ja.md)、[v-dom](../v-dom/README-ja.md)、[kag-prefix](../kag-prefix/README-ja.md)、[t2-below](../../t2-below/README-ja.md)、[sibling-v-le](../../sibling-v-le/README-ja.md)、[t2-seed-frames](../../t2-seed-frames/README-ja.md)、[c2-kids](../../c2-kids/README-ja.md)
 

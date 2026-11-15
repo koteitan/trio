@@ -16,7 +16,7 @@ Lean: `T2VRACopyEsc2` (`V3T2SmallV3U2.lean`), `t2VRACopyEsc2_of`. The reduction:
 
 ## Tree
 
-- 🚨 [esc-with-vra](esc-with-vra/README.md) — the levels of the copy columns, with `VSmallRAll` of `M[n − 1]` as a hypothesis (`T2VRACopyEsc4`)
+- 🟡 [esc-with-vra](esc-with-vra/README.md) — the levels of the copy columns, with `VSmallRAll` of `M[n − 1]` as a hypothesis (`T2VRACopyEsc4`)
 
 Depends on (not a child): [vra-qn-dom](../vra-qn-dom/README.md), [vra-seed-c](../vra-seed-c/README.md), [v-dom](../v-dom/README.md), [kag-prefix](../kag-prefix/README.md), [t2-below](../../t2-below/README.md), [sibling-v-le](../../sibling-v-le/README.md), [t2-seed-frames](../../t2-seed-frames/README.md), [c2-kids](../../c2-kids/README.md)
 
