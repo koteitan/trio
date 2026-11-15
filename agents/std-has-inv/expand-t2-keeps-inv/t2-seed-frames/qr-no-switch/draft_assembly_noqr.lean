@@ -1,18 +1,19 @@
 /-
 **Assembly sketch for the orchestrator (agent QS, 2026-11-15). Not part of the build.**
 
-The two gateway statements — order preservation and "every standard matrix has `Inv3V3`" — from the hypotheses of
-`translation_order_res30` with
+Order preservation, "every standard matrix has `Inv3V3`" and surjectivity from the hypotheses of
+`translation_order_res30` (and `HCntRoot2` for surjectivity, as in `translation_surj_res39`) with
   `hVF21`  replaced by  `hVF21Q : T2AtV3 (fun M ρ => SeedVFResV3R21Q M ρ)`   (no `pf.qr`, i.e. no `QRNoSwitchD`),
   `hK6`    removed                                                            (`hK6_holds`, `V3AQSC2Chain.lean`).
 `order_noqr` goes through `translation_order_res10` (the level of `SeedVFResV3R5`); `inv3V3_noqr` goes through
-`inv3V3_all`, because the theorems `inv3V3_res…res29` of `V3InvRes.lean` are private.
+`inv3V3_all`, because the theorems `inv3V3_res…res29` of `V3InvRes.lean` are private; `surj_noqr` repeats the chain
+`translation_surj_res30L` … `res39` on top of these two.
 Check: LEANMAN_TIMEOUT=900 leanman check --backend lean -C <repo>/Ytosk/lean <this file>
 (the modules `Ytosk.V3AQSQRFree` and `Ytosk.V3AQSC2Chain` have to be built first).
 -/
 import Ytosk.V3AQSQRFree
 import Ytosk.V3AQSC2Chain
-import Ytosk.V3InvRes
+import Ytosk.V3LBT0B
 
 namespace Ytosk.AQS
 open T Classical Ytosk Ytosk.V3Main Ytosk.V3Main.SeedPF Ytosk.WfExQ1 Ytosk.WfExQ2 Ytosk.WfAbsW Ytosk.WfT2X Ytosk.G
@@ -82,9 +83,44 @@ theorem inv3V3_noqr : ∀ M, Std M → M ≠ SRO → M ≠ [] → ∃ ρ rk, Inv
       (hSP_of4 hCan (fun M ρ rk C hz h2 => (hVF3 M ρ rk C hz h2).pf) hK hC2R)
       (hN_of8 hCan hBXU hVF3 hFD hK hQNd hSC hCopy hVD hAG))
 
+/-- Surjectivity below SRO from the same hypotheses and `HCntRoot2`: the chain `translation_surj_res30L` …
+`translation_surj_res39` with the two gateway statements replaced by `order_noqr` and `inv3V3_noqr`. -/
+theorem surj_noqr (hC : WfCofC3.HCntRoot2)
+    {t : T} (hot : isOT t = true) {n : Nat} {tN : T}
+    (hvN : Val (expand SRO n) tN) (hlt : t < tN) :
+    ∃ B, Std B ∧ B ≠ SRO ∧ Val B t := by
+  have hinv := inv3V3_noqr hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hVF21Q hC2R4 hFD hQNd hSC hCopy hVD hAGP
+  have hG : WfCofH2.HGood3 := by
+    intro M ρ rk hM hS hne hC hR
+    obtain ⟨σ, rkS, I⟩ := hinv M hM hS hne
+    exact good3_congr I.good (agree_of_cons I.cons hC I.rank)
+  have hRS : WfCofH3.HRootSP := by
+    intro M ρ rk hM hC hR
+    by_cases hS : M = SRO
+    · subst M
+      exact False.elim (not_val_SRO (root SRO ρ) ⟨ρ, rk, hC, hR, rfl⟩)
+    · by_cases he : M = []
+      · subst M
+        simp [roots]
+      · obtain ⟨σ, rkS, I⟩ := hinv M hM hS he
+        have hagree := agree_of_cons I.cons hC I.rank
+        exact ⟨rootS_congr I.rootS hagree, rootP_congr I.rootP hagree⟩
+  have hD3 := desc3_of_order (fun hA hB hAS hBE hlt =>
+    order_noqr hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hVF21Q hC2R4 hFD hQNd hSC hCopy hVD hAGP hA hB hAS hBE hlt)
+  have hT := hDiagT1_of_RP (rpType_holds hG)
+  have hE : WfCofH3.HEngPath := LB.hEngPath_of (hDropV3_of_inputs hDI) hF hQR hinv hD3 hT
+  have hBB := LB.hT0BaseB_of (hDropV3_of_inputs hDI) hF hSeeds hinv
+  have hBP := LB.hT0BaseP_of (hDropV3_of_inputs hDI) hF hSeeds hinv
+  have hG0 := LB.hCntAtG0_of (hDropV3_of_inputs hDI) hF hSeeds hinv hBB hBP
+  have hSt := LB.hCntStep0_of (hDropV3_of_inputs hDI) hF hSeeds hinv hBB hBP
+  exact WfCofC5.surj_of_C5 hD3 hG hT hE hRS (hDiagLoc_holds hG)
+    (hDiagStep_of_BT (hDiagStepBumpTop_of_argNe hG (hDiagBumpArgNe_holds hG)) hG) hG0 hSt
+    (hNoSucc1_of_RP (rpType_holds hG)) hC hot hvN hlt
+
 end
 
 #print axioms order_noqr
 #print axioms inv3V3_noqr
+#print axioms surj_noqr
 
 end Ytosk.AQS
