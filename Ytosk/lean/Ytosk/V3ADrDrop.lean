@@ -17,7 +17,8 @@
   `WeakCSBump`, `WeakCSUpg`, `ab`, `ua`.
 - `ua` is needed only for the canonical last term `W = bumpW M ρ k` (`UpgAbsC`, `ua_of_upgAbsC`).
 - `hard_descent`, `hard_descent2`: `HardArgI` follows from its gap form `HardGapI` (only the components that are not components
-  at the level `s`, lie above the old child `ψ_s(y)`, have a head subscript above `s` and are at most `H s y`).
+  at the level `s`, lie above the old child `ψ_s(y)` and above the state `B` before `cs`, have a head subscript above `s`
+  and are at most `H s y`).
 - `hDropInputsV3_of_parts : HHardGap → HBumpWeakSrc → HBumpAbs → HUpgAbsC → HDropInputsV3`: the four residuals, one per input.
 -/
 import Ytosk.V3DropV3
@@ -88,6 +89,20 @@ theorem comps_small_of_lhd {a v' v B : T} (hot : isOT v' = true) (hl : Lhd z v' 
           · subst hd
             exact absurd (lt_of_lt_of_le (T.z_lt_psi e b c) hgd) (lt_irrefl _)
   exact fun g hg => key (size g) g hg (le_refl _)
+
+/-- **A component of a subscript that changed by `⊴` or did not change.** If `v′ = v` or `v′ ◁ v`, every component of
+the old subscript `v` at the level `a` is at most `Ω_v` or at most `B`, and `Ω_{v′}` and `B` are at most `X`, then every
+component of `v′` at the level `a` is at most `X`. (Measured: most of the open components of `hard-gap` are components of
+such a subscript, with `X = H s y′`.) -/
+theorem comps_le_of_lhdE {a v' v B X : T} (hot : isOT v' = true) (hl : LhdE v' v)
+    (hfr : ∀ g ∈ comps a v, g ≤ psi v z z ∨ g ≤ B) (hΩ : psi v' z z ≤ X) (hB : B ≤ X) :
+    ∀ g ∈ comps a v', g ≤ X := by
+  intro g hg
+  have h : g ≤ psi v' z z ∨ g ≤ B := by
+    rcases hl with rfl | hl
+    · exact hfr g hg
+    · exact comps_small_of_lhd hot hl hfr g hg
+  exact h.elim (fun h => le_trans h hΩ) (fun h => le_trans h hB)
 
 /-- **`VSmallNew` at one frame, from the drop conclusion at the child.** -/
 theorem vsmallNew_at {M : Mat} {ρ ρ' : Valn} {i cs : Nat} {B : T}
@@ -1592,6 +1607,7 @@ theorem parts_of_hDropInputsV3 (h : HDropInputsV3) : HHardGap ∧ HBumpWeakSrc �
         rw [e]; simp)⟩
 
 #print axioms comps_small_of_lhd
+#print axioms comps_le_of_lhdE
 #print axioms vsmallNew_at
 #print axioms drop_all_hardWIB
 #print axioms hard_descent
