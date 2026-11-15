@@ -13,8 +13,8 @@ Checked:
   5. the whole tree in agents/README.md lists exactly all directories with their marks;
   6. a lemma marked as proved has no child with another mark;
   7. the table of the "Plan" section of agents/README.md lists exactly the open leaves (the directories marked
-     open that have no child directory), each once, with a mark of how far it was tried, and both languages
-     show the same mark.
+     open (🚨) that have no child directory), each once, with a mark of how far it was tried, and both languages
+     show the same mark. A lemma marked false (❌) is not an open leaf.
 """
 import os
 import re
@@ -22,7 +22,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 NAV = "[← Back](../README.md) | [English](README.md) | [Japanese](README-ja.md)"
-MARKS = "✅🟡🚨"
+MARKS = "✅🟡🚨❌"
 FILES = {"en": "README.md", "ja": "README-ja.md"}
 STATUS = re.compile(r"^(?:Status|状態): ([%s])" % MARKS, re.M)
 TREE_HEAD = re.compile(r"^## (?:Tree|ツリー)\s*$", re.M)
