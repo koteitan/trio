@@ -8,7 +8,7 @@ R = '/home/koteitan/proofs/trio'
 for p in [R + '/tools', R + '/tmp/wf/WfDrE', R + '/tmp/wf/WfInvD', R + '/tmp/wf/WfReM', R + '/tmp/codex']:
     sys.path.insert(0, p)
 import probe_dropres as D
-from probe_inv3_prefix import Ctx, Z, ONE, lt, le, isOT
+from probe_inv3_prefix import Ctx, Z, ONE, lt, le, isOT, sumN
 from lhd_exact import lhd, lhdE, comps
 import ytosk_eval as Y
 import invd, pv2
@@ -42,7 +42,11 @@ def probe(M):
         rs = [r for r in summ(vOpt(par1(i))) if not lt(r, W1) and lt(r, W)]
         if not rs: continue
         strong = all(lhd(r, W) for r in rs)
-        if x in C.ch(i): pos = 'x child of i'
+        def bt(Cx, d): return Y.omega(sumN([Cx.o(k) for k in Cx.ch(d)])) if M[d] == bump(i) else Z
+        if x in C.ch(i) and M[x] == bump(i):
+            same = all(bt(T, d) == bt(C, d) for d in T.ch(i))
+            pos = 'x leaf bump child of i, earlier bump terms %s' % ('unchanged' if same else 'changed')
+        elif x in C.ch(i): pos = 'x child of i, not a bump child'
         elif any(x in C.ch(j) for j in bj): pos = 'x child of a bump child'
         elif any(invd.anc0(C, j, x) for j in bj): pos = 'x below a bump child'
         else: pos = 'x elsewhere'

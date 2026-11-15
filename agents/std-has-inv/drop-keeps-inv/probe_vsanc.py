@@ -8,6 +8,7 @@ Variants (the premise on the path from i down to c):
  P    (i, cs) rewrites and every frame from cs down to P_0(c) rewrites at its child on the path (the levels of
       PathLvAll), each child on the path counted
 cs = c is VSmallF (only counted as a check).
+The variants with '<' add the premise v(i) < v(cs).
 Rewrites: the child value psi s y has B_frame < y and Om(v frame) < psi s y."""
 import sys, json, collections, os, random
 R = '/home/koteitan/proofs/trio'
@@ -54,6 +55,7 @@ def probe(M):
             def note(k):
                 cnt[k + '.cases'] += 1
                 if not ok: X(k + '.FAIL', (i, cs, c))
+            lo = lt(C.v(i), C.v(cs))                  # v(i) < v(cs)
             if depth == 0: note('VSmallF')
             else:
                 note('A')
@@ -62,6 +64,13 @@ def probe(M):
                     note('D1')
                     if rw: note('D1T')
                 if allrw and rw: note('P')
+                if lo:
+                    note('A<')
+                    if rw: note('T<')
+                    if depth == 1:
+                        note('D1<')
+                        if rw: note('D1T<')
+                    if allrw and rw: note('P<')
             allrw = allrw and rw
             cs = i; i = C.e.par(0, i); depth += 1
     return cnt, ex

@@ -16,6 +16,8 @@
 - `hDropInputsV3_of_I : HDropInputsI → HDropInputsV3`, where `HDropInputsI` has the inputs `HardArgI`, the shape of `ws`,
   `WeakCSBump`, `WeakCSUpg`, `ab`, `ua`.
 - `ua` is needed only for the canonical last term `W = bumpW M ρ k` (`UpgAbsC`, `ua_of_upgAbsC`).
+- `ab` is proved at a column that has `x` as a bump child and whose earlier bump terms do not change (`bumpAbs_lost`);
+  the residual is `BumpAbsR`.
 - `hard_descent`, `hard_descent2`: `HardArgI` follows from its gap form `HardGapI` (only the components that are not components
   at the level `s`, lie above the old child `ψ_s(y)` and above the state `B` before `cs`, have a head subscript above `s`
   and are at most `H s y`).
@@ -24,6 +26,7 @@
 import Ytosk.V3DropV3
 import Ytosk.V3OmegaComps
 import Ytosk.V3T2UpgAbs
+import Ytosk.V3T2Q
 
 namespace Ytosk.ADr
 open T Ytosk Ytosk.V3Main Ytosk.WfExQ1
@@ -1521,6 +1524,89 @@ theorem hardArgI_of_gap (h : HardGapI M x ρ ρ' rk) : HardArgI M x ρ ρ' rk :=
 
 end
 
+/-! ## `ab`: the lost leaf bump child -/
+
+/-- A summand is a single term. -/
+theorem summand_form : ∀ {t g : T}, g ∈ summands t → ∃ a y, g = psi a y z
+  | z, _, h => by simp [summands] at h
+  | psi a b c, g, h => by
+    simp only [summands, List.mem_cons] at h
+    rcases h with rfl | h
+    · exact ⟨a, b, rfl⟩
+    · exact summand_form h
+
+/-- **The absorption when `x` is a bump child of `i` and the earlier bump terms do not change.** Then the bump term of
+`i` is `ω^(S+1)` in `M` and `ω^S` in `M.take x`; a summand `r` with `ω^S ≤ r < ω^(S+1)` is `ω^S`, and
+`ω^S ◁ ω^(S+1)` (`single_between`, `lhd_omega_succ`). -/
+theorem bumpAbs_lost {M : Mat} {x : Nat} (hx : x + 1 = M.length) {ρ σ' : Valn} (hG : Good3 M ρ) {i : Nat}
+    (hxi : x ∈ children M i) (hxb : col M x = bump M i)
+    (hsame : ∀ d ∈ children (M.take x) i, bumpTerm (M.take x) σ' i d = bumpTerm M ρ i d) :
+    ∀ r ∈ summands (vOpt ρ (par M 1 i)), ¬ r < bumpW (M.take x) σ' i → r < bumpW M ρ i →
+      Lhd z r (bumpW M ρ i) := by
+  obtain ⟨XI, hXI, hXIc⟩ := children_M_eq hx i
+  have hXIx : XI = [x] := by
+    rcases hXIc with rfl | ⟨rfl, _⟩
+    · exfalso
+      rw [hXI, List.append_nil] at hxi
+      have := (mem_children_take hxi).1
+      omega
+    · rfl
+  subst hXIx
+  have hxc : children M x = [] := by
+    rw [List.eq_nil_iff_forall_not_mem]
+    intro c hc; have := mem_children hc; omega
+  have hbx : bumpTerm M ρ i x = one := by
+    unfold bumpTerm; rw [if_pos hxb, hxc]
+    simp only [List.map_nil, sumN_nil]
+    rw [omega_small (T.z_lt_psi _ _ _)]; rfl
+  set Lb := (children (M.take x) i).map (bumpTerm M ρ i) with hLb
+  have hPot : ∀ t ∈ one :: Lb, isOT t = true := fun t ht => by
+    rcases List.mem_cons.mp ht with rfl | ht
+    · rfl
+    · obtain ⟨d, _, rfl⟩ := List.mem_map.mp ht; exact isOT_bumpTerm hG i d
+  set Sp := sumN (one :: Lb) with hSp
+  have hSot : isOT Sp = true := isOT_sumN _ hPot
+  have hW : bumpW M ρ i = omega (succ Sp) := by
+    unfold bumpW
+    rw [hXI, List.map_append, List.map_singleton, hbx, ← List.cons_append, sumN_snoc,
+      add_one_eq_succ hSot, sf_ot (isOT_succ hSot)]
+  have hW' : bumpW (M.take x) σ' i = omega Sp := by
+    unfold bumpW
+    rw [List.map_congr_left hsame]
+  intro r hr hn hlt
+  rw [hW'] at hn
+  rw [hW] at hlt ⊢
+  obtain ⟨s, A, e1, e2⟩ := omega_succ_form hSot
+  rw [e1] at hn
+  rw [succ, e2] at hlt
+  have hrA : r = psi s A z := single_between (summand_form hr) hn hlt
+  rw [hrA, ← e1]
+  exact lhd_omega_succ hSot
+
+/-- **`BumpAbsCB2` outside the lost leaf bump child**: the same statement, except at a column `i` that has `x` as a
+bump child and whose earlier bump terms do not change in `M.take x`. -/
+def BumpAbsR (M : Mat) (x : Nat) (ρ : Valn) : Prop :=
+  ∀ σ', Cons (M.take x) σ' → ∀ i, entry M 1 i ≠ 0 → entry M 2 i ≠ 0 →
+    (∀ j ∈ children M i, col M j = bump M i → children M j = [x] → ρ.v x = z) →
+    (StrongG M x ρ i ∨ XParNB M x ∨ ρ.v x = z) →
+    ¬ (x ∈ children M i ∧ col M x = bump M i ∧
+      ∀ d ∈ children (M.take x) i, bumpTerm (M.take x) σ' i d = bumpTerm M ρ i d) →
+    (∀ r ∈ summands (vOpt ρ (par M 1 i)), ¬ r < bumpW (M.take x) σ' i → r < bumpW M ρ i →
+        Lhd z r (bumpW M ρ i)) ∨
+      (WkVA (σ'.v i) (ρ.v i) ∧ WCSP2 M ρ i (σ'.v i) ∧ CntX M ρ i)
+
+theorem BumpAbsCB2.toR {M : Mat} {x : Nat} {ρ : Valn} (h : BumpAbsCB2 M x ρ) : BumpAbsR M x ρ :=
+  fun σ' hσ i h1 h2 hc hg _ => h σ' hσ i h1 h2 hc hg
+
+/-- `BumpAbsCB2` from `BumpAbsR` (`bumpAbs_lost`). -/
+theorem bumpAbsCB2_of_R {M : Mat} {x : Nat} (hx : x + 1 = M.length) {ρ : Valn} (hG : Good3 M ρ)
+    (h : BumpAbsR M x ρ) : BumpAbsCB2 M x ρ := by
+  intro σ' hσ i h1 h2 hc hg
+  by_cases hl : x ∈ children M i ∧ col M x = bump M i ∧
+      ∀ d ∈ children (M.take x) i, bumpTerm (M.take x) σ' i d = bumpTerm M ρ i d
+  · exact Or.inl (bumpAbs_lost hx hG hl.1 hl.2.1 hl.2.2)
+  · exact h σ' hσ i h1 h2 hc hg hl
+
 /-! ## The four inputs as separate residuals -/
 
 /-- **The absorption at the upgrade of `x − 1`, with the canonical last term only**: `W = bumpW M ρ k` is the only `W`
@@ -1566,9 +1652,9 @@ def HBumpWeakSrc : Prop :=
     WeakCSBump M (M.length - 1) ρ (drop1 M (M.length - 1) rk) ∧
     WeakCSUpg M (M.length - 1) ρ (drop1 M (M.length - 1) rk)
 
-/-- Residual `ab`: the absorption at the bump terms, or its weak route. -/
+/-- Residual `ab`: the absorption at the bump terms, or its weak route, outside the lost leaf bump child. -/
 def HBumpAbs : Prop :=
-  ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk → BumpAbsCB2 M (M.length - 1) ρ
+  ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk → BumpAbsR M (M.length - 1) ρ
 
 /-- Residual `ua`: the absorption at the upgrade of `x − 1` (canonical form), or its weak route. -/
 def HUpgAbsC : Prop :=
@@ -1584,7 +1670,8 @@ theorem hDropInputsI_of_parts (hH : HHardGap) (hW : HBumpWeakSrc) (hA : HBumpAbs
     ⟨hardArgI_of_gap hx S.r0p S.z2 S.sibDec S.z1c S.uat I.cons I.good I.vs I.fo (hH M ρ rk hM hS hl I),
       shapeI_of_D hx S.r0p S.z2 S.sibDec S.z1c S.uat S.uab I.cons I.good (cons_of_rk hR) hR
         (hW M ρ rk hM hS hl I).1,
-      (hW M ρ rk hM hS hl I).2.1, (hW M ρ rk hM hS hl I).2.2, hA M ρ rk hM hS hl I,
+      (hW M ρ rk hM hS hl I).2.1, (hW M ρ rk hM hS hl I).2.2,
+      bumpAbsCB2_of_R hx I.good (hA M ρ rk hM hS hl I),
     ua_of_upgAbsC I.cons I.good hl (hU M ρ rk hM hS hl I)⟩
 
 /-- **`HDropInputsV3` from the four residuals** `HHardGap`, `HBumpWeakSrc`, `HBumpAbs`, `HUpgAbsC`. -/
@@ -1597,7 +1684,7 @@ theorem parts_of_hDropInputsV3 (h : HDropInputsV3) : HHardGap ∧ HBumpWeakSrc �
   ⟨fun M ρ rk hM hS hl I => (HardArg.toI (h M ρ rk hM hS hl I).hard rk).toGap,
     fun M ρ rk hM hS hl I => ⟨(BumpWeakShapeSrcB.toI (h M ρ rk hM hS hl I).ws.1).toD, WeakCS2.toBump (h M ρ rk hM hS hl I).ws.2,
       WeakCS2.toUpg (h M ρ rk hM hS hl I).ws.2⟩,
-    fun M ρ rk hM hS hl I => (h M ρ rk hM hS hl I).ab,
+    fun M ρ rk hM hS hl I => BumpAbsCB2.toR (h M ρ rk hM hS hl I).ab,
     fun M ρ rk hM hS hl I => by
       intro i k hi hu
       have hiM : i < M.length := by omega
@@ -1614,6 +1701,7 @@ theorem parts_of_hDropInputsV3 (h : HDropInputsV3) : HHardGap ∧ HBumpWeakSrc �
 #print axioms hard_descent2
 #print axioms weakCS2_of_drop
 #print axioms shapeI_of_D
+#print axioms bumpAbsCB2_of_R
 #print axioms hDropInputsV3_of_I
 #print axioms hDropInputsV3_of_parts
 #print axioms parts_of_hDropInputsV3
