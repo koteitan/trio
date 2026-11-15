@@ -11,6 +11,8 @@ have the form `B + g′` (`B` the state before `q`, `g′ ≠ 0`). What the stan
 `t2VRAQNDomW_holds` proves it for every `Lc`, with no open lemma. `t2VRAQNDomW_of` shows that it follows from
 `T2VRAQNDom`: it weakens the two bounds `g ≤ Ω_{s′}`, `g ≤ B` to `g ≤ B + Ω_{s′}`.
 The same bound at the cuts at or above a level of `r`: `t2SeedQNDomFW_holds`.
+`QVRAtW` is the corresponding one-frame condition (a candidate weak form of `VSmallRAll`), and `qVRAtW_seed_qn` shows that
+`T2VRAQNDomW` is this condition at the seed frame `(r, Lc, q)` of `N = M[n]`.
 -/
 import Ytosk.V3AQNCorner
 
@@ -114,6 +116,42 @@ theorem t2VRAQNDomW_of (h : T2VRAQNDom M ρ r L q Lc) : T2VRAQNDomW M ρ r L q L
 
 end
 
+/-! ## The weak one-frame condition at the seed frame of `N` -/
+
+/-- **One frame, one level of a weak `VSmallRAll`**: `QVRAt` (`V3T2VRA.lean`) with the bound `g ≤ pre` replaced by
+`g ≤ pre + Ω_s`. (A candidate for the field; `QVRAt` implies it. Measured with 0 violations at the expansions of the
+grafted matrices where `VSmallRAll` fails: `agents/…/qn-dom-f/graft_weak.py`.) -/
+def QVRAtW (a : T) (Lv : List T) (cv u : T) : Prop :=
+  ∀ s y, cv = psi s y z →
+    (lt (spArg a z (sumN Lv)) y = true ∧ lt (psi a z z) (psi s y z) = true) →
+    (split y (psi (succ s) z z)).1 ≠ z → ¬ lt a u = true →
+    ∀ g ∈ comps u s, g ≤ psi s z z ∨ g ≤ app (spArg a z (sumN Lv)) (psi s z z) ∨ ∃ d ∈ comps u a, g ≤ d
+
+theorem QVRAt.toW {a : T} {Lv : List T} {cv u : T} (h : QVRAt a Lv cv u) : QVRAtW a Lv cv u := by
+  intro s y hsy ht hhz hu g hg
+  rcases h s y hsy ht hhz hu g hg with h1 | h1 | h1
+  · exact Or.inl h1
+  · right; left
+    by_cases hB : spArg a z (sumN Lv) = z
+    · rw [hB] at h1 ⊢; exact le_trans h1 (z_le _)
+    · exact le_trans h1 (le_of_lt (lt_app_left hB (by simp)))
+  · exact Or.inr (Or.inr h1)
+
+/-- **The weak condition at the seed frame `(r, Lc, q)` of `N = M[n]`** (qn): if `o_N(q)` has the subscript
+`s′ = qnS`, then `T2VRAQNDomW` is `QVRAtW` at the levels of `r` in `M`. With `t2VRAQNDomW_holds` this frame needs no
+residual. -/
+theorem qVRAtW_seed_qn {M : Mat} {ρ : Valn} {r L q : Nat} {Lc : List Nat} {oq Y : T}
+    (hoq : oq = psi (qnS M ρ r L q) Y z) (hW : T2VRAQNDomW M ρ r L q Lc) :
+    ∀ u, LevAt M ρ r u → QVRAtW (ρ.v r) (Lc.map ρ.o) oq u := by
+  intro u hu s y hsy _ _ hu2 g hg
+  rw [hoq] at hsy
+  injection hsy with hs _ _
+  subst hs
+  rcases hW u hu hu2 g hg with h1 | h1
+  · exact Or.inr (Or.inl h1)
+  · exact Or.inr (Or.inr h1)
+
+#print axioms qVRAtW_seed_qn
 #print axioms t2VRAQNDomW_holds
 #print axioms t2SeedQNDomFW_holds
 #print axioms t2VRAQNDomW_of
