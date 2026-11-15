@@ -115,17 +115,20 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
   `tmp/wf/WfExQ/audit3.py`, `tools/probe_frame7.py`, `tools/probe_trigs0.py`, `tools/probe_leafg.py`). Failures: 0
   in every field. Read fields: `cap40000_live.json`, at most 40,000 random matrices from each of the 79 sets below
   100 MB, 1,415,678 matrices below SRO, 528,081 of them with a frame `t = 1`, `q ≠ r`. Unread fields:
-  `cap6000.json`, 6,000 from each of these sets, 352,923 matrices.
+  `cap6000.json`, 6,000 from each of these sets, 352,923 matrices. Leaf pairs: also `leaf_full_small.json`, every
+  matrix of the 79 sets (the shape form `TP1LeafPfx` has no exception in the 1,984 pairs). Two of the seven sets
+  above 100 MB, 100,000 matrices each (`big_cap100000_live.json`: `graftA3`, `graftQ3`): `adsx` 622,601 instances,
+  `aus` 29,468, `tplosx` 764,485, 0 failures, no leaf pair.
 
   | Field | Instances | Matrices with an instance |
   |---|---|---|
   | `adsx` | 851,756 (15,352 hold by the bad-shape disjunct) | 229,901 |
   | `aus` | 139,923 | 68,949 |
   | `tplosx` | 1,703,429 (30,704 hold by the bad-shape disjunct) | 310,427 |
-  | `TP1LeafG` | 625 (377 at frames of `D`, `t = 1`, `q ≠ r`) | 444 |
+  | `TP1LeafG` | 625 (377 at frames of `D`, `t = 1`, `q ≠ r`); on all 5,142,114 matrices of the 79 sets: 1,984 | 444; 1,363 |
   | `TP1C` at the frames of `D`, `t = 1`, `q ≠ r` | 3,024,564 | 503,494 |
-  | `TP1WLeafG`, limit leaves | 212 | 160 |
-  | `TP1WLeafG`, successor leaves | 0 | 0 |
+  | `TP1WLeafG`, limit leaves | on all 5,142,114 matrices: 1,838 | 1,261 |
+  | `TP1WLeafG`, successor leaves | on all 5,142,114 matrices: 0 | 0 |
   | `tploq` | 386,042 | 20,220 |
   | `auw0` | 1,121 | 568 |
   | `trigs` | 5,254 | 5,254 |

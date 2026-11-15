@@ -35,10 +35,11 @@ No children. This lemma is a leaf.
 - **Reduction to a shape** (proved): `tp1LeafG_of_pfx`. If `k = s + t` then `t ≠ 0` (as `s < k`), `t` has the hole
   of `k`, `fsD(k, η) = s + fsD(t, η)` (`fsD_app`) and `fsD(t, η) ≠ 0` for `η ≠ 0` (`fsD_ne_z_oh`), so
   `s < fsD(k, η)` for every `η ≠ 0` (`lt_fsD_app`). The index `ψ_{holeLev y}(1)` plays no role.
-- Measured (`../cap40000_live.json`, 1,415,678 matrices below SRO from the 79 sets below 100 MB): 625 leaf pairs
-  in 444 matrices; 0 failures of `TP1LeafG`; in all 625 `s` is a sum-prefix of `k`; in 599 `s < fsD(k, 0)`, in the
-  other 26 `s < fsD(k, 1)`. 377 of the pairs are at frames `(i, c)` with `i`, `c` in `D` of a last column of type
-  `t = 1`, `q ≠ r`: the place where the consumer uses `TP1C`.
+- Measured on every matrix of the 79 sets below 100 MB (`../leaf_full_small.json`, 5,142,114 matrices below SRO):
+  1,984 leaf pairs in 1,363 matrices; 0 failures of `TP1LeafG`; in all 1,984 `s` is a sum-prefix of `k` (0
+  exceptions to `TP1LeafPfx`); in 1,954 `s < fsD(k, 0)`, in the other 30 `s < fsD(k, 1)`. In the sample
+  `../cap40000_live.json` (1,415,678 matrices) 377 of the 625 pairs are at frames `(i, c)` with `i`, `c` in `D` of a
+  last column of type `t = 1`, `q ≠ r`: the place where the consumer uses `TP1C`.
 - Smallest instance (20 columns; `python3 ../dump.py` on the matrix below): `i = 0`, `c = 4`, `B = Ω_{Ω_s}`,
   `y = Ω_{Ω_k}`, `s = v(4) = ψ_0(ψ_1(ψ_0(1)) + ψ_1(1))`, `k = s + ψ_0(Ω_1)`. `Ω_s` in `B` is `o(3)` (through
   `v(1) = ω^{o(3)}`): column 3 upgrades to `c = 4`, so `v(3) = v(4)`. `k = v(15) = v(16)`: `P_1(16) = 12`, column
