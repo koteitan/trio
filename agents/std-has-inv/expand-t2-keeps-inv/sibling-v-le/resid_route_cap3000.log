@@ -1,0 +1,111 @@
+grafts_ab 0 0
+ext2b2Sf 0 0
+graftAb 0 0
+cex36 1 0
+std_ab2S 27 0
+hunt_found 37 0
+std_ab2G 78 0
+std_ab2 145 0
+b2t0test 280 0
+graft36 380 0
+graftBb2Sf 848 0
+graftBb 1604 0
+g36_1 2673 0
+ext2b2G 4613 0
+shapegrow 6985 0
+ext2b2S 9118 0
+ext2b2St 11251 0
+graftBb2St_x2 13924 0
+graftBb2St_x0 16632 0
+graftBb2St_g2 19343 0
+graftBb2St_p0 22054 0
+cbadext 25050 0
+graftBb2St_g0 27788 0
+graftBb2St_p1 30788 0
+graftC 33631 0
+graft_sib 36631 0
+ext2b2 39631 0
+graft36b 42631 0
+graftBb2St_x1 45631 0
+g36_2 48549 0
+graftBb2St_g1 51549 0
+graft3 54549 0
+graftQ1 57549 0
+b2grow1 60549 0
+graftA 63549 0
+graftAn 66549 0
+graft_b2 69549 0
+graft5 72502 0
+graft2 75498 0
+graftF_a 78392 0
+graftF_b 81305 0
+d3s 84302 0
+graftw1 87302 0
+graft36c 90302 0
+graftH 93210 0
+b2grow2 96210 0
+graft4 99160 0
+lift2 102160 0
+graftG 105065 0
+graftF 107965 0
+graftBb2St 110965 0
+graftBb2S 113965 0
+lift1 116965 0
+std_a 119566 0
+std_an2 122172 0
+graftU 125121 0
+graftD 128049 0
+graftM36x 131049 0
+graftBb2G 134049 0
+graftR 137009 0
+graftw2 140009 0
+graftM36 143008 0
+graftE 145970 0
+graftBn2 148970 0
+graftQ2 151970 0
+graftBb2 154970 0
+graftA1 157970 0
+deep3 160968 0
+deep2 163966 0
+t0ext 166966 0
+graftA2 169966 0
+ext1x 172965 0
+graftBn 175965 0
+graftB 178965 0
+e3exp 181949 0
+Cprime 184946 0
+ext3s 187946 0
+ext1 190945 0
+expP 193945 0
+193945 steps
+1216 t0 SibCopyU4 equal
+1094 t0 SibCopyU4 strict
+2310 t0 SibCopyU4=True
+688 t0 StepMonoSibV3 equal
+170 t0 StepMonoSibV3 strict
+858 t0 StepMonoSibV3=True
+87918 t0 StepMonoV3=True
+2609680 t0 columns i<x
+160026 t0 columns with v_N(i)<v_M(i)
+1410 t0 copy pair: w copy root, u < x
+900 t0 copy pair: w inside a copy, u >= x
+32 t1 SibCopyU4 equal
+2628 t1 SibCopyU4 strict
+2660 t1 SibCopyU4=True
+1188 t1 StepMonoSibV3 equal
+1080 t1 StepMonoSibV3 strict
+2268 t1 StepMonoSibV3=True
+180306 t1 StepMonoV3=True
+6479486 t1 columns i<x
+394026 t1 columns with v_N(i)<v_M(i)
+2660 t1 copy pair: w inside a copy, u >= x
+15 t2 SibCopyU4 equal
+777 t2 SibCopyU4 strict
+792 t2 SibCopyU4=True
+748 t2 StepMonoSibV3 equal
+162 t2 StepMonoSibV3 strict
+910 t2 StepMonoSibV3=True
+119666 t2 StepMonoV3=True
+4703638 t2 columns i<x
+378950 t2 columns with v_N(i)<v_M(i)
+792 t2 copy pair: w inside a copy, u >= x
