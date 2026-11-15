@@ -12,11 +12,11 @@
 
 - `q < h`（`q` は `f(a*) = V′ + (a* − V)` で吸収される）、
 - `u < s`、
-- 「`s = V` で `q` が `V` の加数」でない、
+- `q` は `s` の加数でない、
 
 のこと。このとき、次の 2 つの場合に、`q` の段 `u` の成分 `g` はすべて、`g ≤ Ω_{f(a)}`、または `g ≤ sh V V′ (spArg(a, 0, ΣLv))`、または `f(a)` の段 `u` の成分 `d` で `g ≤ d`（`VDomU` の結論。`a` でのもの）:
 
-- (A) `q` は `V` の加数で `AbsBase` を満たし（このとき `s < V`）、`ε_0 = ψ_0(Ω_1)` より小さくない
+- (A) `q` は `V` の加数で `AbsBase` を満たし（このとき `s < V`。`s = V` なら `V` の加数は `s` の加数だから）、`ε_0 = ψ_0(Ω_1)` より小さくない
 - (B) その歩で `P_0(x) ≠ r`（写しの根が上がる）で、`q` は `V′` の最後の加数で、`AbsBase` を満たし、`ε_0` より小さくない
 
 Lean: `VDomUR3`, `t2VRAK_VDomU_of_R3`, `comps_small` (`V3ACpVSmall.lean`)、`VDomUR2`, `t2VRAK_VDomUR_of_2` (`V3ACpVVDom2.lean`)、`VDomUR`, `AbsBase`, `desc` (`V3ACpVVDom.lean`)。名前空間 `Ytosk.ACpV`。最上位の定理の形では `T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomUR3 M V V' a Lv u) M)`。

@@ -10,12 +10,12 @@ Term facts (no matrix), for standard `V < V′`, `u ≤ V`, standard `a`:
   bound at `a`.
 - `vdu_base`: if `a − V = 0` or its head `h = ψ_s(y)` has `s ≤ V`, then `f(a) = V′ + (a − V)` and a summand `q` of
   `V′` is kept in `f(a)` or absorbed (`q < h`). The components of an absorbed `q` are below components of `f(a)`
-  when `s ≤ u` (no components, or the same subscript `s = u` and standard form), and when `s = V` and `q` is a
-  summand of `V` (they are components of the subscript `V` of `h`).
+  when `s ≤ u` (no components, or the same subscript `s = u` and standard form), and when `q` is a summand of `s`
+  (they are components of the subscript `s` of `h`; for `s = V` this is every summand of `V`).
 - `desc V n a`: replace `a` by `s₀` while the head of `a − V` has a subscript `s₀ > V`.
 - `vdu_desc`: a component of `V′` is `≤ Ω_{f(a)}`, below a component of `f(a)`, or it belongs to a summand `q`
-  with `AbsBase V V′ u a* q`, `a* = desc V (size a) a`: `q` absorbed at the base, `u < s`, and not (`s = V` and `q` a
-  summand of `V`).
+  with `AbsBase V V′ u a* q`, `a* = desc V (size a) a`: `q` absorbed at the base, `u < s`, and `q` not a summand
+  of `s`.
 
 The residual `VDomUR` is `VDomU` asked only for the components of the summands `q` with `AbsBase`
 (`vDomU_of_R`, and conversely `vDomUR_of_vDomU`).
@@ -101,9 +101,9 @@ theorem comps_add_split (u s y c : T) : ∀ W : T, isOT W = true → ∀ g ∈ c
           exact ⟨q, by simp only [summands, List.mem_cons]; exact Or.inr hq, hql, hgq⟩
 
 /-- **The absorbed summands at a base `a`** that the term lemmas do not cover: `q` is a summand of `V′` below the
-head `h = ψ_s(y)` of `a − V`, `u < s`, and not (`s = V` and `q` is a summand of `V`). -/
+head `h = ψ_s(y)` of `a − V`, `u < s`, and `q` is not a summand of `s`. -/
 def AbsBase (V V' u a q : T) : Prop :=
-  q ∈ summands V' ∧ q < head (sub a V) ∧ u < lev (sub a V) ∧ ¬ (lev (sub a V) = V ∧ q ∈ summands V)
+  q ∈ summands V' ∧ q < head (sub a V) ∧ u < lev (sub a V) ∧ q ∉ summands (lev (sub a V))
 
 /-- **The base of the descent**: a component of `V′` is below a component of `f(a)`, or it belongs to an absorbed
 summand that the term lemmas do not cover. -/
@@ -130,9 +130,9 @@ theorem vdu_base {V V' u a : T} (hV' : isOT V' = true) (ha : isOT a = true) (huV
     rcases comps_add_split u s y c V' hV' g hg with hk | ⟨q, hq, hql, hgq⟩
     · exact Or.inl ⟨g, by rw [hfa]; exact hk, le_refl _⟩
     · by_cases hu : u < s
-      · by_cases hv : s = V ∧ q ∈ summands V
+      · by_cases hv : q ∈ summands s
         · have hsu : ¬ s < u := not_lt.mpr (le_of_lt hu)
-          have hgV : g ∈ comps u s := by rw [hv.1]; exact comps_of_mem_summands hv.2 hgq
+          have hgV : g ∈ comps u s := comps_of_mem_summands hv hgq
           exact Or.inl ⟨g, htail (comps_psi_mem_of hsu (Or.inr (Or.inr (Or.inl hgV)))), le_refl _⟩
         · exact Or.inr ⟨q, ⟨hq, hql, hu, hv⟩, hgq⟩
       · left
@@ -214,8 +214,8 @@ theorem vdu_desc {V V' u : T} (hV : isOT V = true) (hV' : isOT V' = true) (hVV :
       · exact Or.inr h'
 
 /-- **The residual of `VDomU`**: `VDomU` asked only for the components of the summands `q` of `V′` that are absorbed
-at the base `a* = desc V (size a) a` (`q < h`, `h = ψ_s(y)` the head of `a* − V`), with `u < s` and not
-(`s = V` and `q` is a summand of `V`). -/
+at the base `a* = desc V (size a) a` (`q < h`, `h = ψ_s(y)` the head of `a* − V`), with `u < s` and `q` not a
+summand of `s`. -/
 def VDomUR (V V' a : T) (Lv : List T) (u : T) : Prop :=
   ∀ q, AbsBase V V' u (desc V (size a) a) q → ∀ g ∈ comps u q,
     g ≤ psi (shf V V' a) z z ∨ g ≤ sh V V' (spArg a z (sumN Lv)) ∨ ∃ d ∈ comps u (shf V V' a), g ≤ d

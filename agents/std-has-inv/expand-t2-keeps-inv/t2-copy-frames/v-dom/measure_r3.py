@@ -1,7 +1,8 @@
 """measure_r3: the instances of the residual VDomUR3 (V3ACpVSmall.lean) at the copy frames (n = 2, 3).
 (A): q in summands V, not q < eps_0, AbsBase V V' u a* q.
 (B): the step has P_0(x) != r, q = last V', not q < eps_0, AbsBase V V' u a* q.
-AbsBase: q in summands V', q < h (h = head (sub a* V)), u < lev h, not (lev h = V and q in summands V).
+AbsBase: q in summands V', q < h (h = head (sub a* V)), u < lev h, q not in summands (lev h).
+(measure_r3_small.log was made with the earlier clause 'not (lev h = V and q in summands V)', which admits more q.)
 Counted per (frame, level, q): instances of (A) and (B), those where comps u q has a nonzero element, and
 failures of the conclusion (g <= Omega_{f a}, g <= sh B, or g <= a component of f(a)).
 Also the instances of VDomUR2 that VDomUR3 drops (q < eps_0), with and without a nonzero component.
@@ -30,7 +31,7 @@ def measure(matrix):
                 if not lt(u, h[0]): continue
                 cfa = None
                 for q in sV2:
-                    if not lt(q, h) or (h[0] == V and q in sV): continue
+                    if not lt(q, h) or q in summ(h[0]): continue
                     cls = 'A' if q in sV else ('B' if (q == W and up) else 'other')
                     small = lt(q, EPS0)
                     cq = comps(u, q); nz = any(g != Z for g in cq)

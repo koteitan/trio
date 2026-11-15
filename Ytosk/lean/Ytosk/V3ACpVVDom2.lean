@@ -6,7 +6,7 @@ At a copy frame `V = v_P(r) = v_M(r)` (`vP_eq_ctx`), and `V′ = v_N(r + L)` is 
 or `1`, or (upgrade case) the last summand `W` of `V′`. The components of `1` are `0`.
 
 The residual `VDomUR2`: the alternatives of `VDomU` for the components of
-- (A) a summand `q` of `V` with `AbsBase` (then the head of `a* − V` has a subscript strictly below `V`),
+- (A) a summand `q` of `V` with `AbsBase`,
 - (B) in the upgrade case, the last summand of `V′` when it has `AbsBase`.
 -/
 import Ytosk.V3ACpVVDom

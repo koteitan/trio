@@ -1,0 +1,17 @@
+expPt2.pkl used 20000 of 2460115 106 s {"(step, level)": 11464, "(step, level) w<V u=0": 10, "(step, level) w<V u=w": 12, "(step, level) w<V w<u": 96, "(step, level) w=0 u=0": 5416, "(step, level) w=0 w<u": 3694, "(step, level) w=V 0<u<w": 506, "(step, level) w=V u=0": 622, "(step, level) w=V u=w": 1108, "antecedent": 10, "t2 steps with q != r": 4026}
+ext2.pkl used 20000 of 1497986 114 s {"(step, level)": 12704, "(step, level) w<V u=0": 10, "(step, level) w<V u=w": 12, "(step, level) w<V w<u": 96, "(step, level) w=0 u=0": 6164, "(step, level) w=0 w<u": 4076, "(step, level) w=V 0<u<w": 527, "(step, level) w=V u=0": 655, "(step, level) w=V u=w": 1164, "antecedent": 10, "t2 steps with q != r": 4539}
+ext2n2.pkl used 20000 of 1493913 121 s {"(step, level)": 13998, "(step, level) w<V u=0": 10, "(step, level) w<V u=w": 12, "(step, level) w<V w<u": 96, "(step, level) w=0 u=0": 6976, "(step, level) w=0 w<u": 4486, "(step, level) w=V 0<u<w": 533, "(step, level) w=V u=0": 683, "(step, level) w=V u=w": 1202, "antecedent": 10, "t2 steps with q != r": 5066}
+std_b.pkl used 20000 of 7410825 135 s {"(step, level)": 14690, "(step, level) w<V u=0": 10, "(step, level) w<V u=w": 12, "(step, level) w<V w<u": 96, "(step, level) w=0 u=0": 7572, "(step, level) w=0 w<u": 4568, "(step, level) w=V 0<u<w": 533, "(step, level) w=V u=0": 687, "(step, level) w=V u=w": 1212, "antecedent": 10, "t2 steps with q != r": 5408}
+t2ext.pkl used 20000 of 1207960 149 s {"(step, level)": 19176, "(step, level) w<V u=0": 10, "(step, level) w<V u=w": 12, "(step, level) w<V w<u": 96, "(step, level) w=0 u=0": 8834, "(step, level) w=0 w<u": 7792, "(step, level) w=V 0<u<w": 533, "(step, level) w=V u=0": 687, "(step, level) w=V u=w": 1212, "antecedent": 10, "t2 steps with q != r": 6845}
+19176 (step, level)
+10 (step, level) w<V u=0
+12 (step, level) w<V u=w
+96 (step, level) w<V w<u
+8834 (step, level) w=0 u=0
+7792 (step, level) w=0 w<u
+533 (step, level) w=V 0<u<w
+687 (step, level) w=V u=0
+1212 (step, level) w=V u=w
+10 antecedent
+6845 t2 steps with q != r
+seconds 149

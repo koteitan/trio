@@ -12,11 +12,11 @@ At a copy frame `(a, Lv)` and a level `u` (as supplied by `T2VRAK`): let `a*` be
 
 - `q < h` (`q` is absorbed in `f(a*) = V′ + (a* − V)`),
 - `u < s`,
-- not (`s = V` and `q` is a summand of `V`).
+- `q` is not a summand of `s`.
 
 Then every component `g` of `q` at `u` satisfies `g ≤ Ω_{f(a)}`, or `g ≤ sh V V′ (spArg(a, 0, ΣLv))`, or `g ≤ d` for a component `d` of `f(a)` at `u` (the conclusion of `VDomU`, at `a`), in two cases:
 
-- (A) `q` is a summand of `V` with `AbsBase` (then `s < V`), and `q` is not below `ε_0 = ψ_0(Ω_1)`,
+- (A) `q` is a summand of `V` with `AbsBase` (then `s < V`, because a summand of `V` is a summand of `s` when `s = V`), and `q` is not below `ε_0 = ψ_0(Ω_1)`,
 - (B) `P_0(x) ≠ r` at the step (the copy root upgrades), and `q` is the last summand of `V′`, with `AbsBase` and not below `ε_0`.
 
 Lean: `VDomUR3`, `t2VRAK_VDomU_of_R3`, `comps_small` (`V3ACpVSmall.lean`); `VDomUR2`, `t2VRAK_VDomUR_of_2` (`V3ACpVVDom2.lean`); `VDomUR`, `AbsBase`, `desc` (`V3ACpVVDom.lean`). Namespace `Ytosk.ACpV`. In the form of the top theorem: `T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomUR3 M V V' a Lv u) M)`.
