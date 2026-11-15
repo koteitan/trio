@@ -8,7 +8,8 @@
   WfDrE1.lean) no longer takes `VSmallNew`.
 - `hard` (`HardArg`) is needed only in its inductive form `HardArgI`: with `v′(i) = v(i)` and the drop conclusion
   `PO`, `PV2` at the child `cs` and at every column whose `o` call has a smaller rank than the `o` call of `i`.
-- `ws`: its second part `WeakCS2` follows from the drop conclusion (`weakCS2_of_drop`); the induction needs it only at a
+- `ws`: its first part is needed only for a weak source without a counted child (`BumpWeakShapeI`, `shape_at`); its second
+  part `WeakCS2` follows from the drop conclusion (`weakCS2_of_drop`); the induction needs it only at a
   bump-type column (`WeakCSBump`) and at an upgrade source whose target changes weakly without `CS` (`WeakCSUpg`). The bump
   frame `g_levelBI`, `bump_relBI`, `bump_dropBI` is a copy of `g_levelB2`, `bump_relB2`, `bump_dropB2` of WfSdP2.lean.
 - `hDropInputsV3_of_I : HDropInputsI → HDropInputsV3`, where `HDropInputsI` has the inputs `HardArgI`, the shape of `ws`,
@@ -329,6 +330,50 @@ def WeakCSUpg (M : Mat) (x : Nat) (ρ ρ' : Valn) : Prop :=
   ∀ i k, i + 1 < x → entry M 2 i = 0 → upg M i = some k → ρ'.v i = ρ'.v k → ρ.v i = ρ.v k →
     PV2 M ρ ρ' k → ¬ LhdE (ρ'.v k) (ρ.v k) → ¬ CS (ρ'.v k) → WCSP2 M ρ i (ρ'.v k)
 
+/-- **The shape of the weak sources, inductive form**: `BumpWeakShapeSrcB` only for a weak source `k < x` that has no
+counted child, with the drop conclusion `PV2` at `k` as a premise. (With `PV2` at `k`, a weak source has `CntX M ρ k`;
+its second alternative contradicts `col M j = bump M i`, its third alternative is the conclusion.) -/
+def BumpWeakShapeI (M : Mat) (x : Nat) (ρ ρ' : Valn) : Prop :=
+  ∀ i, entry M 1 i ≠ 0 → entry M 2 i ≠ 0 → ∀ j ∈ children M i, col M j = bump M i →
+    ∀ k ∈ children M j, (∃ w y, w ≠ z ∧ ρ.o k = psi w y z) →
+      k < x → ρ'.o k ≠ ρ.o k → ¬ LhdE (ρ'.v k) (ρ.v k) → PV2 M ρ ρ' k →
+      (∀ c ∈ children M k, ¬ Counted M k c) →
+      x ∈ children M i → Counted M i x → UpgBad M ρ (M.length - 2) ∧ BadPos M
+
+theorem BumpWeakShapeSrcB.toI {M : Mat} {x : Nat} {ρ ρ' : Valn} (h : BumpWeakShapeSrcB M x ρ ρ') :
+    BumpWeakShapeI M x ρ ρ' :=
+  fun i h1 h2 j hj hjb k hk hok hkx hne hlv _ _ hxi hxc =>
+    h i h1 h2 j hj hjb k hk hok (Or.inr ⟨hkx, hne, hlv⟩) hxi hxc
+
+/-- One instance of `BumpWeakShapeSrcB` from the inductive form and `PV2` at the weak source. -/
+theorem shape_at {M : Mat} {x : Nat} {ρ ρ' : Valn} (hI : BumpWeakShapeI M x ρ ρ') {i j k : Nat}
+    (h1 : entry M 1 i ≠ 0) (h2 : entry M 2 i ≠ 0) (hj : j ∈ children M i) (hjb : col M j = bump M i)
+    (hk : k ∈ children M j) (hok : ∃ w y, w ≠ z ∧ ρ.o k = psi w y z)
+    (hkx : (k = x ∧ children M j = [x] ∧ ¬ LhdE (ρ'.v i) (ρ.v i)) ∨
+      (k < x ∧ ρ'.o k ≠ ρ.o k ∧ ¬ LhdE (ρ'.v k) (ρ.v k)))
+    (hPV : k < x → PV2 M ρ ρ' k) (hxi : x ∈ children M i) (hxc : Counted M i x) :
+    UpgBad M ρ (M.length - 2) ∧ BadPos M := by
+  rcases hkx with ⟨hkx, _, _⟩ | ⟨hkx, hne, hlv⟩
+  · exfalso
+    have e1 := (mem_children_iff.mp hk).2
+    have e2 := (mem_children_iff.mp hxi).2
+    rw [hkx, e2] at e1
+    have : i = j := by simpa using e1
+    have := (mem_children hj).1
+    omega
+  · rcases (hPV hkx).1 with h | ⟨_, _, hc⟩
+    · exact absurd h hlv
+    · rcases hc with h | ⟨_, hnb, _⟩ | ⟨_, hub, hbp⟩
+      · exact hI i h1 h2 j hj hjb k hk hok hkx hne hlv (hPV hkx) h hxi hxc
+      · exact absurd hjb (hnb j i (mem_children_iff.mp hk).2 (mem_children_iff.mp hj).2)
+      · exact ⟨hub, hbp⟩
+
+/-- **`BumpWeakShapeSrcB` from its inductive form and the drop conclusion.** -/
+theorem shapeSrcB_of_I {M : Mat} {x : Nat} {ρ ρ' : Valn} (hI : BumpWeakShapeI M x ρ ρ')
+    (hD : ∀ i, i < x → PV2 M ρ ρ' i) : BumpWeakShapeSrcB M x ρ ρ' :=
+  fun _ h1 h2 _ hj hjb k hk hok hkx hxi hxc =>
+    shape_at hI h1 h2 hj hjb hk hok hkx (fun h => hD k h) hxi hxc
+
 theorem WeakCS2.toBump {M : Mat} {x : Nat} {ρ ρ' : Valn} (h : WeakCS2 M x ρ ρ') : WeakCSBump M x ρ ρ' :=
   fun i hi _ _ _ hl => h i hi hl
 
@@ -499,7 +544,7 @@ theorem bump_relBI {M : Mat} {x : Nat} (hx : x + 1 = M.length)
     {ρ ρ' : Valn} {rk : Bool → Nat → Nat}
     (hC : Cons M ρ) (hG : Good3 M ρ) (hC' : Cons (M.take x) ρ') (hRk' : Rk (M.take x) rk)
     (hKD : BumpKidsDec M ρ) (hTD : BumpTermDec M ρ) (hAbs : BumpAbsCB2 M x ρ)
-    (hShape : BumpWeakShapeSrcB M x ρ ρ') (hWCb : WeakCSBump M x ρ ρ')
+    (hShape : BumpWeakShapeI M x ρ ρ') (hWCb : WeakCSBump M x ρ ρ')
     {i : Nat} (hi : i < x)
     (hIH : ∀ j ∈ children M i, col M j = bump M i → ∀ k ∈ children M j, k < x →
       PO ρ ρ' k ∧ PV2 M ρ ρ' k)
@@ -779,7 +824,8 @@ theorem bump_relBI {M : Mat} {x : Nat} (hx : x + 1 = M.length)
         rw [hXI, List.append_nil] at hc
         exact hTnc c hc
       · by_cases hxc : Counted M i x
-        · obtain ⟨hub, hbp⟩ := hShape i h1 h2 jl hjlM hjlb k hk ⟨w, y, hw, hok⟩ hkx' hxi hxc
+        · obtain ⟨hub, hbp⟩ := shape_at hShape h1 h2 hjlM hjlb hk ⟨w, y, hw, hok⟩ hkx'
+            (fun hkx => (hIH jl hjlM hjlb k hk hkx).2) hxi hxc
           refine Or.inr (Or.inr ⟨fun c hc hcnt => ?_, hub, hbp⟩)
           rw [hXI] at hc
           rcases List.mem_append.mp hc with hc | hc
@@ -797,7 +843,7 @@ theorem bump_dropBI {M : Mat} {x : Nat} (hx : x + 1 = M.length)
     {ρ ρ' : Valn} {rk : Bool → Nat → Nat}
     (hC : Cons M ρ) (hG : Good3 M ρ) (hC' : Cons (M.take x) ρ') (hRk' : Rk (M.take x) rk)
     (hKD : BumpKidsDec M ρ) (hTD : BumpTermDec M ρ) (hAbs : BumpAbsCB2 M x ρ)
-    (hShape : BumpWeakShapeSrcB M x ρ ρ') (hWCb : WeakCSBump M x ρ ρ') :
+    (hShape : BumpWeakShapeI M x ρ ρ') (hWCb : WeakCSBump M x ρ ρ') :
     ∀ i, i < x → (∀ j ∈ children M i, col M j = bump M i → ∀ k ∈ children M j, k < x →
         PO ρ ρ' k ∧ PV2 M ρ ρ' k) → ChgX M x false i → entry M 1 i ≠ 0 → entry M 2 i ≠ 0 →
       PV2 M ρ ρ' i := by
@@ -1044,7 +1090,7 @@ theorem drop_all_hardWIB {M : Mat} {x : Nat} (hx : x + 1 = M.length)
     (hVS : VSmallF M ρ) (hF : FrameClosed M ρ) (hFO : FrameOT M ρ)
     (hHard : HardArgI M x ρ ρ' rk)
     (hKD : BumpKidsDec M ρ) (hTD : BumpTermDec M ρ) (hAbs : BumpAbsCB2 M x ρ)
-    (hShape : BumpWeakShapeSrcB M x ρ ρ') (hWCb : WeakCSBump M x ρ ρ') (hWCu : WeakCSUpg M x ρ ρ')
+    (hShape : BumpWeakShapeI M x ρ ρ') (hWCb : WeakCSBump M x ρ ρ') (hWCu : WeakCSUpg M x ρ ρ')
     (hX1 : ∀ i k W, i + 1 = x → upg M i = some k → ρ.v k = add (vOpt ρ (par M 1 i)) W → W ≠ z →
       (∀ r ∈ summands (vOpt ρ (par M 1 i)), r < W → Lhd z r W) ∨
         WCSP2 M ρ i (add (vOpt ρ (par M 1 i)) one)) :
@@ -1091,7 +1137,7 @@ theorem hardArg_of_I {M : Mat} {x : Nat} (hx : x + 1 = M.length)
 /-- The four remaining inputs of the drop lemma at the canonical last drop: `HardArgI` in place of `hard`, no `vst`. -/
 structure DropInputsI (M : Mat) (ρ : Valn) (rk : Bool → Nat → Nat) : Prop where
   hard : HardArgI M (M.length - 1) ρ (drop1 M (M.length - 1) rk) rk
-  shape : BumpWeakShapeSrcB M (M.length - 1) ρ (drop1 M (M.length - 1) rk)
+  shape : BumpWeakShapeI M (M.length - 1) ρ (drop1 M (M.length - 1) rk)
   wcb : WeakCSBump M (M.length - 1) ρ (drop1 M (M.length - 1) rk)
   wcu : WeakCSUpg M (M.length - 1) ρ (drop1 M (M.length - 1) rk)
   ab : BumpAbsCB2 M (M.length - 1) ρ
@@ -1105,7 +1151,7 @@ def HDropInputsI : Prop :=
   ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk → DropInputsI M ρ rk
 
 theorem DropInputsV3.toI {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (R : DropInputsV3 M ρ rk) :
-    DropInputsI M ρ rk := ⟨HardArg.toI R.hard rk, R.ws.1, WeakCS2.toBump R.ws.2, WeakCS2.toUpg R.ws.2, R.ab, R.ua⟩
+    DropInputsI M ρ rk := ⟨HardArg.toI R.hard rk, BumpWeakShapeSrcB.toI R.ws.1, WeakCS2.toBump R.ws.2, WeakCS2.toUpg R.ws.2, R.ab, R.ua⟩
 
 /-- The five inputs of `DropInputsV3` from the four of `DropInputsI`. -/
 theorem dropInputsV3_of_I {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
@@ -1118,7 +1164,7 @@ theorem dropInputsV3_of_I {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     (cons_of_rk hR) hR I.vs I.fc I.fo R.hard I.kd I.td R.ab R.shape R.wcb R.wcu R.ua
   exact ⟨hardArg_of_I hx S.r0p S.z2 S.sibDec S.z1c S.uat S.uab I.cons I.good (cons_of_rk hR) hR hD R.hard,
     vsmallNew_of_drop hx S.r0p S.z2 S.sibDec S.z1c S.uat I.good I.vs (fun i hi => (hD i hi).2),
-    ⟨R.shape, weakCS2_of_drop (fun i hi => (hD i hi).2)⟩, R.ab, R.ua⟩
+    ⟨shapeSrcB_of_I R.shape (fun i hi => (hD i hi).2), weakCS2_of_drop (fun i hi => (hD i hi).2)⟩, R.ab, R.ua⟩
 
 /-- **`HDropInputsV3` from the four inputs** (`vst` is proved; `hard` in its inductive form). -/
 theorem hDropInputsV3_of_I (h : HDropInputsI) : HDropInputsV3 :=
@@ -1369,11 +1415,11 @@ def HHardGap : Prop :=
   ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk →
     HardGapI M (M.length - 1) ρ (drop1 M (M.length - 1) rk) rk
 
-/-- Residual `ws`: the shape of the weak sources at the bump terms (`BumpWeakShapeSrcB`), and the component condition
-where the induction uses it (`WeakCSBump`, `WeakCSUpg`; the rest of `WeakCS2` follows from the drop conclusion). -/
+/-- Residual `ws`: the shape of the weak sources at the bump terms in its inductive form (`BumpWeakShapeI`), and the
+component condition where the induction uses it (`WeakCSBump`, `WeakCSUpg`; the rest of `WeakCS2` follows from the drop conclusion). -/
 def HBumpWeakSrc : Prop :=
   ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk →
-    BumpWeakShapeSrcB M (M.length - 1) ρ (drop1 M (M.length - 1) rk) ∧
+    BumpWeakShapeI M (M.length - 1) ρ (drop1 M (M.length - 1) rk) ∧
     WeakCSBump M (M.length - 1) ρ (drop1 M (M.length - 1) rk) ∧
     WeakCSUpg M (M.length - 1) ρ (drop1 M (M.length - 1) rk)
 
@@ -1402,7 +1448,7 @@ theorem hDropInputsV3_of_parts (hH : HHardGap) (hW : HBumpWeakSrc) (hA : HBumpAb
 /-- The four residuals follow from `HDropInputsV3` (they are not stronger than the original inputs). -/
 theorem parts_of_hDropInputsV3 (h : HDropInputsV3) : HHardGap ∧ HBumpWeakSrc ∧ HBumpAbs ∧ HUpgAbsC :=
   ⟨fun M ρ rk hM hS hl I => (HardArg.toI (h M ρ rk hM hS hl I).hard rk).toGap,
-    fun M ρ rk hM hS hl I => ⟨(h M ρ rk hM hS hl I).ws.1, WeakCS2.toBump (h M ρ rk hM hS hl I).ws.2,
+    fun M ρ rk hM hS hl I => ⟨BumpWeakShapeSrcB.toI (h M ρ rk hM hS hl I).ws.1, WeakCS2.toBump (h M ρ rk hM hS hl I).ws.2,
       WeakCS2.toUpg (h M ρ rk hM hS hl I).ws.2⟩,
     fun M ρ rk hM hS hl I => (h M ρ rk hM hS hl I).ab,
     fun M ρ rk hM hS hl I => by
