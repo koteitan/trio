@@ -12,7 +12,7 @@
 - 添字だけの枠: `RO.sub`
 - upgrade の枠: `v_upgQ`
 - bump の枠: `RO.omega` を 2 回、`v_bumpQ`
-葉の親の枠の上界だけは仮定 `hLeaf` に置く（新しい側に引き金が立ちうる枠。`step_ub` が使えない）。
+葉の親の枠の上界だけは仮定 `hLeaf` に置く（新しい側に引き金が立ちうる枠。上界そのものか、新しい側に引き金がないことを渡す）。
 
 測定: tmp/claude/lbwalk.py・depbranch.py（3 集合、道の上のすべての呼び出しで下界・上界とも例外 0）。
 -/
@@ -109,6 +109,13 @@ theorem RO.arg_ub {η v pre a a' : T} (h : RO η a a')
   subst hy'
   intro hT; exact T.not_lt_z _ hT.1
 
+/-- The upper bound of the new argument at an `o` frame where the new value does not trigger. -/
+theorem RO.arg_ub_notrig {η v pre a a' : T} (h : RO η a a')
+    (hnt : ∀ s' y', a' = psi s' y' z → ¬ Trig v pre s' y') : spArg v pre a' ≤ spArg v pre a := by
+  obtain ⟨s, y, s', y', rfl, rfl, ha, ha', hys, hne, hLB, hUB⟩ := h
+  simp only [WfQrL4.spArg_single]
+  exact step_ub ha ha' hys hLB hUB (fun _ => hnt s' y' rfl)
+
 /-- One `ω` layer. -/
 theorem RO.omega {η S a a' : T} (hη : η ≠ z) (hS : isOT S = true) (h : RO η a a') :
     RO η (omega (add S a)) (omega (add S a')) := by
@@ -172,7 +179,8 @@ theorem lb_engine (hC : Cons M ρ) (hG : Good3 M ρ) (hx : x + 1 = M.length) (hR
     (hVS : ∀ i, i < x → DepX M x false i → VShape M x i)
     (hSo : ∀ c, c ≤ x → DepX M x true c → Single (σ.o c))
     (hSv : ∀ i, i < x → DepX M x false i → isOT (σ.v i) = true)
-    (hLeaf : ∀ i L R, i < x → DepX M x true i → children M i = L ++ x :: R → σ.o i ≤ ρ.o i) :
+    (hLeaf : ∀ i L R, i < x → DepX M x true i → ¬ DepX M x false i → children M i = L ++ x :: R →
+      σ.o i ≤ ρ.o i ∨ ∀ s' y', σ.o x = psi s' y' z → ¬ Trig (ρ.v i) (preState M ρ i L) s' y') :
     ∀ n b i, rkM b i < n → (i < x ∨ (b = true ∧ i = x)) → DepX M x b i → EngLB η ρ σ x b i := by
   intro n
   induction n with
@@ -250,11 +258,12 @@ theorem lb_engine (hC : Cons M ρ) (hG : Good3 M ρ) (hx : x + 1 = M.length) (hR
           · exact hro.arg_ub (hzero hcx')
           · have hcxe : c = x := by omega
             subst hcxe
-            have h := hLeaf i L R hi hd hch
-            rw [e1, e2] at h
-            rcases psi_z_le_iff.mp h with h | ⟨_, h⟩
-            · exact absurd h (lt_irrefl _)
-            · exact h
+            rcases hLeaf i L R hi hd hv hch with h | h
+            · rw [e1, e2] at h
+              rcases psi_z_le_iff.mp h with h | ⟨_, h⟩
+              · exact absurd h (lt_irrefl _)
+              · exact h
+            · exact hro.arg_ub_notrig h
         refine ⟨?_, ?_⟩
         · rw [e1, e2]
           exact RO.frame hη hpre hro hoti hoti' hub
