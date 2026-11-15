@@ -1,0 +1,36 @@
+sets ['graftE.pkl', 'b2grow2.pkl', 'deep3.pkl', 'ext1x.pkl', 'graftB.pkl', 'graftBb2St_x1.pkl', 'std_a.pkl', 't0ext.pkl'] matrices 47772
+21858 S1 strong
+326 S1 strong: first copy root counted in N=False
+21532 S1 strong: first copy root counted in N=True
+21858 S1 strong: isOT=True
+21858 S1 strong: node Lhd=True
+222 S1 weak v(r)<=v(g)
+222 S1 weak v(r)<=v(g): first copy root counted in N=True
+222 S1 weak v(r)<=v(g): isOT=True
+222 S1 weak v(r)<=v(g): node Lhd=True
+956 S1 weak v(r)>v(g)
+956 S1 weak v(r)>v(g): first copy root counted in N=True
+956 S1 weak v(r)>v(g): isOT=True
+956 S1 weak v(r)>v(g): node Lhd=True
+2240 S2 strong
+2240 S2 strong: S2=True
+512 S2 strong: old hyp O' <|= omega^G0=False
+1728 S2 strong: old hyp O' <|= omega^G0=True
+2240 S2 strong: sum fact=True
+1396 S3 strong
+1396 S3 strong: S3=True
+1396 S3 strong: sum fact=True
+180 S3 weak
+180 S3 weak: S3=True
+180 S3 weak: sum fact=True
+13669 drop at r strong
+589 drop at r weak
+1620 no g
+14258 t0 steps
+589 weak: o'(r) is a leaf psi_w'(0) with w' < v(r)=True
+478 weak: r = x - 1=False
+111 weak: r = x - 1=True
+EX S1 strong: first copy root counted in N (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(2,1,1)(2,0,0)', '(2, 0)')
+EX S2 strong: old hyp O' <|= omega^G0 (23, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(7,0,0)', '(2, 19)')
+EX drop at r weak (20, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(8,0,0)', '(18,)')
+EX weak: r = x - 1 (24, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(6,0,0)', 'None')
