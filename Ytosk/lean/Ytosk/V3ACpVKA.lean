@@ -8,7 +8,9 @@ First field of `KAG2P` (`KA`): every component `d` of `a` at the level `u` is `�
 - A component of `a − V` is carried by `σ` (the induction of `kag_prefix_aux`, V3KAG2Prefix).
 - A component of a summand `q` of `Q`: if `q` is a summand of `V′`, it is kept in `f(a) = V′ + (a − V)`
   (`q ≥` the head of `a − V`, `mem_summands_add_of_ge`). Otherwise `q` is a summand of `V` that is not a summand
-  of `V′`, and the residual `KAEdge V V′ u` says that its components are `≤ Ω_{V′} ≤ Ω_{f(a)}`.
+  of `V′`, and the residual `KAEdge V V′ u` gives one of two things: the component is `≤ Ω_{V′} ≤ Ω_{f(a)}`; or
+  the last summand `W` of `V′` is `ψ_V(y)`. In the second case `q ≤ V < Ω_V ≤ W`, so `W` is kept in `f(a)`
+  (the head of `a − V` is `≤ q < W`), and the component is a component of the subscript `V` of `W`.
 
 `KAEdge` speaks of `V = v_P(r)`, `V′ = v_N(r + L)` and the level only; it does not mention the column `i`.
 It holds trivially when `V` is an initial part of the summands of `V′`.
@@ -24,10 +26,11 @@ open T Classical
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 
-/-- **Residual (root edge)**: a summand of `V` that is not a summand of `V′` has all its components at the level `u`
-at most `Ω_{V′}`. -/
+/-- **Residual (root edge)**: a component at the level `u` of a summand `q` of `V` that is not a summand of `V′`
+is at most `Ω_{V′}`, or the last summand of `V′` has the subscript `V`. -/
 def KAEdge (V V' u : T) : Prop :=
-  ∀ q ∈ summands V, q ∉ summands V' → ∀ g ∈ comps u q, g ≤ psi V' z z
+  ∀ q ∈ summands V, q ∉ summands V' → ∀ g ∈ comps u q,
+    g ≤ psi V' z z ∨ lev (last V') = V
 
 /-- The second field of `KAG2P`, unchanged. -/
 def KG2 (V a : T) (Lv : List T) (cv u : T) : Prop :=
@@ -157,19 +160,43 @@ theorem ka_aux {V V' u : T} (hV : isOT V = true) (hV' : isOT V' = true) (huV : u
         · rw [← h]
       rcases hd' with hdQ | hdA
       · obtain ⟨q, hq, hdq⟩ := comps_to_summand hdQ
+        have happ : isOT (app Q (sub a V)) = true := by rw [← hQ]; exact ha
+        have hge0 : head (sub a V) ≤ q := summand_ge_of_app happ hq
         by_cases hq' : q ∈ summands V'
         · right
           refine ⟨d, ?_, le_refl _⟩
           rw [hfa]
-          have happ : isOT (app Q (sub a V)) = true := by rw [← hQ]; exact ha
-          have hge0 : head (sub a V) ≤ q := summand_ge_of_app happ hq
           cases hA : sub a V with
           | z => rw [add_z_right]; exact comps_of_mem_summands hq' hdq
           | psi s y c =>
             rw [hA] at hge0
             have hge : ¬ q < psi s y z := not_lt.mpr hge0
             exact comps_of_mem_summands (mem_summands_add_of_ge hV' hq' hge) hdq
-        · exact Or.inl (le_trans (hE q (hQV q hq) hq' d hdq) hOm)
+        · rcases hE q (hQV q hq) hq' d hdq with hle | hlevW
+          · exact Or.inl (le_trans hle hOm)
+          · -- the last summand of `V′` is `ψ_V(y)`: it is kept in `f(a)` and its subscript carries the component
+            right
+            refine ⟨d, ?_, le_refl _⟩
+            rw [hfa]
+            have hV'ne : V' ≠ z := by
+              intro h0; rw [h0] at hVV; exact T.not_lt_z V hVV
+            have hWmem : last V' ∈ summands V' := last_mem_summands hV'ne
+            obtain ⟨sw, yw, hW⟩ := last_psi_form hV'ne
+            have hsw : sw = V := by rw [hW] at hlevW; exact hlevW
+            rw [hW, hsw] at hWmem
+            have hqW : q < psi V yw z :=
+              lt_of_le_of_lt (le_trans (summands_le_head hV q (hQV q hq)) (Ytosk.head_le_self V))
+                (lt_of_lt_of_le (lt_Om_self V) (psi_le_psi_anyG (le_refl _)))
+            have hdV : d ∈ comps u V := comps_of_mem_summands (hQV q hq) hdq
+            have hVu : ¬ V < u := not_lt.mpr huV
+            have hdW : d ∈ comps u (psi V yw z) :=
+              comps_psi_mem_of hVu (Or.inr (Or.inr (Or.inl hdV)))
+            cases hA : sub a V with
+            | z => rw [add_z_right]; exact comps_of_mem_summands hWmem hdW
+            | psi s y c =>
+              rw [hA] at hge0
+              have hge : ¬ psi V yw z < psi s y z := not_lt.mpr (le_trans hge0 (le_of_lt hqW))
+              exact comps_of_mem_summands (mem_summands_add_of_ge hV' hWmem hge) hdW
       · right
         refine ⟨d, ?_, le_refl _⟩
         rw [hfa]

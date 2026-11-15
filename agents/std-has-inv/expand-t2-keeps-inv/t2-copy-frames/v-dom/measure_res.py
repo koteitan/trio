@@ -1,16 +1,20 @@
-"""measure_res: the two residuals of agent CpV, exactly as in Lean, in one pass over the copy frames of T2VRAK
-(P = M[n-1], N = M[n], n = 2, 3; r <= i, le1 P r i; CL P i = Lc ++ c :: R; u in LevAt P i, u <= V).
+"""measure_res (version 2): the two residuals of agent CpV, exactly as in Lean, in one pass over the copy frames of
+T2VRAK (P = M[n-1], N = M[n], n = 2, 3; r <= i, le1 P r i; CL P i = Lc ++ c :: R; u in LevAt P i, u <= V).
 
 VDomUR (V3ACpVVDom.lean): a* = desc V (size a) a, A = sub a* V, h = head A, s = lev A.
-  antecedent: q in summands V', q < h, u < s, not (s = V and q in summands V).
-  conclusion: every g in comps u q is <= Omega_{f a*}, <= sh B, or <= some d in comps u (f a*).
-KAEdge (V3ACpVKA.lean): every summand q of V that is not a summand of V' has all g in comps u q <= Omega_{V'}.
-  (it depends on (V, V', u) only: counted once per (n, u).)
+  AbsBase: q in summands V', q < h, u < s, not (s = V and q in summands V).
+  VDomUR: for q with AbsBase, every g in comps u q is <= Omega_{f a}, <= sh B, or <= some d in comps u (f a).
+  'VDomUR strong': the same with f(a*) in place of f(a) (the form of the first version of the Lean file; it implies VDomUR).
+KAEdge (V3ACpVKA.lean): for a summand q of V that is not a summand of V', every g in comps u q is <= Omega_{V'},
+  or (q < last V' and lev (last V') = V).   (it depends on (V, V', u) only: counted once per (n, u).)
+  'KAEdge strong': g <= Omega_{V'} alone (the form of the first version; it implies KAEdge).
+  'KAEdge shape': a lost summand with a nonzero component has q < last V' and lev (last V') = V.
 For reference: the targets VDomU and the first field of KAG2P (outside the prefix case), and the root shape
   V = v_M(r), V' = add V (last V').
+The log measure_res_small.log was made with version 1, whose 'VDomUR FAILS' and 'KAEdge FAILS' are the strong forms.
 
-usage: CAP=<n> FULLMAX=<m> python3 measure_res.py [SET ...]
-  a set with more than FULLMAX matrices is cut to a random sample of CAP matrices (seed 11).
+usage: CAP=<n> FULLMAX=<m> NPROC=<k> python3 measure_res.py [SET ...] | --not SET ...
+  a set with more than max(CAP, FULLMAX) matrices is cut to a random sample of CAP matrices (seed 11).
   Big sets (std_b, expPt2, ext2n2, ext2, t2ext, graftA3, graftQ3): run under flock tmp/bigset.flock."""
 from common import *
 import time
@@ -51,13 +55,18 @@ def measure(matrix):
                 if u not in done:
                     done.add(u)
                     cnt['KAEdge: (n,u)'] += 1
+                    W = last(V2)
                     for q in sV:
                         if q in sV2: continue
                         cnt['KAEdge: lost summand'] += 1
                         cq = comps(u, q)
-                        if any(g != Z for g in cq): cnt['KAEdge: lost summand with a nonzero component'] += 1
+                        shape = lt(q, W) and W[0] == V
+                        if any(g != Z for g in cq):
+                            cnt['KAEdge: lost summand with a nonzero component'] += 1
+                            if not shape: note('KAEdge shape FAILS', (n, 'u', T(u), 'V', T(V), 'V2', T(V2), 'q', T(q)))
                         if not all(le(g, (V2, Z, Z)) for g in cq):
-                            note('KAEdge FAILS', (n, 'u', T(u), 'V', T(V), 'V2', T(V2), 'q', T(q)))
+                            note('KAEdge strong FAILS', (n, 'u', T(u), 'V', T(V), 'V2', T(V2), 'q', T(q)))
+                            if not shape: note('KAEdge FAILS', (n, 'u', T(u), 'V', T(V), 'V2', T(V2), 'q', T(q)))
                 # the targets
                 c0 = comps(u, fa0)
                 if not all(le(g, (fa0, Z, Z)) or le(g, sB) or any(le(g, d) for d in c0) for g in comps(u, V2)):
@@ -79,6 +88,8 @@ def measure(matrix):
                              (n, i, cc, 'u', T(u), 'V', T(V), 'V2', T(V2), 'a', T(a), 'a*', T(ast), 'q', T(q)))
                     if cfa is None: cfa = comps(u, fa)
                     if not all(le(g, (fa, Z, Z)) or le(g, sB) or any(le(g, d) for d in cfa) for g in cq):
+                        note('VDomUR strong FAILS', (n, i, cc, 'u', T(u), 'V', T(V), 'V2', T(V2), 'a', T(a), 'a*', T(ast), 'q', T(q)))
+                    if not all(le(g, (fa0, Z, Z)) or le(g, sB) or any(le(g, d) for d in c0) for g in cq):
                         note('VDomUR FAILS', (n, i, cc, 'u', T(u), 'V', T(V), 'V2', T(V2), 'a', T(a), 'a*', T(ast), 'q', T(q)))
     return cnt, ex
 if __name__ == '__main__':
@@ -91,7 +102,7 @@ if __name__ == '__main__':
     else:
         sets = [f for f in SETS if not names or f.split('/')[-1].replace('.pkl', '') in names]
     tot = collections.Counter(); exs = {}
-    with Pool(2) as pool:
+    with Pool(int(os.environ.get('NPROC', '2'))) as pool:
         for f in sets:
             data = load(f); full = len(data)
             if cap and len(data) > max(cap, fullmax):

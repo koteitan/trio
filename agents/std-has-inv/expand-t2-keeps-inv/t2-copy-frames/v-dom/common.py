@@ -66,10 +66,11 @@ def copy_frames(M, r, L, n):
             yield CN, CP, V, V2, i, a, cl, idx, c, B, us
 
 
-def run(measure, names=None, cap=None, nproc=2):
+def run(measure, names=None, cap=None, nproc=None):
     """Run measure over the sets (all 86 unless names are given), a random sample of CAP matrices per set (seed 11)."""
     from multiprocessing import Pool
     cap = int(os.environ.get('CAP', '0')) if cap is None else cap
+    nproc = int(os.environ.get('NPROC', '2')) if nproc is None else nproc
     names = names if names is not None else sys.argv[1:]
     sets = [f for f in SETS if not names or f.split('/')[-1].replace('.pkl', '') in names]
     tot = collections.Counter(); exs = {}

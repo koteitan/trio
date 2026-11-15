@@ -17,7 +17,7 @@ Lean: `KAG2P`, `kag2_first_of_prefix`, `kAG2_of_P` (`V3KAG2Prefix.lean`). The re
 
 ## Tree
 
-- 🚨 [root-edge](root-edge/README.md) — a summand of `V` that is not a summand of `V′` has its components at `u` below `Ω_{V′}` (`KAEdge`)
+- 🚨 [root-edge](root-edge/README.md) — a component of a summand of `V` that is lost in `V′` is `≤ Ω_{V′}`, or the last summand of `V′` has the subscript `V` (`KAEdge`)
 - 🚨 [moving-comps](moving-comps/README.md) — the components at the moving positions of `s − V` are dominated (`KG2`, the second field unchanged)
 
 ## Points
@@ -26,7 +26,7 @@ Lean: `KAG2P`, `kag2_first_of_prefix`, `kAG2_of_P` (`V3KAG2Prefix.lean`). The re
 - Users of the fields: only `qVRAshK_KVRA3` (`V3T2VRAK3.lean`), through `t2VRAK_KAG2_of_P` and `t2VRAK_KVRA3_of`. Field 1 (`hKA`) is read for a component `d` of `a` that bounds a component of `s − V` at a position that does not move. Field 2 (`hKG`) is read for a component of `s − V` at a moving position. Both are read only after `cv = ψ_s(y)`, `V < s`, the trigger and a nonzero high part of `y` are known.
 - How field 1 is reduced (`ka_aux`): `a = Q + (a − V)`, and the summands of `Q` are summands of `V` (`sub_split`, standard `V ≤ a`).
   - A component of `a − V` is carried by `σ`, by the induction of `kag_prefix_aux` (its two statements, for `σ t` and for `f(a)`, are proved together).
-  - A component of a summand `q` of `Q`: if `q` is a summand of `V′`, it is kept in `f(a) = V′ + (a − V)`, because `q ≥` the head of `a − V` (`mem_summands_add_of_ge`). Otherwise `KAEdge` gives `g ≤ Ω_{V′} ≤ Ω_{f(a)}`.
+  - A component of a summand `q` of `Q`: if `q` is a summand of `V′`, it is kept in `f(a) = V′ + (a − V)`, because `q ≥` the head of `a − V` (`mem_summands_add_of_ge`). Otherwise `KAEdge` gives `g ≤ Ω_{V′} ≤ Ω_{f(a)}`, or the last summand `W` of `V′` is `ψ_V(y)`. In the second case `q ≤ V < Ω_V ≤ W`, so `W` is kept in `f(a)`, and `g` is a component of the subscript `V` of `W`.
 - `KAEdge` speaks of `V = v_P(r)`, `V′ = v_N(r + L)` and `u` only. The column `i`, the frame and `a` are gone.
 - Measured on the sample of 15 sets, 1,500 matrices each (`probe_ka.py`, `probe_ka_cap.log`):
   - Field 1: 87,671 components are `≤ Ω_{f(a)}`. Of the 2,052 above `Ω_{f(a)}` every one is literally a component of `f(a)`. Outside the initial-part case all of them (168) come from `a − V`, none from `Q`.

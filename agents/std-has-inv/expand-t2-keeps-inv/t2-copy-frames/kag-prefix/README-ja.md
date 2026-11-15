@@ -17,7 +17,7 @@ Lean: `KAG2P`, `kag2_first_of_prefix`, `kAG2_of_P` (`V3KAG2Prefix.lean`)。帰�
 
 ## ツリー
 
-- 🚨 [root-edge](root-edge/README-ja.md) — `V` の加数で `V′` の加数でないものは、段 `u` の成分が `Ω_{V′}` 以下（`KAEdge`）
+- 🚨 [root-edge](root-edge/README-ja.md) — `V′` で失われる `V` の加数の成分は `Ω_{V′}` 以下、または `V′` の最後の加数の添字が `V`（`KAEdge`）
 - 🚨 [moving-comps](moving-comps/README-ja.md) — `s − V` の動く位置の成分は押さえられる（`KG2`、第 2 欄そのまま）
 
 ## ポイント
@@ -26,7 +26,7 @@ Lean: `KAG2P`, `kag2_first_of_prefix`, `kAG2_of_P` (`V3KAG2Prefix.lean`)。帰�
 - 欄を使う場所: `qVRAshK_KVRA3`（`V3T2VRAK3.lean`）だけ。`t2VRAK_KAG2_of_P` と `t2VRAK_KVRA3_of` を通る。第 1 欄（`hKA`）は、`s − V` の動かない位置の成分を押さえる `a` の成分 `d` に対して読まれる。第 2 欄（`hKG`）は、`s − V` の動く位置の成分に対して読まれる。どちらも、`cv = ψ_s(y)`、`V < s`、書き換えの条件、`y` の高い部分が 0 でないこと、が分かったあとだけ読まれる。
 - 第 1 欄の帰着（`ka_aux`）: `a = Q + (a − V)` で、`Q` の加数は `V` の加数（`sub_split`、標準形の `V ≤ a`）。
   - `a − V` の成分は `σ` で運ばれる。`kag_prefix_aux` の帰納法による（`σ t` についての主張と `f(a)` についての主張を同時に示す）。
-  - `Q` の加数 `q` の成分: `q` が `V′` の加数なら、`f(a) = V′ + (a − V)` に残る。`q` は `a − V` の先頭以上だから（`mem_summands_add_of_ge`）。そうでなければ `KAEdge` から `g ≤ Ω_{V′} ≤ Ω_{f(a)}`。
+  - `Q` の加数 `q` の成分: `q` が `V′` の加数なら、`f(a) = V′ + (a − V)` に残る。`q` は `a − V` の先頭以上だから（`mem_summands_add_of_ge`）。そうでなければ `KAEdge` から、`g ≤ Ω_{V′} ≤ Ω_{f(a)}`、または `V′` の最後の加数 `W` が `ψ_V(y)`。あとの場合は `q ≤ V < Ω_V ≤ W` なので `W` は `f(a)` に残り、`g` は `W` の添字 `V` の成分である。
 - `KAEdge` は `V = v_P(r)`、`V′ = v_N(r + L)`、`u` だけの主張である。列 `i`、枠、`a` は出てこない。
 - 15 集合・各 1,500 行列の標本での測定（`probe_ka.py`、`probe_ka_cap.log`）:
   - 第 1 欄: 成分 87,671 個は `≤ Ω_{f(a)}`。`Ω_{f(a)}` を超える 2,052 個はすべて、そのまま `f(a)` の成分である。先頭部分の場合以外では、そのすべて（168 個）が `a − V` から来ていて、`Q` から来るものはない。
