@@ -10,7 +10,9 @@ a component of `R′` is bounded unless it lies above `y′` and at most at `P +
 So the input `hard` follows from the bound `g ≤ H s y′` for
 - the components of `R′` (the summands of `y′` after the first difference) in the interval from `y′` (excluded) to
   `P + ψ_{e′}(b′ + 1)`, and
-- the components of the summand `ψ_{e′}(b′)` when `e′ ≤ s`, or when it is not `⊴` the summand `ψ_e(b)`
+- the components of the summand `ψ_{e′}(b′)` when `e′ ≤ s`, or when it is not `⊴` the summand `ψ_e(b)`; of these
+  only the ones above `y′`, and, when `e′ < e`, only the ones at most `P + Ω_{e′+1}` or at most a component of `e′`
+  (`hard_sub`)
 (`HardTailI`, `hardArgI_of_tail`). This residual follows from the input `hard` (`HardArgI.toTail`), and it implies
 the gap residual `HHardGap` (`hHardGap_of_tail`).
 -/
@@ -173,10 +175,85 @@ theorem hard_tail {a s y' y B P R' b' b R e' e : T}
     · exact hbad (le_trans (le_trans hgd h) (le_trans (le_of_lt hBy) (le_H hc')))
   · subst hd; exact absurd (le_trans hgd (z_le _)) hbad
 
+/-- **The components of `y′` when the subscript at the first difference grows.** Let the two states be
+`y′ = P + ψ_{e′}(b′) + R′` and `y = P + ψ_e(b) + R` with `e′ < e` and `s < e`, under the hypotheses of `hard_main`.
+Then a component `g` of `y′` at the level `a` is at most `H s y′`, or at most `P + Ω_{e′+1}`, or at most a component
+of `e′` at the level `a`. (The definition of `◁` at `c = ψ_s(P + Ω_{e′+1})`.) -/
+theorem hard_sub {a s y' y B P R' b' b R e' e : T}
+    (hc' : isOT (psi s y' z) = true) (hc : isOT (psi s y z) = true)
+    (has : ¬ lt s a = true) (hse : s < e)
+    (hl : Lhd z (psi s y' z) (psi s y z)) (hBy : B < y')
+    (hfr : ∀ d ∈ comps a s, d ≤ psi s z z ∨ d ≤ B)
+    (hold : isOT (psi a (H s y) z) = true)
+    (hy' : y' = app P (psi e' b' R')) (hy : y = app P (psi e b R)) (hee : e' < e) :
+    ∀ g ∈ comps a y', g ≤ H s y' ∨ g ≤ app P (psi (succ e') z z) ∨ ∃ d ∈ comps a e', g ≤ d := by
+  intro g hgy
+  by_cases hbad : g ≤ H s y'
+  · exact Or.inl hbad
+  have hy0 : y' ≠ z := by rintro rfl; exact T.not_lt_z _ hBy
+  -- `ψ_s(y′) ≤ H s y′`
+  have hpH : psi s y' z ≤ H s y' := by
+    have hHne : H s y' ≠ z := by
+      intro h0
+      have := le_H hc'
+      rw [h0] at this
+      exact hy0 (le_antisymm this (z_le _))
+    exact le_trans (H_summands_ge hc' _ (head_mem_summands hHne)) (head_le_self _)
+  have hΩs : psi s z z ≤ psi s y' z := by
+    rcases (le_iff _ _).mp (z_le y') with h0 | h0
+    · exact le_of_lt (psi_lt_psi.mpr (Or.inr (Or.inl ⟨rfl, h0⟩)))
+    · rw [← h0]
+  have hgc : g ∈ comps a (psi s y' z) := by
+    simp only [comps, if_neg has, List.mem_append, List.mem_cons]
+    exact Or.inl (Or.inr (Or.inl hgy))
+  have h1 : psi e' b' R' < psi (succ e') z z := psi_lt_psi.mpr (Or.inl (lt_succ_self e'))
+  have h2 : psi (succ e') z z ≤ psi e b R := by
+    rcases (le_iff _ _).mp (succ_le_of_lt hee) with h3 | h3
+    · exact le_of_lt (psi_lt_psi.mpr (Or.inl h3))
+    · rw [h3]
+      rcases (le_iff _ _).mp (z_le b) with h4 | h4
+      · exact le_of_lt (psi_lt_psi.mpr (Or.inr (Or.inl ⟨rfl, h4⟩)))
+      · rw [← h4]
+        rcases (le_iff _ _).mp (z_le R) with h5 | h5
+        · exact le_of_lt (psi_lt_psi.mpr (Or.inr (Or.inr ⟨rfl, rfl, h5⟩)))
+        · rw [← h5]
+  have hlo : psi s y' z < psi s (app P (psi (succ e') z z)) z := by
+    refine psi_lt_psi.mpr (Or.inr (Or.inl ⟨rfl, ?_⟩))
+    rw [hy']; exact (app_lt_app_left_iff P).mpr h1
+  have hhi : psi s (app P (psi (succ e') z z)) z ≤ psi s y z := by
+    rw [hy]
+    rcases (le_iff _ _).mp h2 with h | h
+    · exact le_of_lt (psi_lt_psi.mpr (Or.inr (Or.inl ⟨rfl, (app_lt_app_left_iff P).mpr h⟩)))
+    · rw [h]
+  obtain ⟨d, hd, hgd⟩ := hl.2 a _ hlo hhi g hgc
+  simp only [Gc, comps, if_neg has, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hd
+  rcases hd with (hd | hd | hd) | hd
+  · subst hd
+    exact Or.inr (Or.inl hgd)
+  · rw [comps_app] at hd
+    rcases List.mem_append.mp hd with hd | hd
+    · exact absurd (le_trans hgd (hard_prefix hc' hc has hse hl hBy hfr hold hy' hy d hd)) hbad
+    · by_cases hae : lt (succ e') a = true
+      · simp [comps, hae] at hd
+      · rcases (mem_comps_psi_z hae).mp hd with hd | hd | hd
+        · rw [hd] at hgd; exact absurd (le_trans hgd (z_le _)) hbad
+        · simp [comps] at hd
+        · rw [succ, comps_app] at hd
+          rcases List.mem_append.mp hd with hd | hd
+          · exact Or.inr (Or.inr ⟨d, hd, hgd⟩)
+          · rw [mem_comps_one hd] at hgd
+            exact absurd (le_trans hgd (z_le _)) hbad
+  · exfalso
+    rcases hfr d hd with h | h
+    · exact hbad (le_trans hgd (le_trans h (le_trans hΩs hpH)))
+    · exact hbad (le_trans (le_trans hgd h) (le_trans (le_of_lt hBy) (le_H hc')))
+  · subst hd; exact absurd (le_trans hgd (z_le _)) hbad
+
 /-- **The tail form of `HardArgI`**: the conclusion only for the components of the summands of `y′` after the first
 difference with `y` that lie above `y′` and at most at `P + ψ_{e′}(b′ + 1)` (the others are covered by `hard_tail`),
 and for the components of the first differing summand `ψ_{e′}(b′)` of `y′` when it is not in the high part
-(`e′ ≤ s`) or not `⊴` the summand `ψ_e(b)` of `y` at the same place. -/
+(`e′ ≤ s`) or not `⊴` the summand `ψ_e(b)` of `y` at the same place; of these only the ones above `y′`, and, when
+`e′ < e`, only the ones at most `P + Ω_{e′+1}` or at most a component of `e′` (the others are covered by `hard_sub`). -/
 def HardTailI (M : Mat) (x : Nat) (ρ ρ' : Valn) (rk : Bool → Nat → Nat) : Prop :=
   ∀ i, i < x → ∀ (Lc : List Nat) (cs : Nat), CL (M.take x) i = Lc ++ [cs] →
     ρ'.v i = ρ.v i → PO ρ ρ' cs → PV2 M ρ ρ' cs →
@@ -187,13 +264,14 @@ def HardTailI (M : Mat) (x : Nat) (ρ ρ' : Valn) (rk : Bool → Nat → Nat) : 
     (split y' (psi (succ s) z z)).1 < (split y (psi (succ s) z z)).1 →
     ∀ P R' b' b R e' e, y' = app P (psi e' b' R') → y = app P (psi e b R) → psi e' b' z < psi e b z →
       (∀ g ∈ comps (ρ.v i) R', y' < g → g ≤ app P (psi e' (succ b') z) → g ≤ H s y') ∧
-      ((s < e' → ¬ LhdE (psi e' b' z) (psi e b z)) → ∀ g ∈ comps (ρ.v i) (psi e' b' z), g ≤ H s y')
+      ((s < e' → ¬ LhdE (psi e' b' z) (psi e b z)) → ∀ g ∈ comps (ρ.v i) (psi e' b' z), y' < g →
+        (e' < e → g ≤ app P (psi (succ e') z z) ∨ ∃ d ∈ comps (ρ.v i) e', g ≤ d) → g ≤ H s y')
 
 theorem HardArgI.toTail {M : Mat} {x : Nat} {ρ ρ' : Valn} {rk : Bool → Nat → Nat} (h : HardArgI M x ρ ρ' rk) :
     HardTailI M x ρ ρ' rk := by
   intro i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi P R' b' b R e' e hy' _ _
   have hall := h i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi
-  refine ⟨fun g hg _ _ => hall g ?_, fun _ g hg => hall g ?_⟩
+  refine ⟨fun g hg _ _ => hall g ?_, fun _ g hg _ _ => hall g ?_⟩
   · rw [hy', comps_app, comps_psi_tail]
     exact List.mem_append_right _ (List.mem_append_right _ hg)
   · rw [hy', comps_app, comps_psi_tail]
@@ -291,7 +369,12 @@ theorem hardArgI_of_tail (h : HardTailI M x ρ ρ' rk) : HardArgI M x ρ ρ' rk 
       intro g hg
       by_cases hX : s < e' ∧ LhdE (psi e' b' z) (psi e b z)
       · exact hard_first hc' hc has' hX.1 hl ht'.1 hfr' hot hy' hy hX.2 g hg
-      · exact hT.2 (fun h1 h2 => hX ⟨h1, h2⟩) g hg
+      · by_contra hbad
+        have hgy : g ∈ comps (ρ.v i) y' := by
+          rw [hy', comps_app, comps_psi_tail]
+          exact List.mem_append_right _ (List.mem_append_left _ hg)
+        exact hbad (hT.2 (fun h1 h2 => hX ⟨h1, h2⟩) g hg (lt_of_le_of_lt (le_H hc') (not_le.mp hbad))
+          (fun hee => (hard_sub hc' hc has' hse hl ht'.1 hfr' hot hy' hy hee g hgy).resolve_left hbad))
     rw [hy', comps_app, comps_psi_tail] at hg
     rcases List.mem_append.mp hg with hg | hg
     · exact hard_prefix hc' hc has' hse hl ht'.1 hfr' hot hy' hy g hg
@@ -327,6 +410,7 @@ theorem hDropInputsV3_of_tail (hH : HHardTail) (hW : HBumpWeakSrc) (hA : HBumpAb
 
 #print axioms first_diff
 #print axioms hard_tail
+#print axioms hard_sub
 #print axioms hardArgI_of_tail
 #print axioms hHardGap_of_tail
 #print axioms hHardTail_of_hDropInputsV3
