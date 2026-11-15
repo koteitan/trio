@@ -319,7 +319,7 @@ theorem t0_og_lb {g k : Nat} (hnk : n = k + 2) (hg : par M 0 r = some g) (hcnt :
     (hσG : ∀ c, c < r → ¬ DepX M (r + L) true c → σ.o c = ρ.o c)
     (hσvg : σ.v g = ρ.v g)
     (hσmid : ∀ k, k + 1 < n → σ.o (r + k * L) = omid M r L ρ) :
-    fsD (ρ.o g) (natT k) ≤ σ.o g ∧
+    fsD (ρ.o g) (natT k) < σ.o g ∧
       ∃ X, ρ.o g = psi (ρ.v g) X z ∧ X ≠ z ∧ isSucc X = false := by
   obtain ⟨B, m, hB, hoM, hoN, hm⟩ := t0_og_forms hlen hL hp hn hR0 hZ2 hSD hZ1 hUAT hUAB hR12 he1 he2 hn2
     hC hG hCN hGN hg hcnt hσG hσvg hσmid
@@ -331,18 +331,20 @@ theorem t0_og_lb {g k : Nat} (hnk : n = k + 2) (hg : par M 0 r = some g) (hcnt :
   have hmo : isOT (omid M r L ρ) = true := by
     rw [← hσmid 0 (by omega)]
     simpa using hGN.ot_o (r + 0 * L) (by rw [hlN]; omega)
-  have ho1 : isOT (σ.o (r + (n - 1) * L)) = true := by
-    apply hGN.ot_o; rw [hlN]
+  have ho1 : Single (σ.o (r + (n - 1) * L)) := by
+    apply single_o hCN hGN; rw [hlN]
     have : (n - 1) * L + L = n * L := by rw [← Nat.succ_mul]; congr 1; omega
     omega
+  obtain ⟨ho1ot, s1, y1, ho1e⟩ := ho1
+  rw [ho1e] at ho1ot hoN
   rw [hor] at ha hoM
   rw [hom] at hmo hoN
   rw [WfQrL4.spArg_single] at hoM
   have hXz := step_ne_z (v := ρ.v g) (pre := B) ha
   have hXs := step_not_succ_succ (v := ρ.v g) (pre := B) ha
   refine ⟨?_, _, hoM, hXz, hXs⟩
-  rw [hoM, hoN, fsD_psi hXz hXs, psi_z_le_iff]
-  refine Or.inr ⟨rfl, le_trans ?_ (le_spArg _ _ _ ho1)⟩
+  rw [hoM, hoN, fsD_psi hXz hXs, psi_lt_psi_z_iff, WfQrL4.spArg_single]
+  refine Or.inr ⟨rfl, lt_of_le_of_lt ?_ (lt_step ho1ot z)⟩
   rcases hm with ⟨_, hm⟩ | ⟨hnc, hm⟩
   · rw [hm, show n - 1 = k + 1 by omega]
     exact step_lb_succ k hB ha hmo
