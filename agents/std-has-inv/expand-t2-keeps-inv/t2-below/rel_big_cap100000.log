@@ -1,0 +1,51 @@
+# done /home/koteitan/proofs/trio/tmp/wf/WfInvA/graftA3.pkl matrices 100000 cum instances 0 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfQnA/graftQ3.pkl matrices 100000 cum instances 0 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/expPt2.pkl matrices 100000 cum instances 200000 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2.pkl matrices 100000 cum instances 225130 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2n2.pkl matrices 100000 cum instances 249990 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/std_b.pkl matrices 100000 cum instances 279182 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/t2ext.pkl matrices 100000 cum instances 344746 cum FAIL 0
+9314 C1 form ok
+9314 C1 hiX ok
+9314 C1 hiX' ok
+9314 C1 lt ok
+9314 C1 otX' ok
+9314 C1 relR ok
+4 C1 relR.how=cover
+9310 C1 relR.how=self
+9314 C1 rer ok
+2 C2 form ok
+2 C2 hiX ok
+2 C2 hiX' ok
+2 C2 lt ok
+2 C2 otX' ok
+2 C2 relR ok
+2 C2 relR.how=self
+2 C2 rer ok
+57744 qn form ok
+57744 qn hiX ok
+57744 qn hiX' ok
+57744 qn lt ok
+57744 qn otX' ok
+57744 qn relR ok
+764 qn relR.how=cover
+56980 qn relR.how=self
+57744 qn rer ok
+265790 qr form ok
+265790 qr hiX ok
+265790 qr hiX' ok
+265790 qr lt ok
+265790 qr otX' ok
+265790 qr relR ok
+6496 qr relR.how=cover
+259294 qr relR.how=self
+265790 qr rer ok
+11896 sv form ok
+11896 sv hiX ok
+11896 sv hiX' ok
+11896 sv lt ok
+11896 sv otX' ok
+11896 sv relR ok
+11896 sv relR.how=self
+11896 sv rer ok
+exit 0
