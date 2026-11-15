@@ -66,4 +66,4 @@ def main():
             strict = sum(1 for i in range(x) if CN.v(i) != C.v(i))
             print('   step monotonicity: v failures', okv, 'o failures', oko, '| v changed at', strict, 'of', x,
                   'columns | root(N) < root(K):', lt(CN.e.value(), C.e.value()))
-main()
+if __name__ == "__main__": main()

@@ -1,0 +1,9 @@
+== CexV.M columns 26 r 4 L 21
+   n 2 columns of N 46 {'GuardVal b': 2, 'GuardVal a': 2, 'Base': 1, 'isOT v_N(r+L)': 1, 'v_P(r) < v_N(r+L)': 1}
+   n 3 columns of N 67 {'GuardVal b': 4, 'GuardVal a': 4, 'Base': 2, 'isOT v_N(r+L)': 1, 'v_P(r) < v_N(r+L)': 1}
+   n 4 columns of N 88 {'GuardVal b': 6, 'GuardVal a': 6, 'Base': 3, 'isOT v_N(r+L)': 1, 'v_P(r) < v_N(r+L)': 1}
+== CexF.M columns 25 r 8 L 16
+   n 2 columns of N 40 {'GuardVal b': 3, 'GuardVal a': 3, 'Base': 4, 'isOT v_N(r+L)': 1, 'v_P(r) < v_N(r+L)': 1}
+   n 3 columns of N 56 {'GuardVal b': 6, 'GuardVal a': 6, 'Base': 8, 'isOT v_N(r+L)': 1, 'v_P(r) < v_N(r+L)': 1}
+   n 4 columns of N 72 {'GuardVal b': 9, 'GuardVal a': 9, 'Base': 12, 'isOT v_N(r+L)': 1, 'v_P(r) < v_N(r+L)': 1}
+exit 0
