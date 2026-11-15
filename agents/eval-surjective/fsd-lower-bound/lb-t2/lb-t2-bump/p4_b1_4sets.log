@@ -1,0 +1,39 @@
+989 A: o(p) = psi_{v_p}(pre + o(q))=True
+989 A: o(q) = psi_{v(q)}(0)=True
+989 A: q last child of p=True
+989 B1
+3956 N: CL(q) = [x]=True
+3956 N: children of p same, q counted=True
+3956 N: o(p) = psi_{v_p}(spArg(v_p, pre, o_N(q)))=True
+3956 N: pre same=True
+3956 N: trigger at p=True
+3956 N: v(p) same=True
+3956 Om(U_n) <= head(Y1)=True
+3956 Om(U_{n-1}) <= head(Y1)=True
+3956 Om(vN(q) + 1) <= head(Y1)=True
+3956 UB: new arg <= old arg=True
+176 Y1 single=False
+3780 Y1 single=True
+548 head(Y1) = Om(U_n)=False
+3408 head(Y1) = Om(U_n)=True
+32 head(Y1) has zero argument=False
+3924 head(Y1) has zero argument=True
+989 n=2 LB strict: pre + Om(U_k) < new arg=True
+989 n=2 Om(U_k) < head(Y1)=True
+989 n=3 LB strict: pre + Om(U_k) < new arg=True
+989 n=3 Om(U_k) < head(Y1)=True
+989 n=4 LB strict: pre + Om(U_k) < new arg=True
+989 n=4 Om(U_k) < head(Y1)=True
+989 n=5 LB strict: pre + Om(U_k) < new arg=True
+989 n=5 Om(U_k) < head(Y1)=True
+989 p == r: True, P1(q) == r: True, P1(q) == p: True
+176 pre < head(Y1)=False
+3780 pre < head(Y1)=True
+408 vN(q) = U_1=False
+3548 vN(q) = U_1=True
+3956 vN(q) = fsD-like: U_1 <= vN(q) < vA(q)=True
+EX Y1 single (10, '(0,0,0)(1,1,1)(2,1,1)(1,1,1)(2,1,1)(1,1,0)(2,2,1)(3,2,1)(2,2,1)(3,2,1)', (2, 'p_{p(1+1)}(0)+p_{p(1)+p(1)}(0)'))
+EX head(Y1) = Om(U_n) (10, '(0,0,0)(1,1,1)(2,1,1)(1,1,1)(2,1,1)(1,1,0)(2,2,1)(3,2,1)(2,2,1)(3,2,1)', (2, 'p_{p(1+1)}(0)+p_{p(1)+p(1)}(0)', 'p(1)+p(1)'))
+EX head(Y1) has zero argument (11, '(0,0,0)(1,1,1)(2,1,1)(2,0,0)(3,1,1)(4,1,1)(4,0,0)(5,0,0)(5,0,0)(3,1,1)(4,1,1)', (2, 'p_{p(1+1)}(p(1+1))+p_{p(1)+p(1)}(0)'))
+EX pre < head(Y1) (10, '(0,0,0)(1,1,1)(2,1,1)(1,1,1)(2,1,1)(1,1,0)(2,2,1)(3,2,1)(2,2,1)(3,2,1)', (2, 'p_{p(1+1)}(0)', 'p_{p(1+1)}(0)+p_{p(1)+p(1)}(0)'))
+EX vN(q) = U_1 (11, '(0,0,0)(1,1,1)(2,1,1)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,1)', (2, 'p(1)+p(1)', 'p(1+1)'))

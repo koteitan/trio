@@ -1,4 +1,4 @@
-[← Back](../README.md) | [English](README.md) | [Japanese](README-ja.md)
+[← Back](../README-ja.md) | [English](README.md) | [Japanese](README-ja.md)
 
 # lb-t2-bump
 
@@ -8,9 +8,11 @@
 
 ## 補題
 
-類 bump: `x` は `q = P_0(x)` の bump の子。基の呼び出しは `(v, q)` と `(o, q)`。`N` では列 `x` が `q` の数える子になるので、`(o, q)` の枠も変わる。主張: 2 つの基で関係が成り立ち、その上の呼び出しは、枠の変わらない 1 本の鎖をなす。よって `fsD(o_A(Rt), k) ≤ o_N(Rt)`。
+類 bump: `x` は `q = P_0(x)` の bump の子（`col A x = bump A q`）。標準形の `A` では、これは `q ≠ r` と同じである。ここで `r = P_2(x)` は bad root で、このとき `P_0(q) = r`。主張: `N = A[k+2]` と最後の根 `Rt` について `fsD(o_A(Rt), k) ≤ o_N(Rt)`。
 
-Lean: not stated yet; `chg_struct` (structure of the changed calls `ChgX`)
+基の呼び出しは `(o, r)` である。`(v, q)`・`(o, q)` ではない（ポイントを見よ）。
+
+Lean: not stated yet
 
 ## ツリー
 
@@ -18,6 +20,16 @@ Lean: not stated yet; `chg_struct` (structure of the changed calls `ChgX`)
 
 ## ポイント
 
-- Lean は未着手。測定は 1,217 件で、そのすべてで `(v, q)`・`(o, q)` の上下が成り立つ。
-- 後続の点は、`v(q)` の bump の項 `ω^(… + 1)` の中の `+ 1`。`v` の基の補題は `omega_lb_succ` の型になる。
-- 鎖の形: 既存の形の補題は、`o(x)` に届く呼び出しについて述べてある。ここでは依存の閉包が `(v, q)` から始まるので、基の閉包についての形の補題が要る。`chg_struct` から出るかを確かめる。
+- 類（`p1_forms.py`、`std_a` の 6,000 個まで）: bump 66、upg 74、cnt 787。「bump」（`col x = bump q`）と「upg」（`upg(x − 1) = x`）の両方に当たる行列はない。3 つの類は定義から全体を尽くす: `col x = bump q` なら bump、そうでなく `upg(x − 1) = x` なら upg、それ以外は cnt。
+- Lean では、類 bump は `t = 2` の種の解析の場合 `q ≠ r` である。`t2_qn_struct`（`V3InvT2.lean`）は、標準形の `A` で `q = P_0(x) ≠ r` のとき、`col x = bump q`、`q` は `P_0(q)` の bump の子でない、`P_0(q)` の行 2 は 0、`CL A q = []` を証明している。`par0_q_t2`（`V3T2SeedQNV.lean`）は `P_0(q) = r` を証明している。逆に `q = r` なら `col x = bump q` は起きない（`x` の行 1 は `r` の行 1 より大きい）。
+- **偽の形: 予定していた基 `(v, q)`・`(o, q)` での関係。** `k ≥ 2`（`n ≥ 4`）では、測定したすべての例でそこの下界が成り立たない（`p2_chain.py`、`std_a` の 6,000 個まで: `n = 4`・`n = 5` で 66 件中 66 件。`p3_low.py`、4 集合の 6,000 個まで: `n ≤ 5` で 1,044 件中 1,010 件、残りの 34 件はもっと大きい `n` で破れる。そのうち 1 件を `n = 6` で確かめた）。理由: どの `n` でも `v_A(q) = B + ω^(S+1)`、`v_N(q) = B + ω^S` で、一方 `fsD(v_A(q), k) = B + ω^S·k`。前の測定は `n = 2, 3` だけだった。最小の形: `(0,0,0)(1,1,1)(2,1,1)`。ここで `o_N(q) = ψ_ω(Ω_{ω·n})`、`fsD(o_A(q), k) = Ω_{ω·k}`。
+- 下位の類（`p3_low.py`。4 集合 `std_a`・`Cprime`・`ext1`・`expP` の 6,000 個まで、`n = 2 … 5`、1,044 件）。`q` が `P_0(q)` の bump の子である例はない。
+  - **qn**（989 件）: `q` は `r` の数える子。下界が成り立たない呼び出しは `(v, q)` と `(o, q)` だけ。そこから上で上下とも成り立つ一番下の呼び出しは `(o, r)`。その上の値の変わる呼び出しは、値の変わる依存をちょうど 1 つ持つ。`(v, q)`・`(o, q)` 以外の値の変わる呼び出しは、ちょうど `(o, r)` の上向きの閉包である。
+  - **C**（55 件）: `q` は `A` で `r` の数える子でない（上げの的で、topped）。`N` では topped でなくなり、`r` の数える子になる。下界は `(v, q)`・`(o, q)` と、さらに 3〜15 個の呼び出し（`q` へ上げる列と、`r` の部分木の中でその上にある呼び出し）で成り立たない。そこから上で上下とも成り立つ一番下の呼び出しは、やはり `(o, r)`。
+  - 上界は値の変わるすべての呼び出しで成り立つ（呼び出し 43,308 件）。
+- qn の `(o, r)` の枠（`p4_b1.py`、同じ集合、989 件、対 `(A, n)` は 3,956 個、どの欄も例外 0）: `o_A(q) = Ω_{v_A(q)}`。`o_A(r) = ψ_{v(r)}(pre + Ω_{v_A(q)})`。`N` で `r` の枠は変わらず、`o_N(q) = ψ_{v_N(q)}(Y′)`。`r` の枠は新しい側で引き金が立つ。`Y′` の先頭は `Ω_{U_n}` 以上（`U_j = fsD(v_A(q), j)`。3,408 対で等しい）。`(o, r)` で狭義の下界が成り立つ。
+- qn の Lean: どの `A[n]` でも `r` の値はすでに計算されている。`seed_r_value_qnV3`（`V3SeedPF.lean`）: `o_{A[n]}(r) = ψ_V(B + Ω_{t_{n−1}})`。`V = v(r)`、`B` は `q` より前の状態、`t_0 = t_1 = V + ω_T`（`A.take x` から。`qn_take_t1LV3`）、`t_{j+1} = shf V s′ (t_j)`、`s′ = v_N(q) = V + ω^S`（`qnS`）。`leaf_M_side`: `o_A(r) = ψ_V(B + Ω_{v_A(q)})`。仮定: `QNRel`（`qnRel_of` から。欄 `unc` に `HCanon` が要る）、`StepCtx3`、下の展開の `Good3`。
+- `(o, r)` の下界のための項の補題（`test_tq.py`、総当たり、`V`・`S`・`t_0` の大きさ 4 まで、例外 0。大きさ 6・6・5 の実行を始めた）: `s = V + ω^(S+1)`、`s′ = V + ω^S`、`V < t_0`、`t_{j+1} = shf V s′ (t_j)` のとき、`fsD(s, k) < t_k` かつ `fsD(s, k) < t_{k+1}`。部品: `V + ω^S·(j+1) ≤ shf V s′ (V + ω^S·j)` と `fsD(s, k) ≤ V + ω^S·k`。
+- 基 `(o, r)` の上界: `T2BelowResXU2`（`V3T2BelowNarrow.lean`、`T2BelowAtV3U2` の中身）の第 2 群。種の列 `p`（`T2Seed`。ここでは `p = r`）について `Lhd z (σ.o p) (ρ.o p)`。
+- エンジン `lb_engine_gen` は合わない: `o(x)` に依存する呼び出しがない（`x` は子のない bump の子）ので、`DepX A x` は `{(o, x)}` である。鎖は `o(r)` に依存する呼び出しの集合である。
+- 測定: `p1_forms.py`（類、`q` での値）、`p2_chain.py`（`(v, q)` の閉包に沿った上下）、`p3_low.py`（下界の破れる集合と本当の基）、`p4_b1.py`（qn の `r` の枠）、`show.py`（1 つの行列とその展開の値）、`test_tq.py`（項の補題）。ログ: `p3_low_4sets.log`、`p4_b1_4sets.log`。
