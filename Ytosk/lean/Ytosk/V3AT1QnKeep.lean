@@ -12,6 +12,8 @@ argument of the child at the subscript of the column). Then `c` upgrades to `i`.
   cofinality `ω`), and `v(p) = v(r)`.
 - `hQNRes6_of_keep`, `hQN_of_keep`: `HQNInputsV3` from `HFrameV3`, `HKeepUpg` (`KeepUpg` at every step context) and
   `HQNBadV3` (the four fields `vlt`, `window`, `rest`, `carry`, asked only when there is a bad call at the seed).
+- `qnInputs_of_clean_keep`: at a source without bad calls at the seed, `QnInputsV3` from `HFrameV3` and `KeepUpg M ρ`.
+- `expOut1_of_keep`: the `t = 1` step `ExpOutV3 1` from `HFrameV3`, `HQRInputsStepV3`, `HKeepUpg`, `HQNBadV3`.
 
 `HKeepUpg` is not a weaker statement than the field `upgR` of `HQNRes6V3`: it is a statement about all frames of
 all standard matrices, of the kind of the fields of `Inv3V3` (`FC3`).
@@ -137,7 +139,24 @@ theorem hQNRes6_of_keep (hK : HKeepUpg) (hB : HQNBadV3) : HQNRes6V3 :=
 theorem hQN_of_keep (hF : HFrameV3) (hK : HKeepUpg) (hB : HQNBadV3) : HQNInputsV3 :=
   hQN_of_res6 hF (hQNRes6_of_keep hK hB)
 
+/-- **A source without bad calls at the seed**: `QnInputsV3` from the frame lemma and `KeepUpg` of the matrix. -/
+theorem qnInputs_of_clean_keep (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
+    (C : StepCtx3 M ρ rk) {r L : Nat} (hlen : r + L + 1 = M.length) (hL : 0 < L)
+    (h1 : par M 1 (r + L) = some r) (hx2 : entry M 2 (r + L) = 0) (hqr : par M 0 (r + L) ≠ some r)
+    {br : T} (hro : ρ.o r = psi (ρ.v r) br z)
+    (hclean : ∀ i, ¬ BadSet M (r + L) ρ r ((drop1 M (r + L) rk).o r) i)
+    (hK : KeepUpg M ρ) :
+    QnInputsV3 M ρ rk r L (entry M 0 (r + L) - entry M 0 r) br :=
+  qnInputs_of_clean hF C hlen hL h1 hx2 hqr hro hclean (qnUpgR_of_keep C hlen h1 hx2 hqr hro hK)
+
+/-- **The `t = 1` step** (`ExpOutV3 1`) from the frame lemma, the `q = r` inputs, `HKeepUpg` and `HQNBadV3`. -/
+theorem expOut1_of_keep (hF : HFrameV3) (hQR : HQRInputsStepV3) (hK : HKeepUpg) (hB : HQNBadV3) :
+    ExpOutV3 1 :=
+  expOut1_of_res6 hF hQR (hQNRes6_of_keep hK hB)
+
 #print axioms qnUpgR_of_keep
 #print axioms hQN_of_keep
+#print axioms qnInputs_of_clean_keep
+#print axioms expOut1_of_keep
 
 end Ytosk.AT1
