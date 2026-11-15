@@ -10,7 +10,7 @@ Status: 🚨 open
 
 At a step of type `t = 1` with `P_0(x) ≠ r`, assume that some column is a bad call at the seed level `ζ_0`. Let `n ≥ 2`, `B` the set of bad calls at `ζ_{n-2}`, `ρP` a valuation of `M[n-1]` with `Good3` and `Inv3V3`, and `σ` a valuation of `N = M[n]` with `Good3` that agrees with the glue (`glueZ` at `ζ_{n-2}`) at every call outside the closure of `B`. Then `σ` has the 8 fields of `CarryV3` at `N` (`vs`: `VSmallF`, `fc`: `FrameClosed`, `fo`: `FrameOT`, `kd`: `BumpKidsDec`, `td`: `BumpTermDec`, `ph`: `PH3cG`, `fc3`: `FC3`, `vra`: `VSmallRAll`) and `RootP N σ` (the `o` of the roots do not increase from left to right).
 
-Lean: the field `carry` of `QnBadRes` (`V3AT1QnKids.lean`); `carry_clean` (`V3AT1QnCarry.lean`); `StepT1Carry`, `stepT1B_of_carry` (`V3AT1QnInn.lean`); `CarryV3`, `inv3V3_of_parts` (`WfExQ2.lean`); `RootP` (`V3RootPN.lean`); `WfQnA8.StepT1B`
+Lean: the field `carry` of `QnBadRes7` (`V3AT1QnVlt.lean`) and of `QnBadRes` (`V3AT1QnKids.lean`); `carry_clean` (`V3AT1QnCarry.lean`); `StepT1Carry`, `stepT1B_of_carry` (`V3AT1QnInn.lean`); `CarryV3`, `inv3V3_of_parts` (`WfExQ2.lean`); `RootP` (`V3RootPN.lean`); `WfQnA8.StepT1B`
 
 ## Tree
 

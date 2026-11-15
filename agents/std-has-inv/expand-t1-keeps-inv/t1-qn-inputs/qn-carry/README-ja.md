@@ -10,7 +10,7 @@ Status: 🚨 未証明
 
 型 `t = 1` で `P_0(x) ≠ r` の段で、種の段 `ζ_0` での悪い呼び出しになる列があるとする。`n ≥ 2`、`B` を `ζ_{n-2}` での悪い呼び出しの集合、`ρP` を `M[n-1]` の評価で `Good3` と `Inv3V3` をみたすもの、`σ` を `N = M[n]` の評価で `Good3` をみたし、`B` の閉包の外のすべての呼び出しで貼り合わせ（`ζ_{n-2}` での `glueZ`）に一致するものとする。このとき `σ` は `N` で `CarryV3` の 8 欄（`vs`: `VSmallF`、`fc`: `FrameClosed`、`fo`: `FrameOT`、`kd`: `BumpKidsDec`、`td`: `BumpTermDec`、`ph`: `PH3cG`、`fc3`: `FC3`、`vra`: `VSmallRAll`）と `RootP N σ`（根の `o` が左から右へ増えない）をみたす。
 
-Lean: `QnBadRes` の欄 `carry`（`V3AT1QnKids.lean`）; `carry_clean`（`V3AT1QnCarry.lean`）; `StepT1Carry`、`stepT1B_of_carry`（`V3AT1QnInn.lean`）; `CarryV3`、`inv3V3_of_parts`（`WfExQ2.lean`）; `RootP`（`V3RootPN.lean`）; `WfQnA8.StepT1B`
+Lean: `QnBadRes7`（`V3AT1QnVlt.lean`）と `QnBadRes`（`V3AT1QnKids.lean`）の欄 `carry`; `carry_clean`（`V3AT1QnCarry.lean`）; `StepT1Carry`、`stepT1B_of_carry`（`V3AT1QnInn.lean`）; `CarryV3`、`inv3V3_of_parts`（`WfExQ2.lean`）; `RootP`（`V3RootPN.lean`）; `WfQnA8.StepT1B`
 
 ## Tree
 

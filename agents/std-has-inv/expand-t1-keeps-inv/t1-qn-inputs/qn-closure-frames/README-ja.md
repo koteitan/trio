@@ -14,7 +14,7 @@ Status: 🚨 未証明
 2. （`hHard`）同じ `i`、`c` で、`o_M(c) = ψ_s(y)`、`o_N(c) = ψ_s(y′)`、`v_M(i) < s`、`c` での引き金が `N` でも `M` でも立ち、`y′` の高い部分が `y` の高い部分より小さいとき: `y′` の段 `v_M(i)` での成分はどれも `≤ H s y′`;
 3. （`hAbsW`）`i < x` で `v(i)` が閉包に入り、`i` は悪くなく、`i` の行 1・行 2 が 0 でないとき: `V_i` の項 `q ≥ ω^2` で、`M` では `q < W_i`、`N` では `¬ q < W_i` のものは `q ◁ W_i`（`M` の `W_i`）。
 
-Lean: `QnBadRes` の欄 `rest`（`V3AT1QnKids.lean`）。`QnInputsV3` の欄 `rest` と同じ; `ResT1Bv`（`WfQnA15.lean`）; `rest_clean`
+Lean: `QnBadRes7`（`V3AT1QnVlt.lean`）と `QnBadRes`（`V3AT1QnKids.lean`）の欄 `rest`。`QnInputsV3` の欄 `rest` と同じ; `ResT1Bv`（`WfQnA15.lean`）; `rest_clean`
 
 ## Tree
 

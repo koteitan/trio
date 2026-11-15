@@ -14,7 +14,7 @@ At a step of type `t = 1` with `P_0(x) ≠ r`, assume that some column is a bad 
 2. (`hHard`) for such `i`, `c` with `o_M(c) = ψ_s(y)`, `o_N(c) = ψ_s(y′)`, `v_M(i) < s`, a trigger at `c` in `N` and in `M`, and the high part of `y′` below the high part of `y`: every component of `y′` at the level `v_M(i)` is `≤ H s y′`;
 3. (`hAbsW`) for `i < x` with `v(i)` in the closure, `i` not bad, rows 1 and 2 of `i` nonzero: a summand `q ≥ ω^2` of `V_i` with `q < W_i` in `M` and `¬ q < W_i` in `N` satisfies `q ◁ W_i` (the `W_i` of `M`).
 
-Lean: the field `rest` of `QnBadRes` (`V3AT1QnKids.lean`), which is the field `rest` of `QnInputsV3`; `ResT1Bv` (`WfQnA15.lean`); `rest_clean`
+Lean: the field `rest` of `QnBadRes7` (`V3AT1QnVlt.lean`) and of `QnBadRes` (`V3AT1QnKids.lean`), which is the field `rest` of `QnInputsV3`; `ResT1Bv` (`WfQnA15.lean`); `rest_clean`
 
 ## Tree
 
