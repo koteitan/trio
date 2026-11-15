@@ -6,8 +6,9 @@ here for every level `u ≤ V′` (`vdf_step`, `vdf_base`, `vdf_desc`; the proof
 hypothesis `u ≤ V′`, and `vdf_base` needs none).  At a level `u ≥ V` nothing is left: an absorbed summand that the
 base does not cover needs `u < s ≤ V` (`AbsBase`), and above `V′` the term `V′` has no component (`vDomF_ge`).
 So `VDomF V V′ a` is a statement about the levels `u < V` and the summands with `AbsBase` only, and the second field of
-`FDIn` is empty at `u = V` (`comps V V = []`).  `FDInLow` is the remaining statement; `fdIn_of_low`,
-`t2CopyK_FDIn_of_low`, `hIn_of_low`.
+`FDIn` is empty at `u = V` (`comps V V = []`).  `FDInLow` is the remaining statement (`fdIn_of_low`,
+`t2CopyK_FDIn_of_low`, `hIn_of_low`).  `FDInLow2` asks its second field only for the components of `V` that are not
+components of `V′` (`fdInLow_of_low2`, `hIn_of_low2`).
 -/
 import Ytosk.V3ACpFFDIn
 
@@ -273,10 +274,60 @@ theorem t2CopyK_FDIn_of_low {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
 theorem hIn_of_low (h : T2AtV3 (fun M _ => T2CopyK FDInLow M)) : T2AtV3 (fun M _ => T2CopyK FDIn M) :=
   fun M ρ rk C hz h2 => t2CopyK_FDIn_of_low C hz h2 (h M ρ rk C hz h2)
 
+/-- **`FDInLow` with the second field asked only for the components of `V` that are not components of `V′`**
+(a component of `V` that is a component of `V′` is covered by the first field and the descent). -/
+def FDInLow2 (V V' a : T) (Lv : List T) (cv : T) : Prop :=
+  ∀ s y, cv = psi s y z → V < s →
+    lt (spArg a z (sumN Lv)) y = true → lt (psi a z z) (psi s y z) = true →
+    ∀ u, u < V →
+      (∀ q, AbsBase V V' u (desc V (size a) a) q → ∀ g ∈ comps u q,
+        g ≤ psi (shf V V' a) z z ∨ ∃ d ∈ comps u (shf V V' a), g ≤ d) ∧
+      (∀ d ∈ comps u V, d ∈ comps u V' ∨
+        (d ≤ psi (shf V V' a) z z ∨ ∃ e ∈ comps u (shf V V' a), d ≤ e))
+
+theorem fdInLow2_of_low {V V' a : T} {Lv : List T} {cv : T} (h : FDInLow V V' a Lv cv) :
+    FDInLow2 V V' a Lv cv :=
+  fun s y hcv hVs h1 h2 u huV =>
+    ⟨(h s y hcv hVs h1 h2 u huV).1, fun d hd => Or.inr ((h s y hcv hVs h1 h2 u huV).2 d hd)⟩
+
+theorem fdInLow_of_low2 {V V' a : T} {Lv : List T} {cv : T} (hV : isOT V = true) (hV' : isOT V' = true)
+    (hVV : V < V') (ha : isOT a = true) (h : FDInLow2 V V' a Lv cv) : FDInLow V V' a Lv cv := by
+  intro s y hcv hVs h1 h2 u huV
+  obtain ⟨hA, hB⟩ := h s y hcv hVs h1 h2 u huV
+  refine ⟨hA, fun d hd => ?_⟩
+  rcases hB d hd with hd' | hb
+  · rcases vdf_desc hV hV' hVV (le_of_lt (lt_trans huV hVV)) (size a) a (Nat.le_refl _) ha d hd' with
+      h' | ⟨q, hq, hgq⟩
+    · exact h'
+    · exact hA q hq d hgq
+  · exact hb
+
+/-- **`T2CopyK FDIn`** at a step of type `t = 2` from `T2CopyK FDInLow2`. -/
+theorem t2CopyK_FDIn_of_low2 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
+    (C : StepCtx3 M ρ rk) (hz : col M (M.length - 1) ≠ (0, 0, 0))
+    (h2 : TRIO.srow M (M.length - 1) = 2) (h : T2CopyK FDInLow2 M) : T2CopyK FDIn M := by
+  have I := coreW C.S C.I
+  have hCR := t2CopyResV3 C.std C.ne I hz h2
+  intro r L hlen hr n hn σ ρP hCN hCP hGP i hri hi hg Lc c R hCL
+  change Cons (G2 M r L n) σ at hCN
+  change Cons (G2 M r L (n - 1)) ρP at hCP
+  change Good3 (G2 M r L (n - 1)) ρP at hGP
+  change i < (G2 M r L (n - 1)).length at hi
+  obtain ⟨_, _, hV', hVV⟩ := hCR r L hlen hr n hn σ ρP hCN hCP hGP
+  have hrP : r < (G2 M r L (n - 1)).length := Nat.lt_of_le_of_lt hri hi
+  exact fdIn_of_low (hGP.ot_v r hrP) hV' hVV (hGP.ot_v i hi)
+    (fdInLow_of_low2 (hGP.ot_v r hrP) hV' hVV (hGP.ot_v i hi)
+      (h r L hlen hr n hn σ ρP hCN hCP hGP i hri hi hg Lc c R hCL))
+
+/-- The residual `T2CopyK FDIn` of `hFD_res`, `hN_res4` from `T2CopyK FDInLow2`. -/
+theorem hIn_of_low2 (h : T2AtV3 (fun M _ => T2CopyK FDInLow2 M)) : T2AtV3 (fun M _ => T2CopyK FDIn M) :=
+  fun M ρ rk C hz h2 => t2CopyK_FDIn_of_low2 C hz h2 (h M ρ rk C hz h2)
+
 #print axioms vdf_desc
 #print axioms vDomF_ge
 #print axioms fdIn_of_low
 #print axioms fdInLow_of_in
 #print axioms hIn_of_low
+#print axioms hIn_of_low2
 
 end Ytosk.ACpF
