@@ -1,8 +1,11 @@
-"""Step monotonicity (the hypothesis StepMonoV3S of the basic interface) on the 7 large sets (2026-11-16).
-For every matrix M below SRO of the sample with a nonzero last column x, and N = M[n] (n = 2, 3):
+"""The two value hypotheses of the basic interface (V3ASibKW: HDropK, StepMonoV3S), 2026-11-16.
+For every matrix M below SRO of the sample with at least 2 columns, x the last column:
+  n = 1 (HDropK):  for every i < x:  v_{M.take x}(i) <= v_M(i)  and  o_{M.take x}(i) <= o_M(i).
+If the last column is not zero, and N = M[n] (n = 2, 3) (StepMonoV3S):
   for every i < x:  v_N(i) <= v_M(i)  and  o_N(i) <= o_M(i);   root(N) < root(M);
   SibColW at N: every pair of adjacent same-column siblings u < w of N has v_N(w) <= v_N(u).
-Run:  flock <bigset.flock> nice -n 15 python3 stepmono_big.py <set names>   (CAP matrices of each set, default 1500)"""
+Run:  flock <bigset.flock> nice -n 15 python3 stepmono_big.py <set names>   (CAP matrices of each set, default 1500)
+      nice -n 15 python3 stepmono_big.py SMALL   (the 79 sets other than the 7 large ones)"""
 from common import *
 import random, time
 def sib(C, M):
@@ -21,10 +24,17 @@ def measure(m):
         if not ok and (key not in ex or len(M) < ex[key][0]): ex[key] = (len(M), mstr(M), info)
     if not M < SRO: return cnt, ex
     x = len(M) - 1
-    if x < 1 or M[x] == (0, 0, 0): return cnt, ex
-    t = 2 if M[x][2] != 0 else (1 if M[x][1] != 0 else 0)
+    if x < 1: return cnt, ex
     CM = Ctx(M)
     if not CM.ok: cnt['M does not evaluate'] += 1; return cnt, ex
+    C1 = Ctx(M[:x])
+    if C1.ok:
+        cnt['drops'] += 1
+        note('n=1 v_take(i)<=v_M(i) all i<x', all(le(C1.v(i), CM.v(i)) for i in range(x)))
+        note('n=1 o_take(i)<=o_M(i) all i<x', all(le(C1.o(i), CM.o(i)) for i in range(x)))
+    else: cnt['M.take x does not evaluate'] += 1
+    if M[x] == (0, 0, 0): return cnt, ex
+    t = 2 if M[x][2] != 0 else (1 if M[x][1] != 0 else 0)
     for n in (2, 3):
         N = [tuple(c) for c in trio.expand([list(c) for c in M], n)]
         CN = Ctx(N)
@@ -39,7 +49,9 @@ def measure(m):
 if __name__ == '__main__':
     CAP = int(os.environ.get('CAP', '1500'))
     tot = collections.Counter(); exs = {}
-    for name in sys.argv[1:]:
+    names = sys.argv[1:]
+    if names == ['SMALL']: names = [setname(g) for g in sorted(small_sets(), key=os.path.getsize)]
+    for name in names:
         f = [g for g in SETS if setname(g) == name][0]
         t0 = time.time(); data = load(f)
         if len(data) > CAP:
@@ -50,7 +62,7 @@ if __name__ == '__main__':
             for k, v in e.items():
                 if k not in exs or v[0] < exs[k][0]: exs[k] = v
         tot.update(c1)
-        print(name, 'matrices', len(data), 'steps', sum(v for k, v in c1.items() if k.endswith('steps')),
+        print(name, 'matrices', len(data), 'drops', c1['drops'], 'steps', sum(v for k, v in c1.items() if k.endswith('steps')),
               'failures', sum(v for k, v in c1.items() if k.endswith('=False')), 'sec', int(time.time() - t0), flush=True)
         del data
     for k, v in sorted(tot.items()): print(v, k)

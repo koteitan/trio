@@ -1,0 +1,24 @@
+graftQ3 matrices 1500 drops 1500 steps 3000 failures 0 sec 89
+graftA3 matrices 1500 drops 1500 steps 3000 failures 0 sec 133
+t2ext matrices 1500 drops 1500 steps 3000 failures 0 sec 8
+ext2 matrices 1500 drops 1500 steps 3000 failures 0 sec 16
+ext2n2 matrices 1500 drops 1500 steps 2998 failures 0 sec 15
+expPt2 matrices 1500 drops 1500 steps 3000 failures 0 sec 22
+std_b matrices 1500 drops 1500 steps 2594 failures 0 sec 26
+20592 SibColW N=True
+10500 drops
+10500 n=1 o_take(i)<=o_M(i) all i<x=True
+10500 n=1 v_take(i)<=v_M(i) all i<x=True
+104581 sibling pairs of N
+3402 t0 o_N(i)<=o_M(i) all i<x=True
+3402 t0 root(N)<root(M)=True
+3402 t0 steps
+3402 t0 v_N(i)<=v_M(i) all i<x=True
+11958 t1 o_N(i)<=o_M(i) all i<x=True
+11958 t1 root(N)<root(M)=True
+11958 t1 steps
+11958 t1 v_N(i)<=v_M(i) all i<x=True
+5232 t2 o_N(i)<=o_M(i) all i<x=True
+5232 t2 root(N)<root(M)=True
+5232 t2 steps
+5232 t2 v_N(i)<=v_M(i) all i<x=True
