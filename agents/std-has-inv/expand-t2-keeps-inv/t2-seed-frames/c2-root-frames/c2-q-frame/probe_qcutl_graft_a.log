@@ -1,6 +1,9 @@
 files ['graft_c2_a.json'] distinct matrices 9471 nmax 3
 9471 C2 matrices
+18942 C2QCutA.True
+18942 C2QCutA: the replaced subterm is Omega_{v_M(q)} with nothing after it: True
 18942 C2QCutL.True
+18942 X' != X_M.True
 18942 number of positions that give X': 1
 18942 pairs (M, n)
 18942 the replaced subscript is v_M(q): True

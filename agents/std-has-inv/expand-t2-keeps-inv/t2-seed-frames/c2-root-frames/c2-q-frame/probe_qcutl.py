@@ -4,8 +4,10 @@ V3AC2QCutL.lean).
               Lhd z, tools/lhd_exact.py); the path enters subscripts freely, arguments and tails only at summands
               with subscript >= s.
   CutLN s h t (state grammar): the same below a top-level summand (the summand itself is not the position).
-  C2QCutL: X' = X_M, or the low part of X_M at Omega_{s'+1} is 0 and CutLN s' X_M X'.
-Also counted: the replaced subscript is v_M(q).
+  C2QCutL: the low part of X_M at Omega_{s'+1} is 0 and CutLN s' X_M X'.
+  C2QCutA (V3AC2QCutA.lean): the low part of X_M is 0 and CutAN s' (v_M(q)) X_M X', the cut that replaces a
+           subterm psi a0 x c with the subscript a0 = v_M(q) (no condition with Lhd).
+Also counted: the replaced subscript is v_M(q); the replaced subterm is exactly Omega_{v_M(q)} (x = 0, c = 0).
 usage: nice -n 15 python3 probe_qcutl.py nmax file.json [...]"""
 import sys, os, json, collections
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'c2-root-rel'))
@@ -28,6 +30,23 @@ def cutsLN(s, t, memo):
     a, x, c = t
     return ([((v, Z, Z), w) for v, w in cutsLH(s, a, memo)] + [((a, v, Z), w) for v, w in cutsLH(s, x, memo)] +
             [((a, x, v), w) for v, w in cutsLN(s, c, memo)])
+def cutsAH(s, a0, t, memo):
+    """CutA s a0 (V3AC2QCutA.lean): the results; with each result the pair (x == 0, c == 0) of the replaced subterm"""
+    if not t: return []
+    k = (1, t)
+    if k in memo: return memo[k]
+    a, x, c = t
+    out = [((v, Z, Z), w) for v, w in cutsAH(s, a0, a, memo)]
+    if a == a0: out.append(((s, Z, Z), (x == Z, c == Z)))
+    if le(s, a):
+        out += [((a, v, Z), w) for v, w in cutsAH(s, a0, x, memo)] + [((a, x, v), w) for v, w in cutsAH(s, a0, c, memo)]
+    memo[k] = out
+    return out
+def cutsAN(s, a0, t, memo):
+    if not t: return []
+    a, x, c = t
+    return ([((v, Z, Z), w) for v, w in cutsAH(s, a0, a, memo)] + [((a, v, Z), w) for v, w in cutsAH(s, a0, x, memo)] +
+            [((a, x, v), w) for v, w in cutsAN(s, a0, c, memo)])
 def measure(M, nmax):
     M = [tuple(c) for c in M]; cnt = collections.Counter(); ex = {}
     def note(key, ok, info=None):
@@ -46,9 +65,12 @@ def measure(M, nmax):
         Xp = spa(V, sumN([CN.o(d) for d in clM])); sq = CN.v(q)
         hi, lo = split(XM, (succ(sq), Z, Z))
         note('v_N(q) = v_M(q) or v_N(q) <| v_M(q)', lhdE(sq, C.v(q)), n)
-        if Xp == XM: note('C2QCutL', True, n); cnt['X\' = X_M'] += 1; continue
+        note('X\' != X_M', Xp != XM, n)
         hits = [w for v, w in cutsLN(sq, XM, {}) if v == Xp]
         note('C2QCutL', lo == Z and bool(hits), n)
+        hA = [w for v, w in cutsAN(sq, C.v(q), XM, {}) if v == Xp]
+        note('C2QCutA', lo == Z and bool(hA), n)
+        if hA: cnt['C2QCutA: the replaced subterm is Omega_{v_M(q)} with nothing after it: %s' % (all(w == (True, True) for w in hA))] += 1
         if hits:
             cnt['the replaced subscript is v_M(q): %s' % (C.v(q) in hits)] += 1
             cnt['number of positions that give X\': %d' % min(len(hits), 3)] += 1
