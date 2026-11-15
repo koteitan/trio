@@ -1,0 +1,96 @@
+grafts_ab matrices 0 drops 0 steps 0 failures 0 sec 0
+ext2b2Sf matrices 0 drops 0 steps 0 failures 0 sec 0
+graftAb matrices 0 drops 0 steps 0 failures 0 sec 0
+cex36 matrices 1 drops 1 steps 2 failures 0 sec 0
+std_ab2S matrices 26 drops 26 steps 52 failures 0 sec 0
+hunt_found matrices 10 drops 10 steps 20 failures 0 sec 0
+std_ab2G matrices 41 drops 41 steps 82 failures 0 sec 0
+std_ab2 matrices 67 drops 67 steps 134 failures 0 sec 0
+b2t0test matrices 135 drops 135 steps 270 failures 0 sec 0
+graft36 matrices 100 drops 100 steps 200 failures 0 sec 1
+graftBb2Sf matrices 468 drops 468 steps 936 failures 0 sec 2
+graftBb matrices 756 drops 756 steps 1512 failures 0 sec 4
+g36_1 matrices 1000 drops 1000 steps 1940 failures 0 sec 10
+ext2b2G matrices 1000 drops 1000 steps 2000 failures 0 sec 3
+shapegrow matrices 1000 drops 1000 steps 2000 failures 0 sec 14
+ext2b2S matrices 1000 drops 1000 steps 2000 failures 0 sec 7
+ext2b2St matrices 1000 drops 1000 steps 2000 failures 0 sec 9
+graftBb2St_x2 matrices 1000 drops 1000 steps 2000 failures 0 sec 10
+graftBb2St_x0 matrices 1000 drops 1000 steps 2000 failures 0 sec 10
+graftBb2St_g2 matrices 1000 drops 1000 steps 2000 failures 0 sec 12
+graftBb2St_p0 matrices 1000 drops 1000 steps 2000 failures 0 sec 9
+cbadext matrices 1000 drops 1000 steps 2000 failures 0 sec 5
+graftBb2St_g0 matrices 1000 drops 1000 steps 2000 failures 0 sec 12
+graftBb2St_p1 matrices 1000 drops 1000 steps 2000 failures 0 sec 18
+graftC matrices 1000 drops 1000 steps 1892 failures 0 sec 3
+graft_sib matrices 1000 drops 1000 steps 2000 failures 0 sec 29
+ext2b2 matrices 1000 drops 1000 steps 2000 failures 0 sec 7
+graft36b matrices 1000 drops 1000 steps 2000 failures 0 sec 35
+graftBb2St_x1 matrices 1000 drops 1000 steps 2000 failures 0 sec 16
+g36_2 matrices 1000 drops 1000 steps 1940 failures 0 sec 37
+graftBb2St_g1 matrices 1000 drops 1000 steps 2000 failures 0 sec 11
+graft3 matrices 1000 drops 1000 steps 2000 failures 0 sec 25
+graftQ1 matrices 1000 drops 1000 steps 2000 failures 0 sec 26
+b2grow1 matrices 1000 drops 1000 steps 2000 failures 0 sec 16
+graftA matrices 1000 drops 1000 steps 2000 failures 0 sec 10
+graftAn matrices 1000 drops 1000 steps 2000 failures 0 sec 8
+graft_b2 matrices 1000 drops 1000 steps 2000 failures 0 sec 68
+graft5 matrices 1000 drops 1000 steps 1952 failures 0 sec 12
+graft2 matrices 1000 drops 1000 steps 2000 failures 0 sec 20
+graftF_a matrices 1000 drops 1000 steps 1936 failures 0 sec 2
+graftF_b matrices 1000 drops 1000 steps 1932 failures 0 sec 2
+d3s matrices 1000 drops 1000 steps 1996 failures 0 sec 10
+graftw1 matrices 1000 drops 1000 steps 2000 failures 0 sec 20
+graft36c matrices 1000 drops 1000 steps 2000 failures 0 sec 28
+graftH matrices 1000 drops 1000 steps 1938 failures 0 sec 16
+b2grow2 matrices 1000 drops 1000 steps 2000 failures 0 sec 26
+graft4 matrices 1000 drops 1000 steps 1974 failures 0 sec 25
+lift2 matrices 1000 drops 1000 steps 2000 failures 0 sec 29
+graftG matrices 1000 drops 1000 steps 1936 failures 0 sec 3
+graftF matrices 1000 drops 1000 steps 1930 failures 0 sec 2
+graftBb2St matrices 1000 drops 1000 steps 2000 failures 0 sec 8
+graftBb2S matrices 1000 drops 1000 steps 2000 failures 0 sec 10
+lift1 matrices 1000 drops 1000 steps 2000 failures 0 sec 27
+std_a matrices 1000 drops 1000 steps 1716 failures 0 sec 1
+std_an2 matrices 1000 drops 1000 steps 1748 failures 0 sec 1
+graftU matrices 1000 drops 1000 steps 1968 failures 0 sec 28
+graftD matrices 1000 drops 1000 steps 1948 failures 0 sec 32
+graftM36x matrices 1000 drops 1000 steps 2000 failures 0 sec 34
+graftBb2G matrices 1000 drops 1000 steps 2000 failures 0 sec 15
+graftR matrices 1000 drops 1000 steps 1976 failures 0 sec 34
+graftw2 matrices 1000 drops 1000 steps 2000 failures 0 sec 19
+graftM36 matrices 1000 drops 1000 steps 1998 failures 0 sec 31
+graftE matrices 1000 drops 1000 steps 1970 failures 0 sec 25
+graftBn2 matrices 1000 drops 1000 steps 2000 failures 0 sec 11
+graftQ2 matrices 1000 drops 1000 steps 2000 failures 0 sec 35
+graftBb2 matrices 1000 drops 1000 steps 2000 failures 0 sec 12
+graftA1 matrices 1000 drops 1000 steps 2000 failures 0 sec 23
+deep3 matrices 1000 drops 1000 steps 1998 failures 0 sec 8
+deep2 matrices 1000 drops 1000 steps 2000 failures 0 sec 7
+t0ext matrices 1000 drops 1000 steps 2000 failures 0 sec 4
+graftA2 matrices 1000 drops 1000 steps 2000 failures 0 sec 21
+ext1x matrices 1000 drops 1000 steps 2000 failures 0 sec 3
+graftBn matrices 1000 drops 1000 steps 2000 failures 0 sec 9
+graftB matrices 1000 drops 1000 steps 2000 failures 0 sec 9
+e3exp matrices 1000 drops 1000 steps 1990 failures 0 sec 6
+Cprime matrices 1000 drops 1000 steps 2000 failures 0 sec 4
+ext3s matrices 1000 drops 1000 steps 2000 failures 0 sec 5
+ext1 matrices 1000 drops 1000 steps 2000 failures 0 sec 2
+expP matrices 1000 drops 1000 steps 2000 failures 0 sec 4
+135886 SibColW N=True
+68604 drops
+68604 n=1 o_take(i)<=o_M(i) all i<x=True
+68604 n=1 v_take(i)<=v_M(i) all i<x=True
+890373 sibling pairs of N
+30800 t0 o_N(i)<=o_M(i) all i<x=True
+30800 t0 root(N)<root(M)=True
+30800 t0 steps
+30800 t0 v_N(i)<=v_M(i) all i<x=True
+62832 t1 o_N(i)<=o_M(i) all i<x=True
+62832 t1 root(N)<root(M)=True
+62832 t1 steps
+62832 t1 v_N(i)<=v_M(i) all i<x=True
+42254 t2 o_N(i)<=o_M(i) all i<x=True
+42254 t2 root(N)<root(M)=True
+42254 t2 steps
+42254 t2 v_N(i)<=v_M(i) all i<x=True

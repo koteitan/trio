@@ -1,0 +1,11 @@
+graftQ3 matrices 1500 failures 0 sec 85
+graftA3 matrices 1500 failures 0 sec 148
+t2ext matrices 1500 failures 0 sec 7
+ext2 matrices 1500 failures 0 sec 14
+ext2n2 matrices 1500 failures 0 sec 16
+expPt2 matrices 1500 failures 0 sec 19
+std_b matrices 1500 failures 0 sec 15
+10500 M Good3=True
+10296 M[2] Good3=True
+10296 M[3] Good3=True
+1555253 columns checked

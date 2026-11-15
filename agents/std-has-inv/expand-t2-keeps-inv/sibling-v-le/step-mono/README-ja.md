@@ -12,7 +12,9 @@
 
 3 つのエンジンの残りから証明されている: `stepMonoV3_all`（`V3ASibMonoAll.lean`）。`HFrameV3`、`T0AbsWU`、`T0SeedsN`、`HQRInputsStepV3`、`HQNInputsV3`、`T2BelowAtV3U2` から。
 
-Lean: `StepMonoV3` (`V3ASibStep.lean`); `stepMonoV3_all` (`V3ASibMonoAll.lean`); `stepMonoV3_t0` (`V3ASibMono0.lean`); `stepMonoV3_t1_qr` (`V3ASibMono1.lean`); `stepMonoV3_t1_qn`, `stepMonoV3_t1` (`V3ASibMonoN.lean`); `stepMonoV3_t2` (`V3ASibMono2.lean`); `stepMono_t2_at` (`V3ASibAt2.lean`); `StepMonoV3S`, `stepMonoV3S_of` (`V3ASibEngines.lean`); `K.StepMonoV3S` (`V3ASibK.lean`); `KW.StepMonoV3S`, `KW.HDropK` (`V3ASibKW.lean`)
+同じ主張を `Inv3V3` なしで述べたものが `KW.HVMono`（`V3ASibGood.lean`）である: 標準形 `M ≠ SRO` と `n ≥ 1` について、`M` と `M[n]` の付値が標準形（`Cons`・`Good3`・`Rk`）のとき、すべての `i < x` で `v_{M[n]}(i) ≤ v_M(i)`（`M[1] = M.take x`）。これは証明していない。`KW.hSibColV3_of_good_mono` の、`KW.HGood` と並ぶ仮定である。
+
+Lean: `StepMonoV3` (`V3ASibStep.lean`); `stepMonoV3_all` (`V3ASibMonoAll.lean`); `stepMonoV3_t0` (`V3ASibMono0.lean`); `stepMonoV3_t1_qr` (`V3ASibMono1.lean`); `stepMonoV3_t1_qn`, `stepMonoV3_t1` (`V3ASibMonoN.lean`); `stepMonoV3_t2` (`V3ASibMono2.lean`); `stepMono_t2_at` (`V3ASibAt2.lean`); `StepMonoV3S`, `stepMonoV3S_of` (`V3ASibEngines.lean`); `K.StepMonoV3S` (`V3ASibK.lean`); `KW.StepMonoV3S`, `KW.HDropK` (`V3ASibKW.lean`); `KW.HVMono`, `KW.hDropK_of_mono`, `KW.stepMonoK_of_mono` (`V3ASibGood.lean`)
 
 ## ツリー
 
@@ -34,3 +36,4 @@ Lean: `StepMonoV3` (`V3ASibStep.lean`); `stepMonoV3_all` (`V3ASibMonoAll.lean`);
 - 落とす補題からは出ない: `N` の接頭辞と `M` の接頭辞に沿って、落とす補題が与えるのは共通の下界 `v_{M.take x}(i) ≤ v_N(i)` と `v_{M.take x}(i) ≤ v_M(i)` だけである。
 - 今の不変条件では、上の残りは `translation_order_res30` のほかの残りと合わせると全部同時には成り立たない（親と `V3ASibVacuous.lean` を見る）。主張そのものは標準形の値についてのもので、下では `Inv3V3` に触れずに測っている。
 - 測定（`../route.py`、`../route_cap3000.log`: 大きな 7 集合を除く 79 集合、各集合で最大 3,000 行列、`n = 2, 3`。評価器が `M`・`M[n − 1]`・`M[n]` に値を返す行列を数える）: すべての `i < x` について `v_N(i) ≤ v_M(i)` と `o_N(i) ≤ o_M(i)`。型 `t = 0` の歩 87,918、`t = 1` の歩 180,306、`t = 2` の歩 119,666。失敗 0。`Inv3V3` が成り立たない担当 QN の行列で（`../qn_check.py`、`../qn_check.log`）: 6 つの歩で失敗 0、`root(N) < root(K)`。
+- `KW.HVMono` の測定。`n = 1` も測った（`../stepmono_big.py`。評価器が値を返す行列を数える）。大きな 7 集合を除く 79 集合、各集合で最大 1,000 行列（`../stepmono_small_cap1000.log`）: 68,604 行列。`n = 1`: すべての `i < x` で `v_{M.take x}(i) ≤ v_M(i)`、`o` でも同じ。68,604 行列すべてで成り立つ。`n = 2, 3`: 135,886 の歩（`t = 0` が 30,800、`t = 1` が 62,832、`t = 2` が 42,254）で `v_N(i) ≤ v_M(i)`、`o_N(i) ≤ o_M(i)`、`root(N) < root(M)`。失敗 0。大きな 7 集合、各 1,500 行列（`../stepmono_big_cap1500.log`）: `n = 1` で 10,500 行列、`n = 2, 3` で 20,592 の歩（3,402、11,958、5,232）。失敗 0。同じ実行で、展開のすべての隣り合う同じ列の兄弟の組で `v(w) ≤ v(u)`: 135,886 個の展開の 890,373 組と、20,592 個の展開の 104,581 組。違反 0。
