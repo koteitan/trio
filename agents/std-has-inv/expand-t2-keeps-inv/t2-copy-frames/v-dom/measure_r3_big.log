@@ -1,0 +1,8 @@
+expPt2.pkl used 20000 of 2460115 247 s {"(other) dropped (q < eps_0)": 16, "t2 matrices": 20000}
+ext2.pkl used 20000 of 1497986 268 s {"(other) dropped (q < eps_0)": 16, "t2 matrices": 22521}
+ext2n2.pkl used 20000 of 1493913 287 s {"(other) dropped (q < eps_0)": 16, "t2 matrices": 25007}
+std_b.pkl used 20000 of 7410825 312 s {"(other) dropped (q < eps_0)": 18, "t2 matrices": 27863}
+t2ext.pkl used 20000 of 1207960 345 s {"(other) dropped (q < eps_0)": 18, "t2 matrices": 34471}
+18 (other) dropped (q < eps_0)
+34471 t2 matrices
+seconds 345

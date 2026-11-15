@@ -1,0 +1,86 @@
+graftM36.pkl used 2500 of 24690 127 s {"(other) dropped (q < eps_0)": 404, "t2 matrices": 2489}
+graftM36x.pkl used 2500 of 18227 197 s {"(other) dropped (q < eps_0)": 404, "t2 matrices": 3854}
+lift1.pkl used 2500 of 15190 247 s {"(other) dropped (q < eps_0)": 420, "t2 matrices": 4723}
+lift2.pkl used 2500 of 7279 289 s {"(other) dropped (q < eps_0)": 420, "t2 matrices": 6025}
+g36_1.pkl used 1102 of 1102 291 s {"(other) dropped (q < eps_0)": 420, "t2 matrices": 6332}
+g36_2.pkl used 2500 of 5962 309 s {"(other) dropped (q < eps_0)": 420, "t2 matrices": 6823}
+hunt_found.pkl used 10 of 10 309 s {"(other) dropped (q < eps_0)": 420, "t2 matrices": 6823}
+graft36.pkl used 100 of 100 312 s {"(other) dropped (q < eps_0)": 420, "t2 matrices": 6923}
+graft36b.pkl used 2500 of 3461 392 s {"(other) dropped (q < eps_0)": 420, "t2 matrices": 9423}
+graft36c.pkl used 2500 of 11451 496 s {"(other) dropped (q < eps_0)": 423, "t2 matrices": 11923}
+cex36.pkl used 1 of 1 496 s {"(other) dropped (q < eps_0)": 423, "t2 matrices": 11924}
+graft4.pkl used 2500 of 17293 511 s {"(other) dropped (q < eps_0)": 662, "t2 matrices": 12376}
+graft5.pkl used 2500 of 12214 519 s {"(other) dropped (q < eps_0)": 1236, "t2 matrices": 13097}
+graft2.pkl used 2500 of 9680 530 s {"(other) dropped (q < eps_0)": 2096, "t2 matrices": 13848}
+graft3.pkl used 2500 of 6638 533 s {"(other) dropped (q < eps_0)": 2203, "t2 matrices": 14061}
+graftQ1.pkl used 2500 of 4540 533 s {"(other) dropped (q < eps_0)": 2203, "t2 matrices": 14061}
+graftH.pkl used 2500 of 21905 542 s {"(other) dropped (q < eps_0)": 2206, "t2 matrices": 14445}
+graftD.pkl used 2500 of 37749 556 s {"(other) dropped (q < eps_0)": 3083, "t2 matrices": 14896}
+graftF.pkl used 2500 of 48754 559 s {"(other) dropped (q < eps_0)": 3083, "t2 matrices": 15585}
+graftG.pkl used 2500 of 56699 561 s {"(other) dropped (q < eps_0)": 3083, "t2 matrices": 15992}
+graftE.pkl used 2500 of 54990 578 s {"(other) dropped (q < eps_0)": 3434, "t2 matrices": 16610}
+graftw1.pkl used 2500 of 9306 643 s {"(other) dropped (q < eps_0)": 3434, "t2 matrices": 19110}
+graftw2.pkl used 2500 of 34209 701 s {"(other) dropped (q < eps_0)": 3434, "t2 matrices": 21610}
+graftQ2.pkl used 2500 of 29364 701 s {"(other) dropped (q < eps_0)": 3434, "t2 matrices": 21610}
+graftA1.pkl used 2500 of 59793 702 s {"(other) dropped (q < eps_0)": 3434, "t2 matrices": 21610}
+graftA2.pkl used 2500 of 77059 702 s {"(other) dropped (q < eps_0)": 3434, "t2 matrices": 21610}
+graftU.pkl used 2500 of 32339 717 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 3456, "t2 matrices": 22028}
+graftF_a.pkl used 2500 of 24377 719 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 3456, "t2 matrices": 22723}
+graftF_b.pkl used 2500 of 24377 721 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 3456, "t2 matrices": 23433}
+graftC.pkl used 2500 of 11486 722 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 3456, "t2 matrices": 23651}
+graft_b2.pkl used 2500 of 7977 855 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 5880, "t2 matrices": 25002}
+graft_sib.pkl used 2500 of 3474 855 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 5880, "t2 matrices": 25002}
+graftR.pkl used 2500 of 31558 881 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 5894, "t2 matrices": 25733}
+grafts_ab.pkl used 0 of 0 881 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 5894, "t2 matrices": 25733}
+Cprime.pkl used 2500 of 404051 885 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 5894, "t2 matrices": 26377}
+b2grow1.pkl used 2500 of 6517 896 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 6346, "t2 matrices": 27086}
+b2grow2.pkl used 2500 of 10081 918 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 7392, "t2 matrices": 27870}
+b2t0test.pkl used 135 of 135 918 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 7392, "t2 matrices": 27870}
+cbadext.pkl used 2500 of 3756 930 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8900, "t2 matrices": 30158}
+d3s.pkl used 2500 of 15000 935 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8900, "t2 matrices": 30730}
+deep2.pkl used 2500 of 128150 941 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8900, "t2 matrices": 31315}
+deep3.pkl used 2500 of 123493 946 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8900, "t2 matrices": 31896}
+e3exp.pkl used 2500 of 347644 950 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8900, "t2 matrices": 32603}
+expP.pkl used 2500 of 614584 955 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8900, "t2 matrices": 33456}
+ext1.pkl used 2500 of 1082667 956 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8900, "t2 matrices": 33785}
+ext1x.pkl used 2500 of 119974 958 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8900, "t2 matrices": 34275}
+ext2b2.pkl used 2500 of 4073 966 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8900, "t2 matrices": 35853}
+ext2b2G.pkl used 1940 of 1940 974 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8900, "t2 matrices": 37450}
+ext2b2S.pkl used 2133 of 2133 978 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8900, "t2 matrices": 38462}
+ext2b2Sf.pkl used 0 of 0 978 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8900, "t2 matrices": 38462}
+ext2b2St.pkl used 2133 of 2133 982 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8900, "t2 matrices": 39474}
+ext3s.pkl used 2500 of 592841 985 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8902, "t2 matrices": 39828}
+graftA.pkl used 2500 of 13876 991 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8902, "t2 matrices": 40949}
+graftAb.pkl used 0 of 0 991 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8902, "t2 matrices": 40949}
+graftAn.pkl used 2500 of 13876 997 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8902, "t2 matrices": 42070}
+graftB.pkl used 2500 of 155926 1001 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8938, "t2 matrices": 42432}
+graftBb.pkl used 756 of 756 1002 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 8938, "t2 matrices": 42540}
+graftBb2.pkl used 2500 of 80228 1007 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9018, "t2 matrices": 42961}
+graftBb2G.pkl used 2500 of 49091 1011 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9122, "t2 matrices": 43370}
+graftBb2S.pkl used 2500 of 31137 1014 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9122, "t2 matrices": 43797}
+graftBb2Sf.pkl used 468 of 468 1014 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9122, "t2 matrices": 43869}
+graftBb2St.pkl used 2500 of 30669 1017 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9122, "t2 matrices": 44331}
+graftBb2St_g0.pkl used 2500 of 2738 1017 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9122, "t2 matrices": 44331}
+graftBb2St_g1.pkl used 2500 of 8292 1017 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9122, "t2 matrices": 44331}
+graftBb2St_g2.pkl used 2500 of 2711 1036 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9122, "t2 matrices": 46831}
+graftBb2St_p0.pkl used 2500 of 2711 1036 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9122, "t2 matrices": 46831}
+graftBb2St_p1.pkl used 2500 of 3064 1036 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9122, "t2 matrices": 46831}
+graftBb2St_x0.pkl used 2500 of 2708 1036 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9122, "t2 matrices": 46831}
+graftBb2St_x1.pkl used 2500 of 5772 1036 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9122, "t2 matrices": 46831}
+graftBb2St_x2.pkl used 2500 of 2673 1054 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9122, "t2 matrices": 49331}
+graftBn.pkl used 2500 of 155170 1058 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9158, "t2 matrices": 49707}
+graftBn2.pkl used 2500 of 75698 1061 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9158, "t2 matrices": 50032}
+shapegrow.pkl used 2372 of 2372 1065 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9232, "t2 matrices": 50331}
+std_a.pkl used 2500 of 79201 1066 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9234, "t2 matrices": 50723}
+std_ab2.pkl used 67 of 67 1066 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9234, "t2 matrices": 50754}
+std_ab2G.pkl used 41 of 41 1066 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9234, "t2 matrices": 50780}
+std_ab2S.pkl used 26 of 26 1066 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9234, "t2 matrices": 50785}
+std_an2.pkl used 2500 of 79134 1066 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9234, "t2 matrices": 51158}
+t0ext.pkl used 2500 of 181290 1067 s {"(B) dropped (q < eps_0)": 108, "(B) instance of VDomUR3": 24, "(B) instance of VDomUR3, nonzero component": 24, "(other) dropped (q < eps_0)": 9234, "t2 matrices": 51158}
+108 (B) dropped (q < eps_0)
+24 (B) instance of VDomUR3
+24 (B) instance of VDomUR3, nonzero component
+9234 (other) dropped (q < eps_0)
+51158 t2 matrices
+EX (B) instance of VDomUR3, nonzero component (42, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,0,0)(13,1,1)(14,1,1)(10,2,0)(11,3,1)(12,3,1)(13,2,0)(13,1,0)(14,2,1)(12,3,0)(11,3,1)(12,3,1)(13,1,0)(14,2,0)(12,3,1)', (2, 31, 36, 'u', 'p(1)', 'V', 'p_{p(1)}(p_{p(1)}(p_{p(1)}(p(p_{p(1+1)}(0)))))', 'V2', 'p_{p(1)}(p_{p(1)+1}(0))', 'a', 'p_{p_{p(1)}(p_{p(1)}(p_{p(1)}(p(p_{p(1+1)}(0)))))}(p_{p_{p(1)}(p_{p(1)}(p_{p(1)}(p(p_{p(1+1)}(0)))))}(p_{p(1)}(p_{p(1)+p(1)}(0))))', 'a*', 'p_{p_{p(1)}(p_{p(1)}(p_{p(1)}(p(p_{p(1+1)}(0)))))}(p_{p_{p(1)}(p_{p(1)}(p_{p(1)}(p(p_{p(1+1)}(0)))))}(p_{p(1)}(p_{p(1)+p(1)}(0))))', 'q', 'p_{p(1)}(p_{p(1)+1}(0))'))
+seconds 1067
