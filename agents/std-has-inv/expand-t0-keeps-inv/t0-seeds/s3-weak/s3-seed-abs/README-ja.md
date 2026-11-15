@@ -23,4 +23,5 @@ Lean: `T0SeedAbsPW`, `t0SeedAbsP_of_W`, `t0_mono_seedP` (`V3AT0SeedMono.lean`), 
 - この事例があるので、残りは落とす側でなく `AbsAt M N p` で述べてある: S3 の種の列での落とす側の吸収は偽である（親の親が偽の形として記録している）。
 - 破れる場合に落とす補題の入力が与えるもの（`weak_of_absDrop_failT`、`V3AT0SeedR2.lean`）: `WkVA (v_τ(p)) (v_M(p))`・`WCSP2 M ρ p (v_τ(p))`、`p` は `M` で数える子を持たない。
 - これは [abs-weak](../../../t0-absorb/abs-weak/README-ja.md) の主張を列 `p` で、結論を `AbsAt` だけにしたもの: S3 は `v_N(p) ◁ v_M(p)` を求めていて、`abs-weak` の 2 つの形からはそれが出ない。
+- `abs-weak` の残りからは出ない: 38 列の事例では行列は `p` に悪い形を持つ（`n = 2, 3` で `BadShape1 M p` と `BadAbsShape M N ρ σ p` が成り立つ。直接確かめた）。それは `abs-weak` の 1 つ目の選択肢で、それでも `AbsAt M N p` が成り立つのは窓が空だからにすぎない。だからこの主張に要るのは形でなく値についての事実（破れる加数が `W_N(p)` より小さい）である。
 - 調べていないこと: 破れる加数が `W_N(p)` より小さい理由。`W_N(p)` は `n` とともに `W_M(p)` に向かって大きくなるので、加数を固定すると十分大きい `n` では窓は空になる。主張は `n ≥ 2` すべてで要る。
