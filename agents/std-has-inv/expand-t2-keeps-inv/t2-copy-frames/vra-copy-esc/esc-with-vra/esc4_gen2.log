@@ -1,0 +1,10 @@
+416 matrices
+1508 concl1 guarded (frame, level)
+33082 concl1 guarded comps
+807 concl1 unguarded (frame, level)
+1695 concl1 unguarded comps
+0 esc
+1360 nocomp concl1
+416 nocomp concl2
+416 nocomp guarded u = V' a=V
+416 nocomp guarded u = V' a>V

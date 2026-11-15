@@ -10,7 +10,7 @@ form of `o_T(k)` gives: every component of `X₁` at `u` is below `X₁` (`x1_cl
 The frame of `q` in `M[n]` has the subscript `s′` and the state `X₁` (`seed_last_CV3`).  So `QVRAt` there follows from
 - `C1Lit`: a component of `s′` at a level `u ≤ V` of `r` in `T` is a component of `V` or of `X₁` at `u` (a statement
   about the shape of the terms, in `M` and `T` only), and
-- `C1LevT`: a level `u ≤ V` of `r` in `M[n]` is a level of `r` in `T`.
+- `C1LevT`: a path level `u ≤ V` of `r` in `M[n]` is a level of `r` in `T` (the own level `V` is one).
 `t2VRASeedCLast_of_lit`, `hSC_of_lit`, `hSC_res_lit`.  `T2VRACDomT` (V3ACpFSeedCDom) is not used.
 -/
 import Ytosk.V3ACpFSeedCDom
@@ -109,12 +109,13 @@ def C1Lit (M : Mat) (ρ : Valn) : Prop :=
     ∀ τ, Cons (M.take (r + L)) τ → ∀ u, LevAt (M.take (r + L)) τ r u → ¬ lt (ρ.v r) u = true →
       ∀ g ∈ comps u (qnS M ρ r L q), g ∈ comps u (ρ.v r) ∨ g ∈ comps u (t2X1 M r L τ)
 
-/-- **Residual (t2, C1): the levels `u ≤ V` of `r` in `M[n]`** are levels of `r` in `M.take x`. -/
+/-- **Residual (t2, C1): the path levels `u ≤ V` of `r` in `M[n]`** are levels of `r` in `M.take x`. (The own level
+`v_N(r) = V = v_T(r)` needs nothing.) -/
 def C1LevT (M : Mat) (ρ : Valn) : Prop :=
   ∀ r L, r + L + 1 = M.length → par M 2 (r + L) = some r →
     ∀ q, par M 0 (r + L) = some q → q ≠ r → (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = none →
     ∀ n, 2 ≤ n → ∀ σ, Cons (G2 M r L n) σ → Good3 (G2 M r L n) σ →
-    ∀ τ, Cons (M.take (r + L)) τ → ∀ u, LevAt (G2 M r L n) σ r u → ¬ lt (ρ.v r) u = true →
+    ∀ τ, Cons (M.take (r + L)) τ → ∀ u, PathLvAll (G2 M r L n) σ r u → ¬ lt (ρ.v r) u = true →
       LevAt (M.take (r + L)) τ r u
 
 section
@@ -264,8 +265,10 @@ theorem t2VRASeedCLast_of_lit {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} 
     simp only [psi.injEq] at hsy
     obtain ⟨rfl, -⟩ := hsy
     rw [hstate]
-    have huT : LevAt (M.take (r + L)) τ0 r u :=
-      hLev r L hlen hr q hq hqr hncl hu' n hn σ hCN hGN τ0 hC0 u hu hu2
+    have huT : LevAt (M.take (r + L)) τ0 r u := by
+      rcases hu with hu | hu
+      · exact Or.inl (by rw [hu, hvr, hv0 τ0 hC0])
+      · exact hLev r L hlen hr q hq hqr hncl hu' n hn σ hCN hGN τ0 hC0 u hu hu2
     rcases hLit r L hlen hr q hq hqr hncl hu' τ0 hC0 u huT hu2 g hg with h | h
     · exact Or.inr (Or.inr ⟨g, h, le_refl _⟩)
     · exact Or.inr (Or.inl (le_of_lt (x1_closed I Ctx hlen hr hCR.decP hv0 τ0 hC0 u huT g h)))
