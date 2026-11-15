@@ -12,7 +12,7 @@ for p in [R + '/tools', R + '/tmp/wf/WfDrE', R + '/tmp/wf/WfInvD', R + '/tmp/wf/
     sys.path.insert(0, p)
 import probe_dropres as D
 from probe_inv3_prefix import Ctx, Z, ONE, lt, le, spa, sumN, split, succ
-from lhd_exact import comps
+from lhd_exact import comps, lhdE
 import ytosk_eval as Y
 import invd, pv2
 SRO = invd.SRO; ms = invd.ms; Om = D.Om; hi = D.hi; H = D.H
@@ -31,12 +31,12 @@ def walk(t1, t0):
         l1, l0 = summ(t1), summ(t0); k = 0
         while k < len(l1) and k < len(l0) and l1[k] == l0[k]: k += 1
         pre.append(mk(l1[:k]))
-        if k == len(l1): return pre, 'new ends (prefix of old)', None, Z
-        if k == len(l0): return pre, 'old ends', l1[k], mk(l1[k + 1:])
+        if k == len(l1): return pre, 'new ends (prefix of old)', None, Z, None, d
+        if k == len(l0): return pre, 'old ends', l1[k], mk(l1[k + 1:]), None, d
         a1, a0 = l1[k], l0[k]
-        if a1[0] != a0[0]: return pre, 'subscripts differ', a1, mk(l1[k + 1:])
+        if a1[0] != a0[0]: return pre, 'subscripts differ', a1, mk(l1[k + 1:]), a0, d
         rest = mk(l1[k + 1:])
-        if rest != Z: return pre, 'same subscript, new has a tail', a1, rest
+        if rest != Z: return pre, 'same subscript, new has a tail', a1, rest, a0, d
         t1, t0 = a1[1], a0[1]; d += 1
 def probe(M):
     M = [tuple(c) for c in M]; cnt = collections.Counter(); ex = {}
@@ -61,7 +61,7 @@ def probe(M):
         gap = set(g for g in G if g not in Gs and lt(old, g) and lt(B, g) and g and lt(s, g[0]))
         if not gap: continue
         cnt['hard.with_open_gap'] += 1
-        pre, end, last, rest = walk(y1, y)
+        pre, end, last, rest, lastold, depth = walk(y1, y)
         cnt['path end: ' + end] += 1
         sets = [set(comps(vi, P)) for P in pre]
         for g in gap:
@@ -72,6 +72,13 @@ def probe(M):
             if last is not None and g in comps(vi, last): where = 'in the last differing summand'
             elif g in comps(vi, rest): where = 'after the last differing summand'
             X('open comp not in a common prefix: %s; path end: %s' % (where, end), (i, cs, Y.tstr(g)))
+            if end == 'subscripts differ' and where == 'in the last differing summand':
+                e1 = last[0]; e0 = lastold[0]
+                insub = g in comps(vi, e1)
+                oldok = all(le(dd, Om(e0)) or le(dd, B) for dd in comps(vi, e0))
+                newok = all(le(dd, Om(e1)) or le(dd, B) for dd in comps(vi, e1))
+                X('main class: arg0=%d depth=%d g in comps a e\'=%d  old subscript small-or-B=%d  new subscript small-or-B=%d  e\' lhd e=%d' %
+                  (last[1] == Z, min(depth, 3), insub, oldok, newok, lhdE(e1, e0)), (i, cs, Y.tstr(g)))
     return cnt, ex
 def work(b):
     cnt = collections.Counter(); ex = {}
