@@ -28,10 +28,13 @@ Proved here:
 - `C2LastV` holds from `T2BelowAtV3U2` (`c2LastV_holds`): `P₁(c₀) = r`, `BumpInfo` of `c₀` from the engine, and the
   absorption `AbsAt` at `c₀` from `AbsWNxU`, whose two bad shapes are impossible at `c₀`.
 
+- `C2LastRw` when the arguments of `o(c₀)` in `M[n]` and in `M` have the same high part at `Ω_{s+1}`
+  (`lhdE_step_same_hi`, `c2LastRw_of_hi`); the pairs with different high parts are the residual `C2LastRwHi`.
+
 So `C2LastShape` is no longer a residual (`hSh_holds`).  Entry points with the open lemmas of the tree as hypotheses:
-`hC2R4_of_rw` (`C2Kids6`, `T2BelowAtV3U2`, residual `C2LastRw`), `hC2r_QPF_of_q`, `hC2r_QVF_of_q`, `hVF21_of_q`
-(`C2Kids6`, `T2BelowAtV3U2`, residual `C2QFrame`), `kids_field2_holds` (the second field of `C2Kids6` from
-`T2BelowAtV3U2`).
+`hC2R4_of_rwHi` (`C2Kids6`, `T2BelowAtV3U2`, residual `C2LastRwHi`), `hC2R4_of_rw` (the same with `C2LastRw`),
+`hC2r_QPF_of_q`, `hC2r_QVF_of_q`, `hVF21_of_q` (`C2Kids6`, `T2BelowAtV3U2`, residual `C2QFrame`),
+`kids_field2_holds` (the second field of `C2Kids6` from `T2BelowAtV3U2`).
 -/
 import Ytosk.V3KAG2Prefix
 
@@ -893,6 +896,134 @@ theorem c2LastShape_holds {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C :
 
 #print axioms c2LastShape_holds
 
+/-! ## The rewriting frame of `c₀` with an unchanged high part -/
+
+/-- **A rewriting frame whose high part does not change**: when the frame of the old child `ψ_s(y)` rewrites and
+the new child `ψ_{s'}(y')` (equal to, or `◁`, the old one) has the same high part at `Ω_{s+1}`, the state after the
+new child is equal to, or `◁`, the state after the old one. -/
+theorem lhdE_step_same_hi {a B s y s' y' : T}
+    (hc : isOT (psi s y z) = true) (hc' : isOT (psi s' y' z) = true)
+    (hrel : LhdE (psi s' y' z) (psi s y z))
+    (hBc : ∀ q ∈ summands B, psi s y z ≤ q)
+    (ht : lt B y = true ∧ lt (psi a z z) (psi s y z) = true)
+    (hhi : (split y' (psi (succ s) z z)).1 = (split y (psi (succ s) z z)).1) :
+    LhdE (step a B s' y' z) (step a B s y z) := by
+  rcases hrel with he | hl
+  · simp only [psi.injEq] at he
+    rw [he.1, he.2.1]; exact Or.inl rfl
+  have hyz : y ≠ z := ne_z_of_lt ht.1
+  have hsplit := split_app (psi (succ s) z z) y
+  have hBhi : B ≤ (split y (psi (succ s) z z)).1 := B_le_hi hc ht.1 hBc
+  have hM : step a B s y z = app (split y (psi (succ s) z z)).1
+      (if (split y (psi (succ s) z z)).2 = z then z else psi s y z) := by
+    unfold step; rw [if_pos ht, H_eq hc]
+  -- the state `0` and high part `0`: both states are the children
+  have hzero : y' = z → LhdE (step a B s' y' z) (step a B s y z) := by
+    intro hy'z
+    subst hy'z
+    have hhiz : (split y (psi (succ s) z z)).1 = z := by rw [← hhi]; rfl
+    have hBz : B = z := by
+      rw [hhiz] at hBhi
+      rcases (le_iff _ _).mp hBhi with h | h
+      · exact absurd h (T.not_lt_z _)
+      · exact h
+    have hloy : (split y (psi (succ s) z z)).2 = y := by
+      rw [hhiz] at hsplit; exact hsplit
+    have hN : step a z s' z z = psi s' z z := by
+      unfold step; rw [if_neg (fun h => T.not_lt_z _ h.1)]; rfl
+    rw [hM, hhiz, hloy, if_neg hyz, hBz, hN]
+    exact Or.inr hl
+  rcases psi_lt_psi_z_iff.mp hl.1 with hss | ⟨hss, hyy⟩
+  · -- the subscript goes down: `y' = 0`
+    exact hzero (G.lhd_sub_drop hl hss (isOT_sub hc'))
+  · subst hss
+    by_cases hy'z : y' = z
+    · exact hzero hy'z
+    have hsplit' := split_app (psi (succ s') z z) y'
+    rw [hhi] at hsplit'
+    by_cases ht' : lt B y' = true ∧ lt (psi a z z) (psi s' y' z) = true
+    · -- both rewrite
+      have hN : step a B s' y' z = app (split y' (psi (succ s') z z)).1
+          (if (split y' (psi (succ s') z z)).2 = z then z else psi s' y' z) := by
+        unfold step; rw [if_pos ht', H_eq hc']
+      rw [hN, hM, hhi]
+      by_cases hlo' : (split y' (psi (succ s') z z)).2 = z
+      · rw [if_pos hlo', app_z_right]; exact lhdE_prefix _ _
+      · have hlo : (split y (psi (succ s') z z)).2 ≠ z := by
+          intro h0
+          rw [h0, app_z_right] at hsplit
+          have h1 : (split y (psi (succ s') z z)).1 < y' := by
+            have := app_lt_app_left (split y (psi (succ s') z z)).1 (G.lt_z_of_ne hlo')
+            rw [app_z_right, hsplit'] at this
+            exact this
+          rw [hsplit] at h1
+          exact lt_irrefl' _ (lt_trans h1 hyy)
+        rw [if_neg hlo', if_neg hlo]
+        exact lhdE_app _ (Or.inr hl)
+    · -- only the old child rewrites: then `B = hi = y'`
+      have hN : step a B s' y' z = app B (psi s' y' z) :=
+        step_eq_app_of_not (fun r hr => le_trans (le_of_lt hl.1) (hBc r hr)) ht'
+      have hOm : lt (psi a z z) (psi s' y' z) = true := by
+        rcases psi_lt_psi_z_iff.mp ht.2 with h | ⟨h, -⟩
+        · exact psi_lt_psi_z_iff.mpr (Or.inl h)
+        · exact psi_lt_psi_z_iff.mpr (Or.inr ⟨h, G.lt_z_of_ne hy'z⟩)
+      have hBy' : ¬ B < y' := fun h => ht' ⟨h, hOm⟩
+      have hle1 : (split y (psi (succ s') z z)).1 ≤ y' := by
+        have := le_app_self (split y (psi (succ s') z z)).1 (split y' (psi (succ s') z z)).2
+        rwa [hsplit'] at this
+      have hBeq : B = (split y (psi (succ s') z z)).1 :=
+        le_antisymm hBhi (le_trans hle1 (not_lt.mp hBy'))
+      have hlo : (split y (psi (succ s') z z)).2 ≠ z := by
+        intro h0
+        rw [h0, app_z_right] at hsplit
+        rw [hBeq, hsplit] at ht
+        exact lt_irrefl' _ ht.1
+      rw [hN, hM, if_neg hlo, ← hBeq]
+      exact lhdE_app _ (Or.inr hl)
+
+#print axioms lhdE_step_same_hi
+
+/-- **Residual (C2, a rewriting frame of `c₀` whose high part changes)**: `C2LastRw` restricted to the pairs where
+the arguments of `o(c₀)` in `M[n]` and in `M` have different high parts at `Ω_{s+1}`. -/
+def C2LastRwHi (M : Mat) (ρ : Valn) (r L q : Nat) : Prop :=
+  ∀ n, 2 ≤ n → ∀ σ, Cons (G2 M r L n) σ → Good3 (G2 M r L n) σ →
+    ∀ Lc0 c0 s y s' y', CL M r = Lc0 ++ [c0] → ρ.o c0 = psi s y z → σ.o c0 = psi s' y' z →
+      (lt (spArg (ρ.v r) z (sumN (Lc0.map ρ.o))) y = true ∧ lt (psi (ρ.v r) z z) (psi s y z) = true) →
+      (split y' (psi (succ s) z z)).1 ≠ (split y (psi (succ s) z z)).1 →
+      LhdE (step (ρ.v r) (spArg (ρ.v r) z (sumN (Lc0.map ρ.o))) s' y' z)
+        (step (ρ.v r) (spArg (ρ.v r) z (sumN (Lc0.map ρ.o))) s y z)
+
+/-- **`C2LastRw` from `C2LastShape` and `C2LastRwHi`**: with the same high part, `lhdE_step_same_hi`. -/
+theorem c2LastRw_of_hi {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (I : Inv3W M ρ rk)
+    {r L q : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hSh : C2LastShape M ρ r L q) (hHi : C2LastRwHi M ρ r L q) : C2LastRw M ρ r L q := by
+  intro n hn σ hCN hGN Lc0 c0 s y s' y' hT hy hy' ht
+  by_cases hhi : (split y' (psi (succ s) z z)).1 = (split y (psi (succ s) z z)).1
+  · have hrx : r < r + L := par_lt M 2 _ _ hr
+    have hrM : r < M.length := by omega
+    obtain ⟨hrel, -⟩ := hSh n hn σ hCN hGN Lc0 c0 hT
+    have hc0CL : c0 ∈ CL M r := by rw [hT]; simp
+    have hc0M : c0 < M.length := (mem_children (cl_mem_children hc0CL)).2
+    have hlN : (G2 M r L n).length = r + n * L := TRIO.gexp_length hlen
+    have hnL : 2 * L ≤ n * L := Nat.mul_le_mul_right L hn
+    have hc0N : c0 < (G2 M r L n).length := by rw [hlN]; omega
+    have hotM : isOT (ρ.o c0) = true := I.good.ot_o c0 hc0M
+    have hotN : isOT (σ.o c0) = true := hGN.ot_o c0 hc0N
+    obtain ⟨hsM, hpM⟩ := cl_vals I.cons I.good hrM
+    rw [hT, List.map_append, List.map_singleton] at hsM hpM
+    rw [hy] at hsM hpM hrel hotM
+    rw [hy'] at hrel hotN
+    have hp1 := List.pairwise_append.mp hpM
+    have hLs := sumN_dec (Lc0.map ρ.o) (fun t ht => hsM t (List.mem_append_left _ ht)) hp1.1
+    have hBc : ∀ q ∈ summands (spArg (ρ.v r) z (sumN (Lc0.map ρ.o))), psi s y z ≤ q := by
+      apply spArg_summands_ge ⟨_, _, rfl⟩ (sumN (Lc0.map ρ.o)) z hLs.1
+      · rw [hLs.2]; intro q hq; exact hp1.2.2 q hq _ (by simp)
+      · simp [summands]
+    exact lhdE_step_same_hi hotM hotN hrel hBc ht hhi
+  · exact hHi n hn σ hCN hGN Lc0 c0 s y s' y' hT hy hy' ht hhi
+
+#print axioms c2LastRw_of_hi
+
 /-! ## The hypotheses of the top theorems -/
 
 /-- **The hypothesis `hC2R4`** of `translation_order_res30` from `C2Kids6` and the residuals `C2LastShape`,
@@ -1007,6 +1138,24 @@ theorem hVF21_of_q (hK6 : T2AtV3 (fun M ρ => C2Kids6 M ρ))
     T2AtV3 (fun M ρ => SeedVFResV3R21 M ρ) :=
   hVF21_of hK6 (hSh_holds hBXU2) hQf hqr hqn
 
+/-- **`C2LastRw` at every C2 configuration** from the open lemma `T2BelowAtV3U2` and the residual `C2LastRwHi`. -/
+theorem hRw_of_hi (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
+    (hHi : T2AtV3 (fun M ρ => C2At C2LastRwHi M ρ)) : T2AtV3 (fun M ρ => C2At C2LastRw M ρ) :=
+  fun M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu =>
+    c2LastRw_of_hi (coreW C.S C.I) hlen hr
+      (c2LastShape_holds C hz h2 (hBXU2 M ρ rk C hz h2) hlen hr hq hqr hncl)
+      (hHi M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu)
+
+/-- **The hypothesis `hC2R4`** from the open lemmas `C2Kids6`, `T2BelowAtV3U2` and the residual `C2LastRwHi`. -/
+theorem hC2R4_of_rwHi (hK6 : T2AtV3 (fun M ρ => C2Kids6 M ρ))
+    (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ)) (hHi : T2AtV3 (fun M ρ => C2At C2LastRwHi M ρ)) :
+    T2AtV3 (fun M ρ => ∀ r L q k,
+      r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
+      (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = some k → T2C2RootRel4 M ρ r L q) :=
+  hC2R4_of_rw hK6 hBXU2 (hRw_of_hi hBXU2 hHi)
+
+#print axioms hRw_of_hi
+#print axioms hC2R4_of_rwHi
 #print axioms hSh_holds
 #print axioms kids_field2_holds
 #print axioms hC2R4_of_rw

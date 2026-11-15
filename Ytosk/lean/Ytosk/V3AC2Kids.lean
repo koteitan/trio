@@ -7,7 +7,7 @@ last counted child `c₀` of `r` goes down by `◁` or stays, `C2LastShape`; a `
 `hBXU2`, and the C2 statements about the root `r` need `hK6` no longer as a separate hypothesis.
 
 - `hK6_of_below`: `hK6` from `hBXU2`.
-- `hC2R4_of_below`: `hC2R4` from `hBXU2` and the residual `C2LastRw`.
+- `hC2R4_of_below_hi`: `hC2R4` from `hBXU2` and the residual `C2LastRwHi` (`hC2R4_of_below`: with `C2LastRw`).
 - `hC2r_QPF_of_below`, `hC2r_QVF_of_below`, `hVF21_of_below`: the fields `C2r` from `hBXU2` and the residual `C2QFrame`.
 -/
 import Ytosk.V3AC2Root
@@ -36,6 +36,14 @@ theorem hC2R4_of_below (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
       r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
       (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = some k → T2C2RootRel4 M ρ r L q) :=
   hC2R4_of_rw (hK6_of_below hBXU2) hBXU2 hRw
+
+/-- **The hypothesis `hC2R4`** from the open lemma `T2BelowAtV3U2` and the residual `C2LastRwHi`. -/
+theorem hC2R4_of_below_hi (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
+    (hHi : T2AtV3 (fun M ρ => C2At C2LastRwHi M ρ)) :
+    T2AtV3 (fun M ρ => ∀ r L q k,
+      r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
+      (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = some k → T2C2RootRel4 M ρ r L q) :=
+  hC2R4_of_below hBXU2 (hRw_of_hi hBXU2 hHi)
 
 /-- **The field `C2r` of `SeedPFResV3R19`** from the open lemma `T2BelowAtV3U2` and the residual `C2QFrame`. -/
 theorem hC2r_QPF_of_below (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
@@ -68,6 +76,7 @@ theorem hVF21_of_below (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
 #print axioms hK7_of_below
 #print axioms hK6_of_below
 #print axioms hC2R4_of_below
+#print axioms hC2R4_of_below_hi
 #print axioms hC2r_QPF_of_below
 #print axioms hC2r_QVF_of_below
 #print axioms hVF21_of_below
