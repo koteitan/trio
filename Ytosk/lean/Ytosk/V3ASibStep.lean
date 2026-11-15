@@ -10,7 +10,7 @@
 - so only `v_N(w) ≤ v_M(w)` is needed (`StepMonoV3`).
 
 `sibStepV3_of : StepMonoV3 → SibCopyV3 → SibStepV3` (with `HDropV3`, `HFrameV3`); `SibCopyV3` is the statement
-for the pairs with `x ≤ w`.
+for the pairs with `x ≤ w`.  `sibStepV3_of_U4` asks it only outside the proved cases (`SibCopyU4`).
 -/
 import Ytosk.V3ASibCarry
 
@@ -226,6 +226,43 @@ theorem hSibColV3_of_mono_copy (hD : HDropV3) (hF : HFrameV3)
     (hMono : StepMonoV3) (hCopy : SibCopyV3) : HSibColV3 :=
   hSibColV3_of_joint hD hF h0 h1 h2 hB (sibStepV3_of hD hF hMono hCopy)
 
+/-- **The copy pairs outside the proved cases** (`x ≤ w`): the hypotheses of `SibColU4` (column not the bump
+column of `p`, not both counted, a nonleaf bump child of `w`, not the inflation case). -/
+def SibCopyU4 : Prop :=
+  ∀ M ρ rk, StepCtx3 M ρ rk → SibColW M ρ → col M (M.length - 1) ≠ (0, 0, 0) → ∀ n, 2 ≤ n →
+    ∀ σ rkN, Inv3V3 (expand M n) σ rkN → ∀ p u w, u ∈ children (expand M n) p →
+      w ∈ children (expand M n) p → u < w → (∀ e ∈ children (expand M n) p, u < e → w ≤ e) →
+      col (expand M n) u = col (expand M n) w → col (expand M n) u ≠ bump (expand M n) p →
+      ¬ (Counted (expand M n) p u ∧ Counted (expand M n) p w) →
+      (∃ j ∈ children (expand M n) w, col (expand M n) j = bump (expand M n) w ∧
+        children (expand M n) j ≠ []) →
+      ¬ (upg (expand M n) (w - 1) = some w ∧ topped (expand M n) u = true) →
+      M.length - 1 ≤ w → σ.v w ≤ σ.v u
+
+/-- **The expansion step from step monotonicity and the copy pairs outside the proved cases.** -/
+theorem sibStepV3_of_U4 (hD : HDropV3) (hF : HFrameV3) (hMono : StepMonoV3) (hCopy : SibCopyU4) :
+    SibStepV3 := by
+  intro M ρ rk C hW hz n hn σ rkN IN
+  have hNstd : Std (expand M n) := Std.exp n C.std
+  have hNS : expand M n ≠ SRO := ne_SRO_of_rk IN.rank
+  have hX := (sInvXJ_std hNstd hNS).1
+  have hU4 : SibColU4 (expand M n) σ := by
+    intro p u w hu hw huw hnext hcol hb hc hnon hA
+    by_cases hwx : w < M.length - 1
+    · exact sib_before_copies hD hF C hW (by omega) IN (hMono M ρ rk C hz n hn σ rkN IN)
+        hu hw huw hnext hcol hwx
+    · exact hCopy M ρ rk C hW hz n hn σ rkN IN p u w hu hw huw hnext hcol hb hc hnon hA (by omega)
+  exact sibColW_of_U hX IN.cons IN.good
+    (sibColU_of_3 hNstd hNS IN.cons IN.rank IN.good (sibColU3_of_4 hNstd hNS IN.cons IN.good hU4))
+
+/-- **`HSibColV3` from the joint induction, step monotonicity and the copy pairs outside the proved cases.** -/
+theorem hSibColV3_of_mono_copyU4 (hD : HDropV3) (hF : HFrameV3)
+    (h0 : ExpOutV3S 0) (h1 : ExpOutV3S 1) (h2 : ExpOutV3S 2) (hB : SibBase)
+    (hMono : StepMonoV3) (hCopy : SibCopyU4) : HSibColV3 :=
+  hSibColV3_of_joint hD hF h0 h1 h2 hB (sibStepV3_of_U4 hD hF hMono hCopy)
+
+#print axioms sibStepV3_of_U4
+#print axioms hSibColV3_of_mono_copyU4
 #print axioms loc_or_infl_prefix
 #print axioms sib_before_copies
 #print axioms sibStepV3_of
