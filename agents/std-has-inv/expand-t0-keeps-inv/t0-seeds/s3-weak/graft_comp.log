@@ -1,0 +1,10 @@
+B2S28 S2 weak len 28 k=[26] CF2=True SUM2=True S2=[True, True]  (5,3,0)(6,4,1)(7,4,1)(8,3,0)(8,0,0)
+B2S28 S3 weak len 28 r=26 CF3=True SUM3=True S3=[True, True]  (5,3,0)(6,4,1)(7,4,1)(8,3,0)(9,0,0)
+Abs39 S2 weak len 38 k=[36] CF2=True SUM2=True S2=[True, True]  (10,2,0)(11,3,1)(12,3,1)(13,2,0)(13,0,0)
+Abs39 S3 weak len 38 r=36 CF3=True SUM3=True S3=[True, True]  (10,2,0)(11,3,1)(12,3,1)(13,2,0)(14,0,0)
+245 S2 configurations
+2 S2 weak child: CF2 True, SUM2 True, S2 [True, True]
+225 S3 configurations
+2 S3 weak drop: leaf True, CF3 True, SUM3 True, S3 [True, True]
+3519 not standard
+2447 standard
