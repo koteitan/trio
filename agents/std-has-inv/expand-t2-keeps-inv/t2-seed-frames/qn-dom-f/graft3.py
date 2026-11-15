@@ -8,7 +8,7 @@ N = A[n] (n = 2, 3) contains, inside the subtree of j, an ascended copy of [m, .
 Candidates: M = N[:k] ++ [bump(q)] for every k from len(A) - 1 to len(N).  Each M below SRO that is standard
 (yaBMS bms -s) is measured with qn6.measure (the targets and the residuals), and the proved weak form T2VRAQNDomW
 (V3AQNWeak.lean) is measured as a check of the evaluator against Lean.
-usage: CAP=300 python3 graft3.py SETNAME..."""
+usage: CAP=300 OUT=matrices.txt python3 graft3.py SETNAME...   (OUT: the standard candidates, one matrix per line)"""
 import sys, os, json, collections, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from qn6 import *
@@ -54,6 +54,7 @@ if __name__ == '__main__':
     names = sys.argv[1:]
     sets = [f for f in sets if f.split('/')[-1][:-4] in names]
     tot = collections.Counter(); exs = {}; seen = set(); seenb = set()
+    OUT = open(os.environ['OUT'], 'w') if os.environ.get('OUT') else None
     for f in sets:
         bases = []
         for m_ in load(f):
@@ -78,6 +79,7 @@ if __name__ == '__main__':
                         if not M1 < SRO: tot['not below SRO'] += 1; continue
                         if not std(M1): tot['not standard'] += 1; continue
                         tot['standard'] += 1
+                        if OUT: OUT.write(key + '\n')
                         c, e_ = measure(M1)
                         if not c: tot['standard, not qn'] += 1
                         else:

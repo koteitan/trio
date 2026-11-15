@@ -45,9 +45,10 @@ def report(M, name):
         if rr and (rr[0] or rr[1]):
             print('  shortest violating prefix: length', j, 'standard', std(M[:j])); print('   ', mstr(M[:j]))
             print('    VSmallRAll:', rr[0], ' FrameClosed:', rr[1]); break
-M = parse(sys.argv[1])
-report(M, 'M')
-if len(sys.argv) > 2:
-    n = int(sys.argv[2])
-    N = [tuple(c) for c in trio.expand([list(c) for c in M], n)]
-    report(N, 'M[%d]' % n)
+if __name__ == '__main__':
+    M = parse(sys.argv[1])
+    report(M, 'M')
+    if len(sys.argv) > 2:
+        n = int(sys.argv[2])
+        N = [tuple(c) for c in trio.expand([list(c) for c in M], n)]
+        report(N, 'M[%d]' % n)
