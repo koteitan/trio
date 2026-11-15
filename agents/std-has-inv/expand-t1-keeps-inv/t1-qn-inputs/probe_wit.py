@@ -8,6 +8,7 @@ Checked at each tuple:
   wit.vlt : v(P_1 i) < o(r)                     (with e2: equivalent to wit.bad by WfQnA19.witness_bad)
   wit.e2  : entry M 2 i != 0
   inn     : (true, c) in the closure DepXB of BadSet   (the field inn itself)
+Also counted: whether c = P_0(i) or c is a proper ancestor of P_0(i).
 Checked at each bad call i (BadSet at n = 2, 3):
   bad.before : i < r;   bad.kids : bump grandchildren in D are >= r;   bad.kideq : they are = r
 usage: CAP=6000 NP=2 [SETS=a,b] python3 probe_wit.py   (CAP=0: whole sets)"""
@@ -57,6 +58,8 @@ def one(M):
             for i in cand:
                 mm = C.e.par(0, i)
                 if mm is not None and Q.anc0(C, c, mm) and aa == C.bumpW(i) and not lt(C.vOpt1(i), s):
+                    cnt['wit: c = P0(i)' if c == mm else 'wit: c a proper ancestor of P0(i)'] += 1
+                    if c != mm: cnt['wit: proper ancestor, v(c) %s v(P0 i)' % ('<' if lt(C.v(c), C.v(mm)) else ('=' if C.v(c) == C.v(mm) else '>'))] += 1
                     note('wit.bad', i in BB, (n, c, i))
                     note('wit.vlt', lt(C.vOpt1(i), Ar), (n, c, i))
                     note('wit.e2', M[i][2] != 0, (n, c, i))
