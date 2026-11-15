@@ -1,0 +1,42 @@
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/Cprime.pkl matrices 404051 cum instances 207914 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/e3exp.pkl matrices 347644 cum instances 406932 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/expP.pkl matrices 614584 cum instances 808644 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext1.pkl matrices 1082667 cum instances 1093890 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext3s.pkl matrices 592841 cum instances 1261242 cum FAIL 0
+12536 C1 form ok
+12536 C1 hiX ok
+12536 C1 hiX' ok
+12536 C1 lt ok
+12536 C1 otX' ok
+12536 C1 relR ok
+4 C1 relR.how=cover
+12532 C1 relR.how=self
+12536 C1 rer ok
+241772 qn form ok
+241772 qn hiX ok
+241772 qn hiX' ok
+241772 qn lt ok
+241772 qn otX' ok
+241772 qn relR ok
+246 qn relR.how=cover
+241526 qn relR.how=self
+241772 qn rer ok
+955868 qr form ok
+955868 qr hiX ok
+955868 qr hiX' ok
+955868 qr lt ok
+955868 qr otX' ok
+955868 qr relR ok
+1918 qr relR.how=cover
+953950 qr relR.how=self
+955868 qr rer ok
+51066 sv form ok
+51066 sv hiX ok
+51066 sv hiX' ok
+51066 sv lt ok
+51066 sv otX' ok
+51066 sv relR ok
+6 sv relR.how=cover
+51060 sv relR.how=self
+51066 sv rer ok
+exit 0

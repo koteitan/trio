@@ -27,7 +27,11 @@ Lean: `SeedRel`, `T2BelowSeedAtE`, `seedFactsD_of_rel`, `t2Below_of_seedE_abs` (
 
 - `SeedRel` から出るもの（証明済み、`seedFactsD_of_rel`）: すべての `U` での `RClaimU U ρ σ r`、`REr`、`o_N(r) ◁ o_M(r)`、`o_N(r)` の標準形。加数が高いので `H V X = X`、`H V X′ = X′`（`H_of_high`）。`RelR` から `RelRU` が出る。`V` の成分 `d` で押さえられる成分は、`RClaimU` の前提で処理する。`RelR V X′ X` から `PRelA V X′ X`、よって `◁`（`lhdE_psi_of_prelA`）。標準形は Buchholz 氏の補題 3.4（`closed_of_relR`）。
 - `SeedRel` がどこかで強すぎると分かった場合のために、弱い形 2 つでも足りることを証明してある: `T2BelowSeedAtC`（`t2-below` の 4 欄そのまま、減少は C の場合だけ）と、`T2BelowSeedAtD`（さらに `RClaimU` は `RwAbove M ρ r` のときだけ。`RwAbove` は、`r` がある `k` の最後の数える子で、`k` の `r` での枠が `M` で書き換えること。そうでなければ `r` に道の段がなく、`RClaimU` は前件が空で成り立つ。`rclaimU_vacuous`）。
-- `SeedRel` の欄ごとの測定（`../probe_rel.py`。`relR` は `tools/lhd_exact.py` で厳密に判定）: 100 MB 未満の 79 集合から各 6000 行列を抽出（`../rel_small_cap6000.log`）、大きい 7 集合から各 20000 行列を抽出（`../rel_big_cap20000.log`）、`n = 2, 3`: 276,218 件、どの欄も失敗 0。そのうち 262,078 件では、`V` 以下の段での `X′` の成分がすべて `X′` より小さい（`RelR` は第 1 の選択肢で成り立つ）。14,140 件は `c` か `V` の成分による押さえが要る。C の場合の減少: 12,002 + 1,870 件、失敗 0（`../probe_fields.py`）。
+- `SeedRel` の欄ごとの測定（`../probe_rel.py`。`relR` は `tools/lhd_exact.py` で厳密に判定。`n = 2, 3`）:
+  - 100 MB 未満の 79 集合のすべての行列（5,142,121 行列。`../rel_full_part0.log`・`../rel_full_A.log`・`../rel_full_B.log`）: 2,116,124 件、どの欄も失敗 0
+  - 大きい 7 集合から各 20000 行列を抽出（`../rel_big_cap20000.log`）: 68,942 件、どの欄も失敗 0。この 7 集合の全数の測定は開始した（`../rel_full_big.log`）。どこまで進んだかはログを見よ
+  - 抽出した測定（79 集合から各 6000 行列、7 集合から各 20000 行列。276,218 件）のうち 262,078 件では、`V` 以下の段での `X′` の成分がすべて `X′` より小さい（`RelR` は第 1 の選択肢で成り立つ）。14,140 件は `c` か `V` の成分による押さえが要る
+  - C の場合の減少: 抽出した測定で 12,002 + 1,870 件、失敗 0（`../probe_fields.py`）
 - 測定した構造、場合ごと（`../probe_fields.py`・`../probe_seed.py`。79 集合、103,638 歩、207,276 件）:
   - すべての件で `X = P + t`、`X′ = P + t′`、`t′ < t` は加数 1 つずつ。`t′` の添字は、qr・qn のすべての件と、sv・C1・C2 の大半で、`t` の添字より小さい。等しいのは sv の 18,372 件中 4,356 件、C1 の 9,964 件中 560 件、C2 の 2,038 件中 62 件
   - qr: `CL_N(r) = CL_M(r)`、前の子は `o` を保つ、`o_N(x) < o_M(x)`。すべての段での `X′ ◁ X` は 59,336 件で成り立ち、54,546 件で成り立たない（最小: `(0,0,0)(1,1,1)(1,1,1)`、`n = 2`）。`RelR V X′ X` はすべてで成り立つ
