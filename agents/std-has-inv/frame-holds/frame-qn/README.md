@@ -117,3 +117,10 @@ No children. This lemma is a leaf.
   `../cap40000_live.json` this settles 593,027 of the 851,756 instances of `adsx` and 131,304 of the 139,923 of
   `aus`. Left for `AbsDSXH`: 258,729 instances (`W = Ω_a` 215,735; the summand has the subscript `a` 27,642; the
   bad-shape disjunct 15,352). Left for `AbsUSH`: 8,619 (`W = Ω_a` 5,878; same subscript 2,741).
+- **False form: the seed replaced by `A₀ = fsD(o(r), 0)`** (`o(r)` with its hole filled by `0`, again a value of `N`
+  only). `A₀` is not below the seed: it is above it in 43,141 of the 69,137 frames of `../cap3000_a0.json` (equal in
+  14,492, below in 11,504). Smallest case `(0,0,0)(1,1,1)(2,1,0)(3,1,0)`: column 2 upgrades to column 1 in `N` and
+  not in `N.take x`, so `v(2)` drops from `ω` to `1` and the seed is `ψ_0(ψ_ω(Ω_1))`, below
+  `A₀ = fsD(ψ_0(ψ_ω(ψ_ω(Ω_1))), 0)`. The fields at the index `A₀` fail too: `adsx` in 105 of 112,472 instances,
+  `tplosx` in 210 of 244,221 (smallest 34 columns); `aus` in none of 21,535. So the fields depend on the value of
+  the seed itself.
