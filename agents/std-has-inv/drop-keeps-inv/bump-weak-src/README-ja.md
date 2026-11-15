@@ -36,6 +36,7 @@ Lean: `HBumpWeakSrc`, `BumpWeakShapeD`, `BumpWeakShapeI`, `WeakCSBump`, `WeakCSU
   - `shapeI_of_D`・`upgBad_of_weak_last`: `k = x − 1` では結論が成り立つ。`x` は `x − 1` の子でないので、`v(x − 1)` が変わるのは上げが消えるときだけである。吸収が強ければ `v′(x − 1) ⊴ v(x − 1)`（`v_frame_xm1`）なので `UpgBad`。そして `x − 1` は `i` の bump の子 `j` の子で、これが `BadPos` である。
 - 深い形の意味。`BadPos` は、`x − 1` の親が `x` の上にある列の bump の子であることを言う。紙の上では、`x` が `i` の子で `k + 1 < x` のとき、列 `x − 1` は `k` の真下にある（`j` の変わった子は `M.take x` での最後の子。`chg_only_last`）。だからその親は `x` の上にある列の子ではなく、`BadPos` は偽である。つまり深い形は、その前提の配置が起こらないことを言う。これは Lean にしていない。
 - 今の形での実測（`probe_ws.py`。100 MB 未満の各集合から最大 3,000 個の無作為な標本。ログ `log_ws_cap3000.txt`）: 数はこの一覧の最後を見る。
+- `WeakCSUpg` の事例の分類（`probe_wcu.py`。事例を含む 4 集合、それぞれ最大 3,000 行列。ログ `log_wcu_cap3000.txt`。166 件）: すべてで `k = i + 1`、`P_0(k) = P_1(i)`、`P_0(i) ≠ P_0(k)`、`v(P_0(k)) ≤ v(P_0(i))`。だから求められるのは、`v′(k)` の成分が押さえられることを、`v(P_1(i))` からより大きい `v(P_0(i))` へ移すことである。
 - 元の入力の実測（`probe_inputs.py`。100 MB 未満の 79 集合のそれぞれから最大 3,000 個、195,821 行列、例外 0）: 形 6,571 件（すべて `x − 1` が祖先へ上げる場合）。成分の条件 56,497 件で、そのうち `i = x − 1` が 32,494 件、`CS` が成り立つのが 53,134 件。
 - 以前に見つかった偽の形（`V3BumpDrop.lean`・`V3BumpDropB.lean` のコメント）: 形 `children M i = [j]`・`k` が `j` の最初の子（`Bad2` の行列を展開したもので偽）。`WCS` を使う成分の条件（`g ≤ Ω_{v′}` の代わりに `g < Ω_1`）は graftE で偽。
 - これらの部分の以前の測定: `tmp/claude/measure_ws.py`、`tmp/wf/WfReM/hdropB.py`、`tmp/wf/WfDrE/pv2.py`。
