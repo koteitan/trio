@@ -1,0 +1,1326 @@
+# done graftM36.pkl 4000
+    3282 bump closure(rb) = walk=False
+    2358 bump hLeaf alternatives ub=True notrig=False zero=False
+    234 bump hLeaf alternatives ub=True notrig=False zero=True
+    3810 bump instances (A, n)
+    401 bump n=4 below rb fails: ['LB'] at (o, q)
+    1641 bump n=4 closure(rb) = walk=False
+    401 bump n=4 every call below rb fails=True
+    778 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    388 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    1905 bump n=4 instances (A, n)
+    1127 bump n=4 rb = (o, P0^1 q)
+    778 bump n=4 rb = (o, q)
+    726 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    1179 bump n=4 sb = (o, q) eq=False shape=True
+    1452 bump rb = (o, P0^1 q)
+    2358 bump rb = (o, q)
+    1452 bump sb = (o, P0^1 q) eq=False shape=True
+    2358 bump sb = (o, q) eq=False shape=True
+    1990 cnt closure(rb) = walk=False
+    1112 cnt hLeaf alternatives ub=True notrig=False zero=True
+    2568 cnt instances (A, n)
+    995 cnt n=4 closure(rb) = walk=False
+    556 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    1284 cnt n=4 instances (A, n)
+    1 cnt n=4 rb = (o, Rt)
+    1284 cnt n=4 rb = (o, q)
+    1284 cnt n=4 sb = (o, q) eq=True shape=False
+    2 cnt rb = (o, Rt)
+    2568 cnt rb = (o, q)
+    2568 cnt sb = (o, q) eq=True shape=False
+    1430 upg closure(rb) = walk=False
+    206 upg hLeaf alternatives ub=True notrig=False zero=True
+    1588 upg instances (A, n)
+    715 upg n=4 closure(rb) = walk=False
+    103 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    794 upg n=4 instances (A, n)
+    794 upg n=4 rb = (o, q)
+    794 upg n=4 sb = (o, q) eq=False shape=True
+    1588 upg rb = (o, q)
+    1588 upg sb = (o, q) eq=False shape=True
+# done lift1.pkl 4000
+    510 bump closure(rb) = walk=False
+    816 bump hLeaf alternatives ub=True notrig=False zero=False
+    816 bump instances (A, n)
+    408 bump n=4 below rb fails: ['LB'] at (o, q)
+    255 bump n=4 closure(rb) = walk=False
+    408 bump n=4 every call below rb fails=True
+    270 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    408 bump n=4 instances (A, n)
+    408 bump n=4 rb = (o, P0^1 q)
+    408 bump n=4 sb = (o, q) eq=False shape=True
+    816 bump rb = (o, q)
+    816 bump sb = (o, q) eq=False shape=True
+    1416 cnt closure(rb) = walk=False
+    456 cnt hLeaf alternatives ub=True notrig=False zero=True
+    1924 cnt instances (A, n)
+    708 cnt n=4 closure(rb) = walk=False
+    228 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    962 cnt n=4 instances (A, n)
+    962 cnt n=4 rb = (o, q)
+    962 cnt n=4 sb = (o, q) eq=True shape=False
+    1924 cnt rb = (o, q)
+    1924 cnt sb = (o, q) eq=True shape=False
+# done graftQ1.pkl 4000
+# done graftH.pkl 4000
+    254 bump closure(rb) = walk=False
+    244 bump hLeaf alternatives ub=True notrig=False zero=False
+    136 bump hLeaf alternatives ub=True notrig=False zero=True
+    460 bump instances (A, n)
+    120 bump n=4 below rb fails: ['LB'] at (o, q)
+    127 bump n=4 closure(rb) = walk=False
+    120 bump n=4 every call below rb fails=True
+    2 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    175 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    230 bump n=4 instances (A, n)
+    228 bump n=4 rb = (o, P0^1 q)
+    7 bump n=4 rb = (o, Rt)
+    2 bump n=4 rb = (o, q)
+    108 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    122 bump n=4 sb = (o, q) eq=False shape=True
+    216 bump rb = (o, P0^1 q)
+    244 bump rb = (o, q)
+    216 bump sb = (o, P0^1 q) eq=False shape=True
+    244 bump sb = (o, q) eq=False shape=True
+    420 cnt closure(rb) = walk=False
+    248 cnt hLeaf alternatives ub=True notrig=False zero=True
+    702 cnt instances (A, n)
+    210 cnt n=4 closure(rb) = walk=False
+    124 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    351 cnt n=4 instances (A, n)
+    46 cnt n=4 rb = (o, Rt)
+    351 cnt n=4 rb = (o, q)
+    351 cnt n=4 sb = (o, q) eq=True shape=False
+    92 cnt rb = (o, Rt)
+    702 cnt rb = (o, q)
+    702 cnt sb = (o, q) eq=True shape=False
+    16 upg closure(rb) = walk=False
+    2 upg hLeaf alternatives ub=True notrig=False zero=True
+    52 upg instances (A, n)
+    8 upg n=4 closure(rb) = walk=False
+    1 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    26 upg n=4 instances (A, n)
+    15 upg n=4 rb = (o, Rt)
+    26 upg n=4 rb = (o, q)
+    26 upg n=4 sb = (o, q) eq=False shape=True
+    30 upg rb = (o, Rt)
+    52 upg rb = (o, q)
+    52 upg sb = (o, q) eq=False shape=True
+# done graftD.pkl 4000
+    226 bump closure(rb) = walk=False
+    316 bump hLeaf alternatives ub=True notrig=False zero=False
+    40 bump hLeaf alternatives ub=True notrig=False zero=True
+    378 bump instances (A, n)
+    149 bump n=4 below rb fails: ['LB'] at (o, q)
+    113 bump n=4 closure(rb) = walk=False
+    149 bump n=4 every call below rb fails=True
+    9 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    167 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    189 bump n=4 instances (A, n)
+    180 bump n=4 rb = (o, P0^1 q)
+    9 bump n=4 rb = (o, q)
+    31 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    158 bump n=4 sb = (o, q) eq=False shape=True
+    62 bump rb = (o, P0^1 q)
+    316 bump rb = (o, q)
+    62 bump sb = (o, P0^1 q) eq=False shape=True
+    316 bump sb = (o, q) eq=False shape=True
+    504 cnt closure(rb) = walk=False
+    556 cnt hLeaf alternatives ub=True notrig=False zero=True
+    1044 cnt instances (A, n)
+    252 cnt n=4 closure(rb) = walk=False
+    278 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    522 cnt n=4 instances (A, n)
+    63 cnt n=4 rb = (o, Rt)
+    522 cnt n=4 rb = (o, q)
+    522 cnt n=4 sb = (o, q) eq=True shape=False
+    126 cnt rb = (o, Rt)
+    1044 cnt rb = (o, q)
+    1044 cnt sb = (o, q) eq=True shape=False
+    20 upg closure(rb) = walk=False
+    52 upg hLeaf alternatives ub=True notrig=False zero=True
+    76 upg instances (A, n)
+    10 upg n=4 closure(rb) = walk=False
+    26 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    38 upg n=4 instances (A, n)
+    9 upg n=4 rb = (o, Rt)
+    38 upg n=4 rb = (o, q)
+    38 upg n=4 sb = (o, q) eq=False shape=True
+    18 upg rb = (o, Rt)
+    76 upg rb = (o, q)
+    76 upg sb = (o, q) eq=False shape=True
+# done graftF.pkl 4000
+    436 bump hLeaf alternatives ub=True notrig=False zero=False
+    464 bump instances (A, n)
+    217 bump n=4 below rb fails: ['LB'] at (o, q)
+    217 bump n=4 every call below rb fails=True
+    1 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    232 bump n=4 instances (A, n)
+    231 bump n=4 rb = (o, P0^1 q)
+    1 bump n=4 rb = (o, q)
+    14 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    218 bump n=4 sb = (o, q) eq=False shape=True
+    28 bump rb = (o, P0^1 q)
+    436 bump rb = (o, q)
+    28 bump sb = (o, P0^1 q) eq=False shape=True
+    436 bump sb = (o, q) eq=False shape=True
+    8 cnt closure(rb) = walk=False
+    100 cnt hLeaf alternatives ub=True notrig=False zero=True
+    1242 cnt instances (A, n)
+    4 cnt n=4 closure(rb) = walk=False
+    50 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    621 cnt n=4 instances (A, n)
+    110 cnt n=4 rb = (o, Rt)
+    621 cnt n=4 rb = (o, q)
+    621 cnt n=4 sb = (o, q) eq=True shape=False
+    220 cnt rb = (o, Rt)
+    1242 cnt rb = (o, q)
+    1242 cnt sb = (o, q) eq=True shape=False
+    500 upg instances (A, n)
+    250 upg n=4 instances (A, n)
+    11 upg n=4 rb = (o, Rt)
+    250 upg n=4 rb = (o, q)
+    250 upg n=4 sb = (o, q) eq=False shape=True
+    22 upg rb = (o, Rt)
+    500 upg rb = (o, q)
+    500 upg sb = (o, q) eq=False shape=True
+# done graftG.pkl 4000
+    18 bump closure(rb) = walk=False
+    140 bump hLeaf alternatives ub=True notrig=False zero=False
+    170 bump instances (A, n)
+    70 bump n=4 below rb fails: ['LB'] at (o, q)
+    9 bump n=4 closure(rb) = walk=False
+    70 bump n=4 every call below rb fails=True
+    17 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    85 bump n=4 instances (A, n)
+    85 bump n=4 rb = (o, P0^1 q)
+    27 bump n=4 rb = (o, Rt)
+    15 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    70 bump n=4 sb = (o, q) eq=False shape=True
+    30 bump rb = (o, P0^1 q)
+    30 bump rb = (o, Rt)
+    140 bump rb = (o, q)
+    30 bump sb = (o, P0^1 q) eq=False shape=True
+    140 bump sb = (o, q) eq=False shape=True
+    32 cnt closure(rb) = walk=False
+    204 cnt hLeaf alternatives ub=True notrig=False zero=True
+    978 cnt instances (A, n)
+    16 cnt n=4 closure(rb) = walk=False
+    102 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    489 cnt n=4 instances (A, n)
+    96 cnt n=4 rb = (o, Rt)
+    489 cnt n=4 rb = (o, q)
+    489 cnt n=4 sb = (o, q) eq=True shape=False
+    192 cnt rb = (o, Rt)
+    978 cnt rb = (o, q)
+    978 cnt sb = (o, q) eq=True shape=False
+    26 upg hLeaf alternatives ub=True notrig=False zero=True
+    172 upg instances (A, n)
+    13 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    86 upg n=4 instances (A, n)
+    64 upg n=4 rb = (o, Rt)
+    86 upg n=4 rb = (o, q)
+    86 upg n=4 sb = (o, q) eq=False shape=True
+    128 upg rb = (o, Rt)
+    172 upg rb = (o, q)
+    172 upg sb = (o, q) eq=False shape=True
+# done graftE.pkl 4000
+    438 bump closure(rb) = walk=False
+    624 bump hLeaf alternatives ub=True notrig=False zero=False
+    86 bump hLeaf alternatives ub=True notrig=False zero=True
+    808 bump instances (A, n)
+    214 bump n=4 below rb fails: ['LB'] at (o, q)
+    219 bump n=4 closure(rb) = walk=False
+    214 bump n=4 every call below rb fails=True
+    98 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    194 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    404 bump n=4 instances (A, n)
+    306 bump n=4 rb = (o, P0^1 q)
+    1 bump n=4 rb = (o, Rt)
+    98 bump n=4 rb = (o, q)
+    92 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    312 bump n=4 sb = (o, q) eq=False shape=True
+    184 bump rb = (o, P0^1 q)
+    2 bump rb = (o, Rt)
+    624 bump rb = (o, q)
+    184 bump sb = (o, P0^1 q) eq=False shape=True
+    624 bump sb = (o, q) eq=False shape=True
+    536 cnt closure(rb) = walk=False
+    310 cnt hLeaf alternatives ub=True notrig=False zero=True
+    900 cnt instances (A, n)
+    268 cnt n=4 closure(rb) = walk=False
+    155 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    450 cnt n=4 instances (A, n)
+    41 cnt n=4 rb = (o, Rt)
+    450 cnt n=4 rb = (o, q)
+    450 cnt n=4 sb = (o, q) eq=True shape=False
+    82 cnt rb = (o, Rt)
+    900 cnt rb = (o, q)
+    900 cnt sb = (o, q) eq=True shape=False
+    112 upg closure(rb) = walk=False
+    102 upg hLeaf alternatives ub=True notrig=False zero=True
+    246 upg instances (A, n)
+    56 upg n=4 closure(rb) = walk=False
+    51 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    123 upg n=4 instances (A, n)
+    10 upg n=4 rb = (o, Rt)
+    123 upg n=4 rb = (o, q)
+    123 upg n=4 sb = (o, q) eq=False shape=True
+    20 upg rb = (o, Rt)
+    246 upg rb = (o, q)
+    246 upg sb = (o, q) eq=False shape=True
+# done graftA1.pkl 4000
+# done graftU.pkl 4000
+    544 bump closure(rb) = walk=False
+    94 bump hLeaf alternatives ub=True notrig=False zero=False
+    434 bump hLeaf alternatives ub=True notrig=False zero=True
+    664 bump instances (A, n)
+    46 bump n=4 below rb fails: ['LB'] at (o, q)
+    272 bump n=4 closure(rb) = walk=False
+    46 bump n=4 every call below rb fails=True
+    1 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    263 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    332 bump n=4 instances (A, n)
+    331 bump n=4 rb = (o, P0^1 q)
+    1 bump n=4 rb = (o, q)
+    285 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    47 bump n=4 sb = (o, q) eq=False shape=True
+    570 bump rb = (o, P0^1 q)
+    94 bump rb = (o, q)
+    570 bump sb = (o, P0^1 q) eq=False shape=True
+    94 bump sb = (o, q) eq=False shape=True
+    342 cnt closure(rb) = walk=False
+    268 cnt hLeaf alternatives ub=True notrig=False zero=True
+    594 cnt instances (A, n)
+    171 cnt n=4 closure(rb) = walk=False
+    134 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    297 cnt n=4 instances (A, n)
+    42 cnt n=4 rb = (o, Rt)
+    297 cnt n=4 rb = (o, q)
+    297 cnt n=4 sb = (o, q) eq=True shape=False
+    84 cnt rb = (o, Rt)
+    594 cnt rb = (o, q)
+    594 cnt sb = (o, q) eq=True shape=False
+    20 upg closure(rb) = walk=False
+    16 upg hLeaf alternatives ub=True notrig=False zero=True
+    94 upg instances (A, n)
+    10 upg n=4 closure(rb) = walk=False
+    8 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    47 upg n=4 instances (A, n)
+    37 upg n=4 rb = (o, Rt)
+    47 upg n=4 rb = (o, q)
+    47 upg n=4 sb = (o, q) eq=False shape=True
+    74 upg rb = (o, Rt)
+    94 upg rb = (o, q)
+    94 upg sb = (o, q) eq=False shape=True
+# done graftC.pkl 4000
+    4 bump hLeaf alternatives ub=True notrig=False zero=False
+    4 bump instances (A, n)
+    2 bump n=4 below rb fails: ['LB'] at (o, q)
+    2 bump n=4 every call below rb fails=True
+    1 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    2 bump n=4 instances (A, n)
+    2 bump n=4 rb = (o, P0^1 q)
+    1 bump n=4 rb = (o, Rt)
+    2 bump n=4 sb = (o, q) eq=False shape=True
+    4 bump rb = (o, q)
+    4 bump sb = (o, q) eq=False shape=True
+    2 cnt closure(rb) = walk=False
+    32 cnt hLeaf alternatives ub=True notrig=False zero=True
+    558 cnt instances (A, n)
+    1 cnt n=4 closure(rb) = walk=False
+    16 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    279 cnt n=4 instances (A, n)
+    137 cnt n=4 rb = (o, Rt)
+    279 cnt n=4 rb = (o, q)
+    279 cnt n=4 sb = (o, q) eq=True shape=False
+    274 cnt rb = (o, Rt)
+    558 cnt rb = (o, q)
+    558 cnt sb = (o, q) eq=True shape=False
+    2 upg hLeaf alternatives ub=True notrig=False zero=True
+    142 upg instances (A, n)
+    1 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    71 upg n=4 instances (A, n)
+    69 upg n=4 rb = (o, Rt)
+    71 upg n=4 rb = (o, q)
+    71 upg n=4 sb = (o, q) eq=False shape=True
+    138 upg rb = (o, Rt)
+    142 upg rb = (o, q)
+    142 upg sb = (o, q) eq=False shape=True
+# done graftR.pkl 4000
+    780 bump closure(rb) = walk=False
+    462 bump hLeaf alternatives ub=True notrig=False zero=False
+    220 bump hLeaf alternatives ub=True notrig=False zero=True
+    988 bump instances (A, n)
+    136 bump n=4 below rb fails: ['LB'] at (o, q)
+    390 bump n=4 closure(rb) = walk=False
+    136 bump n=4 every call below rb fails=True
+    95 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    163 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    494 bump n=4 instances (A, n)
+    399 bump n=4 rb = (o, P0^1 q)
+    3 bump n=4 rb = (o, Rt)
+    95 bump n=4 rb = (o, q)
+    263 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    231 bump n=4 sb = (o, q) eq=False shape=True
+    526 bump rb = (o, P0^1 q)
+    462 bump rb = (o, q)
+    526 bump sb = (o, P0^1 q) eq=False shape=True
+    462 bump sb = (o, q) eq=False shape=True
+    820 cnt closure(rb) = walk=False
+    380 cnt hLeaf alternatives ub=True notrig=False zero=True
+    1014 cnt instances (A, n)
+    410 cnt n=4 closure(rb) = walk=False
+    190 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    507 cnt n=4 instances (A, n)
+    42 cnt n=4 rb = (o, Rt)
+    507 cnt n=4 rb = (o, q)
+    507 cnt n=4 sb = (o, q) eq=True shape=False
+    84 cnt rb = (o, Rt)
+    1014 cnt rb = (o, q)
+    1014 cnt sb = (o, q) eq=True shape=False
+    254 upg closure(rb) = walk=False
+    62 upg hLeaf alternatives ub=True notrig=False zero=True
+    306 upg instances (A, n)
+    127 upg n=4 closure(rb) = walk=False
+    31 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    153 upg n=4 instances (A, n)
+    13 upg n=4 rb = (o, Rt)
+    153 upg n=4 rb = (o, q)
+    153 upg n=4 sb = (o, q) eq=False shape=True
+    26 upg rb = (o, Rt)
+    306 upg rb = (o, q)
+    306 upg sb = (o, q) eq=False shape=True
+# done Cprime.pkl 4000
+    198 bump closure(rb) = walk=False
+    446 bump hLeaf alternatives ub=True notrig=False zero=False
+    2 bump hLeaf alternatives ub=True notrig=False zero=True
+    468 bump instances (A, n)
+    196 bump n=4 below rb fails: ['LB'] at (o, q)
+    99 bump n=4 closure(rb) = walk=False
+    196 bump n=4 every call below rb fails=True
+    27 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    48 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    234 bump n=4 instances (A, n)
+    207 bump n=4 rb = (o, P0^1 q)
+    7 bump n=4 rb = (o, Rt)
+    27 bump n=4 rb = (o, q)
+    11 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    223 bump n=4 sb = (o, q) eq=False shape=True
+    22 bump rb = (o, P0^1 q)
+    4 bump rb = (o, Rt)
+    446 bump rb = (o, q)
+    22 bump sb = (o, P0^1 q) eq=False shape=True
+    446 bump sb = (o, q) eq=False shape=True
+    674 cnt closure(rb) = walk=False
+    248 cnt hLeaf alternatives ub=True notrig=False zero=True
+    1510 cnt instances (A, n)
+    337 cnt n=4 closure(rb) = walk=False
+    124 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    755 cnt n=4 instances (A, n)
+    5 cnt n=4 rb = (o, Rt)
+    755 cnt n=4 rb = (o, q)
+    755 cnt n=4 sb = (o, q) eq=True shape=False
+    10 cnt rb = (o, Rt)
+    1510 cnt rb = (o, q)
+    1510 cnt sb = (o, q) eq=True shape=False
+    30 upg closure(rb) = walk=False
+    6 upg hLeaf alternatives ub=True notrig=False zero=True
+    64 upg instances (A, n)
+    15 upg n=4 closure(rb) = walk=False
+    3 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    32 upg n=4 instances (A, n)
+    32 upg n=4 rb = (o, q)
+    32 upg n=4 sb = (o, q) eq=False shape=True
+    64 upg rb = (o, q)
+    64 upg sb = (o, q) eq=False shape=True
+# done b2grow1.pkl 4000
+    468 bump closure(rb) = walk=False
+    718 bump hLeaf alternatives ub=True notrig=False zero=False
+    718 bump instances (A, n)
+    359 bump n=4 below rb fails: ['LB'] at (o, q)
+    234 bump n=4 closure(rb) = walk=False
+    359 bump n=4 every call below rb fails=True
+    359 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    359 bump n=4 instances (A, n)
+    359 bump n=4 rb = (o, P0^1 q)
+    359 bump n=4 sb = (o, q) eq=False shape=True
+    718 bump rb = (o, q)
+    718 bump sb = (o, q) eq=False shape=True
+    874 cnt closure(rb) = walk=False
+    1384 cnt hLeaf alternatives ub=True notrig=False zero=True
+    1552 cnt instances (A, n)
+    437 cnt n=4 closure(rb) = walk=False
+    692 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    776 cnt n=4 instances (A, n)
+    776 cnt n=4 rb = (o, q)
+    776 cnt n=4 sb = (o, q) eq=True shape=False
+    1552 cnt rb = (o, q)
+    1552 cnt sb = (o, q) eq=True shape=False
+# done b2grow2.pkl 4000
+    424 bump closure(rb) = walk=False
+    670 bump hLeaf alternatives ub=True notrig=False zero=False
+    670 bump instances (A, n)
+    335 bump n=4 below rb fails: ['LB'] at (o, q)
+    212 bump n=4 closure(rb) = walk=False
+    335 bump n=4 every call below rb fails=True
+    276 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    335 bump n=4 instances (A, n)
+    335 bump n=4 rb = (o, P0^1 q)
+    335 bump n=4 sb = (o, q) eq=False shape=True
+    670 bump rb = (o, q)
+    670 bump sb = (o, q) eq=False shape=True
+    1008 cnt closure(rb) = walk=False
+    1380 cnt hLeaf alternatives ub=True notrig=False zero=True
+    1790 cnt instances (A, n)
+    504 cnt n=4 closure(rb) = walk=False
+    690 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    895 cnt n=4 instances (A, n)
+    895 cnt n=4 rb = (o, q)
+    895 cnt n=4 sb = (o, q) eq=True shape=False
+    1790 cnt rb = (o, q)
+    1790 cnt sb = (o, q) eq=True shape=False
+# done cbadext.pkl 3756
+    560 bump closure(rb) = walk=False
+    728 bump hLeaf alternatives ub=True notrig=False zero=False
+    514 bump hLeaf alternatives ub=True notrig=False zero=True
+    1540 bump instances (A, n)
+    312 bump n=4 below rb fails: ['LB'] at (o, q)
+    280 bump n=4 closure(rb) = walk=False
+    312 bump n=4 every call below rb fails=True
+    52 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    348 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    770 bump n=4 instances (A, n)
+    718 bump n=4 rb = (o, P0^1 q)
+    43 bump n=4 rb = (o, Rt)
+    52 bump n=4 rb = (o, q)
+    406 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    364 bump n=4 sb = (o, q) eq=False shape=True
+    812 bump rb = (o, P0^1 q)
+    70 bump rb = (o, Rt)
+    728 bump rb = (o, q)
+    812 bump sb = (o, P0^1 q) eq=False shape=True
+    728 bump sb = (o, q) eq=False shape=True
+    886 cnt closure(rb) = walk=False
+    2438 cnt hLeaf alternatives ub=True notrig=False zero=True
+    4916 cnt instances (A, n)
+    443 cnt n=4 closure(rb) = walk=False
+    1219 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    2458 cnt n=4 instances (A, n)
+    644 cnt n=4 rb = (o, Rt)
+    2458 cnt n=4 rb = (o, q)
+    2458 cnt n=4 sb = (o, q) eq=True shape=False
+    1288 cnt rb = (o, Rt)
+    4916 cnt rb = (o, q)
+    4916 cnt sb = (o, q) eq=True shape=False
+    120 upg closure(rb) = walk=False
+    202 upg hLeaf alternatives ub=True notrig=False zero=True
+    432 upg instances (A, n)
+    60 upg n=4 closure(rb) = walk=False
+    101 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    216 upg n=4 instances (A, n)
+    42 upg n=4 rb = (o, Rt)
+    216 upg n=4 rb = (o, q)
+    216 upg n=4 sb = (o, q) eq=False shape=True
+    84 upg rb = (o, Rt)
+    432 upg rb = (o, q)
+    432 upg sb = (o, q) eq=False shape=True
+# done d3s.pkl 4000
+    284 bump closure(rb) = walk=False
+    296 bump hLeaf alternatives ub=True notrig=False zero=False
+    6 bump hLeaf alternatives ub=True notrig=False zero=True
+    330 bump instances (A, n)
+    85 bump n=4 below rb fails: ['LB'] at (o, q)
+    142 bump n=4 closure(rb) = walk=False
+    85 bump n=4 every call below rb fails=True
+    63 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    31 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    165 bump n=4 instances (A, n)
+    102 bump n=4 rb = (o, P0^1 q)
+    2 bump n=4 rb = (o, Rt)
+    63 bump n=4 rb = (o, q)
+    17 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    148 bump n=4 sb = (o, q) eq=False shape=True
+    34 bump rb = (o, P0^1 q)
+    296 bump rb = (o, q)
+    34 bump sb = (o, P0^1 q) eq=False shape=True
+    296 bump sb = (o, q) eq=False shape=True
+    1188 cnt closure(rb) = walk=False
+    286 cnt hLeaf alternatives ub=True notrig=False zero=True
+    1400 cnt instances (A, n)
+    594 cnt n=4 closure(rb) = walk=False
+    143 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    700 cnt n=4 instances (A, n)
+    700 cnt n=4 rb = (o, q)
+    700 cnt n=4 sb = (o, q) eq=True shape=False
+    1400 cnt rb = (o, q)
+    1400 cnt sb = (o, q) eq=True shape=False
+    56 upg closure(rb) = walk=False
+    6 upg hLeaf alternatives ub=True notrig=False zero=True
+    58 upg instances (A, n)
+    28 upg n=4 closure(rb) = walk=False
+    3 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    29 upg n=4 instances (A, n)
+    29 upg n=4 rb = (o, q)
+    29 upg n=4 sb = (o, q) eq=False shape=True
+    58 upg rb = (o, q)
+    58 upg sb = (o, q) eq=False shape=True
+# done deep2.pkl 4000
+    332 bump closure(rb) = walk=False
+    352 bump hLeaf alternatives ub=True notrig=False zero=False
+    6 bump hLeaf alternatives ub=True notrig=False zero=True
+    378 bump instances (A, n)
+    101 bump n=4 below rb fails: ['LB'] at (o, q)
+    166 bump n=4 closure(rb) = walk=False
+    101 bump n=4 every call below rb fails=True
+    75 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    24 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    189 bump n=4 instances (A, n)
+    114 bump n=4 rb = (o, P0^1 q)
+    3 bump n=4 rb = (o, Rt)
+    75 bump n=4 rb = (o, q)
+    13 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    176 bump n=4 sb = (o, q) eq=False shape=True
+    26 bump rb = (o, P0^1 q)
+    352 bump rb = (o, q)
+    26 bump sb = (o, P0^1 q) eq=False shape=True
+    352 bump sb = (o, q) eq=False shape=True
+    1160 cnt closure(rb) = walk=False
+    228 cnt hLeaf alternatives ub=True notrig=False zero=True
+    1368 cnt instances (A, n)
+    580 cnt n=4 closure(rb) = walk=False
+    114 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    684 cnt n=4 instances (A, n)
+    1 cnt n=4 rb = (o, Rt)
+    684 cnt n=4 rb = (o, q)
+    684 cnt n=4 sb = (o, q) eq=True shape=False
+    2 cnt rb = (o, Rt)
+    1368 cnt rb = (o, q)
+    1368 cnt sb = (o, q) eq=True shape=False
+    80 upg closure(rb) = walk=False
+    12 upg hLeaf alternatives ub=True notrig=False zero=True
+    88 upg instances (A, n)
+    40 upg n=4 closure(rb) = walk=False
+    6 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    44 upg n=4 instances (A, n)
+    44 upg n=4 rb = (o, q)
+    44 upg n=4 sb = (o, q) eq=False shape=True
+    88 upg rb = (o, q)
+    88 upg sb = (o, q) eq=False shape=True
+# done deep3.pkl 4000
+    280 bump closure(rb) = walk=False
+    298 bump hLeaf alternatives ub=True notrig=False zero=False
+    8 bump hLeaf alternatives ub=True notrig=False zero=True
+    330 bump instances (A, n)
+    84 bump n=4 below rb fails: ['LB'] at (o, q)
+    140 bump n=4 closure(rb) = walk=False
+    84 bump n=4 every call below rb fails=True
+    65 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    25 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    165 bump n=4 instances (A, n)
+    100 bump n=4 rb = (o, P0^1 q)
+    5 bump n=4 rb = (o, Rt)
+    65 bump n=4 rb = (o, q)
+    16 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    149 bump n=4 sb = (o, q) eq=False shape=True
+    32 bump rb = (o, P0^1 q)
+    298 bump rb = (o, q)
+    32 bump sb = (o, P0^1 q) eq=False shape=True
+    298 bump sb = (o, q) eq=False shape=True
+    1192 cnt closure(rb) = walk=False
+    248 cnt hLeaf alternatives ub=True notrig=False zero=True
+    1428 cnt instances (A, n)
+    596 cnt n=4 closure(rb) = walk=False
+    124 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    714 cnt n=4 instances (A, n)
+    714 cnt n=4 rb = (o, q)
+    714 cnt n=4 sb = (o, q) eq=True shape=False
+    1428 cnt rb = (o, q)
+    1428 cnt sb = (o, q) eq=True shape=False
+    58 upg closure(rb) = walk=False
+    6 upg hLeaf alternatives ub=True notrig=False zero=True
+    78 upg instances (A, n)
+    29 upg n=4 closure(rb) = walk=False
+    3 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    39 upg n=4 instances (A, n)
+    39 upg n=4 rb = (o, q)
+    39 upg n=4 sb = (o, q) eq=False shape=True
+    78 upg rb = (o, q)
+    78 upg sb = (o, q) eq=False shape=True
+# done e3exp.pkl 4000
+    160 bump closure(rb) = walk=False
+    418 bump hLeaf alternatives ub=True notrig=False zero=False
+    438 bump instances (A, n)
+    201 bump n=4 below rb fails: ['LB'] at (o, q)
+    80 bump n=4 closure(rb) = walk=False
+    201 bump n=4 every call below rb fails=True
+    8 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    34 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    219 bump n=4 instances (A, n)
+    211 bump n=4 rb = (o, P0^1 q)
+    31 bump n=4 rb = (o, Rt)
+    8 bump n=4 rb = (o, q)
+    10 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    209 bump n=4 sb = (o, q) eq=False shape=True
+    20 bump rb = (o, P0^1 q)
+    12 bump rb = (o, Rt)
+    418 bump rb = (o, q)
+    20 bump sb = (o, P0^1 q) eq=False shape=True
+    418 bump sb = (o, q) eq=False shape=True
+    640 cnt closure(rb) = walk=False
+    544 cnt hLeaf alternatives ub=True notrig=False zero=True
+    1790 cnt instances (A, n)
+    320 cnt n=4 closure(rb) = walk=False
+    272 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    895 cnt n=4 instances (A, n)
+    38 cnt n=4 rb = (o, Rt)
+    895 cnt n=4 rb = (o, q)
+    895 cnt n=4 sb = (o, q) eq=True shape=False
+    76 cnt rb = (o, Rt)
+    1790 cnt rb = (o, q)
+    1790 cnt sb = (o, q) eq=True shape=False
+    6 upg closure(rb) = walk=False
+    4 upg hLeaf alternatives ub=True notrig=False zero=True
+    28 upg instances (A, n)
+    3 upg n=4 closure(rb) = walk=False
+    2 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    14 upg n=4 instances (A, n)
+    1 upg n=4 rb = (o, Rt)
+    14 upg n=4 rb = (o, q)
+    14 upg n=4 sb = (o, q) eq=False shape=True
+    2 upg rb = (o, Rt)
+    28 upg rb = (o, q)
+    28 upg sb = (o, q) eq=False shape=True
+# done expP.pkl 4000
+    228 bump closure(rb) = walk=False
+    698 bump hLeaf alternatives ub=True notrig=False zero=False
+    24 bump hLeaf alternatives ub=True notrig=False zero=True
+    732 bump instances (A, n)
+    311 bump n=4 below rb fails: ['LB'] at (o, q)
+    114 bump n=4 closure(rb) = walk=False
+    311 bump n=4 every call below rb fails=True
+    38 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    159 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    366 bump n=4 instances (A, n)
+    328 bump n=4 rb = (o, P0^1 q)
+    38 bump n=4 rb = (o, q)
+    17 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    349 bump n=4 sb = (o, q) eq=False shape=True
+    34 bump rb = (o, P0^1 q)
+    698 bump rb = (o, q)
+    34 bump sb = (o, P0^1 q) eq=False shape=True
+    698 bump sb = (o, q) eq=False shape=True
+    726 cnt closure(rb) = walk=False
+    610 cnt hLeaf alternatives ub=True notrig=False zero=True
+    1918 cnt instances (A, n)
+    363 cnt n=4 closure(rb) = walk=False
+    305 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    959 cnt n=4 instances (A, n)
+    959 cnt n=4 rb = (o, q)
+    959 cnt n=4 sb = (o, q) eq=True shape=False
+    1918 cnt rb = (o, q)
+    1918 cnt sb = (o, q) eq=True shape=False
+    28 upg closure(rb) = walk=False
+    34 upg hLeaf alternatives ub=True notrig=False zero=True
+    68 upg instances (A, n)
+    14 upg n=4 closure(rb) = walk=False
+    17 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    34 upg n=4 instances (A, n)
+    34 upg n=4 rb = (o, q)
+    34 upg n=4 sb = (o, q) eq=False shape=True
+    68 upg rb = (o, q)
+    68 upg sb = (o, q) eq=False shape=True
+# done ext1.pkl 4000
+    20 bump closure(rb) = walk=False
+    140 bump hLeaf alternatives ub=True notrig=False zero=False
+    152 bump instances (A, n)
+    70 bump n=4 below rb fails: ['LB'] at (o, q)
+    10 bump n=4 closure(rb) = walk=False
+    70 bump n=4 every call below rb fails=True
+    8 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    76 bump n=4 instances (A, n)
+    76 bump n=4 rb = (o, P0^1 q)
+    50 bump n=4 rb = (o, Rt)
+    6 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    70 bump n=4 sb = (o, q) eq=False shape=True
+    12 bump rb = (o, P0^1 q)
+    12 bump rb = (o, Rt)
+    140 bump rb = (o, q)
+    12 bump sb = (o, P0^1 q) eq=False shape=True
+    140 bump sb = (o, q) eq=False shape=True
+    106 cnt closure(rb) = walk=False
+    126 cnt hLeaf alternatives ub=True notrig=False zero=True
+    824 cnt instances (A, n)
+    53 cnt n=4 closure(rb) = walk=False
+    63 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    412 cnt n=4 instances (A, n)
+    166 cnt n=4 rb = (o, Rt)
+    412 cnt n=4 rb = (o, q)
+    412 cnt n=4 sb = (o, q) eq=True shape=False
+    332 cnt rb = (o, Rt)
+    824 cnt rb = (o, q)
+    824 cnt sb = (o, q) eq=True shape=False
+    16 upg closure(rb) = walk=False
+    14 upg hLeaf alternatives ub=True notrig=False zero=True
+    62 upg instances (A, n)
+    8 upg n=4 closure(rb) = walk=False
+    7 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    31 upg n=4 instances (A, n)
+    8 upg n=4 rb = (o, Rt)
+    31 upg n=4 rb = (o, q)
+    31 upg n=4 sb = (o, q) eq=False shape=True
+    16 upg rb = (o, Rt)
+    62 upg rb = (o, q)
+    62 upg sb = (o, q) eq=False shape=True
+# done ext1x.pkl 4000
+    58 bump closure(rb) = walk=False
+    234 bump hLeaf alternatives ub=True notrig=False zero=False
+    234 bump instances (A, n)
+    112 bump n=4 below rb fails: ['LB'] at (o, q)
+    29 bump n=4 closure(rb) = walk=False
+    112 bump n=4 every call below rb fails=True
+    5 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    35 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    117 bump n=4 instances (A, n)
+    112 bump n=4 rb = (o, P0^1 q)
+    2 bump n=4 rb = (o, Rt)
+    5 bump n=4 rb = (o, q)
+    117 bump n=4 sb = (o, q) eq=False shape=True
+    234 bump rb = (o, q)
+    234 bump sb = (o, q) eq=False shape=True
+    302 cnt closure(rb) = walk=False
+    196 cnt hLeaf alternatives ub=True notrig=False zero=True
+    1352 cnt instances (A, n)
+    151 cnt n=4 closure(rb) = walk=False
+    98 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    676 cnt n=4 instances (A, n)
+    676 cnt n=4 rb = (o, q)
+    676 cnt n=4 sb = (o, q) eq=True shape=False
+    1352 cnt rb = (o, q)
+    1352 cnt sb = (o, q) eq=True shape=False
+    4 upg closure(rb) = walk=False
+    10 upg instances (A, n)
+    2 upg n=4 closure(rb) = walk=False
+    5 upg n=4 instances (A, n)
+    5 upg n=4 rb = (o, q)
+    5 upg n=4 sb = (o, q) eq=False shape=True
+    10 upg rb = (o, q)
+    10 upg sb = (o, q) eq=False shape=True
+# done ext2b2.pkl 4000
+    36 bump closure(rb) = walk=False
+    84 bump hLeaf alternatives ub=True notrig=False zero=False
+    6 bump hLeaf alternatives ub=True notrig=False zero=True
+    90 bump instances (A, n)
+    42 bump n=4 below rb fails: ['LB'] at (o, q)
+    18 bump n=4 closure(rb) = walk=False
+    42 bump n=4 every call below rb fails=True
+    22 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    45 bump n=4 instances (A, n)
+    45 bump n=4 rb = (o, P0^1 q)
+    3 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    42 bump n=4 sb = (o, q) eq=False shape=True
+    6 bump rb = (o, P0^1 q)
+    84 bump rb = (o, q)
+    6 bump sb = (o, P0^1 q) eq=False shape=True
+    84 bump sb = (o, q) eq=False shape=True
+    1970 cnt closure(rb) = walk=False
+    46 cnt hLeaf alternatives ub=True notrig=False zero=True
+    2026 cnt instances (A, n)
+    985 cnt n=4 closure(rb) = walk=False
+    23 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    1013 cnt n=4 instances (A, n)
+    1013 cnt n=4 rb = (o, q)
+    1013 cnt n=4 sb = (o, q) eq=True shape=False
+    2026 cnt rb = (o, q)
+    2026 cnt sb = (o, q) eq=True shape=False
+    2060 upg closure(rb) = walk=False
+    840 upg hLeaf alternatives ub=True notrig=False zero=True
+    3016 upg instances (A, n)
+    1030 upg n=4 closure(rb) = walk=False
+    420 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    1508 upg n=4 instances (A, n)
+    26 upg n=4 rb = (o, Rt)
+    1508 upg n=4 rb = (o, q)
+    1508 upg n=4 sb = (o, q) eq=False shape=True
+    52 upg rb = (o, Rt)
+    3016 upg rb = (o, q)
+    3016 upg sb = (o, q) eq=False shape=True
+# done ext3s.pkl 4000
+    32 bump closure(rb) = walk=False
+    150 bump hLeaf alternatives ub=True notrig=False zero=False
+    156 bump instances (A, n)
+    75 bump n=4 below rb fails: ['LB'] at (o, q)
+    16 bump n=4 closure(rb) = walk=False
+    75 bump n=4 every call below rb fails=True
+    2 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    78 bump n=4 instances (A, n)
+    78 bump n=4 rb = (o, P0^1 q)
+    59 bump n=4 rb = (o, Rt)
+    3 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    75 bump n=4 sb = (o, q) eq=False shape=True
+    6 bump rb = (o, P0^1 q)
+    6 bump rb = (o, Rt)
+    150 bump rb = (o, q)
+    6 bump sb = (o, P0^1 q) eq=False shape=True
+    150 bump sb = (o, q) eq=False shape=True
+    220 cnt closure(rb) = walk=False
+    190 cnt hLeaf alternatives ub=True notrig=False zero=True
+    872 cnt instances (A, n)
+    110 cnt n=4 closure(rb) = walk=False
+    95 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    436 cnt n=4 instances (A, n)
+    138 cnt n=4 rb = (o, Rt)
+    436 cnt n=4 rb = (o, q)
+    436 cnt n=4 sb = (o, q) eq=True shape=False
+    276 cnt rb = (o, Rt)
+    872 cnt rb = (o, q)
+    872 cnt sb = (o, q) eq=True shape=False
+    24 upg closure(rb) = walk=False
+    20 upg hLeaf alternatives ub=True notrig=False zero=True
+    98 upg instances (A, n)
+    12 upg n=4 closure(rb) = walk=False
+    10 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    49 upg n=4 instances (A, n)
+    28 upg n=4 rb = (o, Rt)
+    49 upg n=4 rb = (o, q)
+    49 upg n=4 sb = (o, q) eq=False shape=True
+    56 upg rb = (o, Rt)
+    98 upg rb = (o, q)
+    98 upg sb = (o, q) eq=False shape=True
+# done graftA.pkl 4000
+    832 bump closure(rb) = walk=False
+    1640 bump hLeaf alternatives ub=True notrig=False zero=False
+    10 bump hLeaf alternatives ub=True notrig=False zero=True
+    1662 bump instances (A, n)
+    794 bump n=4 below rb fails: ['LB'] at (o, q)
+    416 bump n=4 closure(rb) = walk=False
+    794 bump n=4 every call below rb fails=True
+    26 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    779 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    831 bump n=4 instances (A, n)
+    805 bump n=4 rb = (o, P0^1 q)
+    3 bump n=4 rb = (o, Rt)
+    26 bump n=4 rb = (o, q)
+    11 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    820 bump n=4 sb = (o, q) eq=False shape=True
+    22 bump rb = (o, P0^1 q)
+    4 bump rb = (o, Rt)
+    1640 bump rb = (o, q)
+    22 bump sb = (o, P0^1 q) eq=False shape=True
+    1640 bump sb = (o, q) eq=False shape=True
+    992 cnt closure(rb) = walk=False
+    1750 cnt hLeaf alternatives ub=True notrig=False zero=True
+    1888 cnt instances (A, n)
+    496 cnt n=4 closure(rb) = walk=False
+    875 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    944 cnt n=4 instances (A, n)
+    944 cnt n=4 rb = (o, q)
+    944 cnt n=4 sb = (o, q) eq=True shape=False
+    1888 cnt rb = (o, q)
+    1888 cnt sb = (o, q) eq=True shape=False
+    24 upg closure(rb) = walk=False
+    16 upg hLeaf alternatives ub=True notrig=False zero=True
+    36 upg instances (A, n)
+    12 upg n=4 closure(rb) = walk=False
+    8 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    18 upg n=4 instances (A, n)
+    1 upg n=4 rb = (o, Rt)
+    18 upg n=4 rb = (o, q)
+    18 upg n=4 sb = (o, q) eq=False shape=True
+    2 upg rb = (o, Rt)
+    36 upg rb = (o, q)
+    36 upg sb = (o, q) eq=False shape=True
+# done graftB.pkl 4000
+    142 bump closure(rb) = walk=False
+    262 bump hLeaf alternatives ub=True notrig=False zero=False
+    6 bump hLeaf alternatives ub=True notrig=False zero=True
+    348 bump instances (A, n)
+    131 bump n=4 below rb fails: ['LB'] at (o, q)
+    71 bump n=4 closure(rb) = walk=False
+    131 bump n=4 every call below rb fails=True
+    126 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    174 bump n=4 instances (A, n)
+    174 bump n=4 rb = (o, P0^1 q)
+    31 bump n=4 rb = (o, Rt)
+    43 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    131 bump n=4 sb = (o, q) eq=False shape=True
+    86 bump rb = (o, P0^1 q)
+    62 bump rb = (o, Rt)
+    262 bump rb = (o, q)
+    86 bump sb = (o, P0^1 q) eq=False shape=True
+    262 bump sb = (o, q) eq=False shape=True
+    408 cnt closure(rb) = walk=False
+    348 cnt hLeaf alternatives ub=True notrig=False zero=True
+    706 cnt instances (A, n)
+    204 cnt n=4 closure(rb) = walk=False
+    174 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    353 cnt n=4 instances (A, n)
+    51 cnt n=4 rb = (o, Rt)
+    353 cnt n=4 rb = (o, q)
+    353 cnt n=4 sb = (o, q) eq=True shape=False
+    102 cnt rb = (o, Rt)
+    706 cnt rb = (o, q)
+    706 cnt sb = (o, q) eq=True shape=False
+    30 upg closure(rb) = walk=False
+    22 upg hLeaf alternatives ub=True notrig=False zero=True
+    154 upg instances (A, n)
+    15 upg n=4 closure(rb) = walk=False
+    11 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    77 upg n=4 instances (A, n)
+    53 upg n=4 rb = (o, Rt)
+    77 upg n=4 rb = (o, q)
+    77 upg n=4 sb = (o, q) eq=False shape=True
+    106 upg rb = (o, Rt)
+    154 upg rb = (o, q)
+    154 upg sb = (o, q) eq=False shape=True
+# done graftBb2.pkl 4000
+    148 bump closure(rb) = walk=False
+    326 bump hLeaf alternatives ub=True notrig=False zero=False
+    2 bump hLeaf alternatives ub=True notrig=False zero=True
+    328 bump instances (A, n)
+    162 bump n=4 below rb fails: ['LB'] at (o, q)
+    74 bump n=4 closure(rb) = walk=False
+    162 bump n=4 every call below rb fails=True
+    1 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    157 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    164 bump n=4 instances (A, n)
+    163 bump n=4 rb = (o, P0^1 q)
+    1 bump n=4 rb = (o, q)
+    1 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    163 bump n=4 sb = (o, q) eq=False shape=True
+    2 bump rb = (o, P0^1 q)
+    326 bump rb = (o, q)
+    2 bump sb = (o, P0^1 q) eq=False shape=True
+    326 bump sb = (o, q) eq=False shape=True
+    488 cnt closure(rb) = walk=False
+    454 cnt hLeaf alternatives ub=True notrig=False zero=True
+    774 cnt instances (A, n)
+    244 cnt n=4 closure(rb) = walk=False
+    227 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    387 cnt n=4 instances (A, n)
+    387 cnt n=4 rb = (o, q)
+    387 cnt n=4 sb = (o, q) eq=True shape=False
+    774 cnt rb = (o, q)
+    774 cnt sb = (o, q) eq=True shape=False
+    110 upg closure(rb) = walk=False
+    24 upg hLeaf alternatives ub=True notrig=False zero=True
+    256 upg instances (A, n)
+    55 upg n=4 closure(rb) = walk=False
+    12 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    128 upg n=4 instances (A, n)
+    66 upg n=4 rb = (o, Rt)
+    128 upg n=4 rb = (o, q)
+    128 upg n=4 sb = (o, q) eq=False shape=True
+    132 upg rb = (o, Rt)
+    256 upg rb = (o, q)
+    256 upg sb = (o, q) eq=False shape=True
+# done graftBn.pkl 4000
+    142 bump closure(rb) = walk=False
+    268 bump hLeaf alternatives ub=True notrig=False zero=False
+    2 bump hLeaf alternatives ub=True notrig=False zero=True
+    348 bump instances (A, n)
+    134 bump n=4 below rb fails: ['LB'] at (o, q)
+    71 bump n=4 closure(rb) = walk=False
+    134 bump n=4 every call below rb fails=True
+    127 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    174 bump n=4 instances (A, n)
+    174 bump n=4 rb = (o, P0^1 q)
+    32 bump n=4 rb = (o, Rt)
+    40 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    134 bump n=4 sb = (o, q) eq=False shape=True
+    80 bump rb = (o, P0^1 q)
+    64 bump rb = (o, Rt)
+    268 bump rb = (o, q)
+    80 bump sb = (o, P0^1 q) eq=False shape=True
+    268 bump sb = (o, q) eq=False shape=True
+    430 cnt closure(rb) = walk=False
+    342 cnt hLeaf alternatives ub=True notrig=False zero=True
+    738 cnt instances (A, n)
+    215 cnt n=4 closure(rb) = walk=False
+    171 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    369 cnt n=4 instances (A, n)
+    55 cnt n=4 rb = (o, Rt)
+    369 cnt n=4 rb = (o, q)
+    369 cnt n=4 sb = (o, q) eq=True shape=False
+    110 cnt rb = (o, Rt)
+    738 cnt rb = (o, q)
+    738 cnt sb = (o, q) eq=True shape=False
+    32 upg closure(rb) = walk=False
+    20 upg hLeaf alternatives ub=True notrig=False zero=True
+    160 upg instances (A, n)
+    16 upg n=4 closure(rb) = walk=False
+    10 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    80 upg n=4 instances (A, n)
+    56 upg n=4 rb = (o, Rt)
+    80 upg n=4 rb = (o, q)
+    80 upg n=4 sb = (o, q) eq=False shape=True
+    112 upg rb = (o, Rt)
+    160 upg rb = (o, q)
+    160 upg sb = (o, q) eq=False shape=True
+# done shapegrow.pkl 2372
+    104 bump closure(rb) = walk=False
+    286 bump hLeaf alternatives ub=True notrig=False zero=False
+    286 bump instances (A, n)
+    143 bump n=4 below rb fails: ['LB'] at (o, q)
+    52 bump n=4 closure(rb) = walk=False
+    143 bump n=4 every call below rb fails=True
+    132 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    143 bump n=4 instances (A, n)
+    143 bump n=4 rb = (o, P0^1 q)
+    143 bump n=4 sb = (o, q) eq=False shape=True
+    286 bump rb = (o, q)
+    286 bump sb = (o, q) eq=False shape=True
+    114 cnt closure(rb) = walk=False
+    290 cnt hLeaf alternatives ub=True notrig=False zero=True
+    312 cnt instances (A, n)
+    57 cnt n=4 closure(rb) = walk=False
+    145 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    156 cnt n=4 instances (A, n)
+    156 cnt n=4 rb = (o, q)
+    156 cnt n=4 sb = (o, q) eq=True shape=False
+    312 cnt rb = (o, q)
+    312 cnt sb = (o, q) eq=True shape=False
+# done std_a.pkl 4000
+    2 bump closure(rb) = walk=False
+    88 bump hLeaf alternatives ub=True notrig=False zero=False
+    92 bump instances (A, n)
+    44 bump n=4 below rb fails: ['LB'] at (o, q)
+    1 bump n=4 closure(rb) = walk=False
+    44 bump n=4 every call below rb fails=True
+    46 bump n=4 instances (A, n)
+    46 bump n=4 rb = (o, P0^1 q)
+    16 bump n=4 rb = (o, Rt)
+    2 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    44 bump n=4 sb = (o, q) eq=False shape=True
+    4 bump rb = (o, P0^1 q)
+    4 bump rb = (o, Rt)
+    88 bump rb = (o, q)
+    4 bump sb = (o, P0^1 q) eq=False shape=True
+    88 bump sb = (o, q) eq=False shape=True
+    10 cnt closure(rb) = walk=False
+    46 cnt hLeaf alternatives ub=True notrig=False zero=True
+    1018 cnt instances (A, n)
+    5 cnt n=4 closure(rb) = walk=False
+    23 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    509 cnt n=4 instances (A, n)
+    262 cnt n=4 rb = (o, Rt)
+    509 cnt n=4 rb = (o, q)
+    509 cnt n=4 sb = (o, q) eq=True shape=False
+    524 cnt rb = (o, Rt)
+    1018 cnt rb = (o, q)
+    1018 cnt sb = (o, q) eq=True shape=False
+    4 upg hLeaf alternatives ub=True notrig=False zero=True
+    104 upg instances (A, n)
+    2 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    52 upg n=4 instances (A, n)
+    39 upg n=4 rb = (o, Rt)
+    52 upg n=4 rb = (o, q)
+    52 upg n=4 sb = (o, q) eq=False shape=True
+    78 upg rb = (o, Rt)
+    104 upg rb = (o, q)
+    104 upg sb = (o, q) eq=False shape=True
+# done std_an2.pkl 4000
+    2 bump closure(rb) = walk=False
+    90 bump hLeaf alternatives ub=True notrig=False zero=False
+    112 bump instances (A, n)
+    45 bump n=4 below rb fails: ['LB'] at (o, q)
+    1 bump n=4 closure(rb) = walk=False
+    45 bump n=4 every call below rb fails=True
+    2 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    56 bump n=4 instances (A, n)
+    56 bump n=4 rb = (o, P0^1 q)
+    28 bump n=4 rb = (o, Rt)
+    11 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    45 bump n=4 sb = (o, q) eq=False shape=True
+    22 bump rb = (o, P0^1 q)
+    22 bump rb = (o, Rt)
+    90 bump rb = (o, q)
+    22 bump sb = (o, P0^1 q) eq=False shape=True
+    90 bump sb = (o, q) eq=False shape=True
+    4 cnt closure(rb) = walk=False
+    44 cnt hLeaf alternatives ub=True notrig=False zero=True
+    1034 cnt instances (A, n)
+    2 cnt n=4 closure(rb) = walk=False
+    22 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    517 cnt n=4 instances (A, n)
+    258 cnt n=4 rb = (o, Rt)
+    517 cnt n=4 rb = (o, q)
+    517 cnt n=4 sb = (o, q) eq=True shape=False
+    516 cnt rb = (o, Rt)
+    1034 cnt rb = (o, q)
+    1034 cnt sb = (o, q) eq=True shape=False
+    90 upg instances (A, n)
+    45 upg n=4 instances (A, n)
+    38 upg n=4 rb = (o, Rt)
+    45 upg n=4 rb = (o, q)
+    45 upg n=4 sb = (o, q) eq=False shape=True
+    76 upg rb = (o, Rt)
+    90 upg rb = (o, q)
+    90 upg sb = (o, q) eq=False shape=True
+# done t0ext.pkl 4000
+17974 bump (o,Rt) relation=True
+152746 bump chain frame ochild
+41080 bump chain frame osub
+41080 bump chain frame vbump
+15440 bump chain frame vupg
+10504 bump closure(rb) = walk=False
+7470 bump closure(rb) = walk=True
+306866 bump closure(rb) call: equation=True
+306866 bump closure(rb) call: relation=True
+306866 bump closure(rb) call: shape=True
+1700 bump frame above the o base rb: vbump
+15982 bump hLeaf (some alternative)=True
+13686 bump hLeaf alternatives ub=True notrig=False zero=False
+1736 bump hLeaf alternatives ub=True notrig=False zero=True
+560 bump hLeaf alternatives ub=True notrig=True zero=True
+211800 bump hSo=True
+56520 bump hSv=True
+17974 bump instances (A, n)
+17974 bump junk calls (in D, not in closure(rb)): some
+8987 bump n=4 (o,Rt) relation=True
+5499 bump n=4 below rb fails: ['LB'] at (o, q)
+76373 bump n=4 chain frame ochild
+20540 bump n=4 chain frame osub
+20540 bump n=4 chain frame vbump
+7720 bump n=4 chain frame vupg
+5252 bump n=4 closure(rb) = walk=False
+3735 bump n=4 closure(rb) = walk=True
+147934 bump n=4 closure(rb) call: equation=True
+147934 bump n=4 closure(rb) call: relation=True
+147934 bump n=4 closure(rb) call: shape=True
+5499 bump n=4 every call below rb fails=True
+1310 bump n=4 frame above the o base rb: vbump
+7326 bump n=4 hLeaf (some alternative)=True
+1344 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+4332 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+1650 bump n=4 hLeaf alternatives ub=True notrig=True zero=True
+100401 bump n=4 hSo=True
+28260 bump n=4 hSv=True
+8987 bump n=4 instances (A, n)
+8987 bump n=4 junk calls (in D, not in closure(rb)): some
+7643 bump n=4 rb = (o, P0^1 q)
+351 bump n=4 rb = (o, Rt)
+1344 bump n=4 rb = (o, q)
+3488 bump n=4 rb is 0 calls above sb
+5499 bump n=4 rb is 1 calls above sb
+2144 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+6843 bump n=4 sb = (o, q) eq=False shape=True
+4288 bump rb = (o, P0^1 q)
+292 bump rb = (o, Rt)
+13686 bump rb = (o, q)
+17974 bump rb is 0 calls above sb
+4288 bump sb = (o, P0^1 q) eq=False shape=True
+13686 bump sb = (o, q) eq=False shape=True
+40740 cnt (o,Rt) relation=True
+287080 cnt chain frame ochild
+59930 cnt chain frame osub
+59930 cnt chain frame vbump
+20200 cnt chain frame vupg
+19462 cnt closure(rb) = walk=False
+21278 cnt closure(rb) = walk=True
+507270 cnt closure(rb) call: equation=True
+507270 cnt closure(rb) call: relation=True
+507270 cnt closure(rb) call: shape=True
+7956 cnt frame above the o base rb: vbump
+28392 cnt hLeaf (some alternative)=True
+14864 cnt hLeaf alternatives ub=True notrig=False zero=True
+13528 cnt hLeaf alternatives ub=True notrig=True zero=True
+387750 cnt hSo=True
+80130 cnt hSv=True
+40740 cnt instances (A, n)
+40740 cnt junk calls (in D, not in closure(rb)): none
+20370 cnt n=4 (o,Rt) relation=True
+143540 cnt n=4 chain frame ochild
+29965 cnt n=4 chain frame osub
+29965 cnt n=4 chain frame vbump
+10100 cnt n=4 chain frame vupg
+9731 cnt n=4 closure(rb) = walk=False
+10639 cnt n=4 closure(rb) = walk=True
+253635 cnt n=4 closure(rb) call: equation=True
+253635 cnt n=4 closure(rb) call: relation=True
+253635 cnt n=4 closure(rb) call: shape=True
+3978 cnt n=4 frame above the o base rb: vbump
+14196 cnt n=4 hLeaf (some alternative)=True
+7432 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+6764 cnt n=4 hLeaf alternatives ub=True notrig=True zero=True
+193875 cnt n=4 hSo=True
+40065 cnt n=4 hSv=True
+20370 cnt n=4 instances (A, n)
+20370 cnt n=4 junk calls (in D, not in closure(rb)): none
+2196 cnt n=4 rb = (o, Rt)
+20370 cnt n=4 rb = (o, q)
+20370 cnt n=4 rb is 0 calls above sb
+20370 cnt n=4 sb = (o, q) eq=True shape=False
+4392 cnt rb = (o, Rt)
+40740 cnt rb = (o, q)
+40740 cnt rb is 0 calls above sb
+40740 cnt sb = (o, q) eq=True shape=False
+7978 upg (o,Rt) relation=True
+58398 upg chain frame ochild
+20088 upg chain frame osub
+20088 upg chain frame vbump
+8974 upg chain frame vupg
+4530 upg closure(rb) = walk=False
+3448 upg closure(rb) = walk=True
+136610 upg closure(rb) call: equation=True
+136610 upg closure(rb) call: relation=True
+136610 upg closure(rb) call: shape=True
+2120 upg frame above the o base rb: vbump
+4686 upg hLeaf (some alternative)=True
+1698 upg hLeaf alternatives ub=True notrig=False zero=True
+2988 upg hLeaf alternatives ub=True notrig=True zero=True
+86464 upg hSo=True
+29062 upg hSv=True
+7978 upg instances (A, n)
+7978 upg junk calls (in D, not in closure(rb)): some
+3989 upg n=4 (o,Rt) relation=True
+29199 upg n=4 chain frame ochild
+10044 upg n=4 chain frame osub
+10044 upg n=4 chain frame vbump
+4487 upg n=4 chain frame vupg
+2265 upg n=4 closure(rb) = walk=False
+1724 upg n=4 closure(rb) = walk=True
+68305 upg n=4 closure(rb) call: equation=True
+68305 upg n=4 closure(rb) call: relation=True
+68305 upg n=4 closure(rb) call: shape=True
+1060 upg n=4 frame above the o base rb: vbump
+2343 upg n=4 hLeaf (some alternative)=True
+849 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+1494 upg n=4 hLeaf alternatives ub=True notrig=True zero=True
+43232 upg n=4 hSo=True
+14531 upg n=4 hSv=True
+3989 upg n=4 instances (A, n)
+3989 upg n=4 junk calls (in D, not in closure(rb)): some
+586 upg n=4 rb = (o, Rt)
+3989 upg n=4 rb = (o, q)
+3989 upg n=4 rb is 0 calls above sb
+3989 upg n=4 sb = (o, q) eq=False shape=True
+1172 upg rb = (o, Rt)
+7978 upg rb = (o, q)
+7978 upg rb is 0 calls above sb
+7978 upg sb = (o, q) eq=False shape=True
+EX bump n=4 below rb fails: ['LB'] at (o, q) (3, '(0,0,0)(1,1,1)(2,1,1)', (4, ('o', 1)))
+EX bump n=4 rb = (o, P0^1 q) (3, '(0,0,0)(1,1,1)(2,1,1)', (4, ('o', 0)))
+EX bump n=4 rb = (o, q) (8, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)', (4, ('o', 6)))
+EX bump n=4 rb is 0 calls above sb (6, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)', (4, ('o', 0), ('o', 0)))
+EX bump n=4 rb is 1 calls above sb (3, '(0,0,0)(1,1,1)(2,1,1)', (4, ('o', 0), ('o', 1)))
+EX bump n=4 sb = (o, P0^1 q) eq=False shape=True (6, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)', (4, ('o', 0)))
+EX bump n=4 sb = (o, q) eq=False shape=True (3, '(0,0,0)(1,1,1)(2,1,1)', (4, ('o', 1)))
+EX bump rb = (o, P0^1 q) (6, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)', (2, ('o', 0)))
+EX bump rb = (o, q) (3, '(0,0,0)(1,1,1)(2,1,1)', (2, ('o', 1)))
+EX bump rb is 0 calls above sb (3, '(0,0,0)(1,1,1)(2,1,1)', (2, ('o', 1), ('o', 1)))
+EX bump sb = (o, P0^1 q) eq=False shape=True (6, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)', (2, ('o', 0)))
+EX bump sb = (o, q) eq=False shape=True (3, '(0,0,0)(1,1,1)(2,1,1)', (2, ('o', 1)))
+EX cnt n=4 rb = (o, q) (2, '(0,0,0)(1,1,1)', (4, ('o', 0)))
+EX cnt n=4 rb is 0 calls above sb (2, '(0,0,0)(1,1,1)', (4, ('o', 0), ('o', 0)))
+EX cnt n=4 sb = (o, q) eq=True shape=False (2, '(0,0,0)(1,1,1)', (4, ('o', 0)))
+EX cnt rb = (o, q) (2, '(0,0,0)(1,1,1)', (2, ('o', 0)))
+EX cnt rb is 0 calls above sb (2, '(0,0,0)(1,1,1)', (2, ('o', 0), ('o', 0)))
+EX cnt sb = (o, q) eq=True shape=False (2, '(0,0,0)(1,1,1)', (2, ('o', 0)))
+EX upg n=4 rb = (o, q) (4, '(0,0,0)(1,1,1)(2,1,0)(1,1,1)', (4, ('o', 0)))
+EX upg n=4 rb is 0 calls above sb (4, '(0,0,0)(1,1,1)(2,1,0)(1,1,1)', (4, ('o', 0), ('o', 0)))
+EX upg n=4 sb = (o, q) eq=False shape=True (4, '(0,0,0)(1,1,1)(2,1,0)(1,1,1)', (4, ('o', 0)))
+EX upg rb = (o, q) (4, '(0,0,0)(1,1,1)(2,1,0)(1,1,1)', (2, ('o', 0)))
+EX upg rb is 0 calls above sb (4, '(0,0,0)(1,1,1)(2,1,0)(1,1,1)', (2, ('o', 0), ('o', 0)))
+EX upg sb = (o, q) eq=False shape=True (4, '(0,0,0)(1,1,1)(2,1,0)(1,1,1)', (2, ('o', 0)))
