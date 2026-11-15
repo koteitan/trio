@@ -1,0 +1,11 @@
+bases: 21  lengths 23 .. 26
+new candidates: 416
+318 M[2]
+134 M[2]: FrameClosed (present form) violated
+115 M[2]: VSmallRAll (present form) violated
+318 T2VRAQNDomW.ok
+134 matrices where T2SeedQNDomF fails
+115 matrices where T2VRAQNDom fails
+416 standard
+98 standard, not qn
+318 standard, qn
