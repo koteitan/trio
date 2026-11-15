@@ -12,6 +12,9 @@ files ['gen_c2_s11.json'] distinct matrices 869 nmax 3
 1738 T2C2Kids: o_N = o_M on Lc0.True
 1738 T2C2Kids: v_N(r) = v_M(r).True
 1738 T2C2RootRel4.True
+8 c0 rewrites in M: hi_M = 0: False, hi_N = hi_M: False, lo_M = 0: True, lo_N = 0: True, s_N = s_M: True
+10 c0 rewrites in M: hi_M = 0: False, hi_N = hi_M: True, lo_M = 0: False, lo_N = 0: False, s_N = s_M: True
+200 c0 rewrites in M: hi_M = 0: True, hi_N = hi_M: True, lo_M = 0: False, lo_N = 0: False, s_N = s_M: True
 1738 c0: o_N = o_M: False
 1520 c0: rewrites in M False, in N False
 218 c0: rewrites in M True, in N True

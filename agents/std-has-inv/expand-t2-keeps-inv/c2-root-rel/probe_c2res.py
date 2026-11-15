@@ -69,6 +69,10 @@ def measure(M, nmax):
         tN = lt(B, y2) and lt((V, Z, Z), (s2, y2, Z))
         cnt['c0: rewrites in M %s, in N %s' % (tM, tN)] += 1
         if tM: note('C2LastRw', lhdE(step(V, B, s2, y2), step(V, B, s, y)), n)
+        if tM:
+            hM_, lM_ = split(y, (succ(s), Z, Z)); hN_, lN_ = split(y2, (succ(s2), Z, Z))
+            cnt['c0 rewrites in M: hi_M = 0: %s, hi_N = hi_M: %s, lo_M = 0: %s, lo_N = 0: %s, s_N = s_M: %s' % (
+                hM_ == Z, hN_ == hM_, lM_ == Z, lN_ == Z, s2 == s)] += 1
         # T2C2RootRel4
         XN = spa(V, sumN([CN.o(d) for d in clM]))
         note('T2C2RootRel4', lhdE(XN, XM), n)

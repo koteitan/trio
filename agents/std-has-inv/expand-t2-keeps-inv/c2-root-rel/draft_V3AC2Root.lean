@@ -21,7 +21,10 @@ Proved here:
 - `QF3s` at the frame of `q` is vacuous (`CL M r ≠ []`, `t2_qn_struct`);
 - `T2C2RootRel4` when the frame of `c₀` does not rewrite in `M` (`lhdE_step_nn'`): then it does not rewrite in `N`
   either (`T2C2Kids`);
-- the second field of `T2C2Kids6` follows from `C2LastShape` (`kids_field2_of_shape`).
+- the second field of `T2C2Kids6` follows from `C2LastShape` (`kids_field2_of_shape`);
+- under `ψ_V` the root relation holds also in the rewriting case, without `C2LastRw` (`t2C2Root_psi_of`, `node_lhdD`);
+- `C2LastShape` follows from the open lemma `T2BelowAtV3U2` and the narrower residual `C2LastV` (the subscript of `c₀`
+  alone): `c2LastShape_of_v`, by the frame shape of `c₀` given by the engine below `x`.
 -/
 import Ytosk.V3KAG2Prefix
 
@@ -180,6 +183,66 @@ theorem t2C2RootRel4_of {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (I : I
     exact lhdE_step_nn' hrel hn' ht hBc
 
 #print axioms t2C2RootRel4_of
+
+/-- **The root relation under `ψ_V`** needs no residual for the rewriting frame: `ψ_V` of the state after `CL M r` in
+`M[n]` is equal to, or `◁`, the one in `M` (`node_lhdD`, with `FrameDom` of the frame of `c₀` in `M`). -/
+theorem t2C2Root_psi_of {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (I : Inv3W M ρ rk)
+    {r L q : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hK : T2C2Kids M ρ r L q) (hSh : C2LastShape M ρ r L q) :
+    ∀ n, 2 ≤ n → ∀ σ, Cons (G2 M r L n) σ → Good3 (G2 M r L n) σ →
+      LhdE (psi (ρ.v r) (spArg (ρ.v r) z (sumN ((CL M r).map σ.o))) z)
+        (psi (ρ.v r) (spArg (ρ.v r) z (sumN ((CL M r).map ρ.o))) z) := by
+  intro n hn σ hCN hGN
+  have hrx : r < r + L := par_lt M 2 _ _ hr
+  have hrM : r < M.length := by omega
+  rcases (CL M r).eq_nil_or_concat with hnil | ⟨Lc0, c0, hT⟩
+  · left; simp [hnil]
+  rw [List.concat_eq_append] at hT
+  obtain ⟨hclN, hvr, hkids⟩ := hK n hn σ hCN hGN
+  obtain ⟨hpre, hlast⟩ := hkids Lc0 c0 hT
+  obtain ⟨hrel, -⟩ := hSh n hn σ hCN hGN Lc0 c0 hT
+  have hc0CL : c0 ∈ CL M r := by rw [hT]; simp
+  have hc0M : c0 < M.length := (mem_children (cl_mem_children hc0CL)).2
+  have hlN : (G2 M r L n).length = r + n * L := TRIO.gexp_length hlen
+  have hnL : 2 * L ≤ n * L := Nat.mul_le_mul_right L hn
+  have hc0N : c0 < (G2 M r L n).length := by rw [hlN]; omega
+  obtain ⟨y, hy⟩ := o_form I.cons I.good hc0M
+  obtain ⟨y', hy'⟩ := o_form hCN hGN hc0N
+  obtain ⟨hsM, hpM⟩ := cl_vals I.cons I.good hrM
+  rw [hT, List.map_append, List.map_singleton] at hsM hpM
+  have hmapN : (CL M r).map σ.o = Lc0.map ρ.o ++ [σ.o c0] := by
+    rw [hT, List.map_append, List.map_singleton, List.map_congr_left hpre]
+  have hmapM : (CL M r).map ρ.o = Lc0.map ρ.o ++ [ρ.o c0] := by
+    rw [hT, List.map_append, List.map_singleton]
+  have hotN : isOT (σ.o c0) = true := hGN.ot_o c0 hc0N
+  have hotM : isOT (ρ.o c0) = true := I.good.ot_o c0 hc0M
+  have hdom := I.fc r hrM Lc0 c0 [] hT (ρ.v c0) y hy
+  rw [hmapN, hmapM, hy, hy']
+  rw [hy] at hsM hpM hrel hotM
+  rw [hy'] at hrel hotN
+  have hp1 := List.pairwise_append.mp hpM
+  have hsN : ∀ t ∈ Lc0.map ρ.o ++ [psi (σ.v c0) y' z], Single t := by
+    intro t ht
+    rcases List.mem_append.mp ht with ht | ht
+    · exact hsM t (List.mem_append_left _ ht)
+    · simp at ht; rw [ht]; exact ⟨hotN, _, _, rfl⟩
+  have hpN : (Lc0.map ρ.o ++ [psi (σ.v c0) y' z]).Pairwise (fun a b => b ≤ a) := by
+    refine List.pairwise_append.mpr ⟨hp1.1, by simp, fun t ht b hb => ?_⟩
+    simp at hb; rw [hb]
+    exact le_trans hrel.le (hp1.2.2 t ht _ (by simp))
+  rw [spArg_snoc hsN hpN, spArg_snoc hsM hpM]
+  have hLs := sumN_dec (Lc0.map ρ.o) (fun t ht => hsM t (List.mem_append_left _ ht)) hp1.1
+  have hBc : ∀ q ∈ summands (spArg (ρ.v r) z (sumN (Lc0.map ρ.o))), psi (ρ.v c0) y z ≤ q := by
+    apply spArg_summands_ge ⟨_, _, rfl⟩ (sumN (Lc0.map ρ.o)) z hLs.1
+    · rw [hLs.2]; intro q hq; exact hp1.2.2 q hq _ (by simp)
+    · simp [summands]
+  refine node_lhdD hotM hotN hrel hBc (fun hy'z => ?_) hdom
+  obtain ⟨yM, hyM, -⟩ := hlast (σ.v c0) y' hy' hy'z
+  rw [hy] at hyM
+  simp only [psi.injEq] at hyM
+  exact hyM.1.symm
+
+#print axioms t2C2Root_psi_of
 
 /-- **The second field of `T2C2Kids6`** (and of `T2C2Kids`) follows from the `◁` of the last child. -/
 theorem kids_field2_of_shape {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (I : Inv3W M ρ rk)

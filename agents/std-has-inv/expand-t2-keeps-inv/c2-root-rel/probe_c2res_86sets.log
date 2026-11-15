@@ -12,6 +12,7 @@ files ['c2mats.json'] distinct matrices 2463 nmax 4
 7386 T2C2Kids: o_N = o_M on Lc0.True
 7386 T2C2Kids: v_N(r) = v_M(r).True
 7386 T2C2RootRel4.True
+516 c0 rewrites in M: hi_M = 0: True, hi_N = hi_M: True, lo_M = 0: False, lo_N = 0: False, s_N = s_M: True
 7386 c0: o_N = o_M: False
 6870 c0: rewrites in M False, in N False
 516 c0: rewrites in M True, in N True
@@ -24,7 +25,3 @@ files ['c2mats.json'] distinct matrices 2463 nmax 4
 172 shape: frame of c0 rewrites in M: True, B = 0: True
 2460 shape: len(Lc0) = 0
 2 shape: len(Lc0) = 1
-
-real	0m27.426s
-user	0m54.019s
-sys	0m0.343s

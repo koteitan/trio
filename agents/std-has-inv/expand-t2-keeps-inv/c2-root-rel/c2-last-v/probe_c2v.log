@@ -1,0 +1,18 @@
+files ['c2mats.json', 'gen_c2_s11.json', 'gen_up_11.json', 'gen_up_12.json'] distinct matrices 4080 nmax 3
+8158 AbsAt M N c0 (bump type).True
+4079 C2 matrices
+8158 C2LastV: LhdE(v_N c0, v_M c0).True
+5534 bump type: W_N = W_M: False
+2624 bump type: W_N = W_M: True
+534 bump type: changed bump terms: 0 of 1, the last child of c0: False
+1752 bump type: changed bump terms: 0 of 2, the last child of c0: False
+306 bump type: changed bump terms: 0 of 3, the last child of c0: False
+32 bump type: changed bump terms: 0 of 4, the last child of c0: False
+5534 bump type: changed bump terms: 1 of 1, the last child of c0: True
+5534 bump type: changed grandchildren: 1, the last one only: True
+2624 c0: row1 = 1, row2 = 1, P_1(c0) = r: True, upg(c0): none, col c0 = col q: True; v changed: False
+5534 c0: row1 = 1, row2 = 1, P_1(c0) = r: True, upg(c0): none, col c0 = col q: True; v changed: True
+8158 pairs (M, n)
+4706 v_N(i) = v_M(i) for all i <= r.False
+3452 v_N(i) = v_M(i) for all i <= r.True
+EX v_N(i) = v_M(i) for all i <= r (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(7,2,1)', 2)
