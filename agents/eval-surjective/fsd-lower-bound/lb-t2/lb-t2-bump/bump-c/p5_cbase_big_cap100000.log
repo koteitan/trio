@@ -1,0 +1,37 @@
+# done graftA3.pkl 100000
+# done expPt2.pkl 100000
+# done ext2.pkl 100000
+# done ext2n2.pkl 100000
+# done std_b.pkl 100000
+# done t2ext.pkl 100000
+4658 C P0(q) = r=True
+18632 C base UB: o_N(r) < o_A(r)=True
+4658 C form: o_A(r) = psi_V(X), X != 0, X not succ=True
+4658 C n=2 base: fsD(o_A(r), k) < o_N(r)=True
+4658 C n=3 base: fsD(o_A(r), k) < o_N(r)=True
+4658 C n=4 base: fsD(o_A(r), k) < o_N(r)=True
+4658 C n=5 base: fsD(o_A(r), k) < o_N(r)=True
+4657 C1
+18628 C1 X_n = sh^(n-1)(X_1)=True
+18628 C1 X_n >= sh^(n-1)(X_1)=True
+18628 C1 fsD(X_M, k) < sh^(k+1)(X_1)=True
+18628 C1 fsD(X_M, k) < sh^k(X_1)=True
+18628 C1 fsD(X_M, k) <= sh^k(X_1)=True
+1 C2
+4 C2 X_n = sh^(n-1)(X_1)=True
+4 C2 X_n >= sh^(n-1)(X_1)=True
+4 C2 fsD(X_M, k) < sh^(k+1)(X_1)=True
+4 C2 fsD(X_M, k) < sh^k(X_1)=True
+4 C2 fsD(X_M, k) <= sh^k(X_1)=True
+4658 C: o_A(q-1) = Om(v_A(q))=True
+4658 C: q in upgs, topped=True
+4658 C: upg(q-1) = q=True
+4658 bump sub-class C
+28872 bump sub-class qn
+28872 qn P0(q) = r=True
+115488 qn base UB: o_N(r) < o_A(r)=True
+28872 qn form: o_A(r) = psi_V(X), X != 0, X not succ=True
+28872 qn n=2 base: fsD(o_A(r), k) < o_N(r)=True
+28872 qn n=3 base: fsD(o_A(r), k) < o_N(r)=True
+28872 qn n=4 base: fsD(o_A(r), k) < o_N(r)=True
+28872 qn n=5 base: fsD(o_A(r), k) < o_N(r)=True

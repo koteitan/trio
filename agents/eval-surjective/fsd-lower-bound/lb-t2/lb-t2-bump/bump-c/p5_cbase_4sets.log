@@ -1,0 +1,22 @@
+# done Cprime.pkl 6000
+# done expP.pkl 6000
+# done ext1.pkl 6000
+# done std_a.pkl 6000
+55 C P0(q) = r=True
+220 C base UB: o_N(r) < o_A(r)=True
+55 C form: o_A(r) = psi_V(X), X != 0, X not succ=True
+55 C n=2 base: fsD(o_A(r), k) < o_N(r)=True
+55 C n=3 base: fsD(o_A(r), k) < o_N(r)=True
+55 C n=4 base: fsD(o_A(r), k) < o_N(r)=True
+55 C n=5 base: fsD(o_A(r), k) < o_N(r)=True
+55 C1
+220 C1 X_n = sh^(n-1)(X_1)=True
+220 C1 X_n >= sh^(n-1)(X_1)=True
+220 C1 fsD(X_M, k) < sh^(k+1)(X_1)=True
+220 C1 fsD(X_M, k) < sh^k(X_1)=True
+220 C1 fsD(X_M, k) <= sh^k(X_1)=True
+55 C: o_A(q-1) = Om(v_A(q))=True
+55 C: q in upgs, topped=True
+55 C: upg(q-1) = q=True
+55 bump sub-class C
+989 bump sub-class qn

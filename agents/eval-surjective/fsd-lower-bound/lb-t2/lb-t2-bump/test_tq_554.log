@@ -1,0 +1,7 @@
+3349680 CL fsD(s,k) < t_k=True
+3349680 CL fsD(s,k) < t_{k+1}=True
+166464 FL=True
+166464 TL=True
+41616 W1 single=True
+166464 isOT V + W1*j=True
+3349680 t_k standard=True

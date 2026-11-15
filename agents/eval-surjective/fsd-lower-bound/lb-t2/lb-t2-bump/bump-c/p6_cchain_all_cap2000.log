@@ -1,0 +1,59 @@
+1915 C1
+7660 C1 arg r LBk1: fsD(old,k) < f^(k+1)(new)=True
+7660 C1 arg r LBk: fsD(old,k) <= f^k(new)=True
+7660 C1 arg r UBk1: f^(k+1)(new) <= old=True
+7660 C1 arg r UBk: f^k(new) <= old=True
+13567 C1 chain column guarded (v_A(i) > V)=True
+31148 C1 o LBk1: fsD(old,k) < f^(k+1)(new)=True
+31148 C1 o LBk: fsD(old,k) <= f^k(new)=True
+7536 C1 o UBk1: f^(k+1)(new) <= old=False
+23612 C1 o UBk1: f^(k+1)(new) <= old=True
+5652 C1 o UBk: f^k(new) <= old=False
+25496 C1 o UBk: f^k(new) <= old=True
+2385 C1 term: fsD(X_M,k+1) <= sh(fsD(X_M,k))=False
+3360 C1 term: fsD(X_M,k+1) <= sh(fsD(X_M,k))=True
+23120 C1 v LBk1: fsD(old,k) < f^(k+1)(new)=True
+23120 C1 v LBk: fsD(old,k) <= f^k(new)=True
+23120 C1 v UBk1: f^(k+1)(new) <= old=True
+23120 C1 v UBk: f^k(new) <= old=True
+5780 C1 v-call: V <= new=True
+1915 C1 v_take(q) = s1=True
+400 C2
+1600 C2 arg r LBk1: fsD(old,k) < f^(k+1)(new)=True
+1600 C2 arg r LBk: fsD(old,k) <= f^k(new)=True
+1600 C2 arg r UBk1: f^(k+1)(new) <= old=True
+1600 C2 arg r UBk: f^k(new) <= old=True
+1383 C2 chain column guarded (v_A(i) > V)=False
+5634 C2 chain column guarded (v_A(i) > V)=True
+2949 C2 o LBk1: fsD(old,k) < f^(k+1)(new)=False
+15931 C2 o LBk1: fsD(old,k) < f^(k+1)(new)=True
+1969 C2 o LBk: fsD(old,k) <= f^k(new)=False
+16911 C2 o LBk: fsD(old,k) <= f^k(new)=True
+10148 C2 o UBk1: f^(k+1)(new) <= old=False
+8732 C2 o UBk1: f^(k+1)(new) <= old=True
+7611 C2 o UBk: f^k(new) <= old=False
+11269 C2 o UBk: f^k(new) <= old=True
+400 C2 term: fsD(X_M,k+1) <= sh(fsD(X_M,k))=False
+800 C2 term: fsD(X_M,k+1) <= sh(fsD(X_M,k))=True
+9188 C2 v LBk1: fsD(old,k) < f^(k+1)(new)=True
+9188 C2 v LBk: fsD(old,k) <= f^k(new)=True
+4428 C2 v UBk1: f^(k+1)(new) <= old=False
+4760 C2 v UBk1: f^(k+1)(new) <= old=True
+3321 C2 v UBk: f^k(new) <= old=False
+5867 C2 v UBk: f^k(new) <= old=True
+400 C2 v-call: V <= new=False
+1897 C2 v-call: V <= new=True
+400 C2 v_take(q) = s1=False
+EX C1 o UBk1: f^(k+1)(new) <= old (6, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)', ('o', 2, 0))
+EX C1 o UBk: f^k(new) <= old (6, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)', ('o', 2, 1))
+EX C1 term: fsD(X_M,k+1) <= sh(fsD(X_M,k)) (6, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,1)', (0,))
+EX C2 chain column guarded (v_A(i) > V) (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', ('o', 14))
+EX C2 o LBk1: fsD(old,k) < f^(k+1)(new) (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', ('o', 14, 1))
+EX C2 o LBk: fsD(old,k) <= f^k(new) (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', ('o', 14, 2))
+EX C2 o UBk1: f^(k+1)(new) <= old (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', ('o', 10, 0))
+EX C2 o UBk: f^k(new) <= old (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', ('o', 10, 1))
+EX C2 term: fsD(X_M,k+1) <= sh(fsD(X_M,k)) (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (0,))
+EX C2 v UBk1: f^(k+1)(new) <= old (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', ('v', 14, 0))
+EX C2 v UBk: f^k(new) <= old (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', ('v', 14, 1))
+EX C2 v-call: V <= new (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', ('v', 14))
+EX C2 v_take(q) = s1 (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', None)

@@ -4,32 +4,37 @@
 
 `HCntRoot2` when `x` is the bump child of `q = P_0(x)`
 
-Status: 🚨 open
+Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 ## Lemma
 
-Class bump: `x` is the bump child of `q = P_0(x)` (`col A x = bump A q`). For a standard `A` this is the same as `q ≠ r`, where `r = P_2(x)` is the bad root, and then `P_0(q) = r`. Claim: `fsD(o_A(Rt), k) ≤ o_N(Rt)` for `N = A[k+2]` and the last root `Rt`.
+Class bump (`ClsBump A`): the last column `x` is the bump child of `q = P_0(x)` (`∃ q, par A 0 x = some q ∧ col A x = bump A q`). For `A` as in `HCntRoot2` and in this class, with `N = A[k+2]` and the last root `Rt`:
 
-The base call is `(o, r)`, not `(v, q)` or `(o, q)`: see the points.
+`fsD(o_A(Rt), k) ≤ o_N(Rt)`.
 
-Lean: not stated yet
+For a standard `A` the class is the case `q ≠ r` (`r = P_2(x)` the bad root), and then `P_0(q) = r`. The base call is `(o, r)`. The statement is proved from its two children: `q` is the last counted child of `r` (bump-qn), or it is not (bump-c).
+
+Lean: `ALbB.ClsBump`, `ALbB.HCntRoot2Bump`, `ALbB.hCntRoot2Bump_of_sub`, `ALbB.hCntRoot2Bump_of` (`V3ALbBMain.lean`); `ALbB.hCntRoot2Bump_of_base`, `ALbB.hCntRoot2Bump_of_baseC` (`V3ALbBC.lean`); `ALbB.hCntRoot2Bump_res` (`V3ALbBWire.lean`)
 
 ## Tree
 
-No children. This lemma is a leaf.
+- 🟡 [bump-qn](bump-qn/README.md) — `HCntRoot2` on class bump when `q` is the last counted child of `r` (`HCntRoot2BumpQn`)
+- 🚨 [bump-c](bump-c/README.md) — the relation at the base `(o, r)` on class bump when `q` is not the last counted child of `r` (`BumpBase SubC`)
 
 ## Points
 
-- Classes (`p1_forms.py`, `std_a` capped at 6,000 matrices): bump 66, upg 74, cnt 787; no matrix is both "bump" (`col x = bump q`) and "upg" (`upg(x − 1) = x`). The three classes are exhaustive by definition: bump if `col x = bump q`; otherwise upg if `upg(x − 1) = x`; otherwise cnt.
-- In Lean the class bump is the case `q ≠ r` of the `t = 2` seed analysis: `t2_qn_struct` (`V3InvT2.lean`) proves, for a standard `A` with `q = P_0(x) ≠ r`, that `col x = bump q`, `q` is not a bump child of `P_0(q)`, row 2 of `P_0(q)` is 0, and `CL A q = []`; `par0_q_t2` (`V3T2SeedQNV.lean`) proves `P_0(q) = r`. Conversely `q = r` excludes `col x = bump q`, since row 1 of `x` is larger than row 1 of `r`.
-- **False form: the relation at the planned bases `(v, q)` and `(o, q)`.** For `k ≥ 2` (`n ≥ 4`) the lower bound fails there in every measured instance (`p2_chain.py`, `std_a` capped at 6,000: 66 of 66 at `n = 4` and `n = 5`; `p3_low.py`, 4 sets capped at 6,000: 1,010 of 1,044 at `n ≤ 5`, and the remaining 34 fail at larger `n`, checked on one of them at `n = 6`). Reason: `v_A(q) = B + ω^(S+1)` and `v_N(q) = B + ω^S` for every `n`, while `fsD(v_A(q), k) = B + ω^S·k`. The earlier measurement used only `n = 2, 3`. Smallest shape: `(0,0,0)(1,1,1)(2,1,1)`, where `o_N(q) = ψ_ω(Ω_{ω·n})` and `fsD(o_A(q), k) = Ω_{ω·k}`.
-- Sub-classes (`p3_low.py`; 4 sets `std_a`, `Cprime`, `ext1`, `expP`, capped at 6,000 each; `n = 2 … 5`; 1,044 instances). No instance has `q` as a bump child of `P_0(q)`.
-  - **qn** (989): `q` is a counted child of `r`. The calls where the lower bound fails are `(v, q)` and `(o, q)` only. The lowest call from which both bounds hold upward is `(o, r)`; every changed call above it has exactly one changed dependency; the changed calls other than `(v, q)`, `(o, q)` are exactly the upward closure of `(o, r)`.
-  - **C** (55): `q` is not counted at `r` in `A` (it is an upgrade target and topped); in `N` it is not topped, so it is counted at `r`. The lower bound fails at `(v, q)`, `(o, q)` and at 3 to 15 further calls (the columns that upgrade to `q` and the calls above them inside the subtree of `r`). The lowest call from which both bounds hold upward is again `(o, r)`.
-  - The upper bound holds at every changed call (43,308 call instances).
-- qn, the frame of `(o, r)` (`p4_b1.py`, same sets, 989 instances, 3,956 pairs `(A, n)`, 0 exceptions each): `o_A(q) = Ω_{v_A(q)}`; `o_A(r) = ψ_{v(r)}(pre + Ω_{v_A(q)})`; in `N` the frame of `r` is unchanged and `o_N(q) = ψ_{v_N(q)}(Y′)`; the frame of `r` triggers on the new side; the head of `Y′` is at least `Ω_{U_n}` with `U_j = fsD(v_A(q), j)` (equal in 3,408 pairs); the strict lower bound holds at `(o, r)`.
-- qn in Lean: the value of `r` in every `A[n]` is already computed. `seed_r_value_qnV3` (`V3SeedPF.lean`): `o_{A[n]}(r) = ψ_V(B + Ω_{t_{n−1}})` with `V = v(r)`, `B` the state before `q`, `t_0 = t_1 = V + ω_T` (from `A.take x`, `qn_take_t1LV3`), `t_{j+1} = shf V s′ (t_j)`, `s′ = v_N(q) = V + ω^S` (`qnS`). `leaf_M_side`: `o_A(r) = ψ_V(B + Ω_{v_A(q)})`. Hypotheses: `QNRel` (from `qnRel_of`, which needs `HCanon` for the field `unc`), `StepCtx3`, `Good3` of the lower expansions.
-- Term lemma for the lower bound at `(o, r)` (`test_tq.py`, brute force, sizes of `V`, `S`, `t_0` up to 4, 0 exceptions; a run with sizes 6, 6, 5 was started): for `s = V + ω^(S+1)`, `s′ = V + ω^S`, `V < t_0`, `t_{j+1} = shf V s′ (t_j)`: `fsD(s, k) < t_k` and `fsD(s, k) < t_{k+1}`. Parts: `V + ω^S·(j+1) ≤ shf V s′ (V + ω^S·j)` and `fsD(s, k) ≤ V + ω^S·k`.
-- Upper bound at the base `(o, r)`: the second group of `T2BelowResXU2` (`V3T2BelowNarrow.lean`, the body of `T2BelowAtV3U2`): for the seed column `p` (`T2Seed`; here `p = r`), `Lhd z (σ.o p) (ρ.o p)`.
-- The engine `lb_engine_gen` does not fit: nothing depends on `o(x)` (`x` is a bump child without children), so `DepX A x` is `{(o, x)}`. The chain is the set of calls that depend on `o(r)`.
-- Probes: `p1_forms.py` (classes, values at `q`), `p2_chain.py` (bounds along the closure of `(v, q)`), `p3_low.py` (low set and true bases), `p4_b1.py` (frame of `r` in qn), `show.py` (values of one matrix and its expansions), `test_tq.py` (term lemma). Logs: `p3_low_4sets.log`, `p4_b1_4sets.log`.
+- Class predicate: bump if `col x = bump q`; otherwise upg if `upg(x − 1) = x`; otherwise cnt. These are the classes of `tmp/claude/t2base.py`, and they are exhaustive by definition. `ALbB.ClsBump` is the first disjunct of `ALbC.HCntRoot2Rest` (`V3ALbCMain.lean`), so `ALbC.hCntRoot2_of_classes` applies. Measured (`p1_forms.py`, `std_a` capped at 6,000): bump 66, upg 74, cnt 787; no matrix is both bump and upg.
+- In Lean the class bump is the case `q ≠ r` of the `t = 2` seed analysis. `t2_qn_struct` (`V3InvT2.lean`): for a standard `A` with `q = P_0(x) ≠ r`: `col x = bump q`, `q` is not a bump child of `P_0(q)`, row 2 of `P_0(q)` is 0, `CL A q = []`. `par0_q_t2` (`V3T2SeedQNV.lean`): `P_0(q) = r`. Conversely `col x = bump q` gives `q ≠ r`, since row 1 of `x` is larger than row 1 of `r` (used in `hCntRoot2BumpQn_of`).
+- **False form: the relation at the planned bases `(v, q)` and `(o, q)`.** For `k ≥ 2` (`n ≥ 4`) the lower bound fails there (`p2_chain.py`, `std_a` capped at 6,000: 66 of 66 at `n = 4` and `n = 5`; `p3_low.py`, 4 sets capped at 6,000: 1,010 of 1,044 at `n ≤ 5`; the other 34 fail at larger `n`, one of them checked at `n = 6`). Reason: `v_A(q) = V + ω^(S+1)` and `v_N(q) = V + ω^S` for every `n`, while `fsD(v_A(q), k) = V + ω^S·k` (up to absorption in `V`). The earlier measurement used only `n = 2, 3`. Smallest shape: `(0,0,0)(1,1,1)(2,1,1)`, with `o_N(q) = ψ_ω(Ω_{ω·n})` and `fsD(o_A(q), k) = Ω_{ω·k}`.
+- The base is `(o, r)` (`p3_low.py`; `std_a`, `Cprime`, `ext1`, `expP` capped at 6,000; `n = 2 … 5`; 1,044 instances): it is the lowest call from which both bounds hold upward; every changed call above it has exactly one changed dependency; the changed calls outside the low set are exactly the upward closure of `(o, r)`; the upper bound holds at every changed call (43,308 call instances). No instance has `q` as a bump child of `P_0(q)`.
+- Sub-classes, counted on the 80 sets below 100 MB capped at 6,000 each (`bump-c/p5_cbase.py`): qn 31,510, C 6,001. In qn the low set is `{(v, q), (o, q)}`. In C it also contains the column `q − 1` (which upgrades to `q`) and the calls above it inside the subtree of `r` (3 to 15 further calls in the 55 instances of the 4 sets).
+- The chain above the base is the same in both sub-classes and is proved (`t2_engine_bump`, `V3ALbBMain.lean`): the calls before `r` that depend on `o(r)` (`DepX A r`) carry the sandwich, the other calls before `r` keep their values. It uses the engine `ALbE.lb_engine_chain'` (`V3ALbESet.lean`) with `D = E = DepX A r` below `r + 1`, base `Bo = {r}`.
+  - `lb_engine_gen` does not fit: nothing depends on `o(x)` (`x` is a bump child without children), so `DepX A x = {(o, x)}`.
+  - Frames before `r` in `N` are those of `A`: `children_N2g`, `topped_N2g`, `isUpg_topped_take`, `upgN_eq`, `par_gexp_pre`. Values outside the set: `agree_gexp` (`V3ExpT2B.lean`, stated with `DepS A (SR r)`; `depX_of_depS_SR`), and `vr_N` for `v(r)`.
+  - Shapes (`oShapeD_r`, `vShape_r`, `V3ALbBShape.lean`): `hOS_t1X` and `dv_shapeX` need the last column, so they are applied to the prefix `A.take (r + 1)` and transported. `isUpg` can differ between `A` and the prefix (a column `≥ r` may upgrade to an ancestor before `r`), in one direction only; a counted child of `A` is counted in the prefix (`counted_take`), `DepX A r ⊆ DepX (A.take (r+1)) r` at the columns `≤ r` (`dep_take`), and the shape in `A` follows by inverting the derivation of `DepX A r`.
+  - At a call before `r` that does not depend on `o(r)` the value is unchanged, and `fsD(t, k) ≤ t` holds for every term (`fsD_natT_le`). So the conclusion at `Rt` does not need `DepX A r true Rt`.
+  - `hLeaf` is trivial: the old value at the base has a non-zero argument.
+- Upper bound at the base: the second group of `T2BelowResXU2` (`V3T2BelowNarrow.lean`, the body of `T2BelowAtV3U2`, open lemma `t2-below`): for the seed column `p` (`T2Seed`; for `q ≠ r` the seed is `P_0(q) = r`), `Lhd z (σ.o p) (ρ.o p)`.
+- `hCntRoot2Bump_of_base` (`V3ALbBC.lean`): for any predicate `Sub` on matrices, the relation at the base on class bump with `Sub` (`BumpBase Sub`: strict lower bound, and `o_A(r) = ψ_{v(r)}(X)` with `X ≠ 0` not a successor) gives `HCntRoot2` on class bump with `Sub`. Hypotheses: `HDropV3`, `HFrameV3`, `T2BelowAtV3U2`, `Inv3V3` of every standard matrix.
+- All files are green with axioms `propext`, `Classical.choice`, `Quot.sound`: `V3ALbBTerm.lean`, `V3ALbBBase.lean`, `V3ALbBShape.lean`, `V3ALbBMain.lean`, `V3ALbBWire.lean`, `V3ALbBC.lean` (checked with `leanman check`, and built).
+- Probes in this directory: `p1_forms.py` (classes, values at `q`), `p2_chain.py` (bounds along the closure of `(v, q)`), `p3_low.py` (low set and true bases), `p4_b1.py` (frame of `r` in qn), `show.py` (values of one matrix and its expansions), `test_tq.py` (term lemma of qn). Logs: `p3_low_4sets.log`, `p4_b1_4sets.log`, `test_tq_554.log`.

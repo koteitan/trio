@@ -1,0 +1,111 @@
+# done graftM36.pkl 6000
+# done graftM36x.pkl 6000
+# done lift1.pkl 6000
+# done lift2.pkl 6000
+# done g36_1.pkl 1102
+# done g36_2.pkl 5962
+# done hunt_found.pkl 10
+# done graft36.pkl 100
+# done graft36b.pkl 3461
+# done graft36c.pkl 6000
+# done cex36.pkl 1
+# done graft4.pkl 6000
+# done graft5.pkl 6000
+# done graft2.pkl 6000
+# done graft3.pkl 6000
+# done graftQ1.pkl 4540
+# done graftH.pkl 6000
+# done graftD.pkl 6000
+# done graftF.pkl 6000
+# done graftG.pkl 6000
+# done graftE.pkl 6000
+# done graftw1.pkl 6000
+# done graftw2.pkl 6000
+# done graftQ2.pkl 6000
+# done graftA1.pkl 6000
+# done graftA2.pkl 6000
+# done graftU.pkl 6000
+# done graftF_a.pkl 6000
+# done graftF_b.pkl 6000
+# done graftC.pkl 6000
+# done graft_b2.pkl 6000
+# done graft_sib.pkl 3474
+# done graftQ3.pkl 6000
+# done graftR.pkl 6000
+# done grafts_ab.pkl 0
+# done Cprime.pkl 6000
+# done b2grow1.pkl 6000
+# done b2grow2.pkl 6000
+# done b2t0test.pkl 135
+# done cbadext.pkl 3756
+# done d3s.pkl 6000
+# done deep2.pkl 6000
+# done deep3.pkl 6000
+# done e3exp.pkl 6000
+# done expP.pkl 6000
+# done ext1.pkl 6000
+# done ext1x.pkl 6000
+# done ext2b2.pkl 4073
+# done ext2b2G.pkl 1940
+# done ext2b2S.pkl 2133
+# done ext2b2Sf.pkl 0
+# done ext2b2St.pkl 2133
+# done ext3s.pkl 6000
+# done graftA.pkl 6000
+# done graftAb.pkl 0
+# done graftAn.pkl 6000
+# done graftB.pkl 6000
+# done graftBb.pkl 756
+# done graftBb2.pkl 6000
+# done graftBb2G.pkl 6000
+# done graftBb2S.pkl 6000
+# done graftBb2Sf.pkl 468
+# done graftBb2St.pkl 6000
+# done graftBb2St_g0.pkl 2738
+# done graftBb2St_g1.pkl 6000
+# done graftBb2St_g2.pkl 2711
+# done graftBb2St_p0.pkl 2711
+# done graftBb2St_p1.pkl 3064
+# done graftBb2St_x0.pkl 2708
+# done graftBb2St_x1.pkl 5772
+# done graftBb2St_x2.pkl 2673
+# done graftBn.pkl 6000
+# done graftBn2.pkl 6000
+# done shapegrow.pkl 2372
+# done std_a.pkl 6000
+# done std_ab2.pkl 67
+# done std_ab2G.pkl 41
+# done std_ab2S.pkl 26
+# done std_an2.pkl 6000
+# done t0ext.pkl 6000
+6001 C P0(q) = r=True
+24004 C base UB: o_N(r) < o_A(r)=True
+6001 C form: o_A(r) = psi_V(X), X != 0, X not succ=True
+6001 C n=2 base: fsD(o_A(r), k) < o_N(r)=True
+6001 C n=3 base: fsD(o_A(r), k) < o_N(r)=True
+6001 C n=4 base: fsD(o_A(r), k) < o_N(r)=True
+6001 C n=5 base: fsD(o_A(r), k) < o_N(r)=True
+4982 C1
+19928 C1 X_n = sh^(n-1)(X_1)=True
+19928 C1 X_n >= sh^(n-1)(X_1)=True
+19928 C1 fsD(X_M, k) < sh^(k+1)(X_1)=True
+19928 C1 fsD(X_M, k) < sh^k(X_1)=True
+19928 C1 fsD(X_M, k) <= sh^k(X_1)=True
+1019 C2
+4076 C2 X_n = sh^(n-1)(X_1)=True
+4076 C2 X_n >= sh^(n-1)(X_1)=True
+4076 C2 fsD(X_M, k) < sh^(k+1)(X_1)=True
+4076 C2 fsD(X_M, k) < sh^k(X_1)=True
+4076 C2 fsD(X_M, k) <= sh^k(X_1)=True
+6001 C: o_A(q-1) = Om(v_A(q))=True
+6001 C: q in upgs, topped=True
+6001 C: upg(q-1) = q=True
+6001 bump sub-class C
+31510 bump sub-class qn
+31510 qn P0(q) = r=True
+126040 qn base UB: o_N(r) < o_A(r)=True
+31510 qn form: o_A(r) = psi_V(X), X != 0, X not succ=True
+31510 qn n=2 base: fsD(o_A(r), k) < o_N(r)=True
+31510 qn n=3 base: fsD(o_A(r), k) < o_N(r)=True
+31510 qn n=4 base: fsD(o_A(r), k) < o_N(r)=True
+31510 qn n=5 base: fsD(o_A(r), k) < o_N(r)=True
