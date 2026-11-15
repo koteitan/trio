@@ -13,16 +13,19 @@ At a copy frame `(a, Lv, cv)` and a level `u` (as supplied by `T2VRAK`), with `f
 1. outside the initial-part case (the case where `V`, `V′`, `a`, `u`, `f(a)` are in standard form, `u ≤ V ≤ a`, `V < V′` and `V′ = V + W`): every component `d` of `a` at `u` satisfies `d ≤ Ω_{f(a)}` or `d ≤ d′` for a component `d′` of `f(a)` at `u`,
 2. if `cv = ψ_s(y)` and `V < s`: every `g ∈ compsAN V u n (s − V)` satisfies `g ≤ Ω_s`, or `g ≤ spArg(a, 0, ΣLv)`, or `g ≤ d` for some `d ∈ compsAN V u m (a − V)`.
 
-Lean: `KAG2P`, `kag2_first_of_prefix`, `kAG2_of_P` (`V3KAG2Prefix.lean`). The reduction: `t2VRAK_KAG2P_of_edge3` (`V3ACpVKG.lean`); `t2VRAK_KAG2P_of_edge`, `ka_of_edge`, `ka_aux`, `KAEdge`, `KG2` (`V3ACpVKA.lean`); `kG2_of_kG3`, `KG3` (`V3ACpVKG.lean`). Namespace `Ytosk.ACpV`.
+Lean: `KAG2P`, `kag2_first_of_prefix`, `kAG2_of_P` (`V3KAG2Prefix.lean`). The reduction: `t2VRAK_KAG2P_of_M3`, `t2VRAK_KAEdgeOff`, `vP_eq_ctx` (`V3ACpVEdgeOff.lean`); `t2VRAK_KAG2P_of_M`, `t2VRAK_KAEdge_of_M`, `vx_shape_ctx`, `RootEdgeM`, `KAEdgeOff` (`V3ACpVEdgeM.lean`); `t2VRAK_KAG2P_of_edge3`, `kG2_of_kG3`, `KG3` (`V3ACpVKG.lean`); `t2VRAK_KAG2P_of_edge`, `ka_of_edge`, `ka_aux`, `KAEdge`, `KG2` (`V3ACpVKA.lean`). Namespace `Ytosk.ACpV`.
 
 ## Tree
 
-- 🚨 [root-edge](root-edge/README.md) — a component of a summand of `V` that is lost in `V′` is `≤ Ω_{V′}`, or the last summand of `V′` has the subscript `V` (`KAEdge`)
+- 🚨 [root-edge](root-edge/README.md) — upgrade case, on `M` alone: a component of a summand of `v_M(r)` that is lost in `v_M(r) + ω^(…)` is `≤ Ω` of the sum, or the added summand has the subscript `v_M(r)` (`RootEdgeM`)
+- ✅ [root-edge-n2](root-edge-n2/README.md) — at every copy frame `v_P(r) = v_M(r)`, so the root edge at the frames with `v_P(r) ≠ v_M(r)` holds (`KAEdgeOff`)
 - 🚨 [moving-comps](moving-comps/README.md) — the components at the moving positions of `s − a` are dominated (`KG3`)
 
 ## Points
 
-- **Proved (`t2VRAK_KAG2P_of_edge3`, green, axioms `propext`, `Classical.choice`, `Quot.sound`)**: the hypothesis `hAGP` of `translation_order_res30`, in its exact type, follows from `KAEdge` and `KG3` at the copy frames (`t2VRAK_KAG2P_of_edge`: from `KAEdge` and the unchanged second field `KG2`). Field 1 is derived for every copy frame, also in the initial-part case; `KAEdge` holds trivially there (`kAEdge_of_prefix`).
+- **Proved (`t2VRAK_KAG2P_of_M3`, green, axioms `propext`, `Classical.choice`, `Quot.sound`)**: the hypothesis `hAGP` of `translation_order_res30`, in its exact type, follows from the two residuals `RootEdgeM` and `KG3` (the open children). `KAEdgeOff` is proved (`t2VRAK_KAEdgeOff`). Intermediate forms: `t2VRAK_KAG2P_of_M` (from `RootEdgeM`, `KAEdgeOff`, `KG3`), `t2VRAK_KAG2P_of_edge3` (from `KAEdge` and `KG3` at the copy frames), `t2VRAK_KAG2P_of_edge` (from `KAEdge` and the unchanged second field `KG2`).
+- `KAEdge V V′ u` (the root edge): for every summand `q` of `V` that is not a summand of `V′`, every component `g` of `q` at `u` is `≤ Ω_{V′}`, or the last summand of `V′` is `ψ_V(y)`. It follows at every copy frame from `RootEdgeM` and `KAEdgeOff` (`t2VRAK_KAEdge_of_M`).
+- The relation from the matrix, in Lean: at every copy frame `V = v_P(r) = v_M(r)` (`vP_eq_ctx`), and `V′ = v_N(r + L)` is `V + 1` or, for `q = P_0(x) ≠ r`, `qnS M ρ r L q = V + ω^(1 + Σ bump terms of q in M before x)` (`vx_shape_ctx`). Field 1 is derived for every copy frame, also in the initial-part case; `KAEdge` holds trivially there (`kAEdge_of_prefix`).
 - Users of the fields: only `qVRAshK_KVRA3` (`V3T2VRAK3.lean`), through `t2VRAK_KAG2_of_P` and `t2VRAK_KVRA3_of`. Field 1 (`hKA`) is read for a component `d` of `a` that bounds a component of `s − V` at a position that does not move. Field 2 (`hKG`) is read for a component of `s − V` at a moving position. Both are read only after `cv = ψ_s(y)`, `V < s`, the trigger and a nonzero high part of `y` are known.
 - How field 1 is reduced (`ka_aux`): `a = Q + (a − V)`, and the summands of `Q` are summands of `V` (`sub_split`, standard `V ≤ a`).
   - A component of `a − V` is carried by `σ`, by the induction of `kag_prefix_aux` (its two statements, for `σ t` and for `f(a)`, are proved together).
