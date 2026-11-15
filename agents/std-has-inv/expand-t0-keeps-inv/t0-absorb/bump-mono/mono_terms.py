@@ -4,11 +4,13 @@
   M1 (state): v, pre <= pre2, single c, all standard, both frames standard, the summands of pre and pre2 are >= c:
               spArg(v,pre,c) <= spArg(v,pre2,c) ?
 Tags: T / N = the child triggers / does not (pre < y and Omega_v < psi_s(y)), old then new.
-usage: python3 mono_terms.py NC NV NP   (exhaustive: singles of size <= NC, v of size <= NV, pre of size <= NP)"""
+usage: python3 mono_terms.py NC NV NP [M1]   (exhaustive: singles of size <= NC, v of size <= NV, pre of size <= NP;
+       with M1 only the statement M1 is tested)"""
 import sys, collections
 sys.path.insert(0, '/home/koteitan/proofs/trio/tmp/claude/lb')
 from terms import *
 NC, NV, NP = map(int, sys.argv[1:4])
+ONLY_M1 = len(sys.argv) > 4 and sys.argv[4] == 'M1'
 terms, allt = gen(max(NC, NV, NP))
 def upto(n): return [t for k in range(n + 1) for t in terms[k]]
 def summ(t):
@@ -24,6 +26,7 @@ def note(key, ok, info):
 def trig(v, pre, c): return lt(pre, c[1]) and lt((v, Z, Z), c)
 for v in vs:
     for pre in pres:
+        if ONLY_M1: break
         sp = summ(pre)
         good = [c for c in singles if all(le(c, q) for q in sp) and isOT((v, spArg(v, pre, c), Z))]
         vals = {c: spArg(v, pre, c) for c in good}

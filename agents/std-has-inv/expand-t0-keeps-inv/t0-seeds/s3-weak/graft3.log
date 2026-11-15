@@ -1,0 +1,6 @@
+Abs39 len 38 r=(13, 2, 0) strong=False S3=[True, True] sum=True comp=True (14,1,1)(10,2,0)(11,3,1)(12,3,1)(13,2,0)(14,0,0)
+15 S3 configuration, drop at r strong
+1 S3 configuration, drop at r weak
+4045 not standard
+34 standard, not S3
+1 weak: S3 [True, True], sum True, comp True

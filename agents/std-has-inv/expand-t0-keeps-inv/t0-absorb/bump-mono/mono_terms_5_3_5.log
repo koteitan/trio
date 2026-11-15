@@ -1,0 +1,22 @@
+6564841 M1 state NN=True
+84130 M1 state TN=True
+35610 M1 state TT=True
+6119512 M2 child NN=True
+43629 M2 child NT=True
+19196 M2 child TN=False
+8618 M2 child TN=True
+938 M2 child TT=False
+14488 M2 child TT=True
+1805138 M2 child, same subscript NN=True
+26354 M2 child, same subscript NT=True
+11384 M2 child, same subscript TT=True
+3790753 M2 child, the larger child has a nonzero argument NN=True
+43629 M2 child, the larger child has a nonzero argument NT=True
+12398 M2 child, the larger child has a nonzero argument TN=False
+58 M2 child, the larger child has a nonzero argument TN=True
+938 M2 child, the larger child has a nonzero argument TT=False
+14488 M2 child, the larger child has a nonzero argument TT=True
+EX M2 child TN ['0', '0', 'p(p_{1}(0)+1)', 'p_{1}(0)']
+EX M2 child TT ['0', '0', 'p(p_{1+1}(0))', 'p_{1}(1)']
+EX M2 child, the larger child has a nonzero argument TN ['0', 'p_{1}(1)', 'p(p_{1+1}(0))', 'p_{1}(1)']
+EX M2 child, the larger child has a nonzero argument TT ['0', '0', 'p(p_{1+1}(0))', 'p_{1}(1)']
