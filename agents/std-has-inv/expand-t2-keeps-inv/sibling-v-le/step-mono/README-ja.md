@@ -12,7 +12,7 @@
 
 3 つのエンジンの残りから証明されている: `stepMonoV3_all`（`V3ASibMonoAll.lean`）。`HFrameV3`、`T0AbsWU`、`T0SeedsN`、`HQRInputsStepV3`、`HQNInputsV3`、`T2BelowAtV3U2` から。
 
-Lean: `StepMonoV3` (`V3ASibStep.lean`); `stepMonoV3_all` (`V3ASibMonoAll.lean`); `stepMonoV3_t0` (`V3ASibMono0.lean`); `stepMonoV3_t1_qr` (`V3ASibMono1.lean`); `stepMonoV3_t1_qn`, `stepMonoV3_t1` (`V3ASibMonoN.lean`); `stepMonoV3_t2` (`V3ASibMono2.lean`); `stepMono_t2_at` (`V3ASibAt2.lean`); `StepMonoV3S`, `stepMonoV3S_of` (`V3ASibEngines.lean`); `K.StepMonoV3S` (`V3ASibK.lean`)
+Lean: `StepMonoV3` (`V3ASibStep.lean`); `stepMonoV3_all` (`V3ASibMonoAll.lean`); `stepMonoV3_t0` (`V3ASibMono0.lean`); `stepMonoV3_t1_qr` (`V3ASibMono1.lean`); `stepMonoV3_t1_qn`, `stepMonoV3_t1` (`V3ASibMonoN.lean`); `stepMonoV3_t2` (`V3ASibMono2.lean`); `stepMono_t2_at` (`V3ASibAt2.lean`); `StepMonoV3S`, `stepMonoV3S_of` (`V3ASibEngines.lean`); `K.StepMonoV3S` (`V3ASibK.lean`); `KW.StepMonoV3S`, `KW.HDropK` (`V3ASibKW.lean`)
 
 ## ツリー
 
@@ -23,7 +23,7 @@ Lean: `StepMonoV3` (`V3ASibStep.lean`); `stepMonoV3_all` (`V3ASibMonoAll.lean`);
 ## ポイント
 
 - 型: 1 つの歩での、列についての順序保存。`N` と `M` は `x` より前の列が同じで、`x` で `N` の方が小さい。主張は、`x` より前の列の値 `v` が増えないこと。測定では `o` でも同じことが成り立つ。証明して使っているのは `v` だけである。
-- 使う場所: `N` の写しより前の組での兄弟の比較（`sib_before_copies`。親を見る）。兄弟の帰納法がエンジンから、出力のほかに必要とするただ 1 つの主張である。任意の不変条件についての定理では、仮定 `K.StepMonoV3S X` であり、`M` とその真の接頭辞で兄弟の比較が成り立つ歩だけで問う。
+- 使う場所: `N` の写しより前の組での兄弟の比較（`sib_before_copies`。親を見る）。兄弟の帰納法がエンジンから、出力のほかに必要とするただ 1 つの主張である。任意の不変条件についての定理（`KW.hSibColV3_of_engines`、`V3ASibKW.lean`）では、仮定 `KW.StepMonoV3S X` であり、`M` とその真の接頭辞で兄弟の比較が成り立つ歩だけで問う。落とす補題は、その定理には `n = 1` についての同じ主張（`KW.HDropK X`: `v_{M.take x}(i) ≤ v_M(i)`）としてだけ入る。したがって兄弟の帰納法が値について必要とする事実は 1 つである: 最後の列より前の値は、`M` から `M[n]`（`n ≥ 1`）へ増えない。
 - 成り立つ理由。どのエンジンも、最後の列の依存の集合 `DepX M x` の上で `N` の付値と `M` の付値を比べる: 集合の外では値が等しく、集合の上では値が小さくなる。どのエンジンも証明の中でこの事実を持っていて、根の比較だけを返していた。
   - `t = 2`（`stepMonoV3_t2`）: `t2_assembleRootXU` の `hoff`（集合の外で等しい）と `hdl`（集合の上で、`o` でも `v` でも `σ < ρ`）。
   - `t = 0`（`stepMonoV3_t0`）: `N` の値は具体的に書けて（`t0_vals`）、`T0DFU0` が集合の `v` の呼び出しで `σ < ρ` を与える。

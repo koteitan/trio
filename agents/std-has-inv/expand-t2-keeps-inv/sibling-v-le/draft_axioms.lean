@@ -1,6 +1,7 @@
 import Ytosk.V3ASibCpFLast
 import Ytosk.V3ASibVacuous
 import Ytosk.V3ASibKBasic
+import Ytosk.V3ASibKW
 import Ytosk.V3KAG2Prefix
 /-! Axioms of the main theorems, printed without `open Classical` (full names), the types of the final theorems,
 and type checks (`example`s; no top theorem is created or changed):
@@ -48,6 +49,17 @@ and type checks (`example`s; no top theorem is created or changed):
 #print axioms Ytosk.ASib.K.hSibColV3_of_engines_V3
 #print axioms Ytosk.ASib.K.hBaseK_basic
 #print axioms Ytosk.ASib.K.hSibColV3_of_basic
+#print axioms Ytosk.ASib.KW.inv3V3_sib_of_engines
+#print axioms Ytosk.ASib.KW.hSibColV3_of_engines
+#print axioms Ytosk.ASib.KW.hSibColV3_of_engines_V3
+#print axioms Ytosk.ASib.KW.hBaseK_basic
+#print axioms Ytosk.ASib.KW.hSibColV3_of_basic
+#check @Ytosk.ASib.KW.hSibColV3_of_engines
+#check @Ytosk.ASib.KW.hSibColV3_of_basic
+#print Ytosk.ASib.KW.HDropK
+#print Ytosk.ASib.KW.HPreK
+#print Ytosk.ASib.KW.ExpOutV3S
+#print Ytosk.ASib.KW.StepMonoV3S
 #check @Ytosk.ASib.K.hSibColV3_of_engines
 #check @Ytosk.ASib.K.inv3V3_sib_of_engines
 #check @Ytosk.ASib.K.hSibColV3_of_basic

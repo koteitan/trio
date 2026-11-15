@@ -12,7 +12,7 @@ At a step (`StepCtx3 M ρ rk`) whose last column `x` is not `(0,0,0)`, let `n �
 
 Proved from the residuals of the three engines: `stepMonoV3_all` (`V3ASibMonoAll.lean`), from `HFrameV3`, `T0AbsWU`, `T0SeedsN`, `HQRInputsStepV3`, `HQNInputsV3`, `T2BelowAtV3U2`.
 
-Lean: `StepMonoV3` (`V3ASibStep.lean`); `stepMonoV3_all` (`V3ASibMonoAll.lean`); `stepMonoV3_t0` (`V3ASibMono0.lean`); `stepMonoV3_t1_qr` (`V3ASibMono1.lean`); `stepMonoV3_t1_qn`, `stepMonoV3_t1` (`V3ASibMonoN.lean`); `stepMonoV3_t2` (`V3ASibMono2.lean`); `stepMono_t2_at` (`V3ASibAt2.lean`); `StepMonoV3S`, `stepMonoV3S_of` (`V3ASibEngines.lean`); `K.StepMonoV3S` (`V3ASibK.lean`)
+Lean: `StepMonoV3` (`V3ASibStep.lean`); `stepMonoV3_all` (`V3ASibMonoAll.lean`); `stepMonoV3_t0` (`V3ASibMono0.lean`); `stepMonoV3_t1_qr` (`V3ASibMono1.lean`); `stepMonoV3_t1_qn`, `stepMonoV3_t1` (`V3ASibMonoN.lean`); `stepMonoV3_t2` (`V3ASibMono2.lean`); `stepMono_t2_at` (`V3ASibAt2.lean`); `StepMonoV3S`, `stepMonoV3S_of` (`V3ASibEngines.lean`); `K.StepMonoV3S` (`V3ASibK.lean`); `KW.StepMonoV3S`, `KW.HDropK` (`V3ASibKW.lean`)
 
 ## Tree
 
@@ -23,7 +23,7 @@ Depends on (not a child): [frame-holds](../../../frame-holds/README.md), [t0-abs
 ## Points
 
 - Type: order preservation at one step, relative to a column. `N` and `M` have the same columns before `x`, and `N` is smaller at `x`; the claim is that the value `v` of a column before `x` does not grow. The same holds for `o` in the measurements; only `v` is proved and used.
-- Use: the sibling comparison at the pairs of `N` before the copies (`sib_before_copies`, see the parent). It is the one statement that the sibling induction needs from the engines beyond their outputs. In the theorem for an arbitrary invariant it is the hypothesis `K.StepMonoV3S X`, asked only at the steps where the sibling comparison holds at `M` and at its proper prefixes.
+- Use: the sibling comparison at the pairs of `N` before the copies (`sib_before_copies`, see the parent). It is the one statement that the sibling induction needs from the engines beyond their outputs. In the theorem for an arbitrary invariant (`KW.hSibColV3_of_engines`, `V3ASibKW.lean`) it is the hypothesis `KW.StepMonoV3S X`, asked only at the steps where the sibling comparison holds at `M` and at its proper prefixes. The drop lemma enters that theorem only as the same statement for `n = 1` (`KW.HDropK X`: `v_{M.take x}(i) ≤ v_M(i)`), so the sibling induction needs one fact about values: the values before the last column do not grow from `M` to `M[n]`, `n ≥ 1`.
 - Why it holds. Each engine compares the valuation of `N` with that of `M` on the dependency set `DepX M x` of the last column: off the set the values are equal, on the set they decrease. Each engine had this fact inside its proof and returned only the comparison of the roots.
   - `t = 2` (`stepMonoV3_t2`): `hoff` (equal off the set) and `hdl` (on the set `σ < ρ`, for `o` and for `v`) in `t2_assembleRootXU`.
   - `t = 0` (`stepMonoV3_t0`): the values of `N` are explicit (`t0_vals`), and `T0DFU0` gives `σ < ρ` at the `v`-calls of the set.
