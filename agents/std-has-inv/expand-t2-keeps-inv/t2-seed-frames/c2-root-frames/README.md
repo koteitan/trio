@@ -10,15 +10,15 @@ Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 Case C2: `P_0(x) = q ≠ r`, `q` is not the last counted child of `r`, and `upg M (x − 1) = some k`. For every `n ≥ 2` and every valuation `σ` of `M[n]` with `Good3`, each frame of the seed column `r` in `M[n]` satisfies `QPF` (the seed property for `PH3cG` and `FC3`) and `QVF` (the seed property for `VSmallF` and `FrameClosed`).
 
-`hC2r_QPF_of` and `hC2r_QVF_of` prove the two fields `C2r` from `C2Kids6` (`../../c2-kids`), `C2LastShape` (which follows from `T2BelowAtV3U2` and `../../c2-root-rel/c2-last-v`) and the residual `C2QFrame`. `hVF21_of` assembles the hypothesis `hVF21` of `translation_order_res30` from them and its two other fields.
+`hC2r_QPF_of_q` and `hC2r_QVF_of_q` prove the two fields `C2r` from `C2Kids6` (`../../c2-kids`), `T2BelowAtV3U2` (`../../t2-below`) and the residual `C2QFrame`, the child below. `hVF21_of_q` assembles the hypothesis `hVF21` of `translation_order_res30` from them and its two other fields. The versions `hC2r_QPF_of_below`, `hC2r_QVF_of_below`, `hVF21_of_below` need only `T2BelowAtV3U2` and `C2QFrame`, because `hK6_of_below` proves `C2Kids6` from `T2BelowAtV3U2`.
 
-Lean: `SeedFr` (`V3PSeedAllG.lean`), `QPF` (`V3SeedPFAll.lean`), `QVF` (`V3SeedVFAll.lean`); fields `SeedPFResV3R19.C2r`, `SeedVFResV3R21.C2r`; `C2QFrame`, `snoc_split`, `m_frames`, `seedFr_QPF_C2`, `seedFr_QVF_C2`, `hC2r_QPF_of`, `hC2r_QVF_of`, `hVF21_of` (`V3AC2Root.lean`, namespace `Ytosk.AC2`)
+Lean: `SeedFr` (`V3PSeedAllG.lean`), `QPF` (`V3SeedPFAll.lean`), `QVF` (`V3SeedVFAll.lean`); fields `SeedPFResV3R19.C2r`, `SeedVFResV3R21.C2r`; `C2QFrame`, `snoc_split`, `m_frames`, `seedFr_QPF_C2`, `seedFr_QVF_C2`, `hC2r_QPF_of`, `hC2r_QVF_of`, `hVF21_of`, `hSh_holds`, `hC2r_QPF_of_q`, `hC2r_QVF_of_q`, `hVF21_of_q` (`V3AC2Root.lean`, namespace `Ytosk.AC2`); `hC2r_QPF_of_below`, `hC2r_QVF_of_below`, `hVF21_of_below` (`V3AC2Kids.lean`)
 
 ## Tree
 
 - 🚨 [c2-q-frame](c2-q-frame/README.md) — case C2: the frame of `q` at `r` in `M[n]` (`C2QFrame`)
 
-Depends on (not a child): [c2-kids](../../c2-kids/README.md), [t2-below](../../t2-below/README.md), [c2-last-v](../../c2-root-rel/c2-last-v/README.md)
+Depends on (not a child): [c2-kids](../../c2-kids/README.md), [t2-below](../../t2-below/README.md)
 
 ## Points
 
@@ -26,7 +26,7 @@ Depends on (not a child): [c2-kids](../../c2-kids/README.md), [t2-below](../../t
 - The fields and their users. `QPF = QPHs ∧ QF3s` is read by `seed_frames_PFV3` (`V3SeedPFAll.lean`) for `PH3cG` and `FC3` of `M[n]` (inputs `hSF`, `hSP`). `QVF = QVSF ∧ QFCo` is read by `seed_frames_VFV3` (`V3SeedVFAll.lean`) for `VSmallF` and `FrameClosed` of `M[n]` (input `hN`). `QPHs`, `QF3s` and `QFC` ask something only when the frame rewrites (state `< y` and `Ω_V < ψ_s(y)`); `QVSF` asks at every frame.
 - Proved (`seedFr_QPF_C2`, `seedFr_QVF_C2`, green, axioms `propext`, `Classical.choice`, `Quot.sound`):
   - frames before `c0`: the values are those of `M` (`T2C2Kids`), so the properties are the invariant of `M` (`ph`, `fc3`, `vs`, `fc`, `fo`);
-  - the frame of `c0`: the state before is that of `M`, and the child goes down by `◁` or stays (`C2LastShape`). `QPHs`, `QF3s`, `QFCo` pass to the lower child by `qT2P_low`, `qT2F_low`, `qFCo_low`; `QVSF` by `vs_changed_bound` when the subscript of `c0` changes (then `c0` is argument-free);
+  - the frame of `c0`: the state before is that of `M`, and the child goes down by `◁` or stays (`C2LastShape`, proved from `T2BelowAtV3U2` in `c2LastShape_holds`, see `../../c2-root-rel`). `QPHs`, `QF3s`, `QFCo` pass to the lower child by `qT2P_low`, `qT2F_low`, `qFCo_low`; `QVSF` by `vs_changed_bound` when the subscript of `c0` changes (then `c0` is argument-free);
   - the frame of `q`: `QF3s` is vacuous (the state list is not empty), the child is standard by `Good3`. `QPHs`, `QVSF`, `QFC` are the residual `C2QFrame`.
 - Measured field by field and frame by frame (`probe_c2r.py`, log `probe_c2r_86sets.log`; the 2,462 C2 matrices of the 86 sets, `n = 2, 3, 4`, 7,386 pairs), 0 failures:
   - before `c0`: 6 frames (only 2 matrices have `Lc0 ≠ []`);

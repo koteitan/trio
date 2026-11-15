@@ -1,0 +1,17 @@
+files ['c2mats.json', 'gen_c2_s11.json', 'gen_up_11.json', 'gen_up_12.json'] distinct matrices 4080 nmax 4
+4079 C2 matrices
+12237 CL_N(q) = [x'] and v_N(x') = s'.True
+12237 X' < Y_n.True
+8158 X' independent of n.True
+4079 X' vs X_1: gt
+4079 X' vs sigma(X_1): lhd
+4079 X_M vs sigma(X_1): gt
+12237 X_n = H(s', Y_n).True
+12237 X_n = Y_n.True
+12237 Y_n = sigma(X_{n-1}).True
+12237 Y_n = step(s', 0, s', sigma(X_{n-1})).True
+12237 arg of o_N(x') = sigma(X_{n-1}).True
+12237 low part of Y_n is 0.True
+12237 pairs (M, n)
+8158 s' independent of n.True
+4079 v_T(r) = v_M(r).True

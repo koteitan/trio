@@ -6,7 +6,7 @@ structure a proof would use.  For every C2 matrix and n = 2 .. nmax:
 Usage: nice -n 15 python3 probe_c2v.py nmax file.json [file.json ...]"""
 import sys, os, json, collections
 R = '/home/koteitan/proofs/trio'
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import probe_c2res as PR
 from probe_c2res import A, trio, Y, Z, ONE, lt, le, lhd, lhdE, summ, mstr
 W2 = (Z, (Z, Z, ONE), Z)

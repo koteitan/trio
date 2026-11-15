@@ -10,15 +10,15 @@ C2 の場合: すべての `M[n]` で `r` の枠が種の性質を満たす（`S
 
 C2 の場合: `P_0(x) = q ≠ r`、`q` は `r` の最後の数える子でない、`upg M (x − 1) = some k`。`n ≥ 2` と、`Good3` を満たす `M[n]` の付値 `σ` について、`M[n]` での種の列 `r` の各枠は、`QPF`（`PH3cG`・`FC3` のための種の性質）と `QVF`（`VSmallF`・`FrameClosed` のための種の性質）を満たす。
 
-`hC2r_QPF_of` と `hC2r_QVF_of` は、2 つの欄 `C2r` を、`C2Kids6`（`../../c2-kids`）、`C2LastShape`（`T2BelowAtV3U2` と `../../c2-root-rel/c2-last-v` から出る）、残り `C2QFrame` から証明する。`hVF21_of` は、これらとほかの 2 つの欄から `translation_order_res30` の仮定 `hVF21` を組み立てる。
+`hC2r_QPF_of_q` と `hC2r_QVF_of_q` は、2 つの欄 `C2r` を、`C2Kids6`（`../../c2-kids`）、`T2BelowAtV3U2`（`../../t2-below`）、残り `C2QFrame`（下の子）から証明する。`hVF21_of_q` は、これらとほかの 2 つの欄から `translation_order_res30` の仮定 `hVF21` を組み立てる。`hC2r_QPF_of_below`・`hC2r_QVF_of_below`・`hVF21_of_below` は `T2BelowAtV3U2` と `C2QFrame` だけを使う。`hK6_of_below` が `C2Kids6` を `T2BelowAtV3U2` から証明するからである。
 
-Lean: `SeedFr` (`V3PSeedAllG.lean`), `QPF` (`V3SeedPFAll.lean`), `QVF` (`V3SeedVFAll.lean`); fields `SeedPFResV3R19.C2r`, `SeedVFResV3R21.C2r`; `C2QFrame`, `snoc_split`, `m_frames`, `seedFr_QPF_C2`, `seedFr_QVF_C2`, `hC2r_QPF_of`, `hC2r_QVF_of`, `hVF21_of` (`V3AC2Root.lean`, 名前空間 `Ytosk.AC2`)
+Lean: `SeedFr` (`V3PSeedAllG.lean`), `QPF` (`V3SeedPFAll.lean`), `QVF` (`V3SeedVFAll.lean`); fields `SeedPFResV3R19.C2r`, `SeedVFResV3R21.C2r`; `C2QFrame`, `snoc_split`, `m_frames`, `seedFr_QPF_C2`, `seedFr_QVF_C2`, `hC2r_QPF_of`, `hC2r_QVF_of`, `hVF21_of`, `hSh_holds`, `hC2r_QPF_of_q`, `hC2r_QVF_of_q`, `hVF21_of_q` (`V3AC2Root.lean`, 名前空間 `Ytosk.AC2`); `hC2r_QPF_of_below`, `hC2r_QVF_of_below`, `hVF21_of_below` (`V3AC2Kids.lean`)
 
 ## ツリー
 
 - 🚨 [c2-q-frame](c2-q-frame/README-ja.md) — C2 の場合: `M[n]` での `r` における `q` の枠（`C2QFrame`）
 
-依存（子ではない）: [c2-kids](../../c2-kids/README-ja.md), [t2-below](../../t2-below/README-ja.md), [c2-last-v](../../c2-root-rel/c2-last-v/README-ja.md)
+依存（子ではない）: [c2-kids](../../c2-kids/README-ja.md), [t2-below](../../t2-below/README-ja.md)
 
 ## ポイント
 
@@ -26,7 +26,7 @@ Lean: `SeedFr` (`V3PSeedAllG.lean`), `QPF` (`V3SeedPFAll.lean`), `QVF` (`V3SeedV
 - 欄と、それを使う場所。`QPF = QPHs ∧ QF3s` は `seed_frames_PFV3`（`V3SeedPFAll.lean`）が `M[n]` の `PH3cG`・`FC3` のために読む（入力 `hSF`・`hSP`）。`QVF = QVSF ∧ QFCo` は `seed_frames_VFV3`（`V3SeedVFAll.lean`）が `M[n]` の `VSmallF`・`FrameClosed` のために読む（入力 `hN`）。`QPHs`・`QF3s`・`QFC` は枠が書き換えるとき（状態 `< y` かつ `Ω_V < ψ_s(y)`）だけ何かを求める。`QVSF` はすべての枠で求める。
 - 証明済み（`seedFr_QPF_C2`・`seedFr_QVF_C2`、緑、公理は `propext`・`Classical.choice`・`Quot.sound`）:
   - `c0` より前の枠: 値は `M` のものと同じ（`T2C2Kids`）なので、性質は `M` の不変条件（`ph`・`fc3`・`vs`・`fc`・`fo`）そのもの。
-  - `c0` の枠: 前の状態は `M` のもので、子は `◁` で下がるか変わらない（`C2LastShape`）。`QPHs`・`QF3s`・`QFCo` は `qT2P_low`・`qT2F_low`・`qFCo_low` で下がった子へ移る。`QVSF` は、`c0` の添字が変わるとき（そのとき `c0` は引数なし）`vs_changed_bound` で出る。
+  - `c0` の枠: 前の状態は `M` のもので、子は `◁` で下がるか変わらない（`C2LastShape`。`c2LastShape_holds` で `T2BelowAtV3U2` から証明済み。`../../c2-root-rel` を参照）。`QPHs`・`QF3s`・`QFCo` は `qT2P_low`・`qT2F_low`・`qFCo_low` で下がった子へ移る。`QVSF` は、`c0` の添字が変わるとき（そのとき `c0` は引数なし）`vs_changed_bound` で出る。
   - `q` の枠: `QF3s` は空虚（状態のリストが空でない）。子が標準形であることは `Good3` から。`QPHs`・`QVSF`・`QFC` が残り `C2QFrame` である。
 - 欄ごと・枠ごとの測定（`probe_c2r.py`、ログ `probe_c2r_86sets.log`。86 集合の C2 の行列 2,462 個、`n = 2, 3, 4`、7,386 組）で失敗 0:
   - `c0` より前: 6 枠（`Lc0 ≠ []` の行列は 2 個だけ）。
