@@ -4,7 +4,7 @@
 
 case qn: the components of `s′ = v_N(q)` at the levels of `r` (`T2VRAQNDom`)
 
-Status: 🚨 open
+Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 ## Lemma
 
@@ -12,13 +12,20 @@ Case qn (`CL M r = Lc ++ [q]`, `q ≠ r`). Let `V = v(r)`, `B = t2B V ρ Lc`, `s
 
 `g ≤ Ω_{s′}`, or `g ≤ B`, or `g ≤ d` for a component `d` of `V` at `u`.
 
-Lean: `T2VRAQNDom` (`V3T2VRASeed.lean`), `LevAt` (`V3T2VRA.lean`)
+- For `Lc = []` it is proved with no open lemma: `t2VRAQNDom_nil` (`V3AQNPath.lean`).
+- For `Lc ≠ []` it is proved from the child below: `t2VRAQNDom_of_corner2`, and in the form of the hypothesis `hQNd` of the top theorem `hQNd_of_corner2` (`V3AQNCorner.lean`).
+
+Lean: `T2VRAQNDom` (`V3T2VRASeed.lean`), `LevAt` (`V3T2VRA.lean`); `qn_levels_lt`, `t2VRAQNDom_nil`, `t2VRAQNDom_of_corner`, `hQNd_of_corner` (`V3AQNPath.lean`); `qn_no_corner_V`, `qn_corner_levels`, `t2VRAQNDom_of_corner2`, `hQNd_of_corner2` (`V3AQNCorner.lean`)
 
 ## Tree
 
-No children. This lemma is a leaf.
+- 🚨 [qn-corner-v](qn-corner-v/README.md) — the path levels of `r`, `Lc ≠ []`: the components of `s′` of the form `B + g′` (`QNCornerV2`)
 
 ## Points
 
-- Measured with 0 failures on the 86 sets. Not proved.
-- It is the part of the seed frame of qn needed for `VSmallRAll`. With `../../t2-seed-frames/qn-dom-f` it gives `T2SeedQNDom`.
+- Fields of the statement and their users. One field. Users: `t2VRASeed_of` (`V3T2VRASeed.lean`), for `VSmallRAll` of `N = M[n]` at the frame `(r, Lc, q)` (through `vra_lift`); and `t2SeedQNDom_ofF` (`V3QNDomF.lean`), which takes the level `u = V` for the second field of `T2SeedQNDom`. In `N` the frame `(r, Lc, q)` rewrites, so the whole statement is needed.
+- Method (the details are in `../../t2-seed-frames/qn-dom-f`, which shares the Lean files): `v_M(q) = V + ω^(S+1)`, `o_M(r) = ψ_V(B + Ω_{v(q)})`; every level `u` of `r` is `v(k)` for a column `k` above `r` with `o(k) = ψ_u(B + Ω_{v(q)})`, because `r` and the columns above it are last counted children and a rewriting frame passes a high argument on unchanged; the standard form of `o(k)` bounds every component of `v_M(q)` at `u` by `B + Ω_{v(q)}` (`qn_levels_lt`). A component of `s′ = V + ω^S` is a component of `V`, or a component of `ω^S`, which is a component of `v_M(q)` up to `+1`. Below `B + Ω_{v(q)}` it is `≤ B`, or `≤ Ω_{v(q)}` and then `≤ Ω_{s′}` (a size argument: no subscript of a component of `ω^S` lies in `[s′, v(q))`), or of the form `B + g′` with `B ≠ 0`.
+- With `Lc = []`, `B = 0`, and nothing remains.
+- With `Lc ≠ []` only the components `B + g′` (`g′ ≠ 0`, `g′ < Ω_{v(q)}`) remain. At the level `V` there is none (`qn_no_corner_V`, by `VSmallF` of `M`). Where one exists, every summand of `B` has its level above `v(q)` (`qn_corner_levels`).
+- Measured: see the child.
+- With `../../t2-seed-frames/qn-dom-f` it gives `T2SeedQNDom`.

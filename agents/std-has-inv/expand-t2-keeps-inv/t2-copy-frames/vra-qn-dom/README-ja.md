@@ -4,7 +4,7 @@
 
 qn の場合: `r` の段での `s′ = v_N(q)` の成分（`T2VRAQNDom`）
 
-状態: 🚨 未証明
+状態: 🟡 帰着済み（まだ未証明の補題から Lean で証明済み）
 
 ## 補題
 
@@ -12,13 +12,20 @@ qn の場合（`CL M r = Lc ++ [q]`、`q ≠ r`）。`V = v(r)`、`B = t2B V ρ 
 
 `g ≤ Ω_{s′}`、または `g ≤ B`、または `V` の段 `u` の成分 `d` で `g ≤ d`。
 
-Lean: `T2VRAQNDom` (`V3T2VRASeed.lean`), `LevAt` (`V3T2VRA.lean`)
+- `Lc = []` のときは、未証明の補題を使わずに証明されている: `t2VRAQNDom_nil`（`V3AQNPath.lean`）。
+- `Lc ≠ []` のときは、下の子から証明されている: `t2VRAQNDom_of_corner2`、最上位の定理の仮定 `hQNd` の形では `hQNd_of_corner2`（`V3AQNCorner.lean`）。
+
+Lean: `T2VRAQNDom` (`V3T2VRASeed.lean`), `LevAt` (`V3T2VRA.lean`); `qn_levels_lt`, `t2VRAQNDom_nil`, `t2VRAQNDom_of_corner`, `hQNd_of_corner` (`V3AQNPath.lean`); `qn_no_corner_V`, `qn_corner_levels`, `t2VRAQNDom_of_corner2`, `hQNd_of_corner2` (`V3AQNCorner.lean`)
 
 ## ツリー
 
-子はない。この補題は葉である。
+- 🚨 [qn-corner-v](qn-corner-v/README-ja.md) — `r` の道の段、`Lc ≠ []`: `s′` の成分のうち `B + g′` の形のもの（`QNCornerV2`）
 
 ## ポイント
 
-- 86 集合で失敗 0 と測定されている。未証明。
-- qn の種の枠のうち、`VSmallRAll` に要る部分である。`../../t2-seed-frames/qn-dom-f` と合わせると `T2SeedQNDom` が出る。
+- 主張の欄と使う場所。欄は 1 つ。使う場所: `t2VRASeed_of`（`V3T2VRASeed.lean`）が、`N = M[n]` の枠 `(r, Lc, q)` の `VSmallRAll` に使う（`vra_lift` を通して）。`t2SeedQNDom_ofF`（`V3QNDomF.lean`）が、段 `u = V` を `T2SeedQNDom` の第 2 欄に使う。`N` では枠 `(r, Lc, q)` が書き換えるので、主張の全体が要る。
+- 方法（詳しくは、Lean のファイルを共有する `../../t2-seed-frames/qn-dom-f`）: `v_M(q) = V + ω^(S+1)`、`o_M(r) = ψ_V(B + Ω_{v(q)})`。`r` のどの段 `u` も、`r` より上の列 `k` の `v(k)` で、`o(k) = ψ_u(B + Ω_{v(q)})`。`r` とその上の列は最後の数える子で、書き換える枠は高い引数をそのまま渡すからである。`o(k)` の標準形から、段 `u` での `v_M(q)` の成分はすべて `B + Ω_{v(q)}` より小さい（`qn_levels_lt`）。`s′ = V + ω^S` の成分は、`V` の成分か、`ω^S` の成分で、後者は `+1` の違いを除いて `v_M(q)` の成分である。`B + Ω_{v(q)}` より小さければ、`≤ B` か、`≤ Ω_{v(q)}` でそのとき `≤ Ω_{s′}`（大きさの比較: `ω^S` の成分の添字は `[s′, v(q))` に入らない）か、`B ≠ 0` で `B + g′` の形。
+- `Lc = []` なら `B = 0` で、残りはない。
+- `Lc ≠ []` なら `B + g′`（`g′ ≠ 0`、`g′ < Ω_{v(q)}`）の形の成分だけが残る。段 `V` にはない（`qn_no_corner_V`、`M` の `VSmallF` から）。あるところでは、`B` の加数の段はすべて `v(q)` より上（`qn_corner_levels`）。
+- 測定: 子を見よ。
+- `../../t2-seed-frames/qn-dom-f` と合わせると `T2SeedQNDom` が出る。
