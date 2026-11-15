@@ -35,7 +35,8 @@ theorem lb_engine_gen (hC : Cons M ρ) (hG : Good3 M ρ) (hx : x + 1 = M.length)
     (hVS : ∀ i, i < X → ¬ Bv i → DepX M x false i → VShape M x i)
     (hSo : ∀ c, c ≤ x → DepX M x true c → Single (σ.o c))
     (hSv : ∀ i, i < x → DepX M x false i → isOT (σ.v i) = true)
-    (hScO : ∀ i c, i < X → ¬ Bo i → c ∈ children M i → DepX M x true c → c < X ∨ Bo c)
+    (hScO : ∀ i c, i < X → ¬ Bo i → c ∈ children M i → col M c ≠ bump M i →
+      ¬ (isUpg M c = true ∧ topped M c = true) → DepX M x true c → c < X ∨ Bo c)
     (hScU : ∀ i, i < X → ¬ Bv i → DepX M x false (i + 1) → i + 1 < X ∨ Bv (i + 1))
     (hScB : ∀ i j k, i < X → ¬ Bv i → j ∈ children M i → col M j = bump M i → k ∈ children M j →
       DepX M x true k → k < X ∨ Bo k)
@@ -76,7 +77,7 @@ theorem lb_engine_gen (hC : Cons M ρ) (hG : Good3 M ρ) (hx : x + 1 = M.length)
         have hic := (mem_children hc).1
         have hcx : c ≤ x := by omega
         obtain ⟨hro, hzero⟩ : EngLBG η ρ σ Bo true c :=
-          ih true c (by have := hrc c hc hcb hcu; omega) hcd (hScO i c hiX hB hc hcd)
+          ih true c (by have := hrc c hc hcb hcu; omega) hcd (hScO i c hiX hB hc hcb hcu hcd)
         have hcS := hSo c hcx hcd
         have hle : σ.o c ≤ ρ.o c := hro.le
         have hsplit := cvals_split hch hcb hcu hR (single_ne_z (single_o hC hG hcM))
