@@ -1,0 +1,37 @@
+{"set": "graftD.pkl", "n": 37749, "qr": 3576, "bad": {}}
+{"set": "graftF.pkl", "n": 48754, "qr": 10769, "bad": {}}
+{"set": "graftG.pkl", "n": 56699, "qr": 21565, "bad": {}}
+{"set": "graftE.pkl", "n": 54990, "qr": 29326, "bad": {}}
+{"set": "d3s.pkl", "n": 15000, "qr": 32294, "bad": {}}
+{"set": "deep2.pkl", "n": 128150, "qr": 58022, "bad": {}}
+{"set": "deep3.pkl", "n": 123493, "qr": 82041, "bad": {}}
+=== totals over 7 sets, 464835 matrices (CAP=0)
+loc.FStep.cases 2614030
+loc.FStep.eta_zero 2614030
+loc.FStep.witness_found 2614030
+loc.TailFields.base_eta.checked 2613928
+loc.TailFields.eta_pool_truncations 27
+loc.TailFields.tail_DQ.witness_found 1244646
+loc.a strict o.cases 2778112
+loc.b strict v.cases 268090
+loc.bump.DQ.cases 221534
+loc.bump.DQ.eta_zero 221534
+loc.bump.DQ.witness_found 221534
+loc.bump.single.cases 221534
+loc.eta_pool_truncations 39
+loc.upgrade.antecedent.cases 197693
+loc.upgrade.eta.cases 1349532
+loc.upgrade.single.cases 46556
+qr.sources 82041
+qr.sources L=1 57086
+qr.sources L>=2 24955
+ua.cases L=1,k<r 30259
+ua.cases L>=2,k<r 1376
+ua.strong L=1,k<r 24868
+ua.strong L>=2,k<r 970
+ua.weak L=1,k<r 5391
+ua.weak L>=2,k<r 406
+ua.weak UAwRA L=1,k<r.cases 5391
+ua.weak UAwRA L>=2,k<r.cases 406
+vsf.cases 221534
+=== smallest examples of failures / unresolved
