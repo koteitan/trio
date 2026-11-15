@@ -22,6 +22,8 @@ Entry points (the types of the hypotheses of `translation_order_res30`):
 - `hC2r_QPF_of_qCut`, `hC2r_QVF_of_qCut`, `hVF21_of_qCut` (`C2Kids6`, `T2BelowAtV3U2`, `hC2R4`, `C2QCut`);
 - `hC2r_QPF_of_below_cut`, `hC2r_QVF_of_below_cut` (`T2BelowAtV3U2`, `hC2R4`, `C2QCut`);
 - `hVF21_of_below_cut` (the two other fields, `T2BelowAtV3U2`, `C2LastRwHi`, `C2QCut`).
+`V3AC2QCutL.lean`: with a condition on the replaced subscript the cut gives the root relation `hC2R4` as well, and
+`C2LastRwHi` is not needed (`C2QCutL`, `hVF21_of_below_cutL`).
 -/
 import Ytosk.V3AC2QX
 

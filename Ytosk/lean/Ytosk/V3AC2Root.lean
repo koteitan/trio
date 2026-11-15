@@ -22,7 +22,9 @@ is `≤ Ω_{s′}`, `≤ X′`, or `≤` a component of `v(r)`) is false on graf
 has 34 columns; `agents/std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame`).  The frame of `q`
 is proved from the residual `C2QCut` in `V3AC2QCut.lean` (through `C2QFrameX`, `V3AC2QX.lean`): use the entry points
 `hC2r_QPF_of_qCut`, `hC2r_QVF_of_qCut`, `hVF21_of_qCut`, `hVF21_of_below_cut` there.  The entry points with `M` and
-`D` in the name below are kept, but their hypothesis is false.
+`D` in the name below are kept, but their hypothesis is false.  `V3AC2QCutL.lean` proves both targets (`hC2R4` and
+the fields `C2r`) from one residual, `C2QCutL`: `hC2R4_of_cutL`, `hC2r_QPF_of_below_cutL`, `hC2r_QVF_of_below_cutL`,
+`hVF21_of_below_cutL`; then `C2LastRwHi` is not needed.
 
 Entry points (all with exactly the types of the hypotheses of the top theorem):
 - `hC2R4_of_rwHi` (`C2Kids6`, `T2BelowAtV3U2`, `C2LastRwHi`); `hC2R4_of_rw` (the same with `C2LastRw`);
