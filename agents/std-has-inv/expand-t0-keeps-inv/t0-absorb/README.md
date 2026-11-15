@@ -25,7 +25,7 @@ Lean: `T0AbsWU` (`V3T0AbsUpg.lean`), `AbsWNxU`, `NotBumpKidXU`, `UpgAbsShape`, `
 - 🚨 [abs-weak](abs-weak/README.md) — at a column where the drop-side absorption fails: `AbsAt` in `M[n]` or one of the two shapes (`T0AbsWeakRes`, `T0AbsWeakRes4`)
 - ✅ [not-bump-kid](not-bump-kid/README.md) — the parent of a bad column is not a bump child (`NotBumpKidXU`, `notBumpKidXU_struct`)
 
-Depends on (not a child): [t0-seeds](../t0-seeds/README.md) (`hSeeds`, an input of the rank-bounded engine), [drop-keeps-inv](../../drop-keeps-inv/README.md) (`HDropInputsV3`: the field `ab`, only in the forms with `T0AbsWeakRes2` or `T0AbsWeakRes3`)
+Depends on (not a child): [t0-seeds](../t0-seeds/README.md) (`hSeeds`, an input of the rank-bounded engine), [drop-keeps-inv](../../drop-keeps-inv/README.md) (`HDropInputsV3`: the field `ab`, only in the forms with `T0AbsWeakRes2`, `T0AbsWeakRes3` or `T0AbsWeakRes4`)
 
 ## Points
 

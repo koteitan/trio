@@ -4,7 +4,7 @@
 
 S3 when the drop at `r` is weak, or the drop-side absorption fails at `p` (`T0SeedS3R`)
 
-Status: 🚨 open
+Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 ## Lemma
 
@@ -17,16 +17,17 @@ Then `v_N(p) ◁ v_M(p)`.
 
 Outside these two cases S3 is proved (`t0SeedS3_of_R`).
 
-It is enough to prove two narrower statements (`hSeeds_of_comp`, `hT0_of_comp`):
+It is enough to prove two narrower statements, the children (`t0SeedS3_of_comp` gives S3 at a step from them; `hSeeds_of_comp`, `hT0_of_comp`):
 
 - `T0S3CompW` (first case): every component of `v_τ(r)` at a level `u ≤ v_τ(r)` is `0` or at most a component of `v_M(r)`,
 - `T0SeedAbsPW` (second case): where the drop-side absorption fails at `p`, still `AbsAt M N p`.
 
-Lean: `T0SeedS3R`, `t0SeedS3_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`); `T0SeedS3R2`, `t0SeedS3R_of_R2`, `hSeeds_of_R2` (`V3AT0SeedR2.lean`); finer residuals `T0S3Sum` (`V3AT0S23.lean`), `T0SeedAbsPW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`; `T0S3CompW`, `t0S3Sum_of_comp`, `hT0_of_comp` (`V3AT0S3Comp.lean`)
+Lean: `T0SeedS3R`, `t0SeedS3_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`); `T0SeedS3R2`, `t0SeedS3R_of_R2`, `hSeeds_of_R2` (`V3AT0SeedR2.lean`); finer residuals `T0S3Sum` (`V3AT0S23.lean`), `T0SeedAbsPW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`; `T0S3CompW`, `t0S3Sum_of_comp`, `hT0_of_comp` (`V3AT0S3Comp.lean`), `t0SeedS3_of_comp` (`V3AT0SeedComp.lean`)
 
 ## Tree
 
-No children. This lemma is a leaf.
+- 🚨 [s3-comp](s3-comp/README.md) — at a weak drop at `r`, the components of `v_τ(r)` are `0` or at most components of `v_M(r)` (`T0S3CompW`)
+- 🚨 [s3-seed-abs](s3-seed-abs/README.md) — where the drop-side absorption fails at `p` (with `g` its bump child), still `AbsAt M M[n] p` (`T0SeedAbsPW`)
 
 ## Points
 

@@ -4,7 +4,7 @@
 
 `r` の子が `M.take x` で弱く変わるとき、または `g` で落とす側の吸収が破れるときの S2（`T0SeedS2R`）
 
-状態: 🚨 未証明
+状態: 🟡 帰着済み（まだ未証明の補題から Lean で証明済み）
 
 ## 補題
 
@@ -17,16 +17,19 @@
 
 この 2 つの場合の外では S2 は証明済み（`t0SeedS2_of_R`、落とす補題の入力 `ws` から）。
 
-より狭い 2 つの主張を証明すれば足りる（`hSeeds_of_comp`）:
+より狭い 2 つの主張、つまり子を証明すれば足りる（`t0SeedS2_of_comp` がそれらと `HDropInputsV3` から歩での S2 を出す。`hSeeds_of_comp`）:
 
 - `T0S2CompW`（1 つ目の場合）: 弱く変わる子 `k` で、`v_τ(k)` の成分（段 `u ≤ v_τ(k)`）は `0` か `v_M(k)` の成分以下
 - `T0SeedAbsGW`（2 つ目の場合）: `g` で落とす側の吸収が破れる所でも `AbsAt M N g`
 
-Lean: `T0SeedS2R`, `t0SeedS2_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`)。`T0SeedS2R2`, `t0SeedS2R_of_R2`, `hSeeds_of_R2` (`V3AT0SeedR2.lean`)。細かい残り `T0S2SumW` (`V3AT0S2W.lean`), `T0SeedAbsGW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`。`T0S2CompW`, `t0S2SumW_of_comp`, `lhd_sum_omega_weak`, `comps_omega_le`, `hSeeds_of_comp` (`V3AT0S2Comp.lean`)
+Lean: `T0SeedS2R`, `t0SeedS2_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`)。`T0SeedS2R2`, `t0SeedS2R_of_R2`, `hSeeds_of_R2` (`V3AT0SeedR2.lean`)。細かい残り `T0S2SumW` (`V3AT0S2W.lean`), `T0SeedAbsGW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`。`T0S2CompW`, `t0S2SumW_of_comp`, `lhd_sum_omega_weak`, `comps_omega_le`, `hSeeds_of_comp` (`V3AT0S2Comp.lean`), `t0SeedS2_of_comp` (`V3AT0SeedComp.lean`)
 
 ## ツリー
 
-子はない。この補題は葉である。
+- 🚨 [s2-comp](s2-comp/README-ja.md) — `r` の弱く変わる子 `k` で、`v_τ(k)` の成分は `0` か `v_M(k)` の成分以下（`T0S2CompW`）
+- 🚨 [s2-seed-abs](s2-seed-abs/README-ja.md) — `g`（`r` がその bump の子）で落とす側の吸収が破れる所でも `AbsAt M M[n] g`（`T0SeedAbsGW`）
+
+依存（子ではない）: [drop-keeps-inv](../../../drop-keeps-inv/README-ja.md)（`HDropInputsV3`: 欄 `ws`。`t0SeedS2_of_comp` で）
 
 ## ポイント
 

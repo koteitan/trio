@@ -4,7 +4,7 @@
 
 S2 when a child of `r` changes weakly in `M.take x`, or the drop-side absorption fails at `g` (`T0SeedS2R`)
 
-Status: 🚨 open
+Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 ## Lemma
 
@@ -17,16 +17,19 @@ Then `v_N(g) ◁ v_M(g)`.
 
 Outside these two cases S2 is proved (`t0SeedS2_of_R`, from the drop input `ws`).
 
-It is enough to prove two narrower statements (`hSeeds_of_comp`):
+It is enough to prove two narrower statements, the children (`t0SeedS2_of_comp` gives S2 at a step from them and `HDropInputsV3`; `hSeeds_of_comp`):
 
 - `T0S2CompW` (first case): at the weakly changed child `k`, every component of `v_τ(k)` at a level `u ≤ v_τ(k)` is `0` or at most a component of `v_M(k)`,
 - `T0SeedAbsGW` (second case): where the drop-side absorption fails at `g`, still `AbsAt M N g`.
 
-Lean: `T0SeedS2R`, `t0SeedS2_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`); `T0SeedS2R2`, `t0SeedS2R_of_R2`, `hSeeds_of_R2` (`V3AT0SeedR2.lean`); finer residuals `T0S2SumW` (`V3AT0S2W.lean`), `T0SeedAbsGW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`; `T0S2CompW`, `t0S2SumW_of_comp`, `lhd_sum_omega_weak`, `comps_omega_le`, `hSeeds_of_comp` (`V3AT0S2Comp.lean`)
+Lean: `T0SeedS2R`, `t0SeedS2_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`); `T0SeedS2R2`, `t0SeedS2R_of_R2`, `hSeeds_of_R2` (`V3AT0SeedR2.lean`); finer residuals `T0S2SumW` (`V3AT0S2W.lean`), `T0SeedAbsGW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`; `T0S2CompW`, `t0S2SumW_of_comp`, `lhd_sum_omega_weak`, `comps_omega_le`, `hSeeds_of_comp` (`V3AT0S2Comp.lean`), `t0SeedS2_of_comp` (`V3AT0SeedComp.lean`)
 
 ## Tree
 
-No children. This lemma is a leaf.
+- 🚨 [s2-comp](s2-comp/README.md) — the components of `v_τ(k)` at a weakly changed child `k` of `r` are `0` or at most components of `v_M(k)` (`T0S2CompW`)
+- 🚨 [s2-seed-abs](s2-seed-abs/README.md) — where the drop-side absorption fails at `g` (with `r` its bump child), still `AbsAt M M[n] g` (`T0SeedAbsGW`)
+
+Depends on (not a child): [drop-keeps-inv](../../../drop-keeps-inv/README.md) (`HDropInputsV3`: the field `ws`, in `t0SeedS2_of_comp`)
 
 ## Points
 

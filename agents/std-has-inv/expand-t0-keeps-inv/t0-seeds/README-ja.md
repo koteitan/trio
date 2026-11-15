@@ -21,8 +21,8 @@ Lean: `T0SeedsN` (`V3T0Bad.lean`), `RClaimU` (`V3RelRU.lean`), `T0SeedS2`, `T0Se
 ## ツリー
 
 - ✅ [s1-node](s1-node/README-ja.md) — S1: `r` が `g` の数える子のとき、`o(g)` は節として `RClaimU` つきで下がる（`t0_S1_step`）
-- 🚨 [s2-weak](s2-weak/README-ja.md) — `r` の子が `M.take x` で弱く変わるとき、または `g` で落とす側の吸収が破れるときの S2（`T0SeedS2R`）
-- 🚨 [s3-weak](s3-weak/README-ja.md) — `r` での落としが弱いとき、または `p` で落とす側の吸収が破れるときの S3（`T0SeedS3R`）
+- 🟡 [s2-weak](s2-weak/README-ja.md) — `r` の子が `M.take x` で弱く変わるとき、または `g` で落とす側の吸収が破れるときの S2（`T0SeedS2R`）
+- 🟡 [s3-weak](s3-weak/README-ja.md) — `r` での落としが弱いとき、または `p` で落とす側の吸収が破れるときの S3（`T0SeedS3R`）
 
 依存（子ではない）: [drop-keeps-inv](../../drop-keeps-inv/README-ja.md)（`HDropInputsV3`: `hSeeds_of_R` では欄 `ws`、`hSeeds_of_R2` では欄 `ab` も）
 

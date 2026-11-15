@@ -21,8 +21,8 @@ Lean: `T0SeedsN` (`V3T0Bad.lean`), `RClaimU` (`V3RelRU.lean`), `T0SeedS2`, `T0Se
 ## Tree
 
 - ✅ [s1-node](s1-node/README.md) — S1: `o(g)` drops as a node with `RClaimU` when `r` is a counted child of `g` (`t0_S1_step`)
-- 🚨 [s2-weak](s2-weak/README.md) — S2 when a child of `r` changes weakly in `M.take x`, or the drop-side absorption fails at `g` (`T0SeedS2R`)
-- 🚨 [s3-weak](s3-weak/README.md) — S3 when the drop at `r` is weak, or the drop-side absorption fails at `p` (`T0SeedS3R`)
+- 🟡 [s2-weak](s2-weak/README.md) — S2 when a child of `r` changes weakly in `M.take x`, or the drop-side absorption fails at `g` (`T0SeedS2R`)
+- 🟡 [s3-weak](s3-weak/README.md) — S3 when the drop at `r` is weak, or the drop-side absorption fails at `p` (`T0SeedS3R`)
 
 Depends on (not a child): [drop-keeps-inv](../../drop-keeps-inv/README.md) (`HDropInputsV3`: the field `ws` in `hSeeds_of_R`, also the field `ab` in `hSeeds_of_R2`)
 

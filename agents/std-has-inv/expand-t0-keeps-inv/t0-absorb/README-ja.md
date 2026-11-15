@@ -25,7 +25,7 @@ Lean: `T0AbsWU` (`V3T0AbsUpg.lean`), `AbsWNxU`, `NotBumpKidXU`, `UpgAbsShape`, `
 - 🚨 [abs-weak](abs-weak/README-ja.md) — 落とす側の吸収が破れる列で: `M[n]` での `AbsAt` か 2 つの形のどちらか（`T0AbsWeakRes`、`T0AbsWeakRes4`）
 - ✅ [not-bump-kid](not-bump-kid/README-ja.md) — 悪い列の親は bump の子でない（`NotBumpKidXU`、`notBumpKidXU_struct`）
 
-依存（子ではない）: [t0-seeds](../t0-seeds/README-ja.md)（`hSeeds`。順位の上界つきのエンジンの入力）、[drop-keeps-inv](../../drop-keeps-inv/README-ja.md)（`HDropInputsV3`: 欄 `ab`。`T0AbsWeakRes2`・`T0AbsWeakRes3` を使う形でだけ）
+依存（子ではない）: [t0-seeds](../t0-seeds/README-ja.md)（`hSeeds`。順位の上界つきのエンジンの入力）、[drop-keeps-inv](../../drop-keeps-inv/README-ja.md)（`HDropInputsV3`: 欄 `ab`。`T0AbsWeakRes2`・`T0AbsWeakRes3`・`T0AbsWeakRes4` を使う形でだけ）
 
 ## ポイント
 

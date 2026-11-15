@@ -4,7 +4,7 @@
 
 `r` での落としが弱いとき、または `p` で落とす側の吸収が破れるときの S3（`T0SeedS3R`）
 
-状態: 🚨 未証明
+状態: 🟡 帰着済み（まだ未証明の補題から Lean で証明済み）
 
 ## 補題
 
@@ -17,16 +17,17 @@
 
 この 2 つの場合の外では S3 は証明済み（`t0SeedS3_of_R`）。
 
-より狭い 2 つの主張を証明すれば足りる（`hSeeds_of_comp`・`hT0_of_comp`）:
+より狭い 2 つの主張、つまり子を証明すれば足りる（`t0SeedS3_of_comp` がそれらから歩での S3 を出す。`hSeeds_of_comp`・`hT0_of_comp`）:
 
 - `T0S3CompW`（1 つ目の場合）: `v_τ(r)` の成分（段 `u ≤ v_τ(r)`）は `0` か `v_M(r)` の成分以下
 - `T0SeedAbsPW`（2 つ目の場合）: `p` で落とす側の吸収が破れる所でも `AbsAt M N p`
 
-Lean: `T0SeedS3R`, `t0SeedS3_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`)。`T0SeedS3R2`, `t0SeedS3R_of_R2`, `hSeeds_of_R2` (`V3AT0SeedR2.lean`)。細かい残り `T0S3Sum` (`V3AT0S23.lean`), `T0SeedAbsPW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`。`T0S3CompW`, `t0S3Sum_of_comp`, `hT0_of_comp` (`V3AT0S3Comp.lean`)
+Lean: `T0SeedS3R`, `t0SeedS3_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`)。`T0SeedS3R2`, `t0SeedS3R_of_R2`, `hSeeds_of_R2` (`V3AT0SeedR2.lean`)。細かい残り `T0S3Sum` (`V3AT0S23.lean`), `T0SeedAbsPW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`。`T0S3CompW`, `t0S3Sum_of_comp`, `hT0_of_comp` (`V3AT0S3Comp.lean`), `t0SeedS3_of_comp` (`V3AT0SeedComp.lean`)
 
 ## ツリー
 
-子はない。この補題は葉である。
+- 🚨 [s3-comp](s3-comp/README-ja.md) — `r` での落としが弱いとき、`v_τ(r)` の成分は `0` か `v_M(r)` の成分以下（`T0S3CompW`）
+- 🚨 [s3-seed-abs](s3-seed-abs/README-ja.md) — `p`（`g` がその bump の子）で落とす側の吸収が破れる所でも `AbsAt M M[n] p`（`T0SeedAbsPW`）
 
 ## ポイント
 
