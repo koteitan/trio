@@ -486,7 +486,174 @@ theorem t0_base_P {k : Nat} (hnk : n = k + 2)
 
 end
 
+/-! ## 2 つの基を仮定から外す -/
+
+open Ytosk.WfCofH2 Ytosk.WfCofH3 Ytosk.WfCofC1 Ytosk.V3Main Ytosk.WfExQ1 Ytosk.WfExQ2 in
+/-- **The facts on the valuation of `N = gexp A r L 0 0 (k + 2)`** (`t = 0`), from `t0_vals`. -/
+theorem t0_ctx (hG : HGood3) {A : Mat} (hAs : Std A) (hS : A ≠ SRO) {r L : Nat}
+    (hlen : r + L + 1 = A.length) (hL : 0 < L) (hp : par A 0 (r + L) = some r)
+    (he1 : entry A 1 (r + L) = 0) {ρ : Valn} {rkA : Bool → Nat → Nat} (hC : Cons A ρ) (hRA : Rk A rkA)
+    {k : Nat} {σ : Valn} {rk : Bool → Nat → Nat}
+    (hCN : Cons (TRIO.gexp A r L 0 0 (k + 2)) σ) (hRN : Rk (TRIO.gexp A r L 0 0 (k + 2)) rk) :
+    Good3 A ρ ∧ Good3 (TRIO.gexp A r L 0 0 (k + 2)) σ ∧
+    (∀ i, i < r → (¬ DepX A (r + L) true i → σ.o i = ρ.o i) ∧
+      (¬ DepX A (r + L) false i → σ.v i = ρ.v i)) ∧
+    (∀ k' q, k' + 1 < k + 2 → 0 < q → q < L → σ.o (r + (k' * L + q)) = ρ.o (r + q)) ∧
+    (∀ k', k' + 1 < k + 2 → σ.o (r + k' * L) = omid A r L ρ) := by
+  have I := sInv_std hAs hS
+  have hE : A ≠ [] := by intro h; rw [h] at hlen; simp at hlen
+  have hxe : A.length - 1 = r + L := by omega
+  have he2 : entry A 2 (r + L) = 0 := I.r12 _ he1
+  have hn : 1 ≤ k + 2 := by omega
+  have hn2 : 2 ≤ k + 2 := by omega
+  have ht : lastTy A = 0 := by
+    unfold lastTy; rw [hxe, if_neg (by omega), if_neg (by omega)]
+  have hsrow : TRIO.srow A (A.length - 1) = 0 := by rw [← WfCofH1.lastTy_eq]; exact ht
+  have he0 : entry A 0 r < entry A 0 (r + L) :=
+    anc0_interval (anc0_of_par A 0 r (r + L) hp) (r + L) (by omega) (le_refl _)
+  have hzT : ¬ (TRIO.entry A 0 (A.length - 1) = 0 ∧ TRIO.entry A 1 (A.length - 1) = 0 ∧
+      TRIO.entry A 2 (A.length - 1) = 0) := by
+    intro h
+    have h0 : entry A 0 (A.length - 1) = 0 := h.1
+    rw [hxe] at h0; omega
+  have hpar : par A (TRIO.srow A (A.length - 1)) (A.length - 1) = some r := by
+    rw [hsrow, hxe]; exact hp
+  have hexp : expand A (k + 2) = TRIO.gexp A r L 0 0 (k + 2) := by
+    rw [expand_eq_gexp_t0 A (k + 2) (by omega) hzT hpar hsrow, show A.length - 1 - r = L by omega]
+  have hGA := hG A ρ rkA hAs hS hE hC hRA
+  have hNs : Std (TRIO.gexp A r L 0 0 (k + 2)) := by rw [← hexp]; exact Std.exp _ hAs
+  have hlN : (TRIO.gexp A r L 0 0 (k + 2)).length = r + (k + 2) * L := lenN0 hlen hn
+  have hnL : 2 * L ≤ (k + 2) * L := Nat.mul_le_mul_right L hn2
+  have hNne : TRIO.gexp A r L 0 0 (k + 2) ≠ [] := by
+    intro h; rw [h] at hlN; simp at hlN; omega
+  have hGN : Good3 (TRIO.gexp A r L 0 0 (k + 2)) σ := hG _ σ rk hNs (ne_SRO_of_rk hRN) hNne hCN hRN
+  have hcnt := hcnt_t1 hlen I.r0p I.z2 I.sibDec I.z1c I.uat
+  have hRk1 : Rk (A.take (r + L)) rkA := rk_take (by omega) hRA hcnt
+  have hC1 : Cons (A.take (r + L)) (drop1 A (r + L) rkA) := cons_of_rk hRk1
+  have hoff := chg_off hlen hC hGA hC1 hRk1
+  have hvD := t0_vals hlen hL hp hn I.r0p I.z2 I.sibDec I.z1c I.uat I.uab he2 hn2 (depLike_depX A (r + L))
+    (read_not_dep hlen hL hp I.r0p I.z2 I.sibDec I.z1c I.uat I.uab) hC hGA hC1
+    (fun i hi h => (hoff i hi).2 h) hCN hRN
+  refine ⟨hGA, hGN, ?_, ?_, ?_⟩
+  · intro i hi
+    have h := hvD i (by rw [hlN]; omega)
+    exact ⟨fun hd => by rw [h.1 (fun h' => hd h'.2), tau_o_lt hi],
+      fun hd => by rw [h.2 (fun h' => hd h'.2), tau_v_lt hi]⟩
+  · intro k' q hk' hq0 hq
+    have hkL : k' * L + L ≤ (k + 2) * L := by
+      have := Nat.mul_le_mul_right L (show k' + 1 ≤ k + 2 by omega); rw [Nat.succ_mul] at this; exact this
+    rw [(hvD (r + (k' * L + q)) (by rw [hlN]; omega)).1 (fun h => by omega)]
+    exact tau_o_mid hk' hq hq0
+  · intro k' hk'
+    have : k' * L + L ≤ (k + 2) * L := by
+      have := Nat.mul_le_mul_right L (show k' + 1 ≤ k + 2 by omega); rw [Nat.succ_mul] at this; exact this
+    rw [(hvD (r + k' * L) (by rw [hlN]; omega)).1 (fun h => by omega)]
+    exact tau_o_root hk' hL
+
+open Ytosk.WfCofH2 Ytosk.WfCofH3 Ytosk.WfCofC1 Ytosk.V3Main Ytosk.WfExQ1 Ytosk.WfExQ2 in
+/-- **`HT0BaseB`** from the order residuals. -/
+theorem hT0BaseB_of (hDV : HDropV3) (hF : HFrameV3)
+    (hSeeds : T0AtV3 (fun M ρ r L => ∀ n, 2 ≤ n → ∀ σ,
+      Cons (TRIO.gexp M r L 0 0 n) σ → T0SeedsN M ρ r L n σ))
+    (hInv : ∀ M, Std M → M ≠ SRO → M ≠ [] → ∃ ρ rk, Inv3V3 M ρ rk) : HT0BaseB := by
+  have hG : HGood3 := fun M ρ rk hM hS hne hC hR => by
+    obtain ⟨σ, rkS, I⟩ := hInv M hM hS hne
+    exact good3_congr I.good (agree_of_cons I.cons hC I.rank)
+  intro A hAs hS r L hlen hL hp he1 ρ rkA hC hRA k σ rk hCN hRN g hg hjb
+  have I := sInv_std hAs hS
+  have hE : A ≠ [] := by intro h; rw [h] at hlen; simp at hlen
+  obtain ⟨hGA, hGN, hoffD, hmidO, hσmid⟩ := t0_ctx hG hAs hS hlen hL hp he1 hC hRA hCN hRN
+  have he2 : entry A 2 (r + L) = 0 := I.r12 _ he1
+  have hgr : g < r := par_lt A 0 r g hg
+  have hrg : r ∈ children A g := mem_children_iff.mpr ⟨by omega, hg⟩
+  have h2 : entry A 2 g = 1 := I.bumpE2 g r hrg hjb
+  have h1 : entry A 1 g ≠ 0 := by intro h; have := I.r12 g h; omega
+  obtain ⟨ρ0, rk0, I0⟩ := hInv A hAs hS hE
+  have C0 := ctx3 hDV hF hAs hS hE I0
+  have hag0 := agree_of_cons I0.cons hC I0.rank
+  have hsd := hSeeds A ρ0 rk0 C0 r L hlen hL hp he1 (k + 2) (by omega) σ hCN
+  have hl := (hsd g hg).2.1 hjb h1 (by omega)
+  have hUB : σ.v g < ρ.v g := by rw [← (hag0 g (by omega)).2]; exact hl.1
+  exact t0_base_B hlen hL hp (by omega) I.r0p I.z2 I.sibDec I.z1c I.uat I.uab I.r12 I.bumpE2 he1 he2
+    (by omega) hC hGA hCN hGN rfl hoffD hmidO hg hjb hUB
+
+open Ytosk.WfCofH2 Ytosk.WfCofH3 Ytosk.WfCofC1 Ytosk.V3Main Ytosk.WfExQ1 Ytosk.WfExQ2 in
+/-- **`HT0BaseP`** from the order residuals. -/
+theorem hT0BaseP_of (hDV : HDropV3) (hF : HFrameV3)
+    (hSeeds : T0AtV3 (fun M ρ r L => ∀ n, 2 ≤ n → ∀ σ,
+      Cons (TRIO.gexp M r L 0 0 n) σ → T0SeedsN M ρ r L n σ))
+    (hInv : ∀ M, Std M → M ≠ SRO → M ≠ [] → ∃ ρ rk, Inv3V3 M ρ rk) : HT0BaseP := by
+  have hG : HGood3 := fun M ρ rk hM hS hne hC hR => by
+    obtain ⟨σ, rkS, I⟩ := hInv M hM hS hne
+    exact good3_congr I.good (agree_of_cons I.cons hC I.rank)
+  intro A hAs hS r L hlen hL hp he1 ρ rkA hC hRA k σ rk hCN hRN g p hg hpg hjb
+  have I := sInv_std hAs hS
+  have hE : A ≠ [] := by intro h; rw [h] at hlen; simp at hlen
+  obtain ⟨hGA, hGN, hoffD, hmidO, hσmid⟩ := t0_ctx hG hAs hS hlen hL hp he1 hC hRA hCN hRN
+  have he2 : entry A 2 (r + L) = 0 := I.r12 _ he1
+  have hgr : g < r := par_lt A 0 r g hg
+  have hpgl : p < g := par_lt A 0 g p hpg
+  have hgp : g ∈ children A p := mem_children_iff.mpr ⟨by omega, hpg⟩
+  have h2 : entry A 2 p = 1 := I.bumpE2 p g hgp hjb
+  have h1 : entry A 1 p ≠ 0 := by intro h; have := I.r12 p h; omega
+  obtain ⟨ρ0, rk0, I0⟩ := hInv A hAs hS hE
+  have C0 := ctx3 hDV hF hAs hS hE I0
+  have hag0 := agree_of_cons I0.cons hC I0.rank
+  have hsd := hSeeds A ρ0 rk0 C0 r L hlen hL hp he1 (k + 2) (by omega) σ hCN
+  have hl := (hsd g hg).2.2 p hpg h1 (by omega) hjb
+  have hUB : σ.v p < ρ.v p := by rw [← (hag0 p (by omega)).2]; exact hl.1
+  exact t0_base_P hlen hL hp (by omega) I.r0p I.z2 I.sibDec I.z1c I.uat I.uab I.r12 I.bumpE2 he1 he2
+    (by omega) hC hGA hCN hGN rfl hoffD hσmid hg hpg hjb hUB
+
 end Ytosk.LB
 
 #print axioms Ytosk.LB.t0_base_B
 #print axioms Ytosk.LB.t0_base_P
+#print axioms Ytosk.LB.hT0BaseB_of
+#print axioms Ytosk.LB.hT0BaseP_of
+
+namespace Ytosk.V3Main.SeedPF
+open T Classical WfExQ1 WfExQ2 WfAbsW WfT2X G
+
+section
+variable (hDI : HDropInputsV3) (hF : HFrameV3)
+    (hAbsU : T0AtV3 (fun M ρ r L => T0AbsWU M r L ρ))
+    (hSeeds : T0AtV3 (fun M ρ r L => ∀ n, 2 ≤ n → ∀ σ,
+      Cons (TRIO.gexp M r L 0 0 n) σ → T0SeedsN M ρ r L n σ))
+    (hQR : HQRInputsStepV3) (hQN : HQNInputsV3)
+    (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
+    (hSib3 : HSibColV3)
+    (hVF21 : T2AtV3 (fun M ρ => SeedVFResV3R21 M ρ))
+    (hK6 : T2AtV3 (fun M ρ => C2Kids6 M ρ))
+    (hC2R4 : T2AtV3 (fun M ρ => ∀ r L q k,
+      r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
+      (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = some k → T2C2RootRel4 M ρ r L q))
+    (hFD : T2AtV3 (fun M _ => T2CopyK FDshAt M))
+    (hQNd : T2AtV3 (fun M ρ => ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r →
+      par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
+    (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
+    (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hAGP : T2AtV3 (fun M _ => T2VRAK KAG2P M))
+
+include hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hVF21 hK6 hC2R4 hFD hQNd hSC hCopy hVD hAGP
+
+/-- Surjectivity with one cofinality leaf: the `t = 0` count (`HCntAtG0`, `HCntStep0`) and the `t = 1` lower bound
+(`HEngPath`) are proved; `HCntRoot2` (`t = 2`) remains. -/
+theorem translation_surj_res39
+    (hC : WfCofC3.HCntRoot2)
+    {t : T} (hot : isOT t = true) {n : Nat} {tN : T}
+    (hvN : Val (expand SRO n) tN) (hlt : t < tN) :
+    ∃ B, Std B ∧ B ≠ SRO ∧ Val B t :=
+  translation_surj_res38 hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hVF21 hK6 hC2R4 hFD hQNd hSC hCopy hVD hAGP
+    (LB.hT0BaseB_of (hDropV3_of_inputs hDI) hF hSeeds
+      (inv3V3_res30 hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hVF21 hK6 hC2R4 hFD hQNd hSC hCopy hVD hAGP))
+    (LB.hT0BaseP_of (hDropV3_of_inputs hDI) hF hSeeds
+      (inv3V3_res30 hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hVF21 hK6 hC2R4 hFD hQNd hSC hCopy hVD hAGP))
+    hC hot hvN hlt
+
+end
+
+#print axioms translation_surj_res39
+
+end Ytosk.V3Main.SeedPF
