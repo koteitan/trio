@@ -16,8 +16,8 @@ Lean: `ExpOutV3 0` (`V3MainV3.lean`), `T0AtV3` (`V3T0CarrierV3.lean`), `t0_core`
 
 ## Tree
 
-- 🚨 [t0-absorb](t0-absorb/README.md) — the absorption input of `t = 0` (`T0AbsWU`)
-- 🚨 [t0-seeds](t0-seeds/README.md) — the values around `g = P_0(r)` drop by `◁` in `M[n]` (`T0SeedsN`)
+- 🟡 [t0-absorb](t0-absorb/README.md) — the absorption input of `t = 0` (`T0AbsWU`)
+- 🟡 [t0-seeds](t0-seeds/README.md) — the values around `g = P_0(r)` drop by `◁` in `M[n]` (`T0SeedsN`)
 
 Depends on (not a child): [frame-holds](../frame-holds/README.md), [drop-keeps-inv](../drop-keeps-inv/README.md)
 

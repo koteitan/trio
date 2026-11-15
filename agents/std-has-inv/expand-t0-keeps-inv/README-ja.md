@@ -16,8 +16,8 @@ Lean: `ExpOutV3 0` (`V3MainV3.lean`), `T0AtV3` (`V3T0CarrierV3.lean`), `t0_core`
 
 ## ツリー
 
-- 🚨 [t0-absorb](t0-absorb/README-ja.md) — `t = 0` の吸収の入力（`T0AbsWU`）
-- 🚨 [t0-seeds](t0-seeds/README-ja.md) — `g = P_0(r)` のまわりの値は `M[n]` で `◁` の意味で下がる（`T0SeedsN`）
+- 🟡 [t0-absorb](t0-absorb/README-ja.md) — `t = 0` の吸収の入力（`T0AbsWU`）
+- 🟡 [t0-seeds](t0-seeds/README-ja.md) — `g = P_0(r)` のまわりの値は `M[n]` で `◁` の意味で下がる（`T0SeedsN`）
 
 依存（子ではない）: [frame-holds](../frame-holds/README-ja.md)、[drop-keeps-inv](../drop-keeps-inv/README-ja.md)
 

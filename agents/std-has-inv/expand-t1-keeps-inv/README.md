@@ -17,7 +17,7 @@ Lean: `ExpOutV3 1`, `expOut1_of_step_inputs` (`V3QRStepV3.lean`), `qr_engineDQ2`
 ## Tree
 
 - 🚨 [t1-qr-inputs](t1-qr-inputs/README.md) — the local inputs of `t = 1`, `q = r` (`HQRInputsStepV3`)
-- 🚨 [t1-qn-inputs](t1-qn-inputs/README.md) — the local inputs of `t = 1`, `q ≠ r` (`HQNInputsV3`)
+- 🟡 [t1-qn-inputs](t1-qn-inputs/README.md) — the local inputs of `t = 1`, `q ≠ r` (`HQNInputsV3`)
 
 Depends on (not a child): [frame-holds](../frame-holds/README.md), [drop-keeps-inv](../drop-keeps-inv/README.md)
 

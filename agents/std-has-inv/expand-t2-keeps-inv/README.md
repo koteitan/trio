@@ -16,11 +16,11 @@ Lean: `ExpOutV3 2` (`V3MainV3.lean`), `T2AtV3` (`V3TranslationInputsV3.lean`), `
 
 ## Tree
 
-- 🚨 [t2-below](t2-below/README.md) — the seed columns of `M[n]` before `x` (`T2BelowAtV3U2`)
+- 🟡 [t2-below](t2-below/README.md) — the seed columns of `M[n]` before `x` (`T2BelowAtV3U2`)
 - 🟡 [t2-seed-frames](t2-seed-frames/README.md) — the frames of the seed column in every `M[n]` (`SeedVFResV3R21`)
-- 🚨 [c2-kids](c2-kids/README.md) — case C2: the values of the counted children of `r` in `M[n]` (`C2Kids6`)
-- 🚨 [c2-root-rel](c2-root-rel/README.md) — case C2: the argument of `o(r)` built from all counted children does not grow (`T2C2RootRel4`)
-- 🚨 [sibling-v-le](sibling-v-le/README.md) — for adjacent same-column siblings `u < w`, `v(w) ≤ v(u)` (`HSibColV3`)
+- ✅ [c2-kids](c2-kids/README.md) — case C2: the values of the counted children of `r` in `M[n]` (`C2Kids6`)
+- 🟡 [c2-root-rel](c2-root-rel/README.md) — case C2: the argument of `o(r)` built from all counted children does not grow (`T2C2RootRel4`)
+- 🟡 [sibling-v-le](sibling-v-le/README.md) — for adjacent same-column siblings `u < w`, `v(w) ≤ v(u)` (`HSibColV3`)
 - 🟡 [t2-copy-frames](t2-copy-frames/README.md) — the frames of the copies in `M[n]` satisfy the component conditions
 
 Depends on (not a child): [frame-holds](../frame-holds/README.md), [drop-keeps-inv](../drop-keeps-inv/README.md)
