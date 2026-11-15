@@ -6,6 +6,8 @@
 - `HFrameLeafPfx` (the shape form of the limit leaves; `frame-leaf`),
 - `HFrameUnusedS` (the five fields of the frame `q = r` and the successor part of `TP1WLeafG`; `frame-unused`:
   no theorem below the two top theorems reads the fields of `Inv3V3` that these give).
+`tp1LeafS_of_pfx_ctx`: at a step of the induction the shape form of the limit leaves gives `TP1LeafS`, the input
+of `qn_carrierV3_of_inputsL`.
 -/
 import Ytosk.V3AFrTP1L
 
@@ -26,6 +28,15 @@ theorem hFrameUnused_of_S (hU : HFrameUnusedS) (hL : HFrameLeafPfx) : HFrameUnus
 theorem hFrameV3_of_res (hQ : HFrameQN) (hL : HFrameLeafPfx) (hU : HFrameUnusedS) : HFrameV3 :=
   hFrameV3_of_parts hQ (hFrameLeaf_of_pfx hL) (hFrameUnused_of_S hU hL)
 
+/-- At a step of the induction the shape form gives the leaves at the seed (the seed is at least `E_μ`). -/
+theorem tp1LeafS_of_pfx_ctx {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : V3Main.StepCtx3 M ρ rk)
+    (h : TP1LeafPfx M ρ) : TP1LeafS M ρ rk :=
+  tp1LeafS_of_pfx h (fun r μ b h1 h0 h2 hro hz => by
+    have hE := seedGeE_of_ctx C r μ b h1 h0 h2 hro
+    rw [hz] at hE
+    exact T.not_lt_z _ (lt_of_lt_of_le (show z < etaE μ from T.z_lt_psi _ _ _) hE))
+
 #print axioms hFrameV3_of_res
+#print axioms tp1LeafS_of_pfx_ctx
 
 end Ytosk.AFr
