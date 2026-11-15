@@ -151,6 +151,15 @@ theorem qVRAtW_seed_qn {M : Mat} {ρ : Valn} {r L q : Nat} {Lc : List Nat} {oq Y
   · exact Or.inr (Or.inl h1)
   · exact Or.inr (Or.inr h1)
 
+/-- **The weak form of the hypothesis `hQNd` of `translation_order_res30`, with no hypothesis**: at every step of
+type `t = 2` in the configuration qn, `T2VRAQNDomW` holds. -/
+theorem hQNdW_holds :
+    T2AtV3 (fun M ρ => ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r →
+      par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDomW M ρ r L q Lc) :=
+  fun M ρ rk C hz h2 r L q hlen hr hq hqr Lc hCL =>
+    t2VRAQNDomW_holds C.std C.ne (coreW C.S C.I) hlen hr hq hqr hCL
+
+#print axioms hQNdW_holds
 #print axioms qVRAtW_seed_qn
 #print axioms t2VRAQNDomW_holds
 #print axioms t2SeedQNDomFW_holds
