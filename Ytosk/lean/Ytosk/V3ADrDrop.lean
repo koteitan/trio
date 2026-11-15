@@ -8,7 +8,8 @@
   WfDrE1.lean) no longer takes `VSmallNew`.
 - `hard` (`HardArg`) is needed only in its inductive form `HardArgI`: with `v′(i) = v(i)` and the drop conclusion
   `PO`, `PV2` at the child `cs` and at every column whose `o` call has a smaller rank than the `o` call of `i`.
-- `ws`: its first part is needed only for a weak source without a counted child (`BumpWeakShapeI`, `shape_at`); its second
+- `ws`: its first part is needed only for a weak source `k` with `k + 1 < x` and without a counted child (`BumpWeakShapeD`,
+  `shape_at`, `shapeI_of_D`; the case `k = x − 1` is proved by `upgBad_of_weak_last`); its second
   part `WeakCS2` follows from the drop conclusion (`weakCS2_of_drop`); the induction needs it only at a
   bump-type column (`WeakCSBump`) and at an upgrade source whose target changes weakly without `CS` (`WeakCSUpg`). The bump
   frame `g_levelBI`, `bump_relBI`, `bump_dropBI` is a copy of `g_levelB2`, `bump_relB2`, `bump_dropB2` of WfSdP2.lean.
@@ -1170,6 +1171,128 @@ theorem dropInputsV3_of_I {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
 theorem hDropInputsV3_of_I (h : HDropInputsI) : HDropInputsV3 :=
   fun M ρ rk hM hS hl I => dropInputsV3_of_I (sInv_std hM hS) I hl (h M ρ rk hM hS hl I)
 
+/-! ## The shape of the weak sources at `k = x − 1` -/
+
+section
+variable {M : Mat} {x : Nat} (hx : x + 1 = M.length)
+  (hR0 : R0P M) (hZ2 : Z2 M) (hSD : SibDec M) (hZ1 : Z1C M) (hUAT : UAT M) (hUAB : UAB M)
+  {ρ ρ' : Valn} {rk : Bool → Nat → Nat}
+  (hC : Cons M ρ) (hG : Good3 M ρ) (hC' : Cons (M.take x) ρ') (hRk' : Rk (M.take x) rk)
+include hx hR0 hZ2 hSD hZ1 hUAT hUAB hC hG hC' hRk'
+
+/-- **A weak change at `x − 1`**: if `v′(x − 1)` is not `⊴ v(x − 1)` and `x` is not a child of `x − 1`, then `x − 1`
+upgrades and its upgrade fails the absorption (`UpgBad`). (A strong absorption gives `⊴`, `v_frame_xm1`.) -/
+theorem upgBad_of_weak_last {i : Nat} (hixe : i + 1 = x) (hlv : ¬ LhdE (ρ'.v i) (ρ.v i))
+    (hnx : x ∉ children M i) : UpgBad M ρ i := by
+  have hi : i < x := by omega
+  have hlenT : (M.take x).length = x := by rw [List.length_take]; omega
+  have hiT : i < (M.take x).length := by omega
+  have hiM : i < M.length := by omega
+  have hoff := chg_off hx hC hG hC' hRk'
+  have hCv : ChgX M x false i := by
+    by_contra hn; exact hlv (Or.inl ((hoff i hi).2 hn))
+  have h1 := chgx_e1 hCv
+  have hu' : ∃ k, upg M i = some k := by
+    rcases chgX_false_cases hCv rfl with ⟨_, hu⟩ | ⟨_, hxk, _⟩ | ⟨m, hm, hCm⟩ | ⟨k2, hu, _⟩ |
+      ⟨j', _, _, hj', _⟩
+    · have hxi : x - 1 = i := by omega
+      rw [hxi] at hu
+      cases hu0 : upg M i with
+      | none => exact absurd hu0 hu
+      | some k => exact ⟨k, rfl⟩
+    · exact absurd hxk hnx
+    · exfalso
+      have hm' := par_lt M 1 i m hm
+      exact (chg_struct hx hR0 hZ2 hSD hZ1 hUAT hUAB hCm).1 rfl (by omega) |>.2.2 i hi hm
+    · exact ⟨k2, hu⟩
+    · exfalso
+      have := mem_children hj'
+      have hjx : j' = x := by omega
+      rw [hjx] at hj'; exact hnx hj'
+  obtain ⟨k, hu⟩ := hu'
+  have h2 : entry M 2 i = 0 := by
+    have := (upg_e12 hu).2
+    have := hZ2 i
+    omega
+  have hV : vOpt ρ' (par (M.take x) 1 i) = vOpt ρ (par M 1 i) := by
+    rw [par_take M 1 i hi]
+    cases hp : par M 1 i with
+    | none => rfl
+    | some m =>
+      show ρ'.v m = ρ.v m
+      have hm := par_lt M 1 i m hp
+      apply (hoff m (by omega)).2
+      intro hCm
+      exact (chg_struct hx hR0 hZ2 hSD hZ1 hUAT hUAB hCm).1 rfl (by omega) |>.2.2 i hi hp
+  have hVot : isOT (vOpt ρ (par M 1 i)) = true := by
+    cases hp : par M 1 i with
+    | none => rfl
+    | some m => exact hG.ot_v m (by have := par_lt M 1 i m hp; omega)
+  have hoot : ∀ k, ∀ j ∈ children M k, col M j = bump M k → ∀ k' ∈ children M j, isOT (ρ.o k') = true :=
+    fun k j _ _ k' hk' => hG.ot_o k' (mem_children hk').2
+  have huT : upg (M.take x) i = none := by
+    have : i = x - 1 := by omega
+    rw [this]; exact upg_take_last M (by omega) (by omega)
+  have e1 : ρ'.v i = sf (add (vOpt ρ (par M 1 i)) one) := by
+    rw [(hC' i hiT).2]; unfold vRhs
+    rw [entry_take M 1 hi, entry_take M 2 hi, if_neg h1, if_pos h2, huT, hV]
+  have ek : ρ.v i = ρ.v k := v_upg_eq hC hiM h1 h2 hu hVot (hoot k)
+  have hk := upg_lt hiM hu
+  obtain ⟨m, hm1, hm2, hcol, _⟩ := upg_spec hu
+  have hk1 : entry M 1 k ≠ 0 := by
+    have : entry M 1 k = (col M k).2.1 := rfl
+    rw [this, hcol]; exact h1
+  have hk2 : entry M 2 k ≠ 0 := by
+    have : entry M 2 k = (col M k).2.2 := rfl
+    rw [this, hcol]; simp
+  have hVk : vOpt ρ (par M 1 k) = vOpt ρ (par M 1 i) := by rw [hm1, hm2]
+  obtain ⟨sW, yW, hvk, hWot, hW1⟩ := v_bump_form hC hk hk1 hk2 (by rw [hVk]; exact hVot) (hoot k)
+  rw [hVk] at hvk
+  refine ⟨k, psi sW yW z, by omega, hu, hvk, by simp, fun hR => hlv ?_⟩
+  rw [e1, ek, hvk]
+  exact v_frame_xm1 hVot hWot hW1 (fun r hr _ hlt => hR r hr hlt)
+
+/-- **The shape of the weak sources, deep form**: `BumpWeakShapeI` only for a weak source `k` with `k + 1 < x`. -/
+def BumpWeakShapeD (M : Mat) (x : Nat) (ρ ρ' : Valn) : Prop :=
+  ∀ i, entry M 1 i ≠ 0 → entry M 2 i ≠ 0 → ∀ j ∈ children M i, col M j = bump M i →
+    ∀ k ∈ children M j, (∃ w y, w ≠ z ∧ ρ.o k = psi w y z) →
+      k + 1 < x → ρ'.o k ≠ ρ.o k → ¬ LhdE (ρ'.v k) (ρ.v k) → PV2 M ρ ρ' k →
+      (∀ c ∈ children M k, ¬ Counted M k c) →
+      x ∈ children M i → Counted M i x → UpgBad M ρ (M.length - 2) ∧ BadPos M
+
+omit hx hR0 hZ2 hSD hZ1 hUAT hUAB hC hG hC' hRk' in
+theorem BumpWeakShapeI.toD (h : BumpWeakShapeI M x ρ ρ') : BumpWeakShapeD M x ρ ρ' :=
+  fun i h1 h2 j hj hjb k hk hok hkx hne hlv hPV hnc hxi hxc =>
+    h i h1 h2 j hj hjb k hk hok (by omega) hne hlv hPV hnc hxi hxc
+
+/-- **The shape at `k = x − 1` is proved**: `BumpWeakShapeI` from its deep form. At `k = x − 1` the weak change gives
+`UpgBad` (`upgBad_of_weak_last`), and `x − 1` is a child of the bump child `j` of `i`, which is `BadPos`. -/
+theorem shapeI_of_D (h : BumpWeakShapeD M x ρ ρ') : BumpWeakShapeI M x ρ ρ' := by
+  intro i h1 h2 j hj hjb k hk hok hkx hne hlv hPV hnc hxi hxc
+  by_cases hk1 : k + 1 < x
+  · exact h i h1 h2 j hj hjb k hk hok hk1 hne hlv hPV hnc hxi hxc
+  · have hke : k + 1 = x := by omega
+    have hpk : par M 0 k = some j := (mem_children_iff.mp hk).2
+    have hpj : par M 0 j = some i := (mem_children_iff.mp hj).2
+    have hpx : par M 0 x = some i := (mem_children_iff.mp hxi).2
+    have hnx : x ∉ children M k := by
+      intro hxk
+      have e := (mem_children_iff.mp hxk).2
+      rw [hpx] at e
+      have hik : i = k := by simpa using e
+      have := (mem_children hj).1
+      have := (mem_children hk).1
+      omega
+    have hub := upgBad_of_weak_last hx hR0 hZ2 hSD hZ1 hUAT hUAB hC hG hC' hRk' hke hlv hnx
+    have e2 : M.length - 2 = k := by omega
+    refine ⟨by rw [e2]; exact hub, ?_⟩
+    rw [BadPos, e2]
+    exact ⟨j, i, hpk, hpj, hjb, by
+      rw [show M.length - 1 = x by omega]
+      exact Anc0.step hpx (Anc0.refl i)⟩
+
+end
+
 /-! ## `hard`: descent to the components above the old child -/
 
 /-- **Descent for `HardArg`.** Let `ψ_s(y′) ◁ ψ_s(y)` with the high part of `y′` below that of `y`, and `a ≤ s`. If
@@ -1415,11 +1538,12 @@ def HHardGap : Prop :=
   ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk →
     HardGapI M (M.length - 1) ρ (drop1 M (M.length - 1) rk) rk
 
-/-- Residual `ws`: the shape of the weak sources at the bump terms in its inductive form (`BumpWeakShapeI`), and the
-component condition where the induction uses it (`WeakCSBump`, `WeakCSUpg`; the rest of `WeakCS2` follows from the drop conclusion). -/
+/-- Residual `ws`: the shape of the weak sources at the bump terms in its deep form (`BumpWeakShapeD`: a weak source
+`k` with `k + 1 < x` and without a counted child; the case `k = x − 1` is proved), and the component condition where the
+induction uses it (`WeakCSBump`, `WeakCSUpg`; the rest of `WeakCS2` follows from the drop conclusion). -/
 def HBumpWeakSrc : Prop :=
   ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk →
-    BumpWeakShapeI M (M.length - 1) ρ (drop1 M (M.length - 1) rk) ∧
+    BumpWeakShapeD M (M.length - 1) ρ (drop1 M (M.length - 1) rk) ∧
     WeakCSBump M (M.length - 1) ρ (drop1 M (M.length - 1) rk) ∧
     WeakCSUpg M (M.length - 1) ρ (drop1 M (M.length - 1) rk)
 
@@ -1435,9 +1559,13 @@ theorem hDropInputsI_of_parts (hH : HHardGap) (hW : HBumpWeakSrc) (hA : HBumpAbs
     HDropInputsI :=
   fun M ρ rk hM hS hl I =>
     have S := sInv_std hM hS
-    ⟨hardArgI_of_gap (show M.length - 1 + 1 = M.length by omega) S.r0p S.z2 S.sibDec S.z1c S.uat
-        I.cons I.good I.vs I.fo (hH M ρ rk hM hS hl I),
-      (hW M ρ rk hM hS hl I).1, (hW M ρ rk hM hS hl I).2.1, (hW M ρ rk hM hS hl I).2.2, hA M ρ rk hM hS hl I,
+    have hx : M.length - 1 + 1 = M.length := by omega
+    have hR : Rk (M.take (M.length - 1)) rk :=
+      rk_take (by omega) I.rank (counted_take_last (M := M) (by omega) S.r0p S.z2 S.sibDec S.z1c S.uat)
+    ⟨hardArgI_of_gap hx S.r0p S.z2 S.sibDec S.z1c S.uat I.cons I.good I.vs I.fo (hH M ρ rk hM hS hl I),
+      shapeI_of_D hx S.r0p S.z2 S.sibDec S.z1c S.uat S.uab I.cons I.good (cons_of_rk hR) hR
+        (hW M ρ rk hM hS hl I).1,
+      (hW M ρ rk hM hS hl I).2.1, (hW M ρ rk hM hS hl I).2.2, hA M ρ rk hM hS hl I,
     ua_of_upgAbsC I.cons I.good hl (hU M ρ rk hM hS hl I)⟩
 
 /-- **`HDropInputsV3` from the four residuals** `HHardGap`, `HBumpWeakSrc`, `HBumpAbs`, `HUpgAbsC`. -/
@@ -1448,7 +1576,7 @@ theorem hDropInputsV3_of_parts (hH : HHardGap) (hW : HBumpWeakSrc) (hA : HBumpAb
 /-- The four residuals follow from `HDropInputsV3` (they are not stronger than the original inputs). -/
 theorem parts_of_hDropInputsV3 (h : HDropInputsV3) : HHardGap ∧ HBumpWeakSrc ∧ HBumpAbs ∧ HUpgAbsC :=
   ⟨fun M ρ rk hM hS hl I => (HardArg.toI (h M ρ rk hM hS hl I).hard rk).toGap,
-    fun M ρ rk hM hS hl I => ⟨BumpWeakShapeSrcB.toI (h M ρ rk hM hS hl I).ws.1, WeakCS2.toBump (h M ρ rk hM hS hl I).ws.2,
+    fun M ρ rk hM hS hl I => ⟨(BumpWeakShapeSrcB.toI (h M ρ rk hM hS hl I).ws.1).toD, WeakCS2.toBump (h M ρ rk hM hS hl I).ws.2,
       WeakCS2.toUpg (h M ρ rk hM hS hl I).ws.2⟩,
     fun M ρ rk hM hS hl I => (h M ρ rk hM hS hl I).ab,
     fun M ρ rk hM hS hl I => by
@@ -1465,6 +1593,7 @@ theorem parts_of_hDropInputsV3 (h : HDropInputsV3) : HHardGap ∧ HBumpWeakSrc �
 #print axioms hard_descent
 #print axioms hard_descent2
 #print axioms weakCS2_of_drop
+#print axioms shapeI_of_D
 #print axioms hDropInputsV3_of_I
 #print axioms hDropInputsV3_of_parts
 #print axioms parts_of_hDropInputsV3
