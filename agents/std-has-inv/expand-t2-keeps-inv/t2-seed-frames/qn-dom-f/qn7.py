@@ -10,6 +10,9 @@ at every level u of k (a and the path levels) with u <= a, for every g in comps(
   TR      : the frames that rewrite with hi(y) != 0 (this is VSmallRAll itself, for comparison)
   TR.hi0  : the frames that rewrite with hi(y) = 0
 All four together are VSmallRU of V3AQNUntrig.lean.
+  FU.<class> : at the frames with Lc != [], at every cut u <= a (the subscripts occurring in a, s, pre), for every g in comps(u, s):
+     g = 0  or  g <= pre  or  g <= Omega_s  or  below a component of pre at u  or  below a component of a at u
+     (the bound of T2SeedQNDomF with the subscript s of the child; FDomU of V3AQNUntrigF.lean)
 usage: CAP=6000 python3 qn7.py SETNAME...   (no names: all sets below 100 MB)"""
 import sys, json, collections, os, random
 for p in ['/home/koteitan/proofs/trio/tmp/claude', '/home/koteitan/proofs/trio/tools',
@@ -47,6 +50,18 @@ def measure(matrix):
                         ok = False
                         keep(key + ' FAIL', dict(k=k, c=c, u=Y.tstr(u), g=Y.tstr(g), s=Y.tstr(s), pre=Y.tstr(B), a=Y.tstr(a)))
             cnt['%s.%s' % (key, 'ok' if ok else 'FAIL')] += 1
+            # FU: the bound of T2SeedQNDomF for the subscript s at every cut u <= a, at the frames with Lc != []
+            if idx > 0:
+                us = set([Z, a]); levels(a, us); levels(s, us); levels(B, us)
+                okf = True
+                for u in us:
+                    if lt(a, u): continue
+                    cv = comps(u, a); cb = comps(u, B)
+                    for g in comps(u, s):
+                        if not (g == Z or le(g, B) or le(g, (s, Z, Z)) or any(le(g, d) for d in cb) or any(le(g, d) for d in cv)):
+                            okf = False
+                            keep('FU.' + key + ' FAIL', dict(k=k, c=c, u=Y.tstr(u), g=Y.tstr(g), s=Y.tstr(s), pre=Y.tstr(B), a=Y.tstr(a)))
+                cnt['FU.%s.%s' % (key, 'ok' if okf else 'FAIL')] += 1
     return cnt, ex
 if __name__ == '__main__':
     from multiprocessing import Pool
