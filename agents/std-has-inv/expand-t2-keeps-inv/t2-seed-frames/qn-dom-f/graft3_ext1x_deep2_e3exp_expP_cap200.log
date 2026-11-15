@@ -1,0 +1,44 @@
+deep2.pkl {"bases": 22, "standard": 1021, "standard, not qn": 1021}
+e3exp.pkl {"bases": 112, "standard": 4337, "standard, not qn": 1101, "standard, qn": 3236, "T2VRAQNDomW.ok": 3236, "frames.Lc with every summand of B above vq": 3236, "frames.Lc with a path level": 2612, "frames.Lc": 3236, "frames with B != 0": 3236, "S1.Lc.ok": 32683, "T2VRAQNDom.Lc.ok": 105217, "T2SeedQNDomF.ok": 126579, "S1.Lc.FAIL (<=B)": 1396, "matrices where T2VRAQNDom fails": 1479, "matrices where T2SeedQNDomF fails": 2007, "S1.Lc.FAIL (none)": 1946, "T2VRAQNDom.Lc.FAIL": 1946, "T2SeedQNDomF.FAIL": 3128, "QNCornerV.FAIL": 1946, "QNCornerF.FAIL": 1946, "QNCornerV2.FAIL": 1946, "QNNoCorner.FAIL": 1946, "QNCornerF2.FAIL": 1946, "frames.Lc with a cut below every level": 702, "QNLowF.instance ok (<=B)": 283, "QNLowF2.instance ok (<=B)": 283, "QNLowF.FAIL": 1182, "QNLowF2.FAIL": 1182}
+expP.pkl {"bases": 112, "standard": 4337, "standard, not qn": 1101, "standard, qn": 3236, "T2VRAQNDomW.ok": 3236, "frames.Lc with every summand of B above vq": 3236, "frames.Lc with a path level": 2612, "frames.Lc": 3236, "frames with B != 0": 3236, "S1.Lc.ok": 32683, "T2VRAQNDom.Lc.ok": 105217, "T2SeedQNDomF.ok": 126579, "S1.Lc.FAIL (<=B)": 1396, "matrices where T2VRAQNDom fails": 1479, "matrices where T2SeedQNDomF fails": 2007, "S1.Lc.FAIL (none)": 1946, "T2VRAQNDom.Lc.FAIL": 1946, "T2SeedQNDomF.FAIL": 3128, "QNCornerV.FAIL": 1946, "QNCornerF.FAIL": 1946, "QNCornerV2.FAIL": 1946, "QNNoCorner.FAIL": 1946, "QNCornerF2.FAIL": 1946, "frames.Lc with a cut below every level": 702, "QNLowF.instance ok (<=B)": 283, "QNLowF2.instance ok (<=B)": 283, "QNLowF.FAIL": 1182, "QNLowF2.FAIL": 1182}
+ext1x.pkl {"bases": 124, "standard": 4793, "standard, not qn": 1101, "standard, qn": 3692, "T2VRAQNDomW.ok": 3692, "frames.Lc with every summand of B above vq": 3692, "frames.Lc with a path level": 3068, "frames.Lc": 3692, "frames with B != 0": 3692, "S1.Lc.ok": 38646, "T2VRAQNDom.Lc.ok": 126590, "T2SeedQNDomF.ok": 148174, "S1.Lc.FAIL (<=B)": 1502, "matrices where T2VRAQNDom fails": 1758, "matrices where T2SeedQNDomF fails": 2286, "S1.Lc.FAIL (none)": 2282, "T2VRAQNDom.Lc.FAIL": 2282, "T2SeedQNDomF.FAIL": 3464, "QNCornerV.FAIL": 2282, "QNCornerF.FAIL": 2282, "QNCornerV2.FAIL": 2282, "QNNoCorner.FAIL": 2282, "QNCornerF2.FAIL": 2282, "frames.Lc with a cut below every level": 702, "QNLowF.instance ok (<=B)": 283, "QNLowF2.instance ok (<=B)": 283, "QNLowF.FAIL": 1182, "QNLowF2.FAIL": 1182}
+FINAL
+2282 QNCornerF.FAIL
+2282 QNCornerF2.FAIL
+2282 QNCornerV.FAIL
+2282 QNCornerV2.FAIL
+1182 QNLowF.FAIL
+283 QNLowF.instance ok (<=B)
+1182 QNLowF2.FAIL
+283 QNLowF2.instance ok (<=B)
+2282 QNNoCorner.FAIL
+1502 S1.Lc.FAIL (<=B)
+2282 S1.Lc.FAIL (none)
+38646 S1.Lc.ok
+3464 T2SeedQNDomF.FAIL
+148174 T2SeedQNDomF.ok
+2282 T2VRAQNDom.Lc.FAIL
+126590 T2VRAQNDom.Lc.ok
+3692 T2VRAQNDomW.ok
+124 bases
+3692 frames with B != 0
+3692 frames.Lc
+702 frames.Lc with a cut below every level
+3068 frames.Lc with a path level
+3692 frames.Lc with every summand of B above vq
+2286 matrices where T2SeedQNDomF fails
+1758 matrices where T2VRAQNDom fails
+4793 standard
+1101 standard, not qn
+3692 standard, qn
+EX QNCornerF FAIL (26, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,0)(7,3,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(7,1,0)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,0)(11,3,0)(6,2,1)(3,2,1)', {'u': '0', 'g': 'p_{p_{1}(p_{p(1)+1}(0))}(0)+p_{p(1)}(0)', 'S': 'p(p_{p_{1}(p_{p(1)+1}(0))}(0)+p_{p(1)}(0))', 'B': 'p_{p_{1}(p_{p(1)+1}(0))}(0)', 'V': '1', 'vq': 'p(p_{p_{1}(p_{p(1)+1}(0))}(0)+p_{p(1)}(0)+1)', 'r': 4, 'q': 11})
+EX QNCornerV FAIL (26, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,0)(7,3,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(7,1,0)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,0)(11,3,0)(6,2,1)(3,2,1)', {'u': '0', 'g': 'p_{p_{1}(p_{p(1)+1}(0))}(0)+p_{p(1)}(0)', 'S': 'p(p_{p_{1}(p_{p(1)+1}(0))}(0)+p_{p(1)}(0))', 'B': 'p_{p_{1}(p_{p(1)+1}(0))}(0)', 'V': '1', 'vq': 'p(p_{p_{1}(p_{p(1)+1}(0))}(0)+p_{p(1)}(0)+1)', 'r': 4, 'q': 11})
+EX QNLowF FAIL (25, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,1,0)(8,2,1)(5,0,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)(6,1,1)(7,1,1)(4,2,1)', {'u': '0', 'g': 'p_{p_{p(1+1)}(0)}(0)', 'S': 'p(p_{p_{p(1+1)}(0)}(0))', 'B': 'p_{p_{p(1)}(p_{p(1)+p(1)}(p_{p(1)}(p_{p(1)+p(1)}(0)))+p_{p(1)}(p_{p(1)+p(1)}(p_{p(1)}(p_{p(1)+p(1)}(0)))+1))}(0)', 'V': 'p(1)', 'vq': 'p(p_{p_{p(1+1)}(0)}(0)+1)', 'r': 8, 'q': 16})
+EX QNLowF instance ok (<=B) (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(8,2,0)(9,2,0)(10,1,0)(11,2,0)(5,2,1)(6,2,1)(7,0,0)(8,1,1)(9,1,1)(10,1,0)(6,2,1)', {'u': '0', 'g': 'p_{p_{1}(0)}(0)', 'S': 'p(p_{p_{1}(0)}(0))', 'B': 'p_{p_{1}(p_{1+1}(p_{1+1}(p_{1}(p_{1+1}(0)))))}(0)', 'V': '1', 'vq': 'p(p_{p_{1}(0)}(0)+1)', 'r': 7, 'q': 15})
+EX QNLowF2 FAIL (25, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,1,0)(8,2,1)(5,0,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)(6,1,1)(7,1,1)(4,2,1)', {'u': '0', 'g': 'p_{p_{p(1+1)}(0)}(0)', 'S': 'p(p_{p_{p(1+1)}(0)}(0))', 'B': 'p_{p_{p(1)}(p_{p(1)+p(1)}(p_{p(1)}(p_{p(1)+p(1)}(0)))+p_{p(1)}(p_{p(1)+p(1)}(p_{p(1)}(p_{p(1)+p(1)}(0)))+1))}(0)', 'V': 'p(1)', 'vq': 'p(p_{p_{p(1+1)}(0)}(0)+1)', 'r': 8, 'q': 16})
+EX QNLowF2 instance ok (<=B) (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(8,2,0)(9,2,0)(10,1,0)(11,2,0)(5,2,1)(6,2,1)(7,0,0)(8,1,1)(9,1,1)(10,1,0)(6,2,1)', {'u': '0', 'g': 'p_{p_{1}(0)}(0)', 'S': 'p(p_{p_{1}(0)}(0))', 'B': 'p_{p_{1}(p_{1+1}(p_{1+1}(p_{1}(p_{1+1}(0)))))}(0)', 'V': '1', 'vq': 'p(p_{p_{1}(0)}(0)+1)', 'r': 7, 'q': 15})
+EX QNNoCorner FAIL (26, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,0)(7,3,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(7,1,0)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,0)(11,3,0)(6,2,1)(3,2,1)', {'u': '0', 'g': 'p_{p_{1}(p_{p(1)+1}(0))}(0)+p_{p(1)}(0)', 'S': 'p(p_{p_{1}(p_{p(1)+1}(0))}(0)+p_{p(1)}(0))', 'B': 'p_{p_{1}(p_{p(1)+1}(0))}(0)', 'V': '1', 'vq': 'p(p_{p_{1}(p_{p(1)+1}(0))}(0)+p_{p(1)}(0)+1)', 'r': 4, 'q': 11})
+EX S1 FAIL (<=B) (18, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,0)(7,3,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(7,1,0)(3,2,1)', {'u': '0', 'g': 'p_{p_{1}(0)}(0)', 'S': 'p(p_{p_{1}(0)}(0))', 'B': 'p_{p_{1}(p_{p(1)+1}(0))}(0)', 'V': '1', 'vq': 'p(p_{p_{1}(0)}(0)+1)', 'r': 4, 'q': 11})
+EX S1 FAIL (none) (26, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,0)(7,3,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(7,1,0)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,0)(11,3,0)(6,2,1)(3,2,1)', {'u': '0', 'g': 'p_{p_{1}(p_{p(1)+1}(0))}(0)+p_{p(1)}(0)', 'S': 'p(p_{p_{1}(p_{p(1)+1}(0))}(0)+p_{p(1)}(0))', 'B': 'p_{p_{1}(p_{p(1)+1}(0))}(0)', 'V': '1', 'vq': 'p(p_{p_{1}(p_{p(1)+1}(0))}(0)+p_{p(1)}(0)+1)', 'r': 4, 'q': 11})
+EX T2SeedQNDomF FAIL (25, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,1,0)(8,2,1)(5,0,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)(6,1,1)(7,1,1)(4,2,1)', {'u': '0', 'g': 'p_{p_{p(1+1)}(0)}(0)', 'S': 'p(p_{p_{p(1+1)}(0)}(0))', 'B': 'p_{p_{p(1)}(p_{p(1)+p(1)}(p_{p(1)}(p_{p(1)+p(1)}(0)))+p_{p(1)}(p_{p(1)+p(1)}(p_{p(1)}(p_{p(1)+p(1)}(0)))+1))}(0)', 'V': 'p(1)', 'vq': 'p(p_{p_{p(1+1)}(0)}(0)+1)', 'r': 8, 'q': 16})
+EX T2VRAQNDom FAIL (26, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,0)(7,3,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(7,1,0)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,0)(11,3,0)(6,2,1)(3,2,1)', {'u': '0', 'g': 'p_{p_{1}(p_{p(1)+1}(0))}(0)+p_{p(1)}(0)', 'S': 'p(p_{p_{1}(p_{p(1)+1}(0))}(0)+p_{p(1)}(0))', 'B': 'p_{p_{1}(p_{p(1)+1}(0))}(0)', 'V': '1', 'vq': 'p(p_{p_{1}(p_{p(1)+1}(0))}(0)+p_{p(1)}(0)+1)', 'r': 4, 'q': 11})

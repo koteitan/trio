@@ -4,7 +4,7 @@
 
 qn の場合: `r` の段での `s′ = v_N(q)` の成分（`T2VRAQNDom`）
 
-状態: 🟡 帰着済み（まだ未証明の補題から Lean で証明済み）
+状態: 🚨 未証明
 
 ## 補題
 
@@ -12,22 +12,31 @@ qn の場合（`CL M r = Lc ++ [q]`、`q ≠ r`）。`V = v(r)`、`B = t2B V ρ 
 
 `g ≤ Ω_{s′}`、または `g ≤ B`、または `V` の段 `u` の成分 `d` で `g ≤ d`。
 
-- `Lc = []` のときは、未証明の補題を使わずに証明されている: `t2VRAQNDom_nil`（`V3AQNPath.lean`）。
-- `Lc ≠ []` のときは、下の子から証明されている: `t2VRAQNDom_of_corner2`、最上位の定理の仮定 `hQNd` の形では `hQNd_of_corner2`（`V3AQNCorner.lean`）。
+**この形の主張は、`Lc ≠ []` のとき、26 列の標準形で偽である**（`Ytosk.AQN.CexV.not_t2VRAQNDom`）。そして最上位の定理の 17 個の順序の残りは、同時には成り立たない（`Ytosk.AQN.Cex.res30_hyps_false`）。最初の 2 つのポイントを見よ。
 
-Lean: `T2VRAQNDom` (`V3T2VRASeed.lean`), `LevAt` (`V3T2VRA.lean`); `qn_levels_lt`, `t2VRAQNDom_nil`, `t2VRAQNDom_of_corner`, `hQNd_of_corner` (`V3AQNPath.lean`); `qn_no_corner_V`, `qn_corner_levels`, `t2VRAQNDom_of_corner2`, `hQNd_of_corner2` (`V3AQNCorner.lean`); `VSmallRU`, `QNVqDom`, `t2VRAQNDom_of_vqDom`, `hQNd_of_vsmallRU` (`V3AQNUntrig.lean`)
+- `Lc = []` のときは、未証明の補題を使わずに証明されている: `t2VRAQNDom_nil`。
+- より弱い形は、どの `Lc` でも成り立ち、未証明の補題を使わずに証明されている（`T2VRAQNDomW`・`t2VRAQNDomW_holds`）: `g ≤ B + Ω_{s′}`、または `V` の段 `u` の成分 `d` で `g ≤ d`。
+
+Lean: `T2VRAQNDom` (`V3T2VRASeed.lean`), `LevAt` (`V3T2VRA.lean`); `V3AQNTerm.lean`, `V3AQNPath.lean`, `V3AQNCorner.lean`, `V3AQNLow.lean`, `V3AQNUntrig.lean`, `V3AQNWeak.lean`, `V3AQNCex.lean`, `V3AQNCexQN.lean`（すべて名前空間 `Ytosk.AQN`）
 
 ## ツリー
 
-- 🚨 [qn-corner-v](qn-corner-v/README-ja.md) — `r` の道の段、`Lc ≠ []`: `s′` の成分のうち `B + g′` の形のもの（`QNCornerV2`）
+子はない。この補題は葉である。
 
 ## ポイント
 
-- 主張の欄と使う場所。欄は 1 つ。使う場所: `t2VRASeed_of`（`V3T2VRASeed.lean`）が、`N = M[n]` の枠 `(r, Lc, q)` の `VSmallRAll` に使う（`vra_lift` を通して）。`t2SeedQNDom_ofF`（`V3QNDomF.lean`）が、段 `u = V` を `T2SeedQNDom` の第 2 欄に使う。`N` では枠 `(r, Lc, q)` が書き換えるので、主張の全体が要る。
-- 方法（詳しくは、Lean のファイルを共有する `../../t2-seed-frames/qn-dom-f`）: `v_M(q) = V + ω^(S+1)`、`o_M(r) = ψ_V(B + Ω_{v(q)})`。`r` のどの段 `u` も、`r` より上の列 `k` の `v(k)` で、`o(k) = ψ_u(B + Ω_{v(q)})`。`r` とその上の列は最後の数える子で、書き換える枠は高い引数をそのまま渡すからである。`o(k)` の標準形から、段 `u` での `v_M(q)` の成分はすべて `B + Ω_{v(q)}` より小さい（`qn_levels_lt`）。`s′ = V + ω^S` の成分は、`V` の成分か、`ω^S` の成分で、後者は `+1` の違いを除いて `v_M(q)` の成分である。`B + Ω_{v(q)}` より小さければ、`≤ B` か、`≤ Ω_{v(q)}` でそのとき `≤ Ω_{s′}`（大きさの比較: `ω^S` の成分の添字は `[s′, v(q))` に入らない）か、`B ≠ 0` で `B + g′` の形。
-- `Lc = []` なら `B = 0` で、残りはない。
-- `Lc ≠ []` なら `B + g′`（`g′ ≠ 0`、`g′ < Ω_{v(q)}`）の形の成分だけが残る。段 `V` にはない（`qn_no_corner_V`、`M` の `VSmallF` から）。あるところでは、`B` の加数の段はすべて `v(q)` より上（`qn_corner_levels`）。
-- 測定: 子を見よ。100 MB 未満の 79 集合: `Lc = []` の枠 236,479 個（証明済み）、`Lc ≠ []` の枠 7,686 個。expPt2: 391,148 個と 4,068 個。
-- もう 1 つの道（進めていない）: この主張は、`M` の枠 `(r, Lc, q)` での `VSmallRAll` の結論を、添字 `v_M(q)` について、引き金の前提なしで言ったものである（`M` では `o_M(q) = Ω_{v(q)}` なので枠が書き換えない）。`QNVqDom` がその主張で、`T2VRAQNDom` を出す（`t2VRAQNDom_of_vqDom`）。`VSmallRU` は同じ上界を、すべての枠で引き金の前提なしに言ったもの。`Inv3V3` がこれを持てば `hQNd` が出る（`hQNd_of_vsmallRU`）。`../../t2-seed-frames/qn-dom-f/qn7.py` で測った: 子を見よ。新しい欄を帰納法で運ぶかどうかは、ツリー全体で決めることである。
-- 偽の形: `r` の段で、`s′` の成分のうち `V` の成分でないものについて、上界を `g ≤ Ω_{s′}` だけにしたもの（目標から `g ≤ B` を除いた形）。100 MB 未満の 79 集合で失敗 6 件（`../../t2-seed-frames/qn-dom-f/qn6_small_sets.log`、数え上げ `S1`）。最小の例（20 列）: `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(2,1,1)(2,1,1)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(2,1,1)(2,1,1)`。`r` は列 0、`q` は列 12、`V = 0`、`u = 0`、`s′ = ψ_0(Ω_{Ω_1} + 1)`、`g = Ω_{Ω_1} + 1`、`B = Ω_{Ω_{ψ_0(Ω_{Ω_1}+2)}}`。だから `g ≤ B` が要る。`Lc = []` ならこの形は成り立つ（成分 897,235 個で失敗 0。`t2VRAQNDom_nil` が証明しているのはこれである）。
-- `../../t2-seed-frames/qn-dom-f` と合わせると `T2SeedQNDom` が出る。
+- **`Lc ≠ []` で偽**（`V3AQNCexQN.lean`、`CexV`）。行列（26 列）:
+  `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,0)(7,3,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(7,1,0)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,0)(11,3,0)(6,2,1)(3,2,1)`。
+  標準形で（`CexV.standard`: SRO から展開で着く）、その値は評価の等式を満たし（`CexV.cons`）、配置は qn である（`CexV.config`）: `x` は列 25、`r` は列 4 = `(1,1,0)`、`q` は列 11 = `(2,2,1)`、`Lc = [5]`。`V = 1`、`0` は `r` の道の段（枠 `(0, 4)` が書き換える）、`B = Ω_{ψ_1(Ω_{ω+1})}`、`s′ = ψ_0(B + Ω_ω)`。列 17 = `(5,1,0)` は、`q` の bump 子 12 の下にある `r` の写しで、その最初の数える子（列 18）は列 5 と同じ値を持つ。だから `o(17)` の引数は `B + Ω_ω` で、これは段 `0` での `s′` の成分である。`≤ Ω_{s′}` でも `≤ B` でもなく、`V = 1` は段 `0` で成分 `0` しか持たない（`CexV.not_t2VRAQNDom`）。この行列について、歩の文脈 `StepCtx3` は Lean で証明していない。測った不変条件の欄は、この行列でも、そのすべての接頭辞でも成り立つ（`../../t2-seed-frames/qn-dom-f/cex_check.py`・`cex_inv.py`）。
+- **ツリー全体への帰結**（`V3AQNCex.lean`、公理は `propext`・`Classical.choice`・`Quot.sound`）。`Cex.N` は、上の行列の展開 `M[2]` の長さ 33 の接頭辞である。標準形で（`Cex.standard`: SRO から 152 回の展開）、その値は、枠 `(4, 11)` の道の段 `0` で、`Inv3V3` の欄 `VSmallRAll` を破る（`Cex.not_vsmallRAll`）。だから `N` には `Inv3V3` を持つ値の割り当てがなく（`Cex.not_inv3V3`）、**`translation_order_res30` の 17 個の順序の残りは、同時には成り立たない**（`Cex.res30_hyps_false`）: それらがあれば、すべての標準形が `Inv3V3` を持つからである（`inv3V3_res30`）。残りを閉じる前に、`Inv3V3` の欄を変えなければならない。測定では（`cex_inv.py`、`tools/fdom_exact.py` の正確な `FrameDom`）、`N` の同じ枠で欄 `FrameClosed` も破れる。
+- 見つけ方: `../../t2-seed-frames/qn-dom-f/graft3.py`。悪い根が `r` より上にある `t = 1` の展開は、`r` とその子の、持ち上げた写しを `q` の bump 子の中に置く。そのあと列 `bump(q)` を付ける。4 集合の基 124 個から: 標準形 4,793 個、そのうち qn の配置が 3,692 個（すべて `Lc ≠ []`）。主張はそのうち 1,758 個で破れる（`graft3_ext1x_deep2_e3exp_expP_cap200.log`）。86 集合にはこういう行列がない。そこでは主張の失敗は 0（`qn6_*.log`: 100 MB 未満の 79 集合で `Lc = []` の枠 236,479 個、`Lc ≠ []` の枠 7,686 個。expPt2 で 391,148 個と 4,068 個）。
+- 証明済みのもの（`V3AQNPath.lean`）と方法。`s′ = V + ω^S` に対して `v_M(q) = V + ω^(S+1)`（`qn_vq_eq`）。`o_M(q) = Ω_{v(q)}`、`o_M(r) = ψ_V(B + Ω_{v(q)})`。最後の列の祖先は、親の最後の数える子で（`cl_last_of_anc`）、書き換える枠は、加数が高い引数をそのまま渡す（`frame_up`）。だから `r` のどの段 `u` も、`o(k) = ψ_u(B + Ω_{v(q)})` となる列 `k` の `v(k)` で（`path_arg`）、`o(k)` の標準形から、段 `u` での `v_M(q)` の成分はすべて `< B + Ω_{v(q)}`（`qn_levels_lt`）。`s′` の成分は `V` か `ω^S` の成分で、`ω^S` の成分は `+1` の違いを除いて `ω^(S+1)` の成分である（`comps_omega_succ`）。`B + Ω_{v(q)}` より小さい `ω^S` の成分は、`≤ B` か、`B = 0` のとき `≤ Ω_{s′}` か、`B ≠ 0`、`g′ ≠ 0` で `B + g′` の形（`qn_cases`）。
+- 項の補題（`V3AQNTerm.lean`）: `ω^X = ψ_s(A)`、`ω^(X+1) = ψ_s(A+1)`（`omega_succ_form`）。`[V + ω^X, V + ω^(X+1))` の項はどれも加数 `ω^X` を含む（`size_between_add`）ので、大きさが `ω^X` より小さい項はこの区間にない。よって `ω^X` の成分 `g` について、`g ≤ Ω_{V+ω^(X+1)}` なら `g ≤ Ω_{V+ω^X}`（`le_Om_of_size`）。
+- `Lc = []` なら `B = 0` で、残りはない: `t2VRAQNDom_nil`。`Lc ≠ []` なら、ちょうど `B + g′` の形の成分が残る（`t2VRAQNDom_of_corner`・`QNCornerV`）。これが上の破れである。この残りのうち 2 つの部分は起こらないことが証明されている（`V3AQNCorner.lean`）: 段 `V`（`qn_no_corner_V`、`M` の `VSmallF` から）と、`B` の加数が段 `v(q)` にある場合（`qn_corner_levels`）。本当の道の段で、`B` の加数がすべて `v(q)` より上のときには、この成分がある: 残った主張 `QNCornerV2`・`QNNoCorner` は `CexV.M` で破れる（測定、`graft3.py`）。
+- 弱い形（`V3AQNWeak.lean`）: 大きさの比較で `B + Ω_{v(q)}` が `B + Ω_{s′}` に下がる（`lt_app_Om_of_size`）ので、`T2VRAQNDomW` はどの `Lc` でも成り立つ（`t2VRAQNDomW_holds`）。これは `T2VRAQNDom` から出る（`t2VRAQNDomW_of`）。評価器と Lean の照合として測った: 接ぎ木の行列 3,692 個で失敗 0。`VSmallRAll` を使う側が、この形の上界（`g ≤ pre + Ω_s`）で足りるかどうかは調べていない。
+- 主張の欄と使う場所。欄は 1 つ。使う場所: `t2VRASeed_of`（`V3T2VRASeed.lean`）が、`N = M[n]` の枠 `(r, Lc, q)` の `VSmallRAll` に使う（`vra_lift` を通して）。`t2SeedQNDom_ofF`（`V3QNDomF.lean`）が、段 `u = V` を `T2SeedQNDom` の第 2 欄に使う。`N` では枠 `(r, Lc, q)` が書き換えるので、主張の全体が使われ、主張の破れは `VSmallRAll N` の破れである。
+- ほかの偽の形。
+  - 目標から `g ≤ B` を除いた形（`r` の段で、`s′` の成分のうち `V` の成分でないものは `≤ Ω_{s′}`）: 集合の上ですでに偽。100 MB 未満の 79 集合で失敗 6 件（`qn6_small_sets.log`、数え上げ `S1`）。最小の例（20 列）: `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(2,1,1)(2,1,1)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(2,1,1)(2,1,1)`、`r` は列 0、`q` は列 12、`V = 0`、`u = 0`、`g = Ω_{Ω_1} + 1`、`s′ = ψ_0(Ω_{Ω_1} + 1)`、`B = Ω_{Ω_{ψ_0(Ω_{Ω_1}+2)}}`。
+  - `VSmallRU`（`V3AQNUntrig.lean`）: `VSmallRAll` の上界を、引き金の前提なしに、すべての枠で言ったもの。`T2VRAQNDom` は、項の補題を除けば、`M` の枠 `(r, Lc, q)` でのその場合である（`t2VRAQNDom_of_vqDom`）。集合の上限つきの標本では失敗 0（`qn7.py`）、`CexV.M` で偽（`cex_check.py`）。
+- `B + g′` の上界を与えない道: 道の書き換える枠での `Inv3V3 M` の欄は、`v(k)` と `k` の前の状態の成分を押さえるもので、引数の成分を押さえない。`M` の枠 `(r, Lc, q)` での `VSmallRAll`・`FrameClosed` は、枠が書き換えないので何も言わない。`M` のどの接頭辞でも、子 `q` の引数は `0` である。これらは証明の隙間ではない。上界そのものが偽である。
+- 作業ファイル: `../../t2-seed-frames/qn-dom-f`（測定 `qn1.py` … `qn7.py`、`graft3.py`、`cex_check.py`、`cex_inv.py`、`cex_weak.py`、`gen_cex.py`、`gen_cex2.py` と、それらのログ）。

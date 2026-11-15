@@ -6,7 +6,8 @@ Base A below SRO with last column z, e2(z) = 0, e1(z) >= 1, bad root m = P_1(z),
   r with a child before q.
 N = A[n] (n = 2, 3) contains, inside the subtree of j, an ascended copy of [m, ..., r, children of r, q, j, ...].
 Candidates: M = N[:k] ++ [bump(q)] for every k from len(A) - 1 to len(N).  Each M below SRO that is standard
-(yaBMS bms -s) is measured with qn6.measure (the targets and the residuals).
+(yaBMS bms -s) is measured with qn6.measure (the targets and the residuals), and the proved weak form T2VRAQNDomW
+(V3AQNWeak.lean) is measured as a check of the evaluator against Lean.
 usage: CAP=300 python3 graft3.py SETNAME..."""
 import sys, os, json, collections, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -32,6 +33,21 @@ def bases_of(M):
                 out.append((r, q, j))
         c = par(M, 0, c)
     return out
+def weak(M):
+    """T2VRAQNDomW of V3AQNWeak.lean (proved): at the levels u <= V of r, g <= B + Omega_s' or below a component of V"""
+    x = len(M) - 1; r = par(M, 2, x); q = par(M, 0, x)
+    C = Ctx(M); V = C.v(r)
+    W0 = sumN([ONE] + [C.bumpTerm(q, d) for d in C.ch(q) if d < x])
+    S = Y.add(V, Y.omega(W0)); cl = C.CL(r)
+    B = spa(V, sumN([C.o(d) for d in cl[:-1]]))
+    bound = app(B, (S, Z, Z))
+    fM, pM = frames(C)
+    for u in pM[r] | {V}:
+        if lt(V, u): continue
+        cV = comps(u, V)
+        for g in comps(u, S):
+            if not (le(g, bound) or any(le(g, d) for d in cV)): return False
+    return True
 if __name__ == '__main__':
     CAP = int(os.environ.get('CAP', '300'))
     sets = json.load(open('/home/koteitan/proofs/trio/tmp/codex/inv3v3_inputs_sets_20261101.json'))
@@ -64,6 +80,13 @@ if __name__ == '__main__':
                         tot['standard'] += 1
                         c, e_ = measure(M1)
                         if not c: tot['standard, not qn'] += 1
+                        else:
+                            tot['standard, qn'] += 1
+                            if c.get('T2VRAQNDom.Lc.FAIL'): tot['matrices where T2VRAQNDom fails'] += 1
+                            if c.get('T2SeedQNDomF.FAIL'): tot['matrices where T2SeedQNDomF fails'] += 1
+                            w = weak(M1)
+                            tot['T2VRAQNDomW.%s' % ('ok' if w else 'FAIL')] += 1
+                            if not w and 'T2VRAQNDomW FAIL' not in exs: exs['T2VRAQNDomW FAIL'] = (len(M1), key, '')
                         for k_, v in c.items(): tot[k_] += v
                         for k_, v in e_.items():
                             if k_ not in exs or v[0] < exs[k_][0]: exs[k_] = v
