@@ -1,0 +1,235 @@
+/-
+**t = 2: the copy frames without the residual `hVD` (2026-11-15, agent CpF).**
+
+`qVRAshK_KVRA3` (the `σ`-transport of `QVRAt` at a level `u ≤ V`) reads `VDomU V V′ a Lv u` only after it has
+`cv = ψ_s(y)`, `V < s` and the trigger of the frame of `P`.  `KVRA4` asks `VDomU` only under these premises;
+`qVRAshK_KVRA4` is the same proof.  At such a frame `FDIn` (V3ACpFFDIn, the residual of `hFD`) gives `VDomF V V′ a`, which
+is stronger than `VDomU` at every level `u ≤ f(a)`.  So `T2VRAK KVRA4` follows from `T2CopyK FDIn` and `T2VRAK KAG2`
+(`t2VRAK_KVRA4_of_in`), and the three fields `VSmallF`, `FrameClosed`, `VSmallRAll` of `M[n]` (`T2SmallV3`, the input
+`hN` of the engines) follow without `hVD`, `hFD` and `hCopy` (`hN_of_in`): the residuals of the copy frames are
+`FDIn`, `KAG2` and `T2VRACopyEsc3`.
+-/
+import Ytosk.V3ACpFFDIn
+import Ytosk.V3ACpFCopyEsc3
+
+namespace Ytosk.ACpF
+open T Classical WfExQ1 WfExQ2 WfT2X WfAbsW G V3Main V3Main.SeedPF
+set_option linter.unusedVariables false
+set_option linter.unusedSectionVars false
+
+/-- **The frame condition `KVRA4`**: `KVRA3` with `VDomU` asked only when the child rewrites in `P` and its subscript
+is above `V`. -/
+def KVRA4 (V V' a : T) (Lv : List T) (cv u : T) : Prop :=
+  (∀ s y, cv = psi s y z → V < s → lt (spArg a z (sumN Lv)) y = true →
+    lt (psi a z z) (psi s y z) = true → VDomU V V' a Lv u) ∧ KAG2 V V' a Lv cv u
+
+theorem kVRA4_of_3 {V V' a : T} {Lv : List T} {cv u : T} (h : KVRA3 V V' a Lv cv u) : KVRA4 V V' a Lv cv u :=
+  ⟨fun _ _ _ _ _ _ => h.1, h.2⟩
+
+/-- **`QVRAt` moves with `σ` under `KVRA4`** (the proof of `qVRAshK_KVRA3`). -/
+theorem qVRAshK_KVRA4 : QVRAshK KVRA4 := by
+  intro V V' a Lv cv u hV hV' hVV ha hVa hs hp hlev huV hK hQ
+  obtain ⟨hVDc, hKA, hKG⟩ := hK
+  have hVV' : V ≤ V' := le_of_lt hVV
+  have hLs : ∀ t ∈ Lv, Single t := fun t ht => hs t (List.mem_append_left _ ht)
+  have hLp : Lv.Pairwise (fun a b => b ≤ a) := (List.pairwise_append.mp hp).1
+  obtain ⟨hSot, hSsum⟩ := sumN_dec Lv hLs hLp
+  have hlev' : V < a ∨ ∀ q ∈ summands (sumN Lv), lev q ≠ V := by
+    rcases hlev with h | h
+    · exact Or.inl h
+    · right; rw [hSsum]; intro q hq; exact ne_of_gt (h q (List.mem_append_left _ hq))
+  have hBot : isOT (spArg a z (sumN Lv)) = true := isOT_spArg a (sumN Lv) z rfl hSot
+  have hB : spArg (shf V V' a) z (sumN (Lv.map (sh V V'))) = sh V V' (spArg a z (sumN Lv)) := by
+    rw [← sh_sumN hV hV' hVV (fun t ht => (hLs t ht).1)]
+    have hsp := sh_spArg hV hV' hVV ha hVa (b := z) rfl hSot hlev'
+    rw [sh_z] at hsp
+    exact hsp
+  obtain ⟨hcvot, s, y, hcv⟩ := hs cv (by simp)
+  subst hcv
+  have hsot : isOT s = true := isOT_sub hcvot
+  have hyot : isOT y = true := isOT_arg hcvot
+  have hfa : isOT (shf V V' a) = true := isOT_shf hV hV' hVV ha
+  have hua : ¬ a < u := not_lt.mpr (le_trans huV hVa)
+  intro s' y' hcv' ht' hhi' _ g' hg'
+  rw [hB] at ht' ⊢
+  by_cases hVs : V < s
+  · rw [sh_psi_gt hVs, sh_z] at hcv'
+    simp only [psi.injEq] at hcv'
+    obtain ⟨rfl, rfl, -⟩ := hcv'
+    have hsy : isOT (psi s y z) = true := hcvot
+    have ht1 : lt (spArg a z (sumN Lv)) y = true :=
+      (sh_lt_iff hV hV' hVV' hBot hyot).mp ht'.1
+    have ht2 : lt (psi a z z) (psi s y z) = true := by
+      by_cases hVa' : V < a
+      · have e1 : sh V V' (psi a z z) = psi (shf V V' a) z z := by rw [sh_psi_gt hVa', sh_z]
+        have e2 : sh V V' (psi s y z) = psi (shf V V' s) (sh V V' y) z := by rw [sh_psi_gt hVs, sh_z]
+        have h2 : sh V V' (psi a z z) < sh V V' (psi s y z) := by rw [e1, e2]; exact ht'.2
+        exact (sh_lt_iff hV hV' hVV' (isOT_psi_zz ha) hsy).mp h2
+      · have hVa2 : a = V := by
+          rcases (le_iff _ _).mp hVa with h | h
+          · exact absurd h hVa'
+          · exact h.symm
+        show psi a z z < psi s y z
+        rw [T.psi_lt_psi]; left; rw [hVa2]; exact hVs
+    have hsplit := sh_split hV hV' hVV (sh_lt_om_succ hV hV' hVV hsot hVs) hyot
+    have hhi : (split y (psi (succ s) z z)).1 ≠ z := by
+      intro h; apply hhi'; rw [hsplit, h, sh_z]
+    have hQ' := hQ s y rfl ⟨ht1, ht2⟩ hhi hua
+    have hVD := hVDc s y rfl hVs ht1 ht2
+    have has : a ≤ s := by
+      have h2 : psi a z z < psi s y z := ht2
+      rw [T.psi_lt_psi] at h2
+      rcases h2 with h | ⟨h, _⟩ | ⟨h, _⟩
+      · exact le_of_lt h
+      · rw [h]
+      · rw [h]
+    have hVs' : V ≤ s := le_of_lt hVs
+    have hOmA : psi (shf V V' a) z z ≤ psi (shf V V' s) z z := by
+      rcases (le_iff _ _).mp has with h | h
+      · exact psi_le_psi_of (Or.inl (shf_lt_shf hV hV' hVV' ha hsot hVa h))
+      · rw [h]
+    have hOmS : psi s z z ≤ psi (shf V V' s) z z := by
+      rcases (le_iff _ _).mp (le_shf_self hV hV' hVV' hsot hVs') with h | h
+      · exact psi_le_psi_of (Or.inl h)
+      · rw [← h]
+    have hshOm : sh V V' (psi s z z) = psi (shf V V' s) z z := by rw [sh_psi_gt hVs, sh_z]
+    -- the components of `V′`
+    have hVpart : g' ∈ comps u V' → g' ≤ psi (shf V V' s) z z ∨
+        g' ≤ sh V V' (spArg a z (sumN Lv)) ∨ ∃ d ∈ comps u (shf V V' a), g' ≤ d := by
+      intro h
+      rcases hVD g' h with h1 | h1 | h1
+      · exact Or.inl (le_trans h1 hOmA)
+      · exact Or.inr (Or.inl h1)
+      · exact Or.inr (Or.inr h1)
+    unfold shf at hg'
+    obtain ⟨P, hP, hPs⟩ := add_eq_app_prefix V' (sh V V' (sub s V))
+    rw [hP, comps_app] at hg'
+    rcases List.mem_append.mp hg' with hg | hg
+    · obtain ⟨q, hq, hgq⟩ := comps_to_summand hg
+      exact hVpart (comps_of_mem_summands (hPs q hq) hgq)
+    · rcases comps_sh_levA V V' huV (size (sub s V)) (sub s V) g' (Nat.le_refl _) hg with
+        ⟨g, hgA, e⟩ | ⟨g, hgB, e⟩ | ⟨q, hq, hgq⟩
+      · rw [e]
+        have hgs := comps_sub_sub u s V (compsAN_sub V u _ hgA)
+        have hgot : isOT g = true := isOT_of_mem_comps u hsot hgs
+        rcases hKG s y rfl hVs _ g hgA with h | h | ⟨m, d, hd, h⟩
+        · left
+          have := sh_le_sh hV hV' hVV' hgot (isOT_psi_zz hsot) h
+          rwa [hshOm] at this
+        · right; left
+          exact sh_le_sh hV hV' hVV' hgot hBot h
+        · right; right
+          have hdot : isOT d = true :=
+            isOT_of_mem_comps u (isOT_sub_sfx ha V) (compsAN_sub V u m hd)
+          exact ⟨sh V V' d, compsAN_sub_shf hV hV' hVV huV ha hd, sh_le_sh hV hV' hVV' hgot hdot h⟩
+      · rw [e]
+        have hgs := comps_sub_sub u s V hgB
+        rcases hQ' g hgs with h | h | ⟨d, hd, h⟩
+        · exact Or.inl (le_trans h hOmS)
+        · exact Or.inr (Or.inl (le_trans h (le_sh hV hV' hVV' hBot)))
+        · rcases hKA d hd with hdd | ⟨d', hd', hdd⟩
+          · exact Or.inl (le_trans h (le_trans hdd hOmA))
+          · exact Or.inr (Or.inr ⟨d', hd', le_trans h hdd⟩)
+      · exact hVpart (comps_of_mem_summands hq hgq)
+  · exfalso
+    rw [sh_psi_le hVs, sh_z] at hcv'
+    simp only [psi.injEq] at hcv'
+    obtain ⟨rfl, rfl, -⟩ := hcv'
+    have h2 : psi (shf V V' a) z z < psi s y z := ht'.2
+    rw [T.psi_lt_psi] at h2
+    have hfs : shf V V' a ≤ s := by
+      rcases h2 with h | ⟨h, _⟩ | ⟨h, _⟩
+      · exact le_of_lt h
+      · rw [h]
+      · rw [h]
+    have : V' ≤ V := le_trans (le_shf hV hV' hVV' ha hVa) (le_trans hfs (le_of_not_gt hVs))
+    exact absurd hVV (not_lt.mpr this)
+
+#print axioms qVRAshK_KVRA4
+
+/-- **`T2VRAK KVRA4`** at a step of type `t = 2` from `FDIn` and `T2VRAK KAG2`. -/
+theorem t2VRAK_KVRA4_of_in {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
+    (C : StepCtx3 M ρ rk) (hz : col M (M.length - 1) ≠ (0, 0, 0))
+    (h2 : TRIO.srow M (M.length - 1) = 2) (hIn : T2CopyK FDIn M) (hAG : T2VRAK KAG2 M) :
+    T2VRAK KVRA4 M := by
+  have I := coreW C.S C.I
+  have hCR := t2CopyResV3 C.std C.ne I hz h2
+  intro r L hlen hr n hn σ ρP hCN hCP hGP i hri hi hg Lc c R hCL u hu huV
+  refine ⟨?_, hAG r L hlen hr n hn σ ρP hCN hCP hGP i hri hi hg Lc c R hCL u hu huV⟩
+  intro s y hcv hVs h1 h2'
+  obtain ⟨_, _, hV', hVV⟩ := hCR r L hlen hr n hn σ ρP hCN hCP hGP
+  have hrP : r < (G2 M r L (n - 1)).length := Nat.lt_of_le_of_lt hri hi
+  have hV := hGP.ot_v r hrP
+  have ha := hGP.ot_v i hi
+  have hVa := v_le_of_le1 (vMono1_of hCP hGP) (i + 1) r i (Nat.lt_succ_self i) hg
+  have hDom := (hIn r L hlen hr n hn σ ρP hCN hCP hGP i hri hi hg Lc c R hCL s y hcv hVs h1 h2').1
+  exact vDomU_of_VDomF hDom
+    (not_lt.mpr (le_trans huV (le_trans hVa (le_shf_self hV hV' (le_of_lt hVV) ha hVa))))
+
+/-- **The three fields of `M[n]`** (`t2_small_of_framesV3U4`) with the copy residuals `FDIn`, `T2VRACopyEsc3`,
+`T2VRAK KAG2`. -/
+theorem t2_small_of_frames_in {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
+    (C : StepCtx3 M ρ rk) (hz : col M (M.length - 1) ≠ (0, 0, 0))
+    (h2 : TRIO.srow M (M.length - 1) = 2) (hB : T2BelowAtV3U M ρ)
+    (hVS : T2SeedFrames QVSF M) (hFC : T2SeedFrames QFC M) (hSeedFO : T2SeedFrames QFO M)
+    (hIn : T2CopyK FDIn M)
+    (hSeed : T2VRASeed M) (hPre : T2VRAPre M ρ) (hCopy : T2VRACopyEsc3 M) (hAG : T2VRAK KAG2 M) :
+    ∀ n, 2 ≤ n → ∀ σ rkN, Cons (expand M n) σ → Rk (expand M n) rkN →
+    Good3 (expand M n) σ → PH3cG (expand M n) σ →
+      VSmallF (expand M n) σ ∧ FrameClosed (expand M n) σ ∧ VSmallRAll (expand M n) σ := by
+  have hl : 2 ≤ M.length := len2_of_t2 C hz h2
+  have I := coreW C.S C.I
+  have D := C.drop hl
+  have I1 := C.pre (M.length - 1) (by omega) (by omega)
+  have hag : ∀ τ, Cons (M.take (M.length - 1)) τ →
+      Agree (M.take (M.length - 1)) (drop1 M (M.length - 1) rk) τ :=
+    fun τ hτ => agree_of_cons I1.cons hτ I1.rank
+  have hVSN := vsmallF_expand_t2VV3U hB C.std C.ne I D hz h2
+    (fun τ hτ => ⟨good3_congr I1.good (hag τ hτ), vsmallF_of_clField hτ (good3_congr I1.good (hag τ hτ))
+      (clField_congr (Q := QVSF) (clField_of_vsmallF I1.cons I1.good I1.vs) (hag τ hτ))⟩) hVS
+  have hFCN := frameClosed_expand_t2KV3U hB C.std C.ne I D hz h2
+    (fun τ hτ => clField_congr (Q := QFC) I1.fc (hag τ hτ)) hFC
+    (t2CopyK_FDshAt_of_in C hz h2 hB hSeedFO hIn hAG)
+  have hVRA := vsmallRAll_expand_t2V3U3 qVRAshK_KVRA4 hB C.std C.ne I D hz h2 C.I.vra
+    (fun τ hτ => vsmallRAll_congr (hag τ hτ) I1.vra) hSeed hPre hCopy
+    (t2VRAK_KVRA4_of_in C hz h2 hIn hAG)
+  intro n hn σ _ hCN _ hGN _
+  exact ⟨hVSN n (by omega) σ hCN hGN, hFCN n (by omega) σ hCN, hVRA n (by omega) σ hCN⟩
+
+/-- **The input `hN`** (`T2SmallV3`) without `hVD`, `hFD`, `hCopy`: from `FDIn`, `T2VRACopyEsc3`, `T2VRAK KAG2`, the
+seed residuals, and the facts `T2BelowAtV3U`, `T2SeedFrames QFO`, `SeedVFResV3`, `T2C2Kids` of the chain (the inputs of
+`hN_of5` and the input `hFO` of the engines). -/
+theorem hN_of_in (hBXU : T2AtV3 T2BelowAtV3U)
+    (hFO : T2AtV3 (fun M _ => T2SeedFrames QFO M))
+    (hVF : T2AtV3 (fun M ρ => SeedVFResV3 M ρ))
+    (hK : T2AtV3 (fun M ρ => ∀ r L q k, r + L + 1 = M.length → par M 2 (r + L) = some r →
+      par M 0 (r + L) = some q → q ≠ r → (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = some k →
+      T2C2Kids M ρ r L q))
+    (hQN : T2AtV3 (fun M ρ => ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r →
+      par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
+    (hC : T2AtV3 (fun M _ => T2VRASeedC M))
+    (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
+    (hIn : T2AtV3 (fun M _ => T2CopyK FDIn M))
+    (hE3 : T2AtV3 (fun M _ => T2VRACopyEsc3 M)) :
+    T2SmallV3 := by
+  intro M ρ rk C hz h2
+  have I : Inv3W M ρ rk := coreW C.S C.I
+  have hS := seed_frames_VFV3 C hz h2 (hVF M ρ rk C hz h2)
+  have hVS : T2SeedFrames QVSF M :=
+    fun r L hlen hr n hn hlow σ hσ hG i hi Lc c R hcl => (hS r L hlen hr n hn hlow σ hσ hG i hi Lc c R hcl).1
+  have hFC : T2SeedFrames QFC M :=
+    fun r L hlen hr n hn hlow σ hσ hG i hi Lc c R hcl => (hS r L hlen hr n hn hlow σ hσ hG i hi Lc c R hcl).2.2
+  have hPre : T2VRAPre M ρ := hPre_of hBXU (fun M ρ rk C hz h2 => (hVF M ρ rk C hz h2).pf) hK M ρ rk C hz h2
+  have hSeed : T2VRASeed M :=
+    t2VRASeed_ofV3 (hBXU M ρ rk C hz h2) C.std C.ne I C hz h2 C.I.vra (hVF M ρ rk C hz h2).pf
+      hPre (hQN M ρ rk C hz h2) (hC M ρ rk C hz h2)
+      (fun r L q k hlen hr hq hqr hcl hu =>
+        t2C2QKids_of_kids C.std C.ne I hz h2 hlen hr hq hqr (hK M ρ rk C hz h2 r L q k hlen hr hq hqr hcl hu))
+  exact t2_small_of_frames_in C hz h2 (hBXU M ρ rk C hz h2) hVS hFC (hFO M ρ rk C hz h2)
+    (hIn M ρ rk C hz h2) hSeed hPre (hE3 M ρ rk C hz h2) (hAG M ρ rk C hz h2)
+
+#print axioms t2VRAK_KVRA4_of_in
+#print axioms t2_small_of_frames_in
+#print axioms hN_of_in
+
+end Ytosk.ACpF
