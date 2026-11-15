@@ -64,29 +64,35 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
     The inputs are then `QNFrameInputsL` = `TP1LeafS`, `TPLoSX`, `AbsDSX`, `AbsUS`: four statements of one kind,
     "a comparison made by the evaluator of `M` keeps its result when the hole `Ω_{μ+1}` is replaced by the seed".
   - `tp1LeafS_of_pfx_ctx` (`V3AFrMain.lean`): at a step, the shape form `TP1LeafPfx` gives `TP1LeafS`.
-- **Which statements need that `N` is standard** (`probe_struct.py`, `probe_nonstd.py`: non-standard matrices below
-  SRO that have every structural field of `SInv`, `SInvX`; "carried" = the value fields `cons`, `good`, `rank`,
-  `vs`, `fc`, `fo`, `kd`, `td`, `ph`, `fc3`, `vra`, `rootS`, `rootP` of `Inv3V3`, checked by
-  `tmp/wf/WfInvX/audit.py`):
+- **Which statements need that `N` is standard** (`probe_struct.py`, `probe_nonstd.py`, `probe_lastcol.py`:
+  non-standard matrices below SRO that have every structural field of `SInv`, `SInvX`; "carried" = the value
+  fields `cons`, `good`, `rank`, `vs`, `fc`, `fo`, `kd`, `td`, `ph`, `fc3`, `vra`, `rootS`, `rootP` of `Inv3V3`,
+  checked by `tmp/wf/WfInvX/audit.py`). The non-standard matrices come from three searches: all 795,960
+  structurally valid ones up to 8 columns (`struct8.json`); 31,632 mutations of standard matrices up to 45 columns
+  (`nonstd_t1.json`, `nonstd_bad2.json`, `nonstd_leaf2.json`, `nonstd_aus.json`), 1,881 of them with every carried
+  field; 32,615 matrices `S ++ [x]` with `S` standard and `x` any column that keeps the structural fields
+  (`lastcol.json`, seeds from 24 sets), 1,778 of them with every carried field.
+  - `TP1LeafG` (and `TP1C`) needs that `N` itself is standard; so do the two parts of `TP1WLeafG`, which each fail
+    on a non-standard matrix with every carried field (`nonstd_leaf2.json`). `TP1LeafG` is false on the
+    21-column matrix `N₁` = `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)`,
+    which is not standard, has every structural field and every carried field, and whose proper prefixes are all
+    standard (`i = 8`, `c = 12`, `s = ω^2`, `k = Ω_1`, `fsD(k, η) = ω`). On `N₁` the forms at the seed `TP1S` and
+    `TP1LeafS` hold. See `frame-leaf`.
   - `adsx`, `aus`, `tplosx` need carried fields of `N`, and are not known to need more. `AbsDSX` and `TPLoSX` are
     false on the 11-column matrix `N₂` = `(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(2,1,0)(3,2,1)(4,2,1)(5,1,0)`,
     built by hand: it is not standard, has every structural field and `cons`, `rank`, `good`, and fails `vs`,
     `fc3`, `vra` (`v(1) = ψ_0(Ω_{Ω_1})` is above the seed `ψ_0(Ω_{v(1) + ω^2})`; `i = 8` for `AbsDSX`, `c = 1`
-    and `c = 7` for `TPLoSX`). On the non-standard matrices with every carried field there is no failure: 1,881
-    such matrices among the mutations of standard matrices up to 45 columns (`nonstd_t1.json`, `nonstd_bad2.json`,
-    `nonstd_leaf2.json`, `nonstd_aus.json`), instances 1,397, 524, 3,145. The searches found no failure on the
-    other non-standard matrices either (all 795,960 structurally valid non-standard matrices up to 8 columns,
-    `struct8.json`, instances 2,841, 34, 8,262; all 31,632 non-standard mutations, instances 25,701, 10,666,
-    48,965): a failure needs a shape like `N₂`, which they did not reach.
-  - `TP1LeafG` (and `TP1C`) needs that `N` itself is standard. It is false on the 21-column matrix
-    `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)`,
-    which is not standard, has every structural field and every carried field, and whose proper prefixes are all
-    standard (`i = 8`, `c = 12`, `s = ω^2`, `k = Ω_1`, `fsD(k, η) = ω`). On this matrix `TP1S` and `TP1LeafS` hold.
-    See `frame-leaf`.
-  - `TP1S`, `TP1LeafS` (the forms at the seed that the consumer needs): 0 failures on the non-standard matrices
-    that have `Good3` (`nonstd_leaf2.json`, `nonstd_bad2.json`, `nonstd_aus.json`: 3,865 such matrices; instances
-    10,700 and 565; of these, 1,655 and 206 on matrices with every carried field), where `TP1LeafG` fails 14
-    times. They fail where `Good3` fails (180 instances each, among the mutations of the bad-shape matrices).
+    and `c = 7` for `TPLoSX`). On the non-standard matrices with every carried field there is no failure
+    (mutations: instances 1,397, 524, 3,145; `S ++ [x]`: 281, 34, 884). The three searches found no failure on the
+    other non-standard matrices either (instances: up to 8 columns 2,841, 34, 8,262; mutations 25,701, 10,666,
+    48,965; `S ++ [x]` 27,797, 4,606, 70,387): a failure needs a non-standard prefix like that of `N₂`, which they
+    did not reach.
+  - `TP1S`, `TP1LeafS` (the forms at the seed that the consumer needs) need carried fields too. `TP1S` is false on
+    the 12-column matrix `N₃` = `(0,0,0)(1,1,1)(2,1,0)(3,2,1)(4,1,0)(5,2,1)(6,0,0)(6,0,0)(5,2,0)(3,1,0)(4,2,1)(5,2,0)`
+    (`i = 2`, `c = 9`): not standard, its 11-column prefix is standard, `ph` is the only carried field that fails.
+    On the non-standard matrices with every carried field there is no failure (mutations: `TP1S` 1,655 instances,
+    `TP1LeafS` 206; `S ++ [x]`: `TP1S` 2,059), while `TP1LeafG` fails there 10 times. `TP1LeafS` had no failure on
+    the non-standard matrices with `Good3` (565 instances) and fails without `Good3` (180 of 852).
   - So the four inputs `TP1LeafS`, `TPLoSX`, `AbsDSX`, `AbsUS` are candidates for a proof from `Inv3V3` of the
     matrix itself (the carried fields), without its history; `TP1LeafG` is not.
   - Of the unread fields, `tploq`, `tplon`, `adn0` had 0 failures on the non-standard matrices; `trigs` and both
@@ -96,7 +102,7 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
   1. Remove from `Inv3V3` the ten fields `adsx`, `aus`, `tp1`, `tplosx`, `tp1w`, `tploq`, `auw0`, `trigs`,
      `tplon`, `adn0`. Then `FrameV3`, `FrameAtN`, `HFrameV3` and the two leaf conditions are no longer needed to
      build `Inv3V3` (`inv3V3_of_parts` takes `CarryV3` and the fields proved from structure), and this lemma
-     disappears from the top theorems. The places to edit are listed in `frame-unused`.
+     disappears from the top theorems.
   2. Use `qn_carrierV3_of_inputsL` in place of `qn_carrierV3`, and ask `QNFrameInputsL M ρ rk` as a further input
      of the step `t = 1`, `q ≠ r` (the lemma `t1-qn-inputs`), where `StepCtx3 M ρ rk` is available. There a proof
      may use `Inv3V3` of `M` and of its prefixes and the drop relations without circularity. In the present form

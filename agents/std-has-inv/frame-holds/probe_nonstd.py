@@ -13,6 +13,8 @@ usage: nice -n 15 python3 probe_nonstd.py OUT.json CAP MAXLEN NPROC SETFILE...
   env BADONLY=1: only seeds on which AbsDS (without the bad-shape disjunct) fails.
   env LEAFONLY=1: only seeds with a limit leaf pair of TP1LeafG.
   env AUSONLY=1: only seeds with an instance of AbsUS that does not hold at the index E (it needs the seed).
+  env DUMPOK=path: append the non-standard matrices with every carried field to path.<pid> (for a second
+  generation of mutations; a SETFILE ending in .txt is read as one matrix per line).
 Tags: CARRY_OK (every carried field holds), GOOD3 carry_bad (cons, rank, good hold, another carried field
 fails), good3_bad.
 """
@@ -72,6 +74,8 @@ def measure(M):
     g = not any(f in bad for f in ('cons', 'good', 'rank'))
     tag = 'CARRY_OK' if not bad else ('GOOD3 carry_bad' if g else 'good3_bad')
     cnt['nonstd ' + tag] += 1
+    if not bad and os.environ.get('DUMPOK'):     # keep the non-standard matrices with every carried field
+        with open('%s.%d' % (os.environ['DUMPOK'], os.getpid()), 'a') as fo: fo.write(F.ms(M) + '\n')
     for k, v in c2.items():
         if '|' in k and (k.split('|')[1].startswith(('E:', 'P:', 'seed', 'Dframe', 'bad')) or k.startswith('tp1D')):
             cnt['%s %s' % (tag, k)] += v
@@ -111,7 +115,12 @@ if __name__ == '__main__':
         key = '%s@%d,len<=%d' % (name, cap, maxlen)
         if key in res: continue
         t0 = time.time()
-        mats = [[tuple(c) for c in m] for m in A.load(f) if 2 <= len(m) <= maxlen]
+        if f.endswith('.txt'):                  # one matrix per line, as (a,b,c)(a,b,c)...
+            import re
+            raw = [[tuple(map(int, t)) for t in re.findall(r'\((\d+),(\d+),(\d+)\)', l)] for l in open(f) if l.strip()]
+        else:
+            raw = A.load(f)
+        mats = [[tuple(c) for c in m] for m in raw if 2 <= len(m) <= maxlen]
         if os.environ.get('T1ONLY'): mats = [m for m in mats if m[-1][1] != 0 and m[-1][2] == 0]
         if os.environ.get('LEAFONLY'):  # only seeds with a limit leaf pair of TP1LeafG
             mats = [m for m in mats if F.measure(m)[0].get('leaf.cases', 0)]
