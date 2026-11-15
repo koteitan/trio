@@ -2,7 +2,7 @@
 
 # c1-rules
 
-case C1: the two frame rules of the flow (`C1RuleC`, `C1RuleB`)
+case C1: the two frame rules of the flow, with the relation for every `k` (`C1RuleCA`, `C1RuleBA`)
 
 Status: 🚨 open
 
@@ -20,7 +20,9 @@ Two rules:
 
 "Changes" is the set `ChgX M x` of `V3Chg.lean`. `bumpC1Star_of_rules` proves `BumpC1Star` from the two rules and `C1Form` (`X_M ≠ 0`, `X_M` not a successor), which is proved (`c1Form_holds`).
 
-Lean: `ALbB.SVk`, `ALbB.SAk`, `ALbB.C1RuleC`, `ALbB.C1RuleB`, `ALbB.C1Form`, `ALbB.bumpC1Star_of_rules` (`V3ALbBFlow.lean`); `ALbB.c1Form_holds`, `ALbB.hCntRoot2Bump_of_leaves3` (`V3ALbBForm.lean`); `ALbB.FrameC`, `ALbB.sib_before_unchanged`, `ALbB.c1RuleC_frame` (`V3ALbBRuleC.lean`)
+The open statements are the two rules with the relation for every `k` at once: `C1RuleCA`, `C1RuleBA` are `C1RuleC`, `C1RuleB` with `SVall d` (`∀ k, SVk d`) and `SAall d` (`∀ k, SAk d`) in place of `SVk`, `SAk`. They follow from `C1RuleC`, `C1RuleB` (`c1RuleCA_of`, `c1RuleBA_of`), and they give `BumpC1Star` (`bumpC1Star_of_rulesA`).
+
+Lean: `ALbB.SVk`, `ALbB.SAk`, `ALbB.C1RuleC`, `ALbB.C1RuleB`, `ALbB.C1Form`, `ALbB.bumpC1Star_of_rules` (`V3ALbBFlow.lean`); `ALbB.c1Form_holds`, `ALbB.hCntRoot2Bump_of_leaves3` (`V3ALbBForm.lean`); `ALbB.FrameC`, `ALbB.sib_before_unchanged`, `ALbB.c1RuleC_frame` (`V3ALbBRuleC.lean`); `ALbB.SVall`, `ALbB.SAall`, `ALbB.C1RuleCA`, `ALbB.C1RuleBA`, `ALbB.c1RuleCA_of`, `ALbB.c1RuleBA_of`, `ALbB.bumpC1Star_of_rulesA`, `ALbB.hCntRoot2Bump_of_leavesA` (`V3ALbBFlowA.lean`)
 
 ## Tree
 
@@ -29,6 +31,7 @@ No children. This lemma is a leaf.
 ## Points
 
 - Measured with the strict predicates (`p8_rules.py`, `k = 0 … 3`, the set `ChgX` computed as the closure of its Lean definition), the 80 sets below 100 MB capped at 6,000 each (`p8_rules_all_cap6000.log`): 4,982 instances of C1; `C1RuleC` 21,004 instances with `w ≠ r` and 19,928 with `w = r`, 0 failures; `C1RuleB` 19,444 instances, 0 failures; the source `SVk q` 19,928 of 19,928.
+- The measurements below are for the rules with one `k` (`C1RuleC`, `C1RuleB`); they imply the rules for every `k`. The rules for every `k` are the ones to prove: their premise is stronger. The counterexamples to the term form with one `k` violate the premise at `k = 0`; with the premise for `k = 0 … 4` the term form of the rule of the last counted child has no counterexample in the family of `cex_term.py` (12 instances) and in random sampling up to size 5 (13,229 and 12,510 instances; `test_allk.py`, `test_allk_5_300000_9.log`). Larger terms were not tested.
 - How the reduction works: the flow induction of the order side (`flow_sib2`, `flow_top2` in `V3FlowG2.lean`) is stated for arbitrary predicates `SV`, `SA` on the columns; it walks from the source `q` (a changed `v` with `CL T q = []`) to `r` and returns `SA r`. `bumpC1Star_of_rules` follows `c1_strict_of_rules` (`V3C1Src.lean`) with `SV = SVk`, `SA = SAk`.
   - Source: `v_M(q) = V + ω^(S+1)` (`AQN.qn_vq_eq`), `v_T(q) = s′` (`c_vqP_of_un`), and `fsD(V + ω^(S+1), k) < shf^k(s′)` (`fsD_lt_tqN'`, `V3ALbBTerm.lean`).
   - Upgrade rule: if `i` upgrades to `j`, then `v(i) = v(j)` in `M` (`v_upg_eq`) and in `T` (`v_upg_takeG`), so `SVk j` gives `SVk i`.

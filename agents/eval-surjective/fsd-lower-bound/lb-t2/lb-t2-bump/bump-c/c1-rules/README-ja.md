@@ -2,7 +2,7 @@
 
 # c1-rules
 
-場合 C1: 流れの 2 つの枠の規則（`C1RuleC`・`C1RuleB`）
+場合 C1: すべての `k` についての関係を持つ、流れの 2 つの枠の規則（`C1RuleCA`・`C1RuleBA`）
 
 状態: 🚨 未証明
 
@@ -20,7 +20,9 @@
 
 「変わる」は `V3Chg.lean` の集合 `ChgX M x`。`bumpC1Star_of_rules` は、この 2 つの規則と `C1Form`（`X_M ≠ 0`、`X_M` は後続でない）から `BumpC1Star` を証明する。`C1Form` は証明済み（`c1Form_holds`）。
 
-Lean: `ALbB.SVk`, `ALbB.SAk`, `ALbB.C1RuleC`, `ALbB.C1RuleB`, `ALbB.C1Form`, `ALbB.bumpC1Star_of_rules` (`V3ALbBFlow.lean`); `ALbB.c1Form_holds`, `ALbB.hCntRoot2Bump_of_leaves3` (`V3ALbBForm.lean`); `ALbB.FrameC`, `ALbB.sib_before_unchanged`, `ALbB.c1RuleC_frame` (`V3ALbBRuleC.lean`)
+未証明の主張は、すべての `k` についての関係をまとめて持つ 2 つの規則である: `C1RuleCA`・`C1RuleBA` は、`C1RuleC`・`C1RuleB` の `SVk`・`SAk` を `SVall d`（`∀ k, SVk d`）・`SAall d`（`∀ k, SAk d`）に替えたもの。これらは `C1RuleC`・`C1RuleB` から出て（`c1RuleCA_of`・`c1RuleBA_of`）、`BumpC1Star` を与える（`bumpC1Star_of_rulesA`）。
+
+Lean: `ALbB.SVk`, `ALbB.SAk`, `ALbB.C1RuleC`, `ALbB.C1RuleB`, `ALbB.C1Form`, `ALbB.bumpC1Star_of_rules` (`V3ALbBFlow.lean`); `ALbB.c1Form_holds`, `ALbB.hCntRoot2Bump_of_leaves3` (`V3ALbBForm.lean`); `ALbB.FrameC`, `ALbB.sib_before_unchanged`, `ALbB.c1RuleC_frame` (`V3ALbBRuleC.lean`); `ALbB.SVall`, `ALbB.SAall`, `ALbB.C1RuleCA`, `ALbB.C1RuleBA`, `ALbB.c1RuleCA_of`, `ALbB.c1RuleBA_of`, `ALbB.bumpC1Star_of_rulesA`, `ALbB.hCntRoot2Bump_of_leavesA` (`V3ALbBFlowA.lean`)
 
 ## ツリー
 
@@ -29,6 +31,7 @@ Lean: `ALbB.SVk`, `ALbB.SAk`, `ALbB.C1RuleC`, `ALbB.C1RuleB`, `ALbB.C1Form`, `AL
 ## ポイント
 
 - 狭義の述語での測定（`p8_rules.py`、`k = 0 … 3`、集合 `ChgX` は Lean の定義の閉包として計算）、100 MB より小さい 80 集合の 6,000 個まで（`p8_rules_all_cap6000.log`）: C1 は 4,982 件。`C1RuleC` は `w ≠ r` が 21,004 件、`w = r` が 19,928 件で、例外 0。`C1RuleB` は 19,444 件で、例外 0。源 `SVk q` は 19,928 件中 19,928 件。
+- 下の測定は 1 つの `k` についての規則（`C1RuleC`・`C1RuleB`）のもので、そこからすべての `k` についての規則が出る。証明するのはすべての `k` についての規則のほうである: 前提が強い。1 つの `k` での項の形の反例は、`k = 0` での前提を破っている。前提を `k = 0 … 4` で置くと、最後の数える子の規則の項の形は、`cex_term.py` の族（12 件）でも、大きさ 5 までの無作為抽出（13,229 件・12,510 件。`test_allk.py`・`test_allk_5_300000_9.log`）でも反例がない。それより大きい項は試していない。
 - 帰着の仕組み: 順序保存の側の流れの帰納法（`V3FlowG2.lean` の `flow_sib2`・`flow_top2`）は、列についての任意の述語 `SV`・`SA` で述べてある。源 `q`（`v` が変わり、`CL T q = []` である列）から `r` まで歩き、`SA r` を返す。`bumpC1Star_of_rules` は `c1_strict_of_rules`（`V3C1Src.lean`）を `SV = SVk`・`SA = SAk` でたどる。
   - 源: `v_M(q) = V + ω^(S+1)`（`AQN.qn_vq_eq`）、`v_T(q) = s′`（`c_vqP_of_un`）、`fsD(V + ω^(S+1), k) < shf^k(s′)`（`fsD_lt_tqN'`、`V3ALbBTerm.lean`）。
   - 上げの規則: `i` が `j` へ上げるなら、`M` でも（`v_upg_eq`）`T` でも（`v_upg_takeG`）`v(i) = v(j)`。よって `SVk j` から `SVk i` が出る。

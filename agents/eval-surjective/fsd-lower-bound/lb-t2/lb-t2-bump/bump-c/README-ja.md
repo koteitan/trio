@@ -12,13 +12,13 @@
 
 基 `(o, r)` より上の鎖は証明済みなので、主張は基での関係（`BumpBase SubC`: `fsD(o_A(r), k) < o_N(r)`、かつ `o_A(r) = ψ_{v(r)}(X)`、`X ≠ 0`、`X` は後続でない）から出る。基は `upg(x − 1)` で分ける: C1（`none`）と C2（`some k`）。
 
-`hCntRoot2BumpC_of_star` は、`BumpC1Star`（場合 C1）と `BumpBase SubC2`（場合 C2）から主張を証明する。`bumpC1Star_of_rules` は、2 つの枠の規則 `C1RuleC`・`C1RuleB` と `C1Form` から `BumpC1Star` を証明する。`C1Form` は証明済み（`c1Form_holds`）。`C1RuleC` の行列の部分は証明済み（`c1RuleC_frame`）。
+`hCntRoot2BumpC_of_star` は、`BumpC1Star`（場合 C1）と `BumpBase SubC2`（場合 C2）から主張を証明する。`bumpC1Star_of_rules` は、2 つの枠の規則 `C1RuleC`・`C1RuleB` と `C1Form` から `BumpC1Star` を証明する。`C1Form` は証明済み（`c1Form_holds`）。`C1RuleC` の行列の部分は証明済み（`c1RuleC_frame`）。すべての `k` についての関係を持つ規則（`C1RuleCA`・`C1RuleBA`）で足りる（`bumpC1Star_of_rulesA`）。
 
 Lean: `ALbB.SubC`, `ALbB.HCntRoot2BumpC` (`V3ALbBMain.lean`); `ALbB.BumpBase`, `ALbB.hCntRoot2Bump_of_base`, `ALbB.hCntRoot2BumpC_of` (`V3ALbBC.lean`); `ALbB.SubC1`, `ALbB.SubC2`, `ALbB.BumpC1Star`, `ALbB.base_c1`, `ALbB.hCntRoot2BumpC_of_star` (`V3ALbBC1.lean`); `ALbB.bumpC1Star_of_rules` (`V3ALbBFlow.lean`); `ALbB.c1Form_holds` (`V3ALbBForm.lean`)
 
 ## ツリー
 
-- 🚨 [c1-rules](c1-rules/README-ja.md) — 場合 C1: 流れの 2 つの枠の規則（`C1RuleC`・`C1RuleB`）
+- 🚨 [c1-rules](c1-rules/README-ja.md) — 場合 C1: すべての `k` についての関係を持つ、流れの 2 つの枠の規則（`C1RuleCA`・`C1RuleBA`）
 - 🚨 [c2-base](c2-base/README-ja.md) — 場合 C2: 基 `(o, r)` での関係（`BumpBase SubC2`）
 
 依存（子ではない）: [std-has-inv](../../../../../std-has-inv/README-ja.md)
