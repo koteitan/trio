@@ -4,7 +4,7 @@
 
 the components of `a` and of `s − V` are dominated at each copy frame (`KAG2P`)
 
-Status: 🚨 open
+Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 ## Lemma
 
@@ -13,13 +13,23 @@ At a copy frame `(a, Lv, cv)` and a level `u` (as supplied by `T2VRAK`), with `f
 1. outside the initial-part case (the case where `V`, `V′`, `a`, `u`, `f(a)` are in standard form, `u ≤ V ≤ a`, `V < V′` and `V′ = V + W`): every component `d` of `a` at `u` satisfies `d ≤ Ω_{f(a)}` or `d ≤ d′` for a component `d′` of `f(a)` at `u`,
 2. if `cv = ψ_s(y)` and `V < s`: every `g ∈ compsAN V u n (s − V)` satisfies `g ≤ Ω_s`, or `g ≤ spArg(a, 0, ΣLv)`, or `g ≤ d` for some `d ∈ compsAN V u m (a − V)`.
 
-Lean: `KAG2P`, `kag2_first_of_prefix`, `kAG2_of_P` (`V3KAG2Prefix.lean`)
+Lean: `KAG2P`, `kag2_first_of_prefix`, `kAG2_of_P` (`V3KAG2Prefix.lean`). The reduction: `t2VRAK_KAG2P_of_edge`, `ka_of_edge`, `ka_aux`, `KAEdge`, `KG2` (`V3ACpVKA.lean`, namespace `Ytosk.ACpV`).
 
 ## Tree
 
-No children. This lemma is a leaf.
+- 🚨 [root-edge](root-edge/README.md) — a summand of `V` that is not a summand of `V′` has its components at `u` below `Ω_{V′}` (`KAEdge`)
+- 🚨 [moving-comps](moving-comps/README.md) — the components at the moving positions of `s − V` are dominated (`KG2`, the second field unchanged)
 
 ## Points
 
-- Field 1 in the initial-part case is proved (`kag2_first_of_prefix`). Outside that case the statement about terms alone is false (term size 8–9; `tmp/claude/kag2_term.py`, `kag2_prefix.py`), so the relation between `V`, `V′` and `a` from the matrix is needed, as in `../v-dom`.
-- Measured with 0 failures on the 86 sets. Not proved.
+- **Proved (`t2VRAK_KAG2P_of_edge`, green, axioms `propext`, `Classical.choice`, `Quot.sound`)**: the hypothesis `hAGP` of `translation_order_res30`, in its exact type, follows from `KAEdge` and `KG2` at the copy frames. Field 1 is derived for every copy frame, also in the initial-part case; `KAEdge` holds trivially there (`kAEdge_of_prefix`).
+- Users of the fields: only `qVRAshK_KVRA3` (`V3T2VRAK3.lean`), through `t2VRAK_KAG2_of_P` and `t2VRAK_KVRA3_of`. Field 1 (`hKA`) is read for a component `d` of `a` that bounds a component of `s − V` at a position that does not move. Field 2 (`hKG`) is read for a component of `s − V` at a moving position. Both are read only after `cv = ψ_s(y)`, `V < s`, the trigger and a nonzero high part of `y` are known.
+- How field 1 is reduced (`ka_aux`): `a = Q + (a − V)`, and the summands of `Q` are summands of `V` (`sub_split`, standard `V ≤ a`).
+  - A component of `a − V` is carried by `σ`, by the induction of `kag_prefix_aux` (its two statements, for `σ t` and for `f(a)`, are proved together).
+  - A component of a summand `q` of `Q`: if `q` is a summand of `V′`, it is kept in `f(a) = V′ + (a − V)`, because `q ≥` the head of `a − V` (`mem_summands_add_of_ge`). Otherwise `KAEdge` gives `g ≤ Ω_{V′} ≤ Ω_{f(a)}`.
+- `KAEdge` speaks of `V = v_P(r)`, `V′ = v_N(r + L)` and `u` only. The column `i`, the frame and `a` are gone.
+- Measured on the sample of 15 sets, 1,500 matrices each (`probe_ka.py`, `probe_ka_cap.log`):
+  - Field 1: 87,671 components are `≤ Ω_{f(a)}`. Of the 2,052 above `Ω_{f(a)}` every one is literally a component of `f(a)`. Outside the initial-part case all of them (168) come from `a − V`, none from `Q`.
+  - Field 2: 3,256 moving components are literally moving components of `a − V`; 7,231 are `≤ Ω_s`; 134 need `≤ spArg(a, 0, ΣLv)`. The third alternative is never needed with `g ≠ d`. Every frame with a moving component outside `a − V` has `P_1(c) = i`, row 2 of `c` equal to 1, and no upgrade at `c` (so `s = v_P(c) = a + ω^(1 + bump terms)`).
+- The statement about terms alone is false outside the initial-part case (term size 8–9; `tmp/claude/kag2_term.py`, `kag2_prefix.py`).
+- Probes of this directory: `probe_ka.py` (both fields), `probe_edge.py` (`KAEdge`). The frames and the loader are in `../v-dom/common.py`; the exact Lean form of `KAEdge` is measured by `../v-dom/measure_res.py`.

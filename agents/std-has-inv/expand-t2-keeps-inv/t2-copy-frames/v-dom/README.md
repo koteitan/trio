@@ -4,7 +4,7 @@
 
 the components of `V′` are dominated at each copy frame (`VDomU`)
 
-Status: 🚨 open
+Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 ## Lemma
 
@@ -12,14 +12,25 @@ At a copy frame `(a, Lv)` and a level `u` (as supplied by `T2VRAK`), with `f = s
 
 `g ≤ Ω_{f(a)}`, or `g ≤ sh V V′ (spArg(a, 0, ΣLv))`, or `g ≤ d` for a component `d` of `f(a)` at `u`.
 
-Lean: `VDomU` (`V3T2VRAK3.lean`), `vDomU_false` (`V3VDomUPrefix.lean`)
+Here `V = v_P(r)`, `V′ = v_N(r + L)`, `a = v_P(i)`, `P = M[n − 1]`, `N = M[n]`, `f(a) = V′ + σ(a − V)`.
+
+Lean: `VDomU` (`V3T2VRAK3.lean`), `vDomU_false` (`V3VDomUPrefix.lean`). The reduction: `t2VRAK_VDomU_of_R`, `vDomU_of_R`, `vdu_step`, `vdu_base`, `desc`, `VDomUR` (`V3ACpVVDom.lean`, namespace `Ytosk.ACpV`).
 
 ## Tree
 
-No children. This lemma is a leaf.
+- 🚨 [absorbed-at-base](absorbed-at-base/README.md) — at the base of the descent, the components of the absorbed summands of `V′` are dominated (`VDomUR`)
 
 ## Points
 
-- The statement about terms alone is false, even with the premise that `V` is an initial part of the summands of `V′` (`vDomU_false`; found at term size 8–9, `tmp/claude/vdomu_term.py`).
-- So the proof has to use the relation between `V = v_P(r)`, `V′ = v_N(r + L)` and `a = v_P(i)` that comes from the matrix. The initial-part premise holds in 72–74% of the frames.
-- Measured with 0 failures on the 86 sets. Not proved.
+- **Proved (`t2VRAK_VDomU_of_R`, green, axioms `propext`, `Classical.choice`, `Quot.sound`)**: the hypothesis `hVD` of `translation_order_res30`, in its exact type, follows from the residual `VDomUR` at the copy frames. The reduction is a statement about terms (`vDomU_of_R`: standard `V < V′`, standard `a`, `u ≤ V`); the matrix gives only the standard forms and `V < V′` (`t2CopyResV3`).
+- One field: `∀ g ∈ comps u V′, …`. One user: `qVRAshK_KVRA3` (`V3T2VRAK3.lean`, `hVpart`), reached through `t2VRAK_KVRA3_of` in `t2_small_of_framesV3U4` (`V3T2SmallV3U3.lean`). The user reads `VDomU` only after it has `cv = ψ_s(y)`, `V < s`, the trigger `B < y`, `Ω_a < ψ_s(y)` and a nonzero high part of `y`. A form of `VDomU` asked only at such frames would suffice; the type of `hVD` asks it at every copy frame.
+- How the reduction works, for a component `g` of a summand `q` of `V′`:
+  - Step (`vdu_step`): if the head of `a − V` has a subscript `s₀ > V`, the statement at `s₀` gives the statement at `a`. `f(s₀)` is the subscript of a summand of `f(a)`, so `Ω_{f(s₀)} ≤ Ω_{f(a)}` and the components of `f(s₀)` are components of `f(a)`. `desc V n a` iterates this step; `a* = desc V (size a) a`.
+  - Base (`vdu_base`): `a* − V = 0`, or its head `h = ψ_s(y)` has `s ≤ V`. Then `f(a*) = V′ + (a* − V)`, and `q` is kept in `f(a*)` (its components are components of `f(a*)`), or absorbed (`q < h`).
+  - An absorbed `q` is harmless if `s ≤ u` (no component at `u`, or `q = ψ_s(y′)` with `s = u` and `y′ < y`, and the standard form gives `comps u q ≤ y′`), and if `s = V` and `q` is a summand of `V` (its components are components of the subscript `V` of `h`).
+  - The rest is the residual `VDomUR`: `q` absorbed at the base, `u < s`, and not (`s = V` and `q` a summand of `V`).
+- The term lemmas were tested by brute force before Lean (`term_rec.py`): all standard terms of size ≤ 5 (11,523,080 tuples `(V, V′, a, u)`), and 1,568,303 random tuples built from terms of size ≤ 8 (`V′ = V + W`, `a = V + X` in 60% of them). 0 failures of the step and of the reduction. The residual itself is false for terms alone (it fails in 12,252 of the random tuples).
+- The relation from the matrix, measured on 15 sets, 1,500 matrices each (`probe4.py`, `probe4_cap.log`; 9,707 roots): `V = v_M(r)` (also for `n = 2`), and `V′ = add V W` with `W = 1`, or `W = last(v_N(q))` when `r + L` upgrades to `q = P_0(x)`. In Lean: `vx_eq`, `vr_N` (`n ≥ 3`), `vr_take_le` (`n = 2`, only `≤`) in `V3ExpT2X.lean`; `P_1(x) = r` (`par1_x_r`).
+- Measured structure on the same sample (`probe2.py`, `probe3.py`, `probe5.py`): no component of `V′` needs the second alternative `sh B`. A component above `Ω_{f(a)}` always lies in a summand of `V′` that is kept in `f(a)`. Every absorbed summand at the base with a nonzero component is of one of the harmless kinds: 1,246 through the subscript `V` (`s = V`), 38 with `s ≤ u`; the antecedent of `VDomUR` never has a nonzero component.
+- Earlier routes, already in Lean, that do not work: the one-step row-1 form `VAncStep` of every `M[n]` and `HVAncStd` are false on grafted standard matrices (`V3VAnc.lean`, `V3VAncStd.lean`, `Ytosk/desc.md` "T2VAncStep は偽"); `VDomF` at all levels fails 9 times on `graftE`; the statement about terms alone is false even when `V` is an initial part of `V′` (`vDomU_false`, term size 8–9, `tmp/claude/vdomu_term.py`).
+- Probes of this directory: `common.py` (frames exactly as `T2VRAK` quantifies them), `probe1.py`–`probe5.py`, `measure_res.py` (both residuals of this agent in one pass), `term_rec.py`.

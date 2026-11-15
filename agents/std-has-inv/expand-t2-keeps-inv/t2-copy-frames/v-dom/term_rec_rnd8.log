@@ -1,0 +1,6 @@
+terms of size <= 8 : 15884
+12252 residual fails
+5788 residual fails but VDu holds
+1556051 residual holds
+542808 step antecedent
+1568303 tested

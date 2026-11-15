@@ -1,0 +1,18 @@
+graftD.pkl 1500 {"all g in comps(fa) pre=False absorb=False": 522, "all g in comps(fa) pre=True absorb=False": 433, "all g in comps(fa) pre=True absorb=True": 415, "no comps": 395}
+graftE.pkl 1500 {"all g in comps(fa) pre=False absorb=False": 586, "all g in comps(fa) pre=True absorb=False": 1304, "all g in comps(fa) pre=True absorb=True": 855, "no comps": 769}
+graftw2.pkl 1500 {"all g in comps(fa) pre=False absorb=False": 16692, "all g in comps(fa) pre=True absorb=False": 1304, "all g in comps(fa) pre=True absorb=True": 855, "no comps": 769}
+Cprime.pkl 1500 {"LOST pre=True absorb=True a1=True a2=False a3=True ok=True": 3, "all g in comps(fa) pre=False absorb=False": 16692, "all g in comps(fa) pre=True absorb=False": 1793, "all g in comps(fa) pre=True absorb=True": 912, "no comps": 1244}
+deep3.pkl 1500 {"LOST pre=True absorb=True a1=True a2=False a3=True ok=True": 3, "all g in comps(fa) pre=False absorb=False": 16692, "all g in comps(fa) pre=True absorb=False": 2104, "all g in comps(fa) pre=True absorb=True": 966, "no comps": 1774}
+e3exp.pkl 1500 {"LOST pre=True absorb=True a1=True a2=False a3=True ok=True": 3, "all g in comps(fa) pre=False absorb=False": 16692, "all g in comps(fa) pre=True absorb=False": 2104, "all g in comps(fa) pre=True absorb=True": 966, "no comps": 1774}
+ext1.pkl 1500 {"LOST pre=True absorb=True a1=True a2=False a3=True ok=True": 3, "all g in comps(fa) pre=False absorb=False": 16692, "all g in comps(fa) pre=True absorb=False": 2436, "all g in comps(fa) pre=True absorb=True": 1159, "no comps": 1803}
+graftB.pkl 1500 {"LOST pre=True absorb=True a1=True a2=False a3=True ok=True": 3, "all g in comps(fa) pre=False absorb=False": 16812, "all g in comps(fa) pre=True absorb=False": 3254, "all g in comps(fa) pre=True absorb=True": 1319, "no comps": 2657}
+3 LOST pre=True absorb=True a1=True a2=False a3=True ok=True
+16812 all g in comps(fa) pre=False absorb=False
+3254 all g in comps(fa) pre=True absorb=False
+1319 all g in comps(fa) pre=True absorb=True
+2657 no comps
+EX LOST pre=True absorb=True a1=True a2=False a3=True ok=True (10, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(2,0,0)(3,1,1)(4,1,1)(4,1,0)(3,1,1)(4,1,1)', (2, 5, 7, '0', '0', 'p(1)', 'p(1+1)', 'p(1+1)', '0', ['1']))
+EX all g in comps(fa) pre=False absorb=False (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(6,2,0)(7,3,1)(8,3,1)(9,1,0)(3,2,1)', None)
+EX all g in comps(fa) pre=True absorb=False (2, '(0,0,0)(1,1,1)', None)
+EX all g in comps(fa) pre=True absorb=True (4, '(0,0,0)(1,1,1)(2,0,0)(1,1,1)', None)
+EX no comps (4, '(0,0,0)(1,1,1)(1,1,0)(2,2,1)', None)
