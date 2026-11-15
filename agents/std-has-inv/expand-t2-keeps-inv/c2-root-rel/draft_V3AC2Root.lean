@@ -31,6 +31,9 @@ Proved here:
 - `C2LastRw` when the arguments of `o(c₀)` in `M[n]` and in `M` have the same high part at `Ω_{s+1}`
   (`lhdE_step_same_hi`, `c2LastRw_of_hi`); the pairs with different high parts are the residual `C2LastRwHi`.
 
+- `C2LastRwHi` from the no-crossing condition `C2NoCross` (`argRel_subtree`, `c2LastRwHi_of_noCross`): by induction
+  along the last counted children inside the subtree of `c₀`, the argument of `o(i)` in `M[n]` is equal to, or `◁`,
+  the one in `M`; `C2NoCross` is a sufficient condition, not a consequence of `C2LastRwHi`;
 - `QVSF` at the frame of `q` when it rewrites with a nonzero high part: it is `QVRAt` at the level `v(r)`, a field of
   the open lemma `T2VRASeedC` (`c2QFrame_of_W`); the weak residual `C2QFrameW` asks `QVSF` only in the other case.
 
@@ -1032,6 +1035,182 @@ theorem c2LastRw_of_hi {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (I : In
 
 #print axioms c2LastRw_of_hi
 
+/-! ## `C2LastRwHi` from a no-crossing condition, by induction along the subtree of `c₀` -/
+
+/-- **A sufficient condition for `C2LastRwHi` (C2, no crossing)**, about the frame of `c₀` at `r` and the frames of
+the last counted children inside the subtree of `c₀`.  The columns of the subtree of `c₀` have the frame shape
+`FrameShape` (the same children, or the last counted child lowered by `◁`, or no counted child; not a bad-parent
+shape).  At each of these frames that rewrites in `M`: if the high parts (at `Ω_{s+1}`) of the arguments of the child
+in `M[n]` and in `M` differ, then both arguments have no low part and the frame rewrites in `M[n]` as well. -/
+def C2NoCross (M : Mat) (ρ : Valn) (r L q : Nat) : Prop :=
+  ∀ n, 2 ≤ n → ∀ σ, Cons (G2 M r L n) σ → Good3 (G2 M r L n) σ →
+    ∀ Lc0 c0, CL M r = Lc0 ++ [c0] →
+      (∀ i, Anc0 M c0 i → FrameShape M (G2 M r L n) ρ σ i) ∧
+      (∀ i, (i = r ∨ Anc0 M c0 i) → ∀ Lc c s y s' y', CL M i = Lc ++ [c] →
+        ρ.o c = psi s y z → σ.o c = psi s' y' z →
+        (lt (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) y = true ∧ lt (psi (ρ.v i) z z) (psi s y z) = true) →
+        (split y' (psi (succ s) z z)).1 ≠ (split y (psi (succ s) z z)).1 →
+        (split y (psi (succ s) z z)).2 = z ∧ (split y' (psi (succ s) z z)).2 = z ∧
+          (lt (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) y' = true ∧
+            lt (psi (ρ.v i) z z) (psi s' y' z) = true))
+
+/-- **The relation of the arguments inside the subtree of `c₀`**, by induction along the last counted children:
+for a column `i` of the subtree with `v_N(i) = v_M(i)`, the argument of `o_N(i)` is equal to, or `◁`, the argument
+of `o_M(i)`.  At a frame that does not rewrite: `lhdE_step_nn'`; with the same high part: `lhdE_step_same_hi`;
+otherwise, by the no-crossing condition, both states are the arguments of the child, one level down. -/
+theorem argRel_subtree {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (I : Inv3W M ρ rk)
+    {r L : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    {n : Nat} (hn : 2 ≤ n) {σ : Valn} (hCN : Cons (G2 M r L n) σ) (hGN : Good3 (G2 M r L n) σ)
+    {c0 : Nat}
+    (hFS : ∀ i, Anc0 M c0 i → FrameShape M (G2 M r L n) ρ σ i)
+    (hNC : ∀ i, Anc0 M c0 i → ∀ Lc c s y s' y', CL M i = Lc ++ [c] →
+        ρ.o c = psi s y z → σ.o c = psi s' y' z →
+        (lt (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) y = true ∧ lt (psi (ρ.v i) z z) (psi s y z) = true) →
+        (split y' (psi (succ s) z z)).1 ≠ (split y (psi (succ s) z z)).1 →
+        (split y (psi (succ s) z z)).2 = z ∧ (split y' (psi (succ s) z z)).2 = z ∧
+          (lt (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) y' = true ∧
+            lt (psi (ρ.v i) z z) (psi s' y' z) = true)) :
+    ∀ m i, M.length - i ≤ m → i < M.length → Anc0 M c0 i → σ.v i = ρ.v i →
+      LhdE (spArg (ρ.v i) z (sumN ((CL (G2 M r L n) i).map σ.o)))
+        (spArg (ρ.v i) z (sumN ((CL M i).map ρ.o))) := by
+  have hrx : r < r + L := par_lt M 2 _ _ hr
+  have hlN : (G2 M r L n).length = r + n * L := TRIO.gexp_length hlen
+  have hnL : 2 * L ≤ n * L := Nat.mul_le_mul_right L hn
+  intro m
+  induction m with
+  | zero => intro i hm hi; omega
+  | succ m ih =>
+    intro i hm hiM hA hvi
+    rcases hFS i hA with ⟨hv, hcl, hsame⟩ | ⟨hv, Lc, c, hclM, hclN, hsame, hl, hot, hchv, hchM⟩ | ⟨hN, hM0⟩
+    · rw [hcl, List.map_congr_left hsame]; exact Or.inl rfl
+    · have hcCL : c ∈ CL M i := by rw [hclM]; simp
+      have hcch := cl_mem_children hcCL
+      have hcM : c < M.length := (mem_children hcch).2
+      have hpc : par M 0 c = some i := (mem_children_iff.mp hcch).2
+      have hic : i < c := par_lt M 0 _ _ hpc
+      have hcN : c < (G2 M r L n).length := by rw [hlN]; omega
+      obtain ⟨y, hy⟩ := o_form I.cons I.good hcM
+      obtain ⟨y', hy'⟩ := o_form hCN hGN hcN
+      obtain ⟨hsM, hpM⟩ := cl_vals I.cons I.good hiM
+      rw [hclM, List.map_append, List.map_singleton] at hsM hpM
+      have hotM : isOT (ρ.o c) = true := I.good.ot_o c hcM
+      have hotN : isOT (σ.o c) = true := hot
+      have hl' := hl
+      rw [hclN, hclM, List.map_append, List.map_singleton, List.map_append, List.map_singleton,
+        List.map_congr_left hsame, hy, hy']
+      rw [hy] at hsM hpM hotM hl'
+      rw [hy'] at hotN hl'
+      have hp1 := List.pairwise_append.mp hpM
+      have hsN : ∀ t ∈ Lc.map ρ.o ++ [psi (σ.v c) y' z], Single t := by
+        intro t ht
+        rcases List.mem_append.mp ht with ht | ht
+        · exact hsM t (List.mem_append_left _ ht)
+        · simp at ht; rw [ht]; exact ⟨hotN, _, _, rfl⟩
+      have hpN : (Lc.map ρ.o ++ [psi (σ.v c) y' z]).Pairwise (fun a b => b ≤ a) := by
+        refine List.pairwise_append.mpr ⟨hp1.1, by simp, fun t ht b hb => ?_⟩
+        simp at hb; rw [hb]
+        exact le_trans (le_of_lt hl'.1) (hp1.2.2 t ht _ (by simp))
+      rw [spArg_snoc hsN hpN, spArg_snoc hsM hpM]
+      have hLs := sumN_dec (Lc.map ρ.o) (fun t ht => hsM t (List.mem_append_left _ ht)) hp1.1
+      have hBc : ∀ q ∈ summands (spArg (ρ.v i) z (sumN (Lc.map ρ.o))), psi (ρ.v c) y z ≤ q := by
+        apply spArg_summands_ge ⟨_, _, rfl⟩ (sumN (Lc.map ρ.o)) z hLs.1
+        · rw [hLs.2]; intro q hq; exact hp1.2.2 q hq _ (by simp)
+        · simp [summands]
+      -- a nonzero argument in `M[n]` keeps the subscript
+      have hsame_v : y' ≠ z → σ.v c = ρ.v c := by
+        intro hy'z
+        by_contra hne
+        have h := hchv hne
+        rw [hy'] at h
+        simp only [psi.injEq] at h
+        exact hy'z h.2.1
+      by_cases ht : lt (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) y = true ∧
+          lt (psi (ρ.v i) z z) (psi (ρ.v c) y z) = true
+      · by_cases hhi : (split y' (psi (succ (ρ.v c)) z z)).1 = (split y (psi (succ (ρ.v c)) z z)).1
+        · exact lhdE_step_same_hi hotM hotN (Or.inr hl') hBc ht hhi
+        · obtain ⟨hlo, hlo', ht'⟩ := hNC i hA Lc c _ _ _ _ hclM hy hy' ht hhi
+          have hy'z : y' ≠ z := ne_z_of_lt ht'.1
+          have hvc := hsame_v hy'z
+          rw [hvc] at ht' hotN ⊢
+          have hM1 : step (ρ.v i) (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) (ρ.v c) y z = y := by
+            unfold step; rw [if_pos ht]; exact H_of_lo_z hotM hlo
+          have hN1 : step (ρ.v i) (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) (ρ.v c) y' z = y' := by
+            unfold step; rw [if_pos ht']; exact H_of_lo_z hotN hlo'
+          rw [hM1, hN1]
+          -- one level down
+          have hAc : Anc0 M c0 c := Anc0.step hpc hA
+          have hih := ih c (by omega) hcM hAc hvc
+          have e1 := o_cl_eq I.cons I.good hcM
+          have e2 := o_cl_eq hCN hGN hcN
+          rw [hy] at e1; rw [hy', hvc] at e2
+          simp only [psi.injEq] at e1 e2
+          rw [e1.2.1, e2.2.1]
+          exact hih
+      · have hn' : ¬ (lt (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) y' = true ∧
+            lt (psi (ρ.v i) z z) (psi (σ.v c) y' z) = true) := by
+          intro ht'
+          have hy'z : y' ≠ z := ne_z_of_lt ht'.1
+          have hvc := hsame_v hy'z
+          rw [hvc] at ht' hl'
+          have hyy : y' < y := by
+            rcases psi_lt_psi_z_iff.mp hl'.1 with h | ⟨-, h⟩
+            · exact absurd h (lt_irrefl' _)
+            · exact h
+          exact ht ⟨lt_trans (show _ < y' from ht'.1) hyy,
+            lt_trans (show psi (ρ.v i) z z < psi (ρ.v c) y' z from ht'.2) hl'.1⟩
+        exact lhdE_step_nn' (Or.inr hl') hn' ht hBc
+    · rw [hN, hM0]; exact Or.inl rfl
+
+#print axioms argRel_subtree
+
+/-- **`C2LastRwHi` from the no-crossing condition** `C2NoCross` (and `C2LastShape`, which holds by
+`c2LastShape_holds`). -/
+theorem c2LastRwHi_of_noCross {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (I : Inv3W M ρ rk)
+    {r L q : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hSh : C2LastShape M ρ r L q) (hNC : C2NoCross M ρ r L q) : C2LastRwHi M ρ r L q := by
+  intro n hn σ hCN hGN Lc0 c0 s y s' y' hT hy hy' ht hhi
+  obtain ⟨hFS, hNC'⟩ := hNC n hn σ hCN hGN Lc0 c0 hT
+  obtain ⟨hlo, hlo', ht'⟩ := hNC' r (Or.inl rfl) Lc0 c0 s y s' y' hT hy hy' ht hhi
+  have hrx : r < r + L := par_lt M 2 _ _ hr
+  have hc0CL : c0 ∈ CL M r := by rw [hT]; simp
+  have hc0M : c0 < M.length := (mem_children (cl_mem_children hc0CL)).2
+  have hlN : (G2 M r L n).length = r + n * L := TRIO.gexp_length hlen
+  have hnL : 2 * L ≤ n * L := Nat.mul_le_mul_right L hn
+  have hc0N : c0 < (G2 M r L n).length := by rw [hlN]; omega
+  have hotM : isOT (ρ.o c0) = true := I.good.ot_o c0 hc0M
+  have hotN : isOT (σ.o c0) = true := hGN.ot_o c0 hc0N
+  rw [hy] at hotM; rw [hy'] at hotN
+  have hyz : y ≠ z := ne_z_of_lt ht.1
+  have hy'z : y' ≠ z := ne_z_of_lt ht'.1
+  -- the subscripts: `s = v_M(c₀)`, `s' = v_N(c₀)`, and they agree
+  obtain ⟨y0, hy0⟩ := o_form I.cons I.good hc0M
+  obtain ⟨y1, hy1⟩ := o_form hCN hGN hc0N
+  rw [hy] at hy0; rw [hy'] at hy1
+  simp only [psi.injEq] at hy0 hy1
+  have hvc : σ.v c0 = ρ.v c0 := by
+    by_contra hne
+    have h := ((hSh n hn σ hCN hGN Lc0 c0 hT).2 hne).1
+    rw [hy] at h
+    simp only [psi.injEq] at h
+    exact hyz h.2.1
+  have hss : s' = s := by rw [hy1.1, hy0.1, hvc]
+  subst hss
+  have hM1 : step (ρ.v r) (spArg (ρ.v r) z (sumN (Lc0.map ρ.o))) s' y z = y := by
+    unfold step; rw [if_pos ht]; exact H_of_lo_z hotM hlo
+  have hN1 : step (ρ.v r) (spArg (ρ.v r) z (sumN (Lc0.map ρ.o))) s' y' z = y' := by
+    unfold step; rw [if_pos ht']; exact H_of_lo_z hotN hlo'
+  rw [hM1, hN1]
+  have hih := argRel_subtree I hlen hr hn hCN hGN hFS (fun i hA => hNC' i (Or.inr hA))
+    (M.length - c0) c0 (le_refl _) hc0M (Anc0.refl c0) hvc
+  have e1 := o_cl_eq I.cons I.good hc0M
+  have e2 := o_cl_eq hCN hGN hc0N
+  rw [hy] at e1; rw [hy', hvc] at e2
+  simp only [psi.injEq] at e1 e2
+  rw [e1.2.1, e2.2.1]
+  exact hih
+
+#print axioms c2LastRwHi_of_noCross
+
 /-! ## The frame of `q`: `QVSF` from `T2VRASeedC` -/
 
 /-- **Residual (C2, the frame of `q` at `r` in `M[n]`), weak form**: `QPHs` and `QFC`, and `QVSF` only when the frame
@@ -1363,6 +1542,16 @@ theorem hVF21_of_qW (hK6 : T2AtV3 (fun M ρ => C2Kids6 M ρ))
 #print axioms hC2r_QPF_of_qW
 #print axioms hC2r_QVF_of_qW
 #print axioms hVF21_of_qW
+/-- **`C2LastRwHi` at every C2 configuration** from the open lemma `T2BelowAtV3U2` and the no-crossing condition
+`C2NoCross`. -/
+theorem hHi_of_noCross (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
+    (hNC : T2AtV3 (fun M ρ => C2At C2NoCross M ρ)) : T2AtV3 (fun M ρ => C2At C2LastRwHi M ρ) :=
+  fun M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu =>
+    c2LastRwHi_of_noCross (coreW C.S C.I) hlen hr
+      (c2LastShape_holds C hz h2 (hBXU2 M ρ rk C hz h2) hlen hr hq hqr hncl)
+      (hNC M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu)
+
+#print axioms hHi_of_noCross
 #print axioms hRw_of_hi
 #print axioms hC2R4_of_rwHi
 #print axioms hSh_holds
