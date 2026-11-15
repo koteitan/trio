@@ -34,7 +34,7 @@ Lean: `SeedRel`, `T2BelowSeedAtE`, `seedFactsD_of_rel`, `t2Below_of_seedE_abs` (
   - qn: `CL_N(r) = CL_M(r)`、前の子は `o` を保つ、`o_N(q) < o_M(q)` で、`o_N(q) ◁ o_M(q)` は一度も成り立たない（`o(q)` の添字が変わる: `v_N(q) = V + ω^E`、`v_M(q) = V + ω^{E+1}`）。`r` の `q` での枠は、いつも、`M` で書き換えず `N` で書き換える
   - sv: `CL_N(r) = CL_M(r) ++ [x]`。C1・C2: `CL_N(r) = CL_M(r) ++ [q]`。この 3 つの場合、`r` の前の子のどれかの `o` が `N` と `M` で違う（sv と C1 では `M.take x` の値である: `data_sv`・`data_C`）
   - `RwAbove M ρ r` は 103,638 歩のうち 50,014 歩で成り立つ
-- 偽の形: 「`X = P + t`、`X′ = P + t′` で、段 `u ≤ V` での `t′` の成分はどれも、`X′` 以下か、段 `u` での `P` か `V` の成分以下」（`../probe_tail.py` の欄 `dom`）。C1 の場合に破れる。そこでは、`X′` と `X` の間の項 `c` の成分による押さえが要る。件数と、見つかった最小の反例は `../tail_small_cap6000.log` にある。
+- 偽の形: 「`X = P + t`、`X′ = P + t′` で、段 `u ≤ V` での `t′` の成分はどれも、`X′` 以下か、段 `u` での `P` か `V` の成分以下」（`../probe_tail.py` の欄 `dom`。79 集合、`../tail_small_cap6000.log`）。qn の場合の 63,020 件中 102 件、C1 の場合の 9,964 件中 118 件で破れる。qr・sv・C2 ではすべての件で成り立つ。破れる所では、`X′` と `X` の間の項 `c` の成分による押さえが要る。見つかった最小の反例: `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(7,1,0)(5,1,0)(6,2,0)(3,2,1)`、`n = 2`、段 `u = 0`。
 - C の場合以外の `r` の数える子の減少は証明済み（`seed_dec_notC`。`../README-ja.md`）。C1 の場合は `data_C` と `CRel.decP`（`M.take x` での `r` の最後の数える子の添字が `v_N(q)` より大きい）から出るはずである。`CRel.decP` は未証明の補題 `HSibColV3` と `SeedVFResV3R21` から来る。行っていない。C2 の場合には、そのような補題がまだない。
 - 核心（`X′ < X`、`REr`、`RelR`）への既知の道は閉じた形によるもの。ここでは試していない。Lean のソースを読んで分かった、今あるもの:
   - `seed_r_value_qrV3`・`seed_r_value_qnV3`・`seed_r_value_svV3`・`seed_r_value_CV3`（`V3SeedPF.lean`）が、束 `QRRel`・`QNRel`・`SVRel`・`CRel` から `o_N(r)` の閉じた形（シフト `sh V V′` の反復）を与える
