@@ -1,0 +1,124 @@
+# done /home/koteitan/proofs/trio/tmp/wf/WfReM/graftM36.pkl matrices 1500 cum instances 2990 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfReM/graftM36x.pkl matrices 1500 cum instances 4648 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfB2L/lift1.pkl matrices 1500 cum instances 5702 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfB2L/lift2.pkl matrices 1500 cum instances 7326 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfB2L/g36_1.pkl matrices 1102 cum instances 7940 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfB2L/g36_2.pkl matrices 1500 cum instances 8552 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfSib/hunt_found.pkl matrices 10 cum instances 8552 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfAbsW/graft36.pkl matrices 100 cum instances 8752 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfAbsW/graft36b.pkl matrices 1500 cum instances 11752 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfAbsW/graft36c.pkl matrices 1500 cum instances 14752 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfAbsW/cex36.pkl matrices 1 cum instances 14754 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfB2S/graft4.pkl matrices 1500 cum instances 15306 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfB2S/graft5.pkl matrices 1500 cum instances 16114 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfH7W2/graft2.pkl matrices 1500 cum instances 17020 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfH7W2/graft3.pkl matrices 1500 cum instances 17256 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfQnE/graftQ1.pkl matrices 1500 cum instances 17256 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfQrH/graftH.pkl matrices 1500 cum instances 17706 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfInvD/graftD.pkl matrices 1500 cum instances 18224 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfCof/graftF.pkl matrices 1500 cum instances 19064 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfCofL/graftG.pkl matrices 1500 cum instances 19552 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfDrE/graftE.pkl matrices 1500 cum instances 20294 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfInvC/graftw1.pkl matrices 1500 cum instances 23294 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfInvC/graftw2.pkl matrices 1500 cum instances 26294 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfQnE/graftQ2.pkl matrices 1500 cum instances 26294 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfInvA/graftA1.pkl matrices 1500 cum instances 26294 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfInvA/graftA2.pkl matrices 1500 cum instances 26294 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfExQ/graftU.pkl matrices 1500 cum instances 26802 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfCof/graftF_a.pkl matrices 1500 cum instances 27696 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfCof/graftF_b.pkl matrices 1500 cum instances 28544 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfCofC/graftC.pkl matrices 1500 cum instances 28802 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfH7W/graft_b2.pkl matrices 1500 cum instances 30396 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfH7W/graft_sib.pkl matrices 1500 cum instances 30396 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfSdP/graftR.pkl matrices 1500 cum instances 31272 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfSrcA/grafts_ab.pkl matrices 0 cum instances 31272 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/Cprime.pkl matrices 1500 cum instances 32046 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/b2grow1.pkl matrices 1500 cum instances 32898 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/b2grow2.pkl matrices 1500 cum instances 33846 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/b2t0test.pkl matrices 135 cum instances 33846 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/cbadext.pkl matrices 1500 cum instances 36602 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/d3s.pkl matrices 1500 cum instances 37302 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/deep2.pkl matrices 1500 cum instances 37996 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/deep3.pkl matrices 1500 cum instances 38698 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/e3exp.pkl matrices 1500 cum instances 39522 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/expP.pkl matrices 1500 cum instances 40548 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext1.pkl matrices 1500 cum instances 40954 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext1x.pkl matrices 1500 cum instances 41550 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2b2.pkl matrices 1500 cum instances 43456 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2b2G.pkl matrices 1500 cum instances 45916 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2b2S.pkl matrices 1500 cum instances 47348 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2b2Sf.pkl matrices 0 cum instances 47348 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2b2St.pkl matrices 1500 cum instances 48780 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext3s.pkl matrices 1500 cum instances 49226 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftA.pkl matrices 1500 cum instances 50530 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftAb.pkl matrices 0 cum instances 50530 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftAn.pkl matrices 1500 cum instances 51834 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftB.pkl matrices 1500 cum instances 52294 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb.pkl matrices 756 cum instances 52510 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2.pkl matrices 1500 cum instances 53030 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2G.pkl matrices 1500 cum instances 53518 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2S.pkl matrices 1500 cum instances 54036 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2Sf.pkl matrices 468 cum instances 54180 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St.pkl matrices 1500 cum instances 54736 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St_g0.pkl matrices 1500 cum instances 54736 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St_g1.pkl matrices 1500 cum instances 54736 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St_g2.pkl matrices 1500 cum instances 57736 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St_p0.pkl matrices 1500 cum instances 57736 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St_p1.pkl matrices 1500 cum instances 57736 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St_x0.pkl matrices 1500 cum instances 57736 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St_x1.pkl matrices 1500 cum instances 57736 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St_x2.pkl matrices 1500 cum instances 60736 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBn.pkl matrices 1500 cum instances 61218 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBn2.pkl matrices 1500 cum instances 61598 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/shapegrow.pkl matrices 1500 cum instances 61958 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/std_a.pkl matrices 1500 cum instances 62358 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/std_ab2.pkl matrices 67 cum instances 62420 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/std_ab2G.pkl matrices 41 cum instances 62472 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/std_ab2S.pkl matrices 26 cum instances 62482 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/std_an2.pkl matrices 1500 cum instances 62922 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/t0ext.pkl matrices 1500 cum instances 62922 cum FAIL 0
+2956 C1 form ok
+2956 C1 hiX ok
+2956 C1 hiX' ok
+2956 C1 lt ok
+2956 C1 otX' ok
+2956 C1 relR ok
+46 C1 relR.how=cover
+2910 C1 relR.how=self
+2956 C1 rer ok
+610 C2 form ok
+610 C2 hiX ok
+610 C2 hiX' ok
+610 C2 lt ok
+610 C2 otX' ok
+610 C2 relR ok
+610 C2 relR.how=self
+610 C2 rer ok
+17984 qn form ok
+17984 qn hiX ok
+17984 qn hiX' ok
+17984 qn lt ok
+17984 qn otX' ok
+17984 qn relR ok
+1184 qn relR.how=cover
+16800 qn relR.how=self
+17984 qn rer ok
+34466 qr form ok
+34466 qr hiX ok
+34466 qr hiX' ok
+34466 qr lt ok
+34466 qr otX' ok
+34466 qr relR ok
+2980 qr relR.how=cover
+31486 qr relR.how=self
+34466 qr rer ok
+6906 sv form ok
+6906 sv hiX ok
+6906 sv hiX' ok
+6906 sv lt ok
+6906 sv otX' ok
+6906 sv relR ok
+4 sv relR.how=cover
+6902 sv relR.how=self
+6906 sv rer ok
+exit 0

@@ -1,6 +1,6 @@
 """t2-below, the seed part: the residual SeedRel of V3ABlwRel.lean, field by field (2026-11-15).
 usage: CAP=6000 nice -n 15 python3 probe_rel.py NPROC SET.pkl ...
-For N = M[n] (n = 2, 3), V = v_M(r):
+For N = M[n] (n = 2, 3; other values with the environment variable NS, e.g. NS=4,5), V = v_M(r):
   form : o_M(r) = psi_V(X), o_N(r) = psi_V(X')
   lt   : X' < X
   hiX, hiX' : every summand of X (of X') is >= Omega_{V+1}
@@ -19,6 +19,8 @@ from probe_inv3_prefix import Z, lt, le, isOT, summ, succ
 from lhd_exact import comps, indices, ex_K
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from probe_fields import case_of, mstr
+
+NS = tuple(int(k) for k in os.environ.get('NS', '2,3').split(','))   # the numbers n of copies that are measured
 
 def relR(V, Xp, X):
     us = set(); indices(Xp, us)
@@ -49,7 +51,7 @@ def one(raw):
         cnt[key + (' ok' if ok else ' FAIL')] += 1
         if not ok and (key not in ex or len(M) < ex[key][0]): ex[key] = (len(M), mstr(M), str(info)[:300])
     V = C.v(r); th = (succ(V), Z, Z)
-    for n in (2, 3):
+    for n in NS:
         N = [tuple(c) for c in B.trio.expand([list(c) for c in M], n)]; CN = A.ctx(N)
         if not CN.ok: continue
         old, new = C.o(r), CN.o(r)

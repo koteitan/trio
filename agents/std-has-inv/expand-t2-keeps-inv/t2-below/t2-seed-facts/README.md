@@ -27,9 +27,10 @@ No children. This lemma is a leaf.
 
 - What `SeedRel` gives (proved, `seedFactsD_of_rel`): `RClaimU U ρ σ r` for every `U`, `REr`, `o_N(r) ◁ o_M(r)`, and the standard form of `o_N(r)`. `H V X = X` and `H V X′ = X′` because the summands are high (`H_of_high`); `RelR` gives `RelRU`, where a component dominated by a component `d` of `V` is handled by the premise of `RClaimU`; `RelR V X′ X` gives `PRelA V X′ X`, hence `◁` (`lhdE_psi_of_prelA`); the standard form is Buchholz's Lemma 3.4 (`closed_of_relR`).
 - Two weaker forms are also proved to suffice, in case `SeedRel` turns out to be too strong somewhere: `T2BelowSeedAtC` (the four fields of `t2-below` as they are, the decrease only in the case C), and `T2BelowSeedAtD` (in addition `RClaimU` only if `RwAbove M ρ r`: `r` is the last counted child of some `k` and the frame of `k` at `r` rewrites in `M`; otherwise `r` has no path level and `RClaimU` is vacuous, `rclaimU_vacuous`).
-- Measurement of `SeedRel`, field by field (`../probe_rel.py`; `relR` is decided exactly with `tools/lhd_exact.py`; `n = 2, 3`):
+- Measurement of `SeedRel`, field by field (`../probe_rel.py`; `relR` is decided exactly with `tools/lhd_exact.py`; `n = 2, 3` unless stated):
   - all matrices of the 79 sets below 100 MB (5,142,121 matrices; `../rel_full_part0.log`, `../rel_full_A.log`, `../rel_full_B.log`): 2,116,124 instances, 0 failures in every field;
   - the 7 larger sets, 20000 matrices sampled from each (`../rel_big_cap20000.log`): 68,942 instances, 0 failures in every field. The full run on these 7 sets was started (`../rel_full_big.log`); see the log for how far it got.
+  - `n = 4, 5`, 1500 matrices sampled from each of the 79 sets (`../rel_small_n45_cap1500.log`): 62,922 instances, 0 failures in every field.
   - In the sampled runs (6000 matrices from each of the 79 sets and 20000 from each of the 7; 276,218 instances) every component of `X′` at the levels `≤ V` is below `X′` in 262,078 instances (so `RelR` holds by its first alternative); 14,140 need the domination by the components of `c` or of `V`.
   - The decrease in the case C: 12,002 + 1,870 instances in the sampled runs, 0 failures (`../probe_fields.py`).
 - Measured structure, by case (`../probe_fields.py`, `../probe_seed.py`; the 79 sets, 103,638 steps, 207,276 instances):
