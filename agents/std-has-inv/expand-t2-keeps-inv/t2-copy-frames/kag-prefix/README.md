@@ -13,21 +13,22 @@ At a copy frame `(a, Lv, cv)` and a level `u` (as supplied by `T2VRAK`), with `f
 1. outside the initial-part case (the case where `V`, `V′`, `a`, `u`, `f(a)` are in standard form, `u ≤ V ≤ a`, `V < V′` and `V′ = V + W`): every component `d` of `a` at `u` satisfies `d ≤ Ω_{f(a)}` or `d ≤ d′` for a component `d′` of `f(a)` at `u`,
 2. if `cv = ψ_s(y)` and `V < s`: every `g ∈ compsAN V u n (s − V)` satisfies `g ≤ Ω_s`, or `g ≤ spArg(a, 0, ΣLv)`, or `g ≤ d` for some `d ∈ compsAN V u m (a − V)`.
 
-Lean: `KAG2P`, `kag2_first_of_prefix`, `kAG2_of_P` (`V3KAG2Prefix.lean`). The reduction: `t2VRAK_KAG2P_of_edge`, `ka_of_edge`, `ka_aux`, `KAEdge`, `KG2` (`V3ACpVKA.lean`, namespace `Ytosk.ACpV`).
+Lean: `KAG2P`, `kag2_first_of_prefix`, `kAG2_of_P` (`V3KAG2Prefix.lean`). The reduction: `t2VRAK_KAG2P_of_edge3` (`V3ACpVKG.lean`); `t2VRAK_KAG2P_of_edge`, `ka_of_edge`, `ka_aux`, `KAEdge`, `KG2` (`V3ACpVKA.lean`); `kG2_of_kG3`, `KG3` (`V3ACpVKG.lean`). Namespace `Ytosk.ACpV`.
 
 ## Tree
 
 - 🚨 [root-edge](root-edge/README.md) — a component of a summand of `V` that is lost in `V′` is `≤ Ω_{V′}`, or the last summand of `V′` has the subscript `V` (`KAEdge`)
-- 🚨 [moving-comps](moving-comps/README.md) — the components at the moving positions of `s − V` are dominated (`KG2`, the second field unchanged)
+- 🚨 [moving-comps](moving-comps/README.md) — the components at the moving positions of `s − a` are dominated (`KG3`)
 
 ## Points
 
-- **Proved (`t2VRAK_KAG2P_of_edge`, green, axioms `propext`, `Classical.choice`, `Quot.sound`)**: the hypothesis `hAGP` of `translation_order_res30`, in its exact type, follows from `KAEdge` and `KG2` at the copy frames. Field 1 is derived for every copy frame, also in the initial-part case; `KAEdge` holds trivially there (`kAEdge_of_prefix`).
+- **Proved (`t2VRAK_KAG2P_of_edge3`, green, axioms `propext`, `Classical.choice`, `Quot.sound`)**: the hypothesis `hAGP` of `translation_order_res30`, in its exact type, follows from `KAEdge` and `KG3` at the copy frames (`t2VRAK_KAG2P_of_edge`: from `KAEdge` and the unchanged second field `KG2`). Field 1 is derived for every copy frame, also in the initial-part case; `KAEdge` holds trivially there (`kAEdge_of_prefix`).
 - Users of the fields: only `qVRAshK_KVRA3` (`V3T2VRAK3.lean`), through `t2VRAK_KAG2_of_P` and `t2VRAK_KVRA3_of`. Field 1 (`hKA`) is read for a component `d` of `a` that bounds a component of `s − V` at a position that does not move. Field 2 (`hKG`) is read for a component of `s − V` at a moving position. Both are read only after `cv = ψ_s(y)`, `V < s`, the trigger and a nonzero high part of `y` are known.
 - How field 1 is reduced (`ka_aux`): `a = Q + (a − V)`, and the summands of `Q` are summands of `V` (`sub_split`, standard `V ≤ a`).
   - A component of `a − V` is carried by `σ`, by the induction of `kag_prefix_aux` (its two statements, for `σ t` and for `f(a)`, are proved together).
   - A component of a summand `q` of `Q`: if `q` is a summand of `V′`, it is kept in `f(a) = V′ + (a − V)`, because `q ≥` the head of `a − V` (`mem_summands_add_of_ge`). Otherwise `KAEdge` gives `g ≤ Ω_{V′} ≤ Ω_{f(a)}`, or the last summand `W` of `V′` is `ψ_V(y)`. In the second case `q ≤ V < Ω_V ≤ W`, so `W` is kept in `f(a)`, and `g` is a component of the subscript `V` of `W`.
 - `KAEdge` speaks of `V = v_P(r)`, `V′ = v_N(r + L)` and `u` only. The column `i`, the frame and `a` are gone.
+- How field 2 is reduced (`kG2_of_kG3`): for standard `V ≤ a ≤ s`, `s − V = (a − V) + (s − a)`; a moving component of `a − V` is the third alternative with `d = g`, so only the moving components of `s − a` are left. `KG3` is a restriction of `KG2` (`kG3_of_kG2`).
 - Measured on the sample of 15 sets, 1,500 matrices each (`probe_ka.py`, `probe_ka_cap.log`):
   - Field 1: 87,671 components are `≤ Ω_{f(a)}`. Of the 2,052 above `Ω_{f(a)}` every one is literally a component of `f(a)`. Outside the initial-part case all of them (168) come from `a − V`, none from `Q`.
   - Field 2: 3,256 moving components are literally moving components of `a − V`; 7,231 are `≤ Ω_s`; 134 need `≤ spArg(a, 0, ΣLv)`. The third alternative is never needed with `g ≠ d`. Every frame with a moving component outside `a − V` has `P_1(c) = i`, row 2 of `c` equal to 1, and no upgrade at `c` (so `s = v_P(c) = a + ω^(1 + bump terms)`).
