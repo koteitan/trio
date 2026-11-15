@@ -38,9 +38,10 @@ No children. This lemma is a leaf.
   `ζ ≥ seed` (`hADζX_of_absDSX`, `hAUζ_of_absUS`, `WfQnH3.tplB_of_tpLoSX`).
 - All three are statements of one kind: a term (`t`, or the subscript `s`) below `X` is not in the interval
   `[fsD(X, seed), X)`.
-- Measured (`../probe_fields.py`, `../cap6000.json`: 6,000 random matrices from each of the 79 sets below 100 MB,
-  130,016 frames `t = 1`, `q ≠ r`): `adsx` 0 failures in 212,833 instances, `aus` 0 in 39,954, `tplosx` 0 in
-  458,103. The forms without the bad-shape disjunct fail: `AbsDS` in 3,360 of these instances, `TPLoS` in 6,720.
+- Measured (`../probe_fields.py`, `../cap40000_live.json`: at most 40,000 random matrices from each of the 79 sets
+  below 100 MB, 528,081 frames `t = 1`, `q ≠ r`): `adsx` 0 failures in 851,756 instances, `aus` 0 in 139,923,
+  `tplosx` 0 in 1,703,429. The forms without the bad-shape disjunct fail: `AbsDS` in 15,352 of these instances,
+  `TPLoS` in 30,704.
 - **How much of each field is a fact about terms.** Classification of the instances (`../cap_cls.json`: 6,000 from
   each of `d3s`, `deep2`, `graftB`, `ext1`, `e3exp`, `Cprime` and all of `graftQ1`; 17,995 frames):
   - `adsx`, 21,662 instances, `W = ψ_a(b)`: 304 hold by the bad-shape disjunct. In 12,048 the summand is below
@@ -67,8 +68,9 @@ No children. This lemma is a leaf.
   from `HFrameV3`). Route: move the three fields to the inputs of the step `t = 1`, `q ≠ r` (`t1-qn-inputs`), where
   `StepCtx3 M ρ rk` gives `Inv3V3` of `M` and of `M.take x` and the drop relations `PO`, `PV2` between them.
 - **False form: the seed replaced by `E_μ = ψ_μ(Ω_{μ+1})`** (a form that speaks of the values of `N` only; the
-  seed is at least `E_μ`, `seedGeE_of_ctx`). It fails on standard matrices: `adsx` in 2,405 of 209,473 instances,
-  `aus` in 160 of 39,954, `tplosx` in 4,206 of 451,383 (`../cap6000_live.json`). Smallest counterexample, 13
+  seed is at least `E_μ`, `seedGeE_of_ctx`). It fails on standard matrices: `adsx` in 8,204 of 836,404 instances
+  (those that do not hold by the bad-shape disjunct), `aus` in 890 of 139,923, `tplosx` in 13,394 of 1,672,725
+  (`../cap40000_live.json`). Smallest counterexample, 13
   columns, standard:
   `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)`: `x = 12`, `r = 0`,
   `μ = 0`, `i = 10`, `W = Ω_1`, the summand `t = v(9) = ψ_0(Ω_{ω^2})` of `v(P_1 i)` is above `E_0 = ψ_0(Ω_1)` and
@@ -80,10 +82,6 @@ No children. This lemma is a leaf.
   non-standard matrices, `adsx` 4,732 instances of which 2,125 by the disjunct, `tplosx` 7,146 of which 4,250).
   `aus` has few non-standard instances (197 in all). A proof by the structure of the matrix alone (`SInv`, `Cons`)
   is therefore a candidate route; it was not attempted.
-- Structure that such a proof can use (from `SibDec` and the definition of the bump child, not checked in Lean):
-  the bump child of a column is its last child, and `x` is the last column. So for a bump-type row-0 ancestor
-  `m` of `x`, either `m` has no bump child and `bumpW(m) = ω`, or its bump child is an ancestor of `x` and
-  `bumpW(m)` contains the hole. A summand of `v(P_1 i)` that comes from a complete subtree to the left enters
-  only through an upgrade (`last v(k)`).
-- `seedGeE_of_ctx`, `qn_carrierV3_of_inputs` (`V3AFrStep.lean`): the seed bound and the consumer in the form
-  that takes the three fields as inputs of the step.
+- `seedGeE_of_ctx`, `qn_carrierV3_of_inputs` (`V3AFrStep.lean`), `qn_carrierV3_of_inputsL` (`V3AFrTP1L.lean`): the
+  seed bound, and the consumer in the form that takes the three fields as inputs of the step (together with
+  `TP1LeafS`, see `frame-leaf`).

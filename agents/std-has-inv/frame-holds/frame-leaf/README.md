@@ -19,7 +19,8 @@ has `Ω_s`) with `k` a limit, `OHole k`, `s < k`: `s < fsD(k, ψ_{holeLev y}(1))
 `s` is a sum-prefix of `k` (`∃ t, k = s + t`, Lean `k = app s t`).
 
 Lean: `HFrameLeaf`, `TP1LeafPfx`, `HFrameLeafPfx`, `tp1LeafG_of_pfx`, `hFrameLeaf_of_pfx`, `lt_fsD_app`
-(`V3AFrSplit.lean`), `TP1LeafG`, `CPairG`, `tp1C_of_ph3cG` (`V3TP1CutG.lean`)
+(`V3AFrSplit.lean`), `TP1LeafG`, `CPairG`, `tp1C_of_ph3cG` (`V3TP1CutG.lean`), `TP1S`, `t1_main_vlocSX3S`
+(`V3AFrTP1S.lean`), `TP1LeafS`, `t1_main_vlocSX3L`, `tp1LeafS_of_pfx` (`V3AFrTP1L.lean`)
 
 ## Tree
 
@@ -34,42 +35,47 @@ No children. This lemma is a leaf.
 - **Reduction to a shape** (proved): `tp1LeafG_of_pfx`. If `k = s + t` then `t ≠ 0` (as `s < k`), `t` has the hole
   of `k`, `fsD(k, η) = s + fsD(t, η)` (`fsD_app`) and `fsD(t, η) ≠ 0` for `η ≠ 0` (`fsD_ne_z_oh`), so
   `s < fsD(k, η)` for every `η ≠ 0` (`lt_fsD_app`). The index `ψ_{holeLev y}(1)` plays no role.
-- The leaf pairs are rare. Capped run of the parent (`../cap6000.json`, 352,923 matrices): 250 leaf pairs in 189
-  matrices, 0 failures of `TP1LeafG`; in 236 of them `s < fsD(k, 0)`, in the other 14 `s < fsD(k, 1)`.
+- Measured (`../cap40000_live.json`, 1,415,678 matrices below SRO from the 79 sets below 100 MB): 625 leaf pairs
+  in 444 matrices; 0 failures of `TP1LeafG`; in all 625 `s` is a sum-prefix of `k`; in 599 `s < fsD(k, 0)`, in the
+  other 26 `s < fsD(k, 1)`. 377 of the pairs are at frames `(i, c)` with `i`, `c` in `D` of a last column of type
+  `t = 1`, `q ≠ r`: the place where the consumer uses `TP1C`.
 - Smallest instance (20 columns; `python3 ../dump.py` on the matrix below): `i = 0`, `c = 4`, `B = Ω_{Ω_s}`,
   `y = Ω_{Ω_k}`, `s = v(4) = ψ_0(ψ_1(ψ_0(1)) + ψ_1(1))`, `k = s + ψ_0(Ω_1)`. `Ω_s` in `B` is `o(3)` (through
-  `v(1) = ω^{o(3)}`): column 3 upgrades to `c = 4`, so `v(3) = v(4)`. `k = v(15) = v(16)`: `P_1(16) = 12`, column 12 upgrades to 4, so `v(12) = s`, and
-  `v(16) = v(12) + bumpW(16)` with no absorption. So here `s` is a sum-prefix of `k` because `Ω_k` comes from a
-  row-1 descendant of a column with the value `v(c)`, and its bump term is not larger than the last summand of
-  `s`.
+  `v(1) = ω^{o(3)}`): column 3 upgrades to `c = 4`, so `v(3) = v(4)`. `k = v(15) = v(16)`: `P_1(16) = 12`, column
+  12 upgrades to 4, so `v(12) = s`, and `v(16) = v(12) + bumpW(16)` with no absorption. So here `s` is a
+  sum-prefix of `k` because `Ω_k` comes from a row-1 descendant of a column with the value `v(c)`, and its bump
+  term is not larger than the last summand of `s`.
   `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,0,0)(6,0,0)(4,1,0)(5,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)`
 - If `s` is not a sum-prefix of `k`, then `k = s_0 + W`, `s = s_0 + t + …` with `t < W`: a summand of `s` was
-  absorbed, and `s < fsD(k, η)` becomes `t < fsD(W, η)`, a condition of the same kind as `AbsDSX` (`frame-qn`).
-  The measurements below found no such leaf pair.
-- A proof in the present form may use only `Std N`, `Cons`, `Rk`, `Good3` (see the parent).
+  absorbed, and `s < fsD(k, η)` becomes `t < fsD(W, η)`, a condition of the same kind as `AbsDSX` (`frame-qn`),
+  but at the index `ψ_μ(1)` instead of the seed.
 - **It needs that `N` itself is standard.** `TP1LeafG` is false on the 21-column matrix `N₁` =
   `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)`:
-  frame `i = 8`, `c = 12`, `s = ψ_0(2) = ω^2`, `k = Ω_1`, `η = ψ_0(1) = ω`, `fsD(k, η) = ω ≤ s`. `N₁` is not
-  standard (`bms -s`); it has every structural field of `SInv`, `SInvX` and every carried value field of `Inv3V3`
-  (`cons`, `good`, `rank`, `vs`, `fc`, `fo`, `kd`, `td`, `ph`, `fc3`, `rootS`, `rootP`; `vra` has no instance);
-  every proper prefix of `N₁` is standard. The frame is in `D` of the last column (`t = 1`, `q ≠ r`). Checked with
-  `tmp/wf/WfInvX/audit.py` and `tools/probe_leafg.py`; found by `../probe_nonstd.py` (`../nonstd_leaf.json`:
-  mutations of 50 standard matrices of `cbadext` with leaf pairs; on the 523 non-standard matrices with all
-  carried fields, 671 leaf pairs, 10 failures of `TP1LeafG`, 360 pairs where `s` is not a sum-prefix of `k`).
-  So `TP1LeafG N` does not follow from `Inv3V3` of `N` without its frame fields, nor from the prefixes of `N`
-  being standard. A proof has to use how the last column of `N` arose (the expansion or the drop that produced
-  `N`): the condition has to be an output of the engines, like the fields of `CarryV3`.
+  frame `i = 8`, `c = 12`, `s = ψ_0(2) = ω^2`, `k = Ω_1`, `η = ψ_0(1) = ω`, `fsD(k, η) = ω ≤ s` (the absorbed
+  case: `k = v(18) = v(14) + bumpW(18)`, `v(14) = v(12) = ω^2` as column 14 upgrades to 12, and `bumpW(18) = Ω_1`
+  absorbs `ω^2`). `N₁` is not standard (`bms -s`); it has every structural
+  field of `SInv`, `SInvX` and every carried value field of `Inv3V3` (`cons`, `good`, `rank`, `vs`, `fc`, `fo`,
+  `kd`, `td`, `ph`, `fc3`, `rootS`, `rootP`; `vra` has no instance); every proper prefix of `N₁` is standard. The
+  frame is in `D` of the last column (`t = 1`, `q ≠ r`). Checked with `tmp/wf/WfInvX/audit.py` and
+  `tools/probe_leafg.py`; found by `../probe_nonstd.py` (`../nonstd_leaf.json`: mutations of 50 standard matrices
+  of `cbadext` with leaf pairs; on the 523 non-standard matrices with all carried fields, 671 leaf pairs, 10
+  failures of `TP1LeafG`, 360 pairs where `s` is not a sum-prefix of `k`). So `TP1LeafG N` does not follow from
+  `Inv3V3` of `N` without its frame fields, nor from the prefixes of `N` being standard. A proof has to use how
+  the last column of `N` arose (the expansion or the drop that produced `N`).
 - All matrices up to 8 columns with the structural fields and `Good3` (standard or not) have no leaf pair
   (`../struct8.json`); the failures there are on matrices without `Good3` (550 pairs, 38 failures).
-- Of the 250 leaf pairs of the capped run, 124 are at frames `(i, c)` with `i`, `c` in `D` of a last column of
-  type `t = 1`, `q ≠ r`: the place where the consumer uses `TP1C`. There `TP1C` has 735,222 instances in all
-  (`tp1D` in `../cap6000_live.json`; the state is 0 in 481,276, a sum-prefix of `y` in 6,643), 0 failures.
-- Measurement of the shape form: in all 250 leaf pairs of the capped run `s` is a sum-prefix of `k`
-  (`leaf|P:pfx` in `../cap6000_live.json`).
 - **The consumer does not need this lemma's index.** `WfQnA18.t1_main_vlocSX3` uses `TP1C` only to get
   `B < fsD(y, gamS μ b_r seed m)` for every `m`, by monotonicity from the index `ψ_μ(1) ≤ seed`.
-  `t1_main_vlocSX3S` (`V3AFrTP1S.lean`, green) is the same theorem with the hypothesis `B < fsD(y, seed)` at the
-  frames `(i, c)`, `i < x`, `i` and `c` in `D` (`TP1S`), and `qn_carrierV3_of_inputsS` is the carrier with
-  `QNFrameInputsS` = `TP1S`, `TPLoSX`, `AbsDSX`, `AbsUS`. On the matrix `N₁` above `TP1S` holds (3 instances) although
-  `TP1LeafG` and `TP1C` fail: with the seed as index the leaf condition becomes `s < fsD(k, seed)`, a statement
-  of the kind of `AbsDSX`.
+  - `t1_main_vlocSX3S` (`V3AFrTP1S.lean`, green) is the same theorem with the hypothesis `B < fsD(y, seed)` at the
+    frames `(i, c)`, `i < x`, `i` and `c` in `D` (`TP1S`).
+  - `t1_main_vlocSX3L` (`V3AFrTP1L.lean`, green) derives that hypothesis from `PH3cG` (a carried field) and the
+    limit leaves at the seed at those frames (`TP1LeafS`: `s < fsD(k, seed)`), as `tp1C_of_ph3cG` does for the
+    index `ψ_μ(1)`; the successor leaves are below `ψ_μ(1) ≤ seed` (`seed_ge_one`).
+  - `tp1LeafS_of_pfx`, `tp1LeafS_of_pfx_ctx`: the shape form gives `TP1LeafS` (the seed is not `0`).
+  - Measured (`../cap6000_seed.json`, 352,923 matrices): `TP1S` 735,222 instances, `TP1LeafS` 124 instances, 0
+    failures. On non-standard structurally valid matrices with `Good3` (`../nonstd_leaf2.json`,
+    `../nonstd_bad2.json`; 2,374 matrices): `TP1S` 4,610 instances, `TP1LeafS` 502, 0 failures, while `TP1LeafG`
+    fails there 11 times. Without `Good3` both fail (180 instances each). On `N₁` both hold (3 instances and 1 instance) although `TP1LeafG` and `TP1C` fail: with the seed
+    as index the leaf condition is `ω^2 < fsD(Ω_1, seed) = seed`, which is the instance `i = 18` of `AbsDSX`.
+- A proof in the present form may use only `Std N`, `Cons`, `Rk`, `Good3` (see the parent). Route: do not prove
+  this lemma; remove `tp1` from `Inv3V3` and give the step `t = 1`, `q ≠ r` the input `TP1LeafS` (parent, "Route").

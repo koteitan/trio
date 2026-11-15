@@ -18,9 +18,11 @@
 - `TP1WLeafG N σ`: 後続の葉がないことと、`η = 1` での極限の葉の条件
 
 `hFrameV3_iff_parts`（`V3AFrSplit.lean`）: `HFrameV3 ↔ HFrameQN ∧ HFrameLeaf ∧ HFrameUnused`。右辺が 3 つの子である。
+`hFrameV3_of_res`（`V3AFrMain.lean`）: `HFrameQN`、葉の条件の形の主張 `HFrameLeafPfx`、`HFrameUnusedS`（読まれない欄。
+`TP1WLeafG` は後続の部分だけに減らしてある）から `HFrameV3`。
 
 Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG.lean`),
-`hFrameV3_of_parts`, `hFrameV3_iff_parts`, `hFrameV3_of_pfx` (`V3AFrSplit.lean`)
+`hFrameV3_of_parts`, `hFrameV3_iff_parts` (`V3AFrSplit.lean`), `hFrameV3_of_res` (`V3AFrMain.lean`)
 
 ## ツリー
 
@@ -40,29 +42,58 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
     不変条件へ渡すだけである。
   - `FrameV3.mk` を使う定理はない。`FrameV3` は `HFrameV3` か `FrameAtN` から取り出すだけである。
 - **読まれる欄が使われる場所**（`WfQnA18.t1_main_vlocSX3` のソースを読んだ）: 展開する行列 `M` の、最後の列の枠。
-  `TP1C` は `WfQnH3.hW_of_TP1_0` を通してだけ使われ、その枠は `i < x`、`c` は数える子、`i` と `c` がともに `D`
-  （`DepX M x true`）に入る `(i, c)` である。`AbsDSX` は `hADζX_of_absDSX`、`AbsUS` は `hAUζ_of_absUS`、`TPLoSX` は
-  `tplB_of_tpLoSX` を通す。
+  `AbsDSX` は `hADζX_of_absDSX`、`AbsUS` は `hAUζ_of_absUS`、`TPLoSX` は `tplB_of_tpLoSX` を通す。`TP1C` は
+  `WfQnH3.hW_of_TP1_0` を通して 1 回だけ使われる: 枠 `(i, c)`（`i < x`、`c` は数える子、`i` と `c` がともに `D`
+  （`DepX M x true`）に入る）で、添字についての単調性から、すべての `m` について `B < fsD(y, gamS μ b_r seed m)` を得る。
 - **`HFrameV3` を適用する場所**（grep）: `last_inv`（`N = M.take x`、最後の列を除いた付値）、`expOutV3_of_core` と
   `t2_carrierV3U`（`N = M[n]`）、`WfExQ3.frameAtN_of_glob`（`N = M[n]`、`t = 1`、すべての付値）。これらの場所では、
   欄を `Inv3V3 N` に入れるだけである。
+- **歩が要するのは、欄より少ない**（Lean、緑。どの定理も、元の証明の仮定を 1 つ取り替えたものである）:
+  - `qn_carrierV3_of_inputs`（`V3AFrStep.lean`）: `M` の `TP1C`・`TPLoSX`・`AbsDSX`・`AbsUS` を明示の仮定
+    （`QNFrameInputs`）にした `qn_carrierV3`。不変条件の枠の欄を読まない。
+  - `t1_main_vlocSX3S`・`qn_carrierV3_of_inputsS`（`V3AFrTP1S.lean`）: `TP1C` を `TP1S` に替えた。`TP1S` は、`D` の枠
+    だけでの比較 `B < fsD(y, seed)` である。
+  - `t1_main_vlocSX3L`・`qn_carrierV3_of_inputsL`（`V3AFrTP1L.lean`）: `TP1S` を、`PH3cG`（`Inv3V3` の運ばれる欄）と
+    `TP1LeafS` に替えた。`TP1LeafS` は、`D` の枠での、始点での切り口の極限の葉 `s < fsD(k, seed)` である。入力は
+    `QNFrameInputsL` = `TP1LeafS`・`TPLoSX`・`AbsDSX`・`AbsUS` になる。同じ種類の 4 つの主張である:
+    「`M` の評価が行う比較は、穴 `Ω_{μ+1}` を始点に替えても結果が変わらない」。
+  - `tp1LeafS_of_pfx_ctx`（`V3AFrMain.lean`）: 歩では、形の主張 `TP1LeafPfx` から `TP1LeafS` が出る。
+- **どの主張が「`N` が標準形であること」を要するか**（`probe_struct.py`・`probe_nonstd.py`: SRO 未満の非標準形で、
+  `SInv`・`SInvX` の構造の欄をすべて満たす行列。「運ばれる欄」は `Inv3V3` の値の欄 `cons`・`good`・`rank`・`vs`・`fc`・
+  `fo`・`kd`・`td`・`ph`・`fc3`・`vra`・`rootS`・`rootP` で、`tmp/wf/WfInvX/audit.py` で確かめる）:
+  - `adsx`・`aus`・`tplosx`: 試した非標準形のすべてで例外 0。運ばれる欄や `Good3` が破れている行列でも成り立つ。
+    8 列までの、構造の欄を満たす非標準形 795,960 個の全部（`struct8.json`。実例は 2,841・34・8,262）と、40 列までの
+    標準形の変異（`nonstd_t1.json`・`nonstd_bad.json`・`nonstd_leaf.json`。非標準形 27,835 個。実例は 8,156・163・
+    26,944）。だからこの 3 欄が `N` の履歴を要するという証拠はない。
+  - `TP1LeafG`（と `TP1C`）は `N` 自身が標準形であることを要する。次の 21 列の行列で偽である:
+    `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)`。
+    これは標準形でなく、構造の欄と運ばれる欄をすべて満たし、真の接頭辞はすべて標準形である（`i = 8`、`c = 12`、
+    `s = ω^2`、`k = Ω_1`、`fsD(k, η) = ω`）。この行列で `TP1S` と `TP1LeafS` は成り立つ。`frame-leaf` を見よ。
+  - `TP1S`・`TP1LeafS`（使用側が要する、始点での形）: `Good3` を満たす非標準形の上で例外 0（`nonstd_leaf2.json`・
+    `nonstd_bad2.json`: そのような行列 2,374 個。実例は 4,610 と 502）。`Good3` が破れているところでは破れる
+    （それぞれ実例 180。悪い形の行列の変異の中）。
+  - 読まれない欄のうち `tploq`・`tplon`・`adn0` は非標準形で例外 0。`trigs` と `TP1WLeafG` の両方の部分は非標準形で
+    破れる（`trigs` は、`struct8.json` では `Good3` が破れているところだけ）。
 - **ここから出る道**（実行していない。既存のファイルの編集が要る）。
-  1. 読まれない 6 欄を `Inv3V3` から、枠の 5 欄を `FrameV3` から、`TP1WLeafG` を `HFrameV3` と `FrameAtN` から外す。
-     これで `frame-unused` は消える。
-  2. 読まれる 4 欄は、歩 `t = 1`・`q ≠ r` の `M` での入力としてだけ要る。そこでは `StepCtx3 M ρ rk` が使える。
-     すべての標準形 `N` で求めるのをやめ、そこで（`HQNInputsV3`、補題 `t1-qn-inputs` の欄として）求めれば、
-     `M` とその接頭辞の `Inv3V3`、最後の列を除く関係を循環なしに使える。今の形ではこれができない:
-     `inv3V3_res30` は `HFrameV3` から証明されているので、`HFrameV3` の証明は `Std N`・`Cons`・`Rk`・`Good3` しか使えない。
+  1. `Inv3V3` から 10 欄 `adsx`・`aus`・`tp1`・`tplosx`・`tp1w`・`tploq`・`auw0`・`trigs`・`tplon`・`adn0` を外す。
+     すると `Inv3V3` を作るのに `FrameV3`・`FrameAtN`・`HFrameV3` と 2 つの葉の条件が要らなくなり（`inv3V3_of_parts` は
+     `CarryV3` と、構造から出る欄だけを取る）、この補題は最上位の定理から消える。編集する場所は `frame-unused` に挙げた。
+  2. `qn_carrierV3` の代わりに `qn_carrierV3_of_inputsL` を使い、`QNFrameInputsL M ρ rk` を歩 `t = 1`・`q ≠ r` の入力
+     （補題 `t1-qn-inputs`）に加える。そこでは `StepCtx3 M ρ rk` が使えるので、`M` とその接頭辞の `Inv3V3`、最後の列を
+     除く関係を循環なしに使える。今の形ではこれができない: `inv3V3_res30` は `HFrameV3` から証明されているので、
+     `HFrameV3` の証明は `Std N`・`Cons`・`Rk`・`Good3` しか使えない。
 - **今の形の欄ごとの測定**（`probe_fields.py`。Lean の形は `tmp/wf/WfExQ/audit3.py`・`tools/probe_frame7.py`・
-  `tools/probe_trigs0.py`・`tools/probe_leafg.py` のもの）。上限つきの測定: 100 MB 未満の 79 集合のそれぞれから
-  無作為に 6,000 個、SRO 未満の 352,923 個（`cap6000.json`）。例外はどの欄も 0。実例の数:
+  `tools/probe_trigs0.py`・`tools/probe_leafg.py` のもの）。例外はどの欄も 0。読まれる欄: `cap40000_live.json`、
+  100 MB 未満の 79 集合のそれぞれから無作為に最大 40,000 個、SRO 未満の 1,415,678 個、そのうち枠 `t = 1`・`q ≠ r` を
+  持つものが 528,081 個。読まれない欄: `cap6000.json`、同じ集合から 6,000 個ずつ、352,923 個。
 
   | 欄 | 実例 | 実例のある行列 |
   |---|---|---|
-  | `adsx` | 212,833（うち 3,360 は悪い形の選言肢で成り立つ） | 62,765 |
-  | `aus` | 39,954 | 20,665 |
-  | `tplosx` | 458,103（うち 6,720 は悪い形の選言肢で成り立つ） | 80,612 |
-  | `TP1LeafG` | 250 | 189 |
+  | `adsx` | 851,756（うち 15,352 は悪い形の選言肢で成り立つ） | 229,901 |
+  | `aus` | 139,923 | 68,949 |
+  | `tplosx` | 1,703,429（うち 30,704 は悪い形の選言肢で成り立つ） | 310,427 |
+  | `TP1LeafG` | 625（うち 377 は `t = 1`・`q ≠ r` の `D` の枠） | 444 |
+  | `t = 1`・`q ≠ r` の `D` の枠での `TP1C` | 3,024,564 | 503,494 |
   | `TP1WLeafG` の極限の葉 | 212 | 160 |
   | `TP1WLeafG` の後続の葉 | 0 | 0 |
   | `tploq` | 386,042 | 20,220 |
@@ -71,32 +102,12 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
   | `tplon` | 22,574 | 5,853 |
   | `adn0` | 11,596 | 3,234 |
 
-  測った行列のうち 130,016 個が枠 `t = 1`・`q ≠ r` を持つ。
+- **始点。** `q ≠ r` のとき、始点 `o_{N.take x}(r)` は `E_μ = ψ_μ(Ω_{μ+1})` 以上である: 528,081 個の枠の全部
+  （`cap40000_live.json`）。帰納法の歩では証明済み: `seedGeE_of_ctx`（`V3AFrStep.lean`、`seed_arg_ge` から）。3 欄の
+  始点を `E_μ` に替えた形は、標準形で**偽**である。`frame-qn` を見よ。
 - 以前の測定 `tools/probe_hframe.py`・`tools/probe_frame7.py`・`tools/probe_leafg.py` は、以前の形 `HFrameV2`・
   `HLeafV2` のためのものである。
-- ここにあるファイル: `probe_fields.py`（測定。`LIVEONLY=1` で読まれる欄だけ測る）、`dump.py`（1 つの行列の値・`D`・
-  始点・実例を印字する）、`draft_deps.lean`・`draft_deps2.lean`（欄の使われ方）、`cap6000.json`・`cap_cls.json`・
-  `full_small_live.json`（結果）、`sets_small.txt`（79 集合）。
-- **どの欄が「`N` が標準形であること」を要するか**（`probe_struct.py`・`probe_nonstd.py`: SRO 未満の非標準形で、
-  `SInv`・`SInvX` の構造の欄をすべて満たす行列の上で欄を測る。「運ばれる欄」は `Inv3V3` の値の欄 `cons`・`good`・`rank`・
-  `vs`・`fc`・`fo`・`kd`・`td`・`ph`・`fc3`・`vra`・`rootS`・`rootP` で、`tmp/wf/WfInvX/audit.py` で確かめる）:
-  - `adsx`・`aus`・`tplosx`: 試した非標準形のすべてで例外 0。運ばれる欄や `Good3` が破れている行列でも成り立つ。
-    8 列までの、構造の欄を満たす非標準形 795,960 個の全部（`struct8.json`。実例は 2,841・34・8,262）と、40 列までの
-    標準形の変異（`nonstd_t1.json`・`nonstd_bad.json`・`nonstd_leaf.json`。非標準形 27,835 個。実例は 8,156・163・
-    26,944）。だからこの 3 欄が `N` の履歴を要するという証拠はない。
-  - `TP1LeafG` は `N` 自身が標準形であることを要する。次の 21 列の行列で偽である:
-    `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)`。
-    これは標準形でなく、構造の欄と運ばれる欄をすべて満たし、真の接頭辞はすべて標準形である（`i = 8`、`c = 12`、
-    `s = ω^2`、`k = Ω_1`、`fsD(k, η) = ω`）。`frame-leaf` を見よ。
-  - 読まれない欄のうち `tploq`・`tplon`・`adn0` は非標準形で例外 0。`trigs` と `TP1WLeafG` の両方の部分は非標準形で
-    破れる（`trigs` は、`struct8.json` では `Good3` が破れているところだけ）。
-- **始点。** `q ≠ r` のとき、始点 `o_{N.take x}(r)` は `E_μ = ψ_μ(Ω_{μ+1})` 以上である: 130,016 個の枠の全部
-  （`cap6000_live.json`）。帰納法の歩では証明済み: `seedGeE_of_ctx`（`V3AFrStep.lean`、`seed_arg_ge` から）。3 欄の
-  始点を `E_μ` に替えた形は、標準形で**偽**である。`frame-qn` を見よ。
-- `V3AFrStep.lean`: `qn_carrierV3_of_inputs` は、読まれる 4 つの事実（`QNFrameInputs`: `M` の `TP1C`・`TPLoSX`・
-  `AbsDSX`・`AbsUS`）を明示の仮定にした `qn_carrierV3` で、不変条件の枠の欄を読まない。上の道のあとで歩が取る形である。
-- `V3AFrTP1S.lean`: `t1_main_vlocSX3S`・`qn_carrierV3_of_inputsS`。歩 `t = 1`・`q ≠ r` が要するのは、始点での、`D` の
-  枠だけでの `TP1`（`TP1S`）であって、添字 `ψ_μ(1)` での `TP1C` ではない。だから上の道のあとでは、歩の入力は
-  `QNFrameInputsS` = `TP1S`・`TPLoSX`・`AbsDSX`・`AbsUS` になる。これは同じ種類の 4 つの主張である（「`M` の評価が行う
-  比較は、穴 `Ω_{μ+1}` を始点に替えても結果が変わらない」）。`N` の履歴を要すると分かっている唯一の部分 `TP1LeafG` は、
-  その中にない。
+- ここにあるファイル: `probe_fields.py`（集合の行列の上の欄。`LIVEONLY=1` で読まれる欄だけ測る）、`probe_struct.py`
+  （ある長さまでの、構造の欄を満たす行列の全部）、`probe_nonstd.py`（標準形の変異）、`probe_rand.py`（構造の欄を
+  満たす無作為な行列。実例が少なく、主張には使っていない）、`dump.py`（1 つの行列の値・`D`・始点・実例）、
+  `draft_deps.lean`・`draft_deps2.lean`（欄の使われ方）、結果の `*.json` とその記録、`sets_small.txt`（79 集合）。
