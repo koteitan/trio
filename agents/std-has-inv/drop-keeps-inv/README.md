@@ -20,7 +20,7 @@ For every standard `M` (`≠ SRO`, length `≥ 2`) with `Inv3V3 M ρ rk`, the fi
 - `vst` is proved (no residual).
 - `hard` is reduced to the components in a gap (`hard-gap`).
 - `ws`: the second part (`WeakCS2`) follows from the drop conclusion and is needed only at two kinds of columns, above `ε_0`; the first part is proved for the weak source `k = x − 1` (`bump-weak-src`).
-- `ua`: only the canonical last term is needed, and the cases where the bump term or `v(P_1(x − 1))` is below `ε_0` are proved (`upg-abs`).
+- `ua`: only the canonical last term is needed, and the cases where the bump term or `v(P_1(x − 1))` is below `ε_0`, or `v(P_1(x − 1))` is a prefix of `v(P_0(x − 1))`, are proved (`upg-abs`).
 - `ab` is proved at a column that has `x` as a bump child and whose earlier bump terms do not change, and where the bump term is below `ε_0` (`bump-abs`).
 
 Lean: `HDropInputsV3`, `DropInputsV3`, `dropV3_of_inputs`, `hDropV3_of_inputs` (`V3DropV3.lean`), `hDropInputsV3_of_parts`, `parts_of_hDropInputsV3`, `hDropInputsV3_of_I`, `HDropInputsI`, `drop_all_hardWIB` (`V3ADrDrop.lean`), `HardArg` (`V3DropStrong.lean`), `VSmallNew` (`V3DropMain.lean`), `BumpWeakSrcB2` (`WfSdP2.lean`), `BumpAbsCB2` (`WfSdH4.lean`)

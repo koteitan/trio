@@ -8,14 +8,14 @@ Status: 🚨 open
 
 ## Lemma
 
-Let `M` be standard (`≠ SRO`, length `≥ 2`) with `Inv3V3 M ρ rk`, and `x` its last column. Assume `x − 1` upgrades to `k`. Write `V = v(P_1(x − 1))` and `W = bumpW M ρ k`, the bump term of `k`; then `v(x − 1) = v(k) = V + W`. Assume that neither `W` nor `V` is below `ε_0`. One of the following holds (`UpgAbsE M ρ`).
+Let `M` be standard (`≠ SRO`, length `≥ 2`) with `Inv3V3 M ρ rk`, and `x` its last column. Assume `x − 1` upgrades to `k`. Write `V = v(P_1(x − 1))` and `W = bumpW M ρ k`, the bump term of `k`; then `v(x − 1) = v(k) = V + W`. Assume that neither `W` nor `V` is below `ε_0`, and that `V` is not a prefix (as a list of summands) of `v(P_0(x − 1))`. One of the following holds (`UpgAbsE M ρ`).
 
 - Strong: every summand `q` of `V` with `q < W` satisfies `q ◁ W`.
 - Weak: `WCSP2 M ρ (x − 1) (V + 1)`, that is, `CS (V + 1)` (every component of `V + 1` at the level `0` is below `Ω_1`) or `WCS2 (v(P_0(x − 1))) (V + 1)` (at every level `u ≤ v(P_0(x − 1))`, a component of `V + 1` is at most `Ω_{V+1}` or at most a component of `v(P_0(x − 1))`).
 
-`upgAbsC_of_E` and `ua_of_upgAbsC` give the input `ua` of `DropInputsV3` (which is stated for every `W` with `v(k) = V + W`, `W ≠ 0`, and without the premises on `ε_0`) from this.
+`upgAbsC_of_E` and `ua_of_upgAbsC` give the input `ua` of `DropInputsV3` (which is stated for every `W` with `v(k) = V + W`, `W ≠ 0`, and without these premises) from this.
 
-Lean: `HUpgAbsC`, `UpgAbsE`, `upgAbsC_of_E`, `UpgAbsC`, `ua_of_upgAbsC`, `cs_of_lt_E0`, `add_one_lt_E0`, `UpgSide`, `UpgSide.toC` (`V3ADrDrop.lean`), `WCSP2`, `WCS2` (`WfDrE1.lean`), `upg_target_val` (`V3GroupA.lean`), `add_right_injective` (`V3T2UpgAbs.lean`), `lhd_lt_small` (`V3DropAsm.lean`)
+Lean: `HUpgAbsC`, `UpgAbsE`, `upgAbsC_of_E`, `UpgAbsC`, `ua_of_upgAbsC`, `cs_of_lt_E0`, `add_one_lt_E0`, `wcs2_of_prefix`, `UpgSide`, `UpgSide.toC` (`V3ADrDrop.lean`), `WCSP2`, `WCS2` (`WfDrE1.lean`), `upg_target_val` (`V3GroupA.lean`), `add_right_injective` (`V3T2UpgAbs.lean`), `lhd_lt_small` (`V3DropAsm.lean`)
 
 ## Tree
 
@@ -28,6 +28,7 @@ No children. This lemma is a leaf.
   - The quantifier over the decompositions is not needed. `W = bumpW M ρ k` is the only `W` with `v(k) = V + W` (`upg_target_val`, `add_right_injective`). Measured as well: 1 decomposition in each of 106,944 instances.
   - If `W < ε_0`, the strong alternative holds: below `ε_0` every smaller standard term is `◁` (`lhd_lt_small`).
   - If `V < ε_0`, the weak alternative holds: `V + 1 < ε_0`, and a standard term below `ε_0` has `CS` (`cs_of_lt_E0`).
+  - If `V` is a prefix of `v(P_0(x − 1))`, the weak alternative holds: the components of `V + 1` are components of `V` or `0`, and the components of `V` are components of `v(P_0(x − 1))` (`wcs2_of_prefix`).
 - Classes with respect to `ε_0` (`probe_small.py`; random samples of at most 1,000 matrices of each of the 79 sets below 100 MB; log `log_small_cap1000.txt`): see the numbers at the end of this list.
 - Measured classes of the original form (`probe_ua.py`; random samples of at most 3,000 matrices of each of the 79 sets below 100 MB; 106,944 instances, 0 failures; log `log_ua_cap3000.txt`):
   - no summand of `V` is below `W`: 69,616; all such summands are `◁ W`: 4,834; the absorption fails: 32,494.

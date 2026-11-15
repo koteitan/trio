@@ -8,14 +8,14 @@
 
 ## 補題
 
-`M` を `Inv3V3 M ρ rk` を満たす標準形（`≠ SRO`、長さ `≥ 2`）、`x` をその最後の列とする。`x − 1` が `k` へ上げるとする。`V = v(P_1(x − 1))`、`W = bumpW M ρ k`（`k` の bump の項）と書く。このとき `v(x − 1) = v(k) = V + W`。`W` も `V` も `ε_0` 未満でないとする。次のどちらかが成り立つ（`UpgAbsE M ρ`）。
+`M` を `Inv3V3 M ρ rk` を満たす標準形（`≠ SRO`、長さ `≥ 2`）、`x` をその最後の列とする。`x − 1` が `k` へ上げるとする。`V = v(P_1(x − 1))`、`W = bumpW M ρ k`（`k` の bump の項）と書く。このとき `v(x − 1) = v(k) = V + W`。`W` も `V` も `ε_0` 未満でなく、`V` が `v(P_0(x − 1))` の接頭辞（加数の列として）でないとする。次のどちらかが成り立つ（`UpgAbsE M ρ`）。
 
 - 強い場合: `V` の加数 `q` で `q < W` のものは、すべて `q ◁ W`。
 - 弱い場合: `WCSP2 M ρ (x − 1) (V + 1)`。すなわち `CS (V + 1)`（`V + 1` の段 `0` の成分はすべて `Ω_1` より小さい）、または `WCS2 (v(P_0(x − 1))) (V + 1)`（すべての段 `u ≤ v(P_0(x − 1))` で、`V + 1` の成分は `Ω_{V+1}` 以下、または `v(P_0(x − 1))` のある成分以下）。
 
-`upgAbsC_of_E` と `ua_of_upgAbsC` で、これから `DropInputsV3` の入力 `ua`（`v(k) = V + W`、`W ≠ 0` となるすべての `W` について、`ε_0` についての前提なしで述べている）が出る。
+`upgAbsC_of_E` と `ua_of_upgAbsC` で、これから `DropInputsV3` の入力 `ua`（`v(k) = V + W`、`W ≠ 0` となるすべての `W` について、これらの前提なしで述べている）が出る。
 
-Lean: `HUpgAbsC`, `UpgAbsE`, `upgAbsC_of_E`, `UpgAbsC`, `ua_of_upgAbsC`, `cs_of_lt_E0`, `add_one_lt_E0`, `UpgSide`, `UpgSide.toC` (`V3ADrDrop.lean`), `WCSP2`, `WCS2` (`WfDrE1.lean`), `upg_target_val` (`V3GroupA.lean`), `add_right_injective` (`V3T2UpgAbs.lean`), `lhd_lt_small` (`V3DropAsm.lean`)
+Lean: `HUpgAbsC`, `UpgAbsE`, `upgAbsC_of_E`, `UpgAbsC`, `ua_of_upgAbsC`, `cs_of_lt_E0`, `add_one_lt_E0`, `wcs2_of_prefix`, `UpgSide`, `UpgSide.toC` (`V3ADrDrop.lean`), `WCSP2`, `WCS2` (`WfDrE1.lean`), `upg_target_val` (`V3GroupA.lean`), `add_right_injective` (`V3T2UpgAbs.lean`), `lhd_lt_small` (`V3DropAsm.lean`)
 
 ## ツリー
 
@@ -28,6 +28,7 @@ Lean: `HUpgAbsC`, `UpgAbsE`, `upgAbsC_of_E`, `UpgAbsC`, `ua_of_upgAbsC`, `cs_of_
   - 分解についての量化は要らない。`v(k) = V + W` となる `W` は `W = bumpW M ρ k` だけである（`upg_target_val`・`add_right_injective`）。実測でも、106,944 件のすべてで分解は 1 つ。
   - `W < ε_0` なら強い場合が成り立つ。`ε_0` 未満では、より小さい標準形の項はすべて `◁` である（`lhd_lt_small`）。
   - `V < ε_0` なら弱い場合が成り立つ。`V + 1 < ε_0` で、`ε_0` 未満の標準形の項は `CS` を満たす（`cs_of_lt_E0`）。
+  - `V` が `v(P_0(x − 1))` の接頭辞なら弱い場合が成り立つ。`V + 1` の成分は `V` の成分か `0` で、`V` の成分は `v(P_0(x − 1))` の成分である（`wcs2_of_prefix`）。
 - `ε_0` についての分類（`probe_small.py`。100 MB 未満の 79 集合のそれぞれから最大 1,000 個の無作為な標本。ログ `log_small_cap1000.txt`）: 数はこの一覧の最後を見る。
 - 元の形の分類の実測（`probe_ua.py`。100 MB 未満の 79 集合のそれぞれから最大 3,000 個の無作為な標本。106,944 件、例外 0。ログ `log_ua_cap3000.txt`）:
   - `V` に `W` より小さい加数がない: 69,616 件。そのような加数がすべて `◁ W`: 4,834 件。吸収が成り立たない: 32,494 件。

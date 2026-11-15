@@ -20,7 +20,7 @@
 - `vst` は証明済み（残りなし）。
 - `hard` は、ある区間の成分についての主張に帰着した（`hard-gap`）。
 - `ws`: 後半（`WeakCS2`）は最後の列を除く補題の結論から出て、2 種類の列で、`ε_0` 以上でだけ要る。前半は弱い源 `k = x − 1` について証明済み（`bump-weak-src`）。
-- `ua`: 標準の最後の項だけが要る。bump の項または `v(P_1(x − 1))` が `ε_0` 未満の場合は証明済み（`upg-abs`）。
+- `ua`: 標準の最後の項だけが要る。bump の項または `v(P_1(x − 1))` が `ε_0` 未満の場合と、`v(P_1(x − 1))` が `v(P_0(x − 1))` の接頭辞の場合は証明済み（`upg-abs`）。
 - `ab` は、`x` を bump の子に持ち、それより前の bump の項が変わらない列と、bump の項が `ε_0` 未満の場合で証明済み（`bump-abs`）。
 
 Lean: `HDropInputsV3`, `DropInputsV3`, `dropV3_of_inputs`, `hDropV3_of_inputs` (`V3DropV3.lean`), `hDropInputsV3_of_parts`, `parts_of_hDropInputsV3`, `hDropInputsV3_of_I`, `HDropInputsI`, `drop_all_hardWIB` (`V3ADrDrop.lean`), `HardArg` (`V3DropStrong.lean`), `VSmallNew` (`V3DropMain.lean`), `BumpWeakSrcB2` (`WfSdP2.lean`), `BumpAbsCB2` (`WfSdH4.lean`)

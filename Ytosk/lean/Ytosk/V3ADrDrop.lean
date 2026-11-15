@@ -22,7 +22,7 @@
   and when the bump term is below `ε_0`; the residual is `BumpAbsR`.
 - `hard_descent`, `hard_descent2`: `HardArgI` follows from its gap form `HardGapI` (only the components that are not components
   at the level `s`, lie above the old child `ψ_s(y)` and above the state `B` before `cs`, have a head subscript above `s`
-  and are at most `H s y`).
+  and are at most `H s y`; `hard_main` removes the components of a top-level subscript of `y′` that changed by `◁`).
 - `hDropInputsV3_of_parts : HHardGap → HBumpWeakSrc → HBumpAbs → HUpgAbsC → HDropInputsV3`: the four residuals, one per input.
   `parts_of_hDropInputsV3` is the converse: the residuals are not stronger than the original inputs.
 -/
@@ -1503,9 +1503,156 @@ theorem hard_descent2 {a s y' y B : T} (hc' : isOT (psi s y' z) = true) (hc : is
     · exact le_trans (le_trans hgd h) (le_trans (le_of_lt hBy) (le_H hc'))
   · subst hd; exact absurd (lt_of_le_of_lt (z_le _) h1) (not_lt.mpr hgd)
 
+/-- **The components of a new subscript at the top level.** Let the two states be `y′ = P + Ω_{e′} + R′` and
+`y = P + ψ_e(b) + R` with `s < e′` and `e′ ◁ e`, let `ψ_s(y′) ◁ ψ_s(y)`, let the old value `ψ_a(H s y)` be standard and
+the components of `s` at the level `a` be at most `Ω_s` or `B < y′`. Then every component of `e′` at the level `a` is
+at most `H s y′`. (A bad component `g` is at most `H s y` by `◁` at `c = ψ_s(y)`, so `g = P + g₂` with the head
+subscript `ε` of `g₂` in `(e′, e]`; then `e′ ◁ e` at `c = ε` gives a component of `ε`, a smaller bad component.) -/
+theorem hard_main {a s y' y B P R' b R e' e : T}
+    (hc' : isOT (psi s y' z) = true) (hc : isOT (psi s y z) = true)
+    (has : ¬ lt s a = true) (hse : s < e')
+    (hl : Lhd z (psi s y' z) (psi s y z)) (hBy : B < y')
+    (hfr : ∀ d ∈ comps a s, d ≤ psi s z z ∨ d ≤ B)
+    (hold : isOT (psi a (H s y) z) = true)
+    (hy' : y' = app P (psi e' z R')) (hy : y = app P (psi e b R))
+    (hee : Lhd z e' e) :
+    ∀ g ∈ comps a e', g ≤ H s y' := by
+  have hy0 : y' ≠ z := by rintro rfl; exact T.not_lt_z _ hBy
+  have hae : ¬ lt e' a = true := fun h =>
+    lt_irrefl _ (lt_trans (lt_of_le_of_lt (not_lt.mp has) hse) (show e' < a from h))
+  have hee' : e' < e := hee.1
+  have hse2 : s < e := lt_trans hse hee'
+  -- `ψ_s(y′) ≤ H s y′`
+  have hpH : psi s y' z ≤ H s y' := by
+    have hHne : H s y' ≠ z := by
+      intro h0
+      have := le_H hc'
+      rw [h0] at this
+      exact hy0 (le_antisymm this (z_le _))
+    exact le_trans (H_summands_ge hc' _ (head_mem_summands hHne)) (head_le_self _)
+  have hΩs : psi s z z ≤ psi s y' z := by
+    rcases (le_iff _ _).mp (z_le y') with h0 | h0
+    · exact le_of_lt (psi_lt_psi.mpr (Or.inr (Or.inl ⟨rfl, h0⟩)))
+    · rw [← h0]
+  -- the components of `e′` are components of `y′`
+  have hsub : ∀ g ∈ comps a e', g ∈ comps a y' := by
+    intro g hg
+    rw [hy', comps_app]
+    apply List.mem_append_right
+    simp only [comps, if_neg hae, List.mem_append, List.mem_cons]
+    exact Or.inl (Or.inr (Or.inr hg))
+  -- the structure of `H s y`: `P` followed by a term with head subscript `e`
+  have hyot : isOT y = true := isOT_arg hc
+  have hebθ : ¬ psi e b z < psi (succ s) z z := by
+    rw [psi_lt_psi_z_iff]
+    rintro (h | ⟨_, h⟩)
+    · exact lt_irrefl _ (lt_of_lt_of_le hse2 (lt_succ_iff.mp h))
+    · exact T.not_lt_z _ h
+  have hθ : ∀ q ∈ summands (app P (psi e b z)), ¬ q < psi (succ s) z z := by
+    intro q hq
+    rw [summands_app, List.mem_append] at hq
+    rcases hq with hq | hq
+    · have hge : head (psi e b R) ≤ q := summand_ge_of_app (by rw [← hy]; exact hyot) hq
+      exact fun h => hebθ (lt_of_le_of_lt hge h)
+    · simp only [summands, List.mem_cons, List.not_mem_nil, or_false] at hq
+      rw [hq]; exact hebθ
+  have hH : ∃ Y, H s y = app P (psi e b Y) := by
+    refine ⟨app (split R (psi (succ s) z z)).1
+      (if (split y (psi (succ s) z z)).2 = z then z else psi s y z), ?_⟩
+    rw [H_eq hc]
+    have e1 : y = app (app P (psi e b z)) R := by
+      rw [hy, app_assoc]; rfl
+    have e2 : (split y (psi (succ s) z z)).1 =
+        app (app P (psi e b z)) (split R (psi (succ s) z z)).1 := by
+      conv => lhs; rw [e1, split_app_hi R hθ]
+    rw [e2, app_assoc, app_assoc]; rfl
+  obtain ⟨Y, hHY⟩ := hH
+  have key : ∀ n, ∀ g ∈ comps a e', size g ≤ n → g ≤ H s y' := by
+    intro n
+    induction n using Nat.strongRecOn with
+    | _ n ih =>
+      intro g hg hn
+      by_contra hbad
+      have hbad' : H s y' < g := not_le.mp hbad
+      have hgy : g ∈ comps a y' := hsub g hg
+      have hgc : g ∈ comps a (psi s y' z) := by
+        simp only [comps, if_neg has, List.mem_append, List.mem_cons]
+        exact Or.inl (Or.inr (Or.inl hgy))
+      -- (1) `g ≤ H s y`
+      have h1 : g ≤ H s y := by
+        obtain ⟨d, hd, hgd⟩ := hl.2 a (psi s y z) hl.1 (le_refl _) g hgc
+        simp only [Gc, comps, if_neg has, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hd
+        rcases hd with (hd | hd | hd) | hd
+        · subst hd; exact le_trans hgd (le_H hc)
+        · have hdH : d ∈ comps a (H s y) := by
+            rw [H_eq hc, comps_app]
+            by_cases hlo : (split y (psi (succ s) z z)).2 = z
+            · have e := split_app (psi (succ s) z z) y
+              rw [hlo, app_z_right] at e
+              rw [e]
+              exact List.mem_append_left _ hd
+            · rw [if_neg hlo]
+              apply List.mem_append_right
+              simp only [comps, if_neg has, List.mem_append, List.mem_cons]
+              exact Or.inl (Or.inr (Or.inl hd))
+          exact le_trans hgd (le_of_lt (comps_lt hold d hdH))
+        · exfalso
+          rcases hfr d hd with h | h
+          · exact hbad (le_trans hgd (le_trans h (le_trans hΩs hpH)))
+          · exact hbad (le_trans (le_trans hgd h) (le_trans (le_of_lt hBy) (le_H hc')))
+        · subst hd; exact absurd (lt_of_le_of_lt (z_le _) hbad') (not_lt.mpr hgd)
+      -- (2) `g = P + g2`
+      have hPg : app P (psi e' z R') < g := lt_of_le_of_lt (by rw [← hy']; exact le_H hc') hbad'
+      have hPlt : P < g := lt_of_le_of_lt (le_app_self _ _) hPg
+      rcases lt_cases hPlt with hSB | ⟨g2, hg2, rfl⟩
+      · exact absurd (hSB (psi e b Y)) (not_lt.mpr (by rw [← hHY]; exact h1))
+      have h2lo : psi e' z R' < g2 := (app_lt_app_left_iff P).mp hPg
+      have h2hi : g2 ≤ psi e b Y := by
+        rw [hHY] at h1
+        by_contra hn
+        exact absurd h1 (not_le.mpr ((app_lt_app_left_iff P).mpr (not_le.mp hn)))
+      cases g2 with
+      | z => exact absurd h2lo (T.not_lt_z _)
+      | psi ε β γ =>
+        have hsz : size (app P (psi ε β γ)) < size e' := size_comps hg
+        have hεlo : e' < ε := by
+          rcases psi_lt_psi.mp h2lo with h | ⟨h, _⟩ | ⟨h, _, _⟩
+          · exact h
+          · exfalso; subst h; rw [size_app] at hsz; simp only [size] at hsz; omega
+          · exfalso; subst h; rw [size_app] at hsz; simp only [size] at hsz; omega
+        have hεhi : ε ≤ e := by
+          rcases (le_iff _ _).mp h2hi with h | h
+          · rcases psi_lt_psi.mp h with h | ⟨h, _⟩ | ⟨h, _, _⟩
+            · exact le_of_lt h
+            · exact le_of_eq h
+            · exact le_of_eq h
+          · simp only [psi.injEq] at h; exact le_of_eq h.1
+        have hεa : ¬ lt ε a = true := fun h => hae (lt_trans hεlo h)
+        have hεg : ∀ d ∈ comps a ε, d ∈ comps a (app P (psi ε β γ)) := by
+          intro d hd
+          rw [comps_app]
+          apply List.mem_append_right
+          simp only [comps, if_neg hεa, List.mem_append, List.mem_cons]
+          exact Or.inl (Or.inr (Or.inr hd))
+        have hdesc : ∀ d ∈ comps a ε, app P (psi ε β γ) ≤ d → False := by
+          intro d hd hgd
+          have hdg := hεg d hd
+          have hde : d ∈ comps a e' := comps_trans hg d hdg
+          have hsd : size d < size (app P (psi ε β γ)) := size_comps hdg
+          exact hbad (le_trans hgd (ih (size d) (by omega) d hde (le_refl _)))
+        -- `e′ ◁ e` at `c = ε` gives a component of `ε` above `g`: a smaller bad component
+        obtain ⟨d', hd', hgd'⟩ := hee.2 a ε hεlo hεhi (app P (psi ε β γ)) hg
+        simp only [Gc, comps, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hd'
+        rcases hd' with hd' | hd'
+        · exact hdesc d' hd' hgd'
+        · subst hd'; exact hbad (le_trans hgd' (z_le _))
+  exact fun g hg => key (size g) g hg (le_refl _)
+
+
 /-- **The gap form of `HardArgI`**: the conclusion only for the components `g` of `y′` at the level `v(i)` that are not
 components at the level `s`, lie above the old child `ψ_s(y)` and above the state `B` before `cs`, have a head subscript
-above `s`, and are at most the old state `H s y`. -/
+above `s`, are at most the old state `H s y`, and are not components of a top-level subscript `e′` of `y′` that changed
+by `◁` (`y′ = P + Ω_{e′} + R′`, `y = P + ψ_e(b) + R`, `s < e′ ◁ e`; these are covered by `hard_main`). -/
 def HardGapI (M : Mat) (x : Nat) (ρ ρ' : Valn) (rk : Bool → Nat → Nat) : Prop :=
   ∀ i, i < x → ∀ (Lc : List Nat) (cs : Nat), CL (M.take x) i = Lc ++ [cs] →
     ρ'.v i = ρ.v i → PO ρ ρ' cs → PV2 M ρ ρ' cs →
@@ -1515,11 +1662,13 @@ def HardGapI (M : Mat) (x : Nat) (ρ ρ' : Valn) (rk : Bool → Nat → Nat) : P
     (lt (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) y = true ∧ lt (psi (ρ.v i) z z) (psi s y z) = true) →
     (split y' (psi (succ s) z z)).1 < (split y (psi (succ s) z z)).1 →
     ∀ g ∈ comps (ρ.v i) y', g ∉ comps s y' → psi s y z < g → lt s (lev g) = true → g ≤ H s y →
-      spArg (ρ.v i) z (sumN (Lc.map ρ.o)) < g → g ≤ H s y'
+      spArg (ρ.v i) z (sumN (Lc.map ρ.o)) < g →
+      (∀ P R' b R e' e, y' = app P (psi e' z R') → y = app P (psi e b R) → s < e' → Lhd z e' e →
+        g ∉ comps (ρ.v i) e') → g ≤ H s y'
 
 theorem HardArgI.toGap {M : Mat} {x : Nat} {ρ ρ' : Valn} {rk : Bool → Nat → Nat} (h : HardArgI M x ρ ρ' rk) :
     HardGapI M x ρ ρ' rk :=
-  fun i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi g hg _ _ _ _ _ =>
+  fun i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi g hg _ _ _ _ _ _ =>
     h i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi g hg
 
 section
@@ -1584,8 +1733,15 @@ theorem hardArgI_of_gap (h : HardGapI M x ρ ρ' rk) : HardArgI M x ρ ρ' rk :=
   have hst : step (ρ.v i) (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) s y z = H s y := by
     unfold step; rw [if_pos ht]
   rw [hst] at hot
-  exact hard_descent2 hc' hc has' hl ht'.1 hhi (by rw [hvM]; exact hfr) hot
-    (h i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi)
+  have hfr' : ∀ d ∈ comps (ρ.v i) s, d ≤ psi s z z ∨ d ≤ spArg (ρ.v i) z (sumN (Lc.map ρ.o)) := by
+    rw [hvM]; exact hfr
+  refine hard_descent2 hc' hc has' hl ht'.1 hhi hfr' hot (fun g hg hgs h1 h2 h3 h4 => ?_)
+  by_cases hm : ∃ P R' b R e' e, y' = app P (psi e' z R') ∧ y = app P (psi e b R) ∧ s < e' ∧
+      Lhd z e' e ∧ g ∈ comps (ρ.v i) e'
+  · obtain ⟨P, R', b, R, e', e, hy', hy, hse, hee, hge⟩ := hm
+    exact hard_main hc' hc has' hse hl ht'.1 hfr' hot hy' hy hee g hge
+  · exact h i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi g hg hgs h1 h2 h3 h4
+      (fun P R' b R e' e hy' hy hse hee hge => hm ⟨P, R', b, R, e', e, hy', hy, hse, hee, hge⟩)
 
 end
 
@@ -1823,6 +1979,7 @@ theorem parts_of_hDropInputsV3 (h : HDropInputsV3) : HHardGap ∧ HBumpWeakSrc �
 #print axioms drop_all_hardWIB
 #print axioms hard_descent
 #print axioms hard_descent2
+#print axioms hard_main
 #print axioms weakCS2_of_drop
 #print axioms shapeI_of_D
 #print axioms cs_of_lt_E0
