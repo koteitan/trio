@@ -24,7 +24,9 @@ is proved from the residual `C2QCut` in `V3AC2QCut.lean` (through `C2QFrameX`, `
 `hC2r_QPF_of_qCut`, `hC2r_QVF_of_qCut`, `hVF21_of_qCut`, `hVF21_of_below_cut` there.  The entry points with `M` and
 `D` in the name below are kept, but their hypothesis is false.  `V3AC2QCutL.lean` proves both targets (`hC2R4` and
 the fields `C2r`) from one residual, `C2QCutL`: `hC2R4_of_cutL`, `hC2r_QPF_of_below_cutL`, `hC2r_QVF_of_below_cutL`,
-`hVF21_of_below_cutL`; then `C2LastRwHi` is not needed.
+`hVF21_of_below_cutL`; then `C2LastRwHi` is not needed.  `V3AC2QCutA.lean` proves `v_N(q) ⊴ v_M(q)` (`qnS_lhdE`) and
+reduces `C2QCutL` to `C2QCutA`, the cut at the subscript `v_M(q)` (no `◁` in the residual): `hC2R4_of_cutA`,
+`hC2r_QPF_of_below_cutA`, `hC2r_QVF_of_below_cutA`, `hVF21_of_below_cutA`.
 
 Entry points (all with exactly the types of the hypotheses of the top theorem):
 - `hC2R4_of_rwHi` (`C2Kids6`, `T2BelowAtV3U2`, `C2LastRwHi`); `hC2R4_of_rw` (the same with `C2LastRw`);
