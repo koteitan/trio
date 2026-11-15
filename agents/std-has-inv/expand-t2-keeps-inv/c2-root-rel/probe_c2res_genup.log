@@ -1,0 +1,24 @@
+files ['gen_up_1.json', 'gen_up_11.json', 'gen_up_12.json'] distinct matrices 1028 nmax 3
+1028 C2 matrices
+2056 C2LastShape: LhdE(o_N c0, o_M c0).True
+2056 C2QFrame: QFC.True
+2056 C2QFrame: QPHs.True
+2056 C2QFrame: QVSF.True
+2056 T2C2Kids: CL_N(r) = CL_M(r) ++ [q].True
+2056 T2C2Kids: field 2.True
+2056 T2C2Kids: o_N = o_M on Lc0.True
+2056 T2C2Kids: v_N(r) = v_M(r).True
+2056 T2C2RootRel4.True
+2056 c0: o_N = o_M: False
+2056 c0: rewrites in M False, in N False
+2056 pairs (M, n)
+2056 q: kind cut
+2056 q: rewrites True
+1028 shape: frame of c0 rewrites in M: False, B = 0: False
+406 shape: len(Lc0) = 1
+618 shape: len(Lc0) = 2
+4 shape: len(Lc0) = 3
+
+real	0m7.001s
+user	0m14.236s
+sys	0m0.117s
