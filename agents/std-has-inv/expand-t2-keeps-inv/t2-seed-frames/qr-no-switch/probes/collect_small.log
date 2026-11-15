@@ -1,0 +1,74 @@
+graftM36 {'cl': 5339, 'notrig': 121, 'B0': 1525} distinct open 0
+graftM36x {'cl': 3342, 'notrig': 15, 'B0': 41} distinct open 0
+lift1 {'B0': 1647, 'cl': 1808} distinct open 0
+lift2 {'cl': 3053, 'B0': 389} distinct open 0
+g36_1 {'cl': 42, 'B0': 15, 'notrig': 1} distinct open 0
+g36_2 {'cl': 133, 'B0': 95, 'notrig': 32} distinct open 0
+hunt_found {} distinct open 0
+graft36 {'cl': 27, 'B0': 3, 'notrig': 1} distinct open 0
+graft36b {'cl': 483, 'notrig': 66, 'B0': 224, 'open': 1} distinct open 1
+graft36c {'notrig': 174, 'cl': 1447, 'B0': 985} distinct open 0
+cex36 {'cl': 1} distinct open 0
+graft4 {'B0': 1142, 'cl': 196, 'open': 25} distinct open 25
+graft5 {'B0': 1119, 'open': 11, 'cl': 615} distinct open 11
+graft2 {'B0': 857, 'cl': 60, 'open': 6, 'notrig': 14} distinct open 6
+graft3 {'B0': 321, 'cl': 4} distinct open 0
+graftQ1 {} distinct open 0
+graftH {'cl': 115, 'B0': 235, 'notrig': 130, 'open': 4} distinct open 4
+graftD {'B0': 1112, 'cl': 1377, 'open': 14, 'notrig': 60} distinct open 14
+graftF {'cl': 696, 'B0': 6} distinct open 0
+graftG {'cl': 2601, 'B0': 146, 'notrig': 28} distinct open 0
+graftE {'cl': 2856, 'B0': 415, 'open': 104, 'notrig': 22} distinct open 104
+graftw1 {} distinct open 0
+graftw2 {} distinct open 0
+graftQ2 {} distinct open 0
+graftA1 {} distinct open 0
+graftA2 {} distinct open 0
+graftU {'B0': 706, 'notrig': 221, 'cl': 170, 'open': 33} distinct open 33
+graftF_a {'cl': 368, 'B0': 2} distinct open 0
+graftF_b {'cl': 328, 'B0': 4} distinct open 0
+graftC {'cl': 139, 'B0': 27} distinct open 0
+graft_b2 {'B0': 3944, 'notrig': 56, 'cl': 10} distinct open 0
+graft_sib {} distinct open 0
+graftR {'cl': 1415, 'B0': 278, 'notrig': 67, 'open': 2} distinct open 2
+grafts_ab {} distinct open 0
+b2grow1 {'B0': 1127, 'notrig': 134, 'cl': 31} distinct open 0
+b2grow2 {'B0': 2109, 'notrig': 174, 'cl': 27} distinct open 0
+b2t0test {} distinct open 0
+cbadext {'B0': 53, 'notrig': 38, 'cl': 99, 'open': 18} distinct open 18
+d3s {'cl': 1293, 'B0': 1, 'notrig': 1} distinct open 0
+deep2 {'cl': 10866, 'notrig': 4, 'B0': 3} distinct open 0
+deep3 {'cl': 10519, 'notrig': 4, 'B0': 4} distinct open 0
+ext1x {'cl': 5238, 'B0': 14, 'notrig': 8} distinct open 0
+ext2b2 {'B0': 45, 'cl': 980, 'notrig': 2, 'open': 1} distinct open 1
+ext2b2G {'B0': 45, 'notrig': 2, 'open': 1} distinct open 1
+ext2b2S {'cl': 980} distinct open 0
+ext2b2Sf {} distinct open 0
+ext2b2St {'cl': 980} distinct open 0
+graftA {'cl': 2950} distinct open 0
+graftAb {} distinct open 0
+graftAn {'cl': 2950} distinct open 0
+graftB {'B0': 4596, 'cl': 2709, 'open': 328, 'notrig': 56} distinct open 328
+graftBb {'B0': 36, 'cl': 36} distinct open 0
+graftBb2 {'B0': 4596, 'cl': 2709, 'open': 328, 'notrig': 56} distinct open 328
+graftBb2G {'B0': 4596, 'open': 328, 'notrig': 56} distinct open 328
+graftBb2S {'cl': 2709} distinct open 0
+graftBb2Sf {'cl': 36} distinct open 0
+graftBb2St {'cl': 2673} distinct open 0
+graftBb2St_g0 {} distinct open 0
+graftBb2St_g1 {} distinct open 0
+graftBb2St_g2 {} distinct open 0
+graftBb2St_p0 {} distinct open 0
+graftBb2St_p1 {} distinct open 0
+graftBb2St_x0 {} distinct open 0
+graftBb2St_x1 {} distinct open 0
+graftBb2St_x2 {'cl': 2673} distinct open 0
+graftBn {'B0': 4560, 'cl': 2673, 'open': 328, 'notrig': 56} distinct open 328
+graftBn2 {} distinct open 0
+shapegrow {'B0': 148, 'notrig': 8} distinct open 0
+std_a {'cl': 402, 'B0': 55, 'notrig': 3} distinct open 0
+std_ab2 {'B0': 3, 'cl': 2} distinct open 0
+std_ab2G {'B0': 3} distinct open 0
+std_ab2S {'cl': 2} distinct open 0
+std_an2 {'cl': 400, 'B0': 52, 'notrig': 3} distinct open 0
+t0ext {} distinct open 0

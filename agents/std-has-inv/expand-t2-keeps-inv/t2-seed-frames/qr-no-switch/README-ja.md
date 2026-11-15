@@ -12,7 +12,9 @@ qr の場合: `P_0(x) = P_2(x) = r`、`x` へ上げる列がない、`CL M r = L
 
 `B′ ≠ 0`、`y′ ≠ 0`、`y′ ≤ y`、`B′ < y`、`Ω_V < ψ_s(y)`（`M` で引き金が立つ）ならば、`B′ < y′`。
 
-Lean: `QRNoSwitchD` (`V3QRNoSwitchD.lean`), `QRNoSwitchC` (`V3QRNoSwitchC.lean`), `qr_c_facts`, `qr_c_unchanged`; consumer: `seed_last_qrV3` (`V3SeedVF.lean`), `qr_w1_of`
+**この主張は未証明で、かつ不要である。** 使う側はただ 1 つ `qr_w1_of` で、これはこの主張なしで成り立つ（`qr_w1_free`）。`translation_order_res10` の段の種の束は、`SeedVFResV3R21` から欄 `pf.qr` を除いたものから出る: `seedVFResV3R5_of_Q`、`hVF5_of_Q`。
+
+Lean: `QRNoSwitchD` (`V3QRNoSwitchD.lean`), `QRNoSwitchC` (`V3QRNoSwitchC.lean`), `qr_c_facts`, `qr_c_unchanged`; consumer: `qr_w1_of` (`V3QRW1.lean`); `qr_w1_free`, `qrRelR_holds`, `SeedVFResV3R21Q`, `seedVFResV3R5_of_R21`, `seedVFResV3R5_of_Q`, `hVF5_of_Q` (`V3AQSQRFree.lean`、名前空間 `Ytosk.AQS`); `order_noqr`, `inv3V3_noqr`（このディレクトリの `draft_assembly_noqr.lean`、ビルドには含まれない）
 
 ## ツリー
 
@@ -20,12 +22,16 @@ Lean: `QRNoSwitchD` (`V3QRNoSwitchD.lean`), `QRNoSwitchC` (`V3QRNoSwitchC.lean`)
 
 ## ポイント
 
-- 順序保存の側の未解決の核心の 1 つ。型は「最後の葉の値の変化が引き金を切り替えない」。`../../c2-kids`（第 2 欄）も同じ核心である。
-- 証明済み: `B′ = 0` の場合。`s = s′`、`0 < y′ ≤ y`、引き金の第 2 成分（`qr_c_facts`）。`upg M (x − 1) = none` なら `c` の値は変わらない（`qr_c_unchanged`）。
-- 残っている場合 `upg M (x − 1) = some u` は 8 集合で 197 件。すべてで、`x − 1` は親の最後の子で、行 2 が 0 である。
-- 197 件すべてで測定（`tmp/claude/qr_gap.py`）: `y′ ◁ y`。`B′ < head(y′)`。`head(y)` は `c` の最初の数える子 `e1` での引き金の書き換え `H` から来る。`v(d) > v(e1)`。182 件: `c` の数える子は `e1` だけで、`x − 1` はその部分木にある。15 件: 数える子が 2 つで、head は変わらない。
-- 兄弟 `d`（`L′` のただ 1 つの元）は形が決まっている（`tmp/claude/qr_d_shape.py`）: 部分木は `[d, d+1, d+2]`、`d + 1` は bump の子、`d + 2` は葉で `upg(d + 2) = c`、`c = d + 3`、`v(d + 2) = v(c)`。よって `B′ = o(d) = ψ_{v(d)}(0)`、`v(d) = v(r) + ω^(1 + ω^(ψ_{v(c)}(0)))`。補題は `c` だけの閾値の主張になる: `arg_M(c) > ψ_{v(d)}(0)` ならば `arg_T(c) > ψ_{v(d)}(0)`。
+- **この残りは落とせる。** `QRNoSwitchD` を使うのは 1 か所、`qr_w1_of`（`V3QRW1.lean`）だけである。そこでは `B = step V B′ (o_M c)`（`M` での `x` の前の `r` の状態）と `X = step V B′ (o_T c)`（`T` での `r` の状態）について `X ≤ B` を示し、「`M` では `c` で引き金が立ち、`T` では立たない」場合を除くためにこの残りを使っていた。その場合は `B = H(s, y)`、`B′ < y` で、`X = B′ + o_T(c) ≤ B′ + o_M(c) ≤ H(s, y)` が成り立つ: 1 つ目は `o_T(c) ≤ o_M(c)`（最後の列を除く補題の `PO`）、2 つ目は既存の項の補題 `add_le_H`（`SP.lean`: `b < y → b + ψ_s(y) ≤ H s y`）。よって引き金が切り替わっても切り替わらなくても `X ≤ B` である。証明済み: `qr_w1_free`（`V3AQSQRFree.lean`、緑、公理は `propext`・`Classical.choice`・`Quot.sound`）。
+- 束から欄が消える仕組み。`SeedVFResV3R21Q` は `SeedVFResV3R21` から `pf.qr` を除いたもの。`seedVFResV3R5_of_Q` がそこから `SeedVFResV3R5` を作る: `SeedPFResV3R4` の欄 `qr`（`QRRelR`）は `qrRelR_holds`。ほかの欄はどれも仮定が qr の場合を除く（`q ≠ r`、または `x` への upgrade がある）ので、そこでは `pf.qr` は空に成り立ち、既存の鎖 `SeedVFResV3R21 → … → SeedVFResV3R5` が使える（`seedVFResV3R5_of_R21`）。要るのは `HSibColV2`・`T2BelowAtV3U2`・`T2VRASeedC`・`T2VRAQNDom` で、どれも最上位の定理の仮定である。
+- `… → T2AtV3 (fun M ρ => SeedVFResV3R21 M ρ)` の形の差し込みはできない。その型が `QRNoSwitchD` の主張そのものを含むからである。最上位の定理は `SeedVFResV3R5` の段から組み直す必要がある。`draft_assembly_noqr.lean`（緑。先頭に書いた命令で検査した）が 2 つの入口の主張についてこれを行う: `order_noqr`（順序保存、`translation_order_res10` 経由）と `inv3V3_noqr`（すべての標準形が `Inv3V3` を持つ。`inv3V3_res` … `inv3V3_res29` が private なので `inv3V3_all` 経由）。どちらも `hVF21` の代わりに `hVF21Q`、`C2Kids6` の代わりに `C2Kids7`（`../../c2-kids` を見よ）を取る。全射の側は 17 個の仮定を `inv3V3_res30`・`translation_order_res30`・`hGood3_res30`・`hRootSP_res30`・`hEngPath_res30` を通してだけ使う（`hVF21` を section の変数に取るファイルを `grep hVF21` で見た）。全射の側の組み直しはここではしていない。
+- 不等式の項での確認（`probes/term_xb.py`・`term_xb_big.py`）: 標準形の `s`、`y`、`y′ < y`、`B′ < y` について `B′ + ψ_s(y′) < H(s, y)`。`B′`・`y`・`y′` の大きさ 5 以下、`s` の大きさ 3 以下の 41,183,739 組すべてで失敗 0。大きさ 8 以下の乱択 1,281,426 組で失敗 0（うち 14,985 組は `B′` と `y` が `Ω_{s+1}` 以上の 0 でない部分を共有する）。
+- 実例（`probes/collect_qrd.py`、30 MB 未満の 74 集合）: `upg M (x − 1) ≠ none`、`B′ ≠ 0`、`M` で `c` の引き金が立つ相異なる行列が 547 個。すべてで `L′` の元は 1 つ、`o_T(c) ≠ o_M(c)`、`T` でも引き金が立ち（主張 `QRNoSwitchD` が成り立つ）、`X ≤ B`（`probes/check_xb.py`）。
+- 主張そのものは順序保存の側の 2 つの型の 1 つ「最後の葉の値の変化が引き金を切り替えない」である。`../../c2-kids`（第 2 欄）は同じ型で、こちらはまだ要る。
+- 以前に証明済み: `B′ = 0` の場合。`s = s′`、`0 < y′ ≤ y`、引き金の第 2 成分（`qr_c_facts`）。`upg M (x − 1) = none` なら `c` の値は変わらない（`qr_c_unchanged`）。
+- 以前に 197 件で測定（`tmp/claude/qr_gap.py`）: `y′ ◁ y`。`B′ < head(y′)`。`head(y)` は `c` の最初の数える子 `e1` での引き金の書き換え `H` から来る。`v(d) > v(e1)`。182 件: `c` の数える子は `e1` だけで、`x − 1` はその部分木にある。15 件: 数える子が 2 つで、head は変わらない。
+- 兄弟 `d`（`L′` のただ 1 つの元）は形が決まっている（`tmp/claude/qr_d_shape.py`）: 部分木は `[d, d+1, d+2]`、`d + 1` は bump の子、`d + 2` は葉で `upg(d + 2) = c`、`c = d + 3`、`v(d + 2) = v(c)`。よって `B′ = o(d) = ψ_{v(d)}(0)`、`v(d) = v(r) + ω^(1 + ω^(ψ_{v(c)}(0)))`。主張は `c` だけの閾値の主張になる: `arg_M(c) > ψ_{v(d)}(0)` ならば `arg_T(c) > ψ_{v(d)}(0)`。
 - 葉の置き換え（`tmp/claude/qr_subst.py`・`lsp.py`）: 197 件すべてで、`y′` は `y` の中の `ℓ = o_M(x − 1)` の出現の一部を `ℓ′ = o_T(x − 1)` に置き換えたもので、置き換えた出現は、`B′` と `y` が最初に違う位置より前にも、その真の上にもない。この 2 つの事実と項の補題から主張が出る。ただし、どちらもこの枠に特有の事実である。
-- うまくいかなかった道: (1) `◁` と成分の比較だけでは弱い（隙間のない例が 1 件）。(2) `X ≤ B` を直接示す道は、`B′ = Y_hi + β`、`β ≠ 0` のとき成り立たない。(3) 「経路のどこかに `v(f) ≥ v(d)` の列 `f` があり、その上はすべて最初の数える子」という帰納法は成り立たない（そのような `f` がない 59 件、`f` が `T` で数える子を持たず `v` が変わる 102 件）。変化は bump の項を通して `v` にも入る（`tmp/claude/qr_path.py`）。(4) 経路に沿って head の形は保たれない（すべての段で保たれるのは 197 件中 39 件。`tmp/claude/qr_topshape.py`）。(5) 「葉の置き換えは安定」という一般の不変条件は、一般の場合には成り立たない。`o` が変わる列の 37〜77% は葉の置き換えになっていない（`x` が bump の子なら親の `v` の加数が消える。正規化で構造が変わる。例 `Ω_ω + 1 → Ω_1`）。
-- まだ試していない候補: 「`v` が変わる列の `v` の 0 でない引数は、最後の列を除いても 0 でない」を、最後の列を除く補題の入力（`VSmallNew`・`ua`）から出す。
-- ほかの測定: `tmp/claude/measure_noswitch.py` 〜 `measure_noswitch4.py`、`noswitch_ex.py`、`noswitch_path.py`、`noswitch_shape.py`。
+- 主張そのものへの道でうまくいかなかったもの: (1) `◁` と成分の比較だけでは弱い（隙間のない例が 1 件）。(2) 「経路のどこかに `v(f) ≥ v(d)` の列 `f` があり、その上はすべて最初の数える子」という帰納法は成り立たない（そのような `f` がない 59 件、`f` が `T` で数える子を持たず `v` が変わる 102 件）。変化は bump の項を通して `v` にも入る（`tmp/claude/qr_path.py`）。(3) 経路に沿って head の形は保たれない（すべての段で保たれるのは 197 件中 39 件。`tmp/claude/qr_topshape.py`）。(4) 「葉の置き換えは安定」という一般の不変条件は、一般の場合には成り立たない。`o` が変わる列の 37〜77% は葉の置き換えになっていない（`x` が bump の子なら親の `v` の加数が消える。正規化で構造が変わる。例 `Ω_ω + 1 → Ω_1`）。
+- 主張そのものへの候補で、まだ試していないもの: 「`v` が変わる列の `v` の 0 でない引数は、最後の列を除いても 0 でない」を、最後の列を除く補題の入力（`VSmallNew`・`ua`）から出す。
+- ほかのプローブ: `tmp/claude/measure_noswitch.py` … `measure_noswitch4.py`、`noswitch_ex.py`、`noswitch_path.py`、`noswitch_shape.py`。
