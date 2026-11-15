@@ -6,13 +6,15 @@ The values of `M` and `M.take x` differ along the calls that depend on `v(q)` (`
 order side (`flow_top2`, V3FlowG2) is stated for arbitrary predicates on the columns, with the source `q`. Here it
 is used with
 
-- `SVk d` : `fsD(v_M(d), k) ≤ shf^k(v_T(d))`,
-- `SAk d` : `fsD(o_M(d), k) ≤ sh^k(o_T(d))` for `d ≠ r`, and `fsD(X_M, k) ≤ sh^k(X₁)` for `d = r`
+- `SVk d` : `fsD(v_M(d), k) < shf^k(v_T(d))`,
+- `SAk d` : `fsD(o_M(d), k) < sh^k(o_T(d))` for `d ≠ r`, and `fsD(X_M, k) < sh^k(X₁)` for `d = r`
 
 (`T = M.take x`, `sh = sh V s′`, `shf = shf V s′`). The source holds (`fsD_lt_tqN'`: `fsD(v_M(q), k) < shf^k(s′)`),
 the upgrade rule holds (`v(i) = v(j)` when `i` upgrades to `j`, in `M` and in `T`). The two other rules are the
 residuals: `C1RuleC` (the last counted child) and `C1RuleB` (the last bump child). `C1Form`: `X_M ≠ 0`, not a
 successor.
+The inequalities are strict: as statements about terms the frame rules fail with `≤` at `k = 0` (the case of
+equality), and hold with `<` in the brute-force test (agents/…/lb-t2-bump/bump-c/c1-rules/test_rules.py).
 
 - `bumpC1Star_of_rules` : `C1Form`, `C1RuleC`, `C1RuleB` give `BumpC1Star`.
 -/
@@ -24,16 +26,16 @@ open T Classical Ytosk Ytosk.V3Main Ytosk.V3Main.SeedPF Ytosk.WfExQ1 Ytosk.WfExQ
 set_option linter.unusedVariables false
 set_option linter.unusedSectionVars false
 
-/-- The relation on the `v` values along the old chain: `fsD(v_M(d), k) ≤ shf^k(v_T(d))`. -/
+/-- The relation on the `v` values along the old chain: `fsD(v_M(d), k) < shf^k(v_T(d))`. -/
 def SVk (M : Mat) (ρ τ : Valn) (r L q k : Nat) (d : Nat) : Prop :=
-  fsD (ρ.v d) (natT k) ≤ tqN (ρ.v r) (qnS M ρ r L q) (τ.v d) k
+  fsD (ρ.v d) (natT k) < tqN (ρ.v r) (qnS M ρ r L q) (τ.v d) k
 
-/-- The relation on the `o` values along the old chain: `fsD(o_M(d), k) ≤ sh^k(o_T(d))`; at `r` it is stated
+/-- The relation on the `o` values along the old chain: `fsD(o_M(d), k) < sh^k(o_T(d))`; at `r` it is stated
 on the arguments. -/
 def SAk (M : Mat) (ρ τ : Valn) (r L q k : Nat) (d : Nat) : Prop :=
   if d = r then
-    fsD (argT M ρ r) (natT k) ≤ shIt (ρ.v r) (qnS M ρ r L q) (argT (M.take (r + L)) τ r) k
-  else fsD (ρ.o d) (natT k) ≤ shIt (ρ.v r) (qnS M ρ r L q) (τ.o d) k
+    fsD (argT M ρ r) (natT k) < shIt (ρ.v r) (qnS M ρ r L q) (argT (M.take (r + L)) τ r) k
+  else fsD (ρ.o d) (natT k) < shIt (ρ.v r) (qnS M ρ r L q) (τ.o d) k
 
 /-- The argument of `o_M(r)` in the case C1 is not `0` and not a successor. -/
 def C1Form : Prop :=
@@ -112,7 +114,7 @@ theorem bumpC1Star_of_rules (hForm : C1Form) (hRC : C1RuleC) (hRB : C1RuleB) : B
     unfold SVk
     obtain ⟨hSot, hvq⟩ := AQN.qn_vq_eq hM hS I hlen hr hq hqr
     rw [c_vqP_of_un hM hS I hlen hr hq hqr hun τ hτ, hvq]
-    exact le_of_lt (fsD_lt_tqN' (I.good.ot_v r hrM) hSot (qnS_ot I hrM L q) (qnS_gt M ρ r L q) k)
+    exact fsD_lt_tqN' (I.good.ot_v r hrM) hSot (qnS_ot I hrM L q) (qnS_gt M ρ r L q) k
   have hsrc : FSrc2 M (r + L) r q (SVk M ρ τ r L q k) q (r + L - 1) := by
     refine ⟨hqx, by omega, hqH, hchg, hSVq, ⟨by omega, fun t h1 h2 => anc_between (anc0_of_child hxq) t h1 (by omega),
       Or.inl (by omega)⟩, cl_nil_of hTop.2.1, fun w hw => ?_, fun k' hk hk' hrk => ?_⟩
@@ -147,7 +149,7 @@ theorem bumpC1Star_of_rules (hForm : C1Form) (hRC : C1RuleC) (hRB : C1RuleB) : B
     (ruleNR_G I hx hτ hG hRk hux hrx hvr)
   unfold SAk at hres
   rw [if_pos rfl] at hres
-  exact hres
+  exact le_of_lt hres
 
 end Ytosk.ALbB
 
