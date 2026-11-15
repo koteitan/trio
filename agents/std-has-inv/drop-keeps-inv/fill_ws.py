@@ -9,13 +9,13 @@ shape_bad = sum(v for k, v in d.items() if k.startswith('shape') and k.endswith(
 shape_cnt = sum(v for k, v in d.items() if k.startswith('shape') and 'counted child of k:1' in k)
 fails = sum(v for k, v in d.items() if 'FAIL' in k) + sum(v for k, v in d.items() if k.startswith('exc'))
 en = ("- Numbers (%d sets, %s matrices; %d failures). Shape: %s instances of the original form, all at `k = x − 1`%s; so the deep shape has %s instances, and %s of the instances have a weak source with a counted child. "
-      "`WeakCSBump`: %s instances (`CS` holds in %s, only `WCS2` in %s). `WeakCSUpg`: %s instances. Instances of `WeakCS2` that are no longer needed: %s at `i = x − 1` with row 2 zero, %s at an upgrade source with `CS`; other instances of `WeakCS2`: %s.\n"
+      "Instances of `WeakCS2` at a bump-type column: %s (`CS` holds in %s, only `WCS2` in %s; for `WeakCSBump` see the numbers for `ε_0`). `WeakCSUpg`: %s instances. Instances of `WeakCS2` that are no longer needed: %s at `i = x − 1` with row 2 zero, %s at an upgrade source with `CS`; other instances of `WeakCS2`: %s.\n"
       % (ns, f(g('n')), fails, f(shape_x1 + shape_deep), '' if shape_deep == 0 else ' except %s' % f(shape_deep), f(shape_deep), f(shape_cnt),
          f(g('wcb CS') + g('wcb WCS2')), f(g('wcb CS')), f(g('wcb WCS2')), f(g('wcu WCS2')),
          f(g('WeakCS2 at x-1 with row 2 zero (not needed): CS') + g('WeakCS2 at x-1 with row 2 zero (not needed): WCS2')),
          f(g('WeakCS2 at an upgrade source with CS (not needed)')), f(sum(v for k, v in d.items() if k.startswith('WeakCS2 other')))))
 ja = ("- 数（%d 集合、%s 行列。例外 %d）。形: 元の形の事例は %s 件で、すべて `k = x − 1`%s。だから深い形の事例は %s 件。弱い源が数える子を持つ事例は %s 件。"
-      "`WeakCSBump`: %s 件（`CS` が成り立つのは %s 件、`WCS2` だけなのは %s 件）。`WeakCSUpg`: %s 件。要らなくなった `WeakCS2` の事例: 行 2 が 0 の `i = x − 1` が %s 件、`CS` が成り立つ上げの元が %s 件。そのほかの `WeakCS2` の事例: %s 件。\n"
+      "bump 型の列での `WeakCS2` の事例: %s 件（`CS` が成り立つのは %s 件、`WCS2` だけなのは %s 件。`WeakCSBump` については `ε_0` についての数を見る）。`WeakCSUpg`: %s 件。要らなくなった `WeakCS2` の事例: 行 2 が 0 の `i = x − 1` が %s 件、`CS` が成り立つ上げの元が %s 件。そのほかの `WeakCS2` の事例: %s 件。\n"
       % (ns, f(g('n')), fails, f(shape_x1 + shape_deep), '' if shape_deep == 0 else '（%s 件を除く）' % f(shape_deep), f(shape_deep), f(shape_cnt),
          f(g('wcb CS') + g('wcb WCS2')), f(g('wcb CS')), f(g('wcb WCS2')), f(g('wcu WCS2')),
          f(g('WeakCS2 at x-1 with row 2 zero (not needed): CS') + g('WeakCS2 at x-1 with row 2 zero (not needed): WCS2')),
