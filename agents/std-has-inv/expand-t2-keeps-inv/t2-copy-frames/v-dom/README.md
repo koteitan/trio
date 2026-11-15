@@ -14,16 +14,16 @@ At a copy frame `(a, Lv)` and a level `u` (as supplied by `T2VRAK`), with `f = s
 
 Here `V = v_P(r)`, `V′ = v_N(r + L)`, `a = v_P(i)`, `P = M[n − 1]`, `N = M[n]`, `f(a) = V′ + σ(a − V)`.
 
-Lean: `VDomU` (`V3T2VRAK3.lean`), `vDomU_false` (`V3VDomUPrefix.lean`). The reduction: `t2VRAK_VDomU_of_R2`, `t2VRAK_VDomUR_of_2`, `VDomUR2` (`V3ACpVVDom2.lean`); `t2VRAK_VDomU_of_R`, `vDomU_of_R`, `vDomUR_of_vDomU`, `vdu_desc`, `vdu_step`, `vdu_base`, `desc`, `AbsBase`, `VDomUR` (`V3ACpVVDom.lean`). Namespace `Ytosk.ACpV`.
+Lean: `VDomU` (`V3T2VRAK3.lean`), `vDomU_false` (`V3VDomUPrefix.lean`). The reduction: `t2VRAK_VDomU_of_R3`, `VDomUR3`, `comps_small` (`V3ACpVSmall.lean`); `t2VRAK_VDomU_of_R2`, `t2VRAK_VDomUR_of_2`, `VDomUR2` (`V3ACpVVDom2.lean`); `t2VRAK_VDomU_of_R`, `vDomU_of_R`, `vDomUR_of_vDomU`, `vdu_desc`, `vdu_step`, `vdu_base`, `desc`, `AbsBase`, `VDomUR` (`V3ACpVVDom.lean`). Namespace `Ytosk.ACpV`.
 
 ## Tree
 
-- 🚨 [absorbed-at-base](absorbed-at-base/README.md) — the components of the summands of `V′` that are absorbed at the base of the descent are dominated (`VDomUR2`)
+- 🚨 [absorbed-at-base](absorbed-at-base/README.md) — the components of the summands `≥ ε_0` of `V′` that are absorbed at the base of the descent are dominated (`VDomUR3`)
 
 ## Points
 
-- **Proved (`t2VRAK_VDomU_of_R2`, green, axioms `propext`, `Classical.choice`, `Quot.sound`)**: the hypothesis `hVD` of `translation_order_res30`, in its exact type, follows from the residual `VDomUR2` at the copy frames. `VDomUR2` is `VDomUR` split by the shape of `V′` (`t2VRAK_VDomUR_of_2`); `t2VRAK_VDomU_of_R` is the step from `VDomUR`. The reduction is a statement about terms (`vDomU_of_R`: standard `V < V′`, standard `a`, `u ≤ V`); the matrix gives only the standard forms and `V < V′` (`t2CopyResV3`).
-- `VDomUR` is `VDomU` asked only for the components of some summands of `V′` (those with `AbsBase`, below). `VDomU` gives it back (`vDomUR_of_vDomU`), so nothing stronger than the old statement has to be proved, and the old measurements of `VDomU` cover it.
+- **Proved (`t2VRAK_VDomU_of_R3`, green, axioms `propext`, `Classical.choice`, `Quot.sound`)**: the hypothesis `hVD` of `translation_order_res30`, in its exact type, follows from the residual `VDomUR3` at the copy frames. The steps: `VDomUR` (`t2VRAK_VDomU_of_R`), `VDomUR2` = `VDomUR` split by the shape of `V′` (`t2VRAK_VDomUR_of_2`), `VDomUR3` = `VDomUR2` without the summands below `ε_0` (`t2VRAK_VDomUR2_of_3`). The reduction is a statement about terms (`vDomU_of_R`: standard `V < V′`, standard `a`, `u ≤ V`); the matrix gives only the standard forms and `V < V′` (`t2CopyResV3`).
+- `VDomUR`, `VDomUR2`, `VDomUR3` are `VDomU` asked only for the components of some summands of `V′` (those with `AbsBase`, below). `VDomU` gives them back (`vDomUR_of_vDomU`, `vDomUR2_of_vDomU`, `vDomUR3_of_vDomU`), so nothing stronger than the old statement has to be proved, and the measurements of `VDomU` cover them.
 - One field: `∀ g ∈ comps u V′, …`. One user: `qVRAshK_KVRA3` (`V3T2VRAK3.lean`, `hVpart`), reached through `t2VRAK_KVRA3_of` in `t2_small_of_framesV3U4` (`V3T2SmallV3U3.lean`). The user reads `VDomU` only after it has `cv = ψ_s(y)`, `V < s`, the trigger `B < y`, `Ω_a < ψ_s(y)` and a nonzero high part of `y`. A form of `VDomU` asked only at such frames would suffice; the type of `hVD` asks it at every copy frame. Restricting to those frames does not remove the instances of the residual: summands with `AbsBase` occur at both kinds of frames (815 instances at 20,055 pairs (frame, level) that the user reads, 1,154 at 30,989 that it does not; `probe_trig.py`, `probe_trig_cap.log`, 16 sets, 1,500 matrices each).
 - How the reduction works, for a component `g` of a summand `q` of `V′`:
   - Step (`vdu_step`): if the head of `a − V` has a subscript `s₀ > V`, a bound at `s₀` (`g ≤ Ω_{f(s₀)}`, or `g` below a component of `f(s₀)`) gives the same bound at `a`. `f(s₀)` is the subscript of a summand of `f(a)`, so `Ω_{f(s₀)} ≤ Ω_{f(a)}` and the components of `f(s₀)` are components of `f(a)`. `desc V n a` iterates this step; `a* = desc V (size a) a`.

@@ -14,16 +14,16 @@
 
 ここで `V = v_P(r)`、`V′ = v_N(r + L)`、`a = v_P(i)`、`P = M[n − 1]`、`N = M[n]`、`f(a) = V′ + σ(a − V)`。
 
-Lean: `VDomU` (`V3T2VRAK3.lean`), `vDomU_false` (`V3VDomUPrefix.lean`)。帰着: `t2VRAK_VDomU_of_R2`, `t2VRAK_VDomUR_of_2`, `VDomUR2` (`V3ACpVVDom2.lean`)、`t2VRAK_VDomU_of_R`, `vDomU_of_R`, `vDomUR_of_vDomU`, `vdu_desc`, `vdu_step`, `vdu_base`, `desc`, `AbsBase`, `VDomUR` (`V3ACpVVDom.lean`)。名前空間 `Ytosk.ACpV`。
+Lean: `VDomU` (`V3T2VRAK3.lean`), `vDomU_false` (`V3VDomUPrefix.lean`)。帰着: `t2VRAK_VDomU_of_R3`, `VDomUR3`, `comps_small` (`V3ACpVSmall.lean`)、`t2VRAK_VDomU_of_R2`, `t2VRAK_VDomUR_of_2`, `VDomUR2` (`V3ACpVVDom2.lean`)、`t2VRAK_VDomU_of_R`, `vDomU_of_R`, `vDomUR_of_vDomU`, `vdu_desc`, `vdu_step`, `vdu_base`, `desc`, `AbsBase`, `VDomUR` (`V3ACpVVDom.lean`)。名前空間 `Ytosk.ACpV`。
 
 ## ツリー
 
-- 🚨 [absorbed-at-base](absorbed-at-base/README-ja.md) — 下りの底で吸収される `V′` の加数の成分は押さえられる（`VDomUR2`）
+- 🚨 [absorbed-at-base](absorbed-at-base/README-ja.md) — 下りの底で吸収される `V′` の加数のうち `ε_0` 以上のものの成分は押さえられる（`VDomUR3`）
 
 ## ポイント
 
-- **証明済み（`t2VRAK_VDomU_of_R2`、緑、公理は `propext`・`Classical.choice`・`Quot.sound`）**: `translation_order_res30` の仮定 `hVD` は、その型のまま、写しの枠での残り `VDomUR2` から出る。`VDomUR2` は `VDomUR` を `V′` の形で分けたもの（`t2VRAK_VDomUR_of_2`）。`t2VRAK_VDomU_of_R` は `VDomUR` からの段。帰着は項についての主張である（`vDomU_of_R`: 標準形の `V < V′`、標準形の `a`、`u ≤ V`）。行列から使うのは標準形と `V < V′` だけ（`t2CopyResV3`）。
-- `VDomUR` は、`VDomU` を `V′` の一部の加数（下の `AbsBase` を満たすもの）の成分だけに求めたものである。`VDomU` から `VDomUR` が出る（`vDomUR_of_vDomU`）。だから前の主張より強いものを示す必要はなく、`VDomU` の前の測定がそのまま当てはまる。
+- **証明済み（`t2VRAK_VDomU_of_R3`、緑、公理は `propext`・`Classical.choice`・`Quot.sound`）**: `translation_order_res30` の仮定 `hVD` は、その型のまま、写しの枠での残り `VDomUR3` から出る。段: `VDomUR`（`t2VRAK_VDomU_of_R`）、`VDomUR2` = `VDomUR` を `V′` の形で分けたもの（`t2VRAK_VDomUR_of_2`）、`VDomUR3` = `VDomUR2` から `ε_0` より小さい加数を除いたもの（`t2VRAK_VDomUR2_of_3`）。帰着は項についての主張である（`vDomU_of_R`: 標準形の `V < V′`、標準形の `a`、`u ≤ V`）。行列から使うのは標準形と `V < V′` だけ（`t2CopyResV3`）。
+- `VDomUR`・`VDomUR2`・`VDomUR3` は、`VDomU` を `V′` の一部の加数（下の `AbsBase` を満たすもの）の成分だけに求めたものである。`VDomU` からこれらが出る（`vDomUR_of_vDomU`・`vDomUR2_of_vDomU`・`vDomUR3_of_vDomU`）。だから前の主張より強いものを示す必要はなく、`VDomU` の測定がそのまま当てはまる。
 - 欄は 1 つ: `∀ g ∈ comps u V′, …`。使う場所は 1 つ: `qVRAshK_KVRA3`（`V3T2VRAK3.lean` の `hVpart`）。`t2_small_of_framesV3U4`（`V3T2SmallV3U3.lean`）の `t2VRAK_KVRA3_of` を通る。使う側が `VDomU` を読むのは、`cv = ψ_s(y)`、`V < s`、書き換えの条件 `B < y`・`Ω_a < ψ_s(y)`、`y` の高い部分が 0 でないこと、を得たあとだけ。そういう枠だけで求める形でも足りる。`hVD` の型はすべての写しの枠で求めている。そういう枠に限っても、残りの場合はなくならない: `AbsBase` を満たす加数は、どちらの枠にも現れる（使う側が読む（枠, 段）の組 20,055 個で 815 件、読まない 30,989 個で 1,154 件。`probe_trig.py`、`probe_trig_cap.log`、16 集合・各 1,500 行列）。
 - 帰着のしくみ。`V′` の加数 `q` の成分 `g` について:
   - 1 歩（`vdu_step`）: `a − V` の先頭の添字 `s₀` が `V` より大きいとき、`s₀` での上界（`g ≤ Ω_{f(s₀)}`、または `g` は `f(s₀)` の成分以下）から、`a` での同じ上界が出る。`f(s₀)` は `f(a)` の加数の添字なので、`Ω_{f(s₀)} ≤ Ω_{f(a)}` で、`f(s₀)` の成分は `f(a)` の成分である。`desc V n a` はこの歩を繰り返す。`a* = desc V (size a) a`。

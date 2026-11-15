@@ -2,7 +2,7 @@
 
 # root-edge
 
-上げの場合: `v_M(r) + ψ_w(Y)` で失われる `v_M(r)` の加数の成分は押さえられる。`w` が `0` でも `v_M(r)` でもないとき（`RootEdgeW`）
+上げの場合: `v_M(r) + ψ_w(Y)` で失われる `v_M(r)` の加数のうち `ε_0` 以上のものの成分は押さえられる。`w` が `0` でも `v_M(r)` でもないとき（`RootEdgeWB`）
 
 状態: 🚨 未証明
 
@@ -12,11 +12,11 @@
 
 `V′ = V + W`、`W = ω^(1 + Σ M での q の bump の項のうち x より前のもの) = ψ_w(Y)`（`V′ = qnS M ρ r L q`。これは `v_N(q) = v_N(r + L)` である）
 
-とする。`u` を写しの枠の段（`T2VRAK` が与えるもの。`u ≤ V`）とする。`w ≠ 0`、`w ≠ V`、`u ≤ w` なら、`V` の加数 `s` で `V′` の加数でないものについて、`s` の段 `u` の成分 `g` はすべて、
+とする。`u` を写しの枠の段（`T2VRAK` が与えるもの。`u ≤ V`）とする。`w ≠ 0`、`w ≠ V`、`u ≤ w` なら、`V` の加数 `s` で、`V′` の加数でなく、`ε_0 = ψ_0(Ω_1)` より小さくないものについて、`s` の段 `u` の成分 `g` はすべて、
 
 `g ≤ Ω_{V′}`、または `V′` の段 `u` の成分 `d` で `g ≤ d`。
 
-Lean: `RootEdgeW`, `KAEdge`, `t2VRAK_KAEdge_of_W`, `t2VRAK_KAG2P_of_W3` (`V3ACpVEdgeW.lean`、`V3ACpVKA.lean`、名前空間 `Ytosk.ACpV`)、`qnS` (`V3T2SeedQNL.lean`)。最上位の定理の形では `T2AtV3 (fun M ρ => T2VRAK (fun _ _ _ _ _ u => RootEdgeW M ρ u) M)`。
+Lean: `RootEdgeWB`, `KAEdgeB`, `t2VRAK_KAG2P_of_WB3` (`V3ACpVSmall.lean`)、`RootEdgeW`, `t2VRAK_KAEdge_of_W` (`V3ACpVEdgeW.lean`)、`KAEdge` (`V3ACpVKA.lean`)。名前空間 `Ytosk.ACpV`。`qnS` (`V3T2SeedQNL.lean`)。最上位の定理の形では `T2AtV3 (fun M ρ => T2VRAK (fun _ _ _ _ _ u => RootEdgeWB M ρ u) M)`。
 
 （`KAEdge V V′ u` の選択肢は 3 つ: `g ≤ Ω_{V′}`。`V′` の最後の加数の添字が `V`。`s` が `V′` の最後の加数より小さく、`g` が `V′` の成分以下。`w ≠ V` のもとでは 2 つ目はなく、失われる加数は `s < W` を満たす。）
 
@@ -26,7 +26,7 @@ Lean: `RootEdgeW`, `KAEdge`, `t2VRAK_KAEdge_of_W`, `t2VRAK_KAG2P_of_W3` (`V3ACpV
 
 ## ポイント
 
-- これから、すべての写しの枠で `KAEdge V V′ u` が出る（`t2VRAK_KAEdge_of_W`、緑）。そこから `KAG2P` の第 1 欄が出る（`../README-ja.md`）。未証明。
+- これから、すべての写しの枠で `KAEdge V V′ u` が出る（`rootEdgeW_of_B`・`t2VRAK_KAEdge_of_W`、緑）。そこから `KAG2P` の第 1 欄が出る（`../README-ja.md`）。未証明。
 - 出てくる値は、その歩の評価 `ρ` での `M` の値である（`M` は `Inv3V3` を持つ）。`M[n]` と `M[n − 1]` は段 `u` を通してだけ入る。
 - 途中で証明したこと（すべて緑）:
   - すべての写しの枠で `v_P(r) = v_M(r)`（`vP_eq_ctx`、`../root-edge-n2`）
@@ -34,6 +34,7 @@ Lean: `RootEdgeW`, `KAEdge`, `t2VRAK_KAEdge_of_W`, `t2VRAK_KAG2P_of_W3` (`V3ACpV
   - `w = 0`（`kAEdge_add_psi0`）: 失われる加数は `ψ_0(b)`、`b < Y`。段 `0` の成分は `b` 以下で `Y` より小さく、`Y` は `W` の成分（`comps_below_psi0`、`V3VAncInd.lean`）。`Y` の上界は要らない
   - `w = V`（`kAEdge_add_self`）: 2 つ目の選択肢。`ka_aux` の中では、`V` の成分は `W` の添字の成分になる
   - `w < u`（`kAEdge_add_high`）: 失われる加数は `ψ_w(Y)` より小さく、段 `u` の成分を持たない（`comps_below_high`、`V3VAncPos.lean`）
+  - `ε_0` より小さい失われる加数（`kAEdge_of_B`・`comps_small`）: `ψ_0(b)`（`b < Ω_1`）で、成分は `b` 以下、`b < Ω_1 ≤ Ω_{V′}`
 - `M` だけで、段 `0` で、最初の 2 つの選択肢だけの形（`KAEdge2`: `g ≤ Ω_{V′}`、または `w = V`。これはすべての段の `KAEdge` を含む）を測った: `measure_edge_m.py`、結果は下。歩を `w` で分けた表:
   - `w = 0`: 0 でない成分を持つ失われる加数はまれで、そこでは `g ≤ Ω_{V′}` が成り立った
   - `w = V`: `g ≤ Ω_{V′}` だけでは 37 個の歩で破れる（すべて `graftM36`）。だから段 `0` では選択肢 `w = V` が要る
