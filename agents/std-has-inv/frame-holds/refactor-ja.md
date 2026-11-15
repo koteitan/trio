@@ -26,6 +26,8 @@
   - `HFrameV3` に触れる宣言は 131 個。ここに名前を挙げたもの以外は、渡すだけである。
 - `qn_carrierV3_of_inputsL`（`V3AFrTP1L.lean`、緑）: `StepCtx3 M ρ rk` と `QNFrameInputsL M ρ rk` = `M` の `TP1LeafS`・
   `TPLoSX`・`AbsDSX`・`AbsUS` から、歩 `t = 1`・`q ≠ r` が出る。読むのは `ph` で、不変条件の枠の欄は読まない。
+- `draft_refactor_defs.lean`（緑）: `WfExQ2.lean` の import だけで、10 欄を除いた不変条件、枠の引数のない
+  `inv3V3_of_parts`、`TP1LeafS`・`QNFrameInputsL`、編集 2 の定義し直した `HFrameV3` が型検査を通る。
 
 ## 編集
 

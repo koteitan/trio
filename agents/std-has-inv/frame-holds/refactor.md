@@ -26,6 +26,9 @@ This is a plan. It was not carried out and not compiled: it edits existing files
 - `qn_carrierV3_of_inputsL` (`V3AFrTP1L.lean`, green): the step `t = 1`, `q ≠ r` from `StepCtx3 M ρ rk` and
   `QNFrameInputsL M ρ rk` = `TP1LeafS`, `TPLoSX`, `AbsDSX`, `AbsUS` of `M`. It reads `ph` and no frame field of the
   invariant.
+- `draft_refactor_defs.lean` (green): with the imports of `WfExQ2.lean` only, the invariant without the ten
+  fields, `inv3V3_of_parts` without the frame arguments, `TP1LeafS`, `QNFrameInputsL` and the restated `HFrameV3`
+  of edit 2 typecheck.
 
 ## The edits
 

@@ -3,6 +3,7 @@
 usage: nice -n 15 python3 probe_fields.py OUT.json CAP NPROC SETFILE...
   CAP = 0: the whole set; CAP > 0: a random sample of CAP matrices (seed 11).
   env LIVEONLY=1: only the live fields (adsx, aus, tplosx, leaf; leafw is computed with leaf).
+  env LEAFFAST=1 (with LIVEONLY=1): only the leaf pairs of TP1LeafG / TP1WLeafG and the shape form (sum-prefix).
 
 Fields (N, sigma = evaluator of N, seed = o_{N.take x}(r), x = |N| - 1, the frame is t = 1: e1(x) != 0, e2(x) = 0,
 r = P_1(x), o(r) = psi_mu(b)):
@@ -69,7 +70,8 @@ def live(M, C, note, cls):
     n = len(M)
     # the calls of D when the last column has type t = 1, q != r (for the tag 'Dframe' of the leaf pairs)
     DQN = None
-    if n >= 2 and M[n - 1][1] != 0 and M[n - 1][2] == 0:
+    FAST = bool(os.environ.get('LEAFFAST'))    # only the leaf pairs (TP1LeafG, its shape form, TP1WLeafG)
+    if not FAST and n >= 2 and M[n - 1][1] != 0 and M[n - 1][2] == 0:
         r0 = C.e.par(1, n - 1)
         if r0 is not None and C.e.par(0, n - 1) != r0:
             DQN = A._dep(C, n - 1)
@@ -102,7 +104,7 @@ def live(M, C, note, cls):
                 if w and isSucc(k) and lt(t1, k):
                     note('leafw.succ', lt((t1, Z, Z), ONE), (i, c))
     x = n - 1
-    if x < 1 or M[x][1] == 0 or M[x][2] != 0: return
+    if FAST or x < 1 or M[x][1] == 0 or M[x][2] != 0: return
     r = C.e.par(1, x)
     if r is None: return
     q0 = C.e.par(0, x)
