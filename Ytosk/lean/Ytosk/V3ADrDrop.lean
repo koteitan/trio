@@ -1,5 +1,5 @@
 /-
-**V3ADrDrop: the drop lemma without the input `vst`, and with the inductive form of `hard` (agent Dr, 2026-11-15).**
+**V3ADrDrop: the inputs of the drop lemma (`HDropInputsV3`) from four narrower residuals (agent Dr, 2026-11-16).**
 
 `HDropInputsV3` (V3DropV3.lean) has five inputs: `hard`, `vst`, `ws`, `ab`, `ua`.
 - `vst` (`VSmallNew`) is proved here: it follows from the drop conclusion `PV2` at the child and `VSmallF` of `M`
@@ -18,12 +18,13 @@
 - `ua` is needed only for the canonical last term `W = bumpW M ρ k` (`UpgAbsC`, `ua_of_upgAbsC`), and only when neither `W` nor
   `v(P_1(x − 1))` is below `ε_0` (`UpgAbsE`, `upgAbsC_of_E`). Below `ε_0` a standard term has `CS` (`cs_of_lt_E0`), which removes these
   instances from `WeakCSBump`.
-- `ab` is proved at a column that has `x` as a bump child and whose earlier bump terms do not change (`bumpAbs_lost`);
-  the residual is `BumpAbsR`.
+- `ab` is proved at a column that has `x` as a bump child and whose earlier bump terms do not change (`bumpAbs_lost`),
+  and when the bump term is below `ε_0`; the residual is `BumpAbsR`.
 - `hard_descent`, `hard_descent2`: `HardArgI` follows from its gap form `HardGapI` (only the components that are not components
   at the level `s`, lie above the old child `ψ_s(y)` and above the state `B` before `cs`, have a head subscript above `s`
   and are at most `H s y`).
 - `hDropInputsV3_of_parts : HHardGap → HBumpWeakSrc → HBumpAbs → HUpgAbsC → HDropInputsV3`: the four residuals, one per input.
+  `parts_of_hDropInputsV3` is the converse: the residuals are not stronger than the original inputs.
 -/
 import Ytosk.V3DropV3
 import Ytosk.V3OmegaComps
