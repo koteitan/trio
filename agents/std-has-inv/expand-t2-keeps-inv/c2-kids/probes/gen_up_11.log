@@ -1,0 +1,22 @@
+seed 11 tries 15000 distinct C2 frames found 609
+609 C2 frames
+46 UP
+40 UP #bump children of c0 = 2
+6 UP #bump children of c0 = 3
+46 UP c0 is the child of r just before q: True
+92 UP changed calls in (r, q): some
+92 UP field1 = True
+92 UP field2 = True
+15 UP len(Lc0) = 1
+31 UP len(Lc0) = 2
+92 UP oN(c0) = oM(c0): False
+92 UP region = True
+46 UP upg(q-1)=q: True
+92 UP vN(c0) = vM(c0): True
+5807 cand not C2
+28 cand not std
+13627 no tail
+246 not upgrade case
+317 upgrade, C2Len1
+EX UP (27, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,3,0)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,3,0)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', None)
+EX UP oN(c0) = oM(c0): False (27, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,3,0)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,3,0)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2,))
