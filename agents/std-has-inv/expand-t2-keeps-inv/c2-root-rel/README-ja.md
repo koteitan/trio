@@ -12,7 +12,7 @@ C2 の場合、`n ≥ 2`、`Good3` を満たす `N = M[n]` の付値 `σ`。`V =
 
 `spArg(V, 0, Σ_{c ∈ CL M r} o_N(c))` は、`spArg(V, 0, Σ_{c ∈ CL M r} o_M(c))` と等しいか、それに対して `◁` である。
 
-`hC2R4_of_rwHi` は、`translation_order_res30` の仮定 `hC2R4` を、`C2Kids6`（`../c2-kids`）、`T2BelowAtV3U2`（`../t2-below`）、残り `C2LastRwHi`（下の子）から証明する。`hC2R4_of_below_hi` は `T2BelowAtV3U2` と `C2LastRwHi` だけを使う。`hK6_of_below` が `C2Kids6` を `T2BelowAtV3U2` から証明するからである。
+`hC2R4_of_rwHi` は、`translation_order_res30` の仮定 `hC2R4` を、`C2Kids6`（`../c2-kids`）、`T2BelowAtV3U2`（`../t2-below`）、残り `C2LastRwHi`（下の子）から証明する。`C2Kids6` は証明済み（`hK6_holds`、`../c2-kids`）なので、未証明なのは `T2BelowAtV3U2` と `C2LastRwHi` である。`hC2R4_of_below_hi` の仮定はちょうどこの 2 つである。
 
 Lean: `T2C2RootRel4` (`V3CanonBump.lean`), `t2C2RootRel3_of4`; `C2LastShape`, `C2LastRw`, `C2LastV`, `C2At`, `t2C2RootRel4_of`, `t2C2Root_psi_of`, `kids_field2_of_shape`, `frameShape_below`, `bumpInfo_below`, `c2LastShape_of_v`, `c2LastV_holds`, `c2LastShape_holds`, `hSh_holds`, `kids_field2_holds`, `lhdE_step_same_hi`, `C2LastRwHi`, `c2LastRw_of_hi`, `hRw_of_hi`, `C2NoCross`, `argRel_subtree`, `c2LastRwHi_of_noCross`, `hHi_of_noCross`, `hC2R4_of`, `hC2R4_of_rw`, `hC2R4_of_rwHi` (`V3AC2Root.lean`, 名前空間 `Ytosk.AC2`); `hK7_of_below`, `hK6_of_below`, `hC2R4_of_below`, `hC2R4_of_below_hi` (`V3AC2Kids.lean`)
 
@@ -20,7 +20,7 @@ Lean: `T2C2RootRel4` (`V3CanonBump.lean`), `t2C2RootRel3_of4`; `C2LastShape`, `C
 
 - 🚨 [c2-last-rw](c2-last-rw/README-ja.md) — C2 の場合: `r` での `c0` の枠が `M` で書き換え、高い部分が変わるときの、`c0` のあとの状態（`C2LastRwHi`）
 
-依存（子ではない）: [c2-kids](../c2-kids/README-ja.md), [t2-below](../t2-below/README-ja.md)
+依存（子ではない）: [t2-below](../t2-below/README-ja.md)
 
 ## ポイント
 
@@ -31,7 +31,7 @@ Lean: `T2C2RootRel4` (`V3CanonBump.lean`), `t2C2RootRel3_of4`; `C2LastShape`, `C
 - `C2LastShape M ρ r L q`: `o_N(c0)` は `o_M(c0)` と等しいか、それに対して `◁`。さらに `v_N(c0) ≠ v_M(c0)` ならば `o_M(c0) = ψ_{v_M(c0)}(0)` かつ `v_N(c0) ◁ v_M(c0)`。**`T2BelowAtV3U2` だけから証明済み**（`c2LastShape_holds`、`hSh_holds`）。`r` の枠（`../t2-seed-frames/c2-root-frames`）でも必要な主張である。
   - `C2LastV`（`v_N(c0)` は `v_M(c0)` と等しいか `◁`。`c2LastV_holds`）。`P_1(c0) = r`: `q` は `c0` より後ろの兄弟で、兄弟は増えず（`SibDec`、`sib_le_lt`）、`q` の行 1 は `x` の行 1 に等しく、それは `r` の行 1 より大きい。`v_N(r) = v_M(r)`（`C_root`）。`c0` の行 2 が 0 のとき、`c0` はどこへも上げない（上げ先が `c0 + 1` ならそれは大きい兄弟になる。祖先への上げ先は `r` 以前にある）ので、両方で `v(c0) = v(r) + 1`。`c0` の行 2 が 1 のとき、`x` より下のエンジンが `BumpInfo M N ρ σ c0` を与える（`t2BelowXS_V3U`、`bumpInfo_below`）: bump の項が同じか、最後の bump の子の最後の子 `k` が `◁` で下がる。後者では `v_bump_lhdW` が使える（入力は `g_brel` で作る。`deps_lhd_otXU` の `vbump` の場合と同じ。`lhd_sub_of_psi` は `lhd_psi_sub` の逆）。`c0` での吸収 `AbsAt` は `T2BelowAtV3U2` の欄 `AbsWNxU` から出る: 悪い形の 2 つは `c0` では起こらない（`BadAbsShape` は `CL N r = Lc ++ [c0]` を求めるが `CL N r` は `q` で終わる。`UpgAbsShape` は親が `c0` を数えないことを求める）。
   - `C2LastV` から `C2LastShape` へ（`c2LastShape_of_v`）: `c0` は種の列でないので、エンジンが枠の形 `FrameShapeXU M N ρ σ c0` を与える（`frameShape_below`。低い展開の `Good3` は `good3_expand_t2V3` から）。`v_N(c0) = v_M(c0)` の場合は、`c0` の値は等しい（子が同じ）か `◁`（`c0` の最後の数える子が下がるときは `o_frame_lhdS`。悪い親の 2 つの場合は形の中に書いてある）。残りの場合は `c0` が `M` でも `N` でも数える子を持たず、`o(c0) = ψ_{v(c0)}(0)` で、`lhd_psi_sub` が `v_N(c0) ◁ v_M(c0)` を値に移す。
-- **`C2Kids6` は `T2BelowAtV3U2` から出る**（`hK6_of_below`、`V3AC2Kids.lean`）。第 2 欄は `C2LastShape` から出る（`kids_field2_of_shape`、`kids_field2_holds`: `lhd_sub_drop` により、添字を下げる `◁` は引数が 0。ガード `¬ C2Len1 M q c0` と `CL M c0 ≠ []` は要らない）。第 1 欄は `V3AQSC2KidsF1.lean` で証明されている（`hK6_of_K7`）。
+- `C2Kids6` は `T2BelowAtV3U2` からも出る（`hK6_of_below`、`V3AC2Kids.lean`）: 第 2 欄は `C2LastShape` から出る（`kids_field2_of_shape`、`kids_field2_holds`: `lhd_sub_drop` により、添字を下げる `◁` は引数が 0）。第 1 欄は `V3AQSC2KidsF1.lean` で証明されている（`hK6_of_K7`）。これとは別に、`../c2-kids` が未証明の補題を使わずに `C2Kids6` を証明している（`hK6_holds`、`≤` による鎖のエンジン）。その系 `c2_last_oRel`・`c2_last_v` は `C2LastShape`・`C2LastV` の `≤` の形である。ここの `◁` の形には `T2BelowAtV3U2` が要る。
 - 証明済み（`t2C2RootRel4_of`）: `c0` の枠が `M` で書き換えない（「`B < y` かつ `Ω_V < ψ_s(y)`」でない）ならば、`N` でも書き換えない（`T2C2Kids` の第 2 欄: `y' ≠ 0` ならば `s' = s`、`y' ≤ y`）。そして `lhdE_step_nn'` が子の関係を状態の関係に移す。
 - 書き換える場合は、項だけでは子の関係から出ない。`◁` の厳密な判定（`tools/lhd_exact.py`）で確かめた: `s = 0`、`y' = Ω_1 + 1`、`y = Ω_1·2` のとき、`ψ_s(y') ◁ ψ_s(y)` は成り立つが、`H(s, y') = Ω_1 + ψ_0(Ω_1 + 1)` は `H(s, y) = Ω_1·2` に対して `◁` でない（`ψ` の下の関係 `ψ_0(H(s, y')) ◁ ψ_0(H(s, y))` は成り立つ）。`ψ_V` の下の関係はすべての場合に成り立つ（`t2C2Root_psi_of`、`node_lhdD` による）。そのため、引数どうしの関係の書き換える場合は別の主張 `C2LastRw` になる。
 - 証明済み（`lhdE_step_same_hi`、`c2LastRw_of_hi`）: `o_N(c0)`・`o_M(c0)` の引数 `y'`・`y` の `Ω_{s+1}` での高い部分が同じときの `C2LastRw`。残るのは、高い部分が違う書き換えの組だけで、それが残り `C2LastRwHi`（`c2-last-rw`）である。これは、またがない条件 `C2NoCross` から出る（`c2LastRwHi_of_noCross`、`c0` の部分木に沿った帰納法）。`C2NoCross` は十分条件で、測定で失敗 0。

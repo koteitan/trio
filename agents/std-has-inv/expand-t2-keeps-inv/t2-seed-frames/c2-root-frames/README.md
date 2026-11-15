@@ -10,7 +10,7 @@ Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 Case C2: `P_0(x) = q ≠ r`, `q` is not the last counted child of `r`, and `upg M (x − 1) = some k`. For every `n ≥ 2` and every valuation `σ` of `M[n]` with `Good3`, each frame of the seed column `r` in `M[n]` satisfies `QPF` (the seed property for `PH3cG` and `FC3`) and `QVF` (the seed property for `VSmallF` and `FrameClosed`).
 
-`hC2r_QPF_of_qD` and `hC2r_QVF_of_qD` prove the two fields `C2r` from `C2Kids6` (`../../c2-kids`), `T2BelowAtV3U2` (`../../t2-below`), the hypothesis `hC2R4` (`../../c2-root-rel`) and the residual `C2QFrameD`, the child below. `hVF21_of_qD` assembles the hypothesis `hVF21` of `translation_order_res30` from them and its two other fields. `hVF21_of_below_D` needs only the two other fields, `T2BelowAtV3U2` and the two residuals `C2LastRwHi`, `C2QFrameD` of the case C2, because `hK6_of_below` proves `C2Kids6` from `T2BelowAtV3U2`.
+`hC2r_QPF_of_qD` and `hC2r_QVF_of_qD` prove the two fields `C2r` from `C2Kids6` (`../../c2-kids`), `T2BelowAtV3U2` (`../../t2-below`), the hypothesis `hC2R4` (`../../c2-root-rel`) and the residual `C2QFrameD`, the child below. `hVF21_of_qD` assembles the hypothesis `hVF21` of `translation_order_res30` from them and its two other fields. `C2Kids6` is proved (`hK6_holds`, `../../c2-kids`). `hVF21_of_below_D` needs only the two other fields, `T2BelowAtV3U2` and the two residuals `C2LastRwHi`, `C2QFrameD` of the case C2.
 
 Lean: `SeedFr` (`V3PSeedAllG.lean`), `QPF` (`V3SeedPFAll.lean`), `QVF` (`V3SeedVFAll.lean`); fields `SeedPFResV3R19.C2r`, `SeedVFResV3R21.C2r`; `C2QFrame`, `snoc_split`, `m_frames`, `seedFr_QPF_C2`, `seedFr_QVF_C2`, `hC2r_QPF_of`, `hC2r_QVF_of`, `hVF21_of`, `hSh_holds`, `C2QFrameW`, `c2QFrame_of_W`, `hQf_of_W`, `hC2r_QPF_of_q`, `hC2r_QVF_of_q`, `hVF21_of_q`, `hC2r_QPF_of_qW`, `hC2r_QVF_of_qW`, `hVF21_of_qW`, `C2QFrameD`, `c2QFrame_of_D`, `hQf_of_D`, `hC2r_QPF_of_qD`, `hC2r_QVF_of_qD`, `hVF21_of_qD` (`V3AC2Root.lean`, namespace `Ytosk.AC2`); `hC2r_QPF_of_below`, `hC2r_QVF_of_below`, `hVF21_of_below`, `hC2r_QPF_of_below_W`, `hC2r_QVF_of_below_W`, `hVF21_of_below_W`, `hC2r_QPF_of_below_D`, `hC2r_QVF_of_below_D`, `hVF21_of_below_D` (`V3AC2Kids.lean`)
 
@@ -18,7 +18,7 @@ Lean: `SeedFr` (`V3PSeedAllG.lean`), `QPF` (`V3SeedPFAll.lean`), `QVF` (`V3SeedV
 
 - 🚨 [c2-q-frame](c2-q-frame/README.md) — case C2: the frame of `q` at `r` in `M[n]` (`C2QFrameD`)
 
-Depends on (not a child): [c2-kids](../../c2-kids/README.md), [t2-below](../../t2-below/README.md), [c2-root-rel](../../c2-root-rel/README.md)
+Depends on (not a child): [t2-below](../../t2-below/README.md), [c2-root-rel](../../c2-root-rel/README.md)
 
 ## Points
 

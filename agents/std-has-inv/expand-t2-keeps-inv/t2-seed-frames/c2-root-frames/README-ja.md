@@ -10,7 +10,7 @@ C2 の場合: すべての `M[n]` で `r` の枠が種の性質を満たす（`S
 
 C2 の場合: `P_0(x) = q ≠ r`、`q` は `r` の最後の数える子でない、`upg M (x − 1) = some k`。`n ≥ 2` と、`Good3` を満たす `M[n]` の付値 `σ` について、`M[n]` での種の列 `r` の各枠は、`QPF`（`PH3cG`・`FC3` のための種の性質）と `QVF`（`VSmallF`・`FrameClosed` のための種の性質）を満たす。
 
-`hC2r_QPF_of_qD` と `hC2r_QVF_of_qD` は、2 つの欄 `C2r` を、`C2Kids6`（`../../c2-kids`）、`T2BelowAtV3U2`（`../../t2-below`）、仮定 `hC2R4`（`../../c2-root-rel`）、残り `C2QFrameD`（下の子）から証明する。`hVF21_of_qD` は、これらとほかの 2 つの欄から `translation_order_res30` の仮定 `hVF21` を組み立てる。`hVF21_of_below_D` が使うのは、ほかの 2 つの欄、`T2BelowAtV3U2`、C2 の 2 つの残り `C2LastRwHi`・`C2QFrameD` だけである。`hK6_of_below` が `C2Kids6` を `T2BelowAtV3U2` から証明するからである。
+`hC2r_QPF_of_qD` と `hC2r_QVF_of_qD` は、2 つの欄 `C2r` を、`C2Kids6`（`../../c2-kids`）、`T2BelowAtV3U2`（`../../t2-below`）、仮定 `hC2R4`（`../../c2-root-rel`）、残り `C2QFrameD`（下の子）から証明する。`hVF21_of_qD` は、これらとほかの 2 つの欄から `translation_order_res30` の仮定 `hVF21` を組み立てる。`C2Kids6` は証明済み（`hK6_holds`、`../../c2-kids`）。`hVF21_of_below_D` が使うのは、ほかの 2 つの欄、`T2BelowAtV3U2`、C2 の 2 つの残り `C2LastRwHi`・`C2QFrameD` だけである。
 
 Lean: `SeedFr` (`V3PSeedAllG.lean`), `QPF` (`V3SeedPFAll.lean`), `QVF` (`V3SeedVFAll.lean`); fields `SeedPFResV3R19.C2r`, `SeedVFResV3R21.C2r`; `C2QFrame`, `snoc_split`, `m_frames`, `seedFr_QPF_C2`, `seedFr_QVF_C2`, `hC2r_QPF_of`, `hC2r_QVF_of`, `hVF21_of`, `hSh_holds`, `C2QFrameW`, `c2QFrame_of_W`, `hQf_of_W`, `hC2r_QPF_of_q`, `hC2r_QVF_of_q`, `hVF21_of_q`, `hC2r_QPF_of_qW`, `hC2r_QVF_of_qW`, `hVF21_of_qW`, `C2QFrameD`, `c2QFrame_of_D`, `hQf_of_D`, `hC2r_QPF_of_qD`, `hC2r_QVF_of_qD`, `hVF21_of_qD` (`V3AC2Root.lean`, 名前空間 `Ytosk.AC2`); `hC2r_QPF_of_below`, `hC2r_QVF_of_below`, `hVF21_of_below`, `hC2r_QPF_of_below_W`, `hC2r_QVF_of_below_W`, `hVF21_of_below_W`, `hC2r_QPF_of_below_D`, `hC2r_QVF_of_below_D`, `hVF21_of_below_D` (`V3AC2Kids.lean`)
 
@@ -18,7 +18,7 @@ Lean: `SeedFr` (`V3PSeedAllG.lean`), `QPF` (`V3SeedPFAll.lean`), `QVF` (`V3SeedV
 
 - 🚨 [c2-q-frame](c2-q-frame/README-ja.md) — C2 の場合: `M[n]` での `r` における `q` の枠（`C2QFrameD`）
 
-依存（子ではない）: [c2-kids](../../c2-kids/README-ja.md), [t2-below](../../t2-below/README-ja.md), [c2-root-rel](../../c2-root-rel/README-ja.md)
+依存（子ではない）: [t2-below](../../t2-below/README-ja.md), [c2-root-rel](../../c2-root-rel/README-ja.md)
 
 ## ポイント
 
