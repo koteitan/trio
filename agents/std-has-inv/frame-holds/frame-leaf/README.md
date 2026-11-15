@@ -66,3 +66,10 @@ No children. This lemma is a leaf.
   (`tp1D` in `../cap6000_live.json`; the state is 0 in 481,276, a sum-prefix of `y` in 6,643), 0 failures.
 - Measurement of the shape form: in all 250 leaf pairs of the capped run `s` is a sum-prefix of `k`
   (`leaf|P:pfx` in `../cap6000_live.json`).
+- **The consumer does not need this lemma's index.** `WfQnA18.t1_main_vlocSX3` uses `TP1C` only to get
+  `B < fsD(y, gamS μ b_r seed m)` for every `m`, by monotonicity from the index `ψ_μ(1) ≤ seed`.
+  `t1_main_vlocSX3S` (`V3AFrTP1S.lean`, green) is the same theorem with the hypothesis `B < fsD(y, seed)` at the
+  frames `(i, c)`, `i < x`, `i` and `c` in `D` (`TP1S`), and `qn_carrierV3_of_inputsS` is the carrier with
+  `QNFrameInputsS` = `TP1S`, `TPLoSX`, `AbsDSX`, `AbsUS`. On the matrix `N₁` above `TP1S` holds (3 instances) although
+  `TP1LeafG` and `TP1C` fail: with the seed as index the leaf condition becomes `s < fsD(k, seed)`, a statement
+  of the kind of `AbsDSX`.

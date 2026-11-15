@@ -13,6 +13,7 @@ r = P_1(x), o(r) = psi_mu(b)):
   leaf     TP1LeafG (V3TP1CutG)   every frame (i, c) of N
   tp1D     TP1C at the frames (i, c), i < x, i and c in D (q != r frame): B < fsD(y, psi_{holeLev y}(1))
   tp1S     the same frames at the seed: B < fsD(y, seed)  (the form WfQnH3.hW_of_TP1_0 passes on, m = 0)
+  leafS    TP1LeafS (V3AFrTP1L): the limit leaf pairs at those frames at the seed: s < fsD(k, seed)
  DEAD (never read by a live theorem):
   tploq, auw0, trigs, tplon, adn0  q = r frame;  leafw.succ, leafw.lim = TP1WLeafG
 Classification of the live instances ('<field>|<class>' counters):
@@ -60,7 +61,10 @@ def live(M, C, note, cls):
     DQN = None
     if n >= 2 and M[n - 1][1] != 0 and M[n - 1][2] == 0:
         r0 = C.e.par(1, n - 1)
-        if r0 is not None and C.e.par(0, n - 1) != r0: DQN = A._dep(C, n - 1)
+        if r0 is not None and C.e.par(0, n - 1) != r0:
+            DQN = A._dep(C, n - 1)
+            T0 = ctx(M[:n - 1])
+            seedQN = T0.o(r0) if T0.ok else None
     # TP1LeafG / TP1WLeafG : every frame
     for i in range(n):
         vi = C.v(i); cl = C.CL(i)
@@ -82,6 +86,8 @@ def live(M, C, note, cls):
                     cls('leaf', 'P:' + ('pfx' if pfx(s, k) else 'nonpfx'))
                     if DQN is not None and (True, i) in DQN and (True, c) in DQN:
                         cls('leaf', 'Dframe (t=1, q!=r)')
+                        if seedQN is not None:      # TP1LeafS: the limit leaves at the seed, frames of D
+                            note('leafS', lt(s, fsD(k, seedQN)), (i, c, Y.tstr(s), Y.tstr(k)))
                     if w: note('leafw.lim', lt(s, fsD(k, ONE)), (i, c))
                 if w and isSucc(k) and lt(t1, k):
                     note('leafw.succ', lt((t1, Z, Z), ONE), (i, c))

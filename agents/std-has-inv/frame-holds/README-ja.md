@@ -95,3 +95,8 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
   始点を `E_μ` に替えた形は、標準形で**偽**である。`frame-qn` を見よ。
 - `V3AFrStep.lean`: `qn_carrierV3_of_inputs` は、読まれる 4 つの事実（`QNFrameInputs`: `M` の `TP1C`・`TPLoSX`・
   `AbsDSX`・`AbsUS`）を明示の仮定にした `qn_carrierV3` で、不変条件の枠の欄を読まない。上の道のあとで歩が取る形である。
+- `V3AFrTP1S.lean`: `t1_main_vlocSX3S`・`qn_carrierV3_of_inputsS`。歩 `t = 1`・`q ≠ r` が要するのは、始点での、`D` の
+  枠だけでの `TP1`（`TP1S`）であって、添字 `ψ_μ(1)` での `TP1C` ではない。だから上の道のあとでは、歩の入力は
+  `QNFrameInputsS` = `TP1S`・`TPLoSX`・`AbsDSX`・`AbsUS` になる。これは同じ種類の 4 つの主張である（「`M` の評価が行う
+  比較は、穴 `Ω_{μ+1}` を始点に替えても結果が変わらない」）。`N` の履歴を要すると分かっている唯一の部分 `TP1LeafG` は、
+  その中にない。

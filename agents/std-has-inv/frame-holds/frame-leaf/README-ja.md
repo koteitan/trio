@@ -64,3 +64,9 @@ Lean: `HFrameLeaf`, `TP1LeafPfx`, `HFrameLeafPfx`, `tp1LeafG_of_pfx`, `hFrameLea
   `tp1D`。状態が 0 のものが 481,276、`y` の和の接頭辞のものが 6,643）、例外 0。
 - 形の主張の測定: 上限つきの測定の葉の組 250 個のすべてで、`s` は `k` の和の接頭辞である（`../cap6000_live.json` の
   `leaf|P:pfx`）。
+- **使用側は、この補題の添字を必要としない。** `WfQnA18.t1_main_vlocSX3` が `TP1C` を使うのは、添字
+  `ψ_μ(1) ≤ seed` からの単調性で、すべての `m` について `B < fsD(y, gamS μ b_r seed m)` を得るためだけである。
+  `t1_main_vlocSX3S`（`V3AFrTP1S.lean`、緑）は、仮定を「枠 `(i, c)`（`i < x`、`i` と `c` が `D` に入る）で
+  `B < fsD(y, seed)`」（`TP1S`）に替えた同じ定理で、`qn_carrierV3_of_inputsS` は `QNFrameInputsS` = `TP1S`・`TPLoSX`・
+  `AbsDSX`・`AbsUS` を取る使用側である。上の行列 `N₁` では、`TP1LeafG` と `TP1C` は破れるが `TP1S` は成り立つ（実例 3）:
+  添字を始点にすると、葉の条件は `s < fsD(k, seed)` になり、`AbsDSX` と同じ種類の主張になる。

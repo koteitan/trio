@@ -102,3 +102,8 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
 - `V3AFrStep.lean`: `qn_carrierV3_of_inputs` is `qn_carrierV3` with the four read facts (`QNFrameInputs`:
   `TP1C`, `TPLoSX`, `AbsDSX`, `AbsUS` of `M`) as an explicit hypothesis; it reads no frame field of the invariant.
   This is the form the step takes after the route above.
+- `V3AFrTP1S.lean`: `t1_main_vlocSX3S`, `qn_carrierV3_of_inputsS`. The step `t = 1`, `q ≠ r` needs `TP1` only at
+  the seed and only at the frames of `D` (`TP1S`), not `TP1C` at the index `ψ_μ(1)`. So after the route above the
+  inputs of the step are `QNFrameInputsS` = `TP1S`, `TPLoSX`, `AbsDSX`, `AbsUS`, four statements of one kind ("a
+  comparison made by the evaluator of `M` is unchanged when the hole `Ω_{μ+1}` is replaced by the seed"), and
+  `TP1LeafG`, the only part that is known to need the history of `N`, is not among them.
