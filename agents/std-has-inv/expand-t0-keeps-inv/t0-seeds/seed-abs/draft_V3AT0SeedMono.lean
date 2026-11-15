@@ -1,0 +1,426 @@
+/-
+**The bump term of the seed columns grows from `M.take x` to `M[n]`（2026-11-15、agents/…/t0-seeds/seed-abs）。**
+
+`T = M.take x = N.take x`（`N = M[n]`）。種の列 `g`（S2: `r` が `g` の bump の子）・`p`（S3: `g` が `p` の bump の子）では、
+bump の子の下の列の値が `T` から `N` で減らないことが具体的に分かる（依存する列を通らない）:
+`W_T(g) ≤ W_N(g)`（`t0_mono_seedG`）、`W_T(p) ≤ W_N(p)`（`t0_mono_seedP`）。未証明の補題は使わない。
+
+- `bumpW_prefix_le`（一般）: 接頭辞 `N.take k` から `N` へ、bump の子の下の値が減らなければ `bumpW` は減らない。
+- `t0SeedAbsG_of_drop`・`t0SeedAbsP_of_drop`: 種の列での落とす側の吸収 `T0SeedAbsDropG`・`T0SeedAbsDropP`（V3AT0Abs）から
+  `T0SeedAbsG`・`T0SeedAbsP`。`T0BumpMono` は要らない。
+- `hSeeds_of_drop`: `HDropInputsV3` と 4 つの残り `T0S2SumW`・`T0SeedAbsDropG`・`T0S3Sum`・`T0SeedAbsDropP`（どれも `M` と
+  `M.take x` だけの主張）から `hSeeds`。
+
+生成: agents/std-has-inv/expand-t0-keeps-inv/t0-seeds/gen/gen_mono.py
+-/
+import Ytosk.V3AT0Abs
+import Ytosk.V3AT0S2W
+
+namespace Ytosk.AT0
+
+open T Ytosk Ytosk.V3Main Ytosk.WfAbsW
+
+set_option linter.unusedSectionVars false
+set_option linter.unusedVariables false
+
+
+/-- A sorted list splits at a bound. -/
+theorem filter_lt_split : ∀ (l : List Nat) (k : Nat), l.Pairwise (· < ·) →
+    l = l.filter (fun d => decide (d < k)) ++ l.filter (fun d => !decide (d < k))
+  | [], _, _ => rfl
+  | a :: l, k, h => by
+    have hp := List.pairwise_cons.mp h
+    by_cases ha : a < k
+    · simp only [List.filter_cons, ha, decide_true, if_true, Bool.not_true, List.cons_append]
+      simp only [Bool.false_eq_true, if_false]
+      exact congrArg (a :: ·) (filter_lt_split l k hp.2)
+    · have hall : ∀ d ∈ l, ¬ d < k := fun d hd => by have := hp.1 d hd; omega
+      have h1 : l.filter (fun d => decide (d < k)) = [] := by
+        rw [List.filter_eq_nil_iff]; intro d hd; simpa using hall d hd
+      have h2 : l.filter (fun d => !decide (d < k)) = l := by
+        rw [List.filter_eq_self]; intro d hd; simpa using hall d hd
+      simp only [List.filter_cons, ha, decide_false, Bool.false_eq_true, if_false, Bool.not_false, if_true,
+        h1, h2, List.nil_append]
+
+/-- The sum over the children before `k` is at most the sum over all children. -/
+theorem sumN_children_prefix_le (N : Mat) (k j : Nat) (f : Nat → T)
+    (hot : ∀ e ∈ children N j, isOT (f e) = true) :
+    sumN (((children N j).filter (fun d => decide (d < k))).map f) ≤ sumN ((children N j).map f) := by
+  conv_rhs => rw [filter_lt_split (children N j) k (children_sorted N j), List.map_append]
+  apply le_sumN_append
+  · intro t ht; obtain ⟨e, he, rfl⟩ := List.mem_map.mp ht; exact hot e (List.mem_filter.mp he).1
+  · intro t ht; obtain ⟨e, he, rfl⟩ := List.mem_map.mp ht; exact hot e (List.mem_filter.mp he).1
+
+/-- **A bump term grows from a prefix to the matrix**, when the values of the children of `j` before `k` grow. -/
+theorem bumpTerm_prefix_le {N : Mat} {k : Nat} {τ σ : Valn} {i j : Nat} (hi : i < k) (hj : j < k)
+    (hle : col N j = bump N i → ∀ e ∈ children N j, e < k → τ.o e ≤ σ.o e)
+    (hotτ : col N j = bump N i → ∀ e ∈ children N j, e < k → isOT (τ.o e) = true)
+    (hotσ : col N j = bump N i → ∀ e ∈ children N j, isOT (σ.o e) = true) :
+    bumpTerm (N.take k) τ i j ≤ bumpTerm N σ i j := by
+  unfold bumpTerm
+  rw [col_take N hj, bump_take N hi]
+  split
+  · rename_i hb
+    have hfx : ∀ e ∈ (children N j).filter (fun d => decide (d < k)), e ∈ children N j ∧ e < k := by
+      intro e he; rw [List.mem_filter] at he; exact ⟨he.1, by simpa using he.2⟩
+    have hot1 : ∀ t ∈ ((children N j).filter (fun d => decide (d < k))).map τ.o, isOT t = true := by
+      intro t ht; obtain ⟨e, he, rfl⟩ := List.mem_map.mp ht; exact hotτ hb e (hfx e he).1 (hfx e he).2
+    have hot2 : ∀ t ∈ ((children N j).filter (fun d => decide (d < k))).map σ.o, isOT t = true := by
+      intro t ht; obtain ⟨e, he, rfl⟩ := List.mem_map.mp ht; exact hotσ hb e (hfx e he).1
+    have hot3 : ∀ t ∈ (children N j).map σ.o, isOT t = true := by
+      intro t ht; obtain ⟨e, he, rfl⟩ := List.mem_map.mp ht; exact hotσ hb e he
+    rw [children_take]
+    apply omega_le_omega (isOT_sumN _ hot1) (isOT_sumN _ hot3)
+    exact le_trans (sumN_le2 (forall2_map_le (fun e he => hle hb e (hfx e he).1 (hfx e he).2)) hot1 hot2)
+      (sumN_children_prefix_le N k j σ.o (hotσ hb))
+  · exact le_refl _
+
+/-- A bump term is in standard form when the values under the bump child are. -/
+theorem isOT_bumpTerm_loc {N : Mat} {σ : Valn} {i j : Nat}
+    (h : col N j = bump N i → ∀ e ∈ children N j, isOT (σ.o e) = true) : isOT (bumpTerm N σ i j) = true := by
+  unfold bumpTerm
+  split
+  · rename_i hb
+    exact isOT_omega (isOT_sumN _ (fun t ht => by
+      obtain ⟨e, he, rfl⟩ := List.mem_map.mp ht; exact h hb e he))
+  · rfl
+
+/-- **The bump term `bumpW` grows from a prefix `N.take k` to `N`**, when the values under the bump children of
+`i` before `k` grow. -/
+theorem bumpW_prefix_le {N : Mat} {k : Nat} {τ σ : Valn} {i : Nat} (hi : i < k)
+    (hle : ∀ j ∈ children N i, j < k → col N j = bump N i → ∀ e ∈ children N j, e < k → τ.o e ≤ σ.o e)
+    (hotτ : ∀ j ∈ children N i, j < k → col N j = bump N i → ∀ e ∈ children N j, e < k →
+      isOT (τ.o e) = true)
+    (hotσ : ∀ j ∈ children N i, col N j = bump N i → ∀ e ∈ children N j, isOT (σ.o e) = true) :
+    bumpW (N.take k) τ i ≤ bumpW N σ i := by
+  unfold bumpW
+  have hfx : ∀ j ∈ (children N i).filter (fun d => decide (d < k)), j ∈ children N i ∧ j < k := by
+    intro j hj; rw [List.mem_filter] at hj; exact ⟨hj.1, by simpa using hj.2⟩
+  have hotT : ∀ t ∈ one :: ((children N i).filter (fun d => decide (d < k))).map (bumpTerm (N.take k) τ i),
+      isOT t = true := by
+    intro t ht; rcases List.mem_cons.mp ht with rfl | ht
+    · rfl
+    · obtain ⟨j, hj, rfl⟩ := List.mem_map.mp ht
+      apply isOT_bumpTerm_loc
+      intro hb e he
+      rw [col_take N (hfx j hj).2, bump_take N hi] at hb
+      rw [children_take, List.mem_filter] at he
+      exact hotτ j (hfx j hj).1 (hfx j hj).2 hb e he.1 (by simpa using he.2)
+  have hotN : ∀ l : List Nat, (∀ j ∈ l, j ∈ children N i) → ∀ t ∈ one :: l.map (bumpTerm N σ i),
+      isOT t = true := by
+    intro l hl t ht; rcases List.mem_cons.mp ht with rfl | ht
+    · rfl
+    · obtain ⟨j, hj, rfl⟩ := List.mem_map.mp ht
+      exact isOT_bumpTerm_loc (hotσ j (hl j hj))
+  rw [children_take]
+  apply omega_le_omega (isOT_sumN _ hotT) (isOT_sumN _ (hotN _ (fun j hj => hj)))
+  have hle1 : sumN (one :: ((children N i).filter (fun d => decide (d < k))).map (bumpTerm (N.take k) τ i)) ≤
+      sumN (one :: ((children N i).filter (fun d => decide (d < k))).map (bumpTerm N σ i)) :=
+    sumN_le2 (.cons (le_refl _) (forall2_map_le (fun j hj =>
+      bumpTerm_prefix_le hi (hfx j hj).2 (hle j (hfx j hj).1 (hfx j hj).2)
+        (hotτ j (hfx j hj).1 (hfx j hj).2) (hotσ j (hfx j hj).1)))) hotT
+      (hotN _ (fun j hj => (hfx j hj).1))
+  apply le_trans hle1
+  conv_rhs => rw [filter_lt_split (children N i) k (children_sorted N i), List.map_append, ← List.cons_append]
+  apply le_sumN_append
+  · exact hotN _ (fun j hj => (hfx j hj).1)
+  · intro t ht; obtain ⟨j, hj, rfl⟩ := List.mem_map.mp ht
+    exact isOT_bumpTerm_loc (hotσ j (List.mem_filter.mp hj).1)
+
+
+
+/-- **`W_T(g) ≤ W_N(g)` at the seed column of S2** (`r` the bump child of `g`). -/
+theorem t0_mono_seedG {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} {r L : Nat}
+    (I : Inv3C M ρ rk) (D : T0DropF2 M ρ rk) (hlen : r + L + 1 = M.length) (hL : 0 < L)
+    (hp : par M 0 (r + L) = some r) (he1 : entry M 1 (r + L) = 0)
+    {n : Nat} (hn2 : 2 ≤ n) {σ : Valn} (hCN : Cons (TRIO.gexp M r L 0 0 n) σ) :
+    ∀ g, par M 0 r = some g → col M r = bump M g → entry M 1 g ≠ 0 → entry M 2 g ≠ 0 →
+      bumpW (M.take (r + L)) (drop1 M (r + L) rk) g ≤ bumpW (TRIO.gexp M r L 0 0 n) σ g := by
+  have K := t0NCtx2 I D hlen hL hp he1 hn2 hCN
+  have hn : 1 ≤ n := by omega
+  have hx : r + L + 1 = M.length := hlen
+  have hx2 : entry M 2 (r + L) = 0 := I.r12 _ he1
+  set ρ' := drop1 M (r + L) rk with hρ'
+  have hDP := D.po
+  rw [show M.length - 1 = r + L by omega] at hDP
+  have hdrop : ∀ k, k < r + L → PO ρ ρ' k ∧ PV2 M ρ ρ' k := hDP
+  set N := TRIO.gexp M r L 0 0 n with hNdef
+  have hlN : N.length = r + n * L := lenN0 hlen hn
+  have hnL : L ≤ n * L := Nat.le_mul_of_pos_left L hn
+  have hnl : (n - 1) * L + L = n * L := by rw [← Nat.succ_mul]; congr 1; omega
+  intro g hg hjb h1 h2
+  have hgr : g < r := par_lt M 0 r g hg
+  have hrc : r ∈ children M g := mem_children_iff.mpr ⟨by omega, hg⟩
+  have hxr : r + L ∈ children M r := mem_children_iff.mpr ⟨by omega, hp⟩
+  have hgD : DepX M (r + L) false g := DepX.vbump h1 h2 hrc hjb hxr DepX.leaf
+  obtain ⟨_, hpnd, hcase⟩ := dv_shape hx I.r0p I.z2 I.sd I.z1 I.uat I.uab hx2 hp (by omega) hgD
+  rcases hcase with ⟨h2', _⟩ | ⟨_, Lb, Kb, j', k', hch, _, hchj, _, hKnd, hLnd⟩
+  · exact absurd h2' h2
+  · have hchM := children_g_last hlen hL hp hg
+    have hjr : j' = r := by
+      have := congrArg List.getLast? (hch.symm.trans hchM)
+      simpa using this
+    subst hjr
+    -- the children of `r` in `M.take x` and the last copy
+    have hG0'ot : isOT (sumN ((children (M.take (j' + L)) j').map ρ'.o)) = true := isOT_sumN _ (fun t ht => by
+      obtain ⟨c, hc, rfl⟩ := List.mem_map.mp ht
+      exact K.GT.ot_o c (mem_children hc).2)
+    have hG0ot : isOT (sumN ((children (M.take (j' + L)) j').map ρ.o)) = true := isOT_sumN _ (fun t ht => by
+      obtain ⟨c, hc, rfl⟩ := List.mem_map.mp ht
+      rw [children_take, List.mem_filter] at hc
+      exact I.good.ot_o c (mem_children hc.1).2)
+    have hcopy : ∀ k, k < n → bumpTerm N σ g (j' + k * L) =
+        omega (sumN (((children M j').filter (fun c => decide (c < j' + L))).map
+          (σ.o ∘ shk j' (k * L)))) := by
+      intro k hk
+      have hcolk : col N (j' + k * L) = bump N g := by
+        rw [col_root0 hlen hL hp hn hk, bump_pre0 hlen hL hp hn (by omega)]; exact hjb
+      unfold bumpTerm
+      rw [if_pos hcolk]
+      have hch0 := children_copy0 hlen hL hp hn (k := k) (q := 0) hk hL
+      rw [Nat.add_zero, Nat.add_zero] at hch0
+      rw [hch0, List.map_map]
+    have hOTc : ∀ i, j' ≤ i → i < N.length → isOT (σ.o i) = true := by
+      intro i hri hiN'
+      have hph : phi0 j' L i < j' + L := by
+        unfold phi0; rw [if_neg (by omega)]; have := Nat.mod_lt (i - j') hL; omega
+      rw [(K.σB i hri hiN').1]
+      unfold tauN
+      simp only [if_neg (show ¬ i < j' by omega)]
+      split_ifs
+      · exact isOT_omid hlen hL hp hn I.r0p I.z2 I.sd I.z1 I.uat I.uab he1 hx2 hn2 I.cons I.good hCN
+      · exact I.good.ot_o _ (by omega)
+      · exact K.GT.ot_o _ (by rw [List.length_take]; omega)
+    have hchNg : children N g = children M g ++ (List.range (n - 1)).map (fun k => j' + (k + 1) * L) :=
+      children_g0 hlen hL hp hn hg
+    have hcopyge : ∀ j ∈ (List.range (n - 1)).map (fun k => j' + (k + 1) * L), j' + L ≤ j := by
+      intro j hj
+      obtain ⟨k, _, rfl⟩ := List.mem_map.mp hj
+      have : L ≤ (k + 1) * L := Nat.le_mul_of_pos_left L (by omega)
+      omega
+    have hpreF : ∀ j ∈ children M g, j < j' → ∀ e ∈ children N j, e < j' ∧ σ.o e = ρ.o e := by
+      intro j hj hjr e he
+      have hjL : j ∈ Lb := by
+        rw [hch] at hj
+        rcases List.mem_append.mp hj with h | h
+        · exact h
+        · simp at h; omega
+      have hdg : par M 0 j' ≠ some j := by
+        intro h'; rw [hg] at h'; cases h'; have := (mem_children hj).1; omega
+      have he' : e ∈ children M j := by
+        have h := children_pre0 hlen hL hp hn hjr hdg
+        rw [← h]; exact he
+      have her := children_lt_r hlen hL hp hjr hdg he'
+      exact ⟨her, (K.offD e her).1 (hLnd j hjL e he').2⟩
+    have htake : N.take (j' + L) = M.take (j' + L) := gexp_take_x hlen (by omega)
+    rw [← htake]
+    apply bumpW_prefix_le (show g < j' + L by omega)
+    · intro j hj hjx hb e he hex
+      rw [hchNg] at hj
+      rcases List.mem_append.mp hj with hjM | hjc
+      · by_cases hjr : j < j'
+        · obtain ⟨her, heq⟩ := hpreF j hjM hjr e he
+          rw [heq]; exact (hdrop e (by omega)).1.le
+        · have hjeq : j = j' := by have := children_g_le hlen hL hp hg hjM; omega
+          rw [hjeq] at he
+          have hch0 : children N j' =
+              ((children M j').filter (fun c => decide (c < j' + L))).map (shk j' 0) := by
+            have h := children_copy0 hlen hL hp hn (k := 0) (q := 0) (by omega) hL
+            simpa only [Nat.zero_mul, Nat.add_zero] using h
+          rw [hch0] at he
+          obtain ⟨c, hc, rfl⟩ := List.mem_map.mp he
+          rw [List.mem_filter] at hc
+          have hcgt := (mem_children hc.1).1
+          have hcx : c < j' + L := by simpa using hc.2
+          obtain ⟨q', rfl⟩ : ∃ q', c = j' + q' := ⟨c - j', by omega⟩
+          have hsh : shk j' 0 (j' + q') = j' + (0 * L + q') := by
+            unfold shk; rw [if_pos (by omega)]; omega
+          rw [hsh, (K.σB _ (by omega) (by rw [hlN]; omega)).1, tau_o_mid (by omega) (by omega) (by omega)]
+          have e0 : j' + (0 * L + q') = j' + q' := by omega
+          rw [e0]
+          exact (hdrop (j' + q') (by omega)).1.le
+      · have := hcopyge j hjc; omega
+    · intro j hj hjx hb e he hex
+      exact K.GT.ot_o e (by rw [List.length_take]; omega)
+    · intro j hj hb e he
+      rw [hchNg] at hj
+      have heN := (mem_children he).2
+      have hje := (mem_children he).1
+      by_cases hjr : j < j'
+      · have hjM : j ∈ children M g := by
+          rcases List.mem_append.mp hj with h | h
+          · exact h
+          · have := hcopyge j h; omega
+        obtain ⟨her, heq⟩ := hpreF j hjM hjr e he
+        rw [heq]; exact I.good.ot_o e (by omega)
+      · exact hOTc e (by omega) heN
+
+
+/-- **`W_T(pp) ≤ W_N(pp)` at the seed column of S3** (`g` the bump child of `pp`). -/
+theorem t0_mono_seedP {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} {r L : Nat}
+    (I : Inv3C M ρ rk) (D : T0DropF2 M ρ rk) (hlen : r + L + 1 = M.length) (hL : 0 < L)
+    (hp : par M 0 (r + L) = some r) (he1 : entry M 1 (r + L) = 0)
+    {n : Nat} (hn2 : 2 ≤ n) {σ : Valn} (hCN : Cons (TRIO.gexp M r L 0 0 n) σ) :
+    ∀ g, par M 0 r = some g → ∀ pp, par M 0 g = some pp → entry M 1 pp ≠ 0 → entry M 2 pp ≠ 0 →
+      col M g = bump M pp →
+      bumpW (M.take (r + L)) (drop1 M (r + L) rk) pp ≤ bumpW (TRIO.gexp M r L 0 0 n) σ pp := by
+  have K := t0NCtx2 I D hlen hL hp he1 hn2 hCN
+  have hn : 1 ≤ n := by omega
+  have hx : r + L + 1 = M.length := hlen
+  have hx2 : entry M 2 (r + L) = 0 := I.r12 _ he1
+  have hDr : DepX M (r + L) true r := depLike_r hlen hL hp hx2 (depLike_depX M (r + L))
+  obtain ⟨hor, hom⟩ := o_r_omid hlen hL hp hn I.r0p I.z2 I.sd I.z1 I.uat I.uab he1 hx2 hn2 I.cons I.good
+  intro g hg pp hpg h1 h2 hjb
+  have hgr : g < r := par_lt M 0 r g hg
+  have hrc : r ∈ children M g := mem_children_iff.mpr ⟨by omega, hg⟩
+  have hppg := par_lt M 0 g pp hpg
+  have hgp : g ∈ children M pp := mem_children_iff.mpr ⟨by omega, hpg⟩
+  have hpD : DepX M (r + L) false pp := DepX.vbump h1 h2 hgp hjb hrc hDr
+  obtain ⟨_, hpnd, hcase⟩ := dv_shape hx I.r0p I.z2 I.sd I.z1 I.uat I.uab hx2 hp (by omega) hpD
+  rcases hcase with ⟨h2', _⟩ | ⟨_, Lb, Kb, j', k', hch, _, hchj, _, hKnd, hLnd⟩
+  · exact absurd h2' h2
+  · have hjg : j' = g := by
+      by_contra hne
+      have hgL : g ∈ Lb := by
+        rw [hch] at hgp
+        rcases List.mem_append.mp hgp with h | h
+        · exact h
+        · simp at h; exact absurd h.symm hne
+      exact (hLnd g hgL r hrc).2 hDr
+    subst hjg
+    have hkr : k' = r := by
+      have hchM := children_g_last hlen hL hp hg
+      rw [hchj] at hchM
+      have := congrArg List.getLast? hchM
+      simpa using this
+    rw [hkr] at hchj
+    have hLj : ∀ d ∈ Lb, d < j' :=
+      (sib_order (children_sorted M pp) (R := []) (by rw [hch])).1
+    have hlN := lenN0 hlen hn (M := M) (L := L)
+    have hnL : L ≤ n * L := Nat.le_mul_of_pos_left L hn
+    have hdrop : ∀ k, k < r + L → PO ρ (drop1 M (r + L) rk) k ∧ PV2 M ρ (drop1 M (r + L) rk) k := by
+      have h := D.po
+      rwa [show M.length - 1 = r + L by omega] at h
+    have hOTc : ∀ i, r ≤ i → i < (TRIO.gexp M r L 0 0 n).length → isOT (σ.o i) = true := by
+      intro i hri hiN'
+      have hph : phi0 r L i < r + L := by
+        unfold phi0; rw [if_neg (by omega)]; have := Nat.mod_lt (i - r) hL; omega
+      rw [(K.σB i hri hiN').1]
+      unfold tauN
+      simp only [if_neg (show ¬ i < r by omega)]
+      split_ifs
+      · exact isOT_omid hlen hL hp hn I.r0p I.z2 I.sd I.z1 I.uat I.uab he1 hx2 hn2 I.cons I.good hCN
+      · exact I.good.ot_o _ (by omega)
+      · exact K.GT.ot_o _ (by rw [List.length_take]; omega)
+    have hrp : par M 0 r ≠ some pp := by rw [hg]; intro h; cases h; omega
+    have hchNp : children (TRIO.gexp M r L 0 0 n) pp = children M pp :=
+      children_pre0 hlen hL hp hn (by omega) hrp
+    have hchNg : children (TRIO.gexp M r L 0 0 n) j' =
+        children M j' ++ (List.range (n - 1)).map (fun k => r + (k + 1) * L) :=
+      children_g0 hlen hL hp hn hg
+    have hcopyge : ∀ j ∈ (List.range (n - 1)).map (fun k => r + (k + 1) * L), r + L ≤ j := by
+      intro j hj
+      obtain ⟨k, _, rfl⟩ := List.mem_map.mp hj
+      have : L ≤ (k + 1) * L := Nat.le_mul_of_pos_left L (by omega)
+      omega
+    have hpreL : ∀ d ∈ Lb, ∀ e ∈ children (TRIO.gexp M r L 0 0 n) d, e < r ∧ σ.o e = ρ.o e := by
+      intro d hd e he
+      have hdj := hLj d hd
+      have hdg : par M 0 r ≠ some d := fun h =>
+        (hLnd d hd r (mem_children_iff.mpr ⟨by omega, h⟩)).2 hDr
+      have he' : e ∈ children M d := by
+        have h := children_pre0 hlen hL hp hn (show d < r by omega) hdg
+        rw [← h]; exact he
+      have her := children_lt_r hlen hL hp (show d < r by omega) hdg he'
+      exact ⟨her, (K.offD e her).1 (hLnd d hd e he').2⟩
+    have hpreK : ∀ e ∈ children M j', e < r → σ.o e = ρ.o e := by
+      intro e he her
+      have heK : e ∈ Kb := by
+        rw [hchj] at he
+        rcases List.mem_append.mp he with h | h
+        · exact h
+        · simp at h; omega
+      exact (K.offD e her).1 (hKnd e heK)
+    have htake : (TRIO.gexp M r L 0 0 n).take (r + L) = M.take (r + L) := gexp_take_x hlen (by omega)
+    rw [← htake]
+    apply bumpW_prefix_le (show pp < r + L by omega)
+    · intro j hj hjx hb e he hex
+      rw [hchNp, hch] at hj
+      rcases List.mem_append.mp hj with hjL | hjg
+      · obtain ⟨her, heq⟩ := hpreL j hjL e he
+        rw [heq]; exact (hdrop e (by omega)).1.le
+      · simp only [List.mem_singleton] at hjg
+        rw [hjg, hchNg] at he
+        rcases List.mem_append.mp he with heM | hec
+        · by_cases her : e < r
+          · rw [hpreK e heM her]; exact (hdrop e (by omega)).1.le
+          · have heq : e = r := by have := children_g_le hlen hL hp hg heM; omega
+            rw [heq]
+            have h0 := K.σmid 0 (by omega)
+            simp only [Nat.zero_mul, Nat.add_zero] at h0
+            rw [h0]; exact K.le
+        · have := hcopyge e hec; omega
+    · intro j hj hjx hb e he hex
+      exact K.GT.ot_o e (by rw [List.length_take]; omega)
+    · intro j hj hb e he
+      have heN := (mem_children he).2
+      rw [hchNp, hch] at hj
+      rcases List.mem_append.mp hj with hjL | hjg
+      · obtain ⟨her, heq⟩ := hpreL j hjL e he
+        rw [heq]; exact I.good.ot_o e (by omega)
+      · simp only [List.mem_singleton] at hjg
+        by_cases her : e < r
+        · have heM : e ∈ children M j' := by
+            rw [hjg, hchNg] at he
+            rcases List.mem_append.mp he with h | h
+            · exact h
+            · have := hcopyge e h; omega
+          rw [hpreK e heM her]; exact I.good.ot_o e (by omega)
+        · exact hOTc e (by omega) heN
+
+
+
+/-! ## 種の列の吸収を落とす側から -/
+
+section
+variable {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) {r L : Nat}
+  (hlen : r + L + 1 = M.length) (hL : 0 < L) (hp : par M 0 (r + L) = some r)
+  (he1 : entry M 1 (r + L) = 0)
+include C hlen hL hp he1
+
+/-- **`T0SeedAbsG`** from the drop side at `g` (no monotonicity hypothesis). -/
+theorem t0SeedAbsG_of_drop (hd : T0SeedAbsDropG M ρ r L) : T0SeedAbsG M ρ r L := by
+  intro n hn σ hCN g hg hjb h1 h2
+  have I1 := C.pre (r + L) (by omega) (by omega)
+  exact absAt_of_drop_mono (hd _ I1.cons g hg hjb h1 h2)
+    (t0_mono_seedG (coreC C.S C.I) (t0DropF2_step C hlen hL hp he1) hlen hL hp he1 hn hCN g hg hjb h1 h2)
+
+/-- **`T0SeedAbsP`** from the drop side at `pp` (no monotonicity hypothesis). -/
+theorem t0SeedAbsP_of_drop (hd : T0SeedAbsDropP M ρ r L) : T0SeedAbsP M ρ r L := by
+  intro n hn σ hCN g hg pp hpg h1 h2 hjb
+  have I1 := C.pre (r + L) (by omega) (by omega)
+  exact absAt_of_drop_mono (hd _ I1.cons g hg pp hpg h1 h2 hjb)
+    (t0_mono_seedP (coreC C.S C.I) (t0DropF2_step C hlen hL hp he1) hlen hL hp he1 hn hCN g hg pp hpg h1 h2
+      hjb)
+
+end
+
+/-- **The hypothesis `hSeeds` of `translation_order_res30`** from the drop inputs and four residuals about `M` and
+`M.take x` alone: the two sum-level facts in the weak cases and the drop-side absorption at the two seed columns. -/
+theorem hSeeds_of_drop (hDI : HDropInputsV3)
+    (h2w : T0AtV3 (fun M ρ r L => T0S2SumW M ρ r L)) (h2a : T0AtV3 (fun M ρ r L => T0SeedAbsDropG M ρ r L))
+    (h3s : T0AtV3 (fun M ρ r L => T0S3Sum M ρ r L)) (h3a : T0AtV3 (fun M ρ r L => T0SeedAbsDropP M ρ r L)) :
+    T0AtV3 (fun M ρ r L => ∀ n, 2 ≤ n → ∀ σ,
+      Cons (TRIO.gexp M r L 0 0 n) σ → T0SeedsN M ρ r L n σ) :=
+  hSeeds_of_sumsW hDI h2w
+    (fun M ρ rk C r L hlen hL hp he1 => t0SeedAbsG_of_drop C hlen hL hp he1 (h2a M ρ rk C r L hlen hL hp he1))
+    h3s
+    (fun M ρ rk C r L hlen hL hp he1 => t0SeedAbsP_of_drop C hlen hL hp he1 (h3a M ρ rk C r L hlen hL hp he1))
+
+end Ytosk.AT0
+
+#print axioms Ytosk.AT0.bumpW_prefix_le
+#print axioms Ytosk.AT0.t0_mono_seedG
+#print axioms Ytosk.AT0.t0_mono_seedP
+#print axioms Ytosk.AT0.hSeeds_of_drop
+
