@@ -5,6 +5,7 @@ M below SRO, x = last column (a,0,0), r = P_0(x), g = P_0(r), p = P_0(g), T = M.
   T0S3Sum    (g bump child of p, rows 1,2 of p nonzero, not o_T(r) <| o_M(r)): omid + o_T(r) <| o_M(r)
              also the component form of lhd_sum_weak: every component of w' = v_T(r) at a level u <= w' is 0 or
              below a component of v_M(r)
+  T0S2SumW   (S2 configuration and a child k < x of r with o_T(k) != o_M(k), not v_T(k) <|= v_M(k)): the same fact
   T0SeedAbsG (S2 configuration): AbsAt M N g for n = 2, 3 -- every summand q of v(P_1 g) with omega^2 <= q,
              W_N(g) <= q < W_M(g) satisfies q <| W_M(g)
   T0SeedAbsP (S3 configuration): the same at p
@@ -62,6 +63,11 @@ def measure(m):
         G0 = sumN([C.o(c) for c in C.ch(r) if c < x]); G0p = sumN([T.o(c) for c in T.ch(r)])
         note('T0S2Sum', lhd(app(omega(G0), omega(G0p)), omega(app(G0, ONE))), (r, g))
         cnt['S2: old strong form omega^G0\' <|= omega^G0 = %s' % lhdE(omega(G0p), omega(G0))] += 1
+        wk = [k for k in C.ch(r) if k < x and T.o(k) != C.o(k) and not lhdE(T.v(k), C.v(k))]
+        if wk:
+            note('T0S2SumW (a child of r changes weakly)', lhd(app(omega(G0), omega(G0p)), omega(app(G0, ONE))), (r, g, wk))
+            cnt['S2 weak child: is x-1 = %s' % (wk == [x - 1])] += 1
+        else: cnt['S2: no weakly changed child of r'] += 1
         seedcols.append(('G', g))
     if isS3:
         cnt['S3 configurations'] += 1
