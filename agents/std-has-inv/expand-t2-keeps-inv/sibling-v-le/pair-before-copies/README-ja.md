@@ -30,6 +30,7 @@ Lean: `stepMonoSib1N_of_qn`, `stepMonoV3_t1_qn`, `stepMono_t1_qn`, `t1_chainBm`,
   - `g` が閉包の中: `σ.v g ◁ ρ.v g`（`WfQnA3.engine_t1B`）。したがって `σ.v g < ρ.v g`。
   鎖は 2 番目と 3 番目を `Good3` と根のためだけに使っていた。`V3ASibMonoN.lean` は `WfQnA8.t1_chainB`、`WfQnA9.t1_mainB`、`WfQnA10.t1_main2B`、`WfQnA11.t1_main_structB`、`WfQnA12.t1_main_dropG2B`、`WfQnA18.t1_main_vlocSX3`、`V3Main.qn_carrierV3` を、欄 `∀ g < x, ρN.v g ≤ ρ.v g` を残して繰り返す（スクリプトで作った。証明は、鎖に足した 9 行を除いて同じ）。`N` の付値は 1 つしかないので（`agree_of_cons`）、主張は `Cons` と `Rk` を持つすべての付値で成り立つ。
 - 新しい仮定は要らなかった: 仮定は `qn_carrierV3` のもので、`QnInputsV3` の欄である。
+- すべての列と、最後の列のすべての型についての主張は、兄弟の補題 `step-mono` である。任意の不変条件については、この補題を使う場所は `KW.sib_before_copies`（`V3ASibKW.lean`）で、歩の単調性は仮定（`KW.StepMonoV3S`）である。
 - 同じ主張は、ほかの場合にも、すべての `i < x` について証明済み。
   - `t = 2`（`stepMonoV3_t2`、`V3ASibMono2.lean`）: エンジンは根の比較の手前でこの事実を持っていて（`hoff`: 依存の集合の外では値が等しい。`hdl`: 集合の上では `o` でも `v` でも `σ < ρ`）、根だけを残す。`t2_assembleRootXU`、それを呼ぶ 3 つの補題、`t2_rootV3U` を、結論を替えて繰り返した。
   - `t = 0`（`stepMonoV3_t0`、`V3ASibMono0.lean`）: `N` の値は具体的に書けて（`t0_vals`）、`T0DFU0` が依存の集合の `v` の呼び出しで `σ < ρ` を与える。
