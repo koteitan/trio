@@ -9,8 +9,9 @@
 So when `v_P(r) = v_M(r)`:
 - in the first case `V` is an initial part of `V′` and `KAEdge` holds (`kAEdge_of_prefix`),
 - in the second case `KAEdge` is a statement about the values of `M` under its valuation `ρ`: the residual
-  `RootEdgeMU M ρ u` at the level `u` of the copy frame, or the stronger `RootEdgeM` (the level `0`, which gives
-  every level, `comps_sub_z`; it does not mention the copy frames).
+  `RootEdgeMU M ρ u` at the level `u` of the copy frame, or the stronger `RootEdgeM` (the level `0` and the first
+  two alternatives only, `KAEdge2`; this form is monotone in the level, `comps_sub_z`, and does not mention the
+  copy frames).
 `v_P(r) = v_M(r)` is proved for `n ≥ 3` (`vr_N`); for `n = 2` only `≤` is proved (`vr_take_le`). The frames with
 `v_P(r) ≠ v_M(r)` keep the old statement: the residual `KAEdgeOff`.
 -/
@@ -23,11 +24,19 @@ open T Classical
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 
+/-- The root edge with its first two alternatives only: a component of a lost summand of `V` is `≤ Ω_{V′}`, or the
+last summand of `V′` has the subscript `V`. It is monotone in the level. -/
+def KAEdge2 (V V' u : T) : Prop :=
+  ∀ q ∈ summands V, q ∉ summands V' → ∀ g ∈ comps u q, g ≤ psi V' z z ∨ lev (last V') = V
+
+theorem kAEdge_of_2 {V V' u : T} (h : KAEdge2 V V' u) : KAEdge V V' u :=
+  fun q hq hq' g hg => (h q hq hq' g hg).elim Or.inl (fun h' => Or.inr (Or.inl h'))
+
 /-- **Residual on `M` alone** (the copy root upgrades to `q = P_0(x) ≠ r`): the root edge for `V = v_M(r)` and
-`V′ = v_M(r) + ω^(1 + Σ bump terms of q before x)`, at the level `0`. -/
+`V′ = v_M(r) + ω^(1 + Σ bump terms of q before x)`, at the level `0`, with the first two alternatives. -/
 def RootEdgeM (M : Mat) (ρ : Valn) : Prop :=
   ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
-    KAEdge (ρ.v r) (qnS M ρ r L q) z
+    KAEdge2 (ρ.v r) (qnS M ρ r L q) z
 
 /-- **The same residual at a level `u`** (the values are those of `M`; the level is the level of a copy frame). -/
 def RootEdgeMU (M : Mat) (ρ : Valn) (u : T) : Prop :=
@@ -38,9 +47,9 @@ def RootEdgeMU (M : Mat) (ρ : Valn) (u : T) : Prop :=
 def KAEdgeOff (M : Mat) (ρ : Valn) (V V' u : T) : Prop :=
   (∀ r L, r + L + 1 = M.length → par M 2 (r + L) = some r → V ≠ ρ.v r) → KAEdge V V' u
 
-/-- The root edge at the level `0` gives it at every level. -/
-theorem kAEdge_of_zero {V V' u : T} (h : KAEdge V V' z) : KAEdge V V' u :=
-  fun q hq hq' g hg => h q hq hq' g (comps_sub_z u q g hg)
+/-- The two-alternative root edge at the level `0` gives it at every level. -/
+theorem kAEdge_of_zero {V V' u : T} (h : KAEdge2 V V' z) : KAEdge V V' u :=
+  kAEdge_of_2 (fun q hq hq' g hg => h q hq hq' g (comps_sub_z u q g hg))
 
 /-- **The shape of `v_N(r + L)`** at a step of type `t = 2`: `v_M(r) + 1`, or (`q = P_0(x) ≠ r`)
 `qnS M ρ r L q = v_M(r) + ω^(1 + Σ bump terms of q in M before x)`. -/

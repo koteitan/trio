@@ -15,7 +15,10 @@ KAEdgeOff: its antecedent is v_P(r) != v_M(r). For n >= 3 it is false (vr_N). Fo
   counted: steps with v_take(r) != v_M(r); at those steps KAEdge V V' u is measured at the copy frames of n = 2
   (V = v_take(r), V' = v_{M[2]}(r + L), levels as T2VRAK).
 
-usage: CAP=<n> FULLMAX=<m> NPROC=<k> python3 measure_edge_m.py [SET ...] | --not SET ...
+The KAEdgeOff part runs only with OFF=1 (it is proved in Lean, V3ACpVEdgeOff.lean; measure_edge_m_graftM36_v1.log
+has it for graftM36: 5,339 steps with v_take(r) != v_M(r), none of them with a copy frame).
+
+usage: CAP=<n> FULLMAX=<m> NPROC=<k> [OFF=1] python3 measure_edge_m.py [SET ...] | --not SET ...
   (big sets under flock tmp/bigset.flock)"""
 import os, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'v-dom'))
@@ -58,6 +61,7 @@ def measure(matrix):
             if not shape: note('RootEdgeM: shape FAILS', ('V', T(VM), 'V2', T(V2)))
         if not strong: note('RootEdgeM: strong form FAILS', ('V', T(VM), 'V2', T(V2)))
         if not ok: note('RootEdgeM FAILS', ('V', T(VM), 'V2', T(V2)))
+    if not os.environ.get('OFF'): return cnt, ex
     CT = Ctx(M[:x])
     if CT.ok and CT.v(r) != VM:
         note('KAEdgeOff: steps with v_take(r) != v_M(r)', ('r', r, 'L', L, 'upg_M(r)', C.upg(r)))

@@ -8,9 +8,11 @@ First field of `KAG2P` (`KA`): every component `d` of `a` at the level `u` is `�
 - A component of `a − V` is carried by `σ` (the induction of `kag_prefix_aux`, V3KAG2Prefix).
 - A component of a summand `q` of `Q`: if `q` is a summand of `V′`, it is kept in `f(a) = V′ + (a − V)`
   (`q ≥` the head of `a − V`, `mem_summands_add_of_ge`). Otherwise `q` is a summand of `V` that is not a summand
-  of `V′`, and the residual `KAEdge V V′ u` gives one of two things: the component is `≤ Ω_{V′} ≤ Ω_{f(a)}`; or
-  the last summand `W` of `V′` is `ψ_V(y)`. In the second case `q ≤ V < Ω_V ≤ W`, so `W` is kept in `f(a)`
-  (the head of `a − V` is `≤ q < W`), and the component is a component of the subscript `V` of `W`.
+  of `V′`, and the residual `KAEdge V V′ u` gives one of three things: the component is `≤ Ω_{V′} ≤ Ω_{f(a)}`; or
+  the last summand `W` of `V′` is `ψ_V(y)`; or `q < W` and the component is below a component of `V′`.
+  In the second case `q ≤ V < Ω_V ≤ W`, so `W` is kept in `f(a)` (the head of `a − V` is `≤ q < W`), and the
+  component is a component of the subscript `V` of `W`. In the third case every summand of `V′` is `≥ W > q`,
+  so all of `V′` is kept in `f(a)`.
 
 `KAEdge` speaks of `V = v_P(r)`, `V′ = v_N(r + L)` and the level only; it does not mention the column `i`.
 It holds trivially when `V` is an initial part of the summands of `V′`.
@@ -27,10 +29,28 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 
 /-- **Residual (root edge)**: a component at the level `u` of a summand `q` of `V` that is not a summand of `V′`
-is at most `Ω_{V′}`, or the last summand of `V′` has the subscript `V`. -/
+is at most `Ω_{V′}`; or the last summand of `V′` has the subscript `V`; or `q` is below the last summand of `V′` and
+the component is below a component of `V′`. -/
 def KAEdge (V V' u : T) : Prop :=
   ∀ q ∈ summands V, q ∉ summands V' → ∀ g ∈ comps u q,
-    g ≤ psi V' z z ∨ lev (last V') = V
+    g ≤ psi V' z z ∨ lev (last V') = V ∨ (q < last V' ∧ ∃ d ∈ comps u V', g ≤ d)
+
+/-- Every summand of a standard term is at least its last summand. -/
+theorem last_le_mem : ∀ {t p : T}, isOT t = true → p ∈ summands t → last t ≤ p
+  | z, _, _, h => by simp [summands] at h
+  | psi a b z, p, _, h => by
+    simp only [summands, List.mem_cons] at h
+    rcases h with rfl | h
+    · exact le_refl _
+    · simp at h
+  | psi a b (psi a' b' c'), p, ht, h => by
+    have hc : isOT (psi a' b' c') = true := isOT_rest ht
+    have hlast : last (psi a b (psi a' b' c')) = last (psi a' b' c') := rfl
+    rw [hlast]
+    simp only [summands, List.mem_cons] at h
+    rcases h with rfl | h
+    · exact le_trans (last_le_head hc) (isOT_psi_iff.mp ht).2.2.2.1
+    · exact last_le_mem hc (by simp only [summands, List.mem_cons]; exact h)
 
 /-- The second field of `KAG2P`, unchanged. -/
 def KG2 (V a : T) (Lv : List T) (cv u : T) : Prop :=
@@ -172,8 +192,21 @@ theorem ka_aux {V V' u : T} (hV : isOT V = true) (hV' : isOT V' = true) (huV : u
             rw [hA] at hge0
             have hge : ¬ q < psi s y z := not_lt.mpr hge0
             exact comps_of_mem_summands (mem_summands_add_of_ge hV' hq' hge) hdq
-        · rcases hE q (hQV q hq) hq' d hdq with hle | hlevW
+        · rcases hE q (hQV q hq) hq' d hdq with hle | hlevW | ⟨hqW, d0, hd0, hdd0⟩
           · exact Or.inl (le_trans hle hOm)
+          rotate_left
+          · -- every summand of `V′` is above `q`, hence kept in `f(a)`
+            right
+            refine ⟨d0, ?_, hdd0⟩
+            rw [hfa]
+            cases hA : sub a V with
+            | z => rw [add_z_right]; exact hd0
+            | psi s y c =>
+              rw [hA] at hge0
+              obtain ⟨p, hp, hd0p⟩ := comps_to_summand hd0
+              have hge : ¬ p < psi s y z :=
+                not_lt.mpr (le_trans hge0 (le_trans (le_of_lt hqW) (last_le_mem hV' hp)))
+              exact comps_of_mem_summands (mem_summands_add_of_ge hV' hp hge) hd0p
           · -- the last summand of `V′` is `ψ_V(y)`: it is kept in `f(a)` and its subscript carries the component
             right
             refine ⟨d, ?_, le_refl _⟩
