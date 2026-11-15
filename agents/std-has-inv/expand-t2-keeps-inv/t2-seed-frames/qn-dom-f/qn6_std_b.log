@@ -1,0 +1,13 @@
+std_b.pkl 7410825 {"frames.noLc": 65298, "S1.noLc.ok": 123622, "T2VRAQNDom.noLc.ok": 132151, "frames.Lc": 28098, "frames with B != 0": 28098, "S1.Lc.ok": 56091, "T2VRAQNDom.Lc.ok": 56645, "T2SeedQNDomF.ok": 60599, "frames.Lc with every summand of B above vq": 13835, "frames.Lc with a path level": 545, "frames.Lc with a cut below every level": 1308}
+FINAL
+56091 S1.Lc.ok
+123622 S1.noLc.ok
+60599 T2SeedQNDomF.ok
+56645 T2VRAQNDom.Lc.ok
+132151 T2VRAQNDom.noLc.ok
+28098 frames with B != 0
+28098 frames.Lc
+1308 frames.Lc with a cut below every level
+545 frames.Lc with a path level
+13835 frames.Lc with every summand of B above vq
+65298 frames.noLc
