@@ -1,0 +1,5 @@
+cbadext.pkl {'leaf pairs at D frames': 53, 'link': 40, 'link2 (v(d) = k, v(P_1 d) != s)': 13}
+graftR.pkl {'leaf pairs at D frames': 218, 'link': 150, 'link2 (v(d) = k, v(P_1 d) != s)': 68}
+lift1.pkl {'leaf pairs at D frames': 282, 'link': 200, 'link2 (v(d) = k, v(P_1 d) != s)': 82}
+graftM36x.pkl {'leaf pairs at D frames': 297, 'link': 210, 'link2 (v(d) = k, v(P_1 d) != s)': 87}
+graftA2.pkl {'leaf pairs at D frames': 305, 'link': 218, 'link2 (v(d) = k, v(P_1 d) != s)': 87}

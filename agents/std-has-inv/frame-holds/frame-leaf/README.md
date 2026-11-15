@@ -49,6 +49,11 @@ No children. This lemma is a leaf.
 - If `s` is not a sum-prefix of `k`, then `k = s_0 + W`, `s = s_0 + t + …` with `t < W`: a summand of `s` was
   absorbed, and `s < fsD(k, η)` becomes `t < fsD(W, η)`, a condition of the same kind as `AbsDSX` (`frame-qn`),
   but at the index `ψ_μ(1)` instead of the seed.
+- Where `Ω_k` comes from (`../probe_leaflink.py`, `../leaflink.log`; all matrices of `cbadext`, `graftR`, `lift1`,
+  `graftM36x`, `graftA2`; 305 leaf pairs at frames of `D`): `k` is always the value `v(d)` of a `v` call `d` of `D`.
+  In 218 pairs some such `d` has `v(P_1 d) = s`, so `k = v(d)` is `s` plus the last term of `d` (its bump term, or
+  the last summand of the value it upgrades to), and the leaf condition at the seed is the absorption condition
+  `AbsDSX` or `AbsUS` at `d`. In the other 87 pairs no such `d` has `v(P_1 d) = s`.
 - **It needs that `N` itself is standard.** `TP1LeafG` is false on the 21-column matrix `N₁` =
   `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)`:
   frame `i = 8`, `c = 12`, `s = ψ_0(2) = ω^2`, `k = Ω_1`, `η = ψ_0(1) = ω`, `fsD(k, η) = ω ≤ s` (the absorbed
