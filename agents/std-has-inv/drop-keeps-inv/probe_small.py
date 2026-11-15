@@ -31,6 +31,7 @@ def probe(M):
         i = x - 1; V = vOpt(par1(i)); W = C.bumpW(k); w = Y.add(V, ONE)
         low = [r for r in summ(V) if lt(r, W)]
         if lt(W, E0): kind = 'W<E0'
+        elif lt(V, E0): kind = 'W>=E0 V<E0 (then CS(V+1))' + ('' if D.CS(w) else ' BUT NOT CS')
         elif not low: kind = 'W>=E0 vacuous'
         elif all(lhd(r, W) for r in low): kind = 'W>=E0 strong'
         elif D.CS(w): kind = 'W>=E0 weak CS'

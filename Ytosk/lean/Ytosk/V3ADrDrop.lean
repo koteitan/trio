@@ -15,8 +15,8 @@
   frame `g_levelBI`, `bump_relBI`, `bump_dropBI` is a copy of `g_levelB2`, `bump_relB2`, `bump_dropB2` of WfSdP2.lean.
 - `hDropInputsV3_of_I : HDropInputsI → HDropInputsV3`, where `HDropInputsI` has the inputs `HardArgI`, the shape of `ws`,
   `WeakCSBump`, `WeakCSUpg`, `ab`, `ua`.
-- `ua` is needed only for the canonical last term `W = bumpW M ρ k` (`UpgAbsC`, `ua_of_upgAbsC`), and only when `W` is not
-  below `ε_0` (`UpgAbsE`, `upgAbsC_of_E`). Below `ε_0` a standard term has `CS` (`cs_of_lt_E0`), which removes these
+- `ua` is needed only for the canonical last term `W = bumpW M ρ k` (`UpgAbsC`, `ua_of_upgAbsC`), and only when neither `W` nor
+  `v(P_1(x − 1))` is below `ε_0` (`UpgAbsE`, `upgAbsC_of_E`). Below `ε_0` a standard term has `CS` (`cs_of_lt_E0`), which removes these
   instances from `WeakCSBump`.
 - `ab` is proved at a column that has `x` as a bump child and whose earlier bump terms do not change (`bumpAbs_lost`);
   the residual is `BumpAbsR`.
@@ -376,6 +376,19 @@ theorem cs_of_lt_E0 : ∀ {t : T}, isOT t = true → t < E0 → CS t
       · exact hb
       · exact lt_trans (hcomps g hg) hb
     · exact ih g hg
+
+/-- `V + 1` is below `ε_0` when `V` is. -/
+theorem add_one_lt_E0 {V : T} (h : V < E0) : add V one < E0 := by
+  cases V with
+  | z => exact lt_E0_iff.mpr ⟨rfl, T.z_lt_psi _ _ _⟩
+  | psi a b c =>
+    obtain ⟨rfl, hb⟩ := lt_E0_iff.mp h
+    have e : add (psi z b c) one =
+        if lt (psi z b z) (psi z z z) = true then one else psi z b (add c one) := rfl
+    rw [e]
+    split
+    · exact lt_E0_iff.mpr ⟨rfl, T.z_lt_psi _ _ _⟩
+    · exact lt_E0_iff.mpr ⟨rfl, hb⟩
 
 /-! ## The bump frame with the inductive forms of the component condition -/
 
@@ -1692,27 +1705,30 @@ theorem ua_of_upgAbsC {M : Mat} {ρ : Valn} (hC : Cons M ρ) (hG : Good3 M ρ) (
   rw [hWe]
   exact h i k hi hu
 
-/-- **`UpgAbsC` when the bump term of `k` is not below `ε_0`.** Below `ε_0` every smaller standard term is `◁`
-(`lhd_lt_small`), so the strong alternative holds. -/
+/-- **`UpgAbsC` when neither the bump term of `k` nor `v(P_1(x − 1))` is below `ε_0`.** If the bump term is below
+`ε_0`, every smaller standard term is `◁` (`lhd_lt_small`): the strong alternative holds. If `V = v(P_1(x − 1))` is
+below `ε_0`, then `V + 1` has `CS` (`cs_of_lt_E0`): the weak alternative holds. -/
 def UpgAbsE (M : Mat) (ρ : Valn) : Prop :=
   ∀ i k, i + 1 = M.length - 1 → upg M i = some k → ¬ bumpW M ρ k < E0 →
+    ¬ vOpt ρ (par M 1 i) < E0 →
     (∀ q ∈ summands (vOpt ρ (par M 1 i)), q < bumpW M ρ k → Lhd z q (bumpW M ρ k)) ∨
       WCSP2 M ρ i (add (vOpt ρ (par M 1 i)) one)
 
 theorem UpgAbsC.toE {M : Mat} {ρ : Valn} (h : UpgAbsC M ρ) : UpgAbsE M ρ :=
-  fun i k hi hu _ => h i k hi hu
+  fun i k hi hu _ _ => h i k hi hu
 
 theorem upgAbsC_of_E {M : Mat} {ρ : Valn} (hG : Good3 M ρ) (hl : 2 ≤ M.length) (h : UpgAbsE M ρ) :
     UpgAbsC M ρ := by
   intro i k hi hu
+  have hVot : isOT (vOpt ρ (par M 1 i)) = true := by
+    cases hp : par M 1 i with
+    | none => rfl
+    | some m => exact hG.ot_v m (by have := par_lt M 1 i m hp; omega)
   by_cases hE : bumpW M ρ k < E0
-  · left
-    have hVot : isOT (vOpt ρ (par M 1 i)) = true := by
-      cases hp : par M 1 i with
-      | none => rfl
-      | some m => exact hG.ot_v m (by have := par_lt M 1 i m hp; omega)
-    exact fun q hq hlt => lhd_lt_small (isOT_mem_summands hVot hq) hE hlt
-  · exact h i k hi hu hE
+  · exact Or.inl fun q hq hlt => lhd_lt_small (isOT_mem_summands hVot hq) hE hlt
+  by_cases hV : vOpt ρ (par M 1 i) < E0
+  · exact Or.inr (Or.inl (cs_of_lt_E0 (isOT_add hVot rfl) (add_one_lt_E0 hV)))
+  · exact h i k hi hu hE hV
 
 /-- **The weak side alone** (a stronger form of `UpgAbsC`; measured with 0 failures, see `agents/std-has-inv/
 drop-keeps-inv/upg-abs`): whenever `x − 1` upgrades, `v(P_1(x − 1)) + 1` has the weak component condition. -/
@@ -1740,8 +1756,8 @@ def HBumpWeakSrc : Prop :=
 def HBumpAbs : Prop :=
   ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk → BumpAbsR M (M.length - 1) ρ
 
-/-- Residual `ua`: the absorption at the upgrade of `x − 1` (canonical form, bump term not below `ε_0`), or its weak
-route. -/
+/-- Residual `ua`: the absorption at the upgrade of `x − 1` (canonical form; the bump term and `v(P_1(x − 1))` not
+below `ε_0`), or its weak route. -/
 def HUpgAbsC : Prop :=
   ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk → UpgAbsE M ρ
 
