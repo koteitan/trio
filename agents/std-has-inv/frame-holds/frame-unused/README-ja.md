@@ -40,3 +40,6 @@ Lean: `HFrameUnused` (`V3AFrSplit.lean`), `TPLoQ` (`WfExQ1.lean`), `AbsUW0`, `TP
 - これらの欄の以前の強い形は標準形で偽だった: `TPLoWs`（`TPLoQ` に替えた）、`AbsDN`（`AbsDN0` に替えた、
   `WfReM4.not_absDN`）、`AbsUWL`（外した、`WfExQ12`）、制限のない `TrigS`（`TrigS0` に替えた）、`TPLoNAll`
   （`TPLoN` に替えた）。今の形を証明するなら、それらと区別する論法が要る。
+- `tp1WLeafG_of_pfx`（`V3AFrStep.lean`）: `TP1WLeafG` の極限の部分は、`frame-leaf` の形の主張 `TP1LeafPfx` から出る。
+  `TP1WLeafG` の残りは後続の部分 `TP1WSucc`（状態の側が `k` より小さい後続の葉 `Ω_k` はない）で、測った標準形の上では
+  実例が 0 である。`Good3` を満たす非標準形の上では破れる（`../struct8.json`: 実例 29、例外 29）。

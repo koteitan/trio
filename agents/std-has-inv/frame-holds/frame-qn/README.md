@@ -66,3 +66,24 @@ No children. This lemma is a leaf.
 - A proof in the present form may use only `Std N`, `Cons`, `Rk`, `Good3` (see the parent: `Inv3V3 N` is proved
   from `HFrameV3`). Route: move the three fields to the inputs of the step `t = 1`, `q ≠ r` (`t1-qn-inputs`), where
   `StepCtx3 M ρ rk` gives `Inv3V3` of `M` and of `M.take x` and the drop relations `PO`, `PV2` between them.
+- **False form: the seed replaced by `E_μ = ψ_μ(Ω_{μ+1})`** (a form that speaks of the values of `N` only; the
+  seed is at least `E_μ`, `seedGeE_of_ctx`). It fails on standard matrices: `adsx` in 2,405 of 209,473 instances,
+  `aus` in 160 of 39,954, `tplosx` in 4,206 of 451,383 (`../cap6000_live.json`). Smallest counterexample, 13
+  columns, standard:
+  `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)`: `x = 12`, `r = 0`,
+  `μ = 0`, `i = 10`, `W = Ω_1`, the summand `t = v(9) = ψ_0(Ω_{ω^2})` of `v(P_1 i)` is above `E_0 = ψ_0(Ω_1)` and
+  below the seed `ψ_0(Ω_{Ω_t} + ψ_t(Ω_{t + ω^2}))`. Here `t = v(4)` for the child 4 of `r` on the path to `x`,
+  and the seed is above `t` because `o_{N.take x}(4) = ψ_t(…)` is a summand of its argument.
+- **Not a matter of history, as far as tested**: 0 failures of the three fields on non-standard structurally
+  valid matrices, with or without `Good3` and the carried fields of `Inv3V3` (numbers in the parent). The bad-shape
+  disjunct is used there too (`../nonstd_bad.json`: mutations of 60 standard bad-shape matrices of `graftQ1`, 2,302
+  non-standard matrices, `adsx` 4,732 instances of which 2,125 by the disjunct, `tplosx` 7,146 of which 4,250).
+  `aus` has few non-standard instances (197 in all). A proof by the structure of the matrix alone (`SInv`, `Cons`)
+  is therefore a candidate route; it was not attempted.
+- Structure that such a proof can use (from `SibDec` and the definition of the bump child, not checked in Lean):
+  the bump child of a column is its last child, and `x` is the last column. So for a bump-type row-0 ancestor
+  `m` of `x`, either `m` has no bump child and `bumpW(m) = ω`, or its bump child is an ancestor of `x` and
+  `bumpW(m)` contains the hole. A summand of `v(P_1 i)` that comes from a complete subtree to the left enters
+  only through an upgrade (`last v(k)`).
+- `seedGeE_of_ctx`, `qn_carrierV3_of_inputs` (`V3AFrStep.lean`): the seed bound and the consumer in the form
+  that takes the three fields as inputs of the step.

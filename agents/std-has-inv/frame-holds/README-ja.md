@@ -77,3 +77,21 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
 - ここにあるファイル: `probe_fields.py`（測定。`LIVEONLY=1` で読まれる欄だけ測る）、`dump.py`（1 つの行列の値・`D`・
   始点・実例を印字する）、`draft_deps.lean`・`draft_deps2.lean`（欄の使われ方）、`cap6000.json`・`cap_cls.json`・
   `full_small_live.json`（結果）、`sets_small.txt`（79 集合）。
+- **どの欄が「`N` が標準形であること」を要するか**（`probe_struct.py`・`probe_nonstd.py`: SRO 未満の非標準形で、
+  `SInv`・`SInvX` の構造の欄をすべて満たす行列の上で欄を測る。「運ばれる欄」は `Inv3V3` の値の欄 `cons`・`good`・`rank`・
+  `vs`・`fc`・`fo`・`kd`・`td`・`ph`・`fc3`・`vra`・`rootS`・`rootP` で、`tmp/wf/WfInvX/audit.py` で確かめる）:
+  - `adsx`・`aus`・`tplosx`: 試した非標準形のすべてで例外 0。運ばれる欄や `Good3` が破れている行列でも成り立つ。
+    8 列までの、構造の欄を満たす非標準形 795,960 個の全部（`struct8.json`。実例は 2,841・34・8,262）と、40 列までの
+    標準形の変異（`nonstd_t1.json`・`nonstd_bad.json`・`nonstd_leaf.json`。非標準形 27,835 個。実例は 8,156・163・
+    26,944）。だからこの 3 欄が `N` の履歴を要するという証拠はない。
+  - `TP1LeafG` は `N` 自身が標準形であることを要する。次の 21 列の行列で偽である:
+    `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)`。
+    これは標準形でなく、構造の欄と運ばれる欄をすべて満たし、真の接頭辞はすべて標準形である（`i = 8`、`c = 12`、
+    `s = ω^2`、`k = Ω_1`、`fsD(k, η) = ω`）。`frame-leaf` を見よ。
+  - 読まれない欄のうち `tploq`・`tplon`・`adn0` は非標準形で例外 0。`trigs` と `TP1WLeafG` の両方の部分は非標準形で
+    破れる（`trigs` は、`struct8.json` では `Good3` が破れているところだけ）。
+- **始点。** `q ≠ r` のとき、始点 `o_{N.take x}(r)` は `E_μ = ψ_μ(Ω_{μ+1})` 以上である: 130,016 個の枠の全部
+  （`cap6000_live.json`）。帰納法の歩では証明済み: `seedGeE_of_ctx`（`V3AFrStep.lean`、`seed_arg_ge` から）。3 欄の
+  始点を `E_μ` に替えた形は、標準形で**偽**である。`frame-qn` を見よ。
+- `V3AFrStep.lean`: `qn_carrierV3_of_inputs` は、読まれる 4 つの事実（`QNFrameInputs`: `M` の `TP1C`・`TPLoSX`・
+  `AbsDSX`・`AbsUS`）を明示の仮定にした `qn_carrierV3` で、不変条件の枠の欄を読まない。上の道のあとで歩が取る形である。

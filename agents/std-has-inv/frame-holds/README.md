@@ -80,3 +80,25 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
 - Files here: `probe_fields.py` (the measurement; `LIVEONLY=1` measures only the read fields), `dump.py` (prints
   the values, `D`, the seed and the instances of one matrix), `draft_deps.lean`, `draft_deps2.lean` (the use of the
   fields), `cap6000.json`, `cap_cls.json`, `full_small_live.json` (results), `sets_small.txt` (the 79 sets).
+- **Which fields need that `N` is standard** (`probe_struct.py`, `probe_nonstd.py`: the fields on non-standard
+  matrices below SRO that have every structural field of `SInv`, `SInvX`; "carried" = the value fields `cons`,
+  `good`, `rank`, `vs`, `fc`, `fo`, `kd`, `td`, `ph`, `fc3`, `vra`, `rootS`, `rootP` of `Inv3V3`, checked by
+  `tmp/wf/WfInvX/audit.py`):
+  - `adsx`, `aus`, `tplosx`: 0 failures on every non-standard matrix tested, also where carried fields or `Good3`
+    fail. All 795,960 non-standard structurally valid matrices up to 8 columns (`struct8.json`; instances 2,841,
+    34, 8,262) and the mutations of standard matrices up to 40 columns (`nonstd_t1.json`, `nonstd_bad.json`,
+    `nonstd_leaf.json`; 27,835 non-standard matrices; instances 8,156, 163, 26,944). So these three fields are not
+    known to need the history of `N`.
+  - `TP1LeafG` needs that `N` itself is standard. It is false on the 21-column matrix
+    `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)`,
+    which is not standard, has every structural field and every carried field, and whose proper prefixes are all
+    standard (`i = 8`, `c = 12`, `s = ω^2`, `k = Ω_1`, `fsD(k, η) = ω`). See `frame-leaf`.
+  - Of the unread fields, `tploq`, `tplon`, `adn0` had 0 failures on the non-standard matrices; `trigs` and both
+    parts of `TP1WLeafG` fail on non-standard matrices (`trigs`, in `struct8.json`, only where `Good3` fails).
+- **The seed.** For `q ≠ r` the seed `o_{N.take x}(r)` is at least `E_μ = ψ_μ(Ω_{μ+1})`: 130,016 of 130,016 frames
+  (`cap6000_live.json`), and proved at a step of the induction, `seedGeE_of_ctx` (`V3AFrStep.lean`, from
+  `seed_arg_ge`). The three fields with the seed replaced by `E_μ` are **false** on standard matrices; see
+  `frame-qn`.
+- `V3AFrStep.lean`: `qn_carrierV3_of_inputs` is `qn_carrierV3` with the four read facts (`QNFrameInputs`:
+  `TP1C`, `TPLoSX`, `AbsDSX`, `AbsUS` of `M`) as an explicit hypothesis; it reads no frame field of the invariant.
+  This is the form the step takes after the route above.

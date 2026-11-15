@@ -11,6 +11,8 @@ r = P_1(x), o(r) = psi_mu(b)):
   aus      AbsUS   (V3SeedFields) q != r frame
   tplosx   TPLoSX  (WfQnE2)       q != r frame
   leaf     TP1LeafG (V3TP1CutG)   every frame (i, c) of N
+  tp1D     TP1C at the frames (i, c), i < x, i and c in D (q != r frame): B < fsD(y, psi_{holeLev y}(1))
+  tp1S     the same frames at the seed: B < fsD(y, seed)  (the form WfQnH3.hW_of_TP1_0 passes on, m = 0)
  DEAD (never read by a live theorem):
   tploq, auw0, trigs, tplon, adn0  q = r frame;  leafw.succ, leafw.lim = TP1WLeafG
 Classification of the live instances ('<field>|<class>' counters):
@@ -110,6 +112,8 @@ def live(M, C, note, cls):
             B = spa(vi, sumN([C.o(d) for d in cl[:idx]]))
             if not lt(B, y) or not lt((vi, Z, Z), (s, y, Z)) or not ohole(y): continue
             note('tp1D', lt(B, fsD(y, (holelev(y), ONE, Z))), (i, c))
+            note('tp1S', lt(B, fsD(y, seed)), (i, c, Y.tstr(B), Y.tstr(y)))      # TP1 at the seed (what the consumer uses)
+            if holelev(y) != mu: cls('tp1D', 'holeLev y != mu')
             cls('tp1D', 'B=0' if B == Z else ('B prefix of y' if pfx(B, y) else 'B other'))
     for i in range(x):
         if (False, i) not in D: continue

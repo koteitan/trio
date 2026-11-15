@@ -41,3 +41,7 @@ No children. This lemma is a leaf.
   `AbsDN` (replaced by `AbsDN0`, `WfReM4.not_absDN`), `AbsUWL` (dropped, `WfExQ12`), the unrestricted `TrigS`
   (replaced by `TrigS0`), `TPLoNAll` (replaced by `TPLoN`). A proof of the present forms would have to separate
   them from those.
+- `tp1WLeafG_of_pfx` (`V3AFrStep.lean`): the limit part of `TP1WLeafG` follows from the shape form `TP1LeafPfx`
+  of `frame-leaf`. What is left of `TP1WLeafG` is its successor part `TP1WSucc` (no successor leaf `Ω_k` whose
+  state side is below `k`): 0 instances on the standard matrices measured. It fails on non-standard matrices
+  that have `Good3` (`../struct8.json`: 29 instances, 29 failures).

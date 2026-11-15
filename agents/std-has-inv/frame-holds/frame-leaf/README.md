@@ -47,3 +47,22 @@ No children. This lemma is a leaf.
   absorbed, and `s < fsD(k, η)` becomes `t < fsD(W, η)`, a condition of the same kind as `AbsDSX` (`frame-qn`).
   The measurements below found no such leaf pair.
 - A proof in the present form may use only `Std N`, `Cons`, `Rk`, `Good3` (see the parent).
+- **It needs that `N` itself is standard.** `TP1LeafG` is false on the 21-column matrix `N₁` =
+  `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)`:
+  frame `i = 8`, `c = 12`, `s = ψ_0(2) = ω^2`, `k = Ω_1`, `η = ψ_0(1) = ω`, `fsD(k, η) = ω ≤ s`. `N₁` is not
+  standard (`bms -s`); it has every structural field of `SInv`, `SInvX` and every carried value field of `Inv3V3`
+  (`cons`, `good`, `rank`, `vs`, `fc`, `fo`, `kd`, `td`, `ph`, `fc3`, `rootS`, `rootP`; `vra` has no instance);
+  every proper prefix of `N₁` is standard. The frame is in `D` of the last column (`t = 1`, `q ≠ r`). Checked with
+  `tmp/wf/WfInvX/audit.py` and `tools/probe_leafg.py`; found by `../probe_nonstd.py` (`../nonstd_leaf.json`:
+  mutations of 50 standard matrices of `cbadext` with leaf pairs; on the 523 non-standard matrices with all
+  carried fields, 671 leaf pairs, 10 failures of `TP1LeafG`, 360 pairs where `s` is not a sum-prefix of `k`).
+  So `TP1LeafG N` does not follow from `Inv3V3` of `N` without its frame fields, nor from the prefixes of `N`
+  being standard. A proof has to use how the last column of `N` arose (the expansion or the drop that produced
+  `N`): the condition has to be an output of the engines, like the fields of `CarryV3`.
+- All matrices up to 8 columns with the structural fields and `Good3` (standard or not) have no leaf pair
+  (`../struct8.json`); the failures there are on matrices without `Good3` (550 pairs, 38 failures).
+- Of the 250 leaf pairs of the capped run, 124 are at frames `(i, c)` with `i`, `c` in `D` of a last column of
+  type `t = 1`, `q ≠ r`: the place where the consumer uses `TP1C`. There `TP1C` has 735,222 instances in all
+  (`tp1D` in `../cap6000_live.json`; the state is 0 in 481,276, a sum-prefix of `y` in 6,643), 0 failures.
+- Measurement of the shape form: in all 250 leaf pairs of the capped run `s` is a sum-prefix of `k`
+  (`leaf|P:pfx` in `../cap6000_live.json`).

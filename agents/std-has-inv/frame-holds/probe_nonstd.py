@@ -76,7 +76,7 @@ def measure(M):
             cnt['%s %s' % (tag, k)] += v
             if 'needs more' in k or 'nonpfx' in k or 'seed<E' in k:
                 ex['%s %s' % (tag, k)] = (len(M), F.ms(M), '')
-    for f in ('tp1D',):
+    for f in ('tp1D', 'tp1S'):
         if c2.get(f + '.cases', 0): cnt['%s %s.cases' % (tag, f)] += c2[f + '.cases']
         if c2.get(f + '.fail', 0):
             cnt['%s %s.fail' % (tag, f)] += c2[f + '.fail']; ex['%s %s.fail' % (tag, f)] = (len(M), F.ms(M), '')
