@@ -15,6 +15,9 @@ r = P_1(x), o(r) = psi_mu(b)):
   tp1D     TP1C at the frames (i, c), i < x, i and c in D (q != r frame): B < fsD(y, psi_{holeLev y}(1))
   tp1S     the same frames at the seed: B < fsD(y, seed)  (the form WfQnH3.hW_of_TP1_0 passes on, m = 0)
   leafS    TP1LeafS (V3AFrTP1L): the limit leaf pairs at those frames at the seed: s < fsD(k, seed)
+  holedomU, holedomB  HoleDomU, HoleDomB (V3AFrHole): for a D v call i whose absorbing term (last v(upg i), resp.
+           bumpW i) is the hole Omega_{mu+1}, and a summand psi_mu(c) of v(P_1 i): c is at most a component of sigma
+           at the level mu, where seed = psi_mu(sigma).   holedom: the same at every D v call (false)
  DEAD (never read by a live theorem):
   tploq, auw0, trigs, tplon, adn0  q = r frame;  leafw.succ, leafw.lim = TP1WLeafG
 Classification of the live instances ('<field>|<class>' counters):
@@ -137,8 +140,21 @@ def live(M, C, note, cls):
             note('tp1D', lt(B, fsD(y, (holelev(y), ONE, Z))), (i, c))
             if holelev(y) != mu: cls('tp1D', 'holeLev y != mu')
             cls('tp1D', 'B=0' if B == Z else ('B prefix of y' if pfx(B, y) else 'B other'))
+    from probe_inv3_prefix import comps as _comps
+    _cs = _comps(mu, seed[1]) if seed and seed[0] == mu and seed[2] == Z else None
     for i in range(x):
         if (False, i) not in D: continue
+        if _cs is not None:                      # HoleDom (V3AFrHole): summands psi_mu(c) of v(P_1 i), i a D v call
+            HOLE = (succ(mu), Z, Z)
+            ku = C.upg(i)
+            isU = ku is not None and last(C.v(ku)) == HOLE          # HoleDomU: upgrade call, last v(k) = the hole
+            isB = C.e12(i) and C.bumpW(i) == HOLE                    # HoleDomB: bump call, bump term = the hole
+            for t in summ(C.vOpt1(i)):
+                if t[0] == mu:
+                    ok = any(le(t[1], g) for g in _cs)
+                    note('holedom', ok, (i, Y.tstr(t)))              # without the restriction (false)
+                    if isU: note('holedomU', ok, (i, Y.tstr(t)))
+                    if isB: note('holedomB', ok, (i, Y.tstr(t)))
         k = C.upg(i)
         if k is not None:
             W = last(C.v(k))

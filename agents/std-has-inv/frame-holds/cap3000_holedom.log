@@ -1,0 +1,79 @@
+graftM36.pkl@3000 n 3000 sec 5 {}
+graftM36x.pkl@3000 n 3000 sec 11 {'holedom.fail': 354}
+lift1.pkl@3000 n 3000 sec 8 {'holedom.fail': 43}
+lift2.pkl@3000 n 3000 sec 8 {}
+g36_1.pkl@3000 n 1102 sec 1 {'holedom.fail': 1}
+g36_2.pkl@3000 n 3000 sec 5 {'holedom.fail': 4}
+hunt_found.pkl@3000 n 10 sec 0 {}
+graft36.pkl@3000 n 100 sec 0 {}
+graft36b.pkl@3000 n 3000 sec 1 {}
+graft36c.pkl@3000 n 3000 sec 2 {}
+cex36.pkl@3000 n 1 sec 0 {}
+graft4.pkl@3000 n 3000 sec 4 {'holedom.fail': 40}
+graft5.pkl@3000 n 3000 sec 3 {}
+graft2.pkl@3000 n 3000 sec 5 {'holedom.fail': 16}
+graft3.pkl@3000 n 3000 sec 4 {'holedom.fail': 58}
+graftQ1.pkl@3000 n 3000 sec 16 {'ads.old.fail': 204, 'holedom.fail': 532, 'tplos.old.fail': 408}
+graftH.pkl@3000 n 3000 sec 3 {'holedom.fail': 13}
+graftD.pkl@3000 n 3000 sec 4 {'holedom.fail': 2}
+graftF.pkl@3000 n 3000 sec 1 {}
+graftG.pkl@3000 n 3000 sec 1 {}
+graftE.pkl@3000 n 3000 sec 5 {'holedom.fail': 80}
+graftw1.pkl@3000 n 3000 sec 3 {}
+graftw2.pkl@3000 n 3000 sec 3 {}
+graftQ2.pkl@3000 n 3000 sec 17 {'ads.old.fail': 1532, 'holedom.fail': 2774, 'tplos.old.fail': 3064}
+graftA1.pkl@3000 n 3000 sec 17 {'holedom.fail': 182}
+graftA2.pkl@3000 n 3000 sec 15 {'holedom.fail': 57}
+graftU.pkl@3000 n 3000 sec 5 {'holedom.fail': 53}
+graftF_a.pkl@3000 n 3000 sec 1 {}
+graftF_b.pkl@3000 n 3000 sec 1 {}
+graftC.pkl@3000 n 3000 sec 1 {}
+graft_b2.pkl@3000 n 3000 sec 7 {'holedom.fail': 44}
+graft_sib.pkl@3000 n 3000 sec 2 {}
+graftR.pkl@3000 n 3000 sec 10 {'holedom.fail': 28}
+grafts_ab.pkl@3000 n 0 sec 0 {}
+Cprime.pkl@3000 n 3000 sec 3 {}
+b2grow1.pkl@3000 n 3000 sec 7 {}
+b2grow2.pkl@3000 n 3000 sec 13 {}
+b2t0test.pkl@3000 n 135 sec 0 {}
+cbadext.pkl@3000 n 3000 sec 1 {'holedom.fail': 15}
+d3s.pkl@3000 n 3000 sec 5 {}
+deep2.pkl@3000 n 3000 sec 6 {}
+deep3.pkl@3000 n 3000 sec 5 {}
+e3exp.pkl@3000 n 3000 sec 2 {'holedom.fail': 8}
+expP.pkl@3000 n 3000 sec 2 {'holedom.fail': 33}
+ext1.pkl@3000 n 3000 sec 1 {}
+ext1x.pkl@3000 n 3000 sec 2 {'holedom.fail': 16}
+ext2b2.pkl@3000 n 3000 sec 2 {}
+ext2b2G.pkl@3000 n 1940 sec 1 {}
+ext2b2S.pkl@3000 n 2133 sec 2 {}
+ext2b2Sf.pkl@3000 n 0 sec 0 {}
+ext2b2St.pkl@3000 n 2133 sec 2 {}
+ext3s.pkl@3000 n 3000 sec 2 {}
+graftA.pkl@3000 n 3000 sec 3 {}
+graftAb.pkl@3000 n 0 sec 0 {}
+graftAn.pkl@3000 n 3000 sec 3 {}
+graftB.pkl@3000 n 3000 sec 3 {}
+graftBb.pkl@3000 n 756 sec 1 {}
+graftBb2.pkl@3000 n 3000 sec 5 {}
+graftBb2G.pkl@3000 n 3000 sec 3 {}
+graftBb2S.pkl@3000 n 3000 sec 3 {}
+graftBb2Sf.pkl@3000 n 468 sec 0 {}
+graftBb2St.pkl@3000 n 3000 sec 3 {}
+graftBb2St_g0.pkl@3000 n 2738 sec 1 {}
+graftBb2St_g1.pkl@3000 n 3000 sec 4 {}
+graftBb2St_g2.pkl@3000 n 2711 sec 1 {}
+graftBb2St_p0.pkl@3000 n 2711 sec 1 {}
+graftBb2St_p1.pkl@3000 n 3000 sec 5 {}
+graftBb2St_x0.pkl@3000 n 2708 sec 1 {}
+graftBb2St_x1.pkl@3000 n 3000 sec 3 {}
+graftBb2St_x2.pkl@3000 n 2673 sec 1 {}
+graftBn.pkl@3000 n 3000 sec 3 {}
+graftBn2.pkl@3000 n 3000 sec 4 {}
+shapegrow.pkl@3000 n 2372 sec 3 {}
+std_a.pkl@3000 n 3000 sec 1 {}
+std_ab2.pkl@3000 n 67 sec 0 {}
+std_ab2G.pkl@3000 n 41 sec 0 {}
+std_ab2S.pkl@3000 n 26 sec 0 {}
+std_an2.pkl@3000 n 3000 sec 1 {}
+t0ext.pkl@3000 n 3000 sec 1 {}
