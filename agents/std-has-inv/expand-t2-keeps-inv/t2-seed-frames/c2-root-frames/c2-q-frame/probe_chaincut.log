@@ -1,0 +1,12 @@
+files ['c2mats.json', 'gen_c2_s11.json', 'gen_c2_s12.json', 'gen_c2_s13.json', 'gen_up_1.json', 'gen_up_11.json', 'gen_up_12.json', 'graft_c2_hi.json', 'graft_c2_lc.json', 'graft_c2_g2a.json', 'graft_c2_g2b.json', 'prefix_c2.json'] distinct matrices 14970 nmax 2
+14969 C2 matrices
+68950 a changed column is in the subtree of c0.True
+9109 changed o that is not read: CutA False
+35763 changed o that is read: CutA s' a0 (o_M i) (o_N i).True
+35763 changed o, a counted child
+9109 changed o, not read by any call
+24078 changed v
+9109 changed v: CutA
+14969 changed v: base form (v_M = a0, v_N = s')
+24078 changed v: base form or CutA s' a0 (v_M i) (v_N i).True
+14969 pairs (M, n)
