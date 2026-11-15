@@ -24,6 +24,94 @@ Ytosk's method.**
   has since been proved by another method (https://github.com/koteitan/bms-wo-sigma-1). Termination is no longer
   a goal here; do not spend work on it.
 
+## Plan
+
+The order in which the open lemmas are to be closed, up to the goal. It was written on 2026-11-15 from the
+READMEs of this tree. No new measurement was made for it.
+
+**The order may be changed.** It is a judgment, not a rule. Change it when there is a reason: a measurement, a
+failed route, a dependency that was not known, a shorter way. Then rewrite the steps and the table below, and
+write the reason into the step.
+
+How far an open lemma has been tried. This is separate from the status mark: every lemma in the table is 🚨.
+
+- 🧭 route known: there is no Lean proof yet, but the measurements are done and the method worked on a
+  neighbouring case.
+- ❔ not examined: it was measured, and no proof of the present form was attempted. Its difficulty is not known.
+- ⛔ tried, set aside: proofs were attempted and the routes failed. It waits because it is hard. Its README lists
+  the failed routes.
+
+### Steps
+
+1. **`lb-t2`** (🧭): the only open lemma that belongs to the surjectivity side alone.
+   - Why first: the method (the lower-bound engine) worked for `t = 0` and `t = 1`, and the measurements for
+     `t = 2` are done. It does not wait for the order residuals: it takes them as hypotheses, as `lb-t0` and
+     `lb-t1` do.
+   - Order inside: `lb-t2-cnt` (the largest class, the closest to existing lemmas), `engine-on-call-set`,
+     `lb-t2-bump`, `lb-t2-upg` (the smallest class). For each class: measure the explicit forms at the bases,
+     brute-force a candidate term lemma, prove the term lemma in Lean, then the matrix side, then the engine.
+   - To settle early: which fields of the `t = 2` order residuals give the upper bounds at the bases. This is
+     not identified.
+   - Done when `HCntRoot2` is no longer a hypothesis of the top theorem of surjectivity. Then both halves wait
+     only for `std-has-inv`.
+2. **Examine every ❔ lemma once** (16 leaves of `std-has-inv`). This step has no long proof attempt.
+   - Why here: how hard these lemmas are is not known. Examining is cheap, and its result decides the order of
+     step 3.
+   - For each lemma: list its fields and the places that use each field; measure the present form field by
+     field on all sets. Then record the result in its README and in the table: 🧭 with the route, or ⛔ with the
+     reason, or split the lemma into children.
+   - Start with the bundles, whose READMEs list several fields: `frame-holds`, `drop-keeps-inv`,
+     `t1-qr-inputs`, `t1-qn-inputs`, `t2-below`.
+3. **Prove the lemmas that step 2 leaves as 🧭.** Suggested order, to be decided again after step 2:
+   - `t = 0`: `t0-seeds` (the explicit forms of `o_N(g)`, `v_N(g)`, `v_N(p)` are already computed in Lean for
+     `lb-t0`), then `t0-absorb`. Then `t2-below`, which contains the same pair as `t0-absorb`.
+   - `t = 1`: `t1-qr-inputs`, `t1-qn-inputs`.
+   - Over all standard matrices: `frame-holds`, `drop-keeps-inv`. Every expansion step and the lower bounds use
+     them. `drop-keeps-inv` is about how a change of the last leaf propagates in a drop, as the core is.
+   - `t = 2`, in groups that share material: `qn-dom-f` with `vra-qn-dom`; `v-dom` with `kag-prefix`;
+     `fd-shift`; `vra-copy-esc`; `vra-seed-c`; the case C2 (`c2-root-frames`, `c2-root-rel`, and the upgrade
+     case of the first field of `c2-kids`).
+4. **The core of the order side** (⛔): `qr-no-switch`, the second field of `c2-kids`, `sibling-v-le`.
+   - Two unsolved types: "the change of the value of the last leaf does not switch a trigger", and
+     "monotonicity at the last leaf". Six routes were tried and each came back to the same core.
+   - Why late: the routes failed, and steps 2 and 3 may give what is missing, above all `drop-keeps-inv`.
+   - When it is taken up: read the failed routes in the three READMEs first. One candidate is recorded in
+     `qr-no-switch` and not tried.
+   - The goal is not reached without this step. Reasons to take it up earlier: a new idea; steps 2 and 3 showing
+     that other lemmas come back to the same core; a route that needs a new field in `Inv3V3` (a new field
+     changes what the lemmas of step 3 have to prove).
+5. **Goal.** When no 🚨 is left, the two top theorems have no hypothesis, and `eval` is an order isomorphism.
+
+### Open lemmas
+
+Every open leaf of the tree, in the order of the steps. "2 → 3" means: examine it in step 2, prove it in step 3.
+
+| Step | Lemma | Tried | What is known |
+|---|---|---|---|
+| 1 | [lb-t2-cnt](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-cnt/README.md) | 🧭 | 4,311 measured instances; the bounds at the base `(o, q)` hold in all. Not stated in Lean. Next: measure the explicit form of the new argument of `o_N(q)`, then brute-force a base lemma |
+| 1 | [engine-on-call-set](eval-surjective/fsd-lower-bound/lb-t2/engine-on-call-set/README.md) | 🧭 | Not stated in Lean. The template is `lb_engine_gen`; it is expected to carry over, and this is not checked |
+| 1 | [lb-t2-bump](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/README.md) | 🧭 | 1,217 measured instances; the bounds at the bases `(v, q)`, `(o, q)` hold in all. A shape lemma for the closure of the base is needed (check `chg_struct`) |
+| 1 | [lb-t2-upg](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-upg/README.md) | 🧭 | 263 measured instances; the bounds at the bases hold in all. The smallest class: do it last |
+| 2 → 3 | [t0-seeds](std-has-inv/expand-t0-keeps-inv/t0-seeds/README.md) | ❔ | Measured, 0 failures on the 86 sets. The explicit forms it speaks of are already computed in Lean for `lb-t0` |
+| 2 → 3 | [t0-absorb](std-has-inv/expand-t0-keeps-inv/t0-absorb/README.md) | ❔ | Measured, 0 failures on the 86 sets. The strong forms are false. `t2-below` contains the same pair |
+| 2 → 3 | [t2-below](std-has-inv/expand-t2-keeps-inv/t2-below/README.md) | ❔ | Measured, 0 failures on the 86 sets. A bundle of four groups of facts at the seed columns |
+| 2 → 3 | [t1-qr-inputs](std-has-inv/expand-t1-keeps-inv/t1-qr-inputs/README.md) | ❔ | Measured, 0 failures on the 86 sets. A bundle of 3 fields, not examined field by field |
+| 2 → 3 | [t1-qn-inputs](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/README.md) | ❔ | Measured, 0 failures on the 86 sets. A bundle of 7 fields; the fields and their users are not listed yet |
+| 2 → 3 | [frame-holds](std-has-inv/frame-holds/README.md) | ❔ | Over all standard matrices. Not examined in the present form; the probes are for the earlier forms |
+| 2 → 3 | [drop-keeps-inv](std-has-inv/drop-keeps-inv/README.md) | ❔ | Five inputs; the drop lemma itself is proved. Earlier stronger forms were false. It is about the same propagation as the core |
+| 2 → 3 | [qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README.md) | ❔ | Measured, 0 failures. An earlier first field was false, and only on the `t = 2` extensions of an expanded set |
+| 2 → 3 | [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README.md) | ❔ | Measured, 0 failures on the 86 sets. With `qn-dom-f` it gives `T2SeedQNDom` |
+| 2 → 3 | [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README.md) | ❔ | Measured, 0 failures on the 86 sets. False for terms alone (term size 8–9): the proof needs the relation between `V`, `V′`, `a` from the matrix |
+| 2 → 3 | [kag-prefix](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/README.md) | ❔ | Measured, 0 failures on the 86 sets. Field 1 is proved in the initial-part case; outside it the statement is false for terms alone |
+| 2 → 3 | [fd-shift](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/README.md) | ❔ | Measured, 0 failures on the 86 sets. False for arbitrary terms. An expected route (`frameDom_of_kind`) is written down and not verified |
+| 2 → 3 | [vra-copy-esc](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/README.md) | ❔ | Measured, 0 failures on the 86 sets. A weakening of an earlier form |
+| 2 → 3 | [vra-seed-c](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/README.md) | ❔ | Measured, 0 failures on the 86 sets. The part for the case sv is proved |
+| 2 → 3 | [c2-root-frames](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/README.md) | ❔ | Measured, 0 failures on the 86 sets. Not examined in the present form |
+| 2 → 3 | [c2-root-rel](std-has-inv/expand-t2-keeps-inv/c2-root-rel/README.md) | ❔ | Measured, 0 failures on the 86 sets |
+| 4 | [qr-no-switch](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qr-no-switch/README.md) | ⛔ | 197 open instances. Some cases are proved. Five failed routes are in its README. One candidate is recorded and not tried |
+| 4 | [c2-kids](std-has-inv/expand-t2-keeps-inv/c2-kids/README.md) | ⛔ | Field 2 is the same core as `qr-no-switch`; it was not attacked on its own. Field 1 is proved except the upgrade case, and that case is not examined (step 3) |
+| 4 | [sibling-v-le](std-has-inv/expand-t2-keeps-inv/sibling-v-le/README.md) | ⛔ | About 240,000 open instances. The simple cases are proved. Three failed routes are in its README |
+
 ## Tree
 
 Marks:
@@ -86,15 +174,7 @@ The whole tree (every other README lists only its direct children):
   (`eval-surjective/fsd-lower-bound/lb-t2`).
 - Both halves depend on `std-has-inv`. Order preservation needs nothing else. Surjectivity needs, in addition,
   only `lb-t2`.
-- Where to work:
-  1. `lb-t2`, the last leaf of the surjectivity side. The method (the lower-bound engine) worked for `t = 0` and
-     `t = 1`. For `t = 2` the measurements are done and Lean is not started.
-  2. The core of the order side: three leaves with two unsolved types. "The change of the value of the last leaf
-     does not switch a trigger" (`qr-no-switch`, and the second field of `c2-kids`), and "monotonicity at the
-     last leaf" (`sibling-v-le`). Six routes were tried and each came back to the same core. Read the failed
-     routes in those READMEs before starting.
-  3. The other order residuals are measured, and have not been examined in their present form. Several are
-     bundles whose fields have to be listed first.
+- Where to work, and in which order: see `## Plan` above.
 - Working rules. Each comes from an error that was actually made.
   - Measure a statement on the sets before proving it in Lean. Count the size of an exhaustive check before
     running it.
@@ -159,12 +239,17 @@ The whole tree (every other README lists only its direct children):
 - A README has, in this order: the navigation line; the directory name; the claim in one line; `Status:`;
   `## Lemma` (the statement, then the Lean names and files); `## Tree` (the direct children with their marks);
   `## Points` (what to know when working at this level: method, measured facts, false forms that were found,
-  failed routes, material). This root README also has the goal, the whole tree, the notation and these rules.
+  failed routes, material). This root README also has the goal, the plan, the whole tree, the notation and these rules.
 - When a lemma is split: create one child directory per sub-lemma with both READMEs, list the children in the
   parent's `## Tree`, and add them to the whole tree in this file.
 - When a status changes: update `Status:` in the lemma's README, the mark in the parent's `## Tree`, and the mark
   in the whole tree in this file, in both languages. Then run `python3 agents/check_tree.py`, which checks that
   these places agree.
+- When you work on an open lemma: keep its row in the table of `## Plan` true, in both languages. The row
+  has the mark of how far the lemma was tried (🧭, ❔, ⛔) and what is known. A lemma that was tried without
+  success gets ⛔, and the failed routes go into the `## Points` of its README. When an open leaf is split,
+  closed or added, add or remove its rows. The order of the plan may be changed, as `## Plan` says.
+  `check_tree.py` checks that the table lists exactly the open leaves of the tree.
 - Working files of a lemma (probes, logs, notes) go into the directory of that lemma. Lean sources stay in
   `Ytosk/lean/Ytosk/`. Material made before this directory existed stays in `tmp/claude/` and `tools/`, and the
   READMEs refer to it by its path from the repository root.

@@ -11,7 +11,10 @@ Checked:
   4. the "Tree" section of a README lists exactly its child directories, links to the README of the same
      language, and shows the mark of each child;
   5. the whole tree in agents/README.md lists exactly all directories with their marks;
-  6. a lemma marked as proved has no child with another mark.
+  6. a lemma marked as proved has no child with another mark;
+  7. the table of the "Plan" section of agents/README.md lists exactly the open leaves (the directories marked
+     open that have no child directory), each once, with a mark of how far it was tried, and both languages
+     show the same mark.
 """
 import os
 import re
@@ -24,6 +27,9 @@ FILES = {"en": "README.md", "ja": "README-ja.md"}
 STATUS = re.compile(r"^(?:Status|状態): ([%s])" % MARKS, re.M)
 TREE_HEAD = re.compile(r"^## (?:Tree|ツリー)\s*$", re.M)
 ENTRY = re.compile(r"^\s*- ([%s]) \[([^\]]+)\]\(([^)]+)\)" % MARKS, re.M)
+TRIED = "🧭❔⛔"
+PLAN_HEAD = re.compile(r"^## (?:Plan|計画)\s*$", re.M)
+PLAN_ROW = re.compile(r"^\|[^|\n]*\| \[([^\]]+)\]\(([^)]+)\) \| ([%s]) \|" % TRIED, re.M)
 
 problems = []
 
@@ -119,9 +125,44 @@ for d in dirs:
         if len(seen) != len(set(seen)):
             bad("%s/%s: the tree lists a directory twice" % (d, FILES[lang]))
 
+open_leaves = sorted(d for d in dirs if d != "." and mark.get(d) == "🚨"
+                     and not any(os.path.dirname(k) == d for k in dirs))
+tried = {}
+for lang in FILES:
+    t = texts.get((".", lang))
+    if t is None:
+        continue
+    m = PLAN_HEAD.search(t)
+    if not m:
+        bad("./%s: no plan section" % FILES[lang])
+        continue
+    rest = t[m.end():]
+    nxt = re.search(r"^## ", rest, re.M)
+    seen = []
+    for name, link, tm in PLAN_ROW.findall(rest[:nxt.start()] if nxt else rest):
+        target = os.path.dirname(link)
+        seen.append(target)
+        if os.path.basename(link) != FILES[lang]:
+            bad("./%s: the plan's link to %s is not to %s" % (FILES[lang], name, FILES[lang]))
+        if name != os.path.basename(target):
+            bad("./%s: the plan's link text %s is not the directory name" % (FILES[lang], name))
+        if target not in open_leaves:
+            bad("./%s: the plan lists %s, which is not an open leaf" % (FILES[lang], target))
+        if lang == "en":
+            tried[target] = tm
+        elif tried.get(target) != tm:
+            bad("%s: the plan marks of README.md and README-ja.md differ" % target)
+    for w in open_leaves:
+        if w not in seen:
+            bad("./%s: the plan does not list the open leaf %s" % (FILES[lang], w))
+    if len(seen) != len(set(seen)):
+        bad("./%s: the plan lists a lemma twice" % FILES[lang])
+
 if problems:
     print("\n".join(problems))
     print("%d problem(s)" % len(problems))
     sys.exit(1)
 counts = {m: sum(1 for d in dirs if d != "." and mark.get(d) == m) for m in MARKS}
 print("ok: %d lemma directories (%s)" % (len(dirs) - 1, ", ".join("%s %d" % (m, counts[m]) for m in MARKS)))
+print("ok: %d open leaves in the plan (%s)" % (
+    len(open_leaves), ", ".join("%s %d" % (m, sum(1 for v in tried.values() if v == m)) for m in TRIED)))
