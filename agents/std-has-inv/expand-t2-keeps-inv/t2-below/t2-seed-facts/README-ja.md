@@ -51,7 +51,7 @@ Lean: `SVFs`, `core_of_fs`, `svCore_of_fs`, `T2BelowSeedAtH`, `t2Below_of_seedH_
   - `RwAbove M ρ r` は 103,638 歩のうち 50,014 歩で成り立つ
 - 偽の形: 「`X = P + t`、`X′ = P + t′` で、段 `u ≤ V` での `t′` の成分はどれも、`X′` 以下か、段 `u` での `P` か `V` の成分以下」（`../probe_tail.py` の欄 `dom`。79 集合、`../tail_small_cap6000.log`）。qn の場合の 63,020 件中 102 件、C1 の場合の 9,964 件中 118 件で破れる。qr・sv・C2 ではすべての件で成り立つ。破れる所では、`X′` と `X` の間の項 `c` の成分による押さえが要る。見つかった最小の反例: `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(7,1,0)(5,1,0)(6,2,0)(3,2,1)`、`n = 2`、段 `u = 0`。
 - C の場合以外の `r` の数える子の減少は証明済み（`seed_dec_notC`。`../README-ja.md`）。C1 の場合は `data_C` と `CRel.decP`（`M.take x` での `r` の最後の数える子の添字が `v_N(q)` より大きい）から出るはずである。`CRel.decP` は未証明の補題 `HSibColV3` と `SeedVFResV3R21` から来る。行っていない。C2 の場合には、そのような補題がまだない。
-- 核心（`X′ < X`、`REr`、`RelR`）への既知の道は閉じた形によるもの。ここでは試していない。Lean のソースを読んで分かった、今あるもの:
+- 核心（`X′ < X`、`REr`、`RelR`）への既知の道は閉じた形によるもの。ここでは sv の場合について、等式 `SVFs` まで進めた。`SVFs` そのものは試していない。ほかの場合も試していない。Lean のソースを読んで分かった、今あるもの:
   - `seed_r_value_qrV3`・`seed_r_value_qnV3`・`seed_r_value_svV3`・`seed_r_value_CV3`（`V3SeedPF.lean`）が、束 `QRRel`・`QNRel`・`SVRel`・`CRel` から `o_N(r)` の閉じた形（シフト `sh V V′` の反復）を与える
   - `SVRel` は歩の文脈で証明済み（`sv_rw_ofV3`・`t2SVStrict_holds`）。`QRRel.w1` は `QRNoSwitchD`（補題 `qr-no-switch`）から、`QNRel.σB` と `CRel.decP` は `HSibColV3`（補題 `sibling-v-le`）から来る。だから、この道がほかの未証明の補題によらないのは sv の場合だけである。これらの束を作る鎖 `seedPFResV3R18_of` … `seedPFResV3_of` は `t2-below` を使わない。`SeedVFResV3R*` の鎖は使う（`seedVFResV3R8_of`）ので、ここでは使えない
   - 古い文脈では、種での `◁` を、証明されなかった閉じた形の残りから導いていた: `T2SeedQRRes.vs`・`T2SeedQRRes.dom`（`seqZ_lhd`）、`k ≥ 1` の `T2SeedQNRes.base`、`T2SeedSVRes.lhd`、`T2SeedCRes.lhd`（`seedL_qr`・`seedL_qn`・`seedL_sv`・`seedL_C`）。標準形は `T2SeedQROT`・`T2SeedQNOT`・`T2SeedSVOT`・`T2SeedCOT` から
