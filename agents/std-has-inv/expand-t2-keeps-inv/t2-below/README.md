@@ -15,13 +15,13 @@ At a step of type `t = 2`, for `n ≥ 2` (with `Good3` of `M[m]` for `1 ≤ m < 
 3. if `q = P_0(x) ≠ r`: `o_N(q)` is in standard form, and the values of the counted children of `q` in `N` do not increase from left to right,
 4. `AbsWNxU M N x ρ σ` and `NotBumpKidXU M N x ρ σ` (as in `t0-absorb`).
 
-Proved from the two children below: `t2Below_of_seedH_absW` has exactly the type of the hypothesis `hBXU2` of `translation_order_res30`, and takes `T2AtV3 T2BelowSeedAtH` and `T2AtV3 T2BelowAbsAtW` (`draft_fit.lean` checks that it fits that hypothesis).
+Proved from the two children below: `t2Below_of_seedI_absW` has exactly the type of the hypothesis `hBXU2` of `translation_order_res30`, and takes `T2AtV3 T2BelowSeedAtI` and `T2AtV3 T2BelowAbsAtW` (`draft_fit.lean` checks that it fits that hypothesis).
 
-Lean: `T2BelowAtV3U2`, `T2BelowResXU2` (`V3T2BelowNarrow.lean`), `T2Seed` (`V3ExpT2BA.lean`), `good_below_of` (`V3ExpT2BX.lean`); `q_group` (`V3ABlwQ.lean`), `t2Below_of_seed_abs` (`V3ABlwSplit.lean`), `seed_dec_notC` (`V3ABlwDec.lean`), `rclaimU_vacuous` (`V3ABlwRw.lean`), `seedFactsD_of_rel` (`V3ABlwRel.lean`), `absAt_of_not_lt` (`V3ABlwAbs.lean`), `seedRel_sv` (`V3ABlwSV.lean`), `hiAt_of_rer`, `svClosed_of_core` (`V3ABlwCore.lean`), `core_of_fs`, `t2Below_of_seedH_absW` (`V3ABlwFs.lean`), `seedRelN_of_fs` (`V3ABlwFsN.lean`)
+Lean: `T2BelowAtV3U2`, `T2BelowResXU2` (`V3T2BelowNarrow.lean`), `T2Seed` (`V3ExpT2BA.lean`), `good_below_of` (`V3ExpT2BX.lean`); `q_group` (`V3ABlwQ.lean`), `t2Below_of_seed_abs` (`V3ABlwSplit.lean`), `seed_dec_notC` (`V3ABlwDec.lean`), `rclaimU_vacuous` (`V3ABlwRw.lean`), `seedFactsD_of_rel` (`V3ABlwRel.lean`), `absAt_of_not_lt` (`V3ABlwAbs.lean`), `seedRel_sv` (`V3ABlwSV.lean`), `hiAt_of_rer`, `svClosed_of_core` (`V3ABlwCore.lean`), `core_of_fs` (`V3ABlwFs.lean`), `seedRelN_of_fs` (`V3ABlwFsN.lean`), `svFs_of_2`, `t2Below_of_seedI_absW` (`V3ABlwFs2.lean`)
 
 ## Tree
 
-- 🚨 [t2-seed-facts](t2-seed-facts/README.md) — at the seed `r` of every `M[n]`: the relation `SeedRelN` between the arguments of `o_M(r)` and `o_N(r)` (in the case sv one equation about the closed form, `SVFs`); in the case C also the decrease of the counted children of `r` (`T2BelowSeedAtH`)
+- 🚨 [t2-seed-facts](t2-seed-facts/README.md) — at the seed `r` of every `M[n]`: the relation `SeedRelN` between the arguments of `o_M(r)` and `o_N(r)` (in the case sv the base and the shift of a fundamental sequence, `SVFs2`); in the case C also the decrease of the counted children of `r` (`T2BelowSeedAtI`)
 - 🚨 [t2-absorb](t2-absorb/README.md) — the absorption input of `t = 2` with `bnd = x`, at the columns whose bump term goes down (`T2BelowAbsAtW`)
 
 ## Points
