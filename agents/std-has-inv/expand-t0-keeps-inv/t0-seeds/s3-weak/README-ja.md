@@ -17,7 +17,7 @@
 
 この 2 つの場合の外では S3 は証明済み（`t0SeedS3_of_R`）。
 
-Lean: `T0SeedS3R`, `t0SeedS3_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`)。細かい残り `T0S3Sum` (`V3AT0S23.lean`), `T0SeedAbsPW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`
+Lean: `T0SeedS3R`, `t0SeedS3_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`)。`T0SeedS3R2`, `t0SeedS3R_of_R2`, `hSeeds_of_R2` (`V3AT0SeedR2.lean`)。細かい残り `T0S3Sum` (`V3AT0S23.lean`), `T0SeedAbsPW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`
 
 ## ツリー
 
@@ -27,6 +27,7 @@ Lean: `T0SeedS3R`, `t0SeedS3_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`)。細�
 
 - 主張は `T0SeedsN` の欄 S3 を 2 つの場合に制限したもの。S3 そのものは 86 集合すべてで失敗 0 と測定されている（348,832 件、`tmp/codex/inv3v3_inputs_audit_20261101.py`）。
 - 2 つの場合が起きる回数（`../resid.py`、100 MB 未満の 79 集合、S3 の配置 90,801 件）: `r` での落としが弱いのは 914 配置で、いつも `r = x − 1`、`o_τ(r) = ψ_{w′}(0)`。`p` で落とす側の吸収が破れるのは 1 配置（親の README の 38 列の行列）で、そこでは `n = 2, 3` でその加数が `W_N(p)` より小さく、`AbsAt M N p` の窓は空。
+- 分かっている事実を前件にした同じ主張（`T0SeedS3R2`。これで足りることは `t0SeedS3R_of_R2` で、落とす補題の結論と入力 `ab` から証明済み）: 1 つ目の場合、`o_τ(r)` は弱い葉 `ψ_{w′}(0)` で、`WkVA w′ (v_M(r))`・`WCS2 (v_M(g)) w′`・`CntX M ρ r` を満たす（`po_lhd_or_weak2`）。2 つ目の場合、`WkVA (v_τ(p)) (v_M(p))`・`WCSP2 M ρ p (v_τ(p))` が成り立ち、`p` は `M` で数える子を持たない。
 - Lean で証明した細かい道（`hSeeds_of_weak`）: S3 は 2 つのより狭い主張から出る。
   - `T0S3Sum`: `r` での落としが弱くても `omid + o_τ(r) ◁ o_M(r)`。測定: 914 配置すべてで成り立つ。`M` と `T` だけの主張。
   - `T0SeedAbsPW`: `p` で落とす側の吸収が破れる所でも `AbsAt M N p`。測定: 1 配置、`n = 2, 3` で成り立つ。

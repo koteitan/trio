@@ -16,7 +16,7 @@ At a step of type `t = 0`, for every `n ≥ 2`, every valuation `σ` of `N = M[n
 
 The hypothesis `hSeeds` of `translation_order_res30`, in exactly its form, is proved by `hSeeds_of_R` from `HDropInputsV3` and the two open children: S1 is proved, and S2, S3 remain only in their exceptional cases.
 
-Lean: `T0SeedsN` (`V3T0Bad.lean`), `RClaimU` (`V3RelRU.lean`), `T0SeedS2`, `T0SeedS3`, `hSeeds_of_S2_S3` (`V3AT0Seeds.lean`), `hSeeds_of_sums` (`V3AT0S23.lean`), `hSeeds_of_sumsW` (`V3AT0S2W.lean`), `hSeeds_of_R`, `hSeeds_of_weak` (`V3AT0SeedMono.lean`)
+Lean: `T0SeedsN` (`V3T0Bad.lean`), `RClaimU` (`V3RelRU.lean`), `T0SeedS2`, `T0SeedS3`, `hSeeds_of_S2_S3` (`V3AT0Seeds.lean`), `hSeeds_of_sums` (`V3AT0S23.lean`), `hSeeds_of_sumsW` (`V3AT0S2W.lean`), `hSeeds_of_R`, `hSeeds_of_weak` (`V3AT0SeedMono.lean`), `hSeeds_of_R2` (`V3AT0SeedR2.lean`)
 
 ## Tree
 
@@ -24,7 +24,7 @@ Lean: `T0SeedsN` (`V3T0Bad.lean`), `RClaimU` (`V3RelRU.lean`), `T0SeedS2`, `T0Se
 - 🚨 [s2-weak](s2-weak/README.md) — S2 when a child of `r` changes weakly in `M.take x`, or the drop-side absorption fails at `g` (`T0SeedS2R`)
 - 🚨 [s3-weak](s3-weak/README.md) — S3 when the drop at `r` is weak, or the drop-side absorption fails at `p` (`T0SeedS3R`)
 
-Depends on (not a child): [drop-keeps-inv](../../drop-keeps-inv/README.md) (the field `ws` of `HDropInputsV3`, used for S2)
+Depends on (not a child): [drop-keeps-inv](../../drop-keeps-inv/README.md) (the fields `ws` and `ab` of `HDropInputsV3`)
 
 ## Points
 

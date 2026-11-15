@@ -17,7 +17,7 @@ Then `v_N(g) ◁ v_M(g)`.
 
 Outside these two cases S2 is proved (`t0SeedS2_of_R`, from the drop input `ws`).
 
-Lean: `T0SeedS2R`, `t0SeedS2_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`); finer residuals `T0S2SumW` (`V3AT0S2W.lean`), `T0SeedAbsGW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`
+Lean: `T0SeedS2R`, `t0SeedS2_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`); `T0SeedS2R2`, `t0SeedS2R_of_R2`, `hSeeds_of_R2` (`V3AT0SeedR2.lean`); finer residuals `T0S2SumW` (`V3AT0S2W.lean`), `T0SeedAbsGW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`
 
 ## Tree
 
@@ -27,6 +27,7 @@ No children. This lemma is a leaf.
 
 - The statement is the field S2 of `T0SeedsN` restricted to two cases. S2 itself was measured with 0 failures on all 86 sets (530,410 instances, `tmp/codex/inv3v3_inputs_audit_20261101.py`).
 - How often the cases occur (`../resid.py`, the 79 sets below 100 MB, 139,963 S2 configurations): a weakly changed child in 9,388 configurations, always the single child `x − 1`; a failing drop-side absorption at `g` in none (the drop-side window is nonempty in 202 configurations, always with `q ◁ W_M(g)`).
+- The same statement with the known facts as premises (`T0SeedS2R2`, proved sufficient by `t0SeedS2R_of_R2` from the drop conclusion and the drop input `ab`): in the first case the weak child `k` has `WkVA (v_τ(k)) (v_M(k))`, `WCSP2 M ρ k (v_τ(k))` and `CntX M ρ k`; in the second case `WkVA (v_τ(g)) (v_M(g))`, `WCSP2 M ρ g (v_τ(g))`, and `g` has no counted child in `M`.
 - A finer route, proved in Lean (`hSeeds_of_weak`): S2 follows from two narrower statements.
   - `T0S2SumW`: with a weakly changed child of `r`, still `ω^{G0} + ω^{G0′} ◁ ω^{G0+1}`. Measured: holds in all 9,388 configurations. It speaks of `M` and `T` only.
   - `T0SeedAbsGW`: where the drop-side absorption fails at `g`, still `AbsAt M N g`. No instance in the measured sets.

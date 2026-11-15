@@ -17,7 +17,7 @@ Then `v_N(p) ◁ v_M(p)`.
 
 Outside these two cases S3 is proved (`t0SeedS3_of_R`).
 
-Lean: `T0SeedS3R`, `t0SeedS3_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`); finer residuals `T0S3Sum` (`V3AT0S23.lean`), `T0SeedAbsPW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`
+Lean: `T0SeedS3R`, `t0SeedS3_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`); `T0SeedS3R2`, `t0SeedS3R_of_R2`, `hSeeds_of_R2` (`V3AT0SeedR2.lean`); finer residuals `T0S3Sum` (`V3AT0S23.lean`), `T0SeedAbsPW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`
 
 ## Tree
 
@@ -27,6 +27,7 @@ No children. This lemma is a leaf.
 
 - The statement is the field S3 of `T0SeedsN` restricted to two cases. S3 itself was measured with 0 failures on all 86 sets (348,832 instances, `tmp/codex/inv3v3_inputs_audit_20261101.py`).
 - How often the cases occur (`../resid.py`, the 79 sets below 100 MB, 90,801 S3 configurations): a weak drop at `r` in 914 configurations, always with `r = x − 1` and `o_τ(r) = ψ_{w′}(0)`; a failing drop-side absorption at `p` in 1 configuration (the 38-column matrix in the parent README), where the summand is below `W_N(p)` for `n = 2, 3`, so the window of `AbsAt M N p` is empty.
+- The same statement with the known facts as premises (`T0SeedS3R2`, proved sufficient by `t0SeedS3R_of_R2` from the drop conclusion and the drop input `ab`): in the first case `o_τ(r)` is a weak leaf `ψ_{w′}(0)` with `WkVA w′ (v_M(r))`, `WCS2 (v_M(g)) w′` and `CntX M ρ r` (`po_lhd_or_weak2`); in the second case `WkVA (v_τ(p)) (v_M(p))`, `WCSP2 M ρ p (v_τ(p))`, and `p` has no counted child in `M`.
 - A finer route, proved in Lean (`hSeeds_of_weak`): S3 follows from two narrower statements.
   - `T0S3Sum`: with a weak drop at `r`, still `omid + o_τ(r) ◁ o_M(r)`. Measured: holds in all 914 configurations. It speaks of `M` and `T` only.
   - `T0SeedAbsPW`: where the drop-side absorption fails at `p`, still `AbsAt M N p`. Measured: 1 configuration, holds for `n = 2, 3`.

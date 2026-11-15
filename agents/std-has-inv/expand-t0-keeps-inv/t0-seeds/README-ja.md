@@ -16,7 +16,7 @@
 
 `translation_order_res30` の仮定 `hSeeds` は、その型のまま、`hSeeds_of_R` で `HDropInputsV3` と未証明の 2 つの子から証明してある。S1 は証明済みで、S2・S3 は例外の場合だけが残る。
 
-Lean: `T0SeedsN` (`V3T0Bad.lean`), `RClaimU` (`V3RelRU.lean`), `T0SeedS2`, `T0SeedS3`, `hSeeds_of_S2_S3` (`V3AT0Seeds.lean`), `hSeeds_of_sums` (`V3AT0S23.lean`), `hSeeds_of_sumsW` (`V3AT0S2W.lean`), `hSeeds_of_R`, `hSeeds_of_weak` (`V3AT0SeedMono.lean`)
+Lean: `T0SeedsN` (`V3T0Bad.lean`), `RClaimU` (`V3RelRU.lean`), `T0SeedS2`, `T0SeedS3`, `hSeeds_of_S2_S3` (`V3AT0Seeds.lean`), `hSeeds_of_sums` (`V3AT0S23.lean`), `hSeeds_of_sumsW` (`V3AT0S2W.lean`), `hSeeds_of_R`, `hSeeds_of_weak` (`V3AT0SeedMono.lean`), `hSeeds_of_R2` (`V3AT0SeedR2.lean`)
 
 ## ツリー
 
@@ -24,7 +24,7 @@ Lean: `T0SeedsN` (`V3T0Bad.lean`), `RClaimU` (`V3RelRU.lean`), `T0SeedS2`, `T0Se
 - 🚨 [s2-weak](s2-weak/README-ja.md) — `r` の子が `M.take x` で弱く変わるとき、または `g` で落とす側の吸収が破れるときの S2（`T0SeedS2R`）
 - 🚨 [s3-weak](s3-weak/README-ja.md) — `r` での落としが弱いとき、または `p` で落とす側の吸収が破れるときの S3（`T0SeedS3R`）
 
-依存（子ではない）: [drop-keeps-inv](../../drop-keeps-inv/README-ja.md)（`HDropInputsV3` の欄 `ws`。S2 で使う）
+依存（子ではない）: [drop-keeps-inv](../../drop-keeps-inv/README-ja.md)（`HDropInputsV3` の欄 `ws`・`ab`）
 
 ## ポイント
 

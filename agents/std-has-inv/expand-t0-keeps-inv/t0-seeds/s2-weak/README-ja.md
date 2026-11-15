@@ -17,7 +17,7 @@
 
 この 2 つの場合の外では S2 は証明済み（`t0SeedS2_of_R`、落とす補題の入力 `ws` から）。
 
-Lean: `T0SeedS2R`, `t0SeedS2_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`)。細かい残り `T0S2SumW` (`V3AT0S2W.lean`), `T0SeedAbsGW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`
+Lean: `T0SeedS2R`, `t0SeedS2_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`)。`T0SeedS2R2`, `t0SeedS2R_of_R2`, `hSeeds_of_R2` (`V3AT0SeedR2.lean`)。細かい残り `T0S2SumW` (`V3AT0S2W.lean`), `T0SeedAbsGW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`
 
 ## ツリー
 
@@ -27,6 +27,7 @@ Lean: `T0SeedS2R`, `t0SeedS2_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`)。細�
 
 - 主張は `T0SeedsN` の欄 S2 を 2 つの場合に制限したもの。S2 そのものは 86 集合すべてで失敗 0 と測定されている（530,410 件、`tmp/codex/inv3v3_inputs_audit_20261101.py`）。
 - 2 つの場合が起きる回数（`../resid.py`、100 MB 未満の 79 集合、S2 の配置 139,963 件）: 弱く変わる子があるのは 9,388 配置で、いつも子 `x − 1` の 1 つだけ。`g` で落とす側の吸収が破れるのは 0 件（落とす側の窓が空でないのは 202 配置で、いつも `q ◁ W_M(g)`）。
+- 分かっている事実を前件にした同じ主張（`T0SeedS2R2`。これで足りることは `t0SeedS2R_of_R2` で、落とす補題の結論と入力 `ab` から証明済み）: 1 つ目の場合、弱い子 `k` は `WkVA (v_τ(k)) (v_M(k))`・`WCSP2 M ρ k (v_τ(k))`・`CntX M ρ k` を満たす。2 つ目の場合、`WkVA (v_τ(g)) (v_M(g))`・`WCSP2 M ρ g (v_τ(g))` が成り立ち、`g` は `M` で数える子を持たない。
 - Lean で証明した細かい道（`hSeeds_of_weak`）: S2 は 2 つのより狭い主張から出る。
   - `T0S2SumW`: `r` の子が弱く変わっても `ω^{G0} + ω^{G0′} ◁ ω^{G0+1}`。測定: 9,388 配置すべてで成り立つ。`M` と `T` だけの主張。
   - `T0SeedAbsGW`: `g` で落とす側の吸収が破れる所でも `AbsAt M N g`。測定した集合には事例がない。
