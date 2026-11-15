@@ -116,7 +116,14 @@ def measure(m):
         cnt['%s closure(rb) = walk=%s' % (tag, E2 == set(c[0] for c in chain[:j]))] += 1
         junk = D - E2
         cnt['%s junk calls (in D, not in closure(rb)): %s' % (tag, 'none' if not junk else 'some')] += 1
-        # hSo, hSv on the chain down to rb
+        # the scope form: X = col(rb) + 1, D = E = the changed calls with a column <= col(rb), single base rb
+        DX_ = {u2 for u2 in D if u2[1] <= rbu[1]}
+        note('%s scope form: changed calls up to col(rb) = closure(rb)' % tag, DX_ == {u2 for u2 in E2 if u2[1] <= rbu[1]},
+             (n, rbu, sorted(DX_ - E2)))
+        # is the subclass "sb above q" the one where q is an upgrade target topped by x?
+        if cls == 'bump' and sbu[1] != q:
+            note('bump sb above q: q is an upgrade target and x is its last child',
+                 (q in CA.e.upgs) and CA.ch(q)[-1] == x and not CA.counted(CA.e.par(0, q), q), (n, sbu))
         for (k, i), _, _, _ in chain[:j]:
             if k == 'o': note('%s hSo' % tag, single(so(i)), (n, i))
             else: note('%s hSv' % tag, isOT(sv(i)), (n, i))
@@ -160,7 +167,7 @@ if __name__ == '__main__':
                     if k not in exs or v[0] < exs[k][0]: exs[k] = v
             print('# done', f.split('/')[-1], len(data), flush=True)
             for k, v in sorted(st.items()):
-                if '=False' in k or ' rb = ' in k or ' sb = ' in k or 'instances' in k or 'below rb fails' in k:
+                if '=False' in k or 'scope form' in k or ' rb = ' in k or ' sb = ' in k or 'instances' in k or 'below rb fails' in k:
                     print('   ', v, k, flush=True)
     for k, v in sorted(tot.items()): print(v, k)
     for k, v in sorted(exs.items()): print('EX', k, v)
