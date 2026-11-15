@@ -20,9 +20,12 @@ For every standard `N` (`≠ SRO`, `≠ []`) and every `σ`, `rk` with `Cons N �
 `hFrameV3_iff_parts` (`V3AFrSplit.lean`): `HFrameV3 ↔ HFrameQN ∧ HFrameLeaf ∧ HFrameUnused`, the three children.
 `hFrameV3_of_res` (`V3AFrMain.lean`): `HFrameV3` from `HFrameQN`, the shape form `HFrameLeafPfx` of the leaf
 condition, and `HFrameUnusedS` (the unread fields, `TP1WLeafG` reduced to its successor part).
+`hFrameV3_of_resH` (`V3AFrTerm.lean`): the same with `HFrameQNH` in place of `HFrameQN` (the instances of `AbsDSX`,
+`AbsUS` that are facts about terms removed).
 
 Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG.lean`),
-`hFrameV3_of_parts`, `hFrameV3_iff_parts` (`V3AFrSplit.lean`), `hFrameV3_of_res` (`V3AFrMain.lean`)
+`hFrameV3_of_parts`, `hFrameV3_iff_parts` (`V3AFrSplit.lean`), `hFrameV3_of_res` (`V3AFrMain.lean`),
+`hFrameV3_of_resH` (`V3AFrTerm.lean`)
 
 ## Tree
 

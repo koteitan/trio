@@ -20,9 +20,12 @@
 `hFrameV3_iff_parts`（`V3AFrSplit.lean`）: `HFrameV3 ↔ HFrameQN ∧ HFrameLeaf ∧ HFrameUnused`。右辺が 3 つの子である。
 `hFrameV3_of_res`（`V3AFrMain.lean`）: `HFrameQN`、葉の条件の形の主張 `HFrameLeafPfx`、`HFrameUnusedS`（読まれない欄。
 `TP1WLeafG` は後続の部分だけに減らしてある）から `HFrameV3`。
+`hFrameV3_of_resH`（`V3AFrTerm.lean`）: `HFrameQN` を `HFrameQNH` に替えた同じ定理（`AbsDSX`・`AbsUS` の実例のうち、
+項だけの事実であるものを除いた形）。
 
 Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG.lean`),
-`hFrameV3_of_parts`, `hFrameV3_iff_parts` (`V3AFrSplit.lean`), `hFrameV3_of_res` (`V3AFrMain.lean`)
+`hFrameV3_of_parts`, `hFrameV3_iff_parts` (`V3AFrSplit.lean`), `hFrameV3_of_res` (`V3AFrMain.lean`),
+`hFrameV3_of_resH` (`V3AFrTerm.lean`)
 
 ## ツリー
 

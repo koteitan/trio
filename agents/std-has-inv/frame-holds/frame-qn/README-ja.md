@@ -25,7 +25,11 @@
   または、`D` の `v` の呼び出し `i < x` で悪い形のものがあり、`c` が `m = P_0(i)` かその行 0 の祖先で、
   `a = bumpW(i) = o(r)`、`¬ v(P_1 i) < s`。
 
-Lean: `HFrameQN` (`V3AFrSplit.lean`), `AbsDSX`, `TPLoSX`, `BadShape1` (`WfQnE2.lean`), `AbsUS` (`V3SeedFields.lean`)
+`hFrameQN_of_H`（`V3AFrTerm.lean`）は、これを `HFrameQNH` から証明する: `AbsDSX` と `AbsUS` を、吸収する項が `W = Ω_a` で
+あるか、`W = ψ_a(b)` で項が `Ω_a` 以上である実例でだけ求める形である。
+
+Lean: `HFrameQN` (`V3AFrSplit.lean`), `AbsDSX`, `TPLoSX`, `BadShape1` (`WfQnE2.lean`), `AbsUS` (`V3SeedFields.lean`),
+`HFrameQNH`, `AbsDSXH`, `AbsUSH`, `lt_fsD_of_lt_om`, `hFrameQN_of_H` (`V3AFrTerm.lean`)
 
 ## ツリー
 
@@ -93,3 +97,8 @@ Lean: `HFrameQN` (`V3AFrSplit.lean`), `AbsDSX`, `TPLoSX`, `BadShape1` (`WfQnE2.l
   `M.take x` の `Inv3V3` を使う。歩はそれを持っている（`StepCtx3`）。
 - `seedGeE_of_ctx`・`qn_carrierV3_of_inputs`（`V3AFrStep.lean`）、`qn_carrierV3_of_inputsL`（`V3AFrTP1L.lean`）:
   始点の下界と、3 欄を（`TP1LeafS` とともに。`frame-leaf` を見よ）歩の入力として取る形の使用側。
+- **項だけの事実である部分は証明済み**（`lt_fsD_of_lt_om`・`absUS_of_H`・`absDSX_of_H`）: `W = ψ_a(b)`、`b ≠ 0` で、項が
+  `Ω_a` より小さければ、すべての `η` で `fsD(W, η)` より小さい。`../cap40000_live.json` では、これで `adsx` の実例 851,756 の
+  うち 593,027、`aus` の 139,923 のうち 131,304 が済む。`AbsDSXH` に残るのは 258,729（`W = Ω_a` が 215,735、項の添字が
+  `a` のものが 27,642、悪い形の選言肢が 15,352）。`AbsUSH` に残るのは 8,619（`W = Ω_a` が 5,878、添字が同じものが
+  2,741）。

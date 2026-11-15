@@ -25,7 +25,11 @@ calls that depend on `x` (`DepX N x`).
   `¬ Ω_{fsD(a, seed)} < Ω_{s+1}`), or there is a `v` call `i < x` of `D` with the bad shape, `c` equal to
   `m = P_0(i)` or a row-0 ancestor of it, `a = bumpW(i) = o(r)` and `¬ v(P_1 i) < s`.
 
-Lean: `HFrameQN` (`V3AFrSplit.lean`), `AbsDSX`, `TPLoSX`, `BadShape1` (`WfQnE2.lean`), `AbsUS` (`V3SeedFields.lean`)
+`hFrameQN_of_H` (`V3AFrTerm.lean`) proves it from `HFrameQNH`: `AbsDSX` and `AbsUS` only at the instances where
+the absorbing term is `W = Ω_a`, or `W = ψ_a(b)` and the summand is at least `Ω_a`.
+
+Lean: `HFrameQN` (`V3AFrSplit.lean`), `AbsDSX`, `TPLoSX`, `BadShape1` (`WfQnE2.lean`), `AbsUS` (`V3SeedFields.lean`),
+`HFrameQNH`, `AbsDSXH`, `AbsUSH`, `lt_fsD_of_lt_om`, `hFrameQN_of_H` (`V3AFrTerm.lean`)
 
 ## Tree
 
@@ -101,3 +105,8 @@ No children. This lemma is a leaf.
 - `seedGeE_of_ctx`, `qn_carrierV3_of_inputs` (`V3AFrStep.lean`), `qn_carrierV3_of_inputsL` (`V3AFrTP1L.lean`): the
   seed bound, and the consumer in the form that takes the three fields as inputs of the step (together with
   `TP1LeafS`, see `frame-leaf`).
+- **The part that is a fact about terms is proved** (`lt_fsD_of_lt_om`, `absUS_of_H`, `absDSX_of_H`): if
+  `W = ψ_a(b)` with `b ≠ 0` and the summand is below `Ω_a`, then it is below `fsD(W, η)` for every `η`. In
+  `../cap40000_live.json` this settles 593,027 of the 851,756 instances of `adsx` and 131,304 of the 139,923 of
+  `aus`. Left for `AbsDSXH`: 258,729 instances (`W = Ω_a` 215,735; the summand has the subscript `a` 27,642; the
+  bad-shape disjunct 15,352). Left for `AbsUSH`: 8,619 (`W = Ω_a` 5,878; same subscript 2,741).
