@@ -186,7 +186,7 @@ if __name__ == '__main__':
                 for k, v in e.items():
                     if k not in exs or v[0] < exs[k][0]: exs[k] = v
             tot.update(c1)
-            print('SET', f.split('/')[-1], len(data), round(time.time() - t0), json.dumps({k: v for k, v in sorted(c1.items()) if k.endswith('.cases') or 'FAIL' in k or k == 'n' or k.startswith('exc')}), flush=True)
+            print('SET', f.split('/')[-1], len(data), round(time.time() - t0), json.dumps(dict(sorted(c1.items()))), flush=True)
     print('TOTAL')
     for k, v in sorted(tot.items()): print('%10d %s' % (v, k))
     for k, v in sorted(exs.items()): print('EX', k, v)

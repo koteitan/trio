@@ -9,9 +9,12 @@
 - `hard` (`HardArg`) is needed only in its inductive form `HardArgI`: with `v′(i) = v(i)` and the drop conclusion
   `PO`, `PV2` at the child `cs`.
 - `hDropInputsV3_of_I : HDropInputsI → HDropInputsV3`, where `HDropInputsI` has the four inputs `HardArgI`, `ws`, `ab`, `ua`.
+- `ua` is needed only for the canonical last term `W = bumpW M ρ k` (`UpgAbsC`, `ua_of_upgAbsC`).
+- `hDropInputsV3_of_parts : HHardI → HBumpWeakSrc → HBumpAbs → HUpgAbsC → HDropInputsV3`: the four residuals, one per input.
 -/
 import Ytosk.V3DropV3
 import Ytosk.V3OmegaComps
+import Ytosk.V3T2UpgAbs
 
 namespace Ytosk.ADr
 open T Ytosk Ytosk.V3Main Ytosk.WfExQ1
@@ -613,9 +616,75 @@ theorem dropInputsV3_of_I {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
 theorem hDropInputsV3_of_I (h : HDropInputsI) : HDropInputsV3 :=
   fun M ρ rk hM hS hl I => dropInputsV3_of_I (sInv_std hM hS) I hl (h M ρ rk hM hS hl I)
 
+/-! ## The four inputs as separate residuals -/
+
+/-- **The absorption at the upgrade of `x − 1`, with the canonical last term only**: `W = bumpW M ρ k` is the only `W`
+with `v(k) = v(P_1 i) + W` (`add_right_injective`), so the quantifier over the decompositions of `ua` is not needed. -/
+def UpgAbsC (M : Mat) (ρ : Valn) : Prop :=
+  ∀ i k, i + 1 = M.length - 1 → upg M i = some k →
+    (∀ q ∈ summands (vOpt ρ (par M 1 i)), q < bumpW M ρ k → Lhd z q (bumpW M ρ k)) ∨
+      WCSP2 M ρ i (add (vOpt ρ (par M 1 i)) one)
+
+/-- The field `ua` of `DropInputsV3` from `UpgAbsC`. -/
+theorem ua_of_upgAbsC {M : Mat} {ρ : Valn} (hC : Cons M ρ) (hG : Good3 M ρ) (hl : 2 ≤ M.length)
+    (h : UpgAbsC M ρ) :
+    ∀ i k W, i + 1 = M.length - 1 → upg M i = some k →
+      ρ.v k = add (vOpt ρ (par M 1 i)) W → W ≠ z →
+        (∀ q ∈ summands (vOpt ρ (par M 1 i)), q < W → Lhd z q W) ∨
+          WCSP2 M ρ i (add (vOpt ρ (par M 1 i)) one) := by
+  intro i k W hi hu hW _
+  have hiM : i < M.length := by omega
+  obtain ⟨_, _, _, _, hv, _⟩ := upg_target_val hC hG hiM hu
+  have hWe : W = bumpW M ρ k := T2UpgAbs.add_right_injective _ (hW.symm.trans hv)
+  rw [hWe]
+  exact h i k hi hu
+
+/-- Residual `hard`: the inductive form of `HardArg` at the last column of every standard matrix. -/
+def HHardI : Prop :=
+  ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk →
+    HardArgI M (M.length - 1) ρ (drop1 M (M.length - 1) rk)
+
+/-- Residual `ws`: the weak sources at the bump terms (`BumpWeakShapeSrcB` and `WeakCS2`). -/
+def HBumpWeakSrc : Prop :=
+  ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk →
+    BumpWeakSrcB2 M (M.length - 1) ρ (drop1 M (M.length - 1) rk)
+
+/-- Residual `ab`: the absorption at the bump terms, or its weak route. -/
+def HBumpAbs : Prop :=
+  ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk → BumpAbsCB2 M (M.length - 1) ρ
+
+/-- Residual `ua`: the absorption at the upgrade of `x − 1` (canonical form), or its weak route. -/
+def HUpgAbsC : Prop :=
+  ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk → UpgAbsC M ρ
+
+theorem hDropInputsI_of_parts (hH : HHardI) (hW : HBumpWeakSrc) (hA : HBumpAbs) (hU : HUpgAbsC) :
+    HDropInputsI :=
+  fun M ρ rk hM hS hl I => ⟨hH M ρ rk hM hS hl I, hW M ρ rk hM hS hl I, hA M ρ rk hM hS hl I,
+    ua_of_upgAbsC I.cons I.good hl (hU M ρ rk hM hS hl I)⟩
+
+/-- **`HDropInputsV3` from the four residuals** `HHardI`, `HBumpWeakSrc`, `HBumpAbs`, `HUpgAbsC`. -/
+theorem hDropInputsV3_of_parts (hH : HHardI) (hW : HBumpWeakSrc) (hA : HBumpAbs) (hU : HUpgAbsC) :
+    HDropInputsV3 :=
+  hDropInputsV3_of_I (hDropInputsI_of_parts hH hW hA hU)
+
+/-- The four residuals follow from `HDropInputsV3` (they are not stronger than the original inputs). -/
+theorem parts_of_hDropInputsV3 (h : HDropInputsV3) : HHardI ∧ HBumpWeakSrc ∧ HBumpAbs ∧ HUpgAbsC :=
+  ⟨fun M ρ rk hM hS hl I => HardArg.toI (h M ρ rk hM hS hl I).hard,
+    fun M ρ rk hM hS hl I => (h M ρ rk hM hS hl I).ws,
+    fun M ρ rk hM hS hl I => (h M ρ rk hM hS hl I).ab,
+    fun M ρ rk hM hS hl I => by
+      intro i k hi hu
+      have hiM : i < M.length := by omega
+      obtain ⟨_, _, _, _, hv, hs⟩ := upg_target_val I.cons I.good hiM hu
+      exact (h M ρ rk hM hS hl I).ua i k _ hi hu hv (by
+        obtain ⟨_, s, y, e⟩ := hs
+        rw [e]; simp)⟩
+
 #print axioms comps_small_of_lhd
 #print axioms vsmallNew_at
 #print axioms drop_all_hardWIB
 #print axioms hDropInputsV3_of_I
+#print axioms hDropInputsV3_of_parts
+#print axioms parts_of_hDropInputsV3
 
 end Ytosk.ADr
