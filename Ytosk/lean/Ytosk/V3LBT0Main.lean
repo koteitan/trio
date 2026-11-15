@@ -273,6 +273,185 @@ theorem t0_engine {k : Nat} (hnk : n = k + 2)
 
 end
 
+/-! ## 文脈（標準形 `A`、`t = 0`）から `t0_engine` へ -/
+
+open Ytosk.WfCofH2 Ytosk.WfCofH3 Ytosk.WfCofC1 Ytosk.V3Main Ytosk.WfExQ1 Ytosk.WfExQ2 in
+/-- **The `v` base when `r` is a bump child of `g`** (`t = 0`): the sandwich at `v(g)`. -/
+def HT0BaseB : Prop :=
+  ∀ A, Std A → A ≠ SRO → ∀ r L, r + L + 1 = A.length → 0 < L → par A 0 (r + L) = some r →
+    entry A 1 (r + L) = 0 → ∀ ρ rkA, Cons A ρ → Rk A rkA →
+    ∀ k σ rk, Cons (TRIO.gexp A r L 0 0 (k + 2)) σ → Rk (TRIO.gexp A r L 0 0 (k + 2)) rk →
+    ∀ g, par A 0 r = some g → col A r = bump A g → RS (natT k) (ρ.v g) (σ.v g)
+
+/-- **The `v` base when `g = P_0(r)` is a bump child of `p`** (`t = 0`): the sandwich at `v(p)`. -/
+def HT0BaseP : Prop :=
+  ∀ A, Std A → A ≠ SRO → ∀ r L, r + L + 1 = A.length → 0 < L → par A 0 (r + L) = some r →
+    entry A 1 (r + L) = 0 → ∀ ρ rkA, Cons A ρ → Rk A rkA →
+    ∀ k σ rk, Cons (TRIO.gexp A r L 0 0 (k + 2)) σ → Rk (TRIO.gexp A r L 0 0 (k + 2)) rk →
+    ∀ g p, par A 0 r = some g → par A 0 g = some p → col A g = bump A p → RS (natT k) (ρ.v p) (σ.v p)
+
+open Ytosk.WfCofH2 Ytosk.WfCofH3 Ytosk.WfCofC1 Ytosk.V3Main Ytosk.WfExQ1 Ytosk.WfExQ2 in
+/-- **The lower bound on the path above `r`** for a standard matrix of type `t = 0`. -/
+theorem t0_path (hDV : HDropV3) (hF : HFrameV3)
+    (hSeeds : T0AtV3 (fun M ρ r L => ∀ n, 2 ≤ n → ∀ σ,
+      Cons (TRIO.gexp M r L 0 0 n) σ → T0SeedsN M ρ r L n σ))
+    (hInv : ∀ M, Std M → M ≠ SRO → M ≠ [] → ∃ ρ rk, Inv3V3 M ρ rk)
+    (hBB : HT0BaseB) (hBP : HT0BaseP) :
+    ∀ A, Std A → A ≠ SRO → A ≠ [] → col A (A.length - 1) ≠ (0, 0, 0) → lastTy A = 0 →
+    ∀ r, BRoot A r → ∀ ρ rkA, Cons A ρ → Rk A rkA →
+    ∀ k σ rk, Cons (expand A (k + 2)) σ → Rk (expand A (k + 2)) rk →
+    ∀ c, Anc0 A c r → c < r → fsD (ρ.o c) (natT k) ≤ σ.o c := by
+  have hG : HGood3 := fun M ρ rk hM hS hne hC hR => by
+    obtain ⟨σ, rkS, I⟩ := hInv M hM hS hne
+    exact good3_congr I.good (agree_of_cons I.cons hC I.rank)
+  intro A hAs hS hE hz ht r hr ρ rkA hC hRA k σ rk hCN hRN c hcA hcr
+  have I := sInv_std hAs hS
+  have hpos : 0 < A.length := List.length_pos_of_ne_nil hE
+  have hr0 : par A 0 (A.length - 1) = some r := by
+    have := hr; unfold BRoot at this; rw [ht] at this; exact this
+  have hrx : r < A.length - 1 := par_lt A 0 _ r hr0
+  obtain ⟨L, hLd⟩ : ∃ L, L = A.length - 1 - r := ⟨_, rfl⟩
+  have hlen : r + L + 1 = A.length := by omega
+  have hL : 0 < L := by omega
+  have hxe : A.length - 1 = r + L := by omega
+  have hp : par A 0 (r + L) = some r := by rw [← hxe]; exact hr0
+  have hn : 1 ≤ k + 2 := by omega
+  have hn2 : 2 ≤ k + 2 := by omega
+  obtain ⟨he1, he2⟩ := e12_zero_of_lastTy0 ht
+  rw [hxe] at he1 he2
+  have hsrow : TRIO.srow A (A.length - 1) = 0 := by rw [← WfCofH1.lastTy_eq]; exact ht
+  have hzT : ¬ (TRIO.entry A 0 (A.length - 1) = 0 ∧ TRIO.entry A 1 (A.length - 1) = 0 ∧
+      TRIO.entry A 2 (A.length - 1) = 0) := fun h => hz ((col_zero_iff A _).mpr h)
+  have hpar : par A (TRIO.srow A (A.length - 1)) (A.length - 1) = some r := by rw [hsrow]; exact hr0
+  have hexp : expand A (k + 2) = TRIO.gexp A r L 0 0 (k + 2) := by
+    rw [expand_eq_gexp_t0 A (k + 2) (by omega) hzT hpar hsrow, ← hLd]
+  have hGA := hG A ρ rkA hAs hS hE hC hRA
+  have hNs : Std (TRIO.gexp A r L 0 0 (k + 2)) := by rw [← hexp]; exact Std.exp _ hAs
+  rw [hexp] at hCN hRN
+  have hlN : (TRIO.gexp A r L 0 0 (k + 2)).length = r + (k + 2) * L := lenN0 hlen hn
+  have hnL : 2 * L ≤ (k + 2) * L := Nat.mul_le_mul_right L hn2
+  have hNne : TRIO.gexp A r L 0 0 (k + 2) ≠ [] := by
+    intro h; rw [h] at hlN; simp at hlN; omega
+  have hGN : Good3 (TRIO.gexp A r L 0 0 (k + 2)) σ := hG _ σ rk hNs (ne_SRO_of_rk hRN) hNne hCN hRN
+  have hcnt := hcnt_t1 hlen I.r0p I.z2 I.sibDec I.z1c I.uat
+  have hRk1 : Rk (A.take (r + L)) rkA := rk_take (by omega) hRA hcnt
+  have hC1 : Cons (A.take (r + L)) (drop1 A (r + L) rkA) := cons_of_rk hRk1
+  have hoff := chg_off hlen hC hGA hC1 hRk1
+  have hvD := t0_vals hlen hL hp hn I.r0p I.z2 I.sibDec I.z1c I.uat I.uab he2 hn2 (depLike_depX A (r + L))
+    (read_not_dep hlen hL hp I.r0p I.z2 I.sibDec I.z1c I.uat I.uab) hC hGA hC1
+    (fun i hi h => (hoff i hi).2 h) hCN hRN
+  have hoffD : ∀ i, i < r → (¬ DepX A (r + L) true i → σ.o i = ρ.o i) ∧
+      (¬ DepX A (r + L) false i → σ.v i = ρ.v i) := by
+    intro i hi
+    have h := hvD i (by rw [hlN]; omega)
+    exact ⟨fun hd => by rw [h.1 (fun h' => hd h'.2), tau_o_lt hi],
+      fun hd => by rw [h.2 (fun h' => hd h'.2), tau_v_lt hi]⟩
+  have hmidO : ∀ q, 0 < q → q < L → σ.o (r + q) = ρ.o (r + q) := by
+    intro q hq0 hq
+    rw [(hvD (r + q) (by rw [hlN]; omega)).1 (fun h => by omega)]
+    have := tau_o_mid (r := r) (L := L) (n := k + 2) (ρ := ρ) (ρ' := drop1 A (r + L) rkA)
+      (oMid := omid A r L ρ) (k := 0) (q := q) (by omega) hq hq0
+    simpa using this
+  have hmidV : ∀ q, q < L → σ.v (r + q) = ρ.v (r + q) := by
+    intro q hq
+    rw [(hvD (r + q) (by rw [hlN]; omega)).2 (fun h => by omega)]
+    exact tau_v_x hn2 (by omega)
+  have hσmid : ∀ k', k' + 1 < k + 2 → σ.o (r + k' * L) = omid A r L ρ := by
+    intro k' hk'
+    have : k' * L + L ≤ (k + 2) * L := by
+      have := Nat.mul_le_mul_right L (show k' + 1 ≤ k + 2 by omega); rw [Nat.succ_mul] at this; exact this
+    rw [(hvD (r + k' * L) (by rw [hlN]; omega)).1 (fun h => by omega)]
+    exact tau_o_root hk' hL
+  -- the upper bound at `g` from the seed residual
+  obtain ⟨ρ0, rk0, I0⟩ := hInv A hAs hS hE
+  have C0 := ctx3 hDV hF hAs hS hE I0
+  have hag0 := agree_of_cons I0.cons hC I0.rank
+  have hsd := hSeeds A ρ0 rk0 C0 r L hlen hL hp he1 (k + 2) hn2 σ hCN
+  have hUBg : ∀ g, par A 0 r = some g → Counted A g r → σ.o g ≤ ρ.o g := by
+    intro g hg hcnt'
+    have hgr : g < r := par_lt A 0 r g hg
+    obtain ⟨X, X', hX, hX', -, hl, -⟩ := (hsd g hg).1 hcnt'
+    rw [← (hag0 g (by omega)).1, hX, hX']
+    exact le_of_lt hl.1
+  exact t0_engine hlen hL hp hn I.r0p I.z2 I.sibDec I.z1c I.uat I.uab I.r12 I.bumpE2 he1 he2 hn2
+    hC hGA hRA hCN hGN rfl hoffD hmidO hmidV hσmid hUBg
+    (fun g hg hb => hBB A hAs hS r L hlen hL hp he1 ρ rkA hC hRA k σ rk hCN hRN g hg hb)
+    (fun g p hg hpg hb => hBP A hAs hS r L hlen hL hp he1 ρ rkA hC hRA k σ rk hCN hRN g p hg hpg hb)
+    c hcA hcr
+
+open Ytosk.WfCofH2 Ytosk.WfCofH3 Ytosk.WfCofC1 Ytosk.V3Main Ytosk.WfExQ1 Ytosk.WfExQ2 in
+/-- **`HCntAtG0`** from the path lower bound. -/
+theorem hCntAtG0_of (hDV : HDropV3) (hF : HFrameV3)
+    (hSeeds : T0AtV3 (fun M ρ r L => ∀ n, 2 ≤ n → ∀ σ,
+      Cons (TRIO.gexp M r L 0 0 n) σ → T0SeedsN M ρ r L n σ))
+    (hInv : ∀ M, Std M → M ≠ SRO → M ≠ [] → ∃ ρ rk, Inv3V3 M ρ rk)
+    (hBB : HT0BaseB) (hBP : HT0BaseP) : WfCofC5.HCntAtG0 := by
+  intro A hAs hS hE hz ht tA _ a b _ r hr ρ rkA hC hRA k σ rk hCN hRN g hg
+  exact t0_path hDV hF hSeeds hInv hBB hBP A hAs hS hE hz ht r hr ρ rkA hC hRA k σ rk hCN hRN g
+    (anc0_of_par A 0 g r hg) (par_lt A 0 r g hg)
+
+open Ytosk.WfCofH2 Ytosk.WfCofH3 Ytosk.WfCofC1 Ytosk.V3Main Ytosk.WfExQ1 Ytosk.WfExQ2 in
+/-- **`HCntStep0`** from the path lower bound (the antecedent is not used). -/
+theorem hCntStep0_of (hDV : HDropV3) (hF : HFrameV3)
+    (hSeeds : T0AtV3 (fun M ρ r L => ∀ n, 2 ≤ n → ∀ σ,
+      Cons (TRIO.gexp M r L 0 0 n) σ → T0SeedsN M ρ r L n σ))
+    (hInv : ∀ M, Std M → M ≠ SRO → M ≠ [] → ∃ ρ rk, Inv3V3 M ρ rk)
+    (hBB : HT0BaseB) (hBP : HT0BaseP) : WfCofC5.HCntStep0 := by
+  intro A hAs hS hE hz ht tA _ a b _ r hr ρ rkA hC hRA k σ rk hCN hRN c d hcd hdr hdlt _
+  exact t0_path hDV hF hSeeds hInv hBB hBP A hAs hS hE hz ht r hr ρ rkA hC hRA k σ rk hCN hRN c
+    ((anc0_of_par A 0 c d hcd).trans hdr) (by have := par_lt A 0 d c hcd; omega)
+
 end Ytosk.LB
 
 #print axioms Ytosk.LB.t0_engine
+#print axioms Ytosk.LB.hCntAtG0_of
+#print axioms Ytosk.LB.hCntStep0_of
+
+namespace Ytosk.V3Main.SeedPF
+open T Classical WfExQ1 WfExQ2 WfAbsW WfT2X G
+
+section
+variable (hDI : HDropInputsV3) (hF : HFrameV3)
+    (hAbsU : T0AtV3 (fun M ρ r L => T0AbsWU M r L ρ))
+    (hSeeds : T0AtV3 (fun M ρ r L => ∀ n, 2 ≤ n → ∀ σ,
+      Cons (TRIO.gexp M r L 0 0 n) σ → T0SeedsN M ρ r L n σ))
+    (hQR : HQRInputsStepV3) (hQN : HQNInputsV3)
+    (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
+    (hSib3 : HSibColV3)
+    (hVF21 : T2AtV3 (fun M ρ => SeedVFResV3R21 M ρ))
+    (hK6 : T2AtV3 (fun M ρ => C2Kids6 M ρ))
+    (hC2R4 : T2AtV3 (fun M ρ => ∀ r L q k,
+      r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
+      (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = some k → T2C2RootRel4 M ρ r L q))
+    (hFD : T2AtV3 (fun M _ => T2CopyK FDshAt M))
+    (hQNd : T2AtV3 (fun M ρ => ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r →
+      par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
+    (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
+    (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hAGP : T2AtV3 (fun M _ => T2VRAK KAG2P M))
+
+include hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hVF21 hK6 hC2R4 hFD hQNd hSC hCopy hVD hAGP
+
+/-- Surjectivity with three leaves: the two `t = 0` leaves are reduced to the two `v` bases
+(`r` a bump child of `g`, `g` a bump child of `p`); `HCntRoot2` (`t = 2`) remains. -/
+theorem translation_surj_res38
+    (hBB : LB.HT0BaseB) (hBP : LB.HT0BaseP)
+    (hC : WfCofC3.HCntRoot2)
+    {t : T} (hot : isOT t = true) {n : Nat} {tN : T}
+    (hvN : Val (expand SRO n) tN) (hlt : t < tN) :
+    ∃ B, Std B ∧ B ≠ SRO ∧ Val B t :=
+  translation_surj_res37 hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hVF21 hK6 hC2R4 hFD hQNd hSC hCopy hVD hAGP
+    (LB.hCntAtG0_of (hDropV3_of_inputs hDI) hF hSeeds
+      (inv3V3_res30 hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hVF21 hK6 hC2R4 hFD hQNd hSC hCopy hVD hAGP)
+      hBB hBP)
+    (LB.hCntStep0_of (hDropV3_of_inputs hDI) hF hSeeds
+      (inv3V3_res30 hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hVF21 hK6 hC2R4 hFD hQNd hSC hCopy hVD hAGP)
+      hBB hBP)
+    hC hot hvN hlt
+
+end
+
+#print axioms translation_surj_res38
+
+end Ytosk.V3Main.SeedPF
