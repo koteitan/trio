@@ -7,7 +7,7 @@
   induction (`po_of_hardI`, `pv_of_hardWI`, `drop_all_hardWI`: copies of `po_of_hard2`, `pv_of_hardW2`, `drop_all_hardW2` of
   WfDrE1.lean) no longer takes `VSmallNew`.
 - `hard` (`HardArg`) is needed only in its inductive form `HardArgI`: with `v′(i) = v(i)` and the drop conclusion
-  `PO`, `PV2` at the child `cs`.
+  `PO`, `PV2` at the child `cs` and at every column whose `o` call has a smaller rank than the `o` call of `i`.
 - `hDropInputsV3_of_I : HDropInputsI → HDropInputsV3`, where `HDropInputsI` has the four inputs `HardArgI`, `ws`, `ab`, `ua`.
 - `ua` is needed only for the canonical last term `W = bumpW M ρ k` (`UpgAbsC`, `ua_of_upgAbsC`).
 - `hDropInputsV3_of_parts : HHardI → HBumpWeakSrc → HBumpAbs → HUpgAbsC → HDropInputsV3`: the four residuals, one per input.
@@ -98,19 +98,22 @@ theorem vsmallNew_at {M : Mat} {ρ ρ' : Valn} {i cs : Nat} {B : T}
     · rw [Ytosk.comps_self_nil hvi] at hd; simp at hd
 
 
-/-- **The inductive form of `HardArg`**: the same statement with `v′(i) = v(i)` and the drop conclusion at the child
-`cs` (`PO`, `PV2`) as premises. This is what the induction of the drop lemma uses. -/
-def HardArgI (M : Mat) (x : Nat) (ρ ρ' : Valn) : Prop :=
+/-- **The inductive form of `HardArg`**: the same statement with `v′(i) = v(i)`, the drop conclusion at the child
+`cs` (`PO`, `PV2`), and the drop conclusion at every column whose `o` call has a smaller rank than the `o` call of `i`
+(every call that `o(i)` depends on) as premises. This is what the induction of the drop lemma can supply. -/
+def HardArgI (M : Mat) (x : Nat) (ρ ρ' : Valn) (rk : Bool → Nat → Nat) : Prop :=
   ∀ i, i < x → ∀ (Lc : List Nat) (cs : Nat), CL (M.take x) i = Lc ++ [cs] →
-    ρ'.v i = ρ.v i → PO ρ ρ' cs → PV2 M ρ ρ' cs → ∀ s y' y,
+    ρ'.v i = ρ.v i → PO ρ ρ' cs → PV2 M ρ ρ' cs →
+    (∀ c, c < x → rk true c < rk true i → PO ρ ρ' c ∧ PV2 M ρ ρ' c) → ∀ s y' y,
     ρ'.o cs = psi s y' z → ρ.o cs = psi s y z → lt (ρ.v i) s = true →
     (lt (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) y' = true ∧ lt (psi (ρ.v i) z z) (psi s y' z) = true) →
     (lt (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) y = true ∧ lt (psi (ρ.v i) z z) (psi s y z) = true) →
     (split y' (psi (succ s) z z)).1 < (split y (psi (succ s) z z)).1 →
     ∀ g ∈ comps (ρ.v i) y', g ≤ H s y'
 
-theorem HardArg.toI {M : Mat} {x : Nat} {ρ ρ' : Valn} (h : HardArg M x ρ ρ') : HardArgI M x ρ ρ' :=
-  fun i hi Lc cs hcl _ _ _ => h i hi Lc cs hcl
+theorem HardArg.toI {M : Mat} {x : Nat} {ρ ρ' : Valn} (h : HardArg M x ρ ρ') (rk : Bool → Nat → Nat) :
+    HardArgI M x ρ ρ' rk :=
+  fun i hi Lc cs hcl _ _ _ _ => h i hi Lc cs hcl
 
 section
 variable {M : Mat} {x : Nat} (hx : x + 1 = M.length)
@@ -118,12 +121,13 @@ variable {M : Mat} {x : Nat} (hx : x + 1 = M.length)
   {ρ ρ' : Valn} {rk : Bool → Nat → Nat}
   (hC : Cons M ρ) (hG : Good3 M ρ) (hC' : Cons (M.take x) ρ') (hRk' : Rk (M.take x) rk)
   (hVS : VSmallF M ρ) (hF : FrameClosed M ρ) (hFO : FrameOT M ρ)
-  (hHard : HardArgI M x ρ ρ')
+  (hHard : HardArgI M x ρ ρ' rk)
 include hx hR0 hZ2 hSD hZ1 hUAT hUAB hC hG hC' hRk' hVS hF hFO hHard
 
 /-- **One `o` step of the drop.** -/
 theorem po_of_hardI {i : Nat} (hi : i < x) (hv : PV2 M ρ ρ' i)
-    (hch : ∀ c ∈ children (M.take x) i, Counted (M.take x) i c → PO ρ ρ' c ∧ PV2 M ρ ρ' c) :
+    (hch : ∀ c ∈ children (M.take x) i, Counted (M.take x) i c → PO ρ ρ' c ∧ PV2 M ρ ρ' c)
+    (hlow : ∀ c, c < x → rk true c < rk true i → PO ρ ρ' c ∧ PV2 M ρ ρ' c) :
     PO ρ ρ' i := by
   have hlenT : (M.take x).length = x := by rw [List.length_take]; omega
   have hiT : i < (M.take x).length := by omega
@@ -294,7 +298,7 @@ theorem po_of_hardI {i : Nat} (hi : i < x) (hv : PV2 M ρ ρ' i)
           (hssT s y s' y' hsy hs'y') (by rw [hvM s y hsy]; exact hfr) (hsubA s' y' hs'y')
           (fun hss has ht' ht hhi => by
             subst hss
-            exact hHard i hi Lc cs hcl hv' hPOc hPVc s' y' y hs'y' hsy has ht' ht hhi)
+            exact hHard i hi Lc cs hcl hv' hPOc hPVc hlow s' y' y hs'y' hsy has ht' ht hhi)
           hot hBot
       · -- a weak child `ψ_{w′}(0)`: the argument is `0`
         rw [hs'y'] at e1; simp only [psi.injEq] at e1
@@ -311,7 +315,7 @@ variable {M : Mat} {x : Nat} (hx : x + 1 = M.length)
   {ρ ρ' : Valn} {rk : Bool → Nat → Nat}
   (hC : Cons M ρ) (hG : Good3 M ρ) (hC' : Cons (M.take x) ρ') (hRk' : Rk (M.take x) rk)
   (hVS : VSmallF M ρ) (hF : FrameClosed M ρ) (hFO : FrameOT M ρ)
-  (hHard : HardArgI M x ρ ρ')
+  (hHard : HardArgI M x ρ ρ' rk)
 include hx hR0 hZ2 hSD hZ1 hUAT hUAB hC hG hC' hRk' hVS hF hFO hHard
 
 /-- `pv_of_hardW` with `PV2` / `WeakCS2` / `WCSP2`. -/
@@ -525,6 +529,9 @@ theorem drop_all_hardWI
         have hcx : c < x := by have := (mem_children hcT).2; omega
         have hlt2 := (hRk' c (by omega)).1
         exact ⟨(ih _ (by omega) c hcx).1 (Nat.le_refl _), (ih _ (by omega) c hcx).2 (Nat.le_refl _)⟩
+      · intro c hcx hlt
+        have hlt2 := (hRk' c (by omega)).1
+        exact ⟨(ih _ (by omega) c hcx).1 (Nat.le_refl _), (ih (rk true c) (by omega) c hcx).2 (by omega)⟩
   intro i hi
   exact ⟨(key _ i hi).1 (Nat.le_refl _), (key _ i hi).2 (Nat.le_refl _)⟩
 
@@ -537,7 +544,7 @@ theorem drop_all_hardWIB {M : Mat} {x : Nat} (hx : x + 1 = M.length)
     {ρ ρ' : Valn} {rk : Bool → Nat → Nat}
     (hC : Cons M ρ) (hG : Good3 M ρ) (hC' : Cons (M.take x) ρ') (hRk' : Rk (M.take x) rk)
     (hVS : VSmallF M ρ) (hF : FrameClosed M ρ) (hFO : FrameOT M ρ)
-    (hHard : HardArgI M x ρ ρ')
+    (hHard : HardArgI M x ρ ρ' rk)
     (hKD : BumpKidsDec M ρ) (hTD : BumpTermDec M ρ) (hAbs : BumpAbsCB2 M x ρ) (hWS : BumpWeakSrcB2 M x ρ ρ')
     (hX1 : ∀ i k W, i + 1 = x → upg M i = some k → ρ.v k = add (vOpt ρ (par M 1 i)) W → W ≠ z →
       (∀ r ∈ summands (vOpt ρ (par M 1 i)), r < W → Lhd z r W) ∨
@@ -569,7 +576,7 @@ theorem hardArg_of_I {M : Mat} {x : Nat} (hx : x + 1 = M.length)
     (hR0 : R0P M) (hZ2 : Z2 M) (hSD : SibDec M) (hZ1 : Z1C M) (hUAT : UAT M) (hUAB : UAB M)
     {ρ ρ' : Valn} {rk : Bool → Nat → Nat}
     (hC : Cons M ρ) (hG : Good3 M ρ) (hC' : Cons (M.take x) ρ') (hRk' : Rk (M.take x) rk)
-    (hD : ∀ i, i < x → PO ρ ρ' i ∧ PV2 M ρ ρ' i) (hI : HardArgI M x ρ ρ') : HardArg M x ρ ρ' := by
+    (hD : ∀ i, i < x → PO ρ ρ' i ∧ PV2 M ρ ρ' i) (hI : HardArgI M x ρ ρ' rk) : HardArg M x ρ ρ' := by
   intro i hi Lc cs hcl s y' y hs' hs has ht' ht hhi
   have hcsT : cs ∈ children (M.take x) i ∧ Counted (M.take x) i cs := by
     have : cs ∈ CL (M.take x) i := by rw [hcl]; simp
@@ -580,11 +587,11 @@ theorem hardArg_of_I {M : Mat} {x : Nat} (hx : x + 1 = M.length)
     intro hCv
     have hT := (chg_struct hx hR0 hZ2 hSD hZ1 hUAT hUAB hCv).1 rfl hi
     exact hT.2.1 cs hcsT.1 hcsT.2
-  exact hI i hi Lc cs hcl hv' (hD cs hcsx).1 (hD cs hcsx).2 s y' y hs' hs has ht' ht hhi
+  exact hI i hi Lc cs hcl hv' (hD cs hcsx).1 (hD cs hcsx).2 (fun c hc _ => hD c hc) s y' y hs' hs has ht' ht hhi
 
 /-- The four remaining inputs of the drop lemma at the canonical last drop: `HardArgI` in place of `hard`, no `vst`. -/
 structure DropInputsI (M : Mat) (ρ : Valn) (rk : Bool → Nat → Nat) : Prop where
-  hard : HardArgI M (M.length - 1) ρ (drop1 M (M.length - 1) rk)
+  hard : HardArgI M (M.length - 1) ρ (drop1 M (M.length - 1) rk) rk
   ws : BumpWeakSrcB2 M (M.length - 1) ρ (drop1 M (M.length - 1) rk)
   ab : BumpAbsCB2 M (M.length - 1) ρ
   ua : ∀ i k W, i + 1 = M.length - 1 → upg M i = some k →
@@ -597,7 +604,7 @@ def HDropInputsI : Prop :=
   ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk → DropInputsI M ρ rk
 
 theorem DropInputsV3.toI {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (R : DropInputsV3 M ρ rk) :
-    DropInputsI M ρ rk := ⟨HardArg.toI R.hard, R.ws, R.ab, R.ua⟩
+    DropInputsI M ρ rk := ⟨HardArg.toI R.hard rk, R.ws, R.ab, R.ua⟩
 
 /-- The five inputs of `DropInputsV3` from the four of `DropInputsI`. -/
 theorem dropInputsV3_of_I {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
@@ -642,7 +649,7 @@ theorem ua_of_upgAbsC {M : Mat} {ρ : Valn} (hC : Cons M ρ) (hG : Good3 M ρ) (
 /-- Residual `hard`: the inductive form of `HardArg` at the last column of every standard matrix. -/
 def HHardI : Prop :=
   ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk →
-    HardArgI M (M.length - 1) ρ (drop1 M (M.length - 1) rk)
+    HardArgI M (M.length - 1) ρ (drop1 M (M.length - 1) rk) rk
 
 /-- Residual `ws`: the weak sources at the bump terms (`BumpWeakShapeSrcB` and `WeakCS2`). -/
 def HBumpWeakSrc : Prop :=
@@ -669,7 +676,7 @@ theorem hDropInputsV3_of_parts (hH : HHardI) (hW : HBumpWeakSrc) (hA : HBumpAbs)
 
 /-- The four residuals follow from `HDropInputsV3` (they are not stronger than the original inputs). -/
 theorem parts_of_hDropInputsV3 (h : HDropInputsV3) : HHardI ∧ HBumpWeakSrc ∧ HBumpAbs ∧ HUpgAbsC :=
-  ⟨fun M ρ rk hM hS hl I => HardArg.toI (h M ρ rk hM hS hl I).hard,
+  ⟨fun M ρ rk hM hS hl I => HardArg.toI (h M ρ rk hM hS hl I).hard rk,
     fun M ρ rk hM hS hl I => (h M ρ rk hM hS hl I).ws,
     fun M ρ rk hM hS hl I => (h M ρ rk hM hS hl I).ab,
     fun M ρ rk hM hS hl I => by
