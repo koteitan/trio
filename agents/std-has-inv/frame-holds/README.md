@@ -65,11 +65,16 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
   SRO that have every structural field of `SInv`, `SInvX`; "carried" = the value fields `cons`, `good`, `rank`,
   `vs`, `fc`, `fo`, `kd`, `td`, `ph`, `fc3`, `vra`, `rootS`, `rootP` of `Inv3V3`, checked by
   `tmp/wf/WfInvX/audit.py`):
-  - `adsx`, `aus`, `tplosx`: 0 failures on every non-standard matrix tested, also where carried fields or `Good3`
-    fail. All 795,960 non-standard structurally valid matrices up to 8 columns (`struct8.json`; instances 2,841,
-    34, 8,262) and the mutations of standard matrices up to 45 columns (`nonstd_t1.json`, `nonstd_bad2.json`,
-    `nonstd_leaf2.json`, `nonstd_aus.json`; 31,632 non-standard matrices; instances 25,701, 10,666, 48,965). So
-    these three fields are not known to need the history of `N`.
+  - `adsx`, `aus`, `tplosx` need carried fields of `N`, and are not known to need more. `AbsDSX` and `TPLoSX` are
+    false on the 11-column matrix `N₂` = `(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(2,1,0)(3,2,1)(4,2,1)(5,1,0)`,
+    built by hand: it is not standard, has every structural field and `cons`, `rank`, `good`, and fails `vs`,
+    `fc3`, `vra` (`v(1) = ψ_0(Ω_{Ω_1})` is above the seed `ψ_0(Ω_{v(1) + ω^2})`; `i = 8` for `AbsDSX`, `c = 1`
+    and `c = 7` for `TPLoSX`). On the non-standard matrices with every carried field there is no failure: 1,881
+    such matrices among the mutations of standard matrices up to 45 columns (`nonstd_t1.json`, `nonstd_bad2.json`,
+    `nonstd_leaf2.json`, `nonstd_aus.json`), instances 1,397, 524, 3,145. The searches found no failure on the
+    other non-standard matrices either (all 795,960 structurally valid non-standard matrices up to 8 columns,
+    `struct8.json`, instances 2,841, 34, 8,262; all 31,632 non-standard mutations, instances 25,701, 10,666,
+    48,965): a failure needs a shape like `N₂`, which they did not reach.
   - `TP1LeafG` (and `TP1C`) needs that `N` itself is standard. It is false on the 21-column matrix
     `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)`,
     which is not standard, has every structural field and every carried field, and whose proper prefixes are all
@@ -77,8 +82,10 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
     See `frame-leaf`.
   - `TP1S`, `TP1LeafS` (the forms at the seed that the consumer needs): 0 failures on the non-standard matrices
     that have `Good3` (`nonstd_leaf2.json`, `nonstd_bad2.json`, `nonstd_aus.json`: 3,865 such matrices; instances
-    10,700 and 565), where `TP1LeafG` fails 14 times. They fail where `Good3` fails (180 instances each, among the
-    mutations of the bad-shape matrices).
+    10,700 and 565; of these, 1,655 and 206 on matrices with every carried field), where `TP1LeafG` fails 14
+    times. They fail where `Good3` fails (180 instances each, among the mutations of the bad-shape matrices).
+  - So the four inputs `TP1LeafS`, `TPLoSX`, `AbsDSX`, `AbsUS` are candidates for a proof from `Inv3V3` of the
+    matrix itself (the carried fields), without its history; `TP1LeafG` is not.
   - Of the unread fields, `tploq`, `tplon`, `adn0` had 0 failures on the non-standard matrices; `trigs` and both
     parts of `TP1WLeafG` fail on non-standard matrices (`trigs`, in `struct8.json`, only where `Good3` fails).
 - **Route that follows from this** (not carried out: it needs edits of existing files; the edits are listed

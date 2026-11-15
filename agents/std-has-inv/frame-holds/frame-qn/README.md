@@ -76,13 +76,28 @@ No children. This lemma is a leaf.
   `μ = 0`, `i = 10`, `W = Ω_1`, the summand `t = v(9) = ψ_0(Ω_{ω^2})` of `v(P_1 i)` is above `E_0 = ψ_0(Ω_1)` and
   below the seed `ψ_0(Ω_{Ω_t} + ψ_t(Ω_{t + ω^2}))`. Here `t = v(4)` for the child 4 of `r` on the path to `x`,
   and the seed is above `t` because `o_{N.take x}(4) = ψ_t(…)` is a summand of its argument.
-- **Not a matter of history, as far as tested**: 0 failures of the three fields on non-standard structurally
-  valid matrices, with or without `Good3` and the carried fields of `Inv3V3` (numbers in the parent). The bad-shape
-  disjunct is used there too (`../nonstd_bad2.json`: mutations of 60 standard bad-shape matrices of `graftQ1`,
-  2,302 non-standard matrices, `adsx` 4,732 instances of which 2,125 by the disjunct, `tplosx` 7,146 of which
-  4,250). For `aus`: `../nonstd_aus.json`, mutations of 60 matrices of `graftU` whose `aus` instances need the value
-  of the seed; 10,503 non-standard instances, 3,349 of them need the value of the seed, 0 failures. A proof by the structure of the matrix alone (`SInv`, `Cons`)
-  is therefore a candidate route; it was not attempted.
+- **The fields need carried fields of `N`.** `AbsDSX` and `TPLoSX` are false on the 11-column matrix `N₂` =
+  `(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(2,1,0)(3,2,1)(4,2,1)(5,1,0)` (built by hand; `python3 ../dump.py` shows it): `x = 10`,
+  `r = 0`, `μ = 0`, `i = 8`, `W = bumpW(8) = Ω_1`, `P_1(8) = 7`, column 7 upgrades to 1 and
+  `v(7) = v(1) = ψ_0(Ω_{Ω_1}) = t`; the seed is `ψ_0(Ω_{t + ω^2})`, which is below `t` because `Ω_{Ω_1}` is above
+  `Ω_{t + ω^2}`. The bad-shape disjunct does not apply (`W ≠ o(r)`). `TPLoSX` fails at `c = 1` and `c = 7`
+  (`s = t`, `a = Ω_1`). `N₂` is not standard (already its 7-column prefix is not); it has every structural field
+  and `cons`, `rank`, `good`; it fails `vs`, `fc3`, `vra` (`tmp/wf/WfInvX/audit.py`). What goes wrong is the
+  value `v(1) = ψ_0(c)` with `c = Ω_{Ω_1}` above `Ω_{v(1)}`: `VSmallF` (`vs`) excludes exactly this.
+- **With the carried fields there is no failure, standard or not**: on the 1,881 non-standard matrices with every
+  carried field among the mutations (`../nonstd_t1.json`, `../nonstd_bad2.json`, `../nonstd_leaf2.json`,
+  `../nonstd_aus.json`), `adsx` 1,397 instances, `aus` 524, `tplosx` 3,145, 0 failures. The searches found no
+  failure on the other non-standard matrices either (numbers in the parent); the bad-shape disjunct is used there
+  too (`../nonstd_bad2.json`: mutations of 60 standard bad-shape matrices of `graftQ1`, 2,302 non-standard
+  matrices, `adsx` 4,732 instances of which 2,125 by the disjunct, `tplosx` 7,146 of which 4,250), and for `aus`:
+  `../nonstd_aus.json`, mutations of 60 matrices of `graftU` whose `aus` instances need the value of the seed,
+  10,503 non-standard instances, 3,349 of them need the value of the seed, 0 failures.
+- **Idea for a proof at the step** (not verified; only the case `W = Ω_{μ+1}`, `t = ψ_μ(c)`, was thought
+  through): `VSmallF` of `M` bounds the component `c` of `v(m)` by `Ω_{v(m)}` or by a state; the seed `ψ_μ(σ)` is in
+  standard form (`Good3` of `M.take x`), so the components of `σ` at the level `μ` are below `σ`; if
+  `Ω_{v(m)}` occurs in the argument of `o_{M.take x}(c_1)` for the child `c_1` of `r` on the path, that argument
+  is such a component, and `c ≤ Ω_{v(m)} < σ` gives `t < seed`. The work is the chain of frames from `r` down to
+  `m`. This uses `Inv3V3` of `M` and of `M.take x`, which a step has (`StepCtx3`).
 - `seedGeE_of_ctx`, `qn_carrierV3_of_inputs` (`V3AFrStep.lean`), `qn_carrierV3_of_inputsL` (`V3AFrTP1L.lean`): the
   seed bound, and the consumer in the form that takes the three fields as inputs of the step (together with
   `TP1LeafS`, see `frame-leaf`).
