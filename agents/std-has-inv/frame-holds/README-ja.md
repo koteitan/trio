@@ -61,6 +61,8 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
     `QNFrameInputsL` = `TP1LeafS`・`TPLoSX`・`AbsDSX`・`AbsUS` になる。同じ種類の 4 つの主張である:
     「`M` の評価が行う比較は、穴 `Ω_{μ+1}` を始点に替えても結果が変わらない」。
   - `tp1LeafS_of_pfx_ctx`（`V3AFrMain.lean`）: 歩では、形の主張 `TP1LeafPfx` から `TP1LeafS` が出る。
+  - `absUS_hole_of_dom`・`absDSX_hole_of_dom`（`V3AFrHole.lean`）: 歩では、吸収する項が穴 `Ω_{μ+1}` である呼び出しでの
+    `AbsUS`・`AbsDSX` が、成分の支配（`HoleDomU`・`HoleDomB`。測ってあるが証明していない。`frame-qn` を見よ）から出る。
 - **どの主張が「`N` が標準形であること」を要するか**（`probe_struct.py`・`probe_nonstd.py`・`probe_lastcol.py`: SRO 未満の
   非標準形で、`SInv`・`SInvX` の構造の欄をすべて満たす行列。「運ばれる欄」は `Inv3V3` の値の欄 `cons`・`good`・`rank`・
   `vs`・`fc`・`fo`・`kd`・`td`・`ph`・`fc3`・`vra`・`rootS`・`rootP` で、`tmp/wf/WfInvX/audit.py` で確かめる）。非標準形は 4 つの

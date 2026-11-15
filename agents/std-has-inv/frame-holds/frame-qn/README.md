@@ -124,3 +124,13 @@ No children. This lemma is a leaf.
   `A₀ = fsD(ψ_0(ψ_ω(ψ_ω(Ω_1))), 0)`. The fields at the index `A₀` fail too: `adsx` in 105 of 112,472 instances,
   `tplosx` in 210 of 244,221 (smallest 34 columns); `aus` in none of 21,535. So the fields depend on the value of
   the seed itself.
+- **The case `W = Ω_{μ+1}` at a step, reduced to a domination of components** (`V3AFrHole.lean`, green).
+  `seed_form_of_ctx`: at a step (`StepCtx3`) the seed is `ψ_μ(σ)` in standard form. `absUS_hole_of_dom`,
+  `absDSX_hole_of_dom`: the conclusions of `AbsUS`, `AbsDSX` at the calls `i` whose absorbing term is the hole
+  `Ω_{μ+1}`, from `HoleDomU`, `HoleDomB`: for such a call and a summand `ψ_μ(c)` of `v(P_1 i)`, the argument `c` is
+  at most a component of `σ` at the level `μ`. Measured (`../cap6000_hole.json`, 6,000 matrices from each of the 79
+  sets): `HoleDomB` 3,616 instances, `HoleDomU` 527, 0 failures. Without the restriction to these calls the premise
+  is false: 8,411 of 100,343 instances; smallest
+  `(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(7,1,0)(8,1,0)`, `i = 7`.
+  `HoleDomU`, `HoleDomB` are not proved; they are statements about where the summands of `v(P_1 i)` occur in the
+  argument of the seed.

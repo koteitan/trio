@@ -64,6 +64,9 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
     The inputs are then `QNFrameInputsL` = `TP1LeafS`, `TPLoSX`, `AbsDSX`, `AbsUS`: four statements of one kind,
     "a comparison made by the evaluator of `M` keeps its result when the hole `Ω_{μ+1}` is replaced by the seed".
   - `tp1LeafS_of_pfx_ctx` (`V3AFrMain.lean`): at a step, the shape form `TP1LeafPfx` gives `TP1LeafS`.
+  - `absUS_hole_of_dom`, `absDSX_hole_of_dom` (`V3AFrHole.lean`): at a step, `AbsUS` and `AbsDSX` at the calls whose
+    absorbing term is the hole `Ω_{μ+1}` follow from a domination of components (`HoleDomU`, `HoleDomB`; measured,
+    not proved; see `frame-qn`).
 - **Which statements need that `N` is standard** (`probe_struct.py`, `probe_nonstd.py`, `probe_lastcol.py`:
   non-standard matrices below SRO that have every structural field of `SInv`, `SInvX`; "carried" = the value
   fields `cons`, `good`, `rank`, `vs`, `fc`, `fo`, `kd`, `td`, `ph`, `fc3`, `vra`, `rootS`, `rootP` of `Inv3V3`,
