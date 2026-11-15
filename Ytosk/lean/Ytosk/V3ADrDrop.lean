@@ -1371,14 +1371,15 @@ theorem hard_descent {a s y' y : T} (hc' : isOT (psi s y' z) = true) (has : ¬ l
 
 /-- **The old side of the gap.** In `hard_descent`, a component of `y′` at the level `s` is below `y′ ≤ H s y′`
 (`ψ_s(y′)` is standard); and by `◁` at `c = ψ_s(y)`, a component above `ψ_s(y)` is at most `B`, or at most `y`, or at
-most a component of `y`, hence at most `H s y` (the old value `ψ_a(H s y)` is standard). So only the components that
-are not components at the level `s`, lie above `ψ_s(y)`, have a head subscript above `s` and are at most `H s y` remain. -/
+most a component of `y`, hence at most `H s y` (the old value `ψ_a(H s y)` is standard). A component at most `B` is
+below `y′`. So only the components that are not components at the level `s`, lie above `ψ_s(y)` and above `B`, have a
+head subscript above `s` and are at most `H s y` remain. -/
 theorem hard_descent2 {a s y' y B : T} (hc' : isOT (psi s y' z) = true) (hc : isOT (psi s y z) = true)
     (has : ¬ lt s a = true) (hl : Lhd z (psi s y' z) (psi s y z)) (hBy : B < y')
     (hhi : (split y' (psi (succ s) z z)).1 < (split y (psi (succ s) z z)).1)
     (hfr : ∀ d ∈ comps a s, d ≤ psi s z z ∨ d ≤ B)
     (hold : isOT (psi a (H s y) z) = true)
-    (hgap : ∀ g ∈ comps a y', g ∉ comps s y' → psi s y z < g → lt s (lev g) = true → g ≤ H s y →
+    (hgap : ∀ g ∈ comps a y', g ∉ comps s y' → psi s y z < g → lt s (lev g) = true → g ≤ H s y → B < g →
       g ≤ H s y') :
     ∀ g ∈ comps a y', g ≤ H s y' := by
   have hy0 : y' ≠ z := by
@@ -1387,13 +1388,16 @@ theorem hard_descent2 {a s y' y B : T} (hc' : isOT (psi s y' z) = true) (hc : is
   intro g hg h1 h2
   by_cases hgs : g ∈ comps s y'
   · exact le_trans (le_of_lt (comps_lt hc' g hgs)) (le_H hc')
+  by_cases hgB : g ≤ B
+  · exact le_trans hgB (le_trans (le_of_lt hBy) (le_H hc'))
+  have hBg : B < g := not_le.mp hgB
   have hgc : g ∈ comps a (psi s y' z) := by
     simp only [comps, if_neg has, List.mem_append, List.mem_cons]
     exact Or.inl (Or.inr (Or.inl hg))
   obtain ⟨d, hd, hgd⟩ := hl.2 a (psi s y z) hl.1 (le_refl _) g hgc
   simp only [Gc, comps, if_neg has, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hd
   rcases hd with (hd | hd | hd) | hd
-  · subst hd; exact hgap g hg hgs h1 h2 (le_trans hgd (le_H hc))
+  · subst hd; exact hgap g hg hgs h1 h2 (le_trans hgd (le_H hc)) hBg
   · have hdH : d ∈ comps a (H s y) := by
       rw [H_eq hc, comps_app]
       by_cases hlo : (split y (psi (succ s) z z)).2 = z
@@ -1405,7 +1409,7 @@ theorem hard_descent2 {a s y' y B : T} (hc' : isOT (psi s y' z) = true) (hc : is
         apply List.mem_append_right
         simp only [comps, if_neg has, List.mem_append, List.mem_cons]
         exact Or.inl (Or.inr (Or.inl hd))
-    exact hgap g hg hgs h1 h2 (le_trans hgd (le_of_lt (comps_lt hold d hdH)))
+    exact hgap g hg hgs h1 h2 (le_trans hgd (le_of_lt (comps_lt hold d hdH))) hBg
   · rcases hfr d hd with h | h
     · exfalso
       have h0 : psi s z z ≤ psi s y z := by
@@ -1417,8 +1421,8 @@ theorem hard_descent2 {a s y' y B : T} (hc' : isOT (psi s y' z) = true) (hc : is
   · subst hd; exact absurd (lt_of_le_of_lt (z_le _) h1) (not_lt.mpr hgd)
 
 /-- **The gap form of `HardArgI`**: the conclusion only for the components `g` of `y′` at the level `v(i)` that are not
-components at the level `s`, lie above the old child `ψ_s(y)`, have a head subscript above `s`, and are at most the
-old state `H s y`. -/
+components at the level `s`, lie above the old child `ψ_s(y)` and above the state `B` before `cs`, have a head subscript
+above `s`, and are at most the old state `H s y`. -/
 def HardGapI (M : Mat) (x : Nat) (ρ ρ' : Valn) (rk : Bool → Nat → Nat) : Prop :=
   ∀ i, i < x → ∀ (Lc : List Nat) (cs : Nat), CL (M.take x) i = Lc ++ [cs] →
     ρ'.v i = ρ.v i → PO ρ ρ' cs → PV2 M ρ ρ' cs →
@@ -1428,11 +1432,11 @@ def HardGapI (M : Mat) (x : Nat) (ρ ρ' : Valn) (rk : Bool → Nat → Nat) : P
     (lt (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) y = true ∧ lt (psi (ρ.v i) z z) (psi s y z) = true) →
     (split y' (psi (succ s) z z)).1 < (split y (psi (succ s) z z)).1 →
     ∀ g ∈ comps (ρ.v i) y', g ∉ comps s y' → psi s y z < g → lt s (lev g) = true → g ≤ H s y →
-      g ≤ H s y'
+      spArg (ρ.v i) z (sumN (Lc.map ρ.o)) < g → g ≤ H s y'
 
 theorem HardArgI.toGap {M : Mat} {x : Nat} {ρ ρ' : Valn} {rk : Bool → Nat → Nat} (h : HardArgI M x ρ ρ' rk) :
     HardGapI M x ρ ρ' rk :=
-  fun i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi g hg _ _ _ _ =>
+  fun i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi g hg _ _ _ _ _ =>
     h i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi g hg
 
 section
