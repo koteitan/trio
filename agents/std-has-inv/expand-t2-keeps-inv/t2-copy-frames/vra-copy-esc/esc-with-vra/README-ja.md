@@ -13,12 +13,14 @@
 1. `u` は `P` での `i` の段であり、`i` が守られた列（`P` の行 1 で `r` の子孫）なら `u ≤ V` である。
 2. `i` は守られた列で、`P` での `i` の段 `u′ > V` について `u = f(u′)` である（`f = shf V V′`、`V = v_P(r)`、`V′ = v_N(r + L)`）。
 
-Lean: `T2VRACopyEsc4`, `t2VRACopyEsc4_of_3`, `copyFrame_VRA_high`, `vsmallRAll_expand_t2V3U4`, `hN_of_in4`, `hN_res6`, `inv3V3_resCpF4` (`V3ACpFEsc4.lean`); `comps_sh_fwd`, `qVRAt_sh_high` (`V3ACpFHigh.lean`); 途中の形 `T2VRACopyEsc3`, `t2VRACopyEsc3_of_2`, `vsmallRAll_expand_t2V3U3` (`V3ACpFCopyEsc3.lean`); 分割 `t2VRACopyEsc4_of_lev`, `hE4_of_lev` (`V3ACpFEscLev.lean`)
+Lean: `T2VRACopyEsc4`, `t2VRACopyEsc4_of_3`, `copyFrame_VRA_high`, `vsmallRAll_expand_t2V3U4`, `hN_of_in4`, `hN_res6`, `inv3V3_resCpF4` (`V3ACpFEsc4.lean`); `comps_sh_fwd`, `qVRAt_sh_high` (`V3ACpFHigh.lean`); 途中の形 `T2VRACopyEsc3`, `t2VRACopyEsc3_of_2`, `vsmallRAll_expand_t2V3U3` (`V3ACpFCopyEsc3.lean`); 分割 `t2VRACopyEsc4_of_lev`, `hE4_of_lev` (`V3ACpFEscLev.lean`), `t2VRACopyEsc4_of_lev3`, `hE4_of_lev3`, `inv3V3_resCpF7` (`V3ACpFVpKG.lean`)
 
 ## ツリー
 
-- 🚨 [copy-levels](copy-levels/README-ja.md) — 写しの列の段はどれも、元の列の段か、`V` より上の段の像か、`V′` である（`T2VRACopyLev`）
-- 🚨 [copy-level-vp](copy-level-vp/README-ja.md) — 守られた写しの列の段 `V′` で、枠は `VSmallRAll` の条件を満たす（`T2VRACopyVp`。`T2VRACopyVp2` に狭めた）
+- 🚨 [copy-levels](copy-levels/README-ja.md) — 写しの列の段はどれも、元の列の段か、`V` より上の段の像か、`V′` である（`T2VRACopyLev3`）
+- 🟡 [copy-level-vp](copy-level-vp/README-ja.md) — 守られた写しの列の段 `V′` で、枠は `VSmallRAll` の条件を満たす（`T2VRACopyVp`）
+
+依存（子ではない）: [kag-prefix](../../kag-prefix/README-ja.md)
 
 ## ポイント
 
@@ -32,4 +34,4 @@ Lean: `T2VRACopyEsc4`, `t2VRACopyEsc4_of_3`, `copyFrame_VRA_high`, `vsmallRAll_e
   - 選択肢 2 が成り立つ: 8,309 対（すべて守られた列）。
   - どちらも成り立たない: 2,450 対。すべて守られた列で `u = V′`（12,008 成分。外れるものは 0 個）。最小の例: `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,0,0)(4,2,0)(5,3,1)(6,3,1)(7,1,0)(1,1,1)`、`n = 2`、`M[1]` の列 5、`V = 0`、`V′ = 1`。
   - 守られない列では、写しの段はどれも元の列の段である。
-- この主張は 2 つの子に分けてある（Lean で証明済み、`t2VRACopyEsc4_of_lev`・`hE4_of_lev`）: 成分に触れない段の対応（copy-levels: `N` での `i + L` の段 `u ≤ v_N(i + L)` はどれも、形 1 か、形 2 か、`V′` である。標本の（枠, 段）の対 184,452 個で、成分のあるなしによらず例外 0）と、守られた列の段 `V′` での `N` の枠の `QVRAt`（copy-level-vp）。3 つ目の場合には、`T2VRACopyEsc4` の前提が `QVRAt` と矛盾する。
+- この主張は、成分に触れない段の対応（copy-levels: `N` での `i + L` の段 `u ≤ v_N(i + L)` はどれも、形 1 か、形 2 か、`V′` であり、`V′` のときは `V` が元の列の段である。標本の（枠, 段）の対 184,452 個で、成分のあるなしによらず例外 0）と `T2VRAK KG2T`（kag-prefix）から出る（Lean で証明済み、`t2VRACopyEsc4_of_lev3`・`hE4_of_lev3`）。3 つ目の場合には、段 `V` での `KG2T` が `N` の枠の段 `V′` での `QVRAt` を与え（`qVRAt_sh_Vp`、copy-level-vp）、これが `T2VRACopyEsc4` の前提と矛盾する。`inv3V3_resCpF7` は、葉 `FDInLow2`・`T2VRACDomT`・`T2VRASeedCLast2`・`T2VRACopyLev3` と `KG2T` での帰納法である。
