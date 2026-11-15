@@ -1,0 +1,95 @@
+SET graftM36.pkl {"A.FAIL": 4987, "A.cases": 83393, "D1.FAIL": 936, "D1.cases": 25537, "D1T.FAIL": 936, "D1T.cases": 11502, "P.FAIL": 3300, "P.cases": 12186, "T.FAIL": 4987, "T.cases": 52165, "VSmallF.cases": 51104}
+SET graftM36x.pkl {"A.FAIL": 9658, "A.cases": 165041, "D1.FAIL": 1673, "D1.cases": 49471, "D1T.FAIL": 1673, "D1T.cases": 22398, "P.FAIL": 5939, "P.cases": 23671, "T.FAIL": 9658, "T.cases": 103788, "VSmallF.cases": 97735}
+SET lift1.pkl {"A.FAIL": 11342, "A.cases": 239088, "D1.FAIL": 1994, "D1.cases": 70677, "D1T.FAIL": 1994, "D1T.cases": 35136, "P.FAIL": 6765, "P.cases": 39031, "T.FAIL": 11337, "T.cases": 157680, "VSmallF.cases": 137747}
+SET lift2.pkl {"A.FAIL": 12339, "A.cases": 373420, "D1.FAIL": 2108, "D1.cases": 103772, "D1T.FAIL": 2108, "D1T.cases": 55625, "P.FAIL": 7225, "P.cases": 62749, "T.FAIL": 12317, "T.cases": 254872, "VSmallF.cases": 196809}
+SET g36_1.pkl {"A.FAIL": 12433, "A.cases": 381682, "D1.FAIL": 2160, "D1.cases": 109359, "D1T.FAIL": 2160, "D1T.cases": 57882, "P.FAIL": 7225, "P.cases": 63613, "T.FAIL": 12411, "T.cases": 258257, "VSmallF.cases": 210657}
+SET g36_2.pkl {"A.FAIL": 12643, "A.cases": 398088, "D1.FAIL": 2263, "D1.cases": 119594, "D1T.FAIL": 2263, "D1T.cases": 61236, "P.FAIL": 7225, "P.cases": 64768, "T.FAIL": 12621, "T.cases": 263166, "VSmallF.cases": 231474}
+SET hunt_found.pkl {"A.FAIL": 12643, "A.cases": 398388, "D1.FAIL": 2263, "D1.cases": 119698, "D1T.FAIL": 2263, "D1T.cases": 61318, "P.FAIL": 7225, "P.cases": 64910, "T.FAIL": 12621, "T.cases": 263426, "VSmallF.cases": 231695}
+SET graft36.pkl {"A.FAIL": 12643, "A.cases": 399679, "D1.FAIL": 2263, "D1.cases": 120562, "D1T.FAIL": 2263, "D1T.cases": 61600, "P.FAIL": 7225, "P.cases": 65015, "T.FAIL": 12621, "T.cases": 263829, "VSmallF.cases": 233613}
+SET graft36b.pkl {"A.FAIL": 12681, "A.cases": 414166, "D1.FAIL": 2282, "D1.cases": 129878, "D1T.FAIL": 2282, "D1T.cases": 64742, "P.FAIL": 7225, "P.cases": 66150, "T.FAIL": 12659, "T.cases": 268450, "VSmallF.cases": 253545}
+SET graft36c.pkl {"A.FAIL": 12791, "A.cases": 430636, "D1.FAIL": 2328, "D1.cases": 140112, "D1T.FAIL": 2328, "D1T.cases": 68198, "P.FAIL": 7225, "P.cases": 67364, "T.FAIL": 12769, "T.cases": 273679, "VSmallF.cases": 274518}
+SET cex36.pkl {"A.FAIL": 12791, "A.cases": 430651, "D1.FAIL": 2328, "D1.cases": 140122, "D1T.FAIL": 2328, "D1T.cases": 68201, "P.FAIL": 7225, "P.cases": 67365, "T.FAIL": 12769, "T.cases": 273683, "VSmallF.cases": 274539}
+SET graft4.pkl {"A.FAIL": 13706, "A.cases": 474570, "D1.FAIL": 2538, "D1.cases": 153840, "D1T.FAIL": 2538, "D1T.cases": 76928, "P.FAIL": 7745, "P.cases": 75756, "T.FAIL": 13669, "T.cases": 305493, "VSmallF.cases": 301646}
+SET graft5.pkl {"A.FAIL": 13986, "A.cases": 508998, "D1.FAIL": 2605, "D1.cases": 165586, "D1T.FAIL": 2605, "D1T.cases": 85888, "P.FAIL": 8011, "P.cases": 90205, "T.FAIL": 13949, "T.cases": 334947, "VSmallF.cases": 323924}
+SET graft2.pkl {"A.FAIL": 16133, "A.cases": 556205, "D1.FAIL": 3068, "D1.cases": 180807, "D1T.FAIL": 3068, "D1T.cases": 94750, "P.FAIL": 9335, "P.cases": 100793, "T.FAIL": 16094, "T.cases": 367349, "VSmallF.cases": 354446}
+SET graft3.pkl {"A.FAIL": 18270, "A.cases": 597424, "D1.FAIL": 3619, "D1.cases": 196540, "D1T.FAIL": 3619, "D1T.cases": 103317, "P.FAIL": 10689, "P.cases": 108638, "T.FAIL": 18225, "T.cases": 393128, "VSmallF.cases": 385606}
+SET graftQ1.pkl {"A.FAIL": 19780, "A.cases": 700206, "D1.FAIL": 3624, "D1.cases": 219462, "D1T.FAIL": 3619, "D1T.cases": 115178, "P.FAIL": 10689, "P.cases": 124358, "T.FAIL": 19614, "T.cases": 475560, "VSmallF.cases": 430466}
+SET graftH.pkl {"A.FAIL": 19858, "A.cases": 717390, "D1.FAIL": 3663, "D1.cases": 229143, "D1T.FAIL": 3658, "D1T.cases": 118844, "P.FAIL": 10689, "P.cases": 125646, "T.FAIL": 19692, "T.cases": 481263, "VSmallF.cases": 448718}
+SET graftD.pkl {"A.FAIL": 21575, "A.cases": 745419, "D1.FAIL": 4131, "D1.cases": 240510, "D1T.FAIL": 4126, "D1T.cases": 125451, "P.FAIL": 11819, "P.cases": 135213, "T.FAIL": 21409, "T.cases": 500976, "VSmallF.cases": 471294}
+SET graftF.pkl {"A.FAIL": 21575, "A.cases": 772176, "D1.FAIL": 4131, "D1.cases": 248733, "D1T.FAIL": 4126, "D1T.cases": 128605, "P.FAIL": 11819, "P.cases": 136039, "T.FAIL": 21409, "T.cases": 509170, "VSmallF.cases": 483617}
+SET graftG.pkl {"A.FAIL": 21575, "A.cases": 805927, "D1.FAIL": 4131, "D1.cases": 258503, "D1T.FAIL": 4126, "D1T.cases": 135487, "P.FAIL": 11819, "P.cases": 142021, "T.FAIL": 21409, "T.cases": 535339, "VSmallF.cases": 494793}
+SET graftE.pkl {"A.FAIL": 23683, "A.cases": 837623, "D1.FAIL": 4958, "D1.cases": 272533, "D1T.FAIL": 4953, "D1T.cases": 143514, "P.FAIL": 13459, "P.cases": 151349, "T.FAIL": 23515, "T.cases": 556594, "VSmallF.cases": 520749}
+SET graftw1.pkl {"A.FAIL": 26471, "A.cases": 882532, "D1.FAIL": 5702, "D1.cases": 292910, "D1T.FAIL": 5697, "D1T.cases": 153378, "P.FAIL": 15563, "P.cases": 158673, "T.FAIL": 26303, "T.cases": 580466, "VSmallF.cases": 558948}
+SET graftw2.pkl {"A.FAIL": 29555, "A.cases": 930720, "D1.FAIL": 6639, "D1.cases": 313279, "D1T.FAIL": 6634, "D1T.cases": 163556, "P.FAIL": 17723, "P.cases": 167374, "T.FAIL": 29387, "T.cases": 609422, "VSmallF.cases": 596114}
+SET graftQ2.pkl {"A.FAIL": 32328, "A.cases": 1058023, "D1.FAIL": 6639, "D1.cases": 341756, "D1T.FAIL": 6634, "D1T.cases": 176917, "P.FAIL": 17723, "P.cases": 182357, "T.FAIL": 31874, "T.cases": 707608, "VSmallF.cases": 648731}
+SET graftA1.pkl {"A.FAIL": 32461, "A.cases": 1212115, "D1.FAIL": 6667, "D1.cases": 369629, "D1T.FAIL": 6641, "D1T.cases": 193895, "P.FAIL": 17723, "P.cases": 201860, "T.FAIL": 31959, "T.cases": 810503, "VSmallF.cases": 688357}
+SET graftA2.pkl {"A.FAIL": 32927, "A.cases": 1348037, "D1.FAIL": 6780, "D1.cases": 395133, "D1T.FAIL": 6705, "D1T.cases": 209468, "P.FAIL": 17959, "P.cases": 219088, "T.FAIL": 32338, "T.cases": 900146, "VSmallF.cases": 724582}
+SET graftU.pkl {"A.FAIL": 33051, "A.cases": 1371069, "D1.FAIL": 6842, "D1.cases": 407404, "D1T.FAIL": 6767, "D1T.cases": 214780, "P.FAIL": 17959, "P.cases": 221892, "T.FAIL": 32462, "T.cases": 908857, "VSmallF.cases": 749088}
+SET graftF_a.pkl {"A.FAIL": 33051, "A.cases": 1397403, "D1.FAIL": 6842, "D1.cases": 415533, "D1T.FAIL": 6767, "D1T.cases": 217904, "P.FAIL": 17959, "P.cases": 222716, "T.FAIL": 32462, "T.cases": 916980, "VSmallF.cases": 761298}
+SET graftF_b.pkl {"A.FAIL": 33051, "A.cases": 1423933, "D1.FAIL": 6842, "D1.cases": 423692, "D1T.FAIL": 6767, "D1T.cases": 221027, "P.FAIL": 17959, "P.cases": 223541, "T.FAIL": 32462, "T.cases": 925163, "VSmallF.cases": 773546}
+SET graftC.pkl {"A.FAIL": 33051, "A.cases": 1442457, "D1.FAIL": 6842, "D1.cases": 430346, "D1T.FAIL": 6767, "D1T.cases": 225920, "P.FAIL": 17959, "P.cases": 227173, "T.FAIL": 32462, "T.cases": 940628, "VSmallF.cases": 781401}
+SET graft_b2.pkl {"A.FAIL": 34314, "A.cases": 1482688, "D1.FAIL": 7158, "D1.cases": 445963, "D1T.FAIL": 7083, "D1T.cases": 234777, "P.FAIL": 18981, "P.cases": 237356, "T.FAIL": 33725, "T.cases": 966010, "VSmallF.cases": 813173}
+SET graft_sib.pkl {"A.FAIL": 36035, "A.cases": 1511836, "D1.FAIL": 7713, "D1.cases": 459449, "D1T.FAIL": 7638, "D1T.cases": 242202, "P.FAIL": 20569, "P.cases": 244098, "T.FAIL": 35446, "T.cases": 983776, "VSmallF.cases": 842630}
+SET graftR.pkl {"A.FAIL": 36182, "A.cases": 1553283, "D1.FAIL": 7767, "D1.cases": 475453, "D1T.FAIL": 7692, "D1T.cases": 248947, "P.FAIL": 20601, "P.cases": 248254, "T.FAIL": 35590, "T.cases": 1000527, "VSmallF.cases": 873092}
+SET grafts_ab.pkl {"A.FAIL": 36182, "A.cases": 1553283, "D1.FAIL": 7767, "D1.cases": 475453, "D1T.FAIL": 7692, "D1T.cases": 248947, "P.FAIL": 20601, "P.cases": 248254, "T.FAIL": 35590, "T.cases": 1000527, "VSmallF.cases": 873092}
+SET Cprime.pkl {"A.FAIL": 36195, "A.cases": 1617477, "D1.FAIL": 7773, "D1.cases": 485294, "D1T.FAIL": 7692, "D1T.cases": 254353, "P.FAIL": 20601, "P.cases": 254063, "T.FAIL": 35596, "T.cases": 1042513, "VSmallF.cases": 885239}
+SET b2grow1.pkl {"A.FAIL": 38348, "A.cases": 1651245, "D1.FAIL": 8343, "D1.cases": 499260, "D1T.FAIL": 8262, "D1T.cases": 262497, "P.FAIL": 22421, "P.cases": 263293, "T.FAIL": 37749, "T.cases": 1063700, "VSmallF.cases": 914671}
+SET b2grow2.pkl {"A.FAIL": 41471, "A.cases": 1714902, "D1.FAIL": 9022, "D1.cases": 519548, "D1T.FAIL": 8941, "D1T.cases": 273577, "P.FAIL": 24546, "P.cases": 277153, "T.FAIL": 40872, "T.cases": 1105544, "VSmallF.cases": 956264}
+SET b2t0test.pkl {"A.FAIL": 41669, "A.cases": 1717410, "D1.FAIL": 9100, "D1.cases": 520727, "D1T.FAIL": 9019, "D1T.cases": 274387, "P.FAIL": 24744, "P.cases": 278195, "T.FAIL": 41070, "T.cases": 1107473, "VSmallF.cases": 958706}
+SET cbadext.pkl {"A.FAIL": 41738, "A.cases": 1740100, "D1.FAIL": 9100, "D1.cases": 528555, "D1T.FAIL": 9019, "D1T.cases": 279646, "P.FAIL": 24744, "P.cases": 284456, "T.FAIL": 41070, "T.cases": 1124434, "VSmallF.cases": 975212}
+SET d3s.pkl {"A.FAIL": 41758, "A.cases": 1863229, "D1.FAIL": 9107, "D1.cases": 543399, "D1T.FAIL": 9019, "D1T.cases": 288720, "P.FAIL": 24744, "P.cases": 296174, "T.FAIL": 41077, "T.cases": 1208568, "VSmallF.cases": 993177}
+SET deep2.pkl {"A.FAIL": 41780, "A.cases": 1992439, "D1.FAIL": 9117, "D1.cases": 558688, "D1T.FAIL": 9019, "D1T.cases": 298221, "P.FAIL": 24744, "P.cases": 308523, "T.FAIL": 41084, "T.cases": 1297732, "VSmallF.cases": 1011682}
+SET deep3.pkl {"A.FAIL": 41818, "A.cases": 2120839, "D1.FAIL": 9126, "D1.cases": 573760, "D1T.FAIL": 9019, "D1T.cases": 307451, "P.FAIL": 24744, "P.cases": 320486, "T.FAIL": 41107, "T.cases": 1385451, "VSmallF.cases": 1029709}
+SET e3exp.pkl {"A.FAIL": 41820, "A.cases": 2196253, "D1.FAIL": 9128, "D1.cases": 587186, "D1T.FAIL": 9019, "D1T.cases": 316516, "P.FAIL": 24744, "P.cases": 333822, "T.FAIL": 41107, "T.cases": 1442683, "VSmallF.cases": 1044656}
+SET expP.pkl {"A.FAIL": 41833, "A.cases": 2258142, "D1.FAIL": 9131, "D1.cases": 599709, "D1T.FAIL": 9019, "D1T.cases": 323424, "P.FAIL": 24744, "P.cases": 341350, "T.FAIL": 41113, "T.cases": 1483695, "VSmallF.cases": 1059696}
+SET ext1.pkl {"A.FAIL": 41833, "A.cases": 2281895, "D1.FAIL": 9131, "D1.cases": 605906, "D1T.FAIL": 9019, "D1T.cases": 326990, "P.FAIL": 24744, "P.cases": 345215, "T.FAIL": 41113, "T.cases": 1500177, "VSmallF.cases": 1067505}
+SET ext1x.pkl {"A.FAIL": 41833, "A.cases": 2348823, "D1.FAIL": 9131, "D1.cases": 618845, "D1T.FAIL": 9019, "D1T.cases": 333922, "P.FAIL": 24744, "P.cases": 352454, "T.FAIL": 41113, "T.cases": 1543922, "VSmallF.cases": 1082284}
+SET ext2b2.pkl {"A.FAIL": 41913, "A.cases": 2374965, "D1.FAIL": 9137, "D1.cases": 627596, "D1T.FAIL": 9019, "D1T.cases": 338528, "P.FAIL": 24744, "P.cases": 356168, "T.FAIL": 41163, "T.cases": 1559475, "VSmallF.cases": 1099510}
+SET ext2b2G.pkl {"A.FAIL": 42017, "A.cases": 2400606, "D1.FAIL": 9140, "D1.cases": 635338, "D1T.FAIL": 9019, "D1T.cases": 342640, "P.FAIL": 24744, "P.cases": 359296, "T.FAIL": 41227, "T.cases": 1574725, "VSmallF.cases": 1115270}
+SET ext2b2S.pkl {"A.FAIL": 42100, "A.cases": 2428034, "D1.FAIL": 9149, "D1.cases": 645074, "D1T.FAIL": 9019, "D1T.cases": 347751, "P.FAIL": 24744, "P.cases": 363904, "T.FAIL": 41277, "T.cases": 1591370, "VSmallF.cases": 1133878}
+SET ext2b2Sf.pkl {"A.FAIL": 42100, "A.cases": 2428034, "D1.FAIL": 9149, "D1.cases": 645074, "D1T.FAIL": 9019, "D1T.cases": 347751, "P.FAIL": 24744, "P.cases": 363904, "T.FAIL": 41277, "T.cases": 1591370, "VSmallF.cases": 1133878}
+SET ext2b2St.pkl {"A.FAIL": 42183, "A.cases": 2455462, "D1.FAIL": 9158, "D1.cases": 654810, "D1T.FAIL": 9019, "D1T.cases": 352862, "P.FAIL": 24744, "P.cases": 368512, "T.FAIL": 41327, "T.cases": 1608015, "VSmallF.cases": 1152486}
+SET ext3s.pkl {"A.FAIL": 42184, "A.cases": 2509992, "D1.FAIL": 9159, "D1.cases": 664905, "D1T.FAIL": 9019, "D1T.cases": 359962, "P.FAIL": 24744, "P.cases": 379261, "T.FAIL": 41327, "T.cases": 1650399, "VSmallF.cases": 1164002}
+SET graftA.pkl {"A.FAIL": 42283, "A.cases": 2544944, "D1.FAIL": 9181, "D1.cases": 675842, "D1T.FAIL": 9027, "D1T.cases": 366539, "P.FAIL": 24744, "P.cases": 387573, "T.FAIL": 41393, "T.cases": 1672715, "VSmallF.cases": 1181326}
+SET graftAb.pkl {"A.FAIL": 42283, "A.cases": 2544944, "D1.FAIL": 9181, "D1.cases": 675842, "D1T.FAIL": 9027, "D1T.cases": 366539, "P.FAIL": 24744, "P.cases": 387573, "T.FAIL": 41393, "T.cases": 1672715, "VSmallF.cases": 1181326}
+SET graftAn.pkl {"A.FAIL": 42382, "A.cases": 2579896, "D1.FAIL": 9203, "D1.cases": 686779, "D1T.FAIL": 9035, "D1T.cases": 373116, "P.FAIL": 24744, "P.cases": 395885, "T.FAIL": 41459, "T.cases": 1695031, "VSmallF.cases": 1198650}
+SET graftB.pkl {"A.FAIL": 42500, "A.cases": 2624431, "D1.FAIL": 9218, "D1.cases": 700374, "D1T.FAIL": 9045, "D1T.cases": 382680, "P.FAIL": 24764, "P.cases": 409967, "T.FAIL": 41543, "T.cases": 1727381, "VSmallF.cases": 1220219}
+SET graftBb.pkl {"A.FAIL": 43670, "A.cases": 2635510, "D1.FAIL": 9533, "D1.cases": 706197, "D1T.FAIL": 9360, "D1T.cases": 386406, "P.FAIL": 25856, "P.cases": 413423, "T.FAIL": 42713, "T.cases": 1735193, "VSmallF.cases": 1233737}
+SET graftBb2.pkl {"A.FAIL": 43802, "A.cases": 2679806, "D1.FAIL": 9556, "D1.cases": 719503, "D1T.FAIL": 9372, "D1T.cases": 395576, "P.FAIL": 25872, "P.cases": 426556, "T.FAIL": 42811, "T.cases": 1766823, "VSmallF.cases": 1254892}
+SET graftBb2G.pkl {"A.FAIL": 43896, "A.cases": 2723973, "D1.FAIL": 9568, "D1.cases": 733092, "D1T.FAIL": 9374, "D1T.cases": 405238, "P.FAIL": 25872, "P.cases": 440197, "T.FAIL": 42861, "T.cases": 1798999, "VSmallF.cases": 1276362}
+SET graftBb2S.pkl {"A.FAIL": 44001, "A.cases": 2764740, "D1.FAIL": 9587, "D1.cases": 745571, "D1T.FAIL": 9383, "D1T.cases": 413370, "P.FAIL": 25888, "P.cases": 452545, "T.FAIL": 42938, "T.cases": 1826984, "VSmallF.cases": 1296349}
+SET graftBb2Sf.pkl {"A.FAIL": 44703, "A.cases": 2771415, "D1.FAIL": 9782, "D1.cases": 749138, "D1T.FAIL": 9578, "D1T.cases": 415584, "P.FAIL": 26564, "P.cases": 454849, "T.FAIL": 43640, "T.cases": 1831628, "VSmallF.cases": 1304707}
+SET graftBb2St.pkl {"A.FAIL": 44789, "A.cases": 2812680, "D1.FAIL": 9798, "D1.cases": 761707, "D1T.FAIL": 9583, "D1T.cases": 423805, "P.FAIL": 26564, "P.cases": 467510, "T.FAIL": 43697, "T.cases": 1860055, "VSmallF.cases": 1324756}
+SET graftBb2St_g0.pkl {"A.FAIL": 44906, "A.cases": 2849855, "D1.FAIL": 9819, "D1.cases": 773181, "D1T.FAIL": 9590, "D1T.cases": 431084, "P.FAIL": 26564, "P.cases": 479707, "T.FAIL": 43770, "T.cases": 1884613, "VSmallF.cases": 1343422}
+SET graftBb2St_g1.pkl {"A.FAIL": 45015, "A.cases": 2896020, "D1.FAIL": 9830, "D1.cases": 786618, "D1T.FAIL": 9592, "D1T.cases": 440698, "P.FAIL": 26564, "P.cases": 496239, "T.FAIL": 43836, "T.cases": 1918460, "VSmallF.cases": 1364443}
+SET graftBb2St_g2.pkl {"A.FAIL": 45141, "A.cases": 2933122, "D1.FAIL": 9850, "D1.cases": 798063, "D1T.FAIL": 9602, "D1T.cases": 447963, "P.FAIL": 26564, "P.cases": 505769, "T.FAIL": 43927, "T.cases": 1943051, "VSmallF.cases": 1383061}
+SET graftBb2St_p0.pkl {"A.FAIL": 45267, "A.cases": 2970224, "D1.FAIL": 9870, "D1.cases": 809508, "D1T.FAIL": 9612, "D1T.cases": 455228, "P.FAIL": 26564, "P.cases": 515299, "T.FAIL": 44018, "T.cases": 1967642, "VSmallF.cases": 1401679}
+SET graftBb2St_p1.pkl {"A.FAIL": 45369, "A.cases": 3008383, "D1.FAIL": 9882, "D1.cases": 821410, "D1T.FAIL": 9615, "D1T.cases": 463072, "P.FAIL": 26564, "P.cases": 526224, "T.FAIL": 44078, "T.cases": 1993635, "VSmallF.cases": 1421959}
+SET graftBb2St_x0.pkl {"A.FAIL": 45480, "A.cases": 3045285, "D1.FAIL": 9900, "D1.cases": 832825, "D1T.FAIL": 9623, "D1T.cases": 470322, "P.FAIL": 26564, "P.cases": 535591, "T.FAIL": 44154, "T.cases": 2018065, "VSmallF.cases": 1440554}
+SET graftBb2St_x1.pkl {"A.FAIL": 45552, "A.cases": 3083807, "D1.FAIL": 9912, "D1.cases": 845579, "D1T.FAIL": 9626, "D1T.cases": 477913, "P.FAIL": 26564, "P.cases": 545820, "T.FAIL": 44199, "T.cases": 2043156, "VSmallF.cases": 1460636}
+SET graftBb2St_x2.pkl {"A.FAIL": 45649, "A.cases": 3121973, "D1.FAIL": 9930, "D1.cases": 858068, "D1T.FAIL": 9632, "D1T.cases": 485265, "P.FAIL": 26564, "P.cases": 555724, "T.FAIL": 44265, "T.cases": 2068079, "VSmallF.cases": 1480381}
+SET graftBn.pkl {"A.FAIL": 45757, "A.cases": 3166684, "D1.FAIL": 9940, "D1.cases": 871675, "D1T.FAIL": 9637, "D1T.cases": 494820, "P.FAIL": 26564, "P.cases": 569814, "T.FAIL": 44339, "T.cases": 2100475, "VSmallF.cases": 1501930}
+SET graftBn2.pkl {"A.FAIL": 45791, "A.cases": 3209678, "D1.FAIL": 9945, "D1.cases": 885226, "D1T.FAIL": 9640, "D1T.cases": 504641, "P.FAIL": 26564, "P.cases": 584756, "T.FAIL": 44361, "T.cases": 2132639, "VSmallF.cases": 1523704}
+SET shapegrow.pkl {"A.FAIL": 47275, "A.cases": 3235184, "D1.FAIL": 10393, "D1.cases": 895228, "D1T.FAIL": 10088, "D1T.cases": 511472, "P.FAIL": 27780, "P.cases": 592653, "T.FAIL": 45845, "T.cases": 2152561, "VSmallF.cases": 1546398}
+SET std_a.pkl {"A.FAIL": 47275, "A.cases": 3239808, "D1.FAIL": 10393, "D1.cases": 897852, "D1T.FAIL": 10088, "D1T.cases": 512404, "P.FAIL": 27780, "P.cases": 592934, "T.FAIL": 45845, "T.cases": 2153962, "VSmallF.cases": 1552649}
+SET std_ab2.pkl {"A.FAIL": 47275, "A.cases": 3240023, "D1.FAIL": 10393, "D1.cases": 897992, "D1T.FAIL": 10088, "D1T.cases": 512518, "P.FAIL": 27780, "P.cases": 592999, "T.FAIL": 45845, "T.cases": 2154145, "VSmallF.cases": 1553076}
+SET std_ab2G.pkl {"A.FAIL": 47275, "A.cases": 3240136, "D1.FAIL": 10393, "D1.cases": 898068, "D1T.FAIL": 10088, "D1T.cases": 512574, "P.FAIL": 27780, "P.cases": 593020, "T.FAIL": 45845, "T.cases": 2154232, "VSmallF.cases": 1553326}
+SET std_ab2S.pkl {"A.FAIL": 47275, "A.cases": 3240238, "D1.FAIL": 10393, "D1.cases": 898132, "D1T.FAIL": 10088, "D1T.cases": 512632, "P.FAIL": 27780, "P.cases": 593064, "T.FAIL": 45845, "T.cases": 2154328, "VSmallF.cases": 1553503}
+SET std_an2.pkl {"A.FAIL": 47275, "A.cases": 3244825, "D1.FAIL": 10393, "D1.cases": 900728, "D1T.FAIL": 10088, "D1T.cases": 513551, "P.FAIL": 27780, "P.cases": 593357, "T.FAIL": 45845, "T.cases": 2155700, "VSmallF.cases": 1559736}
+SET t0ext.pkl {"A.FAIL": 47287, "A.cases": 3318345, "D1.FAIL": 10399, "D1.cases": 911404, "D1T.FAIL": 10088, "D1T.cases": 519899, "P.FAIL": 27780, "P.cases": 600232, "T.FAIL": 45847, "T.cases": 2204932, "VSmallF.cases": 1572729}
+     47287 A.FAIL
+   3318345 A.cases
+     10399 D1.FAIL
+    911404 D1.cases
+     10088 D1T.FAIL
+    519899 D1T.cases
+     27780 P.FAIL
+    600232 P.cases
+     45847 T.FAIL
+   2204932 T.cases
+   1572729 VSmallF.cases
+EX A.FAIL (14, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(7,1,0)(5,1,0)(6,2,0)(7,0,0)', '(0, 4, 5)')
+EX D1.FAIL (14, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(7,1,0)(5,1,0)(6,2,0)(7,0,0)', '(0, 4, 5)')
+EX D1T.FAIL (19, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(4,0,0)', '(7, 8, 12)')
+EX P.FAIL (23, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(7,0,0)', '(7, 8, 12)')
+EX T.FAIL (19, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(4,0,0)', '(7, 8, 12)')
