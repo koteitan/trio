@@ -16,7 +16,7 @@ qn の場合: `P_0(x) = q ≠ r`、`CL M r = Lc ++ [q]`、`Lc ≠ []`。`V = v(r
 
 成り立つ部分は、未証明の補題を使わずに証明されている（`t2SeedQNDomFW_holds`）: `r` の段以上の切り口 `u ≤ V` では、`g ≤ B + Ω_{s′}`、または `V` の `u` での成分 `d` で `g ≤ d`。
 
-Lean: `T2SeedQNDomF` (`V3QNDomF.lean`), `t2SeedQNDom_ofF`; `V3AQNTerm.lean`, `V3AQNPath.lean`, `V3AQNCorner.lean`, `V3AQNLow.lean`, `V3AQNUntrigF.lean`, `V3AQNWeak.lean`, `V3AQNCex.lean`, `V3AQNCexQN.lean`（すべて名前空間 `Ytosk.AQN`）
+Lean: `T2SeedQNDomF` (`V3QNDomF.lean`), `t2SeedQNDom_ofF`; `V3AQNTerm.lean`, `V3AQNPath.lean`, `V3AQNCorner.lean`, `V3AQNLow.lean`, `V3AQNUntrigF.lean`, `V3AQNWeak.lean`, `V3AQNCex.lean`, `V3AQNCexFC.lean`, `V3AQNCexQN.lean`（すべて名前空間 `Ytosk.AQN`）
 
 ## ツリー
 
@@ -28,7 +28,7 @@ Lean: `T2SeedQNDomF` (`V3QNDomF.lean`), `t2SeedQNDom_ofF`; `V3AQNTerm.lean`, `V3
   `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,1,0)(8,2,1)(5,0,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)(6,1,1)(7,1,1)(4,2,1)`。
   標準形で（`CexF.standard`）、その値は評価の等式を満たし（`CexF.cons`）、配置は qn である（`CexF.config`）: `x` は列 24、`r` は列 8 = `(2,1,0)`、`q` は列 16 = `(3,2,1)`、`Lc = [9]`。`V = ω`、`r` の段は `V` だけで、切り口は `u = 0`。`s′ = ψ_0(Ω_{Ω_{ω²}})` で、切り口 `0` でのその成分 `g = Ω_{Ω_{ω²}}` が 5 つの上界のどれにも入らない（`CexF.not_t2SeedQNDomF`）。この行列について、歩の文脈 `StepCtx3` は Lean で証明していない。測定では、展開 `M[2]` の枠 `(8, 16)` で欄 `FrameClosed`（`tools/fdom_exact.py` の正確な `FrameDom`）が破れ、長さ 33 の標準形の接頭辞ですでに破れる（`cex_inv.py`）。
 - **道の段である切り口でも偽**: `../../t2-copy-frames/vra-qn-dom` の 26 列の行列 `CexV.M` で、段 `0` での `s′` の成分 `B + Ω_ω` も 5 つの上界のどれにも入らない（測定、`cex_check.py`）。
-- **ツリー全体への帰結**（`V3AQNCex.lean`）: `Inv3V3` の欄 `VSmallRAll` は 33 列の標準形で破れる。だから `translation_order_res30` の 17 個の順序の残りは、同時には成り立たない（`Cex.res30_hyps_false`）。詳しくは `../../t2-copy-frames/vra-qn-dom`。この補題を真の形で述べるには、先に `Inv3V3` の欄を変えなければならない。
+- **ツリー全体への帰結**（`V3AQNCex.lean`・`V3AQNCexFC.lean`）: `Inv3V3` の欄 `VSmallRAll` と `FrameClosed` は 33 列の標準形で破れる（`Cex.not_vsmallRAll`・`Cex.not_frameClosed`）。だから `translation_order_res30` の 17 個の順序の残りは、同時には成り立たない（`Cex.res30_hyps_false`）。詳しくは `../../t2-copy-frames/vra-qn-dom`。この補題を真の形で述べるには、先に `Inv3V3` の欄を変えなければならない。
 - 見つけ方: `graft3.py`（悪い根が `r` より上にある `t = 1` の展開は、`r` とその子の、持ち上げた写しを `q` の bump 子の中に置く。そのあと列 `bump(q)` を付ける）。4 集合の基 124 個から、qn の配置の標準形 3,692 個。主張はそのうち 2,286 個で破れる（`graft3_ext1x_deep2_e3exp_expP_cap200.log`。探索で出た標準形 4,793 個は `graft3_matrices.txt`）。ちょうど 2,286 個の展開 `M[2]` が `FrameClosed` を破り、行列そのものは `FrameClosed` を満たす（`graft_inv.py`・`graft3_inv_fields.log`）。86 集合にはこういう行列がなく、そこでは失敗 0（`qn6_*.log`・`qn4_expPt2.log`）。
 - 接ぎ木の行列（`graft3_matrices.txt`、SRO より下の標準形 4,793 個）でのほかの残り。`tmp/claude` と `tools` の既存の測定で測った（`graft_other.py`・`graft_other2.py`、ログは `graft3_other_residuals.log`・`graft3_other_residuals2.log`）: `VDomU`（`../../t2-copy-frames/v-dom` の残り、測定は `measure_vdu.py`）は 59,949 件のうち 177 件で破れ、59 個の行列で起きる。最小の例（29 列）は `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,1)(7,0,0)(8,1,1)(3,1,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(7,1,0)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,0,0)(12,1,1)(7,1,0)(3,2,1)` で、`n = 2`、`i = 5`、`c = 12`、`u = 0`。`T2VRASeedC`（6,636 件）、`T2VRACopyEsc2`（5,340 件）、`T2VRAPre`（81,646 件）、`FDshAt`（7,849 件、うち 2,286 件は前提が偽）、`KAG`（59,949 件）、葉の条件、`T2C2QKids`（16 件）には失敗が数えられなかった。ツリーのそのほかの残りは、これらの行列で測っていない。
 - 主張の欄と使う場所。欄は 1 つ（切り口 `u ≤ V` と成分ごとの、5 つの上界）。使う場所は `t2SeedQNDom_ofF`（`V3QNDomF.lean`）だけで、`T2VRAQNDom` と合わせて `T2SeedQNDom` を出す。それを `seed_frames_qn3V3`（`V3SeedVF.lean`）と `seed_frames_qn`（`V3T2SeedFr.lean`）が、`N = M[n]` の種の列 `r`・`q` の枠に使う: 第 1 欄は `frameDom_prefixB`（`FrameDom`。すべての切り口 `u ≤ V` を求める）を通して、第 2 欄は段 `V` で。
