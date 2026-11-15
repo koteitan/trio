@@ -1,0 +1,16 @@
+leanman: check started — leanman-id: a8525e  [lean]  draft_deps2.lean
+leanman: stop it with  ->  leanman kill a8525e
+primitive projections found: 0
+Ytosk.WfQnA18.t1_main_vlocSX3 live=true users(1)=[Ytosk.V3Main.qn_carrierV3]
+Ytosk.WfQnH3.hW_of_TP1_0 live=true users(1)=[Ytosk.WfQnA18.t1_main_vlocSX3]
+Ytosk.WfQnE2.hADζX_of_absDSX live=true users(1)=[Ytosk.WfQnA18.t1_main_vlocSX3]
+Ytosk.hAUζ_of_absUS live=true users(1)=[Ytosk.WfQnA18.t1_main_vlocSX3]
+Ytosk.WfQnH3.tplB_of_tpLoSX live=true users(1)=[Ytosk.WfQnA18.t1_main_vlocSX3]
+Ytosk.V3Main.qn_carrierV3 live=true users(1)=[Ytosk.V3Main.expOut1_of_step_inputs]
+Ytosk.tp1C_of_ph3cG live=true users(1)=[Ytosk.WfExQ2.inv3V3_of_parts]
+Ytosk.tp1WC_of_ph3cG live=true users(1)=[Ytosk.WfExQ2.inv3V3_of_parts]
+Ytosk.rwc_tp1 live=true users(1)=[Ytosk.tp1C_of_ph3cG]
+Ytosk.base_tp1 live=true users(2)=[Ytosk.hBaseV2_holds, Ytosk.hBaseR]
+total 13841
+leanman: green  [lean]  21s  leanman-id a8525e  exit 0
+exit 0

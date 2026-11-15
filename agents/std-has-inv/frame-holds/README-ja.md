@@ -4,24 +4,76 @@
 
 最後の列の枠の欄と葉の条件が、すべての標準形で成り立つ（`HFrameV3`）
 
-状態: 🚨 未証明
+状態: 🟡 帰着済み（まだ未証明の補題から Lean で証明済み）
 
 ## 補題
 
 標準形 `N`（`≠ SRO`、`≠ []`）と、`Cons N σ`・`Rk N rk`・`Good3 N σ` を満たす `σ`・`rk` について:
 
-- `FrameV3 N σ rk`: 最後の列の枠の欄
-- `TP1LeafG N σ`: 切り口の極限の葉の条件（`s < fsD(k, η)`）
-- `TP1WLeafG N σ`: 後続の葉がないことと、極限の葉の条件
+- `FrameV3 N σ rk`: `N` の最後の列 `x` の枠の 8 欄。どれも型 `t = 1`（`x` の行 1 が 0 でなく行 2 が 0、
+  `r = P_1(x)`、`q = P_0(x)`）の枠についての欄である:
+  - `q ≠ r`: `adsx`（`AbsDSX`）、`aus`（`AbsUS`）、`tplosx`（`TPLoSX`）
+  - `q = r`: `tploq`（`TPLoQ`）、`auw0`（`AbsUW0`）、`trigs`（`TrigS0`）、`tplon`（`TPLoN`）、`adn0`（`AbsDN0`）
+- `TP1LeafG N σ`: 切り口の極限の葉の条件（`s < fsD(k, η)`）。`N` のすべての枠について
+- `TP1WLeafG N σ`: 後続の葉がないことと、`η = 1` での極限の葉の条件
 
-Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG.lean`)
+`hFrameV3_iff_parts`（`V3AFrSplit.lean`）: `HFrameV3 ↔ HFrameQN ∧ HFrameLeaf ∧ HFrameUnused`。右辺が 3 つの子である。
+
+Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG.lean`),
+`hFrameV3_of_parts`, `hFrameV3_iff_parts`, `hFrameV3_of_pfx` (`V3AFrSplit.lean`)
 
 ## ツリー
 
-子はない。この補題は葉である。
+- 🚨 [frame-qn](frame-qn/README-ja.md) — 枠 `t = 1`・`q ≠ r` の 3 欄が、すべての標準形で成り立つ（`HFrameQN`）
+- 🚨 [frame-leaf](frame-leaf/README-ja.md) — 切り口の極限の葉が、すべての標準形で `s < fsD(k, η)` を満たす（`HFrameLeaf`）
+- 🚨 [frame-unused](frame-unused/README-ja.md) — どの定理も読まない 6 欄（`HFrameUnused`）。証明するのでなく `Inv3V3` から外す
 
 ## ポイント
 
-- すべての標準形についての主張で、帰納法の 1 歩に結びついていない。最後の列を除く歩と、3 つの展開の歩のすべてが使う（`ctx3`・`expOut1_of_step_inputs`）。
-- 以前の残り `HFrameV2`（最後の列の枠の 10 欄）と `HLeafV2` の新しい形である。以前の形のための測定: `tools/probe_hframe.py`・`tools/probe_frame7.py`・`tools/probe_leafg.py`。
-- 今の形では調べていない。次の一歩（未着手）: 今の形を欄ごとに測り、`N` 自身の `Inv3V3` から出る欄と、`N` の履歴が要る欄を分ける。
+- **どの欄が読まれているか。** 最上位の 2 定理について Lean で測った（このディレクトリの `draft_deps.lean`・
+  `draft_deps2.lean`、どちらも緑。`translation_order_res30` と `translation_surj_res39` から 13,841 個の定数に届く）:
+  - `Inv3V3.adsx`・`Inv3V3.aus`・`Inv3V3.tplosx`・`Inv3V3.tp1` を読む定理は 1 つだけで、
+    `V3Main.qn_carrierV3`（展開の歩 `t = 1`・`q ≠ r`）である。これが `WfQnA18.t1_main_vlocSX3` に渡す。
+  - `Inv3V3.tploq`・`Inv3V3.auw0`・`Inv3V3.trigs`・`Inv3V3.tplon`・`Inv3V3.adn0`・`Inv3V3.tp1w` は、届く定理の
+    どれも読まない。`Inv3V3.casesOn`・`Inv3V3.rec`・`Inv3V3.recOn` には届かず、届く定理の中に `Inv3V3`・`FrameV3` からの
+    原始的な射影もない。`q = r` のエンジン（`qr_carrierV3`・`qr_carrier_stepV3`）は、これらの欄を `M[n]` の
+    不変条件へ渡すだけである。
+  - `FrameV3.mk` を使う定理はない。`FrameV3` は `HFrameV3` か `FrameAtN` から取り出すだけである。
+- **読まれる欄が使われる場所**（`WfQnA18.t1_main_vlocSX3` のソースを読んだ）: 展開する行列 `M` の、最後の列の枠。
+  `TP1C` は `WfQnH3.hW_of_TP1_0` を通してだけ使われ、その枠は `i < x`、`c` は数える子、`i` と `c` がともに `D`
+  （`DepX M x true`）に入る `(i, c)` である。`AbsDSX` は `hADζX_of_absDSX`、`AbsUS` は `hAUζ_of_absUS`、`TPLoSX` は
+  `tplB_of_tpLoSX` を通す。
+- **`HFrameV3` を適用する場所**（grep）: `last_inv`（`N = M.take x`、最後の列を除いた付値）、`expOutV3_of_core` と
+  `t2_carrierV3U`（`N = M[n]`）、`WfExQ3.frameAtN_of_glob`（`N = M[n]`、`t = 1`、すべての付値）。これらの場所では、
+  欄を `Inv3V3 N` に入れるだけである。
+- **ここから出る道**（実行していない。既存のファイルの編集が要る）。
+  1. 読まれない 6 欄を `Inv3V3` から、枠の 5 欄を `FrameV3` から、`TP1WLeafG` を `HFrameV3` と `FrameAtN` から外す。
+     これで `frame-unused` は消える。
+  2. 読まれる 4 欄は、歩 `t = 1`・`q ≠ r` の `M` での入力としてだけ要る。そこでは `StepCtx3 M ρ rk` が使える。
+     すべての標準形 `N` で求めるのをやめ、そこで（`HQNInputsV3`、補題 `t1-qn-inputs` の欄として）求めれば、
+     `M` とその接頭辞の `Inv3V3`、最後の列を除く関係を循環なしに使える。今の形ではこれができない:
+     `inv3V3_res30` は `HFrameV3` から証明されているので、`HFrameV3` の証明は `Std N`・`Cons`・`Rk`・`Good3` しか使えない。
+- **今の形の欄ごとの測定**（`probe_fields.py`。Lean の形は `tmp/wf/WfExQ/audit3.py`・`tools/probe_frame7.py`・
+  `tools/probe_trigs0.py`・`tools/probe_leafg.py` のもの）。上限つきの測定: 100 MB 未満の 79 集合のそれぞれから
+  無作為に 6,000 個、SRO 未満の 352,923 個（`cap6000.json`）。例外はどの欄も 0。実例の数:
+
+  | 欄 | 実例 | 実例のある行列 |
+  |---|---|---|
+  | `adsx` | 212,833（うち 3,360 は悪い形の選言肢で成り立つ） | 62,765 |
+  | `aus` | 39,954 | 20,665 |
+  | `tplosx` | 458,103（うち 6,720 は悪い形の選言肢で成り立つ） | 80,612 |
+  | `TP1LeafG` | 250 | 189 |
+  | `TP1WLeafG` の極限の葉 | 212 | 160 |
+  | `TP1WLeafG` の後続の葉 | 0 | 0 |
+  | `tploq` | 386,042 | 20,220 |
+  | `auw0` | 1,121 | 568 |
+  | `trigs` | 5,254 | 5,254 |
+  | `tplon` | 22,574 | 5,853 |
+  | `adn0` | 11,596 | 3,234 |
+
+  測った行列のうち 130,016 個が枠 `t = 1`・`q ≠ r` を持つ。
+- 以前の測定 `tools/probe_hframe.py`・`tools/probe_frame7.py`・`tools/probe_leafg.py` は、以前の形 `HFrameV2`・
+  `HLeafV2` のためのものである。
+- ここにあるファイル: `probe_fields.py`（測定。`LIVEONLY=1` で読まれる欄だけ測る）、`dump.py`（1 つの行列の値・`D`・
+  始点・実例を印字する）、`draft_deps.lean`・`draft_deps2.lean`（欄の使われ方）、`cap6000.json`・`cap_cls.json`・
+  `full_small_live.json`（結果）、`sets_small.txt`（79 集合）。

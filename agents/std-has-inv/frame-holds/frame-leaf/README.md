@@ -1,0 +1,49 @@
+[← Back](../README.md) | [English](README.md) | [Japanese](README-ja.md)
+
+# frame-leaf
+
+the limit leaves of a cut satisfy `s < fsD(k, η)` at every standard matrix (`HFrameLeaf`)
+
+Status: 🚨 open
+
+## Lemma
+
+For every standard `N` (`≠ SRO`, `≠ []`) and every `σ`, `rk` with `Cons N σ`, `Rk N rk`, `Good3 N σ`: `TP1LeafG N σ`.
+
+`TP1LeafG N σ`: take a frame `(i, c)` of `N` (`c` a counted child of `i`, `B` the state before `c`,
+`o(c) = ψ_s(y)`) that rewrites (`B ≠ 0`, `B < y`, `Ω_{v(i)} < ψ_s(y)`), with no summand of `y` below `Ω_{s+1}` and
+`OHole y`. For every leaf pair `CPairG s B y s k` (a position on the last-summand path where `y` has `Ω_k` and `B`
+has `Ω_s`) with `k` a limit, `OHole k`, `s < k`: `s < fsD(k, ψ_{holeLev y}(1))`.
+
+`hFrameLeaf_of_pfx` (`V3AFrSplit.lean`) proves it from the shape form `HFrameLeafPfx`: at every such leaf pair,
+`s` is a sum-prefix of `k` (`∃ t, k = s + t`, Lean `k = app s t`).
+
+Lean: `HFrameLeaf`, `TP1LeafPfx`, `HFrameLeafPfx`, `tp1LeafG_of_pfx`, `hFrameLeaf_of_pfx`, `lt_fsD_app`
+(`V3AFrSplit.lean`), `TP1LeafG`, `CPairG`, `tp1C_of_ph3cG` (`V3TP1CutG.lean`)
+
+## Tree
+
+No children. This lemma is a leaf.
+
+## Points
+
+- Use: `tp1C_of_ph3cG` turns `PH3cG` and `TP1LeafG` into the field `tp1` (`TP1C`) of `Inv3V3`. That field is read
+  by one theorem, `V3Main.qn_carrierV3`, and inside `WfQnA18.t1_main_vlocSX3` only through `WfQnH3.hW_of_TP1_0`:
+  at the frames `(i, c)` of the expanded matrix `M` with `i < x`, `i` and `c` in `D` (`t = 1`, `q ≠ r`). The
+  statement here asks it at every frame of every standard matrix.
+- **Reduction to a shape** (proved): `tp1LeafG_of_pfx`. If `k = s + t` then `t ≠ 0` (as `s < k`), `t` has the hole
+  of `k`, `fsD(k, η) = s + fsD(t, η)` (`fsD_app`) and `fsD(t, η) ≠ 0` for `η ≠ 0` (`fsD_ne_z_oh`), so
+  `s < fsD(k, η)` for every `η ≠ 0` (`lt_fsD_app`). The index `ψ_{holeLev y}(1)` plays no role.
+- The leaf pairs are rare. Capped run of the parent (`../cap6000.json`, 352,923 matrices): 250 leaf pairs in 189
+  matrices, 0 failures of `TP1LeafG`; in 236 of them `s < fsD(k, 0)`, in the other 14 `s < fsD(k, 1)`.
+- Smallest instance (20 columns; `python3 ../dump.py` on the matrix below): `i = 0`, `c = 4`, `B = Ω_{Ω_s}`,
+  `y = Ω_{Ω_k}`, `s = v(4) = ψ_0(ψ_1(ψ_0(1)) + ψ_1(1))`, `k = s + ψ_0(Ω_1)`. `Ω_s` in `B` is `o(3)` (through
+  `v(1) = ω^{o(3)}`): column 3 upgrades to `c = 4`, so `v(3) = v(4)`. `k = v(15) = v(16)`: `P_1(16) = 12`, column 12 upgrades to 4, so `v(12) = s`, and
+  `v(16) = v(12) + bumpW(16)` with no absorption. So here `s` is a sum-prefix of `k` because `Ω_k` comes from a
+  row-1 descendant of a column with the value `v(c)`, and its bump term is not larger than the last summand of
+  `s`.
+  `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,0,0)(6,0,0)(4,1,0)(5,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)`
+- If `s` is not a sum-prefix of `k`, then `k = s_0 + W`, `s = s_0 + t + …` with `t < W`: a summand of `s` was
+  absorbed, and `s < fsD(k, η)` becomes `t < fsD(W, η)`, a condition of the same kind as `AbsDSX` (`frame-qn`).
+  The measurements below found no such leaf pair.
+- A proof in the present form may use only `Std N`, `Cons`, `Rk`, `Good3` (see the parent).
