@@ -25,7 +25,7 @@ variable {M : Mat} {x : Nat} {ρ ρN σ : Valn} {rkM : Bool → Nat → Nat} {η
 calls `Bo` (`o`) and `Bv` (`v`), where the sandwich is given. A non-base call in scope must have the same frame
 in `M` and for `σ` (`hEo`, `hEv`), and its dependency in `D` must be in scope (`hScO`, `hScU`, `hScB`). -/
 theorem lb_engine_gen (hC : Cons M ρ) (hG : Good3 M ρ) (hx : x + 1 = M.length) (hRM : Rk M rkM)
-    (hη : η ≠ z) (hxN : ρN.o x = σ.o x)
+    (hxN : ρN.o x = σ.o x)
     {X : Nat} (hXx : X ≤ x) {Bo Bv : Nat → Prop}
     (hBo : ∀ i, Bo i → RO η (ρ.o i) (σ.o i))
     (hBv : ∀ i, Bv i → RS η (ρ.v i) (σ.v i))
@@ -70,7 +70,7 @@ theorem lb_engine_gen (hC : Cons M ρ) (hG : Good3 M ρ) (hx : x + 1 = M.length)
           rw [(hC i hiM).1, oRhs_sub hnc, sf_ot (WfQrL10.isOT_om (hG.ot_v i hiM))]
         refine ⟨?_, fun _ _ _ => ⟨_, e1⟩⟩
         rw [e1, e2]
-        exact RO.sub hη hrs (WfQrL10.isOT_om (hG.ot_v i hiM)) (WfQrL10.isOT_om (hSv i hi hv))
+        exact RO.sub hrs (WfQrL10.isOT_om (hG.ot_v i hiM)) (WfQrL10.isOT_om (hSv i hi hv))
       · -- the last counted child
         have hc : c ∈ children M i := by rw [hch]; simp
         have hcM := (mem_children hc).2
@@ -130,7 +130,7 @@ theorem lb_engine_gen (hC : Cons M ρ) (hG : Good3 M ρ) (hx : x + 1 = M.length)
           · exact hro.arg_ub (hzero hBc)
         refine ⟨?_, ?_⟩
         · rw [e1, e2]
-          exact RO.frame hη hpre hro hoti hoti' hub
+          exact RO.frame hpre hro hoti hoti' hub
         · intro _ s hsy
           exfalso
           rw [e2] at hsy
@@ -200,7 +200,7 @@ theorem lb_engine_gen (hC : Cons M ρ) (hG : Good3 M ρ) (hx : x + 1 = M.length)
           · obtain ⟨d, hd', rfl⟩ := List.mem_map.mp ht; exact hLot d hd')
         have hWW : RO η (bumpW M ρ i) (bumpWQ M ρ i L K (σ.o k)) := by
           rw [bumpW_eq_bumpWQ hch hjb hchj, bumpWQ_eq hKot hkS.1 hLot, bumpWQ_eq hKot hkS'.1 hLot]
-          exact RO.omega hη hP0 (RO.omega hη hK0 hro)
+          exact RO.omega hP0 (RO.omega hK0 hro)
         obtain ⟨hW, hW'⟩ := hWW.single
         have eg := bumpW_glueQ (ρ := ρ) (ρN := ρN) (oq := σ.o) (vq := fun _ => z) hx hxN hch hjb hchj hkd
           hKnd hLnd

@@ -519,7 +519,241 @@ theorem omega_arg_not_succ {B s y : T} (hX : isOT (app B (psi s y z)) = true) (h
         unfold hiOf; rw [this]; exact hys
       · rw [if_neg hlo, isSucc_app _ (by simp)]; exact hXs
 
+/-! ## 狭義版（η = 0 でも使える）
+
+`η = 0`（後続の型の `k = 0`）では `fsD` が 0 になりうるので、上の補題の `η ≠ 0` は外せない。
+下界が狭義（`fsD(a, η) < a'`）なら `η` によらず成り立つ（tmp/claude/lb/test_L1z.py・test_L2z.py、例外 0）。 -/
+
+/-- `hi_keep` with a strict lower bound instead of `η ≠ 0`. -/
+theorem hi_keep' {θ hi lo hi' lo' η : T}
+    (hge : ∀ q ∈ summands hi, ¬ q < θ) (hhd : lo = z ∨ head lo < θ) (hsp : split (app hi lo) θ = (hi, lo))
+    (hsp' : split (app hi' lo') θ = (hi', lo')) (hlo : lo ≠ z)
+    (hl : fsD (app hi lo) η < app hi' lo') (hu : app hi' lo' ≤ app hi lo) : hi' = hi ∧ lo' ≠ z := by
+  have hfyE : fsD (app hi lo) η = app hi (fsD lo η) := fsD_app hi hlo η
+  have hl2 : app hi (fsD lo η) < app hi' lo' := by rw [← hfyE]; exact hl
+  have hflo_le : fsD lo η ≤ lo := by
+    by_contra hc
+    exact absurd (app_lt_app_left hi (lt_of_not_ge hc)) (not_lt_of_ge (le_trans (le_of_lt hl2) hu))
+  have hhdf : fsD lo η = z ∨ head (fsD lo η) < θ := by
+    by_cases hz : fsD lo η = z
+    · exact Or.inl hz
+    · right
+      rcases hhd with h | h
+      · exact absurd h hlo
+      · rcases (le_iff _ _).mp hflo_le with h2 | h2
+        · exact lt_of_le_of_lt (head_le_of_lt h2) h
+        · rw [h2]; exact h
+  have hhi' : hi' = hi := by
+    apply le_antisymm
+    · have := hi_le_of_le (t := θ) hu
+      rw [hsp', hsp] at this; exact this
+    · have := hi_le_of_le (t := θ) (le_of_lt hl2)
+      rw [split_app_of hge hhdf, hsp'] at this; exact this
+  subst hhi'
+  refine ⟨rfl, ?_⟩
+  rintro rfl
+  simp only [app_z_right] at hl2
+  exact absurd hl2 (not_lt_of_ge (le_app_self _ _))
+
+section
+variable {v pre s y s' y' η : T}
+
+theorem fsD_add_lt (hpre : isOT pre = true) {a' : T} (ha' : Single a')
+    (hLB : fsD (psi s y z) η < a') (hUB : a' ≤ psi s y z) :
+    fsD (add pre (psi s y z)) η < add pre a' := by
+  obtain ⟨B, Q, hB, hB', hQ⟩ := add_exchangeQ hpre ha' hUB
+  rw [hB, hB', fsD_app B (by simp)]
+  apply app_lt_app_left
+  exact lt_of_lt_of_le hLB (WfQrH6.le_app_Q (fun q hq => (hQ q hq).1))
+
+/-- **The strict lower bound through one `o` frame** (any `η`). -/
+theorem step_lb_strict (hpre : isOT pre = true) (hy : isOT (psi s y z) = true)
+    (hy' : isOT (psi s' y' z) = true) (hys : isSucc y = false)
+    (hLB : fsD (psi s y z) η < psi s' y' z) (hUB : psi s' y' z ≤ psi s y z) :
+    fsD (step v pre s y z) η < step v pre s' y' z := by
+  by_cases hT : Trig v pre s y
+  · have hyz : y ≠ z := fun h => by subst h; exact T.not_lt_z _ hT.1
+    obtain ⟨rfl, hl, hu⟩ := sandwich_arg hyz hys (le_of_lt hLB) hUB
+    have hls : fsD y η < y' := by
+      rw [fsD_psi hyz hys, psi_lt_psi_z_iff] at hLB
+      rcases hLB with h | ⟨_, h⟩
+      · exact absurd h (lt_irrefl _)
+      · exact h
+    have hy'z : y' ≠ z := fun h => by subst h; exact T.not_lt_z _ hls
+    rw [step_trig hT]
+    obtain ⟨hi, lo, rfl, hge, hhd, hsp⟩ := split_decomp (psi (succ s') z z) y
+    obtain ⟨hi', lo', rfl, hge', hhd', hsp'⟩ := split_decomp (psi (succ s') z z) y'
+    rw [H_app hy hge hhd]
+    by_cases hlo : lo = z
+    · subst hlo
+      rw [if_pos rfl]
+      simp only [app_z_right] at hl hu hls hyz hys hsp ⊢
+      refine lt_of_lt_of_le hls ?_
+      by_cases hT' : Trig v pre s' (app hi' lo')
+      · rw [step_trig hT']; exact le_H hy'
+      · rw [step_notrig hT']
+        exact le_trans (le_pre_of_notrig hT hy'z hT') (le_of_lt (lt_add_principal s' _ pre))
+    · rw [if_neg hlo]
+      obtain ⟨rfl, hlo'⟩ := hi_keep' hge hhd hsp hsp' hlo hls hu
+      rw [fsD_app hi' (by simp), fsD_psi hyz hys]
+      by_cases hT' : Trig v pre s' (app hi' lo')
+      · rw [step_trig hT', H_app hy' hge' hhd', if_neg hlo']
+        apply app_lt_app_left
+        rw [psi_lt_psi_z_iff]; exact Or.inr ⟨rfl, hls⟩
+      · rw [step_notrig hT']
+        have hpy := le_pre_of_notrig hT hy'z hT'
+        obtain ⟨ph, pl, rfl, hgep, hhdp, hspp⟩ := split_decomp (psi (succ s') z z) pre
+        have hph : ph = hi' := by
+          apply le_antisymm
+          · have := hi_le_of_le (t := psi (succ s') z z) (le_of_lt (show app ph pl < app hi' lo from hT.1))
+            rw [hspp, hsp] at this; exact this
+          · have := hi_le_of_le (t := psi (succ s') z z) hpy
+            rw [hsp', hspp] at this; exact this
+        subst hph
+        have hlt : psi s' (app ph lo') z < psi (succ s') z z := by
+          rw [psi_lt_psi_z_iff]; exact Or.inl (lt_succ_self s')
+        rw [add_app_hi pl (fun q hq hq' => hgep q hq (lt_trans hq' hlt))]
+        apply app_lt_app_left
+        refine lt_of_lt_of_le ?_ (le_add_left_self hy' pl)
+        rw [psi_lt_psi_z_iff]; exact Or.inr ⟨rfl, hls⟩
+  · rw [step_notrig hT]
+    exact lt_of_lt_of_le (fsD_add_lt hpre ⟨hy', _, _, rfl⟩ hLB hUB) (add_le_step hy')
+
+end
+
+/-- The strict `ω` layer on single terms. -/
+theorem omega_lb_single_strict {η s y y1 : T} (hyz : y ≠ z) (hys : isSucc y = false)
+    (ha : isOT (psi s y z) = true) (ha1 : isOT (psi s y1 z) = true)
+    (hl : fsD y η < y1) (hu : y1 ≤ y) (hE : ¬ psi s y z < E0) :
+    fsD (omega (psi s y z)) η < omega (psi s y1 z) := by
+  have hy1z : y1 ≠ z := fun h => by subst h; exact T.not_lt_z _ hl
+  obtain ⟨hi, lo, rfl, hge, hhd, hsp⟩ := split_decomp (psi (succ s) z z) y
+  obtain ⟨hi1, lo1, rfl, hge1, hhd1, hsp1⟩ := split_decomp (psi (succ s) z z) y1
+  have hhiE : hiOf s (app hi lo) = hi := by unfold hiOf; rw [hsp]
+  have hloE : loOf s (app hi lo) = lo := by unfold loOf; rw [hsp]
+  have hhiE1 : hiOf s (app hi1 lo1) = hi1 := by unfold hiOf; rw [hsp1]
+  have hloE1 : loOf s (app hi1 lo1) = lo1 := by unfold loOf; rw [hsp1]
+  rw [omega_big' ha hE, hhiE, hloE]
+  by_cases hlo : lo = z
+  · subst hlo
+    rw [if_pos rfl]
+    simp only [app_z_right] at hl hu hyz hys ⊢
+    rw [fsD_psi hyz hys]
+    by_cases hE1 : psi s (app hi1 lo1) z < E0
+    · rw [omega_small hE1]
+      obtain ⟨rfl, hb⟩ := below_E0 hE1
+      rw [psi_lt_psi_z_iff]
+      exact Or.inr ⟨rfl, lt_trans hl (lt_psi_z_self hb ha1)⟩
+    · rw [omega_big' ha1 hE1, hhiE1, hloE1, psi_lt_psi_z_iff]
+      refine Or.inr ⟨rfl, lt_of_lt_of_le hl ?_⟩
+      by_cases hlo1 : lo1 = z
+      · subst hlo1; rw [if_pos rfl]
+      · rw [if_neg hlo1]
+        apply app_le_app_left
+        have := split_lo_lt ha1 (by rw [hsp1]; exact hlo1)
+        rw [hsp1] at this
+        exact le_of_lt this
+  · rw [if_neg hlo]
+    obtain ⟨rfl, hlo1⟩ := hi_keep' hge hhd hsp hsp1 hlo hl hu
+    have hne1 : psi s (app hi1 lo) z ≠ one := by
+      intro h; unfold one at h
+      obtain ⟨-, h2, -⟩ := T.psi.inj h
+      exact hyz h2
+    rw [fsD_psi (by intro he; have h2 := (app_eq_z he).2; cases h2)
+      (by rw [isSucc_app _ (by simp)]; exact isSucc_psi_nz hne1), fsD_app hi1 (by simp), fsD_psi hyz hys]
+    by_cases hE1 : psi s (app hi1 lo1) z < E0
+    · rw [omega_small hE1]
+      obtain ⟨rfl, hb⟩ := below_E0 hE1
+      have hiz : hi1 = z := by
+        cases hi1 with
+        | z => rfl
+        | psi u w c =>
+          exfalso
+          apply hge1 (psi u w z) (by simp [summands])
+          have h1 : psi u w z ≤ app (psi u w c) lo1 := by
+            simp only [app_psi]; exact psi_le_psi_rest (z_le _)
+          have h2 : psi u w z < Om one := lt_of_le_of_lt h1 hb
+          simpa [Om, succ] using h2
+      subst hiz
+      simp only [app_z] at hl ⊢
+      rw [psi_lt_psi_z_iff]; exact Or.inr ⟨rfl, psi_lt_psi_z_iff.mpr (Or.inr ⟨rfl, hl⟩)⟩
+    · rw [omega_big' ha1 hE1, hhiE1, hloE1, if_neg hlo1, psi_lt_psi_z_iff]
+      refine Or.inr ⟨rfl, app_lt_app_left _ ?_⟩
+      rw [psi_lt_psi_z_iff]; exact Or.inr ⟨rfl, hl⟩
+
+/-- **The strict lower bound through one `ω` layer** (any `η`): `X' = B ++ R` with `fsD(a, η)` strictly below
+the head of `R`, and `R ≤ a`. -/
+theorem omega_lb_strict {η B R s y : T} (hys : isSucc y = false) (hne : psi s y z ≠ one)
+    (hX : isOT (app B (psi s y z)) = true) (hX' : isOT (app B R) = true)
+    (hl : fsD (psi s y z) η < head R) (hu : R ≤ psi s y z) :
+    fsD (omega (app B (psi s y z))) η < omega (app B R) := by
+  have hhR : head R ≤ R := by
+    cases R with
+    | z => exact le_refl _
+    | psi a1 b1 c1 => exact psi_le_psi_rest (z_le _)
+  have hlR : fsD (psi s y z) η < R := lt_of_lt_of_le hl hhR
+  have hXz : app B (psi s y z) ≠ z := fun h => by have := (app_eq_z h).2; cases this
+  have hXs : isSucc (app B (psi s y z)) = false := by
+    rw [isSucc_app B (by simp)]; exact isSucc_psi_nz hne
+  have hXl : fsD (app B (psi s y z)) η < app B R := by
+    rw [fsD_app B (by simp)]; exact app_lt_app_left B hlR
+  have hXu : app B R ≤ app B (psi s y z) := app_le_app_left B hu
+  by_cases hE : app B (psi s y z) < E0
+  · have hE' : app B R < E0 := lt_of_le_of_lt hXu hE
+    rw [omega_small hE, omega_small hE', fsD_psi hXz hXs, psi_lt_psi_z_iff]
+    exact Or.inr ⟨rfl, hXl⟩
+  · cases B with
+    | psi σ β B0 =>
+      simp only [app_psi] at hX hX' hXz hXs hXl hXu hE ⊢
+      have hE' : ¬ psi σ β (app B0 R) < E0 := by
+        intro h
+        obtain ⟨rfl, hb⟩ := below_E0 h
+        apply hE; unfold E0; rw [T.psi_lt_psi]; exact Or.inr (Or.inl ⟨rfl, hb⟩)
+      have hcz : app B0 (psi s y z) ≠ z := fun h => by have := (app_eq_z h).2; cases this
+      have hcs : isSucc (app B0 (psi s y z)) = false := by
+        rw [isSucc_app B0 (by simp)]; exact isSucc_psi_nz hne
+      rw [omega_big' hX hE, omega_big' hX' hE']
+      by_cases hlo : loOf σ β = z
+      · rw [if_pos hlo, if_pos hlo]
+        rw [fsD_psi (by intro he; exact hcz (app_eq_z he).2) (by rw [isSucc_app _ hcz]; exact hcs),
+          fsD_app _ hcz, fsD_app B0 (by simp), psi_lt_psi_z_iff]
+        exact Or.inr ⟨rfl, app_lt_app_left _ (app_lt_app_left _ hlR)⟩
+      · rw [if_neg hlo, if_neg hlo]
+        rw [fsD_psi (by intro he; have h2 := (app_eq_z he).2; cases h2)
+          (by rw [isSucc_app _ (by simp)]; exact hXs), fsD_app _ (by simp), psi_lt_psi_z_iff]
+        exact Or.inr ⟨rfl, app_lt_app_left _ hXl⟩
+    | z =>
+      simp only [app_z] at hX hX' hXz hXs hXl hXu hE ⊢
+      by_cases hyz : y = z
+      · subst hyz
+        have hfix : omega (psi s z z) = psi s z z := omega_fix_nolo hX hE (by simp [loOf, split])
+        rw [hfix]
+        exact lt_of_lt_of_le hlR (T2SrcLeaf.self_le_omega hX')
+      · have hfa : fsD (psi s y z) η = psi s (fsD y η) z := fsD_psi hyz hys η
+        cases R with
+        | z => exact absurd hlR (T.not_lt_z _)
+        | psi s1 y1 c1 =>
+          simp only [head] at hl
+          rw [hfa, psi_lt_psi_z_iff] at hl
+          rw [psi_le_psi_z_iff] at hu
+          have hhead : s1 = s ∧ fsD y η < y1 ∧ y1 ≤ y := by
+            rcases hl with h1 | ⟨rfl, h1⟩
+            · rcases hu with h2 | ⟨rfl, _⟩ | ⟨rfl, _, _⟩
+              · exact absurd (lt_trans h1 h2) (lt_irrefl _)
+              · exact absurd h1 (lt_irrefl _)
+              · exact absurd h1 (lt_irrefl _)
+            · rcases hu with h2 | ⟨_, h2⟩ | ⟨_, h2, _⟩
+              · exact absurd h2 (lt_irrefl _)
+              · exact ⟨rfl, h1, le_of_lt h2⟩
+              · exact ⟨rfl, h1, le_of_eq h2⟩
+          obtain ⟨rfl, hl1, hu1⟩ := hhead
+          have ha1 : isOT (psi s1 y1 z) = true := isOT_head hX'
+          refine lt_of_lt_of_le (omega_lb_single_strict hyz hys hX ha1 hl1 hu1 hE) ?_
+          exact omega_le_omegaO ha1 hX' (psi_le_psi_rest (z_le _))
+
 end Ytosk.LB
 
 #print axioms Ytosk.LB.omega_lb
 #print axioms Ytosk.LB.omega_arg_not_succ
+#print axioms Ytosk.LB.step_lb_strict
+#print axioms Ytosk.LB.omega_lb_strict

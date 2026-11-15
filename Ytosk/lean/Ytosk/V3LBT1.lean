@@ -171,7 +171,7 @@ theorem hEngPath_of (hDV : HDropV3) (hF : HFrameV3) (hQR : HQRInputsStepV3)
   have hη : σ.o (r + L) ≠ z := by rw [hy']; simp
   have hX : RO (σ.o (r + L)) (ρ.o (r + L)) (σ.o (r + L)) := by
     refine ⟨succ (ρ.v r), z, ρP.v r, y', hox, hy', hGA.ot_o _ (by omega), hGN.ot_o _ (by omega), rfl, ?_, ?_,
-      le_of_lt hlt⟩
+      le_of_lt hlt, Or.inl hη⟩
     · rw [hox]; intro h; unfold one at h
       obtain ⟨h2, -, -⟩ := T.psi.inj h
       exact succ_ne_z _ h2
@@ -223,7 +223,7 @@ theorem hEngPath_of (hDV : HDropV3) (hF : HFrameV3) (hQR : HQRInputsStepV3)
         exact absurd (lt_of_lt_of_le hvlt hs'le) (lt_irrefl _)
   have hcx : c < r + L := by omega
   have hcD : DepX A (r + L) true c := dep_anc_x I.uat I.z2 I.r12 I.bumpE2 hlen hx2 hcA
-  have key := lb_engine hC hGA hlen hRA hη hxN (fun i hi hd => (hloc i hi).1 hd)
+  have key := lb_engine hC hGA hlen hRA hxN (fun i hi hd => (hloc i hi).1 hd)
     (fun i hi hd => (hloc i hi).2 hd) hX hOS hVS hSo hSv hLeaf (rkA true c + 1) true c
     (Nat.lt_succ_self _) (Or.inl hcx) hcD
   obtain ⟨_, _, _, _, _, _, _, _, _, _, hLB, _⟩ := key.1

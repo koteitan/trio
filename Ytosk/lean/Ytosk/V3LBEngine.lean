@@ -22,10 +22,10 @@ namespace Ytosk.LB
 open T Ytosk Ytosk.WfQrL1 Ytosk.WfQrL2 Ytosk.WfQrL3 Ytosk.WfQrL4 Ytosk.WfQrL10
 
 /-- The sandwich on single terms: `fsD(a, η) ≤ a' ≤ a`, with the top node of `a` not at the end of the
-`fsD` path. -/
+`fsD` path. The lower bound is strict unless `η ≠ 0` (for `η = 0` the frame lemmas need strictness). -/
 def RO (η a a' : T) : Prop :=
   ∃ s y s' y', a = psi s y z ∧ a' = psi s' y' z ∧ isOT a = true ∧ isOT a' = true ∧
-    isSucc y = false ∧ a ≠ one ∧ fsD a η ≤ a' ∧ a' ≤ a
+    isSucc y = false ∧ a ≠ one ∧ fsD a η ≤ a' ∧ a' ≤ a ∧ (η ≠ z ∨ fsD a η < a')
 
 /-- The sandwich on sums: the last summand changes by `RO`, and summands in `[W', W)` are re-exposed. -/
 def RS (η v v' : T) : Prop :=
@@ -36,7 +36,7 @@ theorem RO.single {η a a' : T} (h : RO η a a') : Single a ∧ Single a' := by
   exact ⟨⟨ha, _, _, rfl⟩, ⟨ha', _, _, rfl⟩⟩
 
 theorem RO.le {η a a' : T} (h : RO η a a') : a' ≤ a := by
-  obtain ⟨s, y, s', y', rfl, rfl, -, -, -, -, -, hu⟩ := h
+  obtain ⟨s, y, s', y', rfl, rfl, -, -, -, -, -, hu, -⟩ := h
   exact hu
 
 /-- `Q ++ W' ≤ W` when the summands of `Q` are below the single `W` and `W' ≤ W`. -/
@@ -47,6 +47,14 @@ theorem app_Q_le {s y : T} : ∀ {Q W' : T}, (∀ q ∈ summands Q, q < psi s y 
     simp only [app_psi]
     exact le_of_lt (lt_of_head_lt (by simpa [head] using hQ (psi a b z) (by simp [summands])))
 
+/-- The head of `Q ++ W'` is at least the single `W'` when the summands of `Q` are. -/
+theorem le_head_app_Q {s' y' : T} : ∀ {Q : T}, (∀ q ∈ summands Q, psi s' y' z ≤ q) →
+    psi s' y' z ≤ head (app Q (psi s' y' z))
+  | z, _ => by simp [head]
+  | psi a b c, hQ => by
+    simp only [app_psi, head]
+    exact hQ (psi a b z) (by simp [summands])
+
 theorem RS.last {η v v' : T} (h : RS η v v') : RO η (last v) (last v') := by
   obtain ⟨B, Q, W, W', rfl, rfl, -, hW⟩ := h
   have hW2 := hW
@@ -54,21 +62,26 @@ theorem RS.last {η v v' : T} (h : RS η v v') : RO η (last v) (last v') := by
   rw [WfQrL12.last_app_single, ← app_assoc, WfQrL12.last_app_single]
   exact hW
 
-theorem RS.bounds {η v v' : T} (hη : η ≠ z) (h : RS η v v') :
-    v ≠ z ∧ isSucc v = false ∧ fsD v η ≤ v' ∧ v' ≤ v := by
+theorem RS.bounds {η v v' : T} (h : RS η v v') :
+    v ≠ z ∧ isSucc v = false ∧ fsD v η ≤ v' ∧ v' ≤ v ∧ (η ≠ z ∨ fsD v η < v') := by
   obtain ⟨B, Q, W, W', rfl, rfl, hQ, hW⟩ := h
-  obtain ⟨s, y, s', y', rfl, rfl, ha, ha', hys, hne, hLB, hUB⟩ := hW
-  refine ⟨(fun h => by have := (app_eq_z h).2; cases this), ?_, ?_, ?_⟩
+  obtain ⟨s, y, s', y', rfl, rfl, ha, ha', hys, hne, hLB, hUB, hnd⟩ := hW
+  refine ⟨(fun h => by have := (app_eq_z h).2; cases this), ?_, ?_, ?_, ?_⟩
   · rw [isSucc_app B (by simp)]; exact isSucc_psi_nz hne
   · rw [fsD_app B (by simp)]
     exact app_le_app_left B (le_trans hLB (WfQrH6.le_app_Q (fun q hq => (hQ q hq).1)))
   · exact app_le_app_left B (app_Q_le (fun q hq => (hQ q hq).2) hUB)
+  · rcases hnd with h | h
+    · exact Or.inl h
+    · right
+      rw [fsD_app B (by simp)]
+      exact app_lt_app_left B (lt_of_lt_of_le h (WfQrH6.le_app_Q (fun q hq => (hQ q hq).1)))
 
 /-- The subscript frame `o = ψ_v(0)`. -/
-theorem RO.sub {η v v' : T} (hη : η ≠ z) (h : RS η v v') (hot : isOT (psi v z z) = true)
+theorem RO.sub {η v v' : T} (h : RS η v v') (hot : isOT (psi v z z) = true)
     (hot' : isOT (psi v' z z) = true) : RO η (psi v z z) (psi v' z z) := by
-  obtain ⟨hvz, hvs, hl, hu⟩ := h.bounds hη
-  refine ⟨v, z, v', z, rfl, rfl, hot, hot', rfl, ?_, ?_, ?_⟩
+  obtain ⟨hvz, hvs, hl, hu, hnd⟩ := h.bounds
+  refine ⟨v, z, v', z, rfl, rfl, hot, hot', rfl, ?_, ?_, ?_, ?_⟩
   · intro h1; unfold one at h1
     obtain ⟨h2, -, -⟩ := T.psi.inj h1
     exact hvz h2
@@ -80,26 +93,41 @@ theorem RO.sub {η v v' : T} (hη : η ≠ z) (h : RS η v v') (hot : isOT (psi 
     rcases (le_iff _ _).mp hu with h1 | h1
     · exact Or.inl h1
     · exact Or.inr ⟨h1, le_refl _⟩
+  · rcases hnd with h | h
+    · exact Or.inl h
+    · right
+      rw [fsD_sub hvz hvs, psi_lt_psi_z_iff]; exact Or.inl h
 
 /-- The `o` frame at the last counted child; the upper bound of the new argument is given. -/
-theorem RO.frame {η v pre a a' : T} (hη : η ≠ z) (hpre : isOT pre = true) (h : RO η a a')
+theorem RO.frame {η v pre a a' : T} (hpre : isOT pre = true) (h : RO η a a')
     (hot : isOT (psi v (spArg v pre a) z) = true) (hot' : isOT (psi v (spArg v pre a') z) = true)
     (hub : spArg v pre a' ≤ spArg v pre a) :
     RO η (psi v (spArg v pre a) z) (psi v (spArg v pre a') z) := by
-  obtain ⟨s, y, s', y', rfl, rfl, ha, ha', hys, hne, hLB, hUB⟩ := h
+  obtain ⟨s, y, s', y', rfl, rfl, ha, ha', hys, hne, hLB, hUB, hnd⟩ := h
   simp only [WfQrL4.spArg_single] at hot hot' hub ⊢
-  refine ⟨v, _, v, _, rfl, rfl, hot, hot', step_not_succ ha hys hne, ?_, ?_, ?_⟩
+  have hlb : fsD (step v pre s y z) η ≤ step v pre s' y' z ∧
+      (η ≠ z ∨ fsD (step v pre s y z) η < step v pre s' y' z) := by
+    rcases hnd with hη | hs
+    · exact ⟨step_lb hη hpre ha ha' hys hLB hUB, Or.inl hη⟩
+    · have := step_lb_strict (v := v) hpre ha ha' hys hs hUB
+      exact ⟨le_of_lt this, Or.inr this⟩
+  refine ⟨v, _, v, _, rfl, rfl, hot, hot', step_not_succ ha hys hne, ?_, ?_, ?_, ?_⟩
   · intro h1; unfold one at h1
     obtain ⟨-, h2, -⟩ := T.psi.inj h1
     exact step_ne_z ha h2
   · rw [fsD_psi (step_ne_z ha) (step_not_succ ha hys hne), psi_z_le_iff]
-    exact Or.inr ⟨rfl, step_lb hη hpre ha ha' hys hLB hUB⟩
+    exact Or.inr ⟨rfl, hlb.1⟩
   · rw [psi_z_le_iff]; exact Or.inr ⟨rfl, hub⟩
+  · rcases hlb.2 with h | h
+    · exact Or.inl h
+    · right
+      rw [fsD_psi (step_ne_z ha) (step_not_succ ha hys hne), psi_lt_psi_z_iff]
+      exact Or.inr ⟨rfl, h⟩
 
 /-- The upper bound of the new argument at an `o` frame whose child keeps a zero argument. -/
 theorem RO.arg_ub {η v pre a a' : T} (h : RO η a a')
     (hz : ∀ s, a = psi s z z → ∃ s', a' = psi s' z z) : spArg v pre a' ≤ spArg v pre a := by
-  obtain ⟨s, y, s', y', rfl, rfl, ha, ha', hys, hne, hLB, hUB⟩ := h
+  obtain ⟨s, y, s', y', rfl, rfl, ha, ha', hys, hne, hLB, hUB, -⟩ := h
   simp only [WfQrL4.spArg_single]
   apply step_ub ha ha' hys hLB hUB
   intro hy0
@@ -112,14 +140,14 @@ theorem RO.arg_ub {η v pre a a' : T} (h : RO η a a')
 /-- The upper bound of the new argument at an `o` frame where the new value does not trigger. -/
 theorem RO.arg_ub_notrig {η v pre a a' : T} (h : RO η a a')
     (hnt : ∀ s' y', a' = psi s' y' z → ¬ Trig v pre s' y') : spArg v pre a' ≤ spArg v pre a := by
-  obtain ⟨s, y, s', y', rfl, rfl, ha, ha', hys, hne, hLB, hUB⟩ := h
+  obtain ⟨s, y, s', y', rfl, rfl, ha, ha', hys, hne, hLB, hUB, -⟩ := h
   simp only [WfQrL4.spArg_single]
   exact step_ub ha ha' hys hLB hUB (fun _ => hnt s' y' rfl)
 
 /-- One `ω` layer. -/
-theorem RO.omega {η S a a' : T} (hη : η ≠ z) (hS : isOT S = true) (h : RO η a a') :
+theorem RO.omega {η S a a' : T} (hS : isOT S = true) (h : RO η a a') :
     RO η (omega (add S a)) (omega (add S a')) := by
-  obtain ⟨s, y, s', y', rfl, rfl, ha, ha', hys, hne, hLB, hUB⟩ := h
+  obtain ⟨s, y, s', y', rfl, rfl, ha, ha', hys, hne, hLB, hUB, hnd⟩ := h
   obtain ⟨B, Q, hB, hB', hQ⟩ := add_exchangeQ hS ⟨ha', _, _, rfl⟩ hUB
   have hX : isOT (add S (psi s y z)) = true := isOT_add hS ha
   have hX' : isOT (add S (psi s' y' z)) = true := isOT_add hS ha'
@@ -127,13 +155,18 @@ theorem RO.omega {η S a a' : T} (hη : η ≠ z) (hS : isOT S = true) (h : RO �
     rw [hB]; intro h; have := (app_eq_z h).2; cases this
   obtain ⟨σ, β, hσ, hβ⟩ := omega_arg_not_succ (by rw [← hB]; exact hX) hys hne
   obtain ⟨σ', β', hσ'⟩ := omega_psi_form (add S (psi s' y' z))
-  refine ⟨σ, β, σ', β', by rw [hB]; exact hσ, hσ', isOT_omega hX, isOT_omega hX', hβ,
-    omega_ne_one hXz, ?_, ?_⟩
-  · rw [hB, hB']
-    exact omega_lb hη hys hne (by rw [← hB]; exact hX) (by rw [← hB']; exact hX')
-      (le_trans hLB (WfQrH6.le_app_Q (fun q hq => (hQ q hq).1)))
-      (app_Q_le (fun q hq => (hQ q hq).2) hUB)
-  · exact omega_le_omegaO hX' hX (add_le_add_left S hUB)
+  have hRu : app Q (psi s' y' z) ≤ psi s y z := app_Q_le (fun q hq => (hQ q hq).2) hUB
+  have hlb : fsD (Ytosk.omega (add S (psi s y z))) η ≤ Ytosk.omega (add S (psi s' y' z)) ∧
+      (η ≠ z ∨ fsD (Ytosk.omega (add S (psi s y z))) η < Ytosk.omega (add S (psi s' y' z))) := by
+    rw [hB, hB']
+    rcases hnd with hη | hs
+    · exact ⟨omega_lb hη hys hne (by rw [← hB]; exact hX) (by rw [← hB']; exact hX')
+        (le_trans hLB (WfQrH6.le_app_Q (fun q hq => (hQ q hq).1))) hRu, Or.inl hη⟩
+    · have := omega_lb_strict (η := η) hys hne (by rw [← hB]; exact hX) (by rw [← hB']; exact hX')
+        (lt_of_lt_of_le hs (le_head_app_Q (fun q hq => (hQ q hq).1))) hRu
+      exact ⟨le_of_lt this, Or.inr this⟩
+  exact ⟨σ, β, σ', β', by rw [hB]; exact hσ, hσ', isOT_omega hX, isOT_omega hX', hβ,
+    omega_ne_one hXz, hlb.1, omega_le_omegaO hX' hX (add_le_add_left S hUB), hlb.2⟩
 
 /-- The bump term with the value `oK` at the last child, as two `ω` layers. -/
 theorem bumpWQ_eq {M : Mat} {ρ : Valn} {i : Nat} {L K : List Nat} {oK : T}
@@ -171,7 +204,7 @@ variable {M : Mat} {x : Nat} {ρ ρN σ : Valn} {rkM : Bool → Nat → Nat} {η
 
 /-- **The lower-bound engine.** -/
 theorem lb_engine (hC : Cons M ρ) (hG : Good3 M ρ) (hx : x + 1 = M.length) (hRM : Rk M rkM)
-    (hη : η ≠ z) (hxN : ρN.o x = σ.o x)
+    (hxN : ρN.o x = σ.o x)
     (hEo : ∀ i, i < x → DepX M x true i → oRhs M (glueQ M x ρ ρN σ.o σ.v) i = σ.o i)
     (hEv : ∀ i, i < x → DepX M x false i → vRhs M (glueQ M x ρ ρN σ.o σ.v) i = σ.v i)
     (hX : RO η (ρ.o x) (σ.o x))
@@ -204,7 +237,7 @@ theorem lb_engine (hC : Cons M ρ) (hG : Good3 M ρ) (hx : x + 1 = M.length) (hR
           rw [(hC i hiM).1, oRhs_sub hnc, sf_ot (WfQrL10.isOT_om (hG.ot_v i hiM))]
         refine ⟨?_, fun _ _ _ => ⟨_, e1⟩⟩
         rw [e1, e2]
-        exact RO.sub hη hrs (WfQrL10.isOT_om (hG.ot_v i hiM)) (WfQrL10.isOT_om (hSv i hi hv))
+        exact RO.sub hrs (WfQrL10.isOT_om (hG.ot_v i hiM)) (WfQrL10.isOT_om (hSv i hi hv))
       · -- the last counted child
         have hc : c ∈ children M i := by rw [hch]; simp
         have hcM := (mem_children hc).2
@@ -266,7 +299,7 @@ theorem lb_engine (hC : Cons M ρ) (hG : Good3 M ρ) (hx : x + 1 = M.length) (hR
             · exact hro.arg_ub_notrig h
         refine ⟨?_, ?_⟩
         · rw [e1, e2]
-          exact RO.frame hη hpre hro hoti hoti' hub
+          exact RO.frame hpre hro hoti hoti' hub
         · intro _ s hsy
           exfalso
           rw [e2] at hsy
@@ -329,7 +362,7 @@ theorem lb_engine (hC : Cons M ρ) (hG : Good3 M ρ) (hx : x + 1 = M.length) (hR
           · obtain ⟨d, hd', rfl⟩ := List.mem_map.mp ht; exact hLot d hd')
         have hWW : RO η (bumpW M ρ i) (bumpWQ M ρ i L K (σ.o k)) := by
           rw [bumpW_eq_bumpWQ hch hjb hchj, bumpWQ_eq hKot hkS.1 hLot, bumpWQ_eq hKot hkS'.1 hLot]
-          exact RO.omega hη hP0 (RO.omega hη hK0 hro)
+          exact RO.omega hP0 (RO.omega hK0 hro)
         obtain ⟨hW, hW'⟩ := hWW.single
         have eg := bumpW_glueQ (ρ := ρ) (ρN := ρN) (oq := σ.o) (vq := fun _ => z) hx hxN hch hjb hchj hkd
           hKnd hLnd
