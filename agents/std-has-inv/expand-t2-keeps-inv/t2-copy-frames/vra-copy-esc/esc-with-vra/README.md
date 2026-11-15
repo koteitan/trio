@@ -18,7 +18,7 @@ Lean: `T2VRACopyEsc4`, `t2VRACopyEsc4_of_3`, `copyFrame_VRA_high`, `vsmallRAll_e
 ## Tree
 
 - 🚨 [copy-levels](copy-levels/README.md) — every level of a copy column is a level of the source column, the image of one above `V`, or `V′` (`T2VRACopyLev`)
-- 🚨 [copy-level-vp](copy-level-vp/README.md) — at the level `V′` of a guarded copy column the frame satisfies the condition of `VSmallRAll` (`T2VRACopyVp`)
+- 🚨 [copy-level-vp](copy-level-vp/README.md) — at the level `V′` of a guarded copy column the frame satisfies the condition of `VSmallRAll` (`T2VRACopyVp`, narrowed to `T2VRACopyVp2`)
 
 ## Points
 

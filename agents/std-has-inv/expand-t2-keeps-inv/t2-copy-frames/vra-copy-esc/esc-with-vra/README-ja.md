@@ -18,7 +18,7 @@ Lean: `T2VRACopyEsc4`, `t2VRACopyEsc4_of_3`, `copyFrame_VRA_high`, `vsmallRAll_e
 ## ツリー
 
 - 🚨 [copy-levels](copy-levels/README-ja.md) — 写しの列の段はどれも、元の列の段か、`V` より上の段の像か、`V′` である（`T2VRACopyLev`）
-- 🚨 [copy-level-vp](copy-level-vp/README-ja.md) — 守られた写しの列の段 `V′` で、枠は `VSmallRAll` の条件を満たす（`T2VRACopyVp`）
+- 🚨 [copy-level-vp](copy-level-vp/README-ja.md) — 守られた写しの列の段 `V′` で、枠は `VSmallRAll` の条件を満たす（`T2VRACopyVp`。`T2VRACopyVp2` に狭めた）
 
 ## ポイント
 

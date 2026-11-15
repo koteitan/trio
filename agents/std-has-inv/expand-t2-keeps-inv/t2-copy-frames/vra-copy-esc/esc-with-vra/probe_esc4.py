@@ -5,6 +5,7 @@ For each (frame, level u of the copy column in N, u <= v_N(k)) with at least one
   open   : neither; then the premise has to be refuted (no component escapes the three bounds).
            split by guarded/unguarded and by: u = V' (= f(V)); u = f(u') for a level u' >= V of i in P; other.
 'esc' counts the components that escape the three bounds (the premise of the residual).
+The pairs with u = V' are split by a = v_P(i) = V or a > V.
 'nocomp ...': the same classification of the pairs (frame, level) without a component of s at the level.
 Usage: CAP=600 NP=2 nice -n 15 python3 probe_esc4.py SET.pkl ..."""
 import sys, json, collections, os, random
@@ -52,7 +53,7 @@ def measure(matrix):
                     # the pure statement about levels, also at the levels without a component of s
                     if u in UP and (not guard or le(u, V)): cnt['nocomp concl1'] += 1
                     elif guard and any(lt(V, u2) and shf(V, V2, u2) == u for u2 in UP): cnt['nocomp concl2'] += 1
-                    elif guard and u == V2: cnt["nocomp guarded u = V'"] += 1
+                    elif guard and u == V2: cnt["nocomp guarded u = V'" + (' a=V' if CP.v(i) == V else ' a>V')] += 1
                     else:
                         cnt['nocomp other'] += 1
                         if 'nocomp other' not in ex or len(M) < len(ex['nocomp other']['matrix']):
@@ -65,7 +66,7 @@ def measure(matrix):
                 if u in UP and (not guard or le(u, V)): key = 'concl1 ' + g_
                 elif guard and any(lt(V, u2) and shf(V, V2, u2) == u for u2 in UP): key = 'concl2 guarded'
                 else:
-                    if u == V2: w = "u = V'"
+                    if u == V2: w = "u = V'" + (' a=V' if CP.v(i) == V else ' a>V')
                     elif any(le(V, u2) and shf(V, V2, u2) == u for u2 in UP): w = "u = f(u')"
                     else: w = 'other'
                     key = 'open %s %s' % (g_, w)
