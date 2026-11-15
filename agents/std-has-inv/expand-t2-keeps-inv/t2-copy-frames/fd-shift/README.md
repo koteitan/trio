@@ -16,7 +16,7 @@ Lean: `FDshAt` (`V3T2VSFC.lean`), `T2CopyK` (`V3RwClCopy.lean`), `qFCo_shK`, `FD
 
 ## Tree
 
-- 🚨 [fd-inputs](fd-inputs/README.md) — at a rewriting copy frame the components of `V′` and of `V` are dominated in `f(a)` (`FDIn`)
+- 🚨 [fd-inputs](fd-inputs/README.md) — at a rewriting copy frame the components of `V′` and of `V` are dominated in `f(a)` (`FDIn`, narrowed to `FDInLow2`)
 
 Depends on (not a child): [kag-prefix](../kag-prefix/README.md), [t2-below](../../t2-below/README.md), [c2-kids](../../c2-kids/README.md), [c2-root-rel](../../c2-root-rel/README.md)
 
@@ -32,4 +32,5 @@ Depends on (not a child): [kag-prefix](../kag-prefix/README.md), [t2-below](../.
 - `FDshAt` itself was measured with 0 failures on the 86 sets (18,750,120 frames, `tmp/claude/hn86_20261106.log`).
 - The route by `frameDom_of_kind` fails in the form "the components of `f(s)` at every level `u ≤ f(a)` are `0`, below `sh pre`, below `Ω_{f(s)}` or below a component of `f(a)`" (its hypothesis `hs` for the frame of `N`). Measured with `probe_fd.py` (field SSA) on capped samples of the 79 sets below 100 MB (600 matrices of type `t = 2` per set, 71,373 frames): 150 of 2,204,987 components fail, all at levels that are not levels of the column. Smallest example: `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(4,1,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,0)(7,3,1)(8,3,1)(9,1,0)(10,2,1)(11,2,1)(12,2,0)(8,3,0)(9,4,1)(10,4,1)(11,1,0)(4,1,1)`, `n = 2`, column 15 of `M[1]`, child 16, level `u = 0`. `FrameDom` holds there because it also accepts a component of the intermediate term `C`.
 - `T2CopyK` gives `Good3` of `M[n − 1]` and no invariant of `M[n]`. A proof of `FDshAt` cannot read `PH3cG` or `VSmallRAll` of `M[n]`.
+- `FDIn` is narrowed further in fd-inputs by term lemmas (`V3ACpFFDLow.lean`): only the levels `u < V` and only the summands of `V′` that are absorbed at the base of a descent remain (`FDInLow2`, `hIn_of_low2`).
 - Probe: `probe_fd.py` in this directory (fields VDF, RT, KG, FOT, EDGE, SSA; the results are in fd-inputs).

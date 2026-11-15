@@ -16,7 +16,7 @@ Lean: `FDshAt` (`V3T2VSFC.lean`), `T2CopyK` (`V3RwClCopy.lean`), `qFCo_shK`, `FD
 
 ## ツリー
 
-- 🚨 [fd-inputs](fd-inputs/README-ja.md) — 書き換える写しの枠で、`V′` と `V` の成分は `f(a)` で押さえられる（`FDIn`）
+- 🚨 [fd-inputs](fd-inputs/README-ja.md) — 書き換える写しの枠で、`V′` と `V` の成分は `f(a)` で押さえられる（`FDIn`。`FDInLow2` に狭めた）
 
 依存（子ではない）: [kag-prefix](../kag-prefix/README-ja.md)、[t2-below](../../t2-below/README-ja.md)、[c2-kids](../../c2-kids/README-ja.md)、[c2-root-rel](../../c2-root-rel/README-ja.md)
 
@@ -32,4 +32,5 @@ Lean: `FDshAt` (`V3T2VSFC.lean`), `T2CopyK` (`V3RwClCopy.lean`), `qFCo_shK`, `FD
 - `FDshAt` そのものは 86 集合で失敗 0 と測定されている（18,750,120 枠、`tmp/claude/hn86_20261106.log`）。
 - `frameDom_of_kind` による道は、「`f(s)` の成分は、すべての段 `u ≤ f(a)` で、`0` か、`sh pre` 以下か、`Ω_{f(s)}` 以下か、`f(a)` の成分以下」（`N` の枠についてのその仮定 `hs`）という形では通らない。`probe_fd.py`（欄 SSA）で、100 MB 未満の 79 集合の上限つきの標本（集合ごとに型 `t = 2` の行列 600 個、71,373 枠）を測った: 2,204,987 成分のうち 150 個が破れ、すべてその列の段でない段である。最小の例: `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(4,1,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,0)(7,3,1)(8,3,1)(9,1,0)(10,2,1)(11,2,1)(12,2,0)(8,3,0)(9,4,1)(10,4,1)(11,1,0)(4,1,1)`、`n = 2`、`M[1]` の列 15、子 16、段 `u = 0`。そこで `FrameDom` が成り立つのは、途中の項 `C` の成分も認めるからである。
 - `T2CopyK` が与えるのは `M[n − 1]` の `Good3` で、`M[n]` の不変条件は与えない。`FDshAt` の証明は `M[n]` の `PH3cG` や `VSmallRAll` を読めない。
+- `FDIn` は fd-inputs で項の補題によってさらに狭めた（`V3ACpFFDLow.lean`）: 残るのは段 `u < V` と、下降の底で吸収される `V′` の加数だけである（`FDInLow2`・`hIn_of_low2`）。
 - 測定の道具: このディレクトリの `probe_fd.py`（欄 VDF・RT・KG・FOT・EDGE・SSA。結果は fd-inputs に書いた）。
