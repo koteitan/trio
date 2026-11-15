@@ -10,7 +10,9 @@
   `PO`, `PV2` at the child `cs` and at every column whose `o` call has a smaller rank than the `o` call of `i`.
 - `hDropInputsV3_of_I : HDropInputsI → HDropInputsV3`, where `HDropInputsI` has the four inputs `HardArgI`, `ws`, `ab`, `ua`.
 - `ua` is needed only for the canonical last term `W = bumpW M ρ k` (`UpgAbsC`, `ua_of_upgAbsC`).
-- `hDropInputsV3_of_parts : HHardI → HBumpWeakSrc → HBumpAbs → HUpgAbsC → HDropInputsV3`: the four residuals, one per input.
+- `hard_descent`: `HardArgI` follows from its gap form `HardGapI` (only the components above the old child `ψ_s(y)` with a
+  head subscript above `s`).
+- `hDropInputsV3_of_parts : HHardGap → HBumpWeakSrc → HBumpAbs → HUpgAbsC → HDropInputsV3`: the four residuals, one per input.
 -/
 import Ytosk.V3DropV3
 import Ytosk.V3OmegaComps
@@ -623,6 +625,121 @@ theorem dropInputsV3_of_I {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
 theorem hDropInputsV3_of_I (h : HDropInputsI) : HDropInputsV3 :=
   fun M ρ rk hM hS hl I => dropInputsV3_of_I (sInv_std hM hS) I hl (h M ρ rk hM hS hl I)
 
+/-! ## `hard`: descent to the components above the old child -/
+
+/-- **Descent for `HardArg`.** Let `ψ_s(y′) ◁ ψ_s(y)` with the high part of `y′` below that of `y`, and `a ≤ s`. If
+every component `g` of `y′` at the level `a` that lies above the old child `ψ_s(y)` and has a head subscript above `s`
+is at most `H s y′`, then every component of `y′` at the level `a` is at most `H s y′`.
+(A bad component `g ≤ ψ_s(y)` gives, by `◁` at `c = g`, a smaller bad component; a bad `g = ψ_s(β) + γ > ψ_s(y)` gives
+the bad component `β ≥ y > H s y′`.) -/
+theorem hard_descent {a s y' y : T} (hc' : isOT (psi s y' z) = true) (has : ¬ lt s a = true)
+    (hl : Lhd z (psi s y' z) (psi s y z)) (hy0 : y' ≠ z)
+    (hhi : (split y' (psi (succ s) z z)).1 < (split y (psi (succ s) z z)).1)
+    (hgap : ∀ g ∈ comps a y', psi s y z < g → lt s (lev g) = true → g ≤ H s y') :
+    ∀ g ∈ comps a y', g ≤ H s y' := by
+  have hcθ : head (psi s y' z) < psi (succ s) z z := psi_lt_psi_z_iff.mpr (Or.inl (lt_succ_self s))
+  -- `H s y′ < y`
+  have hHy : H s y' < y := by
+    have h1 : H s y' < (split y (psi (succ s) z z)).1 := by
+      rw [H_eq hc']
+      apply app_lt_of_lt_hi hhi (split_fst_ge _ y)
+      split
+      · exact Or.inl rfl
+      · exact Or.inr hcθ
+    have h2 : (split y (psi (succ s) z z)).1 ≤ y := by
+      have := le_app_self (split y (psi (succ s) z z)).1 (split y (psi (succ s) z z)).2
+      rwa [split_app] at this
+    exact lt_of_lt_of_le h1 h2
+  -- `ψ_s(y′) ≤ H s y′`
+  have hpH : psi s y' z ≤ H s y' := by
+    have hHne : H s y' ≠ z := by
+      intro h0
+      have := le_H hc'
+      rw [h0] at this
+      exact hy0 (le_antisymm this (z_le _))
+    exact le_trans (H_summands_ge hc' _ (head_mem_summands hHne)) (head_le_self _)
+  have key : ∀ n, ∀ g ∈ comps a y', size g ≤ n → g ≤ H s y' := by
+    intro n
+    induction n using Nat.strongRecOn with
+    | _ n ih =>
+      intro g hg hn
+      by_contra hbad
+      have hbad' : H s y' < g := not_le.mp hbad
+      have hgc : g ∈ comps a (psi s y' z) := by
+        simp only [comps, if_neg has, List.mem_append, List.mem_cons]
+        exact Or.inl (Or.inr (Or.inl hg))
+      by_cases h1 : g ≤ psi s y z
+      · obtain ⟨d, hd, hgd⟩ := hl.2 a g (lt_of_le_of_lt hpH hbad') h1 g hgc
+        simp only [Gc, comps, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hd
+        rcases hd with hd | hd
+        · have hdv : d ∈ comps a y' := comps_trans hg d hd
+          have hsd : size d < size g := size_comps hd
+          exact hbad (le_trans hgd (ih (size d) (by omega) d hdv (le_refl _)))
+        · subst hd
+          exact absurd (lt_of_le_of_lt (z_le _) hbad') (not_lt.mpr hgd)
+      · have h1' : psi s y z < g := not_le.mp h1
+        cases g with
+        | z => exact absurd h1' (T.not_lt_z _)
+        | psi e β γ =>
+          rcases psi_lt_psi.mp h1' with h | ⟨h, hyβ⟩ | ⟨h, hyβ, _⟩
+          · exact hbad (hgap _ hg h1' h)
+          · subst h
+            have hβg : β ∈ comps a (psi s β γ) := by
+              simp only [comps, if_neg has, List.mem_append, List.mem_cons]
+              exact Or.inl (Or.inl trivial)
+            have hβ : β ∈ comps a y' := comps_trans hg β hβg
+            have hsβ : size β < size (psi s β γ) := size_comps hβg
+            have := ih (size β) (by omega) β hβ (le_refl _)
+            exact absurd (lt_trans hHy hyβ) (not_lt.mpr this)
+          · subst h; subst hyβ
+            have hβg : y ∈ comps a (psi s y γ) := by
+              simp only [comps, if_neg has, List.mem_append, List.mem_cons]
+              exact Or.inl (Or.inl trivial)
+            have hβ : y ∈ comps a y' := comps_trans hg y hβg
+            have hsβ : size y < size (psi s y γ) := size_comps hβg
+            have := ih (size y) (by omega) y hβ (le_refl _)
+            exact absurd hHy (not_lt.mpr this)
+  exact fun g hg => key (size g) g hg (le_refl _)
+
+/-- **The gap form of `HardArgI`**: the conclusion only for the components `g` of `y′` at the level `v(i)` that lie above
+the old child `ψ_s(y)` and have a head subscript above `s`. -/
+def HardGapI (M : Mat) (x : Nat) (ρ ρ' : Valn) (rk : Bool → Nat → Nat) : Prop :=
+  ∀ i, i < x → ∀ (Lc : List Nat) (cs : Nat), CL (M.take x) i = Lc ++ [cs] →
+    ρ'.v i = ρ.v i → PO ρ ρ' cs → PV2 M ρ ρ' cs →
+    (∀ c, c < x → rk true c < rk true i → PO ρ ρ' c ∧ PV2 M ρ ρ' c) → ∀ s y' y,
+    ρ'.o cs = psi s y' z → ρ.o cs = psi s y z → lt (ρ.v i) s = true →
+    (lt (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) y' = true ∧ lt (psi (ρ.v i) z z) (psi s y' z) = true) →
+    (lt (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) y = true ∧ lt (psi (ρ.v i) z z) (psi s y z) = true) →
+    (split y' (psi (succ s) z z)).1 < (split y (psi (succ s) z z)).1 →
+    ∀ g ∈ comps (ρ.v i) y', psi s y z < g → lt s (lev g) = true → g ≤ H s y'
+
+theorem HardArgI.toGap {M : Mat} {x : Nat} {ρ ρ' : Valn} {rk : Bool → Nat → Nat} (h : HardArgI M x ρ ρ' rk) :
+    HardGapI M x ρ ρ' rk :=
+  fun i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi g hg _ _ =>
+    h i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi g hg
+
+/-- `HardArgI` from its gap form (`hard_descent`). -/
+theorem hardArgI_of_gap {M : Mat} {x : Nat} {ρ ρ' : Valn} {rk : Bool → Nat → Nat} (h : HardGapI M x ρ ρ' rk) :
+    HardArgI M x ρ ρ' rk := by
+  intro i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi
+  have hc' : isOT (psi s y' z) = true := by rw [← hs']; exact hPO.2.1
+  have hy0 : y' ≠ z := ne_z_of_lt ht'.1
+  have hl : Lhd z (psi s y' z) (psi s y z) := by
+    rcases hPO.1 with hE | ⟨⟨w', w, X, e1, _, _⟩, _⟩
+    · rw [hs', hs] at hE
+      rcases hE with hE | hE
+      · simp only [psi.injEq] at hE
+        rw [hE.2.1] at hhi
+        exact absurd hhi (lt_irrefl _)
+      · exact hE
+    · rw [hs'] at e1
+      simp only [psi.injEq] at e1
+      exact absurd e1.2.1 hy0
+  have has' : ¬ lt s (ρ.v i) = true := fun h' =>
+    lt_irrefl _ (lt_trans (show ρ.v i < s from has) (show s < ρ.v i from h'))
+  exact hard_descent hc' has' hl hy0 hhi
+    (h i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi)
+
 /-! ## The four inputs as separate residuals -/
 
 /-- **The absorption at the upgrade of `x − 1`, with the canonical last term only**: `W = bumpW M ρ k` is the only `W`
@@ -646,10 +763,10 @@ theorem ua_of_upgAbsC {M : Mat} {ρ : Valn} (hC : Cons M ρ) (hG : Good3 M ρ) (
   rw [hWe]
   exact h i k hi hu
 
-/-- Residual `hard`: the inductive form of `HardArg` at the last column of every standard matrix. -/
-def HHardI : Prop :=
+/-- Residual `hard`: the gap form of the inductive `HardArg` at the last column of every standard matrix. -/
+def HHardGap : Prop :=
   ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk →
-    HardArgI M (M.length - 1) ρ (drop1 M (M.length - 1) rk) rk
+    HardGapI M (M.length - 1) ρ (drop1 M (M.length - 1) rk) rk
 
 /-- Residual `ws`: the weak sources at the bump terms (`BumpWeakShapeSrcB` and `WeakCS2`). -/
 def HBumpWeakSrc : Prop :=
@@ -664,19 +781,19 @@ def HBumpAbs : Prop :=
 def HUpgAbsC : Prop :=
   ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk → UpgAbsC M ρ
 
-theorem hDropInputsI_of_parts (hH : HHardI) (hW : HBumpWeakSrc) (hA : HBumpAbs) (hU : HUpgAbsC) :
+theorem hDropInputsI_of_parts (hH : HHardGap) (hW : HBumpWeakSrc) (hA : HBumpAbs) (hU : HUpgAbsC) :
     HDropInputsI :=
-  fun M ρ rk hM hS hl I => ⟨hH M ρ rk hM hS hl I, hW M ρ rk hM hS hl I, hA M ρ rk hM hS hl I,
+  fun M ρ rk hM hS hl I => ⟨hardArgI_of_gap (hH M ρ rk hM hS hl I), hW M ρ rk hM hS hl I, hA M ρ rk hM hS hl I,
     ua_of_upgAbsC I.cons I.good hl (hU M ρ rk hM hS hl I)⟩
 
-/-- **`HDropInputsV3` from the four residuals** `HHardI`, `HBumpWeakSrc`, `HBumpAbs`, `HUpgAbsC`. -/
-theorem hDropInputsV3_of_parts (hH : HHardI) (hW : HBumpWeakSrc) (hA : HBumpAbs) (hU : HUpgAbsC) :
+/-- **`HDropInputsV3` from the four residuals** `HHardGap`, `HBumpWeakSrc`, `HBumpAbs`, `HUpgAbsC`. -/
+theorem hDropInputsV3_of_parts (hH : HHardGap) (hW : HBumpWeakSrc) (hA : HBumpAbs) (hU : HUpgAbsC) :
     HDropInputsV3 :=
   hDropInputsV3_of_I (hDropInputsI_of_parts hH hW hA hU)
 
 /-- The four residuals follow from `HDropInputsV3` (they are not stronger than the original inputs). -/
-theorem parts_of_hDropInputsV3 (h : HDropInputsV3) : HHardI ∧ HBumpWeakSrc ∧ HBumpAbs ∧ HUpgAbsC :=
-  ⟨fun M ρ rk hM hS hl I => HardArg.toI (h M ρ rk hM hS hl I).hard rk,
+theorem parts_of_hDropInputsV3 (h : HDropInputsV3) : HHardGap ∧ HBumpWeakSrc ∧ HBumpAbs ∧ HUpgAbsC :=
+  ⟨fun M ρ rk hM hS hl I => (HardArg.toI (h M ρ rk hM hS hl I).hard rk).toGap,
     fun M ρ rk hM hS hl I => (h M ρ rk hM hS hl I).ws,
     fun M ρ rk hM hS hl I => (h M ρ rk hM hS hl I).ab,
     fun M ρ rk hM hS hl I => by
@@ -690,6 +807,7 @@ theorem parts_of_hDropInputsV3 (h : HDropInputsV3) : HHardI ∧ HBumpWeakSrc ∧
 #print axioms comps_small_of_lhd
 #print axioms vsmallNew_at
 #print axioms drop_all_hardWIB
+#print axioms hard_descent
 #print axioms hDropInputsV3_of_I
 #print axioms hDropInputsV3_of_parts
 #print axioms parts_of_hDropInputsV3
