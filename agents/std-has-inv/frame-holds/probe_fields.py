@@ -48,6 +48,16 @@ def pfx(s, k):
         if not k or (s[0], s[1]) != (k[0], k[1]): return False
         s = s[2]; k = k[2]
     return bool(k)
+def domcls(t, W, mu, seed):
+    """For the absorbing term W = Omega_{mu+1} (the hole) and a summand t = psi_a(c) < W: why t < seed = psi_mu(sigma).
+    'sub<mu' : a < mu;  'dom' : a = mu and c <= some component of sigma at the level mu (then t < seed by
+    V3AFrTerm.lt_seed_of_dom);  'nodom' : a = mu and no such component."""
+    if W != (succ(mu), Z, Z) or not seed or seed[0] != mu or seed[2] != Z: return None
+    a, c, _ = t
+    if lt(a, mu): return 'sub<mu'
+    if a != mu: return 'sub>mu'
+    from probe_inv3_prefix import comps
+    return 'dom' if any(le(c, g) for g in comps(mu, seed[1])) else 'nodom'
 def gapcls(c, b):
     """c < b : how c sits below the argument b with a hole."""
     if pfx(c, b): return 'pfx'
@@ -132,6 +142,8 @@ def live(M, C, note, cls):
                 for t in summ(C.vOpt1(i)):
                     if lt(t, W):
                         note('aus', lt(t, F), (i, k, Y.tstr(t), Y.tstr(W)))
+                        dc = domcls(t, W, mu, seed)
+                        if dc: cls('aus', 'H:hole ' + dc)
                         cls('aus', 'E:' + ('ok at E' if lt(t, fsD(W, EM)) else 'needs more than E'))
                         cls('aus', 'S:' + ('seed>=E' if le(EM, seed) else 'seed<E'))
                         cls('aus', ('sub<' if lt(t, (W[0], Z, Z)) else 'sub=') + (' W=A' if W == Aor else ' W!=A'))
@@ -155,6 +167,8 @@ def live(M, C, note, cls):
                             elif not lt(t, (W[0], Z, Z)): cls('adsx', 'G:sub= ' + gapcls(t[1], W[1]))
                         note('adsx', ok, (i, Y.tstr(t), Y.tstr(W)))
                         if lt(t, F): cls('adsx', 'E:' + ('ok at E' if lt(t, fsD(W, EM)) else 'needs more than E'))
+                        dc = domcls(t, W, mu, seed)
+                        if dc and lt(t, F): cls('adsx', 'H:hole ' + dc)
     bad = None
     for c in range(x):
         if (True, c) not in D: continue

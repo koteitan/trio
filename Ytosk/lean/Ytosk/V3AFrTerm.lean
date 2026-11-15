@@ -6,6 +6,8 @@ If the absorbing term is `W = ψ_a(b)` with `b ≠ 0` and the summand `q` is bel
 every `η`: `fsD` keeps the subscript `a` (`lt_fsD_of_lt_om`). `AbsUSH`, `AbsDSXH` ask the fields only at the other
 instances (`W = Ω_a`, or `q` at least `Ω_a`); `absUS_of_H`, `absDSX_of_H` give the fields back.
 `hFrameQN_of_H`, `hFrameV3_of_resH`: the residuals of `frame-qn` in this narrower form.
+`lt_seed_of_dom`, `lt_fsD_hole_of_dom`: the last step of a comparison with the seed `ψ_μ(σ)` (in standard form): a
+term whose argument is at most a component of `σ` at the level `μ` is below the seed.
 -/
 import Ytosk.V3AFrMain
 
@@ -77,7 +79,28 @@ theorem hFrameQN_of_H (h : HFrameQNH) : HFrameQN := by
 theorem hFrameV3_of_resH (hQ : HFrameQNH) (hL : HFrameLeafPfx) (hU : HFrameUnusedS) : HFrameV3 :=
   hFrameV3_of_res (hFrameQN_of_H hQ) hL hU
 
+/-! ## The last step of the comparison with the seed -/
+
+/-- **Below the seed by a component**: a single term `ψ_a(c)` below `Ω_{μ+1}` is below `ψ_μ(σ)` (in standard form)
+when its subscript is below `μ`, or `a = μ` and its argument `c` is at most a component of `σ` at the level `μ`. -/
+theorem lt_seed_of_dom {μ σ a c : T} (hot : isOT (psi μ σ z) = true) (hq : psi a c z < psi (succ μ) z z)
+    (h : a = μ → ∃ g ∈ comps μ σ, c ≤ g) : psi a c z < psi μ σ z := by
+  rw [psi_lt_psi_z_iff] at hq ⊢
+  rcases hq with hq | ⟨_, hq⟩
+  · rcases (le_iff _ _).mp (lt_succ_iff.mp hq) with h1 | h1
+    · exact Or.inl h1
+    · obtain ⟨g, hg, hcg⟩ := h h1
+      exact Or.inr ⟨h1, lt_of_le_of_lt hcg (comps_lt hot g hg)⟩
+  · exact absurd hq (T.not_lt_z _)
+
+/-- The same as the conclusion of `AbsDSX`, `AbsUS` when the absorbing term is the hole `Ω_{μ+1}` itself. -/
+theorem lt_fsD_hole_of_dom {μ σ a c : T} (hot : isOT (psi μ σ z) = true) (hq : psi a c z < psi (succ μ) z z)
+    (h : a = μ → ∃ g ∈ comps μ σ, c ≤ g) : psi a c z < fsD (psi (succ μ) z z) (psi μ σ z) := by
+  rw [fsD_leaf (isSucc_succ μ) (succ_ne_z μ)]
+  exact lt_seed_of_dom hot hq h
+
 #print axioms lt_fsD_of_lt_om
+#print axioms lt_fsD_hole_of_dom
 #print axioms hFrameQN_of_H
 #print axioms hFrameV3_of_resH
 
