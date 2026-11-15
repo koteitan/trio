@@ -1,0 +1,41 @@
+270 CL_A(q) nonempty=True
+1080 CL_N(q) == CL_A(q) + [x]=True
+270 CL_T(q) == CL_A(q)=True
+1350 E_k < E_{k+1}=True
+1080 E_k < X_{k+2}=True
+1080 E_k <= X_{k+1}=True
+785 E_k <= X_{k-j}=True
+785 E_k == X_{k-j}=True
+270 E_{j+1} <= X_1=True
+270 E_{j+1} == X_1=True
+785 E_{k+1} <= sh(E_k), k>=j+1=True
+785 E_{k+1} == sh(E_k), k>=j+1=True
+1080 LB strict: fsD(o_A(q), k) < o_N(q)=True
+1080 UB: o_N(q) < o_A(q)=True
+251 V finite part j = 0=True
+14 V finite part j = 1=True
+4 V finite part j = 2=True
+1 V finite part j = 3=True
+1080 X_n == step(V, X_1, V+1, sh X_{n-1})=True
+1080 X_n > X_{n-1}=True
+1080 X_n >= sh(X_{n-1})=True
+270 ch_A(q) ends with [.., c, x]=True
+270 class upg
+270 e2(q) = 0=True
+1350 fsD(o_A(q),k) == psi_V(E_k)=True
+1080 o_N(d) == o_T(d), d in CL_A(q)=True
+1080 o_N(x) arg == sh(V, V+1, X_{n-1})=True
+270 o_T(c) < o_A(c)=True
+270 o_T(d) == o_A(d), d in CL_A(q)[:-1]=True
+270 q = P2(x) = P1(x) = P1(x-1)=True
+1080 sh(X_{n-1}) == X_{n-1}=False
+1080 trigger at x in N=True
+270 v_A(x-1) == sf(V + w)=True
+1080 v_N(q) == V=True
+1080 v_N(x) == V + 1=True
+64 v_T(c) == v_A(c)=False
+206 v_T(c) == v_A(c)=True
+270 v_T(q) == V=True
+270 x-1 below c = last CL_A(q)=True
+EX sh(X_{n-1}) == X_{n-1}=False (8, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)', 2)
+EX v_T(c) == v_A(c)=False (11, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,1)', None)

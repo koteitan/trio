@@ -1,0 +1,73 @@
+772 bump: x counted at q in A = False
+772 class bump
+3336 class cnt
+270 class upg
+3336 cnt: x counted at q in A = True
+3336 flags bump=False upg=False
+270 flags bump=False upg=True
+772 flags bump=True upg=False
+270 upg n=2 (o,q) LB=True
+270 upg n=2 (o,q) LBstrict=True
+270 upg n=2 (o,q) UB=True
+270 upg n=2 (o,q) changed=True
+270 upg n=2 (o,x-1) LB=True
+270 upg n=2 (o,x-1) LBstrict=True
+270 upg n=2 (o,x-1) UB=True
+270 upg n=2 (o,x-1) changed=True
+270 upg n=2 (v,q) changed=False
+270 upg n=2 (v,x-1) LB=True
+270 upg n=2 (v,x-1) LBstrict=True
+270 upg n=2 (v,x-1) UB=True
+270 upg n=2 (v,x-1) changed=True
+270 upg n=2: N[x] == (a,b,0)=True
+270 upg n=2: ch_N(q) == ch_A(q)=True
+270 upg n=2: upg_N(x-1) = none=True
+270 upg n=2: x counted at q in N = True=True
+270 upg n=3 (o,q) LB=True
+270 upg n=3 (o,q) LBstrict=True
+270 upg n=3 (o,q) UB=True
+270 upg n=3 (o,q) changed=True
+270 upg n=3 (o,x-1) LB=True
+251 upg n=3 (o,x-1) LBstrict=False
+19 upg n=3 (o,x-1) LBstrict=True
+270 upg n=3 (o,x-1) UB=True
+270 upg n=3 (o,x-1) changed=True
+270 upg n=3 (v,q) changed=False
+270 upg n=3 (v,x-1) LB=True
+251 upg n=3 (v,x-1) LBstrict=False
+19 upg n=3 (v,x-1) LBstrict=True
+270 upg n=3 (v,x-1) UB=True
+270 upg n=3 (v,x-1) changed=True
+270 upg n=3: N[x] == (a,b,0)=True
+270 upg n=3: ch_N(q) == ch_A(q)=True
+270 upg n=3: upg_N(x-1) = none=True
+270 upg n=3: x counted at q in N = True=True
+270 upg n=4 (o,q) LB=True
+270 upg n=4 (o,q) LBstrict=True
+270 upg n=4 (o,q) UB=True
+270 upg n=4 (o,q) changed=True
+251 upg n=4 (o,x-1) LB=False
+19 upg n=4 (o,x-1) LB=True
+265 upg n=4 (o,x-1) LBstrict=False
+5 upg n=4 (o,x-1) LBstrict=True
+270 upg n=4 (o,x-1) UB=True
+270 upg n=4 (o,x-1) changed=True
+270 upg n=4 (v,q) changed=False
+251 upg n=4 (v,x-1) LB=False
+19 upg n=4 (v,x-1) LB=True
+265 upg n=4 (v,x-1) LBstrict=False
+5 upg n=4 (v,x-1) LBstrict=True
+270 upg n=4 (v,x-1) UB=True
+270 upg n=4 (v,x-1) changed=True
+270 upg n=4: N[x] == (a,b,0)=True
+270 upg n=4: ch_N(q) == ch_A(q)=True
+270 upg n=4: upg_N(x-1) = none=True
+270 upg n=4: x counted at q in N = True=True
+270 upg: P0(x-1) == q=False
+270 upg: P1(x-1) == P1(x)=True
+270 upg: e2(x-1)=0
+270 upg: q == x-1=False
+270 upg: q is anc of x-1=True
+270 upg: r == P1(x)=True
+270 upg: v_A(x) == v(P1 x) + w=True
+270 upg: x counted at q in A = False
