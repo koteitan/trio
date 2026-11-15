@@ -16,7 +16,7 @@
 - `hDropInputsV3_of_I : HDropInputsI → HDropInputsV3`, where `HDropInputsI` has the inputs `HardArgI`, the shape of `ws`,
   `WeakCSBump`, `WeakCSUpg`, `ab`, `ua`.
 - `ua` is needed only for the canonical last term `W = bumpW M ρ k` (`UpgAbsC`, `ua_of_upgAbsC`), and only when neither `W` nor
-  `v(P_1(x − 1))` is below `ε_0` (`UpgAbsE`, `upgAbsC_of_E`). Below `ε_0` a standard term has `CS` (`cs_of_lt_E0`), which removes these
+  `v(P_1(x − 1))` is below `ε_0` and `v(P_1(x − 1))` is not a prefix of `v(P_0(x − 1))` (`UpgAbsE`, `upgAbsC_of_E`). Below `ε_0` a standard term has `CS` (`cs_of_lt_E0`), which removes these
   instances from `WeakCSBump`.
 - `ab` is proved at a column that has `x` as a bump child and whose earlier bump terms do not change (`bumpAbs_lost`),
   and when the bump term is below `ε_0`; the residual is `BumpAbsR`.
@@ -1706,17 +1706,34 @@ theorem ua_of_upgAbsC {M : Mat} {ρ : Valn} (hC : Cons M ρ) (hG : Good3 M ρ) (
   rw [hWe]
   exact h i k hi hu
 
+/-- **The weak component condition when `V` is a prefix of the parent's subscript**: the components of `V + 1` are
+components of `V` (or `0`), and the components of `V` are components of `V ++ R`. -/
+theorem wcs2_of_prefix (V R : T) : WCS2 (app V R) (add V one) := by
+  intro u _ g hg
+  rcases comps_add u V one g hg with h | h
+  · exact Or.inr ⟨g, by rw [comps_app]; exact List.mem_append_left _ h, le_refl _⟩
+  · left
+    have hz : g = z := by
+      have e : comps u one = (if lt z u = true then [] else z :: (comps u z ++ comps u z)) ++ comps u z := rfl
+      rw [e] at h
+      split at h
+      · simp [comps] at h
+      · simpa [comps] using h
+    rw [hz]; exact z_le _
+
 /-- **`UpgAbsC` when neither the bump term of `k` nor `v(P_1(x − 1))` is below `ε_0`.** If the bump term is below
 `ε_0`, every smaller standard term is `◁` (`lhd_lt_small`): the strong alternative holds. If `V = v(P_1(x − 1))` is
-below `ε_0`, then `V + 1` has `CS` (`cs_of_lt_E0`): the weak alternative holds. -/
+below `ε_0`, then `V + 1` has `CS` (`cs_of_lt_E0`): the weak alternative holds. If `V` is a prefix (as a list of
+summands) of `v(P_0(x − 1))`, the weak alternative holds (`wcs2_of_prefix`). -/
 def UpgAbsE (M : Mat) (ρ : Valn) : Prop :=
   ∀ i k, i + 1 = M.length - 1 → upg M i = some k → ¬ bumpW M ρ k < E0 →
     ¬ vOpt ρ (par M 1 i) < E0 →
+    (¬ ∃ R, vOpt ρ (par M 0 i) = app (vOpt ρ (par M 1 i)) R) →
     (∀ q ∈ summands (vOpt ρ (par M 1 i)), q < bumpW M ρ k → Lhd z q (bumpW M ρ k)) ∨
       WCSP2 M ρ i (add (vOpt ρ (par M 1 i)) one)
 
 theorem UpgAbsC.toE {M : Mat} {ρ : Valn} (h : UpgAbsC M ρ) : UpgAbsE M ρ :=
-  fun i k hi hu _ _ => h i k hi hu
+  fun i k hi hu _ _ _ => h i k hi hu
 
 theorem upgAbsC_of_E {M : Mat} {ρ : Valn} (hG : Good3 M ρ) (hl : 2 ≤ M.length) (h : UpgAbsE M ρ) :
     UpgAbsC M ρ := by
@@ -1729,7 +1746,11 @@ theorem upgAbsC_of_E {M : Mat} {ρ : Valn} (hG : Good3 M ρ) (hl : 2 ≤ M.lengt
   · exact Or.inl fun q hq hlt => lhd_lt_small (isOT_mem_summands hVot hq) hE hlt
   by_cases hV : vOpt ρ (par M 1 i) < E0
   · exact Or.inr (Or.inl (cs_of_lt_E0 (isOT_add hVot rfl) (add_one_lt_E0 hV)))
-  · exact h i k hi hu hE hV
+  by_cases hP : ∃ R, vOpt ρ (par M 0 i) = app (vOpt ρ (par M 1 i)) R
+  · obtain ⟨R, hR⟩ := hP
+    refine Or.inr (Or.inr ?_)
+    rw [hR]; exact wcs2_of_prefix _ R
+  · exact h i k hi hu hE hV hP
 
 /-- **The weak side alone** (a stronger form of `UpgAbsC`; measured with 0 failures, see `agents/std-has-inv/
 drop-keeps-inv/upg-abs`): whenever `x − 1` upgrades, `v(P_1(x − 1)) + 1` has the weak component condition. -/
@@ -1758,7 +1779,7 @@ def HBumpAbs : Prop :=
   ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk → BumpAbsR M (M.length - 1) ρ
 
 /-- Residual `ua`: the absorption at the upgrade of `x − 1` (canonical form; the bump term and `v(P_1(x − 1))` not
-below `ε_0`), or its weak route. -/
+below `ε_0`; `v(P_1(x − 1))` not a prefix of `v(P_0(x − 1))`), or its weak route. -/
 def HUpgAbsC : Prop :=
   ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk → UpgAbsE M ρ
 
