@@ -1,0 +1,12 @@
+{"set": "graftQ1.pkl", "n": 4540, "cum": {"qn.sources": 4540, "bad.before.cases": 397, "bad.kids.cases": 397, "bad.kideq.cases": 397, "wit.bad.cases": 794, "wit.vlt.cases": 794, "wit.e2.cases": 794, "inn.cases": 794}}
+{"set": "graftQ2.pkl", "n": 29364, "cum": {"qn.sources": 33904, "bad.before.cases": 18893, "bad.kids.cases": 18893, "bad.kideq.cases": 18893, "wit.bad.cases": 37786, "wit.vlt.cases": 37786, "wit.e2.cases": 37786, "inn.cases": 37786}}
+=== totals over 2 sets, 33904 matrices (CAP=0)
+bad.before.cases 18893
+bad.kideq.cases 18893
+bad.kids.cases 18893
+inn.cases 37786
+qn.sources 33904
+wit.bad.cases 37786
+wit.e2.cases 37786
+wit.vlt.cases 37786
+=== smallest failures

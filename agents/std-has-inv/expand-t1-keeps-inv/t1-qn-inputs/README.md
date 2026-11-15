@@ -4,19 +4,52 @@
 
 the local inputs of `t = 1`, `q ≠ r` (`HQNInputsV3`)
 
-Status: 🚨 open
+Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 ## Lemma
 
-At a step of type `t = 1` with `P_0(x) ≠ r`, and for `br` with `o_M(r) = ψ_{v(r)}(br)`, the bundle `QnInputsV3 M ρ rk r L d0 br` holds: the seven inputs of the `q ≠ r` engine, with `PnV3` as the carried property.
+At a step of type `t = 1` with `P_0(x) ≠ r`, and for `br` with `o_M(r) = ψ_{v(r)}(br)`, the bundle `QnInputsV3 M ρ rk r L d0 br` holds: the seven inputs `inn`, `vlt`, `before`, `kids`, `window`, `rest`, `step` of the `q ≠ r` engine.
 
-Lean: `HQNInputsV3`, `QnInputsV3` (`V3T1V3.lean`)
+`hQN_of_res` proves it from the frame lemma `HFrameV3` and the narrower bundle `HQNResV3` (six fields: `wit`, `vlt`, `kids`, `window`, `rest`, `carry`). The children of this directory are the fields of `HQNResV3`.
+
+Lean: `HQNInputsV3`, `QnInputsV3` (`V3T1V3.lean`); `hQN_of_res`, `HQNResV3`, `QnResV3`, `QnWit`, `StepT1Carry`, `bad_before`, `climb`, `tpLoSXIn_of_wit`, `stepT1B_of_carry` (`V3AT1QnInn.lean`, namespace `Ytosk.AT1`)
 
 ## Tree
 
-No children. This lemma is a leaf.
+- 🚨 [qn-bad-calls](qn-bad-calls/README.md) — the facts at a bad call: the witness of a failing comparison is a bad call, `V < A`, the bump grandchildren in `D` are at or after `r`, the window summands are `◁ A` (`wit`, `vlt`, `kids`, `window`)
+- 🚨 [qn-closure-frames](qn-closure-frames/README.md) — the three conditions at the frames of the closure of the bad calls in `M[n]` (`rest`, `ResT1Bv`)
+- 🚨 [qn-carry](qn-carry/README.md) — the 8 carried fields and the order of the roots at `M[n]` (`carry`, `StepT1Carry`)
+
+Depends on (not a child): [frame-holds](../../frame-holds/README.md)
 
 ## Points
 
-- Measured with 0 failures on the 86 sets. Not proved.
-- Not examined field by field in the present form. Next step (not started): list the seven fields with their consumers in the `q ≠ r` engine.
+- Notation. `x = r + L` is the last column, `A = o(r) = ψ_μ(br)` with `μ = v(r)`, `seed = o_{M.take x}(r)`, `ζ_m = gamS μ br seed m` (`ζ_0 = seed`, `ζ_{m+1} = ψ_μ(br[ζ_m])`). `V_i = v(P_1(i))`. `W_i = bumpW M ρ i` is the bump term of `i`. `D` is the set of calls that depend on `o(x)` (`DepX M x`).
+- A column `i < x` is a bad call at `ζ` (`BadSet M x ρ r ζ i`) if `v(i) ∈ D`, `i` has the bad shape (`BadShape1`: `P_0(i) = P_1(i) = m`, `i` has no counted child, `i` is the last counted child of `m`, no column upgrades to `i`), rows 1 and 2 of `i` are nonzero, `W_i = A`, and some summand `q` of `V_i` lies in the window `A[ζ] ≤ q < A`. The closure of the bad calls is `DepXB M (BadSet …)`.
+- The seven fields and the places that use them (read from `V3QNCarrierV3.lean`, `WfQnA13`–`WfQnA18`):
+
+  | Field | Statement | Used by |
+  |---|---|---|
+  | `inn` | `TPLoSXIn` at every `ζ_m`: a call `c` of `D` where the low-part comparison fails at `ζ_m` and a `TPLoSX` witness `i` exists lies in the closure of the bad calls | `WfQnH3.tplB_of_tpLoSX` (turns the invariant field `tplosx` into the comparison off the closure, for `vlocal_t1_atXB` and `bump_naB`) |
+  | `vlt` | at a bad call, `V_i < A` | `WfQnA15.resT1B_of` → `WfQnA3.seed_bad_t1` (the `◁` seed at the bad leaves) |
+  | `before` | a bad call is before `r` | `WfQnA17.db_lt_r`, `hrB_of`, `hnest_of` (the closure is before `r`, `o(r)` is off the closure, no nested bad call) |
+  | `kids` | the bump grandchildren in `D` of a bad call are at or after `r` | `WfQnA17.hnest_of` |
+  | `window` | at a bad call, a summand `q` of `V_i` with `A[ζ_m] ≤ q < A` satisfies `q ◁ A` | `WfQnA15.resT1B_of` → `seed_bad_t1` |
+  | `rest` | `ResT1Bv`: three conditions at the frames of the closure, for the true valuation of `M[n]` | `WfQnA15.resT1B_of` → `WfQnA8.ResT1B` → `WfQnA3.engine_t1B` |
+  | `step` | `StepT1B PnV3`: the true valuation of `M[n]` has `Inv3V3` (23 fields), given `Inv3V3` at `M[n-1]` and that the valuation is the glue off the closure | `WfQnA8.t1_chainB` (the carried property along `n`) |
+
+- Proved in `V3AT1QnInn.lean` (green, axioms `propext`, `Classical.choice`, `Quot.sound`):
+  - `bad_before`: the field `before`, with no open hypothesis. `i = r` is excluded because `v(r) ∉ D` (`not_depX_v_r1`). `r < i` is excluded because the values of `D` after `r` have cofinality `Ω_{μ+1}` (`t1_cof0`), while `v(i) = V_i + A` has the cofinality of `A = ψ_μ(br)`, which is `ω` (`cof br = Ω_{μ+1}` by `hcb_of_cof`).
+  - `tpLoSXIn_of_wit`: the field `inn` from `QnWit` (the witness `i` of `TPLoSXIn` is itself a bad call), `before` and `kids`. The closure claim is the lemma `climb`: `x` is a proper row-0 descendant of the bad call `i` (`i < r ≤ k`, and `k` is a grandchild of `i`); a dependency leaves the subtree of `i` only through `o(i) → o(P_0(i))`, and `o(i)` is reached only from `v(i)`, because `i` has no counted child; `i` is not the bump child of its parent, and `i` does not upgrade (row 2 of `i` is nonzero). So every call of `D` outside the subtree of `i` is in the closure.
+  - `stepT1B_of_carry`: the field `step` from `StepT1Carry` (the 8 fields of `CarryV3` and `RootP` at `M[n]`) and `HFrameV3`. `cons`, `good` are hypotheses of the step; `rank` is `rk_gexp_t1`; `rootS` is `rootS_of_good`; the 8 frame fields and `tp1`, `tp1w` come from `HFrameV3` because `M[n]` is standard (`frameAtN_of_glob`).
+  - `hQN_of_res`: `HFrameV3 → HQNResV3 → HQNInputsV3`.
+- Measured before this run, all 86 sets (83 non-empty, 19,687,193 matrices, 4,384,740 sources with `q ≠ r`, `n = 2, 3`; `tmp/codex/inv3v3_frame_qn_full_20261101.jsonl`, probe `tmp/codex/inv3v3_frame_qn_audit_20261101.py`), 0 failures in every field: `before`, `kids`, `vlt`, `window` 173,021 bad calls each; `inn` 346,042 witness pairs; `rest` 304,711 instances of the first condition, 676,252 of the second, 0 of the third (its antecedent never holds); `step` each of the 23 fields of `Inv3V3` at `M[n]` (for example `vs` 304,387,097, `vra` 227,180,790, `rootP` 8,769,480).
+- Bad calls occur only in the three grafted sets `graftQ1`, `graftQ2`, `graftQ3` (397 + 18,496 + 154,128 = 173,021 instances). In the other 80 non-empty sets there is no bad call and no witness pair: there the fields `inn`, `vlt`, `before`, `kids`, `window`, `rest` are vacuous, and only `step` has content.
+- Measured in this run (`probe_bad.py`, `probe_cand.py`, `probe_wit.py`; logs `*_cap6000.log`: the first 6,000 matrices of each of the 79 sets below 100 MB, 352,927 matrices, 119,521 sources):
+  - A candidate is a column `i < x` with `v(i) ∈ D`, the bad shape and `W_i = A` (no window condition). 10,133 candidates, in 42 of the sets. At every candidate: row 2 of `i` is nonzero; `r = i + 2`; `i + 1` is the bump child of `i`; `r` is the only bump grandchild of `i` in `D`.
+  - 5,620 bad calls (all in `graftQ1`, `graftQ2`). At every bad call: it is the only bad call of the matrix; `V_i` is a single summand; the window contains exactly this summand; `V_i < A`; `V_i ◁ A`.
+  - `QnWit`: 11,240 witness pairs, the witness is a bad call in all of them. On the whole of `graftQ1` and `graftQ2` (33,904 matrices, `probe_wit_graftQ12_full.log`): 37,786 witness pairs, 0 failures.
+- False forms (measured, `probe_cand_cap6000.log`):
+  - "`V_i < A` at every candidate" is false: 330 of 10,133 candidates. Smallest: `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(9,0,0)(10,1,1)(11,1,0)(12,1,0)(13,0,0)(10,0,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,0)(8,1,0)`, `i = 19`, `r = 21`. So `vlt` needs the window condition, and `QnWit` cannot be replaced by a statement about all candidates.
+  - "every summand `q < A` of `V_i` satisfies `q ◁ A`, at every candidate" is false: 3,183 of 11,786 summands. Smallest: `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,0)`, `i = 6`, `r = 8`.
+- The glue of the old engine (`glueZ`, values `fsD(·, ζ)` on `D`) is the true valuation exactly when there is no bad call. The step `StepT1B` gives the agreement with the glue only off the closure, and it does not give `o_{M[n-1]}(r) = ζ_{n-2}` nor the hole data of the chain (`HoleData`), which the old producers of the carried fields (`ExpStepT1At`) take as hypotheses.
