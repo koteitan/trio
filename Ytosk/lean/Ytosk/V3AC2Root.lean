@@ -347,6 +347,149 @@ end
 #print axioms seedFr_QPF_C2
 #print axioms seedFr_QVF_C2
 
+/-! ## `C2LastShape` from the engine below `x` -/
+
+/-- **Residual (C2, the subscript of `c₀`)**: `v(c₀)` in `M[n]` is equal to, or `◁`, `v(c₀)` in `M`. -/
+def C2LastV (M : Mat) (ρ : Valn) (r L q : Nat) : Prop :=
+  ∀ n, 2 ≤ n → ∀ σ, Cons (G2 M r L n) σ → Good3 (G2 M r L n) σ →
+    ∀ Lc0 c0, CL M r = Lc0 ++ [c0] → LhdE (σ.v c0) (ρ.v c0)
+
+/-- **The frame shape of a column before `x` off the seed columns**, from `T2BelowAtV3U2` (the engine below `x`,
+`t2BelowXS_V3U`) with `Good3` of `M[n]` given. -/
+theorem frameShape_below {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk)
+    (hz : col M (M.length - 1) ≠ (0, 0, 0)) (h2 : TRIO.srow M (M.length - 1) = 2)
+    (hB : T2BelowAtV3U2 M ρ)
+    {r L : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    {n : Nat} (hn : 2 ≤ n) {σ : Valn} (hCN : Cons (G2 M r L n) σ) (hGN : Good3 (G2 M r L n) σ)
+    {i : Nat} (hi : i < r + L) (hns : ¬ T2SeedCol M r L i) : FrameShapeXU M (G2 M r L n) ρ σ i := by
+  have hM := C.std
+  have hS := C.ne
+  have I : Inv3W M ρ rk := coreW C.S C.I
+  have hBU := t2BelowAtV3U_of C hz h2 hB
+  have hD := C.drop (len2_of_t2 C hz h2)
+  have hGall := good3_expand_t2V3 hM hS I hD hz h2 (t2BelowXE_V3U hBU hM hS I hD hz h2)
+    (t2CopyResV3 hM hS I hz h2)
+  have hrx : r < r + L := par_lt M 2 _ _ hr
+  have hlen2 : 2 ≤ M.length := by omega
+  have hzT : ¬ (TRIO.entry M 0 (M.length - 1) = 0 ∧ TRIO.entry M 1 (M.length - 1) = 0 ∧
+      TRIO.entry M 2 (M.length - 1) = 0) := fun h => hz ((col_zero_iff M _).mpr h)
+  have hexp : ∀ m, expand M m = G2 M r L m := by
+    intro m
+    have h := expand_eq_gexp M m hlen2 hzT (by rw [h2, show M.length - 1 = r + L by omega]; exact hr)
+    rw [h2, show M.length - 1 = r + L by omega] at h
+    simp only [show (0 < 2) from by omega, show (1 < 2) from by omega, if_true,
+      Nat.add_sub_cancel_left] at h
+    exact h
+  have hXS := t2BelowXS_V3U hBU hM hS I hD hz h2 hlen hr n hn
+    (fun m h1 _ τ hτ => by
+      have := hGall m h1 τ (by rw [hexp m]; exact hτ)
+      rwa [hexp m] at this)
+    σ hCN (fun j _ hjN => ⟨hGN.ot_o j hjN, hGN.ot_v j hjN⟩) i hi
+  exact hXS.2.2.2.1 hns
+
+/-- **`C2LastShape` from `C2LastV`** and the engine below `x` (`T2BelowAtV3U2`): `c₀` is not a seed column, so its
+frame has a shape against `M` (`FrameShapeXU`). With the same subscript the value of `c₀` goes down by `◁`
+(`o_frame_lhdS`) or stays; a changed subscript is possible only when `c₀` has no counted child in `M` and `M[n]`. -/
+theorem c2LastShape_of_v {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk)
+    (hz : col M (M.length - 1) ≠ (0, 0, 0)) (h2 : TRIO.srow M (M.length - 1) = 2)
+    (hB : T2BelowAtV3U2 M ρ)
+    {r L q : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r) (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q])
+    (hV : C2LastV M ρ r L q) : C2LastShape M ρ r L q := by
+  have hM := C.std
+  have hS := C.ne
+  have I : Inv3W M ρ rk := coreW C.S C.I
+  intro n hn σ hCN hGN Lc0 c0 hT
+  have hrx : r < r + L := par_lt M 2 _ _ hr
+  have hpq := par0_q_t2 hM hS I hlen hr hq hqr
+  have hc0CL : c0 ∈ CL M r := by rw [hT]; simp
+  have hc0c := cl_mem_children hc0CL
+  have hpc0 : par M 0 c0 = some r := (mem_children_iff.mp hc0c).2
+  have hrc0 : r < c0 := par_lt M 0 _ _ hpc0
+  have hc0M : c0 < M.length := (mem_children hc0c).2
+  have hc0q : c0 ≠ q := fun e => hncl ⟨Lc0, by rw [← e]; exact hT⟩
+  have hc0x : c0 < r + L := by
+    have : c0 ≠ r + L := by
+      intro e; rw [e, hq] at hpc0; exact hqr (Option.some.inj hpc0)
+    omega
+  have hlN : (G2 M r L n).length = r + n * L := TRIO.gexp_length hlen
+  have hnL : 2 * L ≤ n * L := Nat.mul_le_mul_right L hn
+  have hc0N : c0 < (G2 M r L n).length := by rw [hlN]; omega
+  have hns : ¬ T2SeedCol M r L c0 := by
+    rintro ((⟨hq', hc⟩ | ⟨q', hq', hq'r, hpq'⟩) | ⟨q', hq', hq'r, hc⟩)
+    · omega
+    · have hqq : q' = q := by rw [hq] at hq'; exact (Option.some.inj hq').symm
+      rw [hqq, hpq] at hpq'
+      have := Option.some.inj hpq'
+      omega
+    · have hqq : q' = q := by rw [hq] at hq'; exact (Option.some.inj hq').symm
+      exact hc0q (by rw [hc, hqq])
+  have hsh := frameShape_below C hz h2 hB hlen hr hn hCN hGN hc0x hns
+  have hvrel := hV n hn σ hCN hGN Lc0 c0 hT
+  have hcase : (σ.v c0 = ρ.v c0 ∧ LhdE (σ.o c0) (ρ.o c0)) ∨
+      (CL (G2 M r L n) c0 = [] ∧ CL M c0 = []) := by
+    rcases hsh with ((⟨hv, hcl, hsame⟩ | ⟨hv, Lc, c, hclM, hclN, hsame, hl, hot, hchv, hchM⟩ | ⟨hN, hM0⟩) |
+        ⟨hv, Lc, c, hclM, hclN, hsame, hoN, hoM, hVl, hOl, hoi⟩) |
+        ⟨hv, Lc, c, V, hclM, hclN, hsame, hoN, hoM, hVl, hOl, hsm, hoi⟩
+    · left
+      refine ⟨hv, Or.inl ?_⟩
+      rw [o_cl_eq hCN hGN hc0N, o_cl_eq I.cons I.good hc0M, hv, hcl, List.map_congr_left hsame]
+    · left
+      refine ⟨hv, Or.inr ?_⟩
+      have hcCL : c ∈ CL M c0 := by rw [hclM]; simp
+      have hcch := cl_mem_children hcCL
+      have hcM : c < M.length := (mem_children hcch).2
+      have hpc : par M 0 c = some c0 := (mem_children_iff.mp hcch).2
+      have hc0c' : c0 < c := par_lt M 0 _ _ hpc
+      have hcx : c < r + L := by
+        have : c ≠ r + L := by
+          intro e; rw [e, hq] at hpc; exact hc0q (Option.some.inj hpc).symm
+        omega
+      have hcr : c ≠ r := by omega
+      have hcq : c ≠ q := by
+        intro e; rw [e, hpq] at hpc
+        have := Option.some.inj hpc
+        omega
+      have hcN : c < (G2 M r L n).length := by rw [hlN]; omega
+      have hclc : CL (G2 M r L n) c = CL M c := C_cl_eq hM hS I hz h2 hlen hr hq hqr hn hcx hcr hcq
+      refine o_frame_lhdS I.cons I.good I.fc hCN hc0M hc0N hv hclN hclM hsame
+        (fun d hd => single_o hCN hGN (mem_children (cl_mem_children hd)).2) hl ?_ ?_
+        (cl_vals hCN hGN hc0N).2
+      · intro s hs0
+        have hnil : CL M c = [] := by
+          by_contra hne
+          have hlt := arg_lt_of_cl I.cons I.good hcM hne
+          rw [o_cl_eq I.cons I.good hcM] at hs0
+          simp only [psi.injEq] at hs0
+          rw [hs0.2.1] at hlt; exact lt_irrefl' _ hlt
+        exact ⟨σ.v c, o_of_no_counted hCN hcN (hGN.ot_v c hcN)
+          (no_cnt_of_cl_nil (by rw [hclc]; exact hnil))⟩
+      · intro s y s' y' hsy hs'y' hy'
+        by_cases hvc : σ.v c = ρ.v c
+        · obtain ⟨y0, hy0⟩ := o_form I.cons I.good hcM
+          obtain ⟨y1, hy1⟩ := o_form hCN hGN hcN
+          rw [hsy] at hy0; rw [hs'y'] at hy1
+          simp only [psi.injEq] at hy0 hy1
+          rw [hy1.1, hy0.1, hvc]
+        · have h := hchv hvc
+          rw [hs'y'] at h
+          simp only [psi.injEq] at h
+          exact absurd h.2.1 hy'
+    · right; exact ⟨hN, hM0⟩
+    · left; exact ⟨hv, Or.inr hoi⟩
+    · left; exact ⟨hv, Or.inr hoi⟩
+  rcases hcase with ⟨hv, hrel⟩ | ⟨hN, hM0⟩
+  · exact ⟨hrel, fun hne => absurd hv hne⟩
+  · have hoM : ρ.o c0 = psi (ρ.v c0) z z :=
+      o_of_no_counted I.cons hc0M (I.good.ot_v c0 hc0M) (no_cnt_of_cl_nil hM0)
+    have hoN : σ.o c0 = psi (σ.v c0) z z :=
+      o_of_no_counted hCN hc0N (hGN.ot_v c0 hc0N) (no_cnt_of_cl_nil hN)
+    rcases hvrel with he | hl
+    · exact ⟨Or.inl (by rw [hoN, hoM, he]), fun hne => absurd he hne⟩
+    · exact ⟨Or.inr (by rw [hoN, hoM]; exact lhd_psi_sub hl), fun _ => ⟨hoM, hl⟩⟩
+
+#print axioms c2LastShape_of_v
+
 /-! ## The hypotheses of the top theorems -/
 
 /-- **The hypothesis `hC2R4`** of `translation_order_res30` from `C2Kids6` and the residuals `C2LastShape`,
@@ -400,6 +543,14 @@ theorem hVF21_of (hK6 : T2AtV3 (fun M ρ => C2Kids6 M ρ))
     ⟨⟨hqr M ρ rk C hz h2, hC2r_QPF_of hK6 hSh hQf M ρ rk C hz h2⟩, hqn M ρ rk C hz h2,
       hC2r_QVF_of hK6 hSh hQf M ρ rk C hz h2⟩
 
+/-- **`C2LastShape` at every C2 configuration** from the open lemma `T2BelowAtV3U2` and the residual `C2LastV`. -/
+theorem hSh_of_v (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
+    (hV : T2AtV3 (fun M ρ => C2At C2LastV M ρ)) : T2AtV3 (fun M ρ => C2At C2LastShape M ρ) :=
+  fun M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu =>
+    c2LastShape_of_v C hz h2 (hBXU2 M ρ rk C hz h2) hlen hr hq hqr hncl
+      (hV M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu)
+
+#print axioms hSh_of_v
 #print axioms hC2R4_of
 #print axioms hC2r_QPF_of
 #print axioms hC2r_QVF_of
