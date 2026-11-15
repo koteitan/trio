@@ -1,0 +1,95 @@
+SET graftM36.pkl 20000 t2 19920 upg 3932 U1 fail 0
+SET graftM36x.pkl 18227 t2 9914 upg 1279 U1 fail 0
+SET lift1.pkl 15190 t2 5063 upg 0 U1 fail 0
+SET lift2.pkl 7279 t2 3871 upg 0 U1 fail 0
+SET g36_1.pkl 1102 t2 307 upg 28 U1 fail 0
+SET g36_2.pkl 5962 t2 1163 upg 70 U1 fail 0
+SET hunt_found.pkl 10 t2 0 upg 0 U1 fail 0
+SET graft36.pkl 100 t2 100 upg 2 U1 fail 0
+SET graft36b.pkl 3461 t2 3461 upg 197 U1 fail 0
+SET graft36c.pkl 11451 t2 11451 upg 823 U1 fail 0
+SET cex36.pkl 1 t2 1 upg 0 U1 fail 0
+SET graft4.pkl 17293 t2 3147 upg 154 U1 fail 0
+SET graft5.pkl 12214 t2 3493 upg 95 U1 fail 0
+SET graft2.pkl 9680 t2 2798 upg 108 U1 fail 0
+SET graft3.pkl 6638 t2 565 upg 24 U1 fail 0
+SET graftQ1.pkl 4540 t2 0 upg 0 U1 fail 0
+SET graftH.pkl 20000 t2 3060 upg 156 U1 fail 0
+SET graftD.pkl 20000 t2 3761 upg 233 U1 fail 0
+SET graftF.pkl 20000 t2 5692 upg 1220 U1 fail 0
+SET graftG.pkl 20000 t2 3311 upg 443 U1 fail 0
+SET graftE.pkl 20000 t2 4943 upg 582 U1 fail 0
+SET graftw1.pkl 9306 t2 9306 upg 0 U1 fail 0
+SET graftw2.pkl 20000 t2 20000 upg 0 U1 fail 0
+SET graftQ2.pkl 20000 t2 0 upg 0 U1 fail 0
+SET graftA1.pkl 20000 t2 0 upg 0 U1 fail 0
+SET graftA2.pkl 20000 t2 0 upg 0 U1 fail 0
+SET graftU.pkl 20000 t2 3351 upg 237 U1 fail 0
+SET graftF_a.pkl 20000 t2 5836 upg 1259 U1 fail 0
+SET graftF_b.pkl 20000 t2 5657 upg 1184 U1 fail 0
+SET graftC.pkl 11486 t2 993 upg 194 U1 fail 0
+SET graft_b2.pkl 7977 t2 4313 upg 0 U1 fail 0
+SET graft_sib.pkl 3474 t2 0 upg 0 U1 fail 0
+SET graftR.pkl 20000 t2 5706 upg 788 U1 fail 0
+SET grafts_ab.pkl 0 t2 0 upg 0 U1 fail 0
+SET Cprime.pkl 20000 t2 5210 upg 164 U1 fail 0
+SET b2grow1.pkl 6517 t2 1879 upg 0 U1 fail 0
+SET b2grow2.pkl 10081 t2 3131 upg 0 U1 fail 0
+SET b2t0test.pkl 135 t2 0 upg 0 U1 fail 0
+SET cbadext.pkl 3756 t2 3444 upg 216 U1 fail 0
+SET d3s.pkl 15000 t2 3436 upg 153 U1 fail 0
+SET deep2.pkl 20000 t2 4613 upg 224 U1 fail 0
+SET deep3.pkl 20000 t2 4563 upg 189 U1 fail 0
+SET e3exp.pkl 20000 t2 5564 upg 93 U1 fail 0
+SET expP.pkl 20000 t2 6634 upg 178 U1 fail 0
+SET ext1.pkl 20000 t2 2577 upg 163 U1 fail 0
+SET ext1x.pkl 20000 t2 3972 upg 40 U1 fail 0
+SET ext2b2.pkl 4073 t2 2609 upg 1536 U1 fail 0
+SET ext2b2G.pkl 1940 t2 1597 upg 1536 U1 fail 0
+SET ext2b2S.pkl 2133 t2 1012 upg 0 U1 fail 0
+SET ext2b2Sf.pkl 0 t2 0 upg 0 U1 fail 0
+SET ext2b2St.pkl 2133 t2 1012 upg 0 U1 fail 0
+SET ext3s.pkl 20000 t2 2831 upg 240 U1 fail 0
+SET graftA.pkl 13876 t2 6128 upg 53 U1 fail 0
+SET graftAb.pkl 0 t2 0 upg 0 U1 fail 0
+SET graftAn.pkl 13876 t2 6128 upg 53 U1 fail 0
+SET graftB.pkl 20000 t2 2989 upg 343 U1 fail 0
+SET graftBb.pkl 756 t2 108 upg 0 U1 fail 0
+SET graftBb2.pkl 20000 t2 3441 upg 701 U1 fail 0
+SET graftBb2G.pkl 20000 t2 3421 upg 1096 U1 fail 0
+SET graftBb2S.pkl 20000 t2 3555 upg 0 U1 fail 0
+SET graftBb2Sf.pkl 468 t2 72 upg 0 U1 fail 0
+SET graftBb2St.pkl 20000 t2 3539 upg 0 U1 fail 0
+SET graftBb2St_g0.pkl 2738 t2 0 upg 0 U1 fail 0
+SET graftBb2St_g1.pkl 8292 t2 0 upg 0 U1 fail 0
+SET graftBb2St_g2.pkl 2711 t2 2711 upg 0 U1 fail 0
+SET graftBb2St_p0.pkl 2711 t2 0 upg 0 U1 fail 0
+SET graftBb2St_p1.pkl 3064 t2 0 upg 0 U1 fail 0
+SET graftBb2St_x0.pkl 2708 t2 0 upg 0 U1 fail 0
+SET graftBb2St_x1.pkl 5772 t2 0 upg 0 U1 fail 0
+SET graftBb2St_x2.pkl 2673 t2 2673 upg 0 U1 fail 0
+SET graftBn.pkl 20000 t2 3044 upg 357 U1 fail 0
+SET graftBn2.pkl 20000 t2 2543 upg 0 U1 fail 0
+SET shapegrow.pkl 2372 t2 299 upg 0 U1 fail 0
+SET std_a.pkl 20000 t2 3008 upg 219 U1 fail 0
+SET std_ab2.pkl 67 t2 31 upg 23 U1 fail 0
+SET std_ab2G.pkl 41 t2 26 upg 23 U1 fail 0
+SET std_ab2S.pkl 26 t2 5 upg 0 U1 fail 0
+SET std_an2.pkl 20000 t2 2992 upg 218 U1 fail 0
+SET t0ext.pkl 20000 t2 0 upg 0 U1 fail 0
+20826 CA.o(q) = psi_V(XA), CT.o(q) = psi_V(X1)=True
+62478 LB strict at (o,q)=True
+62478 N: arg of o_N(q) == S_{n-1}=True
+145782 S_k < S_{k+1}=True
+145782 U1: E_k <= S_k=True
+20826 U2: XA != 0 and not succ=True
+62478 UB at (o,q)=True
+20826 a0: E_0 < X1=True
+42984 a: E_k <= X1 (k <= J+1)=True
+20826 a=: E_{J+1} == X1=True
+123624 b: E_{k+1} <= sh(E_k) (k >= J+1)=True
+123624 b=: E_{k+1} == sh(E_k) (k >= J+1)=True
+145782 c: isOT(E_k)=True
+241980 t2 matrices
+20826 upg: q = P2(x)=True
+20826 upg: x is not bump of q=True

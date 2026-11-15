@@ -1,0 +1,23 @@
+SET graftA3.pkl 20000 t2 0 upg 0 U1 fail 0
+SET graftQ3.pkl 20000 t2 0 upg 0 U1 fail 0
+SET expPt2.pkl 20000 t2 20000 upg 643 U1 fail 0
+SET ext2.pkl 20000 t2 2521 upg 100 U1 fail 0
+SET ext2n2.pkl 20000 t2 2486 upg 85 U1 fail 0
+SET std_b.pkl 20000 t2 2856 upg 163 U1 fail 0
+SET t2ext.pkl 20000 t2 6608 upg 161 U1 fail 0
+1152 CA.o(q) = psi_V(XA), CT.o(q) = psi_V(X1)=True
+3456 LB strict at (o,q)=True
+3456 N: arg of o_N(q) == S_{n-1}=True
+8064 S_k < S_{k+1}=True
+8064 U1: E_k <= S_k=True
+1152 U2: XA != 0 and not succ=True
+3456 UB at (o,q)=True
+1152 a0: E_0 < X1=True
+2730 a: E_k <= X1 (k <= J+1)=True
+1152 a=: E_{J+1} == X1=True
+6486 b: E_{k+1} <= sh(E_k) (k >= J+1)=True
+6486 b=: E_{k+1} == sh(E_k) (k >= J+1)=True
+8064 c: isOT(E_k)=True
+34471 t2 matrices
+1152 upg: q = P2(x)=True
+1152 upg: x is not bump of q=True
