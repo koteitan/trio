@@ -8,7 +8,9 @@ Upgrade case: `V = v_M(r)`, `V′ = qnS M ρ r L q = V + W`, `W = ω^(1 + Σ bum
   alternative of `KAEdge`.
 - if `w = V`: the second alternative.
 - if `w < u`: a lost summand is below `ψ_w(Y)` and has no component at the level `u` (`comps_below_high`, V3VAncPos).
-The residual `RootEdgeW` keeps the steps with `w ≠ 0`, `w ≠ V` and the levels `u ≤ w`.
+- if `u = w`: a lost summand with a component at `w` is `ψ_w(b)` with `b < Y`, and the standard form bounds its
+  components at `w` by `b` (`kAEdge_add_same`).
+The residual `RootEdgeW` keeps the steps with `w ≠ 0`, `w ≠ V` and the levels `u < w`.
 -/
 import Ytosk.V3ACpVEdgeOff
 import Ytosk.V3ACpVVDom2
@@ -54,12 +56,46 @@ theorem kAEdge_add_high {V w Y u : T} (hV : isOT V = true) (hwu : w < u) :
   rw [comps_below_high hwu (psi a b z) hqot hqW] at hg
   simp at hg
 
-/-- **Residual (upgrade case; the subscript `w` of the added summand is neither `0` nor `v_M(r)`, and `u ≤ w`)**:
+/-- **The root edge for `V′ = V + ψ_w(Y)` at the level `w`**: a lost summand is `ψ_a(b)` with `a < w` (no component
+at `w`) or `a = w`, `b < Y` (its components at `w` are `b`, those of `b`, which are below `b` by the standard form,
+and those of `w`). -/
+theorem kAEdge_add_same {V w Y : T} (hV : isOT V = true) : KAEdge V (add V (psi w Y z)) w := by
+  intro q hq hq' g hg
+  have hqW : q < psi w Y z := by
+    by_contra hge
+    exact hq' (mem_summands_add_of_ge hV hq hge)
+  obtain ⟨a, b, rfl⟩ := G.mem_summands_form hq
+  have hqot : isOT (psi a b z) = true := isOT_of_mem_summands hV hq
+  have hlast : last (add V (psi w Y z)) = psi w Y z := last_add_single V w Y
+  have hww : ¬ w < w := lt_irrefl' w
+  have hin : ∀ {d : T}, d ∈ comps w (psi w Y z) → d ∈ comps w (add V (psi w Y z)) := by
+    intro d hd
+    obtain ⟨P, hP, _⟩ := add_eq_app_prefix V (psi w Y z)
+    rw [hP, comps_app]
+    exact List.mem_append_right _ hd
+  refine Or.inr (Or.inr ⟨by rw [hlast]; exact hqW, ?_⟩)
+  rcases psi_lt_psi_z_iff.mp hqW with haw | ⟨haw, hbY⟩
+  · simp only [comps, List.mem_append] at hg
+    rcases hg with hg | hg
+    · rw [if_pos (show lt a w = true from haw)] at hg; simp at hg
+    · simp at hg
+  · subst haw
+    simp only [comps, List.mem_append] at hg
+    rcases hg with hg | hg
+    · rw [if_neg (show ¬ lt a a = true from hww)] at hg
+      simp only [List.mem_cons, List.mem_append] at hg
+      rcases hg with rfl | hg | hg
+      · exact ⟨Y, hin (comps_psi_mem_of hww (Or.inl rfl)), le_of_lt hbY⟩
+      · exact ⟨Y, hin (comps_psi_mem_of hww (Or.inl rfl)), le_of_lt (lt_trans' (comps_lt hqot g hg) hbY)⟩
+      · exact ⟨g, hin (comps_psi_mem_of hww (Or.inr (Or.inr (Or.inl hg)))), le_refl _⟩
+    · simp at hg
+
+/-- **Residual (upgrade case; the subscript `w` of the added summand is neither `0` nor `v_M(r)`, and `u < w`)**:
 the root edge for `V = v_M(r)` and `V′ = qnS M ρ r L q`, at the level `u`. -/
 def RootEdgeW (M : Mat) (ρ : Valn) (u : T) : Prop :=
   ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
     lev (last (qnS M ρ r L q)) ≠ z → lev (last (qnS M ρ r L q)) ≠ ρ.v r →
-    ¬ lev (last (qnS M ρ r L q)) < u →
+    u < lev (last (qnS M ρ r L q)) →
     KAEdge (ρ.v r) (qnS M ρ r L q) u
 
 /-- `RootEdgeMU` from `RootEdgeW` (the value `v_M(r)` is standard). -/
@@ -79,8 +115,11 @@ theorem rootEdgeMU_of_W {M : Mat} {ρ : Valn} {u : T}
     · by_cases hwu : w < u
       · rw [hqnS]
         exact kAEdge_add_high (hot r (by omega)) hwu
-      · exact h r L q hlen hr hq hqr (by rw [hlast]; exact hw0) (by rw [hlast]; exact hwV)
-          (by rw [hlast]; exact hwu)
+      · by_cases huw : u = w
+        · rw [hqnS, huw]
+          exact kAEdge_add_same (hot r (by omega))
+        · exact h r L q hlen hr hq hqr (by rw [hlast]; exact hw0) (by rw [hlast]; exact hwV)
+            (by rw [hlast]; exact lt_of_le_of_ne (not_lt.mp hwu) huw)
 
 /-- **The root edge at the copy frames** from `RootEdgeW` at the levels of the copy frames. -/
 theorem t2VRAK_KAEdge_of_W
@@ -102,6 +141,7 @@ theorem t2VRAK_KAG2P_of_W3
 
 #print axioms kAEdge_add_psi0
 #print axioms kAEdge_add_high
+#print axioms kAEdge_add_same
 #print axioms t2VRAK_KAEdge_of_W
 #print axioms t2VRAK_KAG2P_of_W3
 

@@ -1,17 +1,22 @@
-"""measure_edge_w: the residual RootEdgeW of V3ACpVEdgeW.lean, exactly as in Lean, at the levels of the copy frames.
+"""measure_edge_w (version 2): the residual RootEdgeWB of V3ACpVSmall.lean, exactly as in Lean, at the levels of the
+copy frames.
 Per t = 2 step with q = P_0(x) != r and per level u of a copy frame of P = M[n-1] (n = 2, 3; u <= V; once per (n, u)):
   V = v_M(r), V' = qnS = add V (omega (sumN (1 :: bump terms of q in M before x))), W = last V' = psi_w(Y).
-  antecedent: w != 0, w != V, not (w < u).
-  conclusion: KAEdge V V' u: for every summand s of V not in V', every g in comps u s is <= Omega_{V'},
-              or (s < W and g <= some d in comps u V').     (lev W = V is excluded by the antecedent)
+  antecedent: w != 0, w != V, u < w.
+  conclusion (KAEdgeB V V' u): for every summand s of V that is not in V' and not below eps_0, every g in comps u s is
+              <= Omega_{V'}, or (s < W and g <= some d in comps u V').   (lev W = V is excluded by the antecedent)
 Counted: (step, level) pairs with q != r; with the antecedent; with the antecedent and a lost summand;
-with the antecedent and a lost summand that has a nonzero component at u; failures.
-Also the frame levels by their position: u = 0, 0 < u <= w, w < u.
+with the antecedent and a lost summand >= eps_0; with a nonzero component of such a summand at u; failures.
+Also the (step, level) pairs by the class of w and the position of u, and the pairs with u = w, w not in {0, V}
+(the case proved by kAEdge_add_same) that lose a summand.
+Version 1 (measure_edge_w_small_v1.log): the antecedent with u <= w and all lost summands (RootEdgeW before
+kAEdge_add_same and comps_small); its 18 pairs with a lost summand all have 0 < u.
 
 usage: CAP=<n> FULLMAX=<m> NPROC=<k> python3 measure_edge_w.py [SET ...] | --not SET ..."""
 import os, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'v-dom'))
 from common import *
+EPS0 = (Z, (ONE, Z, Z), Z)
 def measure(matrix):
     cnt = collections.Counter(); ex = {}
     c = t2ctx(matrix)
@@ -38,20 +43,26 @@ def measure(matrix):
                 if u in done: continue
                 done.add(u)
                 cnt['(step, level)'] += 1
-                pos = 'u=0' if u == Z else ('0<u<=w' if le(u, w) else 'w<u')
+                pos = 'u=0' if u == Z else ('u=w' if u == w else ('0<u<w' if lt(u, w) else 'w<u'))
                 cnt['(step, level) %s %s' % (cls, pos)] += 1
                 if w == Z or w == VM or lt(w, u): continue
+                if u == w:
+                    if lost: cnt['u = w (proved case), a summand lost'] += 1
+                    continue
                 cnt['antecedent'] += 1
                 if not lost: continue
                 cnt['antecedent, a summand lost'] += 1
+                big = [s for s in lost if not lt(s, EPS0)]
+                if not big: continue
+                cnt['antecedent, a lost summand >= eps_0'] += 1
                 cV2 = comps(u, V2)
                 nz = False; ok = True
-                for s in lost:
+                for s in big:
                     for g in comps(u, s):
                         if g != Z: nz = True
                         if not (le(g, (V2, Z, Z)) or (lt(s, W) and any(le(g, d) for d in cV2))): ok = False
-                if nz: note('antecedent, a lost summand with a nonzero component', (n, 'u', T(u), 'V', T(VM), 'V2', T(V2)))
-                if not ok: note('RootEdgeW FAILS', (n, 'u', T(u), 'V', T(VM), 'V2', T(V2)))
+                if nz: note('antecedent, a lost summand >= eps_0 with a nonzero component', (n, 'u', T(u), 'V', T(VM), 'V2', T(V2)))
+                if not ok: note('RootEdgeWB FAILS', (n, 'u', T(u), 'V', T(VM), 'V2', T(V2)))
     return cnt, ex
 if __name__ == '__main__':
     from multiprocessing import Pool

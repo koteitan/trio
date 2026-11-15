@@ -118,13 +118,13 @@ theorem kAEdge_of_B {V V' u : T} (hV : isOT V = true) (hV' : V' ≠ z) (h : KAEd
       (G.mem_summands_form hq) hs hg)) (om_one_le hV'))
   · exact h q hq hq' hs g hg
 
-/-- **Residual (upgrade case; the subscript `w` of the added summand is neither `0` nor `v_M(r)`, and `u ≤ w`)**:
+/-- **Residual (upgrade case; the subscript `w` of the added summand is neither `0` nor `v_M(r)`, and `u < w`)**:
 the root edge for `V = v_M(r)` and `V′ = qnS M ρ r L q`, at the level `u`, for the lost summands that are not
 below `ε_0`. -/
 def RootEdgeWB (M : Mat) (ρ : Valn) (u : T) : Prop :=
   ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
     lev (last (qnS M ρ r L q)) ≠ z → lev (last (qnS M ρ r L q)) ≠ ρ.v r →
-    ¬ lev (last (qnS M ρ r L q)) < u →
+    u < lev (last (qnS M ρ r L q)) →
     KAEdgeB (ρ.v r) (qnS M ρ r L q) u
 
 theorem rootEdgeW_of_B {M : Mat} {ρ : Valn} {u : T}

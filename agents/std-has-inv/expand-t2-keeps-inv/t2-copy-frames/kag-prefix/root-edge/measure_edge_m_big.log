@@ -1,0 +1,28 @@
+expPt2.pkl used 150000 of 2460115 213 s {"RootEdgeM: shape FAILS": 635, "RootEdgeM: steps with a lost nonzero component": 3263, "RootEdgeM: steps with a lost summand": 9043, "RootEdgeM: steps with q != r": 29609, "t2 matrices": 150000, "table: w<V lost=False nonzero=False strong=True": 43, "table: w<V lost=True nonzero=False strong=True": 83, "table: w<V lost=True nonzero=True strong=True": 247, "table: w=0 lost=False nonzero=False strong=True": 20523, "table: w=0 lost=True nonzero=False strong=True": 4113, "table: w=0 lost=True nonzero=True strong=True": 388, "table: w=V lost=True nonzero=False strong=True": 1584, "table: w=V lost=True nonzero=True strong=True": 2628}
+ext2.pkl used 150000 of 1497986 242 s {"RootEdgeM: shape FAILS": 644, "RootEdgeM: steps with a lost nonzero component": 3365, "RootEdgeM: steps with a lost summand": 9641, "RootEdgeM: steps with q != r": 33390, "t2 matrices": 168768, "table: w<V lost=False nonzero=False strong=True": 43, "table: w<V lost=True nonzero=False strong=True": 87, "table: w<V lost=True nonzero=True strong=True": 248, "table: w=0 lost=False nonzero=False strong=True": 23706, "table: w=0 lost=True nonzero=False strong=True": 4501, "table: w=0 lost=True nonzero=True strong=True": 396, "table: w=V lost=True nonzero=False strong=True": 1688, "table: w=V lost=True nonzero=True strong=True": 2721}
+ext2n2.pkl used 150000 of 1493913 272 s {"RootEdgeM: shape FAILS": 663, "RootEdgeM: steps with a lost nonzero component": 3462, "RootEdgeM: steps with a lost summand": 10222, "RootEdgeM: steps with q != r": 37268, "t2 matrices": 187351, "table: w<V lost=False nonzero=False strong=True": 43, "table: w<V lost=True nonzero=False strong=True": 89, "table: w<V lost=True nonzero=True strong=True": 251, "table: w=0 lost=False nonzero=False strong=True": 27003, "table: w=0 lost=True nonzero=False strong=True": 4896, "table: w=0 lost=True nonzero=True strong=True": 412, "table: w=V lost=True nonzero=False strong=True": 1775, "table: w=V lost=True nonzero=True strong=True": 2799}
+std_b.pkl used 150000 of 7410825 298 s {"RootEdgeM: shape FAILS": 672, "RootEdgeM: steps with a lost nonzero component": 3481, "RootEdgeM: steps with a lost summand": 10482, "RootEdgeM: steps with q != r": 39686, "t2 matrices": 209091, "table: w<V lost=False nonzero=False strong=True": 43, "table: w<V lost=True nonzero=False strong=True": 89, "table: w<V lost=True nonzero=True strong=True": 251, "table: w=0 lost=False nonzero=False strong=True": 29161, "table: w=0 lost=True nonzero=False strong=True": 5121, "table: w=0 lost=True nonzero=True strong=True": 421, "table: w=V lost=True nonzero=False strong=True": 1791, "table: w=V lost=True nonzero=True strong=True": 2809}
+t2ext.pkl used 150000 of 1207960 345 s {"RootEdgeM: shape FAILS": 753, "RootEdgeM: steps with a lost nonzero component": 3562, "RootEdgeM: steps with a lost summand": 14900, "RootEdgeM: steps with q != r": 50334, "t2 matrices": 258219, "table: w<V lost=False nonzero=False strong=True": 43, "table: w<V lost=True nonzero=False strong=True": 89, "table: w<V lost=True nonzero=True strong=True": 251, "table: w=0 lost=False nonzero=False strong=True": 35391, "table: w=0 lost=True nonzero=False strong=True": 9456, "table: w=0 lost=True nonzero=True strong=True": 502, "table: w=V lost=True nonzero=False strong=True": 1793, "table: w=V lost=True nonzero=True strong=True": 2809}
+753 RootEdgeM: shape FAILS
+3562 RootEdgeM: steps with a lost nonzero component
+14900 RootEdgeM: steps with a lost summand
+50334 RootEdgeM: steps with q != r
+258219 t2 matrices
+43 table: w<V lost=False nonzero=False strong=True
+89 table: w<V lost=True nonzero=False strong=True
+251 table: w<V lost=True nonzero=True strong=True
+35391 table: w=0 lost=False nonzero=False strong=True
+9456 table: w=0 lost=True nonzero=False strong=True
+502 table: w=0 lost=True nonzero=True strong=True
+1793 table: w=V lost=True nonzero=False strong=True
+2809 table: w=V lost=True nonzero=True strong=True
+EX RootEdgeM: shape FAILS (10, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(4,2,1)', ('V', 'p(1)', 'V2', 'p(p(1))'))
+EX table: w<V lost=False nonzero=False strong=True (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,0)(7,0,0)(3,2,0)(4,3,1)(5,3,1)(6,1,0)(5,3,1)', ('V', 'p_{1}(p_{p(1)}(p_{p(1)}(1)))', 'V2', 'p_{1}(p_{p(1)}(p_{p(1)}(1)))+p_{1}(0)'))
+EX table: w<V lost=True nonzero=False strong=True (15, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,0)(3,3,1)(4,3,1)(5,1,0)(6,2,1)(7,2,0)(4,3,1)', ('V', '1+1', 'V2', 'p_{1}(p_{p(1)}(p_{1+1}(0)))'))
+EX table: w<V lost=True nonzero=True strong=True (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(6,3,1)', ('V', 'p(1)+p(1)', 'V2', 'p_{p(1)}(p_{p(1)+p(1)}(0))'))
+EX table: w=0 lost=False nonzero=False strong=True (6, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(2,1,1)', ('V', '0', 'V2', 'p(p_{1}(0))'))
+EX table: w=0 lost=True nonzero=False strong=True (7, '(0,0,0)(1,1,1)(2,1,1)(2,1,1)(1,1,0)(2,2,1)(3,2,1)', ('V', '1', 'V2', 'p(1)'))
+EX table: w=0 lost=True nonzero=True strong=True (10, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(4,2,1)', ('V', 'p(1)', 'V2', 'p(p(1))'))
+EX table: w=V lost=True nonzero=False strong=True (10, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(3,2,1)', ('V', '1', 'V2', 'p_{1}(p_{p(1)}(0))'))
+EX table: w=V lost=True nonzero=True strong=True (12, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(4,2,1)', ('V', 'p(1)', 'V2', 'p_{p(1)}(p_{p(1+1)}(0))'))
+seconds 346
