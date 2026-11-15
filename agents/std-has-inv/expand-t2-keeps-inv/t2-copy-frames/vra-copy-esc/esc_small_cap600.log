@@ -1,0 +1,120 @@
+graftM36.pkl 600
+graftM36x.pkl 600
+lift1.pkl 600
+lift2.pkl 600
+g36_1.pkl 307
+g36_2.pkl 600
+hunt_found.pkl 0
+graft36.pkl 100
+graft36b.pkl 600
+graft36c.pkl 600
+cex36.pkl 1
+graft4.pkl 600
+graft5.pkl 600
+graft2.pkl 600
+graft3.pkl 565
+graftQ1.pkl 0
+graftH.pkl 600
+graftD.pkl 600
+graftF.pkl 600
+graftG.pkl 600
+graftE.pkl 600
+graftw1.pkl 600
+graftw2.pkl 600
+graftQ2.pkl 0
+graftA1.pkl 0
+graftA2.pkl 0
+graftU.pkl 600
+graftF_a.pkl 600
+graftF_b.pkl 600
+graftC.pkl 600
+graft_b2.pkl 600
+graft_sib.pkl 0
+graftR.pkl 600
+grafts_ab.pkl 0
+Cprime.pkl 600
+b2grow1.pkl 600
+b2grow2.pkl 600
+b2t0test.pkl 0
+cbadext.pkl 600
+d3s.pkl 600
+deep2.pkl 600
+deep3.pkl 600
+e3exp.pkl 600
+expP.pkl 600
+ext1.pkl 600
+ext1x.pkl 600
+ext2b2.pkl 600
+ext2b2G.pkl 600
+ext2b2S.pkl 600
+ext2b2Sf.pkl 0
+ext2b2St.pkl 600
+ext3s.pkl 600
+graftA.pkl 600
+graftAb.pkl 0
+graftAn.pkl 600
+graftB.pkl 600
+graftBb.pkl 108
+graftBb2.pkl 600
+graftBb2G.pkl 600
+graftBb2S.pkl 600
+graftBb2Sf.pkl 72
+graftBb2St.pkl 600
+graftBb2St_g0.pkl 0
+graftBb2St_g1.pkl 0
+graftBb2St_g2.pkl 600
+graftBb2St_p0.pkl 0
+graftBb2St_p1.pkl 0
+graftBb2St_x0.pkl 0
+graftBb2St_x1.pkl 0
+graftBb2St_x2.pkl 600
+graftBn.pkl 600
+graftBn2.pkl 600
+shapegrow.pkl 299
+std_a.pkl 600
+std_ab2.pkl 31
+std_ab2G.pkl 26
+std_ab2S.pkl 5
+std_an2.pkl 600
+t0ext.pkl 0
+5054 A>V g sh 1
+2311 A>V g sh 12
+2263 A>V g sh 123
+5106 A>V g sh 13
+48 A>V g sh 2
+41 A>V g sh 3
+7077 A>V u same 1
+7617 A>V u same 12
+12467 A>V u same 123
+11390 A>V u same 13
+605 A>V u same 2
+18 A>V u same 23
+630 A>V u same 3
+22314 B<=V g Vp 123
+67042 B<=V g Vp 13
+6492 B<=V g Vp 23
+6492 B<=V g Vp 3
+765 B<=V g other 1
+139 B<=V g other 12
+173 B<=V g other 13
+289 B<=V g other 2
+198 B<=V g other 3
+6774 B<=V g sh 1
+4828 B<=V g sh 12
+538422 B<=V g sh 123
+264042 B<=V g sh 13
+89 B<=V g sh 2
+132 B<=V g sh 23
+56 B<=V g sh 3
+6241 B<=V u same 1
+6620 B<=V u same 12
+67602 B<=V u same 123
+48644 B<=V u same 13
+282 B<=V u same 2
+11 B<=V u same 23
+459 B<=V u same 3
+1530 B>V u same 1
+714 B>V u same 12
+714 B>V u same 123
+1530 B>V u same 13
+exit 0

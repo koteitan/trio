@@ -4,7 +4,7 @@
 
 a component of a copy frame that escapes the three bounds lies at a level of the source column (`T2VRACopyEsc2`)
 
-Status: 🚨 open
+Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 ## Lemma
 
@@ -12,13 +12,31 @@ Status: 🚨 open
 
 Then `u` is a level of `i` in `P` and `u ≤ v_P(r)`.
 
-Lean: `T2VRACopyEsc2` (`V3T2SmallV3U2.lean`), `t2VRACopyEsc2_of`
+Lean: `T2VRACopyEsc2` (`V3T2SmallV3U2.lean`), `t2VRACopyEsc2_of`. The reduction: `T2VRACopyEsc3`, `vsmallRAll_expand_t2V3U3`, `t2VRACopyEsc2_of_vra`, `hCopy_of_esc3` (`V3ACpFCopyEsc3.lean`), `hCopy_res`, `hCopy_res2` (`V3ACpFChain.lean`)
 
 ## Tree
 
-No children. This lemma is a leaf.
+- 🚨 [esc-with-vra](esc-with-vra/README.md) — the same statement with `VSmallRAll` of `M[n − 1]` as a hypothesis, and `u ≤ V` only at guarded columns (`T2VRACopyEsc3`)
+
+Depends on (not a child): [vra-qn-dom](../vra-qn-dom/README.md), [vra-seed-c](../vra-seed-c/README.md), [v-dom](../v-dom/README.md), [kag-prefix](../kag-prefix/README.md), [t2-below](../../t2-below/README.md), [sibling-v-le](../../sibling-v-le/README.md), [t2-seed-frames](../../t2-seed-frames/README.md), [c2-kids](../../c2-kids/README.md)
 
 ## Points
 
 - It is a weakening of `T2VRACopyEsc` (`t2VRACopyEsc2_of`): only components that are not below a component of `v_N(i + L)` are asked.
-- Measured with 0 failures on the 86 sets. Not proved.
+- User: only `vsmallRAll_expand_t2V3U2` (`V3T2SmallV3U2.lean`), at a copy frame of `N` after the three alternatives of `QVRAt` have failed for `g`. It passes the conclusion to `copyFrame_VRA`: "`u` is a level of `i` in `P`" gives `QVRAt` of the frame of `P` at `u`; "`u ≤ V`" is read only at the guarded columns (for the condition `K` and the transport).
+- The premise never holds: it is the negation of the instance of `QVRAt` at this frame and level, so it contradicts `VSmallRAll N` (`t2VRACopyEsc2_of_vra`). The statement is true only vacuously, and it is equivalent to: `QVRAt` holds at the copy frames of `N` at every level that is not a level `≤ V` of the source column.
+  - Measured with `probe_esc.py` on capped samples of the 79 sets below 100 MB (600 matrices of type `t = 2` per set, `n = 2, 3`): 1,107,221 components at the copy frames and levels of the statement, none escapes the three bounds (`esc_small_cap600.log`).
+  - Earlier measurement on the whole of the 5 graft sets where `T2VRACopyEsc` fails (`tmp/claude/esc2_20261106.log`): 13,674 cases of `T2VRACopyEsc`, no case of `T2VRACopyEsc2`.
+- The present form cannot be proved on its own. It gives `Good3` of `P` but not `VSmallRAll P`. At an unguarded copy column the frame of `N` is the frame of `P`; at a level `u > V` of `P` (4,488 components in the sample) the conclusion `u ≤ V` is false, so the premise has to be refuted, and that needs `VSmallRAll P`. A proof of the present form has to rebuild `VSmallRAll (M[n − 1])`, that is, the whole induction of `vsmallRAll_expand_t2V3U2` with its other residuals.
+- Reduction, proved in Lean (`hCopy_res`, axioms `propext`, `Classical.choice`, `Quot.sound`): the hypothesis `hCopy` of `translation_order_res30` follows from its hypotheses `hBXU2`, `hSib3`, `hVF21`, `hK6`, `hQNd`, `hSC`, `hVD`, `hAGP` and the weaker residual `T2VRACopyEsc3` (esc-with-vra). `vsmallRAll_expand_t2V3U3` is the user with the weaker residual (the induction on `n` has `VSmallRAll P` at hand); it gives `VSmallRAll (M[n])` for every `n`, which refutes the premise of `T2VRACopyEsc2`. `hCopy_res2` takes the new residuals of vra-seed-c in place of `hSC`.
+- Classes of the (frame, level, component) triples in the sample (`probe_esc.py`). Level class: A = `u = f(u′)` for a level `u′ ≥ V` of `i` in `P`; B = `u` is a level of `i` in `P`.
+
+  | level | column | components | origin of the component |
+  |---|---|---|---|
+  | B, `u ≤ V` | guarded | 918,247 | image under `sh` 814,343; component of `V′` 102,340; other 1,564 |
+  | B, `u ≤ V` | unguarded | 129,859 | the component of the source |
+  | A, `u > V` | guarded | 14,823 | image under `sh` of a component at `u′` (all) |
+  | A, `u > V` | unguarded | 39,804 | the component of the source |
+  | B, `u > V` | unguarded | 4,488 | the component of the source |
+
+  No level outside A and B occurred, and no guarded column with a level of class B above `V`.

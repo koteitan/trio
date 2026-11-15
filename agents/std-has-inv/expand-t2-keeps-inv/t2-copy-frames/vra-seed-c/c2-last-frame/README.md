@@ -1,0 +1,29 @@
+[← Back](../README.md) | [English](README.md) | [Japanese](README-ja.md)
+
+# c2-last-frame
+
+case C2: the frame of `q` in `M[n]` satisfies the condition of `VSmallRAll` (`T2VRASeedCLast2`)
+
+Status: 🚨 open
+
+## Lemma
+
+Case C2: `P_0(x) = q ≠ r`, `q` is not the last counted child of `r`, and `upg M (x − 1) = some k`. Let `n ≥ 2` and `σ` a valuation of `N = M[n]` with `Good3`. For every level `u` of `r` in `N`:
+
+`QVRAt (v_M(r)) ((CL M r).map o_N) (o_N(q)) u`.
+
+That is: if the frame of `q` has a trigger (`B < y` and `Ω_{v(r)} < o_N(q) = ψ_s(y)`, `B` the state built from the counted children of `r` in `M` with their values in `N`) and the high part of `y` is not `0`, then every component of `s` at a level `u ≤ v(r)` is at most `Ω_s`, at most `B`, or below a component of `v(r)` at `u`.
+
+Lean: `T2VRASeedCLast2`, `t2VRASeedCLast_of_dom` (`V3ACpFSeedCDom.lean`), `T2VRASeedCLast` (`V3ACpFSeedCLast.lean`), `T2C2Kids` (`V3VRAPreC.lean`)
+
+## Tree
+
+No children. This lemma is a leaf.
+
+## Points
+
+- It is the last frame of `T2VRASeedC` at the C2 configurations (`CL_N(r) = CL_M(r) ++ [q]` and `v_N(r) = v_M(r)` by `T2C2Kids`).
+- Measured with `../probe_seedc.py` on capped samples of the 79 sets below 100 MB (291 matrices in C2, `n = 2, 3`): 922 pairs (frame, level), the premise holds at 882, 0 failures. The subscript of `o_N(q)` is `qnS` in every case.
+- At the frames with a trigger every component of the subscript is at most the state `B`: 49,466 components at the levels of `r` in `N` (field BL) and 53,842 components at the level `0` (field B0), 0 failures in both.
+- It is not reduced to a statement about `M` alone. In C2 the state before `q` in `N` is not a state of `M` or of `M.take x`: the last counted child of `r` in `M` keeps its subscript in `N` and its argument does not grow, the earlier ones keep their values (`T2C2Kids`).
+- No proof was attempted.

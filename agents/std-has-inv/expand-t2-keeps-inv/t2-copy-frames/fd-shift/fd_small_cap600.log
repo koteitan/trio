@@ -1,0 +1,83 @@
+graftM36.pkl {"EDGE.cases": 446, "RT.comps": 6561, "SSA.comps": 30264, "VD.comps": 12438, "frames": 823, "frames a=V": 446, "t2": 600}
+graftM36x.pkl {"EDGE.cases": 763, "RT.comps": 12073, "SSA.comps": 39992, "VD.comps": 19635, "frames": 1396, "frames a=V": 762, "t2": 1200}
+lift1.pkl {"EDGE.cases": 951, "RT.comps": 21551, "SSA.comps": 82610, "VD.comps": 41882, "frames": 1785, "frames a=V": 950, "t2": 1800}
+lift2.pkl {"EDGE.cases": 1000, "RT.comps": 23157, "SSA.comps": 89696, "VD.comps": 45594, "frames": 1883, "frames a=V": 999, "t2": 2400}
+g36_1.pkl {"EDGE.cases": 1234, "RT.comps": 24649, "SSA.comps": 99570, "VD.comps": 50835, "frames": 2396, "frames a=V": 1232, "t2": 2707}
+g36_2.pkl {"EDGE.cases": 1647, "RT.comps": 28923, "SSA.comps": 179148, "VD.comps": 87382, "frames": 3541, "frames a=V": 1581, "t2": 3307}
+hunt_found.pkl {"EDGE.cases": 1647, "RT.comps": 28923, "SSA.comps": 179148, "VD.comps": 87382, "frames": 3541, "frames a=V": 1581, "t2": 3307}
+graft36.pkl {"EDGE.cases": 1703, "RT.comps": 29297, "SSA.comps": 186058, "VD.comps": 90600, "frames": 3679, "frames a=V": 1630, "t2": 3407}
+graft36b.pkl {"EDGE.cases": 2133, "RT.comps": 31637, "SSA.comps": 262934, "VD.comps": 125933, "frames": 4874, "frames a=V": 2026, "t2": 4007}
+graft36c.pkl {"EDGE.cases": 2623, "RT.comps": 33328, "SSA.comps": 362966, "VD.comps": 169978, "frames": 6410, "frames a=V": 2493, "t2": 4607}
+cex36.pkl {"EDGE.cases": 2623, "RT.comps": 33328, "SSA.comps": 362966, "VD.comps": 169978, "frames": 6410, "frames a=V": 2493, "t2": 4608}
+graft4.pkl {"EDGE.cases": 3171, "RT.comps": 48350, "SSA.comps": 435191, "VD.comps": 195984, "frames": 8570, "frames a=V": 3052, "t2": 5208}
+graft5.pkl {"EDGE.cases": 3604, "RT.comps": 62892, "SSA.comps": 487812, "VD.comps": 220243, "frames": 10283, "frames a=V": 3488, "t2": 5808}
+graft2.pkl {"EDGE.cases": 4215, "RT.comps": 81363, "SSA.comps": 550841, "VD.comps": 249401, "frames": 12846, "frames a=V": 4095, "t2": 6408}
+graft3.pkl {"EDGE.cases": 4562, "RT.comps": 111379, "SSA.comps": 636241, "VD.comps": 301066, "frames": 13581, "frames a=V": 4458, "t2": 6973}
+graftQ1.pkl {"EDGE.cases": 4562, "RT.comps": 111379, "SSA.comps": 636241, "VD.comps": 301066, "frames": 13581, "frames a=V": 4458, "t2": 6973}
+graftH.pkl {"EDGE.cases": 5069, "RT.comps": 117318, "SSA.comps": 709622, "VD.comps": 336252, "frames": 14910, "frames a=V": 4902, "t2": 7573}
+graftD.pkl {"EDGE.cases": 5688, "RT.comps": 195549, "SSA.comps": 931913, "VD.comps": 437035, "frames": 17585, "frames a=V": 5507, "t2": 8173}
+graftF.pkl {"EDGE.cases": 6207, "RT.comps": 195583, "SSA.comps": 934614, "VD.comps": 438329, "frames": 18567, "frames a=V": 5852, "t2": 8773}
+graftG.pkl {"EDGE.cases": 6731, "RT.comps": 196574, "SSA.comps": 947880, "VD.comps": 443262, "frames": 21715, "frames a=V": 6456, "t2": 9373}
+graftE.pkl {"EDGE.cases": 7240, "RT.comps": 216434, "SSA.comps": 1015047, "VD.comps": 471518, "frames": 23192, "frames a=V": 7005, "t2": 9973}
+graftw1.pkl {"EDGE.cases": 7840, "RT.comps": 256436, "SSA.comps": 1118199, "VD.comps": 523094, "frames": 24392, "frames a=V": 7605, "t2": 10573}
+graftw2.pkl {"EDGE.cases": 8440, "RT.comps": 298362, "SSA.comps": 1234515, "VD.comps": 581252, "frames": 25592, "frames a=V": 8205, "t2": 11173}
+graftQ2.pkl {"EDGE.cases": 8440, "RT.comps": 298362, "SSA.comps": 1234515, "VD.comps": 581252, "frames": 25592, "frames a=V": 8205, "t2": 11173}
+graftA1.pkl {"EDGE.cases": 8440, "RT.comps": 298362, "SSA.comps": 1234515, "VD.comps": 581252, "frames": 25592, "frames a=V": 8205, "t2": 11173}
+graftA2.pkl {"EDGE.cases": 8440, "RT.comps": 298362, "SSA.comps": 1234515, "VD.comps": 581252, "frames": 25592, "frames a=V": 8205, "t2": 11173}
+graftU.pkl {"EDGE.cases": 9220, "RT.comps": 320045, "SSA.comps": 1332466, "VD.comps": 627239, "frames": 28100, "frames a=V": 9151, "t2": 11773}
+graftF_a.pkl {"EDGE.cases": 9705, "RT.comps": 320069, "SSA.comps": 1335067, "VD.comps": 628484, "frames": 29020, "frames a=V": 9470, "t2": 12373}
+graftF_b.pkl {"EDGE.cases": 10198, "RT.comps": 320097, "SSA.comps": 1337763, "VD.comps": 629759, "frames": 29985, "frames a=V": 9786, "t2": 12973}
+graftC.pkl {"EDGE.cases": 10956, "RT.comps": 320312, "SSA.comps": 1348204, "VD.comps": 633779, "frames": 33778, "frames a=V": 10663, "t2": 13573}
+graft_b2.pkl {"EDGE.cases": 11297, "RT.comps": 336240, "SSA.comps": 1445925, "VD.comps": 655192, "frames": 34727, "frames a=V": 11004, "t2": 14173}
+graft_sib.pkl {"EDGE.cases": 11297, "RT.comps": 336240, "SSA.comps": 1445925, "VD.comps": 655192, "frames": 34727, "frames a=V": 11004, "t2": 14173}
+graftR.pkl {"EDGE.cases": 11778, "RT.comps": 340926, "SSA.comps": 1482357, "VD.comps": 673199, "frames": 35985, "frames a=V": 11458, "t2": 14773}
+grafts_ab.pkl {"EDGE.cases": 11778, "RT.comps": 340926, "SSA.comps": 1482357, "VD.comps": 673199, "frames": 35985, "frames a=V": 11458, "t2": 14773}
+Cprime.pkl {"EDGE.cases": 12027, "RT.comps": 341760, "SSA.comps": 1485025, "VD.comps": 674969, "frames": 36441, "frames a=V": 11715, "t2": 15373}
+b2grow1.pkl {"EDGE.cases": 12345, "RT.comps": 354963, "SSA.comps": 1527797, "VD.comps": 697984, "frames": 37169, "frames a=V": 12033, "t2": 15973}
+b2grow2.pkl {"EDGE.cases": 12833, "RT.comps": 386560, "SSA.comps": 1616473, "VD.comps": 739463, "frames": 38515, "frames a=V": 12521, "t2": 16573}
+b2t0test.pkl {"EDGE.cases": 12833, "RT.comps": 386560, "SSA.comps": 1616473, "VD.comps": 739463, "frames": 38515, "frames a=V": 12521, "t2": 16573}
+cbadext.pkl {"EDGE.cases": 13462, "RT.comps": 391418, "SSA.comps": 1638152, "VD.comps": 748363, "frames": 41019, "frames a=V": 13017, "t2": 17172}
+d3s.pkl {"EDGE.cases": 13629, "RT.comps": 392261, "SSA.comps": 1640543, "VD.comps": 749944, "frames": 41315, "frames a=V": 13184, "t2": 17772}
+deep2.pkl {"EDGE.cases": 13803, "RT.comps": 393166, "SSA.comps": 1643507, "VD.comps": 751846, "frames": 41632, "frames a=V": 13357, "t2": 18372}
+deep3.pkl {"EDGE.cases": 13959, "RT.comps": 394082, "SSA.comps": 1645847, "VD.comps": 753427, "frames": 41909, "frames a=V": 13513, "t2": 18972}
+e3exp.pkl {"EDGE.cases": 14142, "RT.comps": 394802, "SSA.comps": 1648824, "VD.comps": 755081, "frames": 42411, "frames a=V": 13698, "t2": 19572}
+expP.pkl {"EDGE.cases": 14367, "RT.comps": 397699, "SSA.comps": 1653182, "VD.comps": 758676, "frames": 42821, "frames a=V": 13928, "t2": 20172}
+ext1.pkl {"EDGE.cases": 15123, "RT.comps": 399103, "SSA.comps": 1664869, "VD.comps": 764225, "frames": 45246, "frames a=V": 14700, "t2": 20772}
+ext1x.pkl {"EDGE.cases": 15291, "RT.comps": 399415, "SSA.comps": 1666557, "VD.comps": 765213, "frames": 45549, "frames a=V": 14876, "t2": 21372}
+ext2b2.pkl {"EDGE.cases": 15660, "RT.comps": 400449, "SSA.comps": 1668530, "VD.comps": 766695, "frames": 45967, "frames a=V": 15245, "t2": 21972}
+ext2b2G.pkl {"EDGE.cases": 16250, "RT.comps": 401993, "SSA.comps": 1671625, "VD.comps": 768991, "frames": 46629, "frames a=V": 15834, "t2": 22572}
+ext2b2S.pkl {"EDGE.cases": 16271, "RT.comps": 402101, "SSA.comps": 1671989, "VD.comps": 769173, "frames": 46671, "frames a=V": 15855, "t2": 23172}
+ext2b2Sf.pkl {"EDGE.cases": 16271, "RT.comps": 402101, "SSA.comps": 1671989, "VD.comps": 769173, "frames": 46671, "frames a=V": 15855, "t2": 23172}
+ext2b2St.pkl {"EDGE.cases": 16292, "RT.comps": 402209, "SSA.comps": 1672353, "VD.comps": 769355, "frames": 46713, "frames a=V": 15876, "t2": 23772}
+ext3s.pkl {"EDGE.cases": 16973, "RT.comps": 406262, "SSA.comps": 1699196, "VD.comps": 781410, "frames": 50699, "frames a=V": 16598, "t2": 24372}
+graftA.pkl {"EDGE.cases": 17273, "RT.comps": 420404, "SSA.comps": 1715660, "VD.comps": 796690, "frames": 51293, "frames a=V": 16898, "t2": 24972}
+graftAb.pkl {"EDGE.cases": 17273, "RT.comps": 420404, "SSA.comps": 1715660, "VD.comps": 796690, "frames": 51293, "frames a=V": 16898, "t2": 24972}
+graftAn.pkl {"EDGE.cases": 17573, "RT.comps": 434546, "SSA.comps": 1732124, "VD.comps": 811970, "frames": 51887, "frames a=V": 17198, "t2": 25572}
+graftB.pkl {"EDGE.cases": 18088, "RT.comps": 443329, "SSA.comps": 1788743, "VD.comps": 829151, "frames": 54625, "frames a=V": 17706, "t2": 26172}
+graftBb.pkl {"EDGE.cases": 18124, "RT.comps": 444589, "SSA.comps": 1791899, "VD.comps": 830729, "frames": 54697, "frames a=V": 17742, "t2": 26280}
+graftBb2.pkl {"EDGE.cases": 18659, "RT.comps": 454695, "SSA.comps": 1846600, "SSA.fail u<=V,nolev": 33, "SSA.fail u>V,nolev": 12, "VD.comps": 846805, "frames": 57113, "frames a=V": 18246, "t2": 26880}
+graftBb2G.pkl {"EDGE.cases": 19312, "RT.comps": 459425, "SSA.comps": 1917663, "SSA.fail u<=V,nolev": 75, "SSA.fail u>V,nolev": 27, "VD.comps": 859362, "frames": 61204, "frames a=V": 18884, "t2": 27480}
+graftBb2S.pkl {"EDGE.cases": 19614, "RT.comps": 476463, "SSA.comps": 1947451, "SSA.fail u<=V,nolev": 75, "SSA.fail u>V,nolev": 27, "VD.comps": 879206, "frames": 61808, "frames a=V": 19186, "t2": 28080}
+graftBb2Sf.pkl {"EDGE.cases": 19650, "RT.comps": 477723, "SSA.comps": 1950607, "SSA.fail u<=V,nolev": 75, "SSA.fail u>V,nolev": 27, "VD.comps": 880784, "frames": 61880, "frames a=V": 19222, "t2": 28152}
+graftBb2St.pkl {"EDGE.cases": 19953, "RT.comps": 494581, "SSA.comps": 1980061, "SSA.fail u<=V,nolev": 75, "SSA.fail u>V,nolev": 27, "VD.comps": 900428, "frames": 62486, "frames a=V": 19525, "t2": 28752}
+graftBb2St_g0.pkl {"EDGE.cases": 19953, "RT.comps": 494581, "SSA.comps": 1980061, "SSA.fail u<=V,nolev": 75, "SSA.fail u>V,nolev": 27, "VD.comps": 900428, "frames": 62486, "frames a=V": 19525, "t2": 28752}
+graftBb2St_g1.pkl {"EDGE.cases": 19953, "RT.comps": 494581, "SSA.comps": 1980061, "SSA.fail u<=V,nolev": 75, "SSA.fail u>V,nolev": 27, "VD.comps": 900428, "frames": 62486, "frames a=V": 19525, "t2": 28752}
+graftBb2St_g2.pkl {"EDGE.cases": 20553, "RT.comps": 527131, "SSA.comps": 2037671, "SSA.fail u<=V,nolev": 75, "SSA.fail u>V,nolev": 27, "VD.comps": 938554, "frames": 63686, "frames a=V": 20125, "t2": 29352}
+graftBb2St_p0.pkl {"EDGE.cases": 20553, "RT.comps": 527131, "SSA.comps": 2037671, "SSA.fail u<=V,nolev": 75, "SSA.fail u>V,nolev": 27, "VD.comps": 938554, "frames": 63686, "frames a=V": 20125, "t2": 29352}
+graftBb2St_p1.pkl {"EDGE.cases": 20553, "RT.comps": 527131, "SSA.comps": 2037671, "SSA.fail u<=V,nolev": 75, "SSA.fail u>V,nolev": 27, "VD.comps": 938554, "frames": 63686, "frames a=V": 20125, "t2": 29352}
+graftBb2St_x0.pkl {"EDGE.cases": 20553, "RT.comps": 527131, "SSA.comps": 2037671, "SSA.fail u<=V,nolev": 75, "SSA.fail u>V,nolev": 27, "VD.comps": 938554, "frames": 63686, "frames a=V": 20125, "t2": 29352}
+graftBb2St_x1.pkl {"EDGE.cases": 20553, "RT.comps": 527131, "SSA.comps": 2037671, "SSA.fail u<=V,nolev": 75, "SSA.fail u>V,nolev": 27, "VD.comps": 938554, "frames": 63686, "frames a=V": 20125, "t2": 29352}
+graftBb2St_x2.pkl {"EDGE.cases": 20553, "RT.comps": 527131, "SSA.comps": 2037671, "SSA.fail u<=V,nolev": 75, "SSA.fail u>V,nolev": 27, "VD.comps": 938554, "frames": 63686, "frames a=V": 20125, "t2": 29952}
+graftBn.pkl {"EDGE.cases": 21073, "RT.comps": 536276, "SSA.comps": 2095110, "SSA.fail u<=V,nolev": 75, "SSA.fail u>V,nolev": 27, "VD.comps": 956244, "frames": 66453, "frames a=V": 20639, "t2": 30552}
+graftBn2.pkl {"EDGE.cases": 21581, "RT.comps": 541847, "SSA.comps": 2156067, "SSA.fail u<=V,nolev": 111, "SSA.fail u>V,nolev": 39, "VD.comps": 974701, "frames": 69379, "frames a=V": 21145, "t2": 31152}
+shapegrow.pkl {"EDGE.cases": 21750, "RT.comps": 548674, "SSA.comps": 2199900, "SSA.fail u<=V,nolev": 111, "SSA.fail u>V,nolev": 39, "VD.comps": 996121, "frames": 69728, "frames a=V": 21314, "t2": 31451}
+std_a.pkl {"EDGE.cases": 22110, "RT.comps": 548833, "SSA.comps": 2202188, "SSA.fail u<=V,nolev": 111, "SSA.fail u>V,nolev": 39, "VD.comps": 997207, "frames": 70495, "frames a=V": 21494, "t2": 32051}
+std_ab2.pkl {"EDGE.cases": 22139, "RT.comps": 548856, "SSA.comps": 2202354, "SSA.fail u<=V,nolev": 111, "SSA.fail u>V,nolev": 39, "VD.comps": 997293, "frames": 70536, "frames a=V": 21522, "t2": 32082}
+std_ab2G.pkl {"EDGE.cases": 22165, "RT.comps": 548865, "SSA.comps": 2202436, "SSA.fail u<=V,nolev": 111, "SSA.fail u>V,nolev": 39, "VD.comps": 997337, "frames": 70571, "frames a=V": 21547, "t2": 32108}
+std_ab2S.pkl {"EDGE.cases": 22168, "RT.comps": 548879, "SSA.comps": 2202520, "SSA.fail u<=V,nolev": 111, "SSA.fail u>V,nolev": 39, "VD.comps": 997379, "frames": 70577, "frames a=V": 21550, "t2": 32113}
+std_an2.pkl {"EDGE.cases": 22541, "RT.comps": 549085, "SSA.comps": 2204987, "SSA.fail u<=V,nolev": 111, "SSA.fail u>V,nolev": 39, "VD.comps": 998545, "frames": 71373, "frames a=V": 21731, "t2": 32713}
+t0ext.pkl {"EDGE.cases": 22541, "RT.comps": 549085, "SSA.comps": 2204987, "SSA.fail u<=V,nolev": 111, "SSA.fail u>V,nolev": 39, "VD.comps": 998545, "frames": 71373, "frames a=V": 21731, "t2": 32713}
+FINAL {"EDGE.cases": 22541, "RT.comps": 549085, "SSA.comps": 2204987, "SSA.fail u<=V,nolev": 111, "SSA.fail u>V,nolev": 39, "VD.comps": 998545, "frames": 71373, "frames a=V": 21731, "t2": 32713}
+EX SSA u<=V,nolev {"matrix": [[0, 0, 0], [1, 1, 1], [2, 1, 1], [3, 1, 0], [1, 1, 1], [2, 1, 1], [3, 0, 0], [4, 1, 1], [5, 1, 1], [6, 1, 0], [4, 1, 1], [5, 1, 0], [6, 2, 1], [7, 2, 1], [8, 2, 0], [6, 2, 0], [7, 3, 1], [8, 3, 1], [9, 1, 0], [10, 2, 1], [11, 2, 1], [12, 2, 0], [8, 3, 0], [9, 4, 1], [10, 4, 1], [11, 1, 0], [4, 1, 1]], "n": 2, "i": 15, "c": 16, "V": "0", "V2": "1", "a": "p(1)+1", "s": "p_{p(1)}(p_{p_{p(1)+1}(0)}(0))", "B": "0", "u": "0", "g": "p_{p_{p(1)+1}(0)}(0)"}
+EX SSA u>V,nolev {"matrix": [[0, 0, 0], [1, 1, 1], [2, 1, 1], [3, 1, 0], [1, 1, 1], [2, 1, 1], [3, 0, 0], [4, 1, 1], [5, 1, 1], [6, 1, 0], [4, 1, 1], [5, 1, 0], [6, 2, 1], [7, 2, 1], [8, 2, 0], [6, 2, 0], [7, 3, 1], [8, 3, 1], [9, 1, 0], [10, 2, 1], [11, 2, 1], [12, 2, 0], [8, 3, 0], [9, 4, 1], [10, 4, 1], [11, 1, 0], [4, 1, 1]], "n": 2, "i": 15, "c": 16, "V": "0", "V2": "1", "a": "p(1)+1", "s": "p_{p(1)}(p_{p_{p(1)+1}(0)}(0))", "B": "0", "u": "p(1)", "g": "p_{p_{p(1)+1}(0)}(0)"}
+exit 0
