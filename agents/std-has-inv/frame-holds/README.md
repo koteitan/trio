@@ -115,11 +115,14 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
      this is not possible: `inv3V3_res30` is proved from `HFrameV3`, so a proof of `HFrameV3` can use only `Std N`,
      `Cons`, `Rk`, `Good3`.
 - **Measurement of the present forms, field by field** (`probe_fields.py`; the Lean forms are those of
-  `tmp/wf/WfExQ/audit3.py`, `tools/probe_frame7.py`, `tools/probe_trigs0.py`, `tools/probe_leafg.py`). Failures: 0
-  in every field. Read fields: `cap40000_live.json`, at most 40,000 random matrices from each of the 79 sets below
+  `tmp/wf/WfExQ/audit3.py`, `tools/probe_frame7.py`, `tools/probe_trigs0.py`, `tools/probe_leafg.py`; on 3,000
+  matrices of `d3s` the instance counts of `aus`, `adsx`, `tplosx` agree with `tools/probe_inv2.py` and
+  `audit3.py`). Failures: 0 in every field. Read fields: `cap40000_live.json`, at most 40,000 random matrices from each of the 79 sets below
   100 MB, 1,415,678 matrices below SRO, 528,081 of them with a frame `t = 1`, `q ≠ r`. Unread fields:
   `cap6000.json`, 6,000 from each of these sets, 352,923 matrices. Leaf pairs: also `leaf_full_small.json`, every
-  matrix of the 79 sets (the shape form `TP1LeafPfx` has no exception in the 1,984 pairs). Two of the seven sets
+  matrix of the 79 sets (the shape form `TP1LeafPfx` has no exception in the 1,984 pairs), and
+  `leaf_big_cap300000.json`, 1,974,273 matrices of the seven sets above 100 MB (250 pairs, no exception, no
+  successor leaf). Two of the seven sets
   above 100 MB, 100,000 matrices each (`big_cap100000_live.json`: `graftA3`, `graftQ3`): `adsx` 622,601 instances,
   `aus` 29,468, `tplosx` 764,485, 0 failures, no leaf pair.
 

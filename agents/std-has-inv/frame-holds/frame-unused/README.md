@@ -37,7 +37,8 @@ No children. This lemma is a leaf.
 - `tp1WLeafG_of_pfx`: the limit part of `TP1WLeafG` follows from the shape form `TP1LeafPfx`. What is left of
   `TP1WLeafG` is `TP1WSucc` (no successor leaf `Ω_k` whose state side is below `k`): 0 instances on every matrix of
   the 79 sets below 100 MB (`../leaf_full_small.json`, 5,142,114 matrices; the limit part has 1,838 instances there,
-  0 failures).
+  0 failures), and 0 instances on 1,974,273 matrices of the seven sets above 100 MB
+  (`../leaf_big_cap300000.json`).
 - On non-standard matrices (`../struct8.json`, all structurally valid matrices up to 8 columns): `tploq` (6,747
   instances), `tplon` (193), `adn0` (62) have no failure; `trigs` fails where `Good3` fails (5,236 of 24,702
   instances); `TP1WSucc` fails on matrices with `Good3` (29 instances, 29 failures). On non-standard matrices with

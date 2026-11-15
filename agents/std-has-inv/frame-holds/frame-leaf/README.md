@@ -37,7 +37,9 @@ No children. This lemma is a leaf.
   `s < fsD(k, η)` for every `η ≠ 0` (`lt_fsD_app`). The index `ψ_{holeLev y}(1)` plays no role.
 - Measured on every matrix of the 79 sets below 100 MB (`../leaf_full_small.json`, 5,142,114 matrices below SRO):
   1,984 leaf pairs in 1,363 matrices; 0 failures of `TP1LeafG`; in all 1,984 `s` is a sum-prefix of `k` (0
-  exceptions to `TP1LeafPfx`); in 1,954 `s < fsD(k, 0)`, in the other 30 `s < fsD(k, 1)`. In the sample
+  exceptions to `TP1LeafPfx`); in 1,954 `s < fsD(k, 0)`, in the other 30 `s < fsD(k, 1)`. On the seven sets above
+  100 MB (`../leaf_big_cap300000.json`: all of `graftA3`, `graftQ3`, 300,000 random matrices from each of `expPt2`,
+  `ext2`, `ext2n2`, `std_b`, `t2ext`; 1,974,273 matrices): 250 leaf pairs, all with the sum-prefix shape. In the sample
   `../cap40000_live.json` (1,415,678 matrices) 377 of the 625 pairs are at frames `(i, c)` with `i`, `c` in `D` of a
   last column of type `t = 1`, `q ≠ r`: the place where the consumer uses `TP1C`.
 - Smallest instance (20 columns; `python3 ../dump.py` on the matrix below): `i = 0`, `c = 4`, `B = Ω_{Ω_s}`,

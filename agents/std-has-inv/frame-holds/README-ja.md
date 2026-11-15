@@ -104,10 +104,12 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
      除く関係を循環なしに使える。今の形ではこれができない: `inv3V3_res30` は `HFrameV3` から証明されているので、
      `HFrameV3` の証明は `Std N`・`Cons`・`Rk`・`Good3` しか使えない。
 - **今の形の欄ごとの測定**（`probe_fields.py`。Lean の形は `tmp/wf/WfExQ/audit3.py`・`tools/probe_frame7.py`・
-  `tools/probe_trigs0.py`・`tools/probe_leafg.py` のもの）。例外はどの欄も 0。読まれる欄: `cap40000_live.json`、
+  `tools/probe_trigs0.py`・`tools/probe_leafg.py` のもの。`d3s` の 3,000 個の上で、`aus`・`adsx`・`tplosx` の実例の数は
+  `tools/probe_inv2.py`・`audit3.py` と一致する）。例外はどの欄も 0。読まれる欄: `cap40000_live.json`、
   100 MB 未満の 79 集合のそれぞれから無作為に最大 40,000 個、SRO 未満の 1,415,678 個、そのうち枠 `t = 1`・`q ≠ r` を
   持つものが 528,081 個。読まれない欄: `cap6000.json`、同じ集合から 6,000 個ずつ、352,923 個。葉の組は `leaf_full_small.json` でも測った:
-  79 集合の行列の全部（形の主張 `TP1LeafPfx` は 1,984 個の組で例外なし）。100 MB を超える 7 集合のうち 2 つ、
+  79 集合の行列の全部（形の主張 `TP1LeafPfx` は 1,984 個の組で例外なし）。`leaf_big_cap300000.json` でも測った:
+  100 MB を超える 7 集合の 1,974,273 個（組 250 個、例外なし、後続の葉なし）。100 MB を超える 7 集合のうち 2 つ、
   100,000 個ずつ（`big_cap100000_live.json`: `graftA3`・`graftQ3`）: `adsx` は実例 622,601、`aus` は 29,468、`tplosx` は
   764,485 で例外 0、葉の組はない。
 

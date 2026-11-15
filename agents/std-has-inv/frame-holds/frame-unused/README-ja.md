@@ -35,7 +35,8 @@ Lean: `HFrameUnused` (`V3AFrSplit.lean`), `HFrameUnusedS`, `hFrameUnused_of_S` (
   386,042、`auw0` 1,121、`trigs` 5,254、`tplon` 22,574、`adn0` 11,596、`TP1WLeafG` の極限の葉 212、後続の葉 0）。
 - `tp1WLeafG_of_pfx`: `TP1WLeafG` の極限の部分は、形の主張 `TP1LeafPfx` から出る。`TP1WLeafG` の残りは `TP1WSucc`
   （状態の側が `k` より小さい後続の葉 `Ω_k` はない）で、100 MB 未満の 79 集合の行列の全部で実例が 0 である
-  （`../leaf_full_small.json`、5,142,114 個。極限の部分はそこで実例 1,838、例外 0）。
+  （`../leaf_full_small.json`、5,142,114 個。極限の部分はそこで実例 1,838、例外 0）。100 MB を超える 7 集合の 1,974,273 個
+  （`../leaf_big_cap300000.json`）でも実例は 0 である。
 - 非標準形の上では（`../struct8.json`、8 列までの、構造の欄を満たす行列の全部）: `tploq`（実例 6,747）・`tplon`（193）・
   `adn0`（62）は例外がない。`trigs` は `Good3` が破れているところで破れる（実例 24,702 のうち 5,236）。`TP1WSucc` は
   `Good3` を満たす行列の上で破れる（実例 29、例外 29）。`Inv3V3` の運ばれる欄をすべて満たす非標準形の上では、
