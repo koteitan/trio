@@ -1,0 +1,222 @@
+# done t2ext.pkl 3000
+    170 bump closure(rb) = walk=False
+    428 bump hLeaf alternatives ub=True notrig=False zero=False
+    6 bump hLeaf alternatives ub=True notrig=False zero=True
+    442 bump instances (A, n)
+    175 bump n=4 below rb fails: ['LB'] at (o, q)
+    85 bump n=4 closure(rb) = walk=False
+    175 bump n=4 every call below rb fails=True
+    39 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+    75 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+    221 bump n=4 instances (A, n)
+    182 bump n=4 rb = (o, P0^1 q)
+    3 bump n=4 rb = (o, Rt)
+    39 bump n=4 rb = (o, q)
+    7 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+    214 bump n=4 sb = (o, q) eq=False shape=True
+    39 bump n=4 scope form: changed calls up to col(rb) = closure(rb)=False
+    182 bump n=4 scope form: changed calls up to col(rb) = closure(rb)=True
+    14 bump rb = (o, P0^1 q)
+    428 bump rb = (o, q)
+    14 bump sb = (o, P0^1 q) eq=False shape=True
+    428 bump sb = (o, q) eq=False shape=True
+    428 bump scope form: changed calls up to col(rb) = closure(rb)=False
+    14 bump scope form: changed calls up to col(rb) = closure(rb)=True
+    584 cnt closure(rb) = walk=False
+    474 cnt hLeaf alternatives ub=True notrig=False zero=True
+    1528 cnt instances (A, n)
+    292 cnt n=4 closure(rb) = walk=False
+    237 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+    764 cnt n=4 instances (A, n)
+    3 cnt n=4 rb = (o, Rt)
+    764 cnt n=4 rb = (o, q)
+    764 cnt n=4 sb = (o, q) eq=True shape=False
+    764 cnt n=4 scope form: changed calls up to col(rb) = closure(rb)=True
+    6 cnt rb = (o, Rt)
+    1528 cnt rb = (o, q)
+    1528 cnt sb = (o, q) eq=True shape=False
+    1528 cnt scope form: changed calls up to col(rb) = closure(rb)=True
+    24 upg closure(rb) = walk=False
+    10 upg hLeaf alternatives ub=True notrig=False zero=True
+    50 upg instances (A, n)
+    12 upg n=4 closure(rb) = walk=False
+    5 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+    25 upg n=4 instances (A, n)
+    25 upg n=4 rb = (o, q)
+    25 upg n=4 sb = (o, q) eq=False shape=True
+    25 upg n=4 scope form: changed calls up to col(rb) = closure(rb)=True
+    50 upg rb = (o, q)
+    50 upg sb = (o, q) eq=False shape=True
+    50 upg scope form: changed calls up to col(rb) = closure(rb)=True
+442 bump (o,Rt) relation=True
+3286 bump chain frame ochild
+360 bump chain frame osub
+360 bump chain frame vbump
+114 bump chain frame vupg
+170 bump closure(rb) = walk=False
+272 bump closure(rb) = walk=True
+4594 bump closure(rb) call: equation=True
+4594 bump closure(rb) call: relation=True
+4594 bump closure(rb) call: shape=True
+442 bump hLeaf (some alternative)=True
+428 bump hLeaf alternatives ub=True notrig=False zero=False
+6 bump hLeaf alternatives ub=True notrig=False zero=True
+8 bump hLeaf alternatives ub=True notrig=True zero=True
+4088 bump hSo=True
+474 bump hSv=True
+442 bump instances (A, n)
+442 bump junk calls (in D, not in closure(rb)): some
+221 bump n=4 (o,Rt) relation=True
+175 bump n=4 below rb fails: ['LB'] at (o, q)
+1643 bump n=4 chain frame ochild
+180 bump n=4 chain frame osub
+180 bump n=4 chain frame vbump
+57 bump n=4 chain frame vupg
+85 bump n=4 closure(rb) = walk=False
+136 bump n=4 closure(rb) = walk=True
+2122 bump n=4 closure(rb) call: equation=True
+2122 bump n=4 closure(rb) call: relation=True
+2122 bump n=4 closure(rb) call: shape=True
+175 bump n=4 every call below rb fails=True
+7 bump n=4 frame above the o base rb: vbump
+211 bump n=4 hLeaf (some alternative)=True
+39 bump n=4 hLeaf alternatives ub=True notrig=False zero=False
+75 bump n=4 hLeaf alternatives ub=True notrig=False zero=True
+97 bump n=4 hLeaf alternatives ub=True notrig=True zero=True
+1869 bump n=4 hSo=True
+237 bump n=4 hSv=True
+221 bump n=4 instances (A, n)
+221 bump n=4 junk calls (in D, not in closure(rb)): some
+182 bump n=4 rb = (o, P0^1 q)
+3 bump n=4 rb = (o, Rt)
+39 bump n=4 rb = (o, q)
+46 bump n=4 rb is 0 calls above sb
+175 bump n=4 rb is 1 calls above sb
+7 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+214 bump n=4 sb = (o, q) eq=False shape=True
+39 bump n=4 scope form: changed calls up to col(rb) = closure(rb)=False
+182 bump n=4 scope form: changed calls up to col(rb) = closure(rb)=True
+14 bump rb = (o, P0^1 q)
+428 bump rb = (o, q)
+442 bump rb is 0 calls above sb
+14 bump sb = (o, P0^1 q) eq=False shape=True
+428 bump sb = (o, q) eq=False shape=True
+21 bump sb above q: q is an upgrade target and x is its last child=True
+428 bump scope form: changed calls up to col(rb) = closure(rb)=False
+14 bump scope form: changed calls up to col(rb) = closure(rb)=True
+1528 cnt (o,Rt) relation=True
+12854 cnt chain frame ochild
+1132 cnt chain frame osub
+1132 cnt chain frame vbump
+222 cnt chain frame vupg
+584 cnt closure(rb) = walk=False
+944 cnt closure(rb) = walk=True
+16694 cnt closure(rb) call: equation=True
+16694 cnt closure(rb) call: relation=True
+16694 cnt closure(rb) call: shape=True
+48 cnt frame above the o base rb: vbump
+1474 cnt hLeaf (some alternative)=True
+474 cnt hLeaf alternatives ub=True notrig=False zero=True
+1000 cnt hLeaf alternatives ub=True notrig=True zero=True
+15514 cnt hSo=True
+1354 cnt hSv=True
+1528 cnt instances (A, n)
+1528 cnt junk calls (in D, not in closure(rb)): none
+764 cnt n=4 (o,Rt) relation=True
+6427 cnt n=4 chain frame ochild
+566 cnt n=4 chain frame osub
+566 cnt n=4 chain frame vbump
+111 cnt n=4 chain frame vupg
+292 cnt n=4 closure(rb) = walk=False
+472 cnt n=4 closure(rb) = walk=True
+8347 cnt n=4 closure(rb) call: equation=True
+8347 cnt n=4 closure(rb) call: relation=True
+8347 cnt n=4 closure(rb) call: shape=True
+24 cnt n=4 frame above the o base rb: vbump
+737 cnt n=4 hLeaf (some alternative)=True
+237 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+500 cnt n=4 hLeaf alternatives ub=True notrig=True zero=True
+7757 cnt n=4 hSo=True
+677 cnt n=4 hSv=True
+764 cnt n=4 instances (A, n)
+764 cnt n=4 junk calls (in D, not in closure(rb)): none
+3 cnt n=4 rb = (o, Rt)
+764 cnt n=4 rb = (o, q)
+764 cnt n=4 rb is 0 calls above sb
+764 cnt n=4 sb = (o, q) eq=True shape=False
+764 cnt n=4 scope form: changed calls up to col(rb) = closure(rb)=True
+6 cnt rb = (o, Rt)
+1528 cnt rb = (o, q)
+1528 cnt rb is 0 calls above sb
+1528 cnt sb = (o, q) eq=True shape=False
+1528 cnt scope form: changed calls up to col(rb) = closure(rb)=True
+50 upg (o,Rt) relation=True
+352 upg chain frame ochild
+72 upg chain frame osub
+72 upg chain frame vbump
+28 upg chain frame vupg
+24 upg closure(rb) = walk=False
+26 upg closure(rb) = walk=True
+624 upg closure(rb) call: equation=True
+624 upg closure(rb) call: relation=True
+624 upg closure(rb) call: shape=True
+2 upg frame above the o base rb: vbump
+48 upg hLeaf (some alternative)=True
+10 upg hLeaf alternatives ub=True notrig=False zero=True
+38 upg hLeaf alternatives ub=True notrig=True zero=True
+474 upg hSo=True
+100 upg hSv=True
+50 upg instances (A, n)
+50 upg junk calls (in D, not in closure(rb)): some
+25 upg n=4 (o,Rt) relation=True
+176 upg n=4 chain frame ochild
+36 upg n=4 chain frame osub
+36 upg n=4 chain frame vbump
+14 upg n=4 chain frame vupg
+12 upg n=4 closure(rb) = walk=False
+13 upg n=4 closure(rb) = walk=True
+312 upg n=4 closure(rb) call: equation=True
+312 upg n=4 closure(rb) call: relation=True
+312 upg n=4 closure(rb) call: shape=True
+1 upg n=4 frame above the o base rb: vbump
+24 upg n=4 hLeaf (some alternative)=True
+5 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+19 upg n=4 hLeaf alternatives ub=True notrig=True zero=True
+237 upg n=4 hSo=True
+50 upg n=4 hSv=True
+25 upg n=4 instances (A, n)
+25 upg n=4 junk calls (in D, not in closure(rb)): some
+25 upg n=4 rb = (o, q)
+25 upg n=4 rb is 0 calls above sb
+25 upg n=4 sb = (o, q) eq=False shape=True
+25 upg n=4 scope form: changed calls up to col(rb) = closure(rb)=True
+50 upg rb = (o, q)
+50 upg rb is 0 calls above sb
+50 upg sb = (o, q) eq=False shape=True
+50 upg scope form: changed calls up to col(rb) = closure(rb)=True
+EX bump n=4 below rb fails: ['LB'] at (o, q) (10, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(4,1,0)(4,1,0)(2,1,0)(3,2,1)(4,2,1)', (4, ('o', 8)))
+EX bump n=4 rb = (o, P0^1 q) (10, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(4,1,0)(4,1,0)(2,1,0)(3,2,1)(4,2,1)', (4, ('o', 7)))
+EX bump n=4 rb = (o, q) (13, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(5,0,0)(6,1,1)(7,1,1)(6,1,1)(7,1,0)(8,2,1)(9,2,1)', (4, ('o', 11)))
+EX bump n=4 rb is 0 calls above sb (13, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(5,0,0)(6,1,1)(7,1,1)(6,1,1)(7,1,0)(8,2,1)(9,2,1)', (4, ('o', 11), ('o', 11)))
+EX bump n=4 rb is 1 calls above sb (10, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(4,1,0)(4,1,0)(2,1,0)(3,2,1)(4,2,1)', (4, ('o', 7), ('o', 8)))
+EX bump n=4 sb = (o, P0^1 q) eq=False shape=True (13, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,1)(2,0,0)(3,1,1)(4,1,1)(5,1,0)(3,1,1)(4,1,1)', (4, ('o', 7)))
+EX bump n=4 sb = (o, q) eq=False shape=True (10, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(4,1,0)(4,1,0)(2,1,0)(3,2,1)(4,2,1)', (4, ('o', 8)))
+EX bump n=4 scope form: changed calls up to col(rb) = closure(rb) (13, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(5,0,0)(6,1,1)(7,1,1)(6,1,1)(7,1,0)(8,2,1)(9,2,1)', (4, ('o', 11), [('v', 11)]))
+EX bump rb = (o, P0^1 q) (13, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,1)(2,0,0)(3,1,1)(4,1,1)(5,1,0)(3,1,1)(4,1,1)', (2, ('o', 7)))
+EX bump rb = (o, q) (10, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(4,1,0)(4,1,0)(2,1,0)(3,2,1)(4,2,1)', (2, ('o', 8)))
+EX bump rb is 0 calls above sb (10, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(4,1,0)(4,1,0)(2,1,0)(3,2,1)(4,2,1)', (2, ('o', 8), ('o', 8)))
+EX bump sb = (o, P0^1 q) eq=False shape=True (13, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,1)(2,0,0)(3,1,1)(4,1,1)(5,1,0)(3,1,1)(4,1,1)', (2, ('o', 7)))
+EX bump sb = (o, q) eq=False shape=True (10, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(4,1,0)(4,1,0)(2,1,0)(3,2,1)(4,2,1)', (2, ('o', 8)))
+EX bump scope form: changed calls up to col(rb) = closure(rb) (10, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(4,1,0)(4,1,0)(2,1,0)(3,2,1)(4,2,1)', (2, ('o', 8), [('v', 8)]))
+EX cnt n=4 rb = (o, q) (7, '(0,0,0)(1,1,1)(2,0,0)(3,0,0)(2,0,0)(1,1,1)(1,1,1)', (4, ('o', 0)))
+EX cnt n=4 rb is 0 calls above sb (7, '(0,0,0)(1,1,1)(2,0,0)(3,0,0)(2,0,0)(1,1,1)(1,1,1)', (4, ('o', 0), ('o', 0)))
+EX cnt n=4 sb = (o, q) eq=True shape=False (7, '(0,0,0)(1,1,1)(2,0,0)(3,0,0)(2,0,0)(1,1,1)(1,1,1)', (4, ('o', 0)))
+EX cnt rb = (o, q) (7, '(0,0,0)(1,1,1)(2,0,0)(3,0,0)(2,0,0)(1,1,1)(1,1,1)', (2, ('o', 0)))
+EX cnt rb is 0 calls above sb (7, '(0,0,0)(1,1,1)(2,0,0)(3,0,0)(2,0,0)(1,1,1)(1,1,1)', (2, ('o', 0), ('o', 0)))
+EX cnt sb = (o, q) eq=True shape=False (7, '(0,0,0)(1,1,1)(2,0,0)(3,0,0)(2,0,0)(1,1,1)(1,1,1)', (2, ('o', 0)))
+EX upg n=4 rb = (o, q) (12, '(0,0,0)(1,1,1)(2,1,0)(1,1,1)(2,0,0)(3,1,1)(4,1,0)(2,0,0)(1,1,0)(2,2,1)(3,2,0)(2,2,1)', (4, ('o', 8)))
+EX upg n=4 rb is 0 calls above sb (12, '(0,0,0)(1,1,1)(2,1,0)(1,1,1)(2,0,0)(3,1,1)(4,1,0)(2,0,0)(1,1,0)(2,2,1)(3,2,0)(2,2,1)', (4, ('o', 8), ('o', 8)))
+EX upg n=4 sb = (o, q) eq=False shape=True (12, '(0,0,0)(1,1,1)(2,1,0)(1,1,1)(2,0,0)(3,1,1)(4,1,0)(2,0,0)(1,1,0)(2,2,1)(3,2,0)(2,2,1)', (4, ('o', 8)))
+EX upg rb = (o, q) (12, '(0,0,0)(1,1,1)(2,1,0)(1,1,1)(2,0,0)(3,1,1)(4,1,0)(2,0,0)(1,1,0)(2,2,1)(3,2,0)(2,2,1)', (2, ('o', 8)))
+EX upg rb is 0 calls above sb (12, '(0,0,0)(1,1,1)(2,1,0)(1,1,1)(2,0,0)(3,1,1)(4,1,0)(2,0,0)(1,1,0)(2,2,1)(3,2,0)(2,2,1)', (2, ('o', 8), ('o', 8)))
+EX upg sb = (o, q) eq=False shape=True (12, '(0,0,0)(1,1,1)(2,1,0)(1,1,1)(2,0,0)(3,1,1)(4,1,0)(2,0,0)(1,1,0)(2,2,1)(3,2,0)(2,2,1)', (2, ('o', 8)))
