@@ -1634,20 +1634,22 @@ theorem bumpAbs_lost {M : Mat} {x : Nat} (hx : x + 1 = M.length) {ρ σ' : Valn}
   rw [hrA, ← e1]
   exact lhd_omega_succ hSot
 
-/-- **`BumpAbsCB2` outside the lost leaf bump child**: the same statement, except at a column `i` that has `x` as a
-bump child and whose earlier bump terms do not change in `M.take x`. -/
+/-- **`BumpAbsCB2` outside the lost leaf bump child and not below `ε_0`**: the same statement, except at a column `i`
+that has `x` as a bump child and whose earlier bump terms do not change in `M.take x`, and only when the bump term of
+`i` in `M` is not below `ε_0` (below `ε_0` the absorption is automatic, `lhd_lt_small`). -/
 def BumpAbsR (M : Mat) (x : Nat) (ρ : Valn) : Prop :=
   ∀ σ', Cons (M.take x) σ' → ∀ i, entry M 1 i ≠ 0 → entry M 2 i ≠ 0 →
     (∀ j ∈ children M i, col M j = bump M i → children M j = [x] → ρ.v x = z) →
     (StrongG M x ρ i ∨ XParNB M x ∨ ρ.v x = z) →
     ¬ (x ∈ children M i ∧ col M x = bump M i ∧
       ∀ d ∈ children (M.take x) i, bumpTerm (M.take x) σ' i d = bumpTerm M ρ i d) →
+    ¬ bumpW M ρ i < E0 →
     (∀ r ∈ summands (vOpt ρ (par M 1 i)), ¬ r < bumpW (M.take x) σ' i → r < bumpW M ρ i →
         Lhd z r (bumpW M ρ i)) ∨
       (WkVA (σ'.v i) (ρ.v i) ∧ WCSP2 M ρ i (σ'.v i) ∧ CntX M ρ i)
 
 theorem BumpAbsCB2.toR {M : Mat} {x : Nat} {ρ : Valn} (h : BumpAbsCB2 M x ρ) : BumpAbsR M x ρ :=
-  fun σ' hσ i h1 h2 hc hg _ => h σ' hσ i h1 h2 hc hg
+  fun σ' hσ i h1 h2 hc hg _ _ => h σ' hσ i h1 h2 hc hg
 
 /-- `BumpAbsCB2` from `BumpAbsR` (`bumpAbs_lost`). -/
 theorem bumpAbsCB2_of_R {M : Mat} {x : Nat} (hx : x + 1 = M.length) {ρ : Valn} (hG : Good3 M ρ)
@@ -1656,7 +1658,16 @@ theorem bumpAbsCB2_of_R {M : Mat} {x : Nat} (hx : x + 1 = M.length) {ρ : Valn} 
   by_cases hl : x ∈ children M i ∧ col M x = bump M i ∧
       ∀ d ∈ children (M.take x) i, bumpTerm (M.take x) σ' i d = bumpTerm M ρ i d
   · exact Or.inl (bumpAbs_lost hx hG hl.1 hl.2.1 hl.2.2)
-  · exact h σ' hσ i h1 h2 hc hg hl
+  by_cases hE : bumpW M ρ i < E0
+  · left
+    have hVot : isOT (vOpt ρ (par M 1 i)) = true := by
+      cases hp : par M 1 i with
+      | none => rfl
+      | some m =>
+        have hiM : i < M.length := lt_of_entry_ne h1
+        exact hG.ot_v m (by have := par_lt M 1 i m hp; omega)
+    exact fun r hr _ hlt => lhd_lt_small (isOT_mem_summands hVot hr) hE hlt
+  · exact h σ' hσ i h1 h2 hc hg hl hE
 
 /-! ## The four inputs as separate residuals -/
 
