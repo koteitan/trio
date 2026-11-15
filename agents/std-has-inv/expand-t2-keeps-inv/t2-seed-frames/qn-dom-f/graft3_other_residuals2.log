@@ -1,0 +1,12 @@
+5340 measure_esc2: Esc.cases
+339 measure_esc2: VDK.failures
+4793 measure_unc: exception TypeError
+177 measure_vdu: VDomU.failures
+177 measure_vdu: VDu.failures
+59949 measure_vdu: cases
+59949 probe_t2vrak: KA.cases
+59331 probe_t2vrak: KG.cases
+382443 probe_t2vrak: VD.cases
+8130 probe_t2vrak: VD.failures
+4793 probe_t2vrak: input
+4793 probe_t2vrak: t2
