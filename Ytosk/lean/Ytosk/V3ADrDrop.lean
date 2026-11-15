@@ -10,8 +10,8 @@
   `PO`, `PV2` at the child `cs` and at every column whose `o` call has a smaller rank than the `o` call of `i`.
 - `hDropInputsV3_of_I : HDropInputsI → HDropInputsV3`, where `HDropInputsI` has the four inputs `HardArgI`, `ws`, `ab`, `ua`.
 - `ua` is needed only for the canonical last term `W = bumpW M ρ k` (`UpgAbsC`, `ua_of_upgAbsC`).
-- `hard_descent`: `HardArgI` follows from its gap form `HardGapI` (only the components above the old child `ψ_s(y)` with a
-  head subscript above `s`).
+- `hard_descent`, `hard_descent2`: `HardArgI` follows from its gap form `HardGapI` (only the components that are not components
+  at the level `s`, lie above the old child `ψ_s(y)`, have a head subscript above `s` and are at most `H s y`).
 - `hDropInputsV3_of_parts : HHardGap → HBumpWeakSrc → HBumpAbs → HUpgAbsC → HDropInputsV3`: the four residuals, one per input.
 -/
 import Ytosk.V3DropV3
@@ -701,8 +701,56 @@ theorem hard_descent {a s y' y : T} (hc' : isOT (psi s y' z) = true) (has : ¬ l
             exact absurd hHy (not_lt.mpr this)
   exact fun g hg => key (size g) g hg (le_refl _)
 
-/-- **The gap form of `HardArgI`**: the conclusion only for the components `g` of `y′` at the level `v(i)` that lie above
-the old child `ψ_s(y)` and have a head subscript above `s`. -/
+/-- **The old side of the gap.** In `hard_descent`, a component of `y′` at the level `s` is below `y′ ≤ H s y′`
+(`ψ_s(y′)` is standard); and by `◁` at `c = ψ_s(y)`, a component above `ψ_s(y)` is at most `B`, or at most `y`, or at
+most a component of `y`, hence at most `H s y` (the old value `ψ_a(H s y)` is standard). So only the components that
+are not components at the level `s`, lie above `ψ_s(y)`, have a head subscript above `s` and are at most `H s y` remain. -/
+theorem hard_descent2 {a s y' y B : T} (hc' : isOT (psi s y' z) = true) (hc : isOT (psi s y z) = true)
+    (has : ¬ lt s a = true) (hl : Lhd z (psi s y' z) (psi s y z)) (hBy : B < y')
+    (hhi : (split y' (psi (succ s) z z)).1 < (split y (psi (succ s) z z)).1)
+    (hfr : ∀ d ∈ comps a s, d ≤ psi s z z ∨ d ≤ B)
+    (hold : isOT (psi a (H s y) z) = true)
+    (hgap : ∀ g ∈ comps a y', g ∉ comps s y' → psi s y z < g → lt s (lev g) = true → g ≤ H s y →
+      g ≤ H s y') :
+    ∀ g ∈ comps a y', g ≤ H s y' := by
+  have hy0 : y' ≠ z := by
+    rintro rfl; exact T.not_lt_z _ hBy
+  apply hard_descent hc' has hl hy0 hhi
+  intro g hg h1 h2
+  by_cases hgs : g ∈ comps s y'
+  · exact le_trans (le_of_lt (comps_lt hc' g hgs)) (le_H hc')
+  have hgc : g ∈ comps a (psi s y' z) := by
+    simp only [comps, if_neg has, List.mem_append, List.mem_cons]
+    exact Or.inl (Or.inr (Or.inl hg))
+  obtain ⟨d, hd, hgd⟩ := hl.2 a (psi s y z) hl.1 (le_refl _) g hgc
+  simp only [Gc, comps, if_neg has, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hd
+  rcases hd with (hd | hd | hd) | hd
+  · subst hd; exact hgap g hg hgs h1 h2 (le_trans hgd (le_H hc))
+  · have hdH : d ∈ comps a (H s y) := by
+      rw [H_eq hc, comps_app]
+      by_cases hlo : (split y (psi (succ s) z z)).2 = z
+      · have e := split_app (psi (succ s) z z) y
+        rw [hlo, app_z_right] at e
+        rw [e]
+        exact List.mem_append_left _ hd
+      · rw [if_neg hlo]
+        apply List.mem_append_right
+        simp only [comps, if_neg has, List.mem_append, List.mem_cons]
+        exact Or.inl (Or.inr (Or.inl hd))
+    exact hgap g hg hgs h1 h2 (le_trans hgd (le_of_lt (comps_lt hold d hdH)))
+  · rcases hfr d hd with h | h
+    · exfalso
+      have h0 : psi s z z ≤ psi s y z := by
+        rcases (le_iff _ _).mp (z_le y) with h0 | h0
+        · exact le_of_lt (psi_lt_psi.mpr (Or.inr (Or.inl ⟨rfl, h0⟩)))
+        · rw [← h0]
+      exact lt_irrefl _ (lt_of_lt_of_le h1 (le_trans hgd (le_trans h h0)))
+    · exact le_trans (le_trans hgd h) (le_trans (le_of_lt hBy) (le_H hc'))
+  · subst hd; exact absurd (lt_of_le_of_lt (z_le _) h1) (not_lt.mpr hgd)
+
+/-- **The gap form of `HardArgI`**: the conclusion only for the components `g` of `y′` at the level `v(i)` that are not
+components at the level `s`, lie above the old child `ψ_s(y)`, have a head subscript above `s`, and are at most the
+old state `H s y`. -/
 def HardGapI (M : Mat) (x : Nat) (ρ ρ' : Valn) (rk : Bool → Nat → Nat) : Prop :=
   ∀ i, i < x → ∀ (Lc : List Nat) (cs : Nat), CL (M.take x) i = Lc ++ [cs] →
     ρ'.v i = ρ.v i → PO ρ ρ' cs → PV2 M ρ ρ' cs →
@@ -711,17 +759,25 @@ def HardGapI (M : Mat) (x : Nat) (ρ ρ' : Valn) (rk : Bool → Nat → Nat) : P
     (lt (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) y' = true ∧ lt (psi (ρ.v i) z z) (psi s y' z) = true) →
     (lt (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) y = true ∧ lt (psi (ρ.v i) z z) (psi s y z) = true) →
     (split y' (psi (succ s) z z)).1 < (split y (psi (succ s) z z)).1 →
-    ∀ g ∈ comps (ρ.v i) y', psi s y z < g → lt s (lev g) = true → g ≤ H s y'
+    ∀ g ∈ comps (ρ.v i) y', g ∉ comps s y' → psi s y z < g → lt s (lev g) = true → g ≤ H s y →
+      g ≤ H s y'
 
 theorem HardArgI.toGap {M : Mat} {x : Nat} {ρ ρ' : Valn} {rk : Bool → Nat → Nat} (h : HardArgI M x ρ ρ' rk) :
     HardGapI M x ρ ρ' rk :=
-  fun i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi g hg _ _ =>
+  fun i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi g hg _ _ _ _ =>
     h i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi g hg
 
-/-- `HardArgI` from its gap form (`hard_descent`). -/
-theorem hardArgI_of_gap {M : Mat} {x : Nat} {ρ ρ' : Valn} {rk : Bool → Nat → Nat} (h : HardGapI M x ρ ρ' rk) :
-    HardArgI M x ρ ρ' rk := by
+section
+variable {M : Mat} {x : Nat} (hx : x + 1 = M.length)
+  (hR0 : R0P M) (hZ2 : Z2 M) (hSD : SibDec M) (hZ1 : Z1C M) (hUAT : UAT M)
+  {ρ ρ' : Valn} {rk : Bool → Nat → Nat}
+  (hC : Cons M ρ) (hG : Good3 M ρ) (hVS : VSmallF M ρ) (hFO : FrameOT M ρ)
+include hx hR0 hZ2 hSD hZ1 hUAT hC hG hVS hFO
+
+/-- `HardArgI` from its gap form (`hard_descent2`; `VSmallF` and `FrameOT` of `M` give the old side). -/
+theorem hardArgI_of_gap (h : HardGapI M x ρ ρ' rk) : HardArgI M x ρ ρ' rk := by
   intro i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi
+  have hiM : i < M.length := by omega
   have hc' : isOT (psi s y' z) = true := by rw [← hs']; exact hPO.2.1
   have hy0 : y' ≠ z := ne_z_of_lt ht'.1
   have hl : Lhd z (psi s y' z) (psi s y z) := by
@@ -737,8 +793,46 @@ theorem hardArgI_of_gap {M : Mat} {x : Nat} {ρ ρ' : Valn} {rk : Bool → Nat �
       exact absurd e1.2.1 hy0
   have has' : ¬ lt s (ρ.v i) = true := fun h' =>
     lt_irrefl _ (lt_trans (show ρ.v i < s from has) (show s < ρ.v i from h'))
-  exact hard_descent hc' has' hl hy0 hhi
+  obtain ⟨Tl, hTl⟩ := cl_prefix hx hR0 hZ2 hSD hZ1 hUAT hi
+  have hclM : CL M i = Lc ++ [cs] ++ Tl := by rw [hTl, hcl]
+  have hcsM : cs < M.length := by
+    have := (mem_children (cl_mem_children (show cs ∈ CL M i by rw [hclM]; simp))).2; omega
+  have hvM : s = ρ.v cs := by
+    obtain ⟨y0, hy0⟩ := o_psi_sub hC hcsM
+    rw [hs] at hy0; simp only [psi.injEq] at hy0
+    rw [hy0.1, sf_ot (hG.ot_v cs hcsM)]
+  have hfr := hVS i hiM Lc cs Tl (by rw [hclM]; simp)
+  have hc : isOT (psi s y z) = true := by rw [← hs]; exact hG.ot_o cs hcsM
+  -- the old value of the frame is standard
+  obtain ⟨hsM, hpM⟩ := cl_vals hC hG hiM
+  rw [hclM] at hsM hpM
+  simp only [List.map_append, List.map_cons, List.map_nil] at hsM hpM
+  have hp1 := List.pairwise_append.mp hpM
+  have hsLc : ∀ t ∈ Lc.map ρ.o ++ [ρ.o cs], Single t := fun t ht => hsM t (by
+    rcases List.mem_append.mp ht with h | h
+    · simp only [List.mem_append, List.mem_cons]; exact Or.inl (Or.inl h)
+    · simp at h; rw [h]; simp)
+  have hpLc : (Lc.map ρ.o ++ [ρ.o cs]).Pairwise (fun a b => b ≤ a) := hp1.1
+  have hstate : spArg (ρ.v i) z (sumN ((Lc ++ [cs]).map ρ.o)) =
+      step (ρ.v i) (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) s y z := by
+    rw [List.map_append, List.map_singleton, sumN_append_dec hsLc hpLc,
+      sumN_singleton (single_o hC hG hcsM), spArg_app, hs, spArg_single]
+  have hot : isOT (psi (ρ.v i) (step (ρ.v i) (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) s y z) z) = true := by
+    rw [← hstate]
+    cases Tl with
+    | nil =>
+      have ho := o_spArg hC hG hiM
+      rw [cvals_eq_map hC hG i, hclM] at ho
+      simp only [List.append_nil] at ho
+      rw [← ho]; exact hG.ot_o i hiM
+    | cons c0 Tl' => exact hFO i hiM (Lc ++ [cs]) c0 Tl' (by rw [hclM])
+  have hst : step (ρ.v i) (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) s y z = H s y := by
+    unfold step; rw [if_pos ht]
+  rw [hst] at hot
+  exact hard_descent2 hc' hc has' hl ht'.1 hhi (by rw [hvM]; exact hfr) hot
     (h i hi Lc cs hcl hv hPO hPV hlow s y' y hs' hs has ht' ht hhi)
+
+end
 
 /-! ## The four inputs as separate residuals -/
 
@@ -791,7 +885,11 @@ def HUpgAbsC : Prop :=
 
 theorem hDropInputsI_of_parts (hH : HHardGap) (hW : HBumpWeakSrc) (hA : HBumpAbs) (hU : HUpgAbsC) :
     HDropInputsI :=
-  fun M ρ rk hM hS hl I => ⟨hardArgI_of_gap (hH M ρ rk hM hS hl I), hW M ρ rk hM hS hl I, hA M ρ rk hM hS hl I,
+  fun M ρ rk hM hS hl I =>
+    have S := sInv_std hM hS
+    ⟨hardArgI_of_gap (show M.length - 1 + 1 = M.length by omega) S.r0p S.z2 S.sibDec S.z1c S.uat
+        I.cons I.good I.vs I.fo (hH M ρ rk hM hS hl I),
+      hW M ρ rk hM hS hl I, hA M ρ rk hM hS hl I,
     ua_of_upgAbsC I.cons I.good hl (hU M ρ rk hM hS hl I)⟩
 
 /-- **`HDropInputsV3` from the four residuals** `HHardGap`, `HBumpWeakSrc`, `HBumpAbs`, `HUpgAbsC`. -/
@@ -816,6 +914,7 @@ theorem parts_of_hDropInputsV3 (h : HDropInputsV3) : HHardGap ∧ HBumpWeakSrc �
 #print axioms vsmallNew_at
 #print axioms drop_all_hardWIB
 #print axioms hard_descent
+#print axioms hard_descent2
 #print axioms hDropInputsV3_of_I
 #print axioms hDropInputsV3_of_parts
 #print axioms parts_of_hDropInputsV3
