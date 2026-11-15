@@ -10,15 +10,20 @@ Status: 🟡 帰着済み（まだ開いている補題から Lean で証明済�
 
 型 `t = 1` で `P_0(x) ≠ r` の段で、`o_M(r) = ψ_{v(r)}(br)` となる `br` に対し、束 `QnInputsV3 M ρ rk r L d0 br` が成り立つ。`q ≠ r` のエンジンの 7 個の入力 `inn`、`vlt`、`before`、`kids`、`window`、`rest`、`step` である。
 
-`hQN_of_res4` が、枠の補題 `HFrameV3` と、より狭い束 `HQNRes4V3`（6 欄: `wita`、`vlt`、`kids`、`window`、`rest`、`carry`。`carry` は種の段に悪い呼び出しがあるときだけ求める）からこれを証明する。このディレクトリの子は `HQNRes4V3` の欄である。種の段に悪い呼び出しがない行列では、残るのは `wita` だけである。
+`hQN_of_res6` が、枠の補題 `HFrameV3` と、より狭い束 `HQNRes6V3` からこれを証明する。`HQNRes6V3` の欄は 2 つである:
 
-Lean: `HQNInputsV3`、`QnInputsV3`（`V3T1V3.lean`）; `hQN_of_res`、`HQNResV3`、`QnWit`、`StepT1Carry`、`bad_before`、`climb`、`tpLoSXIn_of_wit`、`stepT1B_of_carry`（`V3AT1QnInn.lean`）; `hQN_of_res2`、`HQNRes2V3`、`qn_setup`、`qn_chain_o_r`、`bad_seed`、`qn_glue`、`qn_chain_fm`、`carry_clean`（`V3AT1QnCarry.lean`）; `hQN_of_res4`、`HQNRes4V3`、`QnRes4V3`、`QnWitA`、`QnWitV`、`cand_e2`、`cand_before`、`qnWit_of_V`、`qnWitV_of_A`（`V3AT1QnWit.lean`）; 名前空間 `Ytosk.AT1`
+- `upgR`（`QnUpgR`）。`D` の `v` の呼び出しでバンプ項が `o(r)` のものがあるときだけ求める: `o(P_0 r)` が `D` に入って `o(r)` に等しいなら、`r` は `P_0(r)` へ上げる。
+- `bad`。種の段に悪い呼び出しがあるときだけ求める: 4 欄 `vlt`、`window`、`rest`、`carry`。
+
+このディレクトリの子はこれらの欄である。種の段に悪い呼び出しがない行列では、残るのは `upgR` だけである。
+
+Lean: `HQNInputsV3`、`QnInputsV3`（`V3T1V3.lean`）; `hQN_of_res`、`HQNResV3`、`QnWit`、`StepT1Carry`、`bad_before`、`climb`、`tpLoSXIn_of_wit`、`stepT1B_of_carry`（`V3AT1QnInn.lean`）; `hQN_of_res2`、`qn_setup`、`qn_chain_o_r`、`bad_seed`、`qn_glue`、`qn_chain_fm`、`carry_clean`（`V3AT1QnCarry.lean`）; `hQN_of_res3`、`hQN_of_res4`、`QnWitV`、`cand_e2`、`cand_before`、`qnWit_of_V`、`qnWitV_of_A`（`V3AT1QnWit.lean`）; `hQN_of_res6`、`HQNRes6V3`、`QnRes6V3`、`QnBadRes`、`QnUpgR`、`cand_kid_o`、`o_eq_parent`、`wcand_grand`、`wcand_unique`、`kids_of_upgR`、`upg_chain_bump`、`wit_core`、`qnWitV_of_upgR`、`rest_clean`（`V3AT1QnKids.lean`）; 名前空間 `Ytosk.AT1`
 
 ## Tree
 
-- 🚨 [qn-witness](qn-witness/README-ja.md) — `P_0(i)` より上で比較が破れる所の証人では `V_i < A`（`wita`、`QnWitA`）
-- 🚨 [qn-bad-calls](qn-bad-calls/README-ja.md) — 悪い呼び出しでの事実: `V < A`、`D` に入るバンプの孫は `r` 以後、窓の項は `◁ A`（`vlt`、`kids`、`window`）
-- 🚨 [qn-closure-frames](qn-closure-frames/README-ja.md) — `M[n]` で、悪い呼び出しの閉包の枠での 3 条件（`rest`、`ResT1Bv`）
+- 🚨 [qn-upg-parent](qn-upg-parent/README-ja.md) — `D` の `v` の呼び出しでバンプ項が `o(r)` のものがあり、`o(P_0 r)` が `D` に入って `o(r)` に等しいなら、`r` は `P_0(r)` へ上げる（`upgR`、`QnUpgR`）
+- 🚨 [qn-bad-calls](qn-bad-calls/README-ja.md) — 種の段に悪い呼び出しがあるとき: 悪い呼び出しで `V < A`、窓の項は `◁ A`（`vlt`、`window`）
+- 🚨 [qn-closure-frames](qn-closure-frames/README-ja.md) — 種の段に悪い呼び出しがあるとき: `M[n]` で、悪い呼び出しの閉包の枠での 3 条件（`rest`、`ResT1Bv`）
 - 🚨 [qn-carry](qn-carry/README-ja.md) — 種の段に悪い呼び出しがあるとき: `M[n]` での、運ぶ 8 欄と根の順序（`carry`、`StepT1Carry`）
 
 依存（子ではない）: [frame-holds](../../frame-holds/README-ja.md)
@@ -56,8 +61,13 @@ Lean: `HQNInputsV3`、`QnInputsV3`（`V3T1V3.lean`）; `hQN_of_res`、`HQNResV3`
   - `qnWit_of_V`: `QnWit` を `QnWitV`（「証人で `V_i < A`」）から出す。`WfQnA19.witness_bad` による。
   - `qnWitV_of_A`: `c = P_0(i)` のとき `QnWitV` は成り立つ: このとき `o(c)` の添字 `s` は `V_i` で、`o(c)` の引数に `Ω_{s+1}` 未満の部分がなく最後が `Ω_a` なので `s < a = A`（`last_ge_of_lo_z`）。残り `QnWitA` は、`P_0(i)` の真の祖先 `c` での `QnWitV` である。
   - `hQN_of_res4`: `HFrameV3 → HQNRes4V3 → HQNInputsV3`。
+- `V3AT1QnKids.lean` で証明済み（緑、公理は同じ）: 欄 `inn` と `kids` を 1 つの残り `QnUpgR` から出す。種に悪い呼び出しがないときの欄 `rest`。
+  - `cand_kid_o`: `i` のバンプ項が `o(r)` なら、`i` のバンプの子の最後の子 `k` は `o(k) = o(r)`。`o(r) = ψ_μ(br)` は `ω^·` の不動点（`seed_fix`。`br` の項はどれも `≥ Ω_{μ+1}`、`allGe_of_cof_big`）、`ω^·` は標準形の上で狭義単調（`omega_lt_omega`）、1 項である和はその最後の項に等しい。
+  - `o_eq_parent`、`wcand_grand`、`wcand_unique`、`kids_of_upgR`、`upg_chain_bump`、`wit_core`、`qnWitV_of_upgR`: `qn-upg-parent` を見よ。
+  - `rest_clean`: 種に悪い呼び出しがなければ閉包はどの段でも空なので、`rest` は空虚である。
+  - `hQN_of_res6`: `HFrameV3 → HQNRes6V3 → HQNInputsV3`。
 - この実行より前の実測。86 集合すべて（空でない 83 集合、19,687,193 行列、`q ≠ r` の源 4,384,740 個、`n = 2, 3`; `tmp/codex/inv3v3_frame_qn_full_20261101.jsonl`、測定 `tmp/codex/inv3v3_frame_qn_audit_20261101.py`）で、どの欄も失敗 0: `before`、`kids`、`vlt`、`window` は悪い呼び出し 173,021 個ずつ; `inn` は証人の対 346,042 個; `rest` は第 1 条件 304,711 件、第 2 条件 676,252 件、第 3 条件 0 件（前件が成り立たない）; `step` は `M[n]` での `Inv3V3` の 23 欄それぞれ（例: `vs` 304,387,097、`vra` 227,180,790、`rootP` 8,769,480）。
-- 悪い呼び出しは接ぎ木の 3 集合 `graftQ1`、`graftQ2`、`graftQ3` にしか現れない（397 + 18,496 + 154,128 = 173,021 件）。残りの空でない 80 集合には悪い呼び出しも証人の対もない。そこでは欄 `vlt`、`before`、`kids`、`window`、`rest` は空虚で、`step` は証明済み（`carry_clean`）、`inn` は「証人の対が存在しない」という主張になる（残り `wita`）。
+- 悪い呼び出しは接ぎ木の 3 集合 `graftQ1`、`graftQ2`、`graftQ3` にしか現れない（397 + 18,496 + 154,128 = 173,021 件）。残りの空でない 80 集合には悪い呼び出しも証人の対もない。そこでは欄 `vlt`、`before`、`kids`、`window`、`rest` は空虚で、`rest` と `step` は証明済み（`rest_clean`、`carry_clean`）、`inn` は「証人の対が存在しない」という主張になる（残り `upgR` から出る）。
 - この実行での実測（`probe_bad.py`、`probe_cand.py`、`probe_wit.py`; 記録 `*_cap6000.log`: 100 MB 未満の 79 集合それぞれの先頭 6,000 行列、352,927 行列、源 119,521 個）:
   - 候補とは、`v(i) ∈ D`、悪い形、`W_i = A` をみたす列 `i < x`（窓の条件なし）。候補は 10,133 個で、42 集合に現れる。どの候補でも: `i` の行 2 は 0 でない; `r = i + 2`; `i + 1` は `i` のバンプの子; `D` に入る `i` のバンプの孫は `r` だけ。
   - 悪い呼び出しは 5,620 個（すべて `graftQ1`、`graftQ2`）。どの悪い呼び出しでも: その行列の悪い呼び出しはそれ 1 個だけ; `V_i` は 1 項; 窓に入るのはちょうどその項; `V_i < A`; `V_i ◁ A`。
