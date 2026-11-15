@@ -1,0 +1,109 @@
+{"set": "graftM36.pkl", "n": 6000, "qr": 0, "bad": {}}
+{"set": "graftM36x.pkl", "n": 6000, "qr": 702, "bad": {}}
+{"set": "lift1.pkl", "n": 6000, "qr": 1150, "bad": {}}
+{"set": "lift2.pkl", "n": 6000, "qr": 1699, "bad": {}}
+{"set": "g36_1.pkl", "n": 1102, "qr": 1820, "bad": {}}
+{"set": "g36_2.pkl", "n": 5962, "qr": 2547, "bad": {}}
+{"set": "hunt_found.pkl", "n": 10, "qr": 2547, "bad": {}}
+{"set": "graft36.pkl", "n": 100, "qr": 2547, "bad": {}}
+{"set": "graft36b.pkl", "n": 3461, "qr": 2547, "bad": {}}
+{"set": "graft36c.pkl", "n": 6000, "qr": 2547, "bad": {}}
+{"set": "cex36.pkl", "n": 1, "qr": 2547, "bad": {}}
+{"set": "graft4.pkl", "n": 6000, "qr": 3095, "bad": {}}
+{"set": "graft5.pkl", "n": 6000, "qr": 3613, "bad": {}}
+{"set": "graft2.pkl", "n": 6000, "qr": 3721, "bad": {}}
+{"set": "graft3.pkl", "n": 6000, "qr": 3800, "bad": {}}
+{"set": "graftQ1.pkl", "n": 4540, "qr": 3800, "bad": {}}
+{"set": "graftH.pkl", "n": 6000, "qr": 4944, "bad": {}}
+{"set": "graftD.pkl", "n": 6000, "qr": 5454, "bad": {}}
+{"set": "graftF.pkl", "n": 6000, "qr": 6157, "bad": {}}
+{"set": "graftG.pkl", "n": 6000, "qr": 7847, "bad": {}}
+{"set": "graftE.pkl", "n": 6000, "qr": 8797, "bad": {}}
+{"set": "graftw1.pkl", "n": 6000, "qr": 8797, "bad": {}}
+{"set": "graftw2.pkl", "n": 6000, "qr": 8797, "bad": {}}
+{"set": "graftQ2.pkl", "n": 6000, "qr": 8797, "bad": {}}
+{"set": "graftA1.pkl", "n": 6000, "qr": 11492, "bad": {}}
+{"set": "graftA2.pkl", "n": 6000, "qr": 15677, "bad": {}}
+{"set": "graftU.pkl", "n": 6000, "qr": 16366, "bad": {}}
+{"set": "graftF_a.pkl", "n": 6000, "qr": 17183, "bad": {}}
+{"set": "graftF_b.pkl", "n": 6000, "qr": 17945, "bad": {}}
+{"set": "graftC.pkl", "n": 6000, "qr": 19473, "bad": {}}
+{"set": "graft_b2.pkl", "n": 6000, "qr": 19669, "bad": {}}
+{"set": "graft_sib.pkl", "n": 3474, "qr": 19669, "bad": {}}
+{"set": "graftR.pkl", "n": 6000, "qr": 20103, "bad": {}}
+{"set": "grafts_ab.pkl", "n": 0, "qr": 20103, "bad": {}}
+{"set": "Cprime.pkl", "n": 6000, "qr": 21272, "bad": {}}
+{"set": "b2grow1.pkl", "n": 6000, "qr": 21295, "bad": {}}
+{"set": "b2grow2.pkl", "n": 6000, "qr": 21309, "bad": {}}
+{"set": "b2t0test.pkl", "n": 135, "qr": 21309, "bad": {}}
+{"set": "cbadext.pkl", "n": 3756, "qr": 21355, "bad": {}}
+{"set": "d3s.pkl", "n": 6000, "qr": 22541, "bad": {}}
+{"set": "deep2.pkl", "n": 6000, "qr": 23790, "bad": {}}
+{"set": "deep3.pkl", "n": 6000, "qr": 24981, "bad": {}}
+{"set": "e3exp.pkl", "n": 6000, "qr": 26959, "bad": {}}
+{"set": "expP.pkl", "n": 6000, "qr": 30861, "bad": {}}
+{"set": "ext1.pkl", "n": 6000, "qr": 32278, "bad": {}}
+{"set": "ext1x.pkl", "n": 6000, "qr": 34166, "bad": {}}
+{"set": "ext2b2.pkl", "n": 4073, "qr": 34749, "bad": {}}
+{"set": "ext2b2G.pkl", "n": 1940, "qr": 34803, "bad": {}}
+{"set": "ext2b2S.pkl", "n": 2133, "qr": 35332, "bad": {}}
+{"set": "ext2b2Sf.pkl", "n": 0, "qr": 35332, "bad": {}}
+{"set": "ext2b2St.pkl", "n": 2133, "qr": 35861, "bad": {}}
+{"set": "ext3s.pkl", "n": 6000, "qr": 37472, "bad": {}}
+{"set": "graftA.pkl", "n": 6000, "qr": 37598, "bad": {}}
+{"set": "graftAb.pkl", "n": 0, "qr": 37598, "bad": {}}
+{"set": "graftAn.pkl", "n": 6000, "qr": 37724, "bad": {}}
+{"set": "graftB.pkl", "n": 6000, "qr": 38606, "bad": {}}
+{"set": "graftBb.pkl", "n": 756, "qr": 38678, "bad": {}}
+{"set": "graftBb2.pkl", "n": 6000, "qr": 39356, "bad": {}}
+{"set": "graftBb2G.pkl", "n": 6000, "qr": 40094, "bad": {}}
+{"set": "graftBb2S.pkl", "n": 6000, "qr": 40588, "bad": {}}
+{"set": "graftBb2Sf.pkl", "n": 468, "qr": 40624, "bad": {}}
+{"set": "graftBb2St.pkl", "n": 6000, "qr": 41118, "bad": {}}
+{"set": "graftBb2St_g0.pkl", "n": 2738, "qr": 41118, "bad": {}}
+{"set": "graftBb2St_g1.pkl", "n": 6000, "qr": 41118, "bad": {}}
+{"set": "graftBb2St_g2.pkl", "n": 2711, "qr": 41118, "bad": {}}
+{"set": "graftBb2St_p0.pkl", "n": 2711, "qr": 41118, "bad": {}}
+{"set": "graftBb2St_p1.pkl", "n": 3064, "qr": 41118, "bad": {}}
+{"set": "graftBb2St_x0.pkl", "n": 2708, "qr": 41118, "bad": {}}
+{"set": "graftBb2St_x1.pkl", "n": 5772, "qr": 43826, "bad": {}}
+{"set": "graftBb2St_x2.pkl", "n": 2673, "qr": 43826, "bad": {}}
+{"set": "graftBn.pkl", "n": 6000, "qr": 44708, "bad": {}}
+{"set": "graftBn2.pkl", "n": 6000, "qr": 45590, "bad": {}}
+{"set": "shapegrow.pkl", "n": 2372, "qr": 45752, "bad": {}}
+{"set": "std_a.pkl", "n": 6000, "qr": 47036, "bad": {}}
+{"set": "std_ab2.pkl", "n": 67, "qr": 47041, "bad": {}}
+{"set": "std_ab2G.pkl", "n": 41, "qr": 47044, "bad": {}}
+{"set": "std_ab2S.pkl", "n": 26, "qr": 47046, "bad": {}}
+{"set": "std_an2.pkl", "n": 6000, "qr": 48332, "bad": {}}
+{"set": "t0ext.pkl", "n": 6000, "qr": 48332, "bad": {}}
+=== totals over 79 sets, 352927 matrices (CAP=6000)
+loc.FStep.cases 825664
+loc.FStep.eta_zero 825664
+loc.FStep.witness_found 825664
+loc.TailFields.base_eta.checked 825647
+loc.TailFields.eta_pool_truncations 0
+loc.TailFields.tail_DQ.witness_found 310102
+loc.a strict o.cases 922328
+loc.b strict v.cases 103918
+loc.bump.DQ.cases 85110
+loc.bump.DQ.eta_zero 85110
+loc.bump.DQ.witness_found 85110
+loc.bump.single.cases 85110
+loc.eta_pool_truncations 0
+loc.upgrade.antecedent.cases 49022
+loc.upgrade.eta.cases 546223
+loc.upgrade.single.cases 18808
+qr.sources 48332
+qr.sources L=1 26838
+qr.sources L>=2 21494
+ua.cases L=1,k<r 11009
+ua.cases L>=2,k<r 3143
+ua.strong L=1,k<r 9850
+ua.strong L>=2,k<r 2027
+ua.weak L=1,k<r 1159
+ua.weak L>=2,k<r 1116
+ua.weak UAwRA L=1,k<r.cases 1159
+ua.weak UAwRA L>=2,k<r.cases 1116
+vsf.cases 85110
+=== smallest examples of failures / unresolved
