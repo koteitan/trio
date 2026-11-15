@@ -2,8 +2,8 @@
 A in class bump, sub-class C1 (q != r, q not the last counted child of r, upg(x-1) = none).
 rho = valuation of A, tau = valuation of T = A.take x, V = v(r), s' = V + w^(1 + bump terms of q before x) (qnS),
 sh = sh_{V,s'}, shf(t) = s' + sh(t - V).
-  SVk d : fsD(v_A(d), k) <= shf^k(v_T(d))
-  SAk d : d = r: fsD(arg o_A(r), k) <= sh^k(arg o_T(r));  d != r: fsD(o_A(d), k) <= sh^k(o_T(d))
+  SVk d : fsD(v_A(d), k) < shf^k(v_T(d))
+  SAk d : d = r: fsD(arg o_A(r), k) < sh^k(arg o_T(r));  d != r: fsD(o_A(d), k) < sh^k(o_T(d))
 ChgX: the closure of the Lean definition (V3Chg.lean): leaf, supg, scnt, snb, ochild, ov, vpar, vupg, vbump.
 HighD r d: r is a strict row-0 ancestor of d and every column on the path below r has row 1 above that of r.
 FPV d : ChgX(v,d) and SVk d and CL_T(d) = [];   FPA d : ChgX(o,d) and SAk d.
@@ -99,10 +99,10 @@ def measure(m):
     fo = lambda t: sh(V, s1, t); fv = lambda t: shf(V, s1, t)
     for k in range(KMAX + 1):
         eta = natT(k)
-        def SV(d): return le(PL.fsD(CA.v(d), eta), it(fv, T1.v(d), k))
+        def SV(d): return lt(PL.fsD(CA.v(d), eta), it(fv, T1.v(d), k))
         def SA(d):
-            if d == r: return le(PL.fsD(XM, eta), it(fo, T1.o(r)[1], k))
-            return le(PL.fsD(CA.o(d), eta), it(fo, T1.o(d), k))
+            if d == r: return lt(PL.fsD(XM, eta), it(fo, T1.o(r)[1], k))
+            return lt(PL.fsD(CA.o(d), eta), it(fo, T1.o(d), k))
         def FPV(d): return ('v', d) in chg and SV(d) and T1.CL(d) == []
         def FPA(d): return ('o', d) in chg and SA(d)
         note('source SVk q', SV(q), (k,))

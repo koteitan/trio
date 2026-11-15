@@ -1,0 +1,15 @@
+31 TB=False
+52021 TB=True
+34603 TC-arg with pre fixed by sh=True
+20057 TC-arg, sh moves pre=True
+54660 TC-arg=True
+19829 TC-o (shf^k v = v)=True
+31912 TC-o (shf^k v > v)=True
+51741 TC-o=True
+54976 premise
+310680 strict TB=True
+54372 strict TC-arg=True
+51469 strict TC-o=True
+54687 strict premise
+310680 strict-premise TB (<=)=True
+EX TB ['0', 'p_{p_{p(1)}(0)+1}(0)', 'p_{p_{p_{1}(0)}(0)+1}(0)', 'p_{1}(1)', '1+1+1', 'p_{1}(p_{1}(0))', 'p_{1}(0)', '0']

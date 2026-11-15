@@ -12,13 +12,13 @@ Class bump, sub-class C (`SubC A`): `x` is the bump child of `q = P_0(x)`, `r = 
 
 The chain above the base `(o, r)` is proved, so the statement follows from the relation at the base (`BumpBase SubC`: `fsD(o_A(r), k) < o_N(r)`, and `o_A(r) = ψ_{v(r)}(X)` with `X ≠ 0` not a successor). The base is split by `upg(x − 1)`: C1 (`none`) and C2 (`some k`).
 
-`hCntRoot2BumpC_of_star` proves the statement from `BumpC1Star` (case C1) and `BumpBase SubC2` (case C2); `bumpC1Star_of_rules` proves `BumpC1Star` from the three statements of `c1-rules`.
+`hCntRoot2BumpC_of_star` proves the statement from `BumpC1Star` (case C1) and `BumpBase SubC2` (case C2); `bumpC1Star_of_rules` proves `BumpC1Star` from the two rules of `c1-rules` and `C1Form`, which is proved (`c1Form_holds`).
 
-Lean: `ALbB.SubC`, `ALbB.HCntRoot2BumpC` (`V3ALbBMain.lean`); `ALbB.BumpBase`, `ALbB.hCntRoot2Bump_of_base`, `ALbB.hCntRoot2BumpC_of` (`V3ALbBC.lean`); `ALbB.SubC1`, `ALbB.SubC2`, `ALbB.BumpC1Star`, `ALbB.base_c1`, `ALbB.hCntRoot2BumpC_of_star` (`V3ALbBC1.lean`); `ALbB.bumpC1Star_of_rules` (`V3ALbBFlow.lean`)
+Lean: `ALbB.SubC`, `ALbB.HCntRoot2BumpC` (`V3ALbBMain.lean`); `ALbB.BumpBase`, `ALbB.hCntRoot2Bump_of_base`, `ALbB.hCntRoot2BumpC_of` (`V3ALbBC.lean`); `ALbB.SubC1`, `ALbB.SubC2`, `ALbB.BumpC1Star`, `ALbB.base_c1`, `ALbB.hCntRoot2BumpC_of_star` (`V3ALbBC1.lean`); `ALbB.bumpC1Star_of_rules` (`V3ALbBFlow.lean`); `ALbB.c1Form_holds` (`V3ALbBForm.lean`)
 
 ## Tree
 
-- 🚨 [c1-rules](c1-rules/README.md) — case C1: the argument of `o_A(r)` is not a successor, and the two frame rules of the flow (`C1Form`, `C1RuleC`, `C1RuleB`)
+- 🚨 [c1-rules](c1-rules/README.md) — case C1: the two frame rules of the flow (`C1RuleC`, `C1RuleB`)
 - 🚨 [c2-base](c2-base/README.md) — case C2: the relation at the base `(o, r)` (`BumpBase SubC2`)
 
 Depends on (not a child): [std-has-inv](../../../../../std-has-inv/README.md)
