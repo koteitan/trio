@@ -18,12 +18,12 @@
 `hDropInputsV3_of_parts` は `HDropInputsV3` を 4 つの残りから証明する。残りは `hard`・`ws`・`ab`・`ua` に 1 つずつある（未証明の子）。4 つの残りは `HDropInputsV3` から出る（`parts_of_hDropInputsV3`）。どれも、置き換えた入力より強くない。証明済みのこと:
 
 - `vst` は証明済み（残りなし）。
-- `hard` は、ある区間の成分のうち 4 つの項の補題で済まないものについての主張に帰着した。標本では、どの事例にもそのような成分がない（`hard-gap`）。
+- `hard` は、ある区間の成分のうち 4 つの項の補題で済まないものについての主張に帰着した。標本では、どの事例にもそのような成分がない（`hard-gap`）。この残りの 2 つ目の形は、成分についての前提を持たず、新しい状態の 2 つの場所での上界である（`HHardTail`、`hDropInputsV3_of_tail`）。
 - `ws`: 後半（`WeakCS2`）は最後の列を除く補題の結論から出て、2 種類の列で、`ε_0` 以上でだけ要る。前半は弱い源 `k = x − 1` について証明済み（`bump-weak-src`）。
 - `ua`: 標準の最後の項だけが要る。bump の項または `v(P_1(x − 1))` が `ε_0` 未満の場合と、`v(P_1(x − 1))` が `v(P_0(x − 1))` の接頭辞の場合は証明済み（`upg-abs`）。
 - `ab` は、`x` を bump の子に持ち、それより前の bump の項が変わらない列と、bump の項が `ε_0` 未満の場合で証明済み（`bump-abs`）。
 
-Lean: `HDropInputsV3`, `DropInputsV3`, `dropV3_of_inputs`, `hDropV3_of_inputs` (`V3DropV3.lean`), `hDropInputsV3_of_parts`, `parts_of_hDropInputsV3`, `hDropInputsV3_of_I`, `HDropInputsI`, `drop_all_hardWIB` (`V3ADrDrop.lean`), `HardArg` (`V3DropStrong.lean`), `VSmallNew` (`V3DropMain.lean`), `BumpWeakSrcB2` (`WfSdP2.lean`), `BumpAbsCB2` (`WfSdH4.lean`)
+Lean: `HDropInputsV3`, `DropInputsV3`, `dropV3_of_inputs`, `hDropV3_of_inputs` (`V3DropV3.lean`), `hDropInputsV3_of_parts`, `parts_of_hDropInputsV3`, `hDropInputsV3_of_I`, `HDropInputsI`, `drop_all_hardWIB` (`V3ADrDrop.lean`), `hDropInputsV3_of_tail` (`V3ADrTail.lean`), `HardArg` (`V3DropStrong.lean`), `VSmallNew` (`V3DropMain.lean`), `BumpWeakSrcB2` (`WfSdP2.lean`), `BumpAbsCB2` (`WfSdH4.lean`)
 
 ## ツリー
 
