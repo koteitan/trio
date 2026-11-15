@@ -1,0 +1,168 @@
+# done std_a.pkl 3000
+76 bump (o,Rt) relation=True
+138 bump chain frame ochild
+2 bump chain frame osub
+2 bump chain frame vbump
+72 bump hLeaf (some alternative)=True
+72 bump hLeaf alternatives ub=True notrig=False zero=False
+216 bump hSo=True
+2 bump hSv=True
+76 bump instances (A, n)
+38 bump n=4 (o,Rt) relation=True
+36 bump n=4 below rb fails: ['LB'] at (o, q)
+69 bump n=4 chain frame ochild
+1 bump n=4 chain frame osub
+1 bump n=4 chain frame vbump
+36 bump n=4 every call below rb fails=True
+1 bump n=4 frame above the o base rb: vbump
+22 bump n=4 hLeaf (some alternative)=True
+22 bump n=4 hLeaf alternatives ub=True notrig=True zero=True
+72 bump n=4 hSo=True
+1 bump n=4 hSv=True
+38 bump n=4 instances (A, n)
+38 bump n=4 rb = (o, P0^1 q)
+15 bump n=4 rb = (o, Rt)
+2 bump n=4 rb is 0 calls above sb
+36 bump n=4 rb is 1 calls above sb
+2 bump n=4 sb = (o, P0^1 q) eq=False shape=True
+36 bump n=4 sb = (o, q) eq=False shape=True
+38 bump n=5 (o,Rt) relation=True
+36 bump n=5 below rb fails: ['LB'] at (o, q)
+69 bump n=5 chain frame ochild
+1 bump n=5 chain frame osub
+1 bump n=5 chain frame vbump
+36 bump n=5 every call below rb fails=True
+1 bump n=5 frame above the o base rb: vbump
+22 bump n=5 hLeaf (some alternative)=True
+22 bump n=5 hLeaf alternatives ub=True notrig=True zero=True
+72 bump n=5 hSo=True
+1 bump n=5 hSv=True
+38 bump n=5 instances (A, n)
+38 bump n=5 rb = (o, P0^1 q)
+15 bump n=5 rb = (o, Rt)
+2 bump n=5 rb is 0 calls above sb
+36 bump n=5 rb is 1 calls above sb
+2 bump n=5 sb = (o, P0^1 q) eq=False shape=True
+36 bump n=5 sb = (o, q) eq=False shape=True
+4 bump rb = (o, P0^1 q)
+4 bump rb = (o, Rt)
+72 bump rb = (o, q)
+76 bump rb is 0 calls above sb
+4 bump sb = (o, P0^1 q) eq=False shape=True
+72 bump sb = (o, q) eq=False shape=True
+774 cnt (o,Rt) relation=True
+736 cnt chain frame ochild
+14 cnt chain frame osub
+14 cnt chain frame vbump
+6 cnt chain frame vupg
+6 cnt frame above the o base rb: vbump
+384 cnt hLeaf (some alternative)=True
+38 cnt hLeaf alternatives ub=True notrig=False zero=True
+346 cnt hLeaf alternatives ub=True notrig=True zero=True
+1524 cnt hSo=True
+20 cnt hSv=True
+774 cnt instances (A, n)
+387 cnt n=4 (o,Rt) relation=True
+368 cnt n=4 chain frame ochild
+7 cnt n=4 chain frame osub
+7 cnt n=4 chain frame vbump
+3 cnt n=4 chain frame vupg
+3 cnt n=4 frame above the o base rb: vbump
+192 cnt n=4 hLeaf (some alternative)=True
+19 cnt n=4 hLeaf alternatives ub=True notrig=False zero=True
+173 cnt n=4 hLeaf alternatives ub=True notrig=True zero=True
+762 cnt n=4 hSo=True
+10 cnt n=4 hSv=True
+387 cnt n=4 instances (A, n)
+192 cnt n=4 rb = (o, Rt)
+387 cnt n=4 rb = (o, q)
+387 cnt n=4 rb is 0 calls above sb
+387 cnt n=4 sb = (o, q) eq=True shape=False
+387 cnt n=5 (o,Rt) relation=True
+368 cnt n=5 chain frame ochild
+7 cnt n=5 chain frame osub
+7 cnt n=5 chain frame vbump
+3 cnt n=5 chain frame vupg
+3 cnt n=5 frame above the o base rb: vbump
+192 cnt n=5 hLeaf (some alternative)=True
+19 cnt n=5 hLeaf alternatives ub=True notrig=False zero=True
+173 cnt n=5 hLeaf alternatives ub=True notrig=True zero=True
+762 cnt n=5 hSo=True
+10 cnt n=5 hSv=True
+387 cnt n=5 instances (A, n)
+192 cnt n=5 rb = (o, Rt)
+387 cnt n=5 rb = (o, q)
+387 cnt n=5 rb is 0 calls above sb
+387 cnt n=5 sb = (o, q) eq=True shape=False
+384 cnt rb = (o, Rt)
+774 cnt rb = (o, q)
+774 cnt rb is 0 calls above sb
+774 cnt sb = (o, q) eq=True shape=False
+78 upg (o,Rt) relation=True
+50 upg chain frame ochild
+24 upg hLeaf (some alternative)=True
+4 upg hLeaf alternatives ub=True notrig=False zero=True
+20 upg hLeaf alternatives ub=True notrig=True zero=True
+128 upg hSo=True
+78 upg instances (A, n)
+39 upg n=4 (o,Rt) relation=True
+25 upg n=4 chain frame ochild
+12 upg n=4 hLeaf (some alternative)=True
+2 upg n=4 hLeaf alternatives ub=True notrig=False zero=True
+10 upg n=4 hLeaf alternatives ub=True notrig=True zero=True
+64 upg n=4 hSo=True
+39 upg n=4 instances (A, n)
+27 upg n=4 rb = (o, Rt)
+39 upg n=4 rb = (o, q)
+39 upg n=4 rb is 0 calls above sb
+39 upg n=4 sb = (o, q) eq=False shape=True
+39 upg n=5 (o,Rt) relation=True
+25 upg n=5 chain frame ochild
+12 upg n=5 hLeaf (some alternative)=True
+2 upg n=5 hLeaf alternatives ub=True notrig=False zero=True
+10 upg n=5 hLeaf alternatives ub=True notrig=True zero=True
+64 upg n=5 hSo=True
+39 upg n=5 instances (A, n)
+27 upg n=5 rb = (o, Rt)
+39 upg n=5 rb = (o, q)
+39 upg n=5 rb is 0 calls above sb
+39 upg n=5 sb = (o, q) eq=False shape=True
+54 upg rb = (o, Rt)
+78 upg rb = (o, q)
+78 upg rb is 0 calls above sb
+78 upg sb = (o, q) eq=False shape=True
+EX bump n=4 below rb fails: ['LB'] at (o, q) (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(4,1,1)(4,1,1)', (4, ('o', 6)))
+EX bump n=4 rb = (o, P0^1 q) (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(4,1,1)(4,1,1)', (4, ('o', 5)))
+EX bump n=4 rb is 0 calls above sb (11, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(4,1,0)(5,2,1)(2,1,1)', (4, ('o', 0), ('o', 0)))
+EX bump n=4 rb is 1 calls above sb (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(4,1,1)(4,1,1)', (4, ('o', 5), ('o', 6)))
+EX bump n=4 sb = (o, P0^1 q) eq=False shape=True (11, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(4,1,0)(5,2,1)(2,1,1)', (4, ('o', 0)))
+EX bump n=4 sb = (o, q) eq=False shape=True (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(4,1,1)(4,1,1)', (4, ('o', 6)))
+EX bump n=5 below rb fails: ['LB'] at (o, q) (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(4,1,1)(4,1,1)', (5, ('o', 6)))
+EX bump n=5 rb = (o, P0^1 q) (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(4,1,1)(4,1,1)', (5, ('o', 5)))
+EX bump n=5 rb is 0 calls above sb (11, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(4,1,0)(5,2,1)(2,1,1)', (5, ('o', 0), ('o', 0)))
+EX bump n=5 rb is 1 calls above sb (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(4,1,1)(4,1,1)', (5, ('o', 5), ('o', 6)))
+EX bump n=5 sb = (o, P0^1 q) eq=False shape=True (11, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(4,1,0)(5,2,1)(2,1,1)', (5, ('o', 0)))
+EX bump n=5 sb = (o, q) eq=False shape=True (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(4,1,1)(4,1,1)', (5, ('o', 6)))
+EX bump rb = (o, P0^1 q) (11, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(4,1,0)(5,2,1)(2,1,1)', (2, ('o', 0)))
+EX bump rb = (o, q) (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(4,1,1)(4,1,1)', (2, ('o', 6)))
+EX bump rb is 0 calls above sb (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(4,1,1)(4,1,1)', (2, ('o', 6), ('o', 6)))
+EX bump sb = (o, P0^1 q) eq=False shape=True (11, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(4,1,0)(5,2,1)(2,1,1)', (2, ('o', 0)))
+EX bump sb = (o, q) eq=False shape=True (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(4,1,1)(4,1,1)', (2, ('o', 6)))
+EX cnt n=4 rb = (o, q) (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(3,1,1)(1,1,1)', (4, ('o', 0)))
+EX cnt n=4 rb is 0 calls above sb (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(3,1,1)(1,1,1)', (4, ('o', 0), ('o', 0)))
+EX cnt n=4 sb = (o, q) eq=True shape=False (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(3,1,1)(1,1,1)', (4, ('o', 0)))
+EX cnt n=5 rb = (o, q) (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(3,1,1)(1,1,1)', (5, ('o', 0)))
+EX cnt n=5 rb is 0 calls above sb (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(3,1,1)(1,1,1)', (5, ('o', 0), ('o', 0)))
+EX cnt n=5 sb = (o, q) eq=True shape=False (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(3,1,1)(1,1,1)', (5, ('o', 0)))
+EX cnt rb = (o, q) (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(3,1,1)(1,1,1)', (2, ('o', 0)))
+EX cnt rb is 0 calls above sb (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(3,1,1)(1,1,1)', (2, ('o', 0), ('o', 0)))
+EX cnt sb = (o, q) eq=True shape=False (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(3,1,1)(3,1,1)(1,1,1)', (2, ('o', 0)))
+EX upg n=4 rb = (o, q) (8, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)', (4, ('o', 0)))
+EX upg n=4 rb is 0 calls above sb (8, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)', (4, ('o', 0), ('o', 0)))
+EX upg n=4 sb = (o, q) eq=False shape=True (8, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)', (4, ('o', 0)))
+EX upg n=5 rb = (o, q) (8, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)', (5, ('o', 0)))
+EX upg n=5 rb is 0 calls above sb (8, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)', (5, ('o', 0), ('o', 0)))
+EX upg n=5 sb = (o, q) eq=False shape=True (8, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)', (5, ('o', 0)))
+EX upg rb = (o, q) (8, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)', (2, ('o', 0)))
+EX upg rb is 0 calls above sb (8, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)', (2, ('o', 0), ('o', 0)))
+EX upg sb = (o, q) eq=False shape=True (8, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)', (2, ('o', 0)))
