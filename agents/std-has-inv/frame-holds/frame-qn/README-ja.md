@@ -95,6 +95,11 @@ Lean: `HFrameQN` (`V3AFrSplit.lean`), `AbsDSX`, `TPLoSX`, `BadShape1` (`WfQnE2.l
   `σ` より小さい。`r` の、道の上の子 `c_1` について、`o_{M.take x}(c_1)` の引数の中に `Ω_{v(m)}` が現れるなら、その引数は
   そのような成分であり、`c ≤ Ω_{v(m)} < σ` から `t < seed` が出る。仕事は `r` から `m` までの枠の鎖である。これは `M` と
   `M.take x` の `Inv3V3` を使う。歩はそれを持っている（`StepCtx3`）。
+- その考えの最後の一歩は証明済みで、前提は測ってある。`lt_seed_of_dom`・`lt_fsD_hole_of_dom`（`V3AFrTerm.lean`）:
+  `Ω_{μ+1}` より小さい単項 `ψ_a(c)` は、`a < μ` であるか、`a = μ` で `c` が `σ` の段 `μ` のある成分以下ならば、（標準形の）
+  始点 `ψ_μ(σ)` より小さい。`W = Ω_{μ+1}` である `adsx`・`aus` の実例の上で（`../cap3000_dom.json`、79 集合のそれぞれから
+  3,000 個）: `adsx` は実例 9,868 で、`a < μ` が 7,887、`a = μ` でそのような成分があるものが 1,981。`aus` は 1,033 で、
+  731 と 302。成分のない実例はない。
 - `seedGeE_of_ctx`・`qn_carrierV3_of_inputs`（`V3AFrStep.lean`）、`qn_carrierV3_of_inputsL`（`V3AFrTP1L.lean`）:
   始点の下界と、3 欄を（`TP1LeafS` とともに。`frame-leaf` を見よ）歩の入力として取る形の使用側。
 - **項だけの事実である部分は証明済み**（`lt_fsD_of_lt_om`・`absUS_of_H`・`absDSX_of_H`）: `W = ψ_a(b)`、`b ≠ 0` で、項が

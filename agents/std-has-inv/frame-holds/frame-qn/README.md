@@ -102,6 +102,11 @@ No children. This lemma is a leaf.
   `Ω_{v(m)}` occurs in the argument of `o_{M.take x}(c_1)` for the child `c_1` of `r` on the path, that argument
   is such a component, and `c ≤ Ω_{v(m)} < σ` gives `t < seed`. The work is the chain of frames from `r` down to
   `m`. This uses `Inv3V3` of `M` and of `M.take x`, which a step has (`StepCtx3`).
+- The last step of that idea is proved and its premise is measured. `lt_seed_of_dom`, `lt_fsD_hole_of_dom`
+  (`V3AFrTerm.lean`): a single term `ψ_a(c)` below `Ω_{μ+1}` is below the seed `ψ_μ(σ)` (in standard form) if
+  `a < μ`, or `a = μ` and `c` is at most a component of `σ` at the level `μ`. On the instances of `adsx` and `aus`
+  with `W = Ω_{μ+1}` (`../cap3000_dom.json`, 3,000 matrices from each of the 79 sets): `adsx` 9,868 instances, 7,887
+  with `a < μ` and 1,981 with `a = μ` and such a component; `aus` 1,033, 731 and 302. No instance without one.
 - `seedGeE_of_ctx`, `qn_carrierV3_of_inputs` (`V3AFrStep.lean`), `qn_carrierV3_of_inputsL` (`V3AFrTP1L.lean`): the
   seed bound, and the consumer in the form that takes the three fields as inputs of the step (together with
   `TP1LeafS`, see `frame-leaf`).
