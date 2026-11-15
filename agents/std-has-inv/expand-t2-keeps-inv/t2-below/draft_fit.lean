@@ -1,12 +1,12 @@
-/- Check (not part of the build): `t2Below_of_seedE_absW` fits the hypothesis `hBXU2` of `translation_order_res30`. -/
-import Ytosk.V3ABlwAbs
+/- Check (not part of the build): `t2Below_of_seedF_absW` fits the hypothesis `hBXU2` of `translation_order_res30`. -/
+import Ytosk.V3ABlwSV
 
 namespace Ytosk.ABlw
 open T Classical WfExQ1 WfExQ2 WfAbsW WfT2X G
 open Ytosk.V3Main Ytosk.V3Main.SeedPF
 
-example (hS : T2AtV3 (fun M ρ => T2BelowSeedAtE M ρ)) (hA : T2AtV3 (fun M ρ => T2BelowAbsAtW M ρ)) :=
+example (hS : T2AtV3 (fun M ρ => T2BelowSeedAtF M ρ)) (hA : T2AtV3 (fun M ρ => T2BelowAbsAtW M ρ)) :=
   fun hDI hF hAbsU hSeeds hQR hQN =>
-    @translation_order_res30 hDI hF hAbsU hSeeds hQR hQN (t2Below_of_seedE_absW hS hA)
+    @translation_order_res30 hDI hF hAbsU hSeeds hQR hQN (t2Below_of_seedF_absW hS hA)
 
 end Ytosk.ABlw
