@@ -8,6 +8,7 @@ The statements of `V3AT1QnInn`–`V3AT1QnKids` for a single step context:
   `HFrameV3` alone.  (A bad call is such a call, so there is no bad call either.)
 - `qnInputs_of_clean`: if there is no bad call at the seed, `QnInputsV3` holds at the source from `HFrameV3` and
   `QnUpgR`.
+- `expOut1_of_res6`: the `t = 1` step `ExpOutV3 1` from `HFrameV3`, `HQRInputsStepV3` and `HQNRes6V3`.
 -/
 import Ytosk.V3AT1QnKids
 
@@ -85,8 +86,14 @@ theorem qnInputs_of_noCand (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → 
     ⟨fun ⟨i, hi, hdi, hW⟩ => absurd hW (hno i hi hdi),
       fun ⟨i, hB⟩ => absurd hB.2.2.2.2.2.1 (hno i hB.1 hB.2.1)⟩
 
+/-- **The `t = 1` step** (`ExpOutV3 1`) from the frame lemma, the `q = r` inputs and the narrowed `q ≠ r`
+residual `HQNRes6V3`. -/
+theorem expOut1_of_res6 (hF : HFrameV3) (hQR : HQRInputsStepV3) (hQN : HQNRes6V3) : ExpOutV3 1 :=
+  expOut1_of_step_inputs hF hQR (hQN_of_res6 hF hQN)
+
 #print axioms qnInputs_of_res6
 #print axioms qnInputs_of_clean
 #print axioms qnInputs_of_noCand
+#print axioms expOut1_of_res6
 
 end Ytosk.AT1
