@@ -10,7 +10,7 @@ at three places only, at the step matrix `M` and at `M.take x`:
 
 Here the three lemmas are restated with these local facts (`…_ofL`), and the conversions of the other residuals
 are repeated at one step (`expOutV3S_2`).  With the joint induction of `V3ASibCarry` this gives `HSibColV3` from
-the other order residuals, `StepMonoV3` and `SibCopyU4` (`hSibColV3_of_route`).
+the other order residuals, `StepMonoSibV3` and `SibCopyU4` (`hSibColV3_of_route`).
 -/
 import Ytosk.V3InvRes
 import Ytosk.V3ASibBase
@@ -184,8 +184,8 @@ theorem expOutV3S_2 : ExpOutV3S 2 := by
   exact ⟨σ, rkN, IN, hlt⟩
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hVF21 hK6 hC2R4 hFD hQNd hSC hCopy hVD hAGP in
-/-- **`HSibColV3` from the other order residuals, step monotonicity and the copy pairs.** -/
-theorem hSibColV3_of_route (hMono : StepMonoV3) (hCopyU : SibCopyU4) : HSibColV3 :=
+/-- **`HSibColV3` from the other order residuals, step monotonicity at the pairs and the copy pairs.** -/
+theorem hSibColV3_of_route (hMono : StepMonoSibV3) (hCopyU : SibCopyU4) : HSibColV3 :=
   hSibColV3_of_mono_copyU4' (hDropV3_of_inputs hDI) hF
     (expOutV3S_of 0 (expOutV3_of_core hF (expCore0_of_seedsU hAbsU hSeeds)))
     (expOutV3S_of 1 (expOut1_of_step_inputs hF hQR hQN))

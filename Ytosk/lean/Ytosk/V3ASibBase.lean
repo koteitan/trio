@@ -55,7 +55,7 @@ theorem sibBase_holds : SibBase := by
 (no base hypothesis). -/
 theorem hSibColV3_of_mono_copyU4' (hD : HDropV3) (hF : HFrameV3)
     (h0 : ExpOutV3S 0) (h1 : ExpOutV3S 1) (h2 : ExpOutV3S 2)
-    (hMono : StepMonoV3) (hCopy : SibCopyU4) : HSibColV3 :=
+    (hMono : StepMonoSibV3) (hCopy : SibCopyU4) : HSibColV3 :=
   hSibColV3_of_mono_copyU4 hD hF h0 h1 h2 sibBase_holds hMono hCopy
 
 #print axioms sibBase_holds
