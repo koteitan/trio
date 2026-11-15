@@ -1,0 +1,86 @@
+graftM36.pkl 2000
+graftM36x.pkl 2000
+lift1.pkl 2000
+lift2.pkl 2000
+g36_1.pkl 1102
+g36_2.pkl 2000
+hunt_found.pkl 10
+graft36.pkl 100
+graft36b.pkl 2000
+graft36c.pkl 2000
+cex36.pkl 1
+graft4.pkl 2000
+graft5.pkl 2000
+graft2.pkl 2000
+graft3.pkl 2000
+graftQ1.pkl 2000
+graftH.pkl 2000
+graftD.pkl 2000
+graftF.pkl 2000
+graftG.pkl 2000
+graftE.pkl 2000
+graftw1.pkl 2000
+graftw2.pkl 2000
+graftQ2.pkl 2000
+graftA1.pkl 2000
+graftA2.pkl 2000
+graftU.pkl 2000
+graftF_a.pkl 2000
+graftF_b.pkl 2000
+graftC.pkl 2000
+graft_b2.pkl 2000
+graft_sib.pkl 2000
+graftR.pkl 2000
+grafts_ab.pkl 0
+Cprime.pkl 2000
+b2grow1.pkl 2000
+b2grow2.pkl 2000
+b2t0test.pkl 135
+cbadext.pkl 2000
+d3s.pkl 2000
+deep2.pkl 2000
+deep3.pkl 2000
+e3exp.pkl 2000
+expP.pkl 2000
+ext1.pkl 2000
+ext1x.pkl 2000
+ext2b2.pkl 2000
+ext2b2G.pkl 1940
+ext2b2S.pkl 2000
+ext2b2Sf.pkl 0
+ext2b2St.pkl 2000
+ext3s.pkl 2000
+graftA.pkl 2000
+graftAb.pkl 0
+graftAn.pkl 2000
+graftB.pkl 2000
+graftBb.pkl 756
+graftBb2.pkl 2000
+graftBb2G.pkl 2000
+graftBb2S.pkl 2000
+graftBb2Sf.pkl 468
+graftBb2St.pkl 2000
+graftBb2St_g0.pkl 2000
+graftBb2St_g1.pkl 2000
+graftBb2St_g2.pkl 2000
+graftBb2St_p0.pkl 2000
+graftBb2St_p1.pkl 2000
+graftBb2St_x0.pkl 2000
+graftBb2St_x1.pkl 2000
+graftBb2St_x2.pkl 2000
+graftBn.pkl 2000
+graftBn2.pkl 2000
+shapegrow.pkl 2000
+std_a.pkl 2000
+std_ab2.pkl 67
+std_ab2G.pkl 41
+std_ab2S.pkl 26
+std_an2.pkl 2000
+t0ext.pkl 2000
+TOTAL matrices 134646
+  counted in T 20062
+  counted in T : o_T(g) <= o_N(g) 40124
+  first 1
+  not counted in T 563
+  not counted in T : o_T(g) <= o_N(g) 1126
+example (not counted in T): (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,2,0)(12,0,0)(13,1,1)(14,1,1)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,2,1)(7,0,0)
