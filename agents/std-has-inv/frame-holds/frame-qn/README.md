@@ -78,9 +78,10 @@ No children. This lemma is a leaf.
   and the seed is above `t` because `o_{N.take x}(4) = ψ_t(…)` is a summand of its argument.
 - **Not a matter of history, as far as tested**: 0 failures of the three fields on non-standard structurally
   valid matrices, with or without `Good3` and the carried fields of `Inv3V3` (numbers in the parent). The bad-shape
-  disjunct is used there too (`../nonstd_bad.json`: mutations of 60 standard bad-shape matrices of `graftQ1`, 2,302
-  non-standard matrices, `adsx` 4,732 instances of which 2,125 by the disjunct, `tplosx` 7,146 of which 4,250).
-  `aus` has few non-standard instances (197 in all). A proof by the structure of the matrix alone (`SInv`, `Cons`)
+  disjunct is used there too (`../nonstd_bad2.json`: mutations of 60 standard bad-shape matrices of `graftQ1`,
+  2,302 non-standard matrices, `adsx` 4,732 instances of which 2,125 by the disjunct, `tplosx` 7,146 of which
+  4,250). For `aus`: `../nonstd_aus.json`, mutations of 60 matrices of `graftU` whose `aus` instances need the value
+  of the seed; 10,503 non-standard instances, 3,349 of them need the value of the seed, 0 failures. A proof by the structure of the matrix alone (`SInv`, `Cons`)
   is therefore a candidate route; it was not attempted.
 - `seedGeE_of_ctx`, `qn_carrierV3_of_inputs` (`V3AFrStep.lean`), `qn_carrierV3_of_inputsL` (`V3AFrTP1L.lean`): the
   seed bound, and the consumer in the form that takes the three fields as inputs of the step (together with

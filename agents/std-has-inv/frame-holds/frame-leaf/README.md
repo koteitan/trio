@@ -74,8 +74,8 @@ No children. This lemma is a leaf.
   - `tp1LeafS_of_pfx`, `tp1LeafS_of_pfx_ctx`: the shape form gives `TP1LeafS` (the seed is not `0`).
   - Measured (`../cap6000_seed.json`, 352,923 matrices): `TP1S` 735,222 instances, `TP1LeafS` 124 instances, 0
     failures. On non-standard structurally valid matrices with `Good3` (`../nonstd_leaf2.json`,
-    `../nonstd_bad2.json`; 2,374 matrices): `TP1S` 4,610 instances, `TP1LeafS` 502, 0 failures, while `TP1LeafG`
-    fails there 11 times. Without `Good3` both fail (180 instances each). On `N₁` both hold (3 instances and 1 instance) although `TP1LeafG` and `TP1C` fail: with the seed
+    `../nonstd_bad2.json`, `../nonstd_aus.json`; 3,865 matrices): `TP1S` 10,700 instances, `TP1LeafS` 565, 0
+    failures, while `TP1LeafG` fails there 14 times. Without `Good3` both fail (180 instances each). On `N₁` both hold (3 instances and 1 instance) although `TP1LeafG` and `TP1C` fail: with the seed
     as index the leaf condition is `ω^2 < fsD(Ω_1, seed) = seed`, which is the instance `i = 18` of `AbsDSX`.
 - A proof in the present form may use only `Std N`, `Cons`, `Rk`, `Good3` (see the parent). Route: do not prove
   this lemma; remove `tp1` from `Inv3V3` and give the step `t = 1`, `q ≠ r` the input `TP1LeafS` (parent, "Route").

@@ -67,20 +67,22 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
   `tmp/wf/WfInvX/audit.py`):
   - `adsx`, `aus`, `tplosx`: 0 failures on every non-standard matrix tested, also where carried fields or `Good3`
     fail. All 795,960 non-standard structurally valid matrices up to 8 columns (`struct8.json`; instances 2,841,
-    34, 8,262) and the mutations of standard matrices up to 40 columns (`nonstd_t1.json`, `nonstd_bad.json`,
-    `nonstd_leaf.json`; 27,835 non-standard matrices; instances 8,156, 163, 26,944). So these three fields are not
-    known to need the history of `N`.
+    34, 8,262) and the mutations of standard matrices up to 45 columns (`nonstd_t1.json`, `nonstd_bad2.json`,
+    `nonstd_leaf2.json`, `nonstd_aus.json`; 31,632 non-standard matrices; instances 25,701, 10,666, 48,965). So
+    these three fields are not known to need the history of `N`.
   - `TP1LeafG` (and `TP1C`) needs that `N` itself is standard. It is false on the 21-column matrix
     `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)`,
     which is not standard, has every structural field and every carried field, and whose proper prefixes are all
     standard (`i = 8`, `c = 12`, `s = ω^2`, `k = Ω_1`, `fsD(k, η) = ω`). On this matrix `TP1S` and `TP1LeafS` hold.
     See `frame-leaf`.
   - `TP1S`, `TP1LeafS` (the forms at the seed that the consumer needs): 0 failures on the non-standard matrices
-    that have `Good3` (`nonstd_leaf2.json`, `nonstd_bad2.json`: 2,374 such matrices; instances 4,610 and 502).
-    They fail where `Good3` fails (180 instances each, among the mutations of the bad-shape matrices).
+    that have `Good3` (`nonstd_leaf2.json`, `nonstd_bad2.json`, `nonstd_aus.json`: 3,865 such matrices; instances
+    10,700 and 565), where `TP1LeafG` fails 14 times. They fail where `Good3` fails (180 instances each, among the
+    mutations of the bad-shape matrices).
   - Of the unread fields, `tploq`, `tplon`, `adn0` had 0 failures on the non-standard matrices; `trigs` and both
     parts of `TP1WLeafG` fail on non-standard matrices (`trigs`, in `struct8.json`, only where `Good3` fails).
-- **Route that follows from this** (not carried out: it needs edits of existing files).
+- **Route that follows from this** (not carried out: it needs edits of existing files; the edits are listed
+  declaration by declaration in [refactor.md](refactor.md)).
   1. Remove from `Inv3V3` the ten fields `adsx`, `aus`, `tp1`, `tplosx`, `tp1w`, `tploq`, `auw0`, `trigs`,
      `tplon`, `adn0`. Then `FrameV3`, `FrameAtN`, `HFrameV3` and the two leaf conditions are no longer needed to
      build `Inv3V3` (`inv3V3_of_parts` takes `CarryV3` and the fields proved from structure), and this lemma
@@ -121,4 +123,6 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
   `probe_struct.py` (all structurally valid matrices up to a length), `probe_nonstd.py` (mutations of standard
   matrices), `probe_rand.py` (random structurally valid matrices; few instances, not used for a claim), `dump.py`
   (the values, `D`, the seed and the instances of one matrix), `draft_deps.lean`, `draft_deps2.lean` (the use of
-  the fields), the results `*.json` with their logs, `sets_small.txt` (the 79 sets).
+  the fields on the two top theorems), `draft_deps3.lean` with `deps3.log` (every declaration of the build that
+  mentions them), `refactor.md` (the edits), the results `*.json` with their logs, `sets_small.txt` (the 79 sets),
+  `sets_big.txt`, `run_big.sh` (the seven sets above 100 MB).

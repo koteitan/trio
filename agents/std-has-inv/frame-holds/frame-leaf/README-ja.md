@@ -71,8 +71,8 @@ Lean: `HFrameLeaf`, `TP1LeafPfx`, `HFrameLeafPfx`, `tp1LeafG_of_pfx`, `hFrameLea
     `ψ_μ(1) ≤ seed`（`seed_ge_one`）より小さい。
   - `tp1LeafS_of_pfx`・`tp1LeafS_of_pfx_ctx`: 形の主張から `TP1LeafS` が出る（始点は `0` でない）。
   - 測定（`../cap6000_seed.json`、352,923 個）: `TP1S` は実例 735,222、`TP1LeafS` は実例 124、例外 0。`Good3` を満たす、
-    構造の欄を満たす非標準形（`../nonstd_leaf2.json`・`../nonstd_bad2.json`。2,374 個）の上では、`TP1S` は実例 4,610、
-    `TP1LeafS` は 502 で例外 0。同じ行列の上で `TP1LeafG` は 11 回破れる。`Good3` がなければ両方とも破れる
+    構造の欄を満たす非標準形（`../nonstd_leaf2.json`・`../nonstd_bad2.json`・`../nonstd_aus.json`。3,865 個）の上では、
+    `TP1S` は実例 10,700、`TP1LeafS` は 565 で例外 0。同じ行列の上で `TP1LeafG` は 14 回破れる。`Good3` がなければ両方とも破れる
     （それぞれ実例 180）。`N₁` では
     `TP1LeafG` と `TP1C` は破れるが、どちらも成り立つ（実例 3 と 1）: 添字を始点にすると葉の条件は
     `ω^2 < fsD(Ω_1, seed) = seed` で、これは `AbsDSX` の `i = 18` の実例である。

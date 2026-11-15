@@ -62,19 +62,20 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
   `SInv`・`SInvX` の構造の欄をすべて満たす行列。「運ばれる欄」は `Inv3V3` の値の欄 `cons`・`good`・`rank`・`vs`・`fc`・
   `fo`・`kd`・`td`・`ph`・`fc3`・`vra`・`rootS`・`rootP` で、`tmp/wf/WfInvX/audit.py` で確かめる）:
   - `adsx`・`aus`・`tplosx`: 試した非標準形のすべてで例外 0。運ばれる欄や `Good3` が破れている行列でも成り立つ。
-    8 列までの、構造の欄を満たす非標準形 795,960 個の全部（`struct8.json`。実例は 2,841・34・8,262）と、40 列までの
-    標準形の変異（`nonstd_t1.json`・`nonstd_bad.json`・`nonstd_leaf.json`。非標準形 27,835 個。実例は 8,156・163・
-    26,944）。だからこの 3 欄が `N` の履歴を要するという証拠はない。
+    8 列までの、構造の欄を満たす非標準形 795,960 個の全部（`struct8.json`。実例は 2,841・34・8,262）と、
+    標準形の変異（45 列まで。`nonstd_t1.json`・`nonstd_bad2.json`・`nonstd_leaf2.json`・`nonstd_aus.json`。非標準形
+    31,632 個。実例は 25,701・10,666・48,965）。だからこの 3 欄が `N` の履歴を要するという証拠はない。
   - `TP1LeafG`（と `TP1C`）は `N` 自身が標準形であることを要する。次の 21 列の行列で偽である:
     `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)`。
     これは標準形でなく、構造の欄と運ばれる欄をすべて満たし、真の接頭辞はすべて標準形である（`i = 8`、`c = 12`、
     `s = ω^2`、`k = Ω_1`、`fsD(k, η) = ω`）。この行列で `TP1S` と `TP1LeafS` は成り立つ。`frame-leaf` を見よ。
   - `TP1S`・`TP1LeafS`（使用側が要する、始点での形）: `Good3` を満たす非標準形の上で例外 0（`nonstd_leaf2.json`・
-    `nonstd_bad2.json`: そのような行列 2,374 個。実例は 4,610 と 502）。`Good3` が破れているところでは破れる
-    （それぞれ実例 180。悪い形の行列の変異の中）。
+    `nonstd_bad2.json`・`nonstd_aus.json`: そのような行列 3,865 個。実例は 10,700 と 565）。同じ行列の上で `TP1LeafG` は
+    14 回破れる。`Good3` が破れているところでは破れる（それぞれ実例 180。悪い形の行列の変異の中）。
   - 読まれない欄のうち `tploq`・`tplon`・`adn0` は非標準形で例外 0。`trigs` と `TP1WLeafG` の両方の部分は非標準形で
     破れる（`trigs` は、`struct8.json` では `Good3` が破れているところだけ）。
-- **ここから出る道**（実行していない。既存のファイルの編集が要る）。
+- **ここから出る道**（実行していない。既存のファイルの編集が要る。編集は [refactor-ja.md](refactor-ja.md) に宣言ごとに
+  挙げた）。
   1. `Inv3V3` から 10 欄 `adsx`・`aus`・`tp1`・`tplosx`・`tp1w`・`tploq`・`auw0`・`trigs`・`tplon`・`adn0` を外す。
      すると `Inv3V3` を作るのに `FrameV3`・`FrameAtN`・`HFrameV3` と 2 つの葉の条件が要らなくなり（`inv3V3_of_parts` は
      `CarryV3` と、構造から出る欄だけを取る）、この補題は最上位の定理から消える。編集する場所は `frame-unused` に挙げた。
@@ -110,4 +111,6 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
 - ここにあるファイル: `probe_fields.py`（集合の行列の上の欄。`LIVEONLY=1` で読まれる欄だけ測る）、`probe_struct.py`
   （ある長さまでの、構造の欄を満たす行列の全部）、`probe_nonstd.py`（標準形の変異）、`probe_rand.py`（構造の欄を
   満たす無作為な行列。実例が少なく、主張には使っていない）、`dump.py`（1 つの行列の値・`D`・始点・実例）、
-  `draft_deps.lean`・`draft_deps2.lean`（欄の使われ方）、結果の `*.json` とその記録、`sets_small.txt`（79 集合）。
+  `draft_deps.lean`・`draft_deps2.lean`（最上位の 2 定理での欄の使われ方）、`draft_deps3.lean` と `deps3.log`（ビルド全体で
+  欄に触れる宣言）、`refactor.md`（編集）、結果の `*.json` とその記録、`sets_small.txt`（79 集合）、`sets_big.txt`・
+  `run_big.sh`（100 MB を超える 7 集合）。

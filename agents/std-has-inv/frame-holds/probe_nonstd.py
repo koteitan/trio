@@ -12,6 +12,7 @@ usage: nice -n 15 python3 probe_nonstd.py OUT.json CAP MAXLEN NPROC SETFILE...
   env T1ONLY=1: only seeds whose last column has type t = 1.
   env BADONLY=1: only seeds on which AbsDS (without the bad-shape disjunct) fails.
   env LEAFONLY=1: only seeds with a limit leaf pair of TP1LeafG.
+  env AUSONLY=1: only seeds with an instance of AbsUS that does not hold at the index E (it needs the seed).
 Tags: CARRY_OK (every carried field holds), GOOD3 carry_bad (cons, rank, good hold, another carried field
 fails), good3_bad.
 """
@@ -114,10 +115,13 @@ if __name__ == '__main__':
         if os.environ.get('T1ONLY'): mats = [m for m in mats if m[-1][1] != 0 and m[-1][2] == 0]
         if os.environ.get('LEAFONLY'):  # only seeds with a limit leaf pair of TP1LeafG
             mats = [m for m in mats if F.measure(m)[0].get('leaf.cases', 0)]
+        if os.environ.get('AUSONLY'):   # only seeds with an instance of AbsUS that needs more than E
+            mats = [m for m in mats if F.measure(m)[0].get('aus|E:needs more than E', 0)]
         if os.environ.get('BADONLY'):   # only seeds where the form without the bad-shape disjunct fails
             mats = [m for m in mats if F.measure(m)[0].get('ads.old.fail', 0)]
         random.seed(11)
-        if cap and len(mats) > cap and not os.environ.get('LEAFONLY'): mats = random.sample(mats, cap)
+        if cap and len(mats) > 20 * cap and os.environ.get('AUSONLY'): mats = random.sample(mats, 20 * cap)
+        if cap and len(mats) > cap and not (os.environ.get('LEAFONLY') or os.environ.get('AUSONLY')): mats = random.sample(mats, cap)
         if cap and len(mats) > cap: mats = random.sample(mats, cap)
         cands = set()
         for m in mats: cands |= mutations(m)
