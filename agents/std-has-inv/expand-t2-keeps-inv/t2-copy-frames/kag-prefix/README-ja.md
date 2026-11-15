@@ -13,18 +13,18 @@
 1. 先頭部分の場合（`V`・`V′`・`a`・`u`・`f(a)` が標準形で、`u ≤ V ≤ a`、`V < V′`、`V′ = V + W` の場合）以外で: `a` の段 `u` の成分 `d` はすべて、`d ≤ Ω_{f(a)}`、または `f(a)` の段 `u` の成分 `d′` で `d ≤ d′`
 2. `cv = ψ_s(y)`、`V < s` のとき: `g ∈ compsAN V u n (s − V)` はすべて、`g ≤ Ω_s`、または `g ≤ spArg(a, 0, ΣLv)`、または、ある `d ∈ compsAN V u m (a − V)` で `g ≤ d`
 
-Lean: `KAG2P`, `kag2_first_of_prefix`, `kAG2_of_P` (`V3KAG2Prefix.lean`)。帰着: `t2VRAK_KAG2P_of_WB3`, `RootEdgeWB` (`V3ACpVSmall.lean`)、`t2VRAK_KAG2P_of_W3`, `t2VRAK_KAEdge_of_W`, `RootEdgeW` (`V3ACpVEdgeW.lean`)、`t2VRAK_KAG2P_of_M3`, `t2VRAK_KAEdgeOff`, `vP_eq_ctx` (`V3ACpVEdgeOff.lean`)、`t2VRAK_KAG2P_of_M`, `t2VRAK_KAEdge_of_M`, `vx_shape_ctx`, `RootEdgeM`, `KAEdgeOff` (`V3ACpVEdgeM.lean`)、`t2VRAK_KAG2P_of_edge3`, `kG2_of_kG3`, `KG3` (`V3ACpVKG.lean`)、`t2VRAK_KAG2P_of_edge`, `ka_of_edge`, `ka_aux`, `KAEdge`, `KG2` (`V3ACpVKA.lean`)。名前空間 `Ytosk.ACpV`。
+Lean: `KAG2P`, `kag2_first_of_prefix`, `kAG2_of_P` (`V3KAG2Prefix.lean`)。帰着: `t2VRAK_KAG2P_of_WC3`, `RootEdgeWC` (`V3ACpVEdgeC.lean`)、`t2VRAK_KAG2P_of_WB3`, `RootEdgeWB` (`V3ACpVSmall.lean`)、`t2VRAK_KAG2P_of_W3`, `t2VRAK_KAEdge_of_W`, `RootEdgeW` (`V3ACpVEdgeW.lean`)、`t2VRAK_KAG2P_of_M3`, `t2VRAK_KAEdgeOff`, `vP_eq_ctx` (`V3ACpVEdgeOff.lean`)、`t2VRAK_KAG2P_of_M`, `t2VRAK_KAEdge_of_M`, `vx_shape_ctx`, `RootEdgeM`, `KAEdgeOff` (`V3ACpVEdgeM.lean`)、`t2VRAK_KAG2P_of_edge3`, `kG2_of_kG3`, `KG3` (`V3ACpVKG.lean`)、`t2VRAK_KAG2P_of_edge`, `ka_of_edge`, `ka_aux`, `KAEdge`, `KG2` (`V3ACpVKA.lean`)。名前空間 `Ytosk.ACpV`。
 
 ## ツリー
 
-- 🚨 [root-edge](root-edge/README-ja.md) — 上げの場合: `v_M(r) + ψ_w(Y)` で失われる `v_M(r)` の加数のうち `ε_0` 以上のものの成分は押さえられる。`w` が `0` でも `v_M(r)` でもないとき（`RootEdgeWB`）
+- 🚨 [root-edge](root-edge/README-ja.md) — 上げの場合: `v_M(r) + ψ_w(Y)` で失われる `v_M(r)` の加数のうち、`ε_0` 以上で `w` の加数でないものの成分は押さえられる。`w` が `0` でも `v_M(r)` でもないとき（`RootEdgeWC`）
 - ✅ [root-edge-n2](root-edge-n2/README-ja.md) — すべての写しの枠で `v_P(r) = v_M(r)`。だから `v_P(r) ≠ v_M(r)` の枠での根の辺の主張は成り立つ（`KAEdgeOff`）
 - 🚨 [moving-comps](moving-comps/README-ja.md) — `s − a` の動く位置の成分は押さえられる（`KG3`）
 
 ## ポイント
 
-- **証明済み（`t2VRAK_KAG2P_of_WB3`、緑、公理は `propext`・`Classical.choice`・`Quot.sound`）**: `translation_order_res30` の仮定 `hAGP` は、その型のまま、2 つの残り `RootEdgeWB`・`KG3`（未証明の子）から出る。`KAEdgeOff` は証明済み（`t2VRAK_KAEdgeOff`）。途中の形: `t2VRAK_KAG2P_of_W3`（`RootEdgeW` と `KG3` から）、`t2VRAK_KAG2P_of_M3`（`RootEdgeM` と `KG3` から）、`t2VRAK_KAG2P_of_M`（`RootEdgeM`・`KAEdgeOff`・`KG3` から）、 `t2VRAK_KAG2P_of_edge3`（写しの枠での `KAEdge` と `KG3` から）、`t2VRAK_KAG2P_of_edge`（`KAEdge` と、そのままの第 2 欄 `KG2` から）。
-- `KAEdge V V′ u`（根の辺の主張）: `V` の加数 `q` で `V′` の加数でないものについて、`q` の段 `u` の成分 `g` はすべて、`Ω_{V′}` 以下。または `V′` の最後の加数が `ψ_V(y)`。または `q` が `V′` の最後の加数より小さく、`g` が `V′` の段 `u` の成分以下。すべての写しの枠で、`RootEdgeWB` から出る（`rootEdgeW_of_B`・`t2VRAK_KAEdge_of_W`）: 足した加数 `ψ_w(Y)` が `w = 0`、`w = V`、`w < u` の場合と、`ε_0` より小さい失われる加数は証明済み。
+- **証明済み（`t2VRAK_KAG2P_of_WC3`、緑、公理は `propext`・`Classical.choice`・`Quot.sound`）**: `translation_order_res30` の仮定 `hAGP` は、その型のまま、2 つの残り `RootEdgeWC`・`KG3`（未証明の子）から出る。`KAEdgeOff` は証明済み（`t2VRAK_KAEdgeOff`）。途中の形: `t2VRAK_KAG2P_of_WB3`（`RootEdgeWB` と `KG3` から）、`t2VRAK_KAG2P_of_W3`（`RootEdgeW` と `KG3` から）、`t2VRAK_KAG2P_of_M3`（`RootEdgeM` と `KG3` から）、`t2VRAK_KAG2P_of_M`（`RootEdgeM`・`KAEdgeOff`・`KG3` から）、 `t2VRAK_KAG2P_of_edge3`（写しの枠での `KAEdge` と `KG3` から）、`t2VRAK_KAG2P_of_edge`（`KAEdge` と、そのままの第 2 欄 `KG2` から）。
+- `KAEdge V V′ u`（根の辺の主張）: `V` の加数 `q` で `V′` の加数でないものについて、`q` の段 `u` の成分 `g` はすべて、`Ω_{V′}` 以下。または `V′` の最後の加数が `ψ_V(y)`。または `q` が `V′` の最後の加数より小さく、`g` が `V′` の段 `u` の成分以下。すべての写しの枠で、`RootEdgeWC` から出る（`rootEdgeWB_of_C`・`rootEdgeW_of_B`・`t2VRAK_KAEdge_of_W`）: 足した加数 `ψ_w(Y)` が `w = 0`、`w = V`、`w < u`、`u = w` の場合、`ε_0` より小さい失われる加数、`w` の加数でもある失われる加数は証明済み。
 - 行列から来る関係の Lean での形: すべての写しの枠で `V = v_P(r) = v_M(r)`（`vP_eq_ctx`）。`V′ = v_N(r + L)` は `V + 1`、または `q = P_0(x) ≠ r` のとき `qnS M ρ r L q = V + ω^(1 + Σ M での q の bump の項のうち x より前のもの)`（`vx_shape_ctx`）。第 1 欄はすべての写しの枠で出る（先頭部分の場合も含む）。先頭部分の場合 `KAEdge` は自明に成り立つ（`kAEdge_of_prefix`）。
 - 欄を使う場所: `qVRAshK_KVRA3`（`V3T2VRAK3.lean`）だけ。`t2VRAK_KAG2_of_P` と `t2VRAK_KVRA3_of` を通る。第 1 欄（`hKA`）は、`s − V` の動かない位置の成分を押さえる `a` の成分 `d` に対して読まれる。第 2 欄（`hKG`）は、`s − V` の動く位置の成分に対して読まれる。どちらも、`cv = ψ_s(y)`、`V < s`、書き換えの条件、`y` の高い部分が 0 でないこと、が分かったあとだけ読まれる。
 - 第 1 欄の帰着（`ka_aux`）: `a = Q + (a − V)` で、`Q` の加数は `V` の加数（`sub_split`、標準形の `V ≤ a`）。
