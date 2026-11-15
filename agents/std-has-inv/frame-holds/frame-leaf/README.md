@@ -78,8 +78,9 @@ No children. This lemma is a leaf.
     index `ψ_μ(1)`; the successor leaves are below `ψ_μ(1) ≤ seed` (`seed_ge_one`).
   - `tp1LeafS_of_pfx`, `tp1LeafS_of_pfx_ctx`: the shape form gives `TP1LeafS` (the seed is not `0`).
   - Measured (`../cap6000_seed.json`, 352,923 matrices): `TP1S` 735,222 instances, `TP1LeafS` 124 instances, 0
-    failures. On the non-standard matrices with every carried field (see the parent): `TP1S`
-    3,714 instances, `TP1LeafS` 206, 0 failures, while `TP1LeafG` fails there 10 times. Both need carried fields:
+    failures. On the non-standard matrices with every carried field (see the parent; 15,733
+    matrices): `TP1S` 21,894 instances, `TP1LeafS` 1,425, 0 failures, while `TP1LeafG` fails there 45 times (in
+    5,642 leaf pairs). Both need carried fields:
     `TP1S` is false on a 12-column matrix where only `ph` fails (`N₃` in the parent), and both fail on matrices
     without `Good3` (180 instances each, `../nonstd_bad2.json`). `TP1LeafS` had no failure on the non-standard
     matrices with `Good3` (565 instances). On `N₁` both hold (3 instances and 1 instance) although `TP1LeafG` and `TP1C` fail: with the seed

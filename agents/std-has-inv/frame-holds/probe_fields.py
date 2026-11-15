@@ -119,6 +119,9 @@ def live(M, C, note, cls):
     cls('frame', 'qn')
     EM = (mu, ((succ(mu), Z, Z)), Z)          # E = psi_mu(Omega_{mu+1}) <= seed (seed_arg_ge)
     cls('frame', 'seed>=E' if le(EM, seed) else 'seed<E')
+    A0 = fsD(Aor, Z) if ohole(Aor) else None   # o(r) with its hole filled by 0: a value of N only
+    if A0 is None: cls('frame', 'o(r) without OHole')
+    else: cls('frame', 'A0:' + ('seed=A0' if seed == A0 else ('A0<seed' if lt(A0, seed) else 'A0>seed')))
     for i in range(x):
         if (True, i) not in D: continue
         vi = C.v(i); cl = C.CL(i)
@@ -147,6 +150,7 @@ def live(M, C, note, cls):
                         dc = domcls(t, W, mu, seed)
                         if dc: cls('aus', 'H:hole ' + dc)
                         cls('aus', 'E:' + ('ok at E' if lt(t, fsD(W, EM)) else 'needs more than E'))
+                        if A0 is not None: cls('aus', 'A0:' + ('ok at A0' if lt(t, fsD(W, A0)) else 'needs more than A0'))
                         cls('aus', 'S:' + ('seed>=E' if le(EM, seed) else 'seed<E'))
                         cls('aus', ('sub<' if lt(t, (W[0], Z, Z)) else 'sub=') + (' W=A' if W == Aor else ' W!=A'))
                         if W[1] == Z: cls('aus', 'G:W=Om_a ' + ('t<W[0]' if lt(t, fsD(W, Z)) else ('t<W[1]' if lt(t, fsD(W, ONE)) else 'gap')))
@@ -169,6 +173,7 @@ def live(M, C, note, cls):
                             elif not lt(t, (W[0], Z, Z)): cls('adsx', 'G:sub= ' + gapcls(t[1], W[1]))
                         note('adsx', ok, (i, Y.tstr(t), Y.tstr(W)))
                         if lt(t, F): cls('adsx', 'E:' + ('ok at E' if lt(t, fsD(W, EM)) else 'needs more than E'))
+                        if lt(t, F) and A0 is not None: cls('adsx', 'A0:' + ('ok at A0' if lt(t, fsD(W, A0)) else 'needs more than A0'))
                         dc = domcls(t, W, mu, seed)
                         if dc and lt(t, F): cls('adsx', 'H:hole ' + dc)
     bad = None
@@ -194,6 +199,7 @@ def live(M, C, note, cls):
             cls('tplosx', 'c=x-1' if c == x - 1 else ('c=q' if c == q0 else ('c=r' if c == r else 'c other')))
             cls('tplosx', 'P:' + gapcls(s, a))
             cls('tplosx', 'E:' + ('ok at E' if lt(s, fsD(a, EM)) else 'needs more than E'))
+            if A0 is not None: cls('tplosx', 'A0:' + ('ok at A0' if lt(s, fsD(a, A0)) else 'needs more than A0'))
         note('tplosx', ok, (c, Y.tstr(s), Y.tstr(a)))
 
 def measure(M):

@@ -67,11 +67,13 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
 - **Which statements need that `N` is standard** (`probe_struct.py`, `probe_nonstd.py`, `probe_lastcol.py`:
   non-standard matrices below SRO that have every structural field of `SInv`, `SInvX`; "carried" = the value
   fields `cons`, `good`, `rank`, `vs`, `fc`, `fo`, `kd`, `td`, `ph`, `fc3`, `vra`, `rootS`, `rootP` of `Inv3V3`,
-  checked by `tmp/wf/WfInvX/audit.py`). The non-standard matrices come from three searches: all 795,960
+  checked by `tmp/wf/WfInvX/audit.py`). The non-standard matrices come from four searches: all 795,960
   structurally valid ones up to 8 columns (`struct8.json`); 31,632 mutations of standard matrices up to 45 columns
   (`nonstd_t1.json`, `nonstd_bad2.json`, `nonstd_leaf2.json`, `nonstd_aus.json`), 1,881 of them with every carried
   field; 32,615 matrices `S ++ [x]` with `S` standard and `x` any column that keeps the structural fields
-  (`lastcol.json`, seeds from 24 sets), 1,778 of them with every carried field.
+  (`lastcol.json`, seeds from 24 sets), 1,778 of them with every carried field; 22,257 mutations of 200 of the
+  non-standard matrices with every carried field found by the second search (`gen2.json`), 12,074 of them with
+  every carried field.
   - `TP1LeafG` (and `TP1C`) needs that `N` itself is standard; so do the two parts of `TP1WLeafG`, which each fail
     on a non-standard matrix with every carried field (`nonstd_leaf2.json`). `TP1LeafG` is false on the
     21-column matrix `N₁` = `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)`,
@@ -83,15 +85,16 @@ Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG
     built by hand: it is not standard, has every structural field and `cons`, `rank`, `good`, and fails `vs`,
     `fc3`, `vra` (`v(1) = ψ_0(Ω_{Ω_1})` is above the seed `ψ_0(Ω_{v(1) + ω^2})`; `i = 8` for `AbsDSX`, `c = 1`
     and `c = 7` for `TPLoSX`). On the non-standard matrices with every carried field there is no failure
-    (mutations: instances 1,397, 524, 3,145; `S ++ [x]`: 281, 34, 884). The three searches found no failure on the
-    other non-standard matrices either (instances: up to 8 columns 2,841, 34, 8,262; mutations 25,701, 10,666,
-    48,965; `S ++ [x]` 27,797, 4,606, 70,387): a failure needs a non-standard prefix like that of `N₂`, which they
-    did not reach.
+    (mutations: instances 1,397, 524, 3,145; `S ++ [x]`: 281, 34, 884; second generation: 13,222, 5,852, 24,559).
+    The searches found no failure on the other non-standard matrices either (instances: up to 8 columns 2,841,
+    34, 8,262; mutations 25,701, 10,666, 48,965; `S ++ [x]` 27,797, 4,606, 70,387; second generation 27,842,
+    11,631, 53,307): a failure needs a shape like `N₂`, which they did not reach.
   - `TP1S`, `TP1LeafS` (the forms at the seed that the consumer needs) need carried fields too. `TP1S` is false on
     the 12-column matrix `N₃` = `(0,0,0)(1,1,1)(2,1,0)(3,2,1)(4,1,0)(5,2,1)(6,0,0)(6,0,0)(5,2,0)(3,1,0)(4,2,1)(5,2,0)`
     (`i = 2`, `c = 9`): not standard, its 11-column prefix is standard, `ph` is the only carried field that fails.
     On the non-standard matrices with every carried field there is no failure (mutations: `TP1S` 1,655 instances,
-    `TP1LeafS` 206; `S ++ [x]`: `TP1S` 2,059), while `TP1LeafG` fails there 10 times. `TP1LeafS` had no failure on
+    `TP1LeafS` 206; `S ++ [x]`: `TP1S` 2,059; second generation: `TP1S` 18,180, `TP1LeafS` 1,219), while
+    `TP1LeafG` fails there 45 times. `TP1LeafS` had no failure on
     the non-standard matrices with `Good3` (565 instances) and fails without `Good3` (180 of 852).
   - So the four inputs `TP1LeafS`, `TPLoSX`, `AbsDSX`, `AbsUS` are candidates for a proof from `Inv3V3` of the
     matrix itself (the carried fields), without its history; `TP1LeafG` is not.

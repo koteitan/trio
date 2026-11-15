@@ -90,7 +90,9 @@ No children. This lemma is a leaf.
   value `v(1) = ψ_0(c)` with `c = Ω_{Ω_1}` above `Ω_{v(1)}`: `VSmallF` (`vs`) excludes exactly this.
 - **With the carried fields there is no failure, standard or not**: on the 1,881 non-standard matrices with every
   carried field among the mutations (`../nonstd_t1.json`, `../nonstd_bad2.json`, `../nonstd_leaf2.json`,
-  `../nonstd_aus.json`), `adsx` 1,397 instances, `aus` 524, `tplosx` 3,145, 0 failures. The searches found no
+  `../nonstd_aus.json`), `adsx` 1,397 instances, `aus` 524, `tplosx` 3,145, 0 failures; on the 12,074 such matrices
+  among the mutations of 200 of them (`../gen2.json`), 13,222, 5,852, 24,559, 0 failures; on the 1,778 such
+  matrices `S ++ [x]` (`../lastcol.json`), 281, 34, 884, 0 failures. The searches found no
   failure on the other non-standard matrices either (numbers in the parent); the bad-shape disjunct is used there
   too (`../nonstd_bad2.json`: mutations of 60 standard bad-shape matrices of `graftQ1`, 2,302 non-standard
   matrices, `adsx` 4,732 instances of which 2,125 by the disjunct, `tplosx` 7,146 of which 4,250), and for `aus`:

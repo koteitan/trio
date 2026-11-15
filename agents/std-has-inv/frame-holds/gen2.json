@@ -1,0 +1,269 @@
+{
+ "carryok_gen1.txt@200,len<=46": {
+  "set": "carryok_gen1.txt",
+  "seeds": 200,
+  "cands": 112905,
+  "sec": 503,
+  "cnt": {
+   "CARRY_OK adsx.cases": 13222,
+   "CARRY_OK adsx.mats": 3852,
+   "CARRY_OK adsx|E:needs more than E": 1233,
+   "CARRY_OK adsx|E:ok at E": 11407,
+   "CARRY_OK adsx|bad-disjunct": 582,
+   "CARRY_OK aus.cases": 5852,
+   "CARRY_OK aus.mats": 2838,
+   "CARRY_OK aus|E:needs more than E": 518,
+   "CARRY_OK aus|E:ok at E": 5334,
+   "CARRY_OK frame|seed>=E": 5159,
+   "CARRY_OK leaf.cases": 4967,
+   "CARRY_OK leaf.fail": 35,
+   "CARRY_OK leaf.fmats": 34,
+   "CARRY_OK leaf.mats": 3460,
+   "CARRY_OK leafS.cases": 1219,
+   "CARRY_OK leafw.lim.cases": 4533,
+   "CARRY_OK leafw.lim.fail": 9,
+   "CARRY_OK leafw.lim.fmats": 9,
+   "CARRY_OK leafw.lim.mats": 3177,
+   "CARRY_OK leafw.succ.cases": 3,
+   "CARRY_OK leafw.succ.fail": 3,
+   "CARRY_OK leafw.succ.fmats": 3,
+   "CARRY_OK leafw.succ.mats": 3,
+   "CARRY_OK leaf|Dframe (t=1, q!=r)": 1219,
+   "CARRY_OK leaf|P:nonpfx": 2910,
+   "CARRY_OK leaf|P:pfx": 2057,
+   "CARRY_OK tp1D.cases": 18180,
+   "CARRY_OK tp1D.fail": 27,
+   "CARRY_OK tp1D|B other": 7431,
+   "CARRY_OK tp1D|B prefix of y": 28,
+   "CARRY_OK tp1D|B=0": 10721,
+   "CARRY_OK tp1S.cases": 18180,
+   "CARRY_OK tplosx.cases": 24559,
+   "CARRY_OK tplosx.mats": 3992,
+   "CARRY_OK tplosx|E:needs more than E": 1451,
+   "CARRY_OK tplosx|E:ok at E": 21944,
+   "CARRY_OK tplosx|P:<b[0]": 17043,
+   "CARRY_OK tplosx|P:<b[1]": 145,
+   "CARRY_OK tplosx|P:gap": 1939,
+   "CARRY_OK tplosx|P:pfx": 4268,
+   "CARRY_OK tplosx|bad-disjunct": 1164,
+   "GOOD3 carry_bad adsx.cases": 4993,
+   "GOOD3 carry_bad adsx.mats": 1542,
+   "GOOD3 carry_bad adsx|E:needs more than E": 561,
+   "GOOD3 carry_bad adsx|E:ok at E": 4085,
+   "GOOD3 carry_bad adsx|bad-disjunct": 347,
+   "GOOD3 carry_bad aus.cases": 1982,
+   "GOOD3 carry_bad aus.mats": 908,
+   "GOOD3 carry_bad aus|E:needs more than E": 284,
+   "GOOD3 carry_bad aus|E:ok at E": 1698,
+   "GOOD3 carry_bad frame|seed>=E": 1584,
+   "GOOD3 carry_bad leaf.cases": 2521,
+   "GOOD3 carry_bad leaf.fail": 30,
+   "GOOD3 carry_bad leaf.fmats": 29,
+   "GOOD3 carry_bad leaf.mats": 1779,
+   "GOOD3 carry_bad leafS.cases": 833,
+   "GOOD3 carry_bad leafw.lim.cases": 2286,
+   "GOOD3 carry_bad leafw.lim.fail": 1,
+   "GOOD3 carry_bad leafw.lim.fmats": 1,
+   "GOOD3 carry_bad leafw.lim.mats": 1612,
+   "GOOD3 carry_bad leaf|Dframe (t=1, q!=r)": 833,
+   "GOOD3 carry_bad leaf|P:nonpfx": 1388,
+   "GOOD3 carry_bad leaf|P:pfx": 1133,
+   "GOOD3 carry_bad tp1D.cases": 6818,
+   "GOOD3 carry_bad tp1D.fail": 34,
+   "GOOD3 carry_bad tp1D|B other": 2638,
+   "GOOD3 carry_bad tp1D|B prefix of y": 6,
+   "GOOD3 carry_bad tp1D|B=0": 4174,
+   "GOOD3 carry_bad tp1S.cases": 6818,
+   "GOOD3 carry_bad tplosx.cases": 10358,
+   "GOOD3 carry_bad tplosx.mats": 1584,
+   "GOOD3 carry_bad tplosx|E:needs more than E": 587,
+   "GOOD3 carry_bad tplosx|E:ok at E": 9077,
+   "GOOD3 carry_bad tplosx|P:<b[0]": 6743,
+   "GOOD3 carry_bad tplosx|P:<b[1]": 220,
+   "GOOD3 carry_bad tplosx|P:gap": 1119,
+   "GOOD3 carry_bad tplosx|P:pfx": 1582,
+   "GOOD3 carry_bad tplosx|bad-disjunct": 694,
+   "below_SRO": 105883,
+   "cand": 112905,
+   "eval_failed": 11747,
+   "good3_bad adsx.cases": 9627,
+   "good3_bad adsx.mats": 2898,
+   "good3_bad adsx|E:needs more than E": 1426,
+   "good3_bad adsx|E:ok at E": 7527,
+   "good3_bad adsx|bad-disjunct": 674,
+   "good3_bad aus.cases": 3797,
+   "good3_bad aus.mats": 1792,
+   "good3_bad aus|E:needs more than E": 646,
+   "good3_bad aus|E:ok at E": 3151,
+   "good3_bad frame|seed>=E": 2936,
+   "good3_bad leaf.cases": 4074,
+   "good3_bad leaf.fail": 105,
+   "good3_bad leaf.fmats": 102,
+   "good3_bad leaf.mats": 2738,
+   "good3_bad leafS.cases": 1348,
+   "good3_bad leafS.fail": 67,
+   "good3_bad leafw.lim.cases": 3638,
+   "good3_bad leafw.lim.fail": 67,
+   "good3_bad leafw.lim.fmats": 67,
+   "good3_bad leafw.lim.mats": 2437,
+   "good3_bad leaf|Dframe (t=1, q!=r)": 1348,
+   "good3_bad leaf|P:nonpfx": 2566,
+   "good3_bad leaf|P:pfx": 1508,
+   "good3_bad tp1D.cases": 11511,
+   "good3_bad tp1D.fail": 116,
+   "good3_bad tp1D|B other": 4609,
+   "good3_bad tp1D|B prefix of y": 4,
+   "good3_bad tp1D|B=0": 6898,
+   "good3_bad tp1S.cases": 11511,
+   "good3_bad tp1S.fail": 67,
+   "good3_bad tplosx.cases": 18390,
+   "good3_bad tplosx.mats": 2936,
+   "good3_bad tplosx|E:needs more than E": 1615,
+   "good3_bad tplosx|E:ok at E": 15427,
+   "good3_bad tplosx|P:<b[0]": 11693,
+   "good3_bad tplosx|P:<b[1]": 270,
+   "good3_bad tplosx|P:gap": 2316,
+   "good3_bad tplosx|P:pfx": 2763,
+   "good3_bad tplosx|bad-disjunct": 1348,
+   "nonstd CARRY_OK": 12074,
+   "nonstd GOOD3 carry_bad": 3862,
+   "nonstd carry fail: fc": 122,
+   "nonstd carry fail: fc3": 1950,
+   "nonstd carry fail: fo": 154,
+   "nonstd carry fail: good": 6321,
+   "nonstd carry fail: kd": 682,
+   "nonstd carry fail: ph": 3295,
+   "nonstd carry fail: rootS": 1106,
+   "nonstd carry fail: td": 1885,
+   "nonstd carry fail: vra": 6,
+   "nonstd carry fail: vs": 364,
+   "nonstd good3_bad": 6321,
+   "nonstd struct_ok": 22257,
+   "standard": 556,
+   "struct_fail": 71323,
+   "struct_ok": 22813
+  },
+  "ex": {
+   "good3_bad leaf|P:nonpfx": [
+    21,
+    "(0,0,0)(1,1,1)(2,1,1)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)",
+    ""
+   ],
+   "good3_bad adsx|E:needs more than E": [
+    26,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,0)(9,0,0)(10,1,1)(11,1,1)(11,1,0)(12,1,0)(13,2,0)(10,0,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)",
+    ""
+   ],
+   "good3_bad tplosx|E:needs more than E": [
+    26,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,0)(9,0,0)(10,1,1)(11,1,1)(11,1,0)(12,1,0)(13,2,0)(10,0,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)",
+    ""
+   ],
+   "CARRY_OK adsx|E:needs more than E": [
+    23,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)",
+    ""
+   ],
+   "CARRY_OK tplosx|E:needs more than E": [
+    23,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)",
+    ""
+   ],
+   "CARRY_OK leaf|P:nonpfx": [
+    21,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)",
+    ""
+   ],
+   "CARRY_OK aus|E:needs more than E": [
+    23,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)",
+    ""
+   ],
+   "good3_bad aus|E:needs more than E": [
+    39,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(9,2,1)(10,2,1)(11,1,0)(12,0,0)(13,1,1)(14,1,1)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,2,1)(12,3,0)(11,3,1)(12,3,1)(13,1,0)(14,1,0)",
+    ""
+   ],
+   "GOOD3 carry_bad leaf|P:nonpfx": [
+    21,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)",
+    ""
+   ],
+   "good3_bad tp1D.fail": [
+    21,
+    "(0,0,0)(1,1,1)(2,1,1)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)",
+    ""
+   ],
+   "good3_bad tp1S.fail": [
+    26,
+    "(0,0,0)(1,1,1)(2,1,0)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(9,0,0)(10,1,1)(11,1,1)(11,1,0)(12,1,0)(13,2,0)(10,0,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)",
+    ""
+   ],
+   "good3_bad leafS.fail": [
+    26,
+    "(0,0,0)(1,1,1)(2,1,0)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(9,0,0)(10,1,1)(11,1,1)(11,1,0)(12,1,0)(13,2,0)(10,0,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)",
+    ""
+   ],
+   "good3_bad leaf.fail": [
+    21,
+    "(0,0,0)(1,1,1)(2,1,1)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)",
+    "(0, 6, 'p(1)', 'p_{1}(0)')"
+   ],
+   "good3_bad leafw.lim.fail": [
+    26,
+    "(0,0,0)(1,1,1)(2,1,0)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(9,0,0)(10,1,1)(11,1,1)(11,1,0)(12,1,0)(13,2,0)(10,0,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)",
+    "(0, 4)"
+   ],
+   "GOOD3 carry_bad adsx|E:needs more than E": [
+    37,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,2,0)(3,2,0)(4,3,1)(5,3,1)(6,3,0)(4,3,1)(4,3,1)(5,3,1)(6,2,0)(7,3,1)(8,3,1)(9,2,0)(10,3,1)(11,3,1)(11,1,0)(5,3,0)(6,4,1)(7,4,1)(8,2,0)(9,3,1)(10,3,1)(10,3,1)(11,3,0)",
+    ""
+   ],
+   "GOOD3 carry_bad tplosx|E:needs more than E": [
+    37,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,2,0)(3,2,0)(4,3,1)(5,3,1)(6,3,0)(4,3,1)(4,3,1)(5,3,1)(6,2,0)(7,3,1)(8,3,1)(9,2,0)(10,3,1)(11,3,1)(11,1,0)(5,3,0)(6,4,1)(7,4,1)(8,2,0)(9,3,1)(10,3,1)(10,3,1)(11,3,0)",
+    ""
+   ],
+   "GOOD3 carry_bad aus|E:needs more than E": [
+    39,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,0,0)(13,1,1)(14,1,1)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,2,1)(12,3,0)(11,3,1)(12,3,1)(13,1,0)(14,1,0)",
+    ""
+   ],
+   "GOOD3 carry_bad tp1D.fail": [
+    21,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)",
+    ""
+   ],
+   "CARRY_OK tp1D.fail": [
+    21,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)",
+    ""
+   ],
+   "CARRY_OK leaf.fail": [
+    21,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)",
+    "(8, 12, 'p(1+1)', 'p_{1}(0)')"
+   ],
+   "GOOD3 carry_bad leaf.fail": [
+    21,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)",
+    "(7, 11, 'p(p(1))', 'p_{1}(0)')"
+   ],
+   "CARRY_OK leafw.lim.fail": [
+    28,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(7,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(10,2,0)",
+    "(8, 12)"
+   ],
+   "CARRY_OK leafw.succ.fail": [
+    30,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(9,2,0)(10,3,0)",
+    "(8, 12)"
+   ],
+   "GOOD3 carry_bad leafw.lim.fail": [
+    43,
+    "(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,0,0)(13,1,1)(14,1,1)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,2,1)(13,0,0)(12,3,1)(13,3,0)(11,3,1)(12,3,1)(13,1,0)(14,1,0)(15,2,0)",
+    "(20, 24)"
+   ]
+  }
+ }
+}
