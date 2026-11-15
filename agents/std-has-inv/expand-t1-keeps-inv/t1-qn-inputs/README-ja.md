@@ -15,13 +15,13 @@ Status: 🟡 帰着済み（まだ開いている補題から Lean で証明済�
 - `upgR`（`QnUpgR`）。`D` の `v` の呼び出しでバンプ項が `o(r)` のものがあるときだけ求める: `o(P_0 r)` が `D` に入って `o(r)` に等しいなら、`r` は `P_0(r)` へ上げる。
 - `bad`。種の段に悪い呼び出しがあるときだけ求める: 4 欄 `vlt`、`window`、`rest`、`carry`。
 
-このディレクトリの子はこれらの欄である。種の段に悪い呼び出しがない行列では、残るのは `upgR` だけである。
+このディレクトリの子はこれらの欄である。種の段に悪い呼び出しがない行列では、残るのは `upgR` だけである。`upgR` は、標準形のすべての枠についての主張（`KeepUpg`、`qn-upg-parent` の子; `hQN_of_keep`）から出る。
 
-Lean: `HQNInputsV3`、`QnInputsV3`（`V3T1V3.lean`）; `hQN_of_res`、`HQNResV3`、`QnWit`、`StepT1Carry`、`bad_before`、`climb`、`tpLoSXIn_of_wit`、`stepT1B_of_carry`（`V3AT1QnInn.lean`）; `hQN_of_res2`、`qn_setup`、`qn_chain_o_r`、`bad_seed`、`qn_glue`、`qn_chain_fm`、`carry_clean`（`V3AT1QnCarry.lean`）; `hQN_of_res3`、`hQN_of_res4`、`QnWitV`、`cand_e2`、`cand_before`、`qnWit_of_V`、`qnWitV_of_A`（`V3AT1QnWit.lean`）; `hQN_of_res6`、`HQNRes6V3`、`QnRes6V3`、`QnBadRes`、`QnUpgR`、`cand_kid_o`、`o_eq_parent`、`wcand_grand`、`wcand_unique`、`kids_of_upgR`、`upg_chain_bump`、`wit_core`、`qnWitV_of_upgR`、`rest_clean`（`V3AT1QnKids.lean`）; `qnInputs_of_res6`、`qnInputs_of_noCand`、`qnInputs_of_clean`、`expOut1_of_res6`（`V3AT1QnSrc.lean`）; 名前空間 `Ytosk.AT1`
+Lean: `HQNInputsV3`、`QnInputsV3`（`V3T1V3.lean`）; `hQN_of_res`、`HQNResV3`、`QnWit`、`StepT1Carry`、`bad_before`、`climb`、`tpLoSXIn_of_wit`、`stepT1B_of_carry`（`V3AT1QnInn.lean`）; `hQN_of_res2`、`qn_setup`、`qn_chain_o_r`、`bad_seed`、`qn_glue`、`qn_chain_fm`、`carry_clean`（`V3AT1QnCarry.lean`）; `hQN_of_res3`、`hQN_of_res4`、`QnWitV`、`cand_e2`、`cand_before`、`qnWit_of_V`、`qnWitV_of_A`（`V3AT1QnWit.lean`）; `hQN_of_res6`、`HQNRes6V3`、`QnRes6V3`、`QnBadRes`、`QnUpgR`、`cand_kid_o`、`o_eq_parent`、`wcand_grand`、`wcand_unique`、`kids_of_upgR`、`upg_chain_bump`、`wit_core`、`qnWitV_of_upgR`、`rest_clean`（`V3AT1QnKids.lean`）; `qnInputs_of_res6`、`qnInputs_of_noCand`、`qnInputs_of_clean`、`expOut1_of_res6`（`V3AT1QnSrc.lean`）; 名前空間 `Ytosk.AT1`; `KeepUpg`、`HKeepUpg`、`HQNBadV3`、`qnUpgR_of_keep`、`hQN_of_keep`（`V3AT1QnKeep.lean`）
 
 ## Tree
 
-- 🚨 [qn-upg-parent](qn-upg-parent/README-ja.md) — `D` の `v` の呼び出しでバンプ項が `o(r)` のものがあり、`o(P_0 r)` が `D` に入って `o(r)` に等しいなら、`r` は `P_0(r)` へ上げる（`upgR`、`QnUpgR`）
+- 🟡 [qn-upg-parent](qn-upg-parent/README-ja.md) — `D` の `v` の呼び出しでバンプ項が `o(r)` のものがあり、`o(P_0 r)` が `D` に入って `o(r)` に等しいなら、`r` は `P_0(r)` へ上げる（`upgR`、`QnUpgR`）
 - 🚨 [qn-bad-calls](qn-bad-calls/README-ja.md) — 種の段に悪い呼び出しがあるとき: 悪い呼び出しで `V < A`、窓の項は `◁ A`（`vlt`、`window`）
 - 🚨 [qn-closure-frames](qn-closure-frames/README-ja.md) — 種の段に悪い呼び出しがあるとき: `M[n]` で、悪い呼び出しの閉包の枠での 3 条件（`rest`、`ResT1Bv`）
 - 🚨 [qn-carry](qn-carry/README-ja.md) — 種の段に悪い呼び出しがあるとき: `M[n]` での、運ぶ 8 欄と根の順序（`carry`、`StepT1Carry`）
@@ -67,6 +67,7 @@ Lean: `HQNInputsV3`、`QnInputsV3`（`V3T1V3.lean`）; `hQN_of_res`、`HQNResV3`
   - `rest_clean`: 種に悪い呼び出しがなければ閉包はどの段でも空なので、`rest` は空虚である。
   - `hQN_of_res6`: `HFrameV3 → HQNRes6V3 → HQNInputsV3`。
 - `V3AT1QnSrc.lean` で証明済み（緑、公理は同じ）: 同じ主張を 1 つの源について述べたもの。`qnInputs_of_noCand`: `D` の `v` の呼び出しでバンプ項が `o(r)` のものがなければ、その源で `QnInputsV3` が `HFrameV3` だけから成り立つ。`qnInputs_of_clean`: 種に悪い呼び出しがなければ、`HFrameV3` と `QnUpgR` から。`expOut1_of_res6`: 段 `ExpOutV3 1` を `HFrameV3`、`HQRInputsStepV3`、`HQNRes6V3` から。
+- `V3AT1QnKeep.lean` で証明済み（緑、公理は同じ）: `qnUpgR_of_keep`: `KeepUpg` から `QnUpgR`（`KeepUpg`: `i` の数える子 `c` が `o(c) = ψ_{v(i)}(y)`、`y ≠ 0`、`c` の前の状態が `y` より小さく、`y` に `Ω_{v(i)+1}` より小さい項がないなら、`c` は `i` へ上げる）。`hQN_of_keep`: `HFrameV3 → HKeepUpg → HQNBadV3 → HQNInputsV3`。`HQNBadV3` は欄 `bad` だけである。`KeepUpg` は `upgR` より強い。すべての枠での実測は `qn-upg-parent/keep-upg` にある。
 - この実行より前の実測。86 集合すべて（空でない 83 集合、19,687,193 行列、`q ≠ r` の源 4,384,740 個、`n = 2, 3`; `tmp/codex/inv3v3_frame_qn_full_20261101.jsonl`、測定 `tmp/codex/inv3v3_frame_qn_audit_20261101.py`）で、どの欄も失敗 0: `before`、`kids`、`vlt`、`window` は悪い呼び出し 173,021 個ずつ; `inn` は証人の対 346,042 個; `rest` は第 1 条件 304,711 件、第 2 条件 676,252 件、第 3 条件 0 件（前件が成り立たない）; `step` は `M[n]` での `Inv3V3` の 23 欄それぞれ（例: `vs` 304,387,097、`vra` 227,180,790、`rootP` 8,769,480）。
 - 悪い呼び出しは接ぎ木の 3 集合 `graftQ1`、`graftQ2`、`graftQ3` にしか現れない（397 + 18,496 + 154,128 = 173,021 件）。残りの空でない 80 集合には悪い呼び出しも証人の対もない。そこでは欄 `vlt`、`kids`、`window` は空虚で、`before`、`rest`、`step` は証明済み（`bad_before`、`rest_clean`、`carry_clean`）、`inn` は「証人の対が存在しない」という主張になる（残り `upgR` から出る）。
 - 源の 3 つの場合と、この実行の上限つき標本での個数（源 119,521 個; `probe_wcand_cap6000.log`、`probe_vsf_cap6000.log`）:

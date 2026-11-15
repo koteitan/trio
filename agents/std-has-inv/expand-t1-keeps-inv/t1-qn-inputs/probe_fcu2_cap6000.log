@@ -1,0 +1,52 @@
+=== totals over 79 sets, 352927 matrices (CAP=6000)
+frames 8080203
+matrices 352921
+upg(c)=i: keep 693305
+upg(c)=i: not keep (y!=0, B<y, lo!=0, first counted) 107649
+upg(c)=i: not keep (y!=0, B>=y, lo!=0, later counted) 1022
+upg(c)=i: not keep (y!=0, B>=y, lo=0, later counted) 2180
+upg(c)=i: not keep (y=0, B>=y, lo=0, first counted) 21411
+upg(c)=i: not keep (y=0, B>=y, lo=0, later counted) 7677
+v(c)=v(i): y!=0, B<y, lo!=0, first counted, upg(c) = i 107649
+v(c)=v(i): y!=0, B<y, lo!=0, first counted, upg(c) another column 41378
+v(c)=v(i): y!=0, B<y, lo!=0, first counted, upg(c) none 94900
+v(c)=v(i): y!=0, B<y, lo!=0, later counted, upg(c) another column 1666
+v(c)=v(i): y!=0, B<y, lo!=0, later counted, upg(c) none 7727
+v(c)=v(i): y!=0, B<y, lo=0, first counted, upg(c) = i 693305
+v(c)=v(i): y!=0, B>=y, lo!=0, later counted, upg(c) = i 1022
+v(c)=v(i): y!=0, B>=y, lo!=0, later counted, upg(c) another column 4599
+v(c)=v(i): y!=0, B>=y, lo!=0, later counted, upg(c) none 14669
+v(c)=v(i): y!=0, B>=y, lo=0, later counted, upg(c) = i 2180
+v(c)=v(i): y!=0, B>=y, lo=0, later counted, upg(c) another column 11430
+v(c)=v(i): y!=0, B>=y, lo=0, later counted, upg(c) none 26566
+v(c)=v(i): y=0, B>=y, lo=0, first counted, upg(c) = i 21411
+v(c)=v(i): y=0, B>=y, lo=0, first counted, upg(c) another column 337755
+v(c)=v(i): y=0, B>=y, lo=0, first counted, upg(c) none 61582
+v(c)=v(i): y=0, B>=y, lo=0, later counted, upg(c) = i 7677
+v(c)=v(i): y=0, B>=y, lo=0, later counted, upg(c) another column 16061
+v(c)=v(i): y=0, B>=y, lo=0, later counted, upg(c) none 54847
+=== smallest examples
+upg(c)=i: keep (4, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)', '(1, 2)')
+upg(c)=i: not keep (y!=0, B<y, lo!=0, first counted) (4, '(0,0,0)(1,1,1)(2,1,0)(3,1,0)', '(1, 2)')
+upg(c)=i: not keep (y!=0, B>=y, lo!=0, later counted) (6, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(2,1,0)(3,0,0)', '(1, 4)')
+upg(c)=i: not keep (y!=0, B>=y, lo=0, later counted) (6, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(2,1,0)(3,2,0)', '(1, 4)')
+upg(c)=i: not keep (y=0, B>=y, lo=0, first counted) (4, '(0,0,0)(1,1,1)(2,1,0)(2,0,0)', '(1, 2)')
+upg(c)=i: not keep (y=0, B>=y, lo=0, later counted) (5, '(0,0,0)(1,1,1)(2,1,0)(2,1,0)(2,0,0)', '(1, 3)')
+v(c)=v(i): y!=0, B<y, lo!=0, first counted, upg(c) = i (4, '(0,0,0)(1,1,1)(2,1,0)(3,1,0)', '(1, 2)')
+v(c)=v(i): y!=0, B<y, lo!=0, first counted, upg(c) another column (5, '(0,0,0)(1,1,1)(2,1,0)(3,1,0)(4,0,0)', '(2, 3)')
+v(c)=v(i): y!=0, B<y, lo!=0, first counted, upg(c) none (3, '(0,0,0)(1,0,0)(2,0,0)', '(0, 1)')
+v(c)=v(i): y!=0, B<y, lo!=0, later counted, upg(c) another column (7, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(3,1,0)(4,2,0)(4,0,0)', '(2, 4)')
+v(c)=v(i): y!=0, B<y, lo!=0, later counted, upg(c) none (5, '(0,0,0)(1,1,1)(1,0,0)(2,1,1)(2,0,0)', '(0, 2)')
+v(c)=v(i): y!=0, B<y, lo=0, first counted, upg(c) = i (4, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)', '(1, 2)')
+v(c)=v(i): y!=0, B>=y, lo!=0, later counted, upg(c) = i (6, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(2,1,0)(3,0,0)', '(1, 4)')
+v(c)=v(i): y!=0, B>=y, lo!=0, later counted, upg(c) another column (6, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(3,1,0)(4,0,0)', '(2, 4)')
+v(c)=v(i): y!=0, B>=y, lo!=0, later counted, upg(c) none (4, '(0,0,0)(1,1,1)(1,0,0)(2,0,0)', '(0, 2)')
+v(c)=v(i): y!=0, B>=y, lo=0, later counted, upg(c) = i (6, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(2,1,0)(3,2,0)', '(1, 4)')
+v(c)=v(i): y!=0, B>=y, lo=0, later counted, upg(c) another column (6, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(3,1,0)(4,2,0)', '(2, 4)')
+v(c)=v(i): y!=0, B>=y, lo=0, later counted, upg(c) none (4, '(0,0,0)(1,1,1)(1,0,0)(2,1,0)', '(0, 2)')
+v(c)=v(i): y=0, B>=y, lo=0, first counted, upg(c) = i (4, '(0,0,0)(1,1,1)(2,1,0)(2,0,0)', '(1, 2)')
+v(c)=v(i): y=0, B>=y, lo=0, first counted, upg(c) another column (4, '(0,0,0)(1,1,1)(2,1,0)(1,1,1)', '(1, 2)')
+v(c)=v(i): y=0, B>=y, lo=0, first counted, upg(c) none (2, '(0,0,0)(1,0,0)', '(0, 1)')
+v(c)=v(i): y=0, B>=y, lo=0, later counted, upg(c) = i (5, '(0,0,0)(1,1,1)(2,1,0)(2,1,0)(2,0,0)', '(1, 3)')
+v(c)=v(i): y=0, B>=y, lo=0, later counted, upg(c) another column (5, '(0,0,0)(1,1,1)(2,1,0)(2,1,0)(1,1,1)', '(1, 3)')
+v(c)=v(i): y=0, B>=y, lo=0, later counted, upg(c) none (3, '(0,0,0)(1,0,0)(1,0,0)', '(0, 2)')
