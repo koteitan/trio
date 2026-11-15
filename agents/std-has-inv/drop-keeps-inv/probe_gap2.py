@@ -79,6 +79,10 @@ def probe(M):
                 newok = all(le(dd, Om(e1)) or le(dd, B) for dd in comps(vi, e1))
                 X('main class: arg0=%d depth=%d g in comps a e\'=%d  old subscript small-or-B=%d  new subscript small-or-B=%d  e\' lhd e=%d' %
                   (last[1] == Z, min(depth, 3), insub, oldok, newok, lhdE(e1, e0)), (i, cs, Y.tstr(g)))
+                clc = [dd for dd in T.ch(cs) if T.counted(cs, dd)]
+                c1 = clc[-1] if clc else None
+                direct = c1 is not None and T.v(c1) == e1 and C.v(c1) == e0 and T.v(c1) != C.v(c1)
+                X('main class depth=%d: e\' = v\'(c1), e = v(c1) for the last counted child c1 of cs: %d' % (min(depth, 3), direct), (i, cs, c1))
     return cnt, ex
 def work(b):
     cnt = collections.Counter(); ex = {}
