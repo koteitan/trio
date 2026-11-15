@@ -3,22 +3,23 @@
 
 `V3AT1QnInn.hQN_of_res` reduces `HQNInputsV3` to `HQNResV3`, whose field `carry` (`StepT1Carry`) asks the 8 fields
 of `CarryV3` and `RootP` for the true valuation of `M[n]`.  Here `carry` is proved when there is no bad call at the
-seed level, up to one residual:
+seed level:
 
 - `qn_setup`: the hole data of the old engine (`HoleData`) from the step context alone (`WfQnH3.hole0`,
   `hcb_of_cof`, `base_seed`, `seedOK_of_lhd_top`).
-- `qn_chain_o_r`: every valuation of `M[n]` has `o(r) = ζ_{n-1}` and `v(r) = v_M(r)`.  The engine
+- `qn_chain_o_r`: every valuation of `M[n]` has `o(r) = ζ_{n-1}`, `v(r) = v_M(r)` and `Good3`.  The engine
   `t1_main_vlocSX3` is run with this statement as the carried property; uniqueness of the valuation transfers it.
 - `bad_seed`: a bad call at `ζ_m` is a bad call at the seed.  So without bad calls at the seed the closure is empty
   at every level, and the valuation of `M[n]` is the glue `glueZ` of the old engine at every column (`qn_glue`).
 - `qn_chain_fm`: `FrameMapT1` for every valuation of `M[n]` (engine run with `FrameMapT1` as the carried property).
 - `carry_clean`: on the glue the old producers apply (`expStep_frameClosed_t1S`, `expStep_frameOT_t1`,
   `expStep_bumpDec_t1`, `expStep_rootP_t1`, `G.expStep_ph3c_t1S`, `G.expStep_fc3_t1S`, `expStep_frameMapT1` with
-  `vsmallRAll_of_mapT1`, `expStep_vsmallFS`), and the fields pass to the valuation by congruence.  The only
-  residual is `QnVsf`: the condition of `VSmallF` at the changed `D` children (the form of `VSFResQ`).
+  `vsmallRAll_of_mapT1`, `expStep_vsmallFS`), and the fields pass to the valuation by congruence.  The residual
+  `VSFRes` of `expStep_vsmallFS` is `vsf_frameS` with `PassRootRes`, a theorem at a standard matrix
+  (`passRootRes_of_S1`, `s1Std`).  No residual is left.
 
 `hQN_of_res2`: `HQNInputsV3` from `HFrameV3` and `HQNRes2V3`, where `carry` is asked only when a bad call exists at
-the seed, and `QnVsf` only when none exists.
+the seed.
 -/
 import Ytosk.V3AT1QnInn
 
@@ -125,7 +126,8 @@ theorem qn_chain_o_r {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : Step
     (hRest : WfQnA15.ResT1Bv M r L d0 ρ (ρ.v r) br ((drop1 M (r + L) rk).o r)
       (fun n => BadSet M (r + L) ρ r (gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) (n - 2)))) :
     ∀ n, 1 ≤ n → ∀ ρP : Valn, Cons (TRIO.gexp M r L d0 0 n) ρP →
-      ρP.o r = gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) (n - 1) ∧ ρP.v r = ρ.v r := by
+      ρP.o r = gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) (n - 1) ∧ ρP.v r = ρ.v r ∧
+      Good3 (TRIO.gexp M r L d0 0 n) ρP := by
   have S := C.S
   have I := C.I
   have hA : Anc0 M r (r + L) := anc0_of_par M 1 r (r + L) h1
@@ -176,11 +178,11 @@ theorem qn_chain_o_r {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : Step
   intro n hn1 ρP hCP
   rcases Nat.eq_or_lt_of_le hn1 with h | h
   · subst h
-    rw [gexp_one_eq hlen] at hCP
+    rw [gexp_one_eq hlen] at hCP ⊢
     have hrT : r < (M.take (r + L)).length := by rw [List.length_take]; omega
     rw [(cons_unique hCP I1.cons I1.rank r hrT).1, (cons_unique hCP I1.cons I1.rank r hrT).2]
-    exact ⟨rfl, hv1r⟩
-  · obtain ⟨σ, rkN, hCN, hRN, _, hPN, _⟩ :=
+    exact ⟨rfl, hv1r, good3_congr I1.good (agree_of_cons I1.cons hCP I1.rank)⟩
+  · obtain ⟨σ, rkN, hCN, hRN, hGσ, hPN, _⟩ :=
       WfQnA18.t1_main_vlocSX3 hlen hL hd0e S.r0p S.z2 S.sibDec S.z1c S.uat S.uab
         S.r12 S.bumpE2 S.r01 S.e00 h1 hx2 hqr I.cons I.good I.rank I.vs I.fc I.fo I.tp1
         I.tplosx I.adsx I.aus I.kd I.td hdrop hne rfl hro I.rootS I.rootP I1.good
@@ -192,7 +194,7 @@ theorem qn_chain_o_r {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : Step
       have : 1 * L ≤ n * L := Nat.mul_le_mul_right L (by omega)
       omega
     rw [(cons_unique hCP hCN hRN r hrN).1, (cons_unique hCP hCN hRN r hrN).2]
-    exact hPN n hn1 rfl
+    exact ⟨(hPN n hn1 rfl).1, (hPN n hn1 rfl).2, good3_congr hGσ (agree_of_cons hCN hCP hRN)⟩
 
 /-- A bad call at `ζ_m` is a bad call at the seed `ζ_0`: the window `[A[ζ], A)` shrinks when the index grows. -/
 theorem bad_seed {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) {r L : Nat}
@@ -253,7 +255,8 @@ theorem qn_glue {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 
     (h1 : par M 1 (r + L) = some r) (hx2 : entry M 2 (r + L) = 0)
     (hqr : par M 0 (r + L) ≠ some r) {br : T} (hro : ρ.o r = psi (ρ.v r) br z)
     (hchain : ∀ n, 1 ≤ n → ∀ ρP : Valn, Cons (TRIO.gexp M r L d0 0 n) ρP →
-      ρP.o r = gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) (n - 1) ∧ ρP.v r = ρ.v r)
+      ρP.o r = gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) (n - 1) ∧ ρP.v r = ρ.v r ∧
+      Good3 (TRIO.gexp M r L d0 0 n) ρP)
     {n : Nat} (hn : 2 ≤ n) {ρP σ : Valn}
     (hCP : Cons (TRIO.gexp M r L d0 0 (n - 1)) ρP)
     (hCN : Cons (TRIO.gexp M r L d0 0 n) σ) (hGN : Good3 (TRIO.gexp M r L d0 0 n) σ)
@@ -369,24 +372,18 @@ theorem qn_chain_fm {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepC
         (fun N σ => FrameMapT1 M ρ r L N σ) hP1 hPsB n (by omega)
     exact frameMapT1_congr hPN (agree_of_cons hCN hCP hRN)
 
-/-- **The condition of `VSmallF` at the changed `D` children**, for every valuation of `M[n]` (the form of
-`VSFResQ`; it gives the old residual `VSFRes`). -/
-def QnVsf (M : Mat) (r L d0 : Nat) (ρ : Valn) : Prop :=
-  ∀ n, 2 ≤ n → ∀ τ : Valn, Cons (TRIO.gexp M r L d0 0 n) τ →
-    ∀ i, i < r + L → ∀ (Lc : List Nat) (c : Nat) (R : List Nat), CL M i = Lc ++ c :: R →
-    DepX M (r + L) false c → c < r + L →
-    ∀ g ∈ comps (ρ.v i) (τ.v c), g ≤ psi (τ.v c) z z ∨ g ≤ spArg (ρ.v i) z (sumN (Lc.map ρ.o))
-
-/-- **All nine conjuncts of `StepT1Carry` without bad calls at the seed**, from `QnVsf`. -/
+/-- **All nine conjuncts of `StepT1Carry` without bad calls at the seed.**  `VSmallF` has no residual: the old
+residual `VSFRes` is `vsf_frameS` with `PassRootRes`, which holds at a standard matrix (`passRootRes_of_S1`,
+`s1Std`). -/
 theorem carry_clean {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) {r L d0 : Nat}
     (hlen : r + L + 1 = M.length) (hL : 0 < L) (hd0e : entry M 0 (r + L) = entry M 0 r + d0)
     (h1 : par M 1 (r + L) = some r) (hx2 : entry M 2 (r + L) = 0)
     (hqr : par M 0 (r + L) ≠ some r) {br : T} (hro : ρ.o r = psi (ρ.v r) br z)
     (hchain : ∀ n, 1 ≤ n → ∀ ρP : Valn, Cons (TRIO.gexp M r L d0 0 n) ρP →
-      ρP.o r = gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) (n - 1) ∧ ρP.v r = ρ.v r)
+      ρP.o r = gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) (n - 1) ∧ ρP.v r = ρ.v r ∧
+      Good3 (TRIO.gexp M r L d0 0 n) ρP)
     (hfm : ∀ n, 1 ≤ n → ∀ ρP : Valn, Cons (TRIO.gexp M r L d0 0 n) ρP →
       FrameMapT1 M ρ r L (TRIO.gexp M r L d0 0 n) ρP)
-    (hT : QnVsf M r L d0 ρ)
     {n : Nat} (hn : 2 ≤ n) {ρP σ : Valn}
     (hCP : Cons (TRIO.gexp M r L d0 0 (n - 1)) ρP) (hGP : Good3 (TRIO.gexp M r L d0 0 (n - 1)) ρP)
     (hPP : PnV3 (TRIO.gexp M r L d0 0 (n - 1)) ρP)
@@ -422,10 +419,14 @@ theorem carry_clean {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepC
   have hfmN := (expStep_frameMapT1 S I.cons I.good I.rank hlen hL hd0e h1 hx2 n hn ρP _ hCP hGP
     ⟨hfm (n - 1) (by omega) ρP hCP, fun hq => absurd hq hqr⟩ Gd.cons Gd.good Gd.oOT Gd.vOT Gd.le Gd.lex Gd.hH).1
   have hvra := vsmallRAll_of_mapT1 hfmN I.vra
-  have hRes : VSFRes M r L d0 ρ := fun n hn ρP Z _ hCN => hT n hn _ hCN
+  have hPR : PassRootRes M r L ρ :=
+    passRootRes_of_S1 (sInvXJ_std C.std C.ne).1 (s1Std M C.std C.ne) hlen h1 hx2
+  have hRes : VSFRes M r L d0 ρ := fun n hn ρP Z hH hCN i hi Lc c R hCL hcd hcx =>
+    vsf_frameS S I.cons I.rank ⟨I.good, I.vs, I.fc, I.fo, I.kd, I.td⟩ hlen hL hd0e h1 hx2 hn hH hCN
+      (hchain n (by omega) _ hCN).2.2 hi hCL hcd hcx hPR
   have hVr : VrLe r ρ (TRIO.gexp M r L d0 0 (n - 1)) ρP := by
     show ρP.v r ≤ ρ.v r
-    rw [(hchain (n - 1) (by omega) ρP hCP).2]
+    rw [(hchain (n - 1) (by omega) ρP hCP).2.1]
   have hvs := (expStep_vsmallFS S I.cons I.good I.rank I.vs hlen hL hd0e h1 hx2 hRes
     n hn ρP _ hCP hGP ⟨hVr, IP.vs⟩ Gd.cons Gd.good Gd.oOT Gd.vOT Gd.le Gd.lex Gd.hH).2
   -- back to `σ`
@@ -434,7 +435,7 @@ theorem carry_clean {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepC
     bumpKidsDec_congr hbd.1 hAs, bumpTermDec_congr hbd.2 hAs,
     Ytosk.G.ph3c_congr hph hAs, Ytosk.G.fc3_congr hf3 hAs, vsmallRAll_congr hAs hvra⟩, rootP_congr hrp hAs⟩
 
-/-- `QnResV3` with the carried part split by the bad calls at the seed: without them only `QnVsf` is asked. -/
+/-- `QnResV3` with the carried part asked only when there is a bad call at the seed. -/
 structure QnRes2V3 (M : Mat) (ρ : Valn) (rk : Bool → Nat → Nat) (r L d0 : Nat) (br : T) : Prop where
   wit : ∀ m, QnWit M ρ r (ρ.v r) (gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) m)
   vlt : ∀ m i, BadSet M (r + L) ρ r (gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) m) i → vOpt ρ (par M 1 i) < ρ.o r
@@ -445,7 +446,6 @@ structure QnRes2V3 (M : Mat) (ρ : Valn) (rk : Bool → Nat → Nat) (r L d0 : N
         Lhd z q (ρ.o r)
   rest : WfQnA15.ResT1Bv M r L d0 ρ (ρ.v r) br ((drop1 M (r + L) rk).o r)
       (fun n => BadSet M (r + L) ρ r (gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) (n - 2)))
-  vsf : (∀ i, ¬ BadSet M (r + L) ρ r ((drop1 M (r + L) rk).o r) i) → QnVsf M r L d0 ρ
   carry : (∃ i, BadSet M (r + L) ρ r ((drop1 M (r + L) rk).o r) i) →
     StepT1Carry M r L d0 ρ (ρ.v r) br ((drop1 M (r + L) rk).o r)
       (fun n => BadSet M (r + L) ρ r (gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) (n - 2)))
@@ -475,7 +475,7 @@ theorem hQNRes_of_res2 (h : HQNRes2V3) : HQNResV3 := by
     have hchain := qn_chain_o_r C hlen hL hd0e h1 hx2 hqr hro hin F.vlt F.kids F.window F.rest
     have hfm := qn_chain_fm C hlen hL hd0e h1 hx2 hqr hro hin F.vlt F.kids F.window F.rest hclean
     intro n hn ρP σ hCP hGP hPP hCN hGN ho hv
-    exact carry_clean C hlen hL hd0e h1 hx2 hqr hro hchain hfm (F.vsf hclean) hn hCP hGP hPP hCN hGN
+    exact carry_clean C hlen hL hd0e h1 hx2 hqr hro hchain hfm hn hCP hGP hPP hCN hGN
       (fun i hB => hclean i (bad_seed C hlen h1 hx2 hqr hro hB)) ho hv
 
 /-- **`HQNInputsV3` from the frame lemma and `HQNRes2V3`.** -/
