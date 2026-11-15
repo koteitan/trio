@@ -7,6 +7,7 @@
 - `hCntRoot2_of_cls` : `HCntRoot2` from the three classes `BumpCls`, `UpgCls`, `CntCls` (`cls_exhaustive`).
 - `cnt_cls_parts` : in the class `CntCls` the last column is not the bump child of its parent and no column
   upgrades to it (the two parts of the class cnt of V3ALbCMain).
+- an `example`: the class upg contains `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)`.
 -/
 import Ytosk.V3ALbUTop
 
@@ -20,6 +21,15 @@ theorem cnt_cls_parts {A : Mat} (h : CntCls A) (hE : A ≠ []) :
     (∀ q, par A 0 (A.length - 1) = some q → col A (A.length - 1) ≠ bump A q) ∧
     (∀ i, upg A i ≠ some (A.length - 1)) :=
   ⟨fun q hq hb => h.1 ⟨q, hq, hb⟩, cnt_no_upg h hE⟩
+
+/-- The class upg is not empty: the smallest instance found by the probes. -/
+example : UpgCls [(0,0,0),(1,1,1),(2,1,1),(3,1,0),(1,1,1),(2,1,1),(2,1,0),(1,1,1)] := by
+  refine ⟨?_, by decide⟩
+  rintro ⟨q, hq, hb⟩
+  have h0 : par [(0,0,0),(1,1,1),(2,1,1),(3,1,0),(1,1,1),(2,1,1),(2,1,0),(1,1,1)] 0 7 = some 0 := by decide
+  have hq' : par [(0,0,0),(1,1,1),(2,1,1),(3,1,0),(1,1,1),(2,1,1),(2,1,0),(1,1,1)] 0 7 = some q := hq
+  rw [h0] at hq'; cases hq'
+  revert hb; decide
 
 open Ytosk.WfCofH2 Ytosk.WfCofH3 Ytosk.WfCofC1 Ytosk.WfCofC3 in
 /-- **`HCntRoot2` restricted to the matrices with `P`.** -/
