@@ -27,7 +27,7 @@ Lean: `T2BelowAtV3U2`, `T2BelowResXU2` (`V3T2BelowNarrow.lean`), `T2Seed` (`V3Ex
 ## ポイント
 
 - 種 `p` はいつも `r` である（`par0_q_t2`。`V3ABlwSplit.lean` の `seed_eq_r`）。4 つの群は独立な連言である。
-- 欄を使う場所。束を読むのは 1 か所、`t2BelowXS_V3U`（`V3T2BelowV3U.lean`。`WfT2X4U.lean` の `t2BelowXS_ofXU` の写し）で、欄を 3 つのエンジン `t2_qr_belowXU`・`t2_sv_belowXU`・`t2_qn_belowXU`（`WfT2X3U.lean`）に渡す。群 1 は `T2HardA` として（`T2HardA.seed` がエンジン `deps_lhd_otXU` の `RClaimU` の基を与え、`T2HardA.re` が `REr` を使う）、群 2 は種の事実として、群 3 は `t2_qn_belowXU` だけで、群 4 は `hAbs`・`hNB` として使う。ほかの使う側はどれも `t2BelowAtV3U_of` を通して束ごと受け取る。
+- 欄を使う場所。束を分解するのは 2 か所、`t2BelowXS_V3U`（`V3T2BelowV3U.lean`、`x` より前の列）と `t2_rootV3U`（`V3T2RootV3U.lean`、根の値の降下）である。どちらも欄を `WfT2X3U.lean`・`WfT2R*U.lean` のエンジン（`t2_qr_belowXU`・`t2_sv_belowXU`・`t2_qn_belowXU`・`t2_qr_rootXU`・`t2_sv_rootXU` と qn 用のもの）に渡す。群 1 は `T2HardA` として（`T2HardA.seed` がエンジン `deps_lhd_otXU` の `RClaimU` の基を与え、`T2HardA.re` が `REr` を使う）、群 2 は種の事実として、群 3 は `q ≠ r` のエンジンだけで、群 4 は `hAbs`・`hNB` として使う。ほかの使う側はどれも（`t2BelowAtV3U_of` を通して）束ごと受け取り、この 2 か所に渡す。
 - 群 3 は未証明の補題なしで証明した（`q_group`）: `CL_N(q) = [x]`（`C_qframe`）、`v_N(x) = v_N(q) = qnS`（`vr_N`・`vq_eq_gexp`・`qnS_vxs`）なので、`o_N(x) = ψ_s(y)` として `o_N(q) = ψ_s(step s 0 s y)`。これは `step_ot_of_le'` で標準形になる。
 - `r` の数える子の減少（群 2 の第 3 欄）は、qr・qn・sv の場合に未証明の補題なしで証明した（`seed_dec_notC`）: `N` での `r` の最後の数える子は `x` か `q` で、それより前の子は値を保ち（`V3SeedFO.lean` の `data_qr`・`data_qn`・`data_sv`）、最後の子の添字はほかの子より小さい（`vx_eq`・`v_x_qr`・`qn_vqlt`・`sv_children_ctxV3`）。
 - 群 1 と群 2 は、`o_M(r)` と `o_N(r)` の引数の 1 つの関係に帰着した（`SeedRel`、`seedFactsD_of_rel`）: `t2-seed-facts` を見よ。群 4 が要るのは bump の項が下がる列だけである（`absAt_of_not_lt`）: `t2-absorb` を見よ。
