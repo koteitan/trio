@@ -13,7 +13,7 @@
 1. （`VDomF V V′ a`）すべての段 `u ≤ f(a)` で、`V′` の段 `u` の成分は `Ω_{f(a)}` 以下か、`f(a)` の段 `u` の成分以下である。
 2. すべての段 `u ≤ V` で、`V` の段 `u` の成分は `Ω_{f(a)}` 以下か、`f(a)` の段 `u` の成分以下である。
 
-Lean: `FDIn`, `T2CopyK FDIn` (`V3ACpFFDIn.lean`), `VDomF` (`V3RwClSh.lean`), `FDCopyRoot.frameDom_sh_root`, `FDCopyRoot.rootDom_of_seed` (`V3FDCopyRoot.lean`)
+Lean: `FDIn`, `T2CopyK FDIn` (`V3ACpFFDIn.lean`), `VDomF` (`V3RwClSh.lean`), `FDCopyRoot.frameDom_sh_root`, `FDCopyRoot.rootDom_of_seed` (`V3FDCopyRoot.lean`), `KVRA6`, `KG2T`, `t2VRAK_KVRA6_of_in` (`V3ACpFCopyT.lean`)
 
 ## ツリー
 
@@ -22,6 +22,7 @@ Lean: `FDIn`, `T2CopyK FDIn` (`V3ACpFFDIn.lean`), `VDomF` (`V3RwClSh.lean`), `FD
 ## ポイント
 
 - 欄を使う側は、どちらも `FDCopyRoot.frameDom_sh_root` の中にある。欄 1 は `sh pre` と `f(s)` に入ってくる `V′` の成分を押さえる（`introduced` の段）。欄 2 は、シフトのあとも残る `pre` や `s` の成分が古い `V` の成分で押さえられる場合（`frameDom_retained_root`）と、段 `≤ V` での `a` の成分（`index_component_forward_or_old_root`）を押さえる。
+- 使う側がもう 1 つある: `t2VRAK_KVRA6_of_in`（`V3ACpFCopyT.lean`）。その列の段 `u ≤ V` で、欄 1 は `VDomU` を、欄 2 は `KAG2` の第 1 欄 `KA`（`a` の成分は `Ω_{f(a)}` 以下か `f(a)` の成分以下）を与える。`QVRAt` の移送（`qVRAshK_KVRA6`）が `KG2T` のほかに読むのはこれだけである。だからこの補題は `hFD`・`hVD`・`hAGP` の第 1 欄の代わりになる（親を参照）。
 - `N` で読むと、`V′ = v_N(r + L)`、`f(a) = v_N(i + L)` で、これらの枠では `V = v_N(r)` である（4 集合の標本、対 `(M, n)` 12,000 個で確かめた: `v_N(r) ≠ V` になるのは、`n = 2` で `P` の守られた列がどれも数える子を持たないときだけ）。どちらの欄も、写しの列 `i + L` の行 1 の祖先（`r + L`・`r`）の `v` の成分が `v_N(i + L)` で押さえられる、という主張である。
 - `../probe_fd.py` で測った（欄 VDF・RT。`u` は `V′`・`f(a)`・`sh pre`・`f(s)`・`V` の添字と `0`・`V`・`f(a)` を動く）。`n = 2, 3`:
   - 100 MB 未満の 79 集合の上限つきの標本（集合ごとに型 `t = 2` の行列 600 個。行列 32,713 個、71,373 枠）: 欄 1 は 998,545 成分で失敗 0、欄 2 は 549,085 成分で失敗 0（`../fd_small_cap600.log`）。

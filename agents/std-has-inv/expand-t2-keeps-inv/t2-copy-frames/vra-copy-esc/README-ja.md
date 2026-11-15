@@ -29,6 +29,7 @@ Lean: `T2VRACopyEsc2` (`V3T2SmallV3U2.lean`), `t2VRACopyEsc2_of`。帰着: `T2VR
   - 以前の測定（`T2VRACopyEsc` が破れる graft の 5 集合の全体、`tmp/claude/esc2_20261106.log`）: `T2VRACopyEsc` の場合 13,674 件、`T2VRACopyEsc2` の場合は 0 件。
 - 今の形は、それだけでは証明できない。与えられるのは `P` の `Good3` で、`VSmallRAll P` はない。守られない写しの列では `N` の枠は `P` の枠そのものである。`P` の段 `u > V`（標本で 4,488 成分）では結論 `u ≤ V` が偽なので、前提を否定するしかなく、それには `VSmallRAll P` が要る。今の形の証明は `VSmallRAll (M[n − 1])` を作り直す、つまり `vsmallRAll_expand_t2V3U2` の帰納法を、そのほかの残りごとやり直すことになる。
 - 帰着（Lean で証明済み、`hCopy_res`、公理は `propext`・`Classical.choice`・`Quot.sound`）: `translation_order_res30` の仮定 `hCopy` は、その仮定 `hBXU2`・`hSib3`・`hVF21`・`hK6`・`hQNd`・`hSC`・`hVD`・`hAGP` と、弱い残り `T2VRACopyEsc3`（esc-with-vra）から出る。`vsmallRAll_expand_t2V3U3` は弱い残りを使う側である（`n` についての帰納法の中で `VSmallRAll P` が手元にある）。これがすべての `n` で `VSmallRAll (M[n])` を与え、`T2VRACopyEsc2` の前提を否定する。`hCopy_res2` は `hSC` の代わりに vra-seed-c の新しい残りを取る。
+- 弱い残りはそのままでも使える: `hN_of_in3`（`V3ACpFCopyT.lean`）は、`T2VRACopyEsc2` に戻らずに、`T2VRACopyEsc3`・`FDIn`・`KG2T` からエンジンの入力 `hN` を出す（[fd-shift](../fd-shift/README-ja.md) を参照）。
 - 標本での（枠, 段, 成分）の組の分類（`probe_esc.py`）。段の種類: A = `P` での `i` の段 `u′ ≥ V` について `u = f(u′)`。B = `u` は `P` での `i` の段。
 
   | 段 | 列 | 成分の数 | 成分の出どころ |
