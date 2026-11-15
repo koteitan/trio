@@ -5,9 +5,10 @@
 `QNVqDomF` is the bound of `T2SeedQNDomF` with `v_M(q)` in place of `s′ = v_N(q)`: a statement about `M` alone, at the
 frame `(r, Lc, q)`, which does not rewrite. By the term lemmas of `V3AQNTerm` it gives `T2SeedQNDomF`
 (`t2SeedQNDomF_of_vqDomF`). `FDomU` is the same bound at every frame with a nonempty state before the child, with no
-trigger premise. It is not a field of `Inv3V3`, and it is false in general: it fails at the standard matrices
-`Ytosk.AQN.CexV.M`, `Ytosk.AQN.CexF.M` of `V3AQNCexQN.lean` (measured: `agents/…/qn-dom-f/qn7.py`, `cex_check.py`). The
-implications below stay valid.
+trigger premise. It is not a field of `Inv3V3`, and it is false in general: it fails at 17 frames of capped samples of
+the sets (the smallest matrix has 27 columns) and at the standard matrices `Ytosk.AQN.CexV.M`, `Ytosk.AQN.CexF.M` of
+`V3AQNCexQN.lean` (measured: `agents/…/qn-dom-f/qn7.py`, `qn7_small_sets_cap4000.log`, `cex_check.py`). The implications
+below stay valid.
 -/
 import Ytosk.V3AQNUntrig
 

@@ -8,9 +8,10 @@ frames that rewrite (with a nonzero high part). In the case qn the frame `(r, Lc
 `(r, Lc, q)`. By the term lemmas of `V3AQNTerm` (the components of `s′ = V + ω^S` against those of
 `v_M(q) = V + ω^(S+1)`), `QNVqDom` gives `T2VRAQNDom` (`t2VRAQNDom_of_vqDom`).
 
-`VSmallRU` is not a field of `Inv3V3`, and it is false in general: 0 failures on capped samples of the 86 sets, but it
-fails at the standard matrix `Ytosk.AQN.CexV.M` of `V3AQNCexQN.lean`, at the frame `(4, 11)` at the level `0`
-(measured: `agents/…/qn-dom-f/qn7.py`, `cex_check.py`). The implications below stay valid.
+`VSmallRU` is not a field of `Inv3V3`, and it is false in general: it fails at 4 frames of capped samples of the sets
+(the smallest matrix has 42 columns), and at the standard matrix `Ytosk.AQN.CexV.M` of `V3AQNCexQN.lean`, at the frame
+`(4, 11)` at the level `0` (measured: `agents/…/qn-dom-f/qn7.py`, `qn7_small_sets_cap4000.log`, `cex_check.py`). The
+implications below stay valid.
 -/
 import Ytosk.V3AQNLow
 

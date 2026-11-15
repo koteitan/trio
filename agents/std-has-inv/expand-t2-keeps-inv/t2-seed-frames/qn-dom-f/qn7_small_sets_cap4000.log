@@ -1,0 +1,91 @@
+graftM36.pkl 4000 {"UT.leaf.ok": 122014, "TR.ok": 37540, "FU.TR.ok": 18057, "UT.other.ok": 47112, "FU.UT.other.ok": 5297, "FU.UT.leaf.ok": 5036, "TR.hi0.ok": 4369}
+graftM36x.pkl 4000 {"UT.leaf.ok": 234811, "TR.ok": 72279, "FU.TR.ok": 33336, "UT.other.ok": 92178, "FU.UT.other.ok": 13244, "FU.UT.leaf.ok": 9243, "TR.hi0.ok": 8938}
+lift1.pkl 4000 {"UT.leaf.ok": 333296, "TR.ok": 106788, "FU.TR.ok": 49892, "UT.other.ok": 118544, "FU.UT.other.ok": 20027, "FU.UT.leaf.ok": 21354, "TR.hi0.ok": 14888, "UT.leaf.FAIL": 3, "FU.UT.leaf.FAIL": 3}
+lift2.pkl 4000 {"UT.leaf.ok": 478718, "TR.ok": 160265, "FU.TR.ok": 77509, "UT.other.ok": 154528, "FU.UT.other.ok": 32943, "FU.UT.leaf.ok": 40195, "TR.hi0.ok": 19557, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 4}
+g36_1.pkl 1102 {"UT.leaf.ok": 489236, "TR.ok": 162436, "FU.TR.ok": 78411, "UT.other.ok": 157740, "FU.UT.other.ok": 33966, "FU.UT.leaf.ok": 40839, "TR.hi0.ok": 19695, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 4}
+g36_2.pkl 4000 {"UT.leaf.ok": 544081, "TR.ok": 173871, "FU.TR.ok": 82428, "UT.other.ok": 179878, "FU.UT.other.ok": 42755, "FU.UT.leaf.ok": 45100, "TR.hi0.ok": 20734, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 4}
+hunt_found.pkl 10 {"UT.leaf.ok": 544229, "TR.ok": 173929, "FU.TR.ok": 82456, "UT.other.ok": 179900, "FU.UT.other.ok": 42757, "FU.UT.leaf.ok": 45121, "TR.hi0.ok": 20738, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 4}
+graft36.pkl 100 {"UT.leaf.ok": 545485, "TR.ok": 174192, "FU.TR.ok": 82557, "UT.other.ok": 180391, "FU.UT.other.ok": 42911, "FU.UT.leaf.ok": 45178, "TR.hi0.ok": 20746, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 4}
+graft36b.pkl 3461 {"UT.leaf.ok": 591048, "TR.ok": 183455, "FU.TR.ok": 86077, "UT.other.ok": 197800, "FU.UT.other.ok": 48879, "FU.UT.leaf.ok": 48779, "TR.hi0.ok": 21616, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 4}
+graft36c.pkl 4000 {"UT.leaf.ok": 646856, "TR.ok": 194746, "FU.TR.ok": 90172, "UT.other.ok": 219108, "FU.UT.other.ok": 56721, "FU.UT.leaf.ok": 54941, "TR.hi0.ok": 23060, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 4}
+cex36.pkl 1 {"UT.leaf.ok": 646869, "TR.ok": 194749, "FU.TR.ok": 90173, "UT.other.ok": 219114, "FU.UT.other.ok": 56723, "FU.UT.leaf.ok": 54941, "TR.hi0.ok": 23060, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 4}
+graft4.pkl 4000 {"UT.leaf.ok": 716173, "TR.ok": 218129, "FU.TR.ok": 101945, "UT.other.ok": 234347, "FU.UT.other.ok": 61360, "FU.UT.leaf.ok": 63492, "TR.hi0.ok": 26034, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 4}
+graft5.pkl 4000 {"UT.leaf.ok": 770568, "TR.ok": 241187, "FU.TR.ok": 113027, "UT.other.ok": 244818, "FU.UT.other.ok": 62742, "FU.UT.leaf.ok": 68613, "TR.hi0.ok": 29166, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 4}
+graft2.pkl 4000 {"UT.leaf.ok": 846304, "TR.ok": 267639, "FU.TR.ok": 125792, "UT.other.ok": 266049, "FU.UT.other.ok": 65453, "FU.UT.leaf.ok": 76009, "TR.hi0.ok": 33034, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 4}
+graft3.pkl 4000 {"UT.leaf.ok": 924521, "TR.ok": 291847, "FU.TR.ok": 137878, "UT.other.ok": 286993, "FU.UT.other.ok": 70387, "FU.UT.leaf.ok": 88828, "TR.hi0.ok": 38206, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 4}
+graftQ1.pkl 4000 {"UT.leaf.ok": 1032227, "TR.ok": 320561, "FU.TR.ok": 154865, "UT.other.ok": 324383, "FU.UT.other.ok": 74212, "FU.UT.leaf.ok": 91101, "TR.hi0.ok": 45199, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 4}
+graftH.pkl 4000 {"UT.leaf.ok": 1078849, "TR.ok": 330496, "FU.TR.ok": 158868, "UT.other.ok": 344388, "FU.UT.other.ok": 81235, "FU.UT.leaf.ok": 95079, "TR.hi0.ok": 50859, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 4}
+graftD.pkl 4000 {"UT.leaf.ok": 1135247, "TR.ok": 349876, "FU.TR.ok": 166153, "UT.other.ok": 360223, "FU.UT.other.ok": 84662, "FU.UT.leaf.ok": 102804, "TR.hi0.ok": 53995, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 4}
+graftF.pkl 4000 {"UT.leaf.ok": 1168074, "TR.ok": 354984, "FU.TR.ok": 166164, "UT.other.ok": 375385, "FU.UT.other.ok": 97835, "FU.UT.leaf.ok": 110326, "TR.hi0.ok": 59271, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 4}
+graftG.pkl 4000 {"UT.leaf.ok": 1185658, "TR.ok": 368013, "FU.TR.ok": 166586, "UT.other.ok": 386208, "FU.UT.other.ok": 104156, "FU.UT.leaf.ok": 116552, "TR.hi0.ok": 68360, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 4}
+graftE.pkl 4000 {"UT.leaf.ok": 1251241, "TR.ok": 390883, "FU.TR.ok": 178317, "UT.other.ok": 404027, "FU.UT.other.ok": 107011, "FU.UT.leaf.ok": 123780, "TR.hi0.ok": 72183, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 12}
+graftw1.pkl 4000 {"UT.leaf.ok": 1341738, "TR.ok": 422006, "FU.TR.ok": 193924, "UT.other.ok": 435070, "FU.UT.other.ok": 113556, "FU.UT.leaf.ok": 126911, "TR.hi0.ok": 76658, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 12}
+graftw2.pkl 4000 {"UT.leaf.ok": 1429919, "TR.ok": 452937, "FU.TR.ok": 210310, "UT.other.ok": 464360, "FU.UT.other.ok": 119221, "FU.UT.leaf.ok": 132167, "TR.hi0.ok": 81474, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 12}
+graftQ2.pkl 4000 {"UT.leaf.ok": 1555710, "TR.ok": 485049, "FU.TR.ok": 227435, "UT.other.ok": 516483, "FU.UT.other.ok": 126193, "FU.UT.leaf.ok": 136799, "TR.hi0.ok": 91317, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 12}
+graftA1.pkl 4000 {"UT.leaf.ok": 1624948, "TR.ok": 519909, "FU.TR.ok": 241662, "UT.other.ok": 553863, "FU.UT.other.ok": 133133, "FU.UT.leaf.ok": 138658, "TR.hi0.ok": 117853, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftA2.pkl 4000 {"UT.leaf.ok": 1685963, "TR.ok": 551694, "FU.TR.ok": 254444, "UT.other.ok": 586548, "FU.UT.other.ok": 139283, "FU.UT.leaf.ok": 140856, "TR.hi0.ok": 140848, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftU.pkl 4000 {"UT.leaf.ok": 1746539, "TR.ok": 565022, "FU.TR.ok": 259531, "UT.other.ok": 613230, "FU.UT.other.ok": 144549, "FU.UT.leaf.ok": 147796, "TR.hi0.ok": 146516, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftF_a.pkl 4000 {"UT.leaf.ok": 1779371, "TR.ok": 570116, "FU.TR.ok": 259545, "UT.other.ok": 628438, "FU.UT.other.ok": 157740, "FU.UT.leaf.ok": 155298, "TR.hi0.ok": 151827, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftF_b.pkl 4000 {"UT.leaf.ok": 1812177, "TR.ok": 575183, "FU.TR.ok": 259558, "UT.other.ok": 643607, "FU.UT.other.ok": 170909, "FU.UT.leaf.ok": 162820, "TR.hi0.ok": 157085, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftC.pkl 4000 {"UT.leaf.ok": 1826238, "TR.ok": 584162, "FU.TR.ok": 260451, "UT.other.ok": 649806, "FU.UT.other.ok": 174571, "FU.UT.leaf.ok": 168299, "TR.hi0.ok": 162879, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graft_b2.pkl 4000 {"UT.leaf.ok": 1902564, "TR.ok": 611283, "FU.TR.ok": 271524, "UT.other.ok": 674234, "FU.UT.other.ok": 175916, "FU.UT.leaf.ok": 178494, "TR.hi0.ok": 167202, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graft_sib.pkl 3474 {"UT.leaf.ok": 1972102, "TR.ok": 632527, "FU.TR.ok": 282319, "UT.other.ok": 690942, "FU.UT.other.ok": 178464, "FU.UT.leaf.ok": 191843, "TR.hi0.ok": 169020, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftR.pkl 4000 {"UT.leaf.ok": 2043382, "TR.ok": 649253, "FU.TR.ok": 287792, "UT.other.ok": 725915, "FU.UT.other.ok": 186213, "FU.UT.leaf.ok": 196915, "TR.hi0.ok": 176522, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+grafts_ab.pkl 0 {"UT.leaf.ok": 2043382, "TR.ok": 649253, "FU.TR.ok": 287792, "UT.other.ok": 725915, "FU.UT.other.ok": 186213, "FU.UT.leaf.ok": 196915, "TR.hi0.ok": 176522, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+Cprime.pkl 4000 {"UT.leaf.ok": 2065389, "TR.ok": 658825, "FU.TR.ok": 289371, "UT.other.ok": 743808, "FU.UT.other.ok": 192236, "FU.UT.leaf.ok": 201062, "TR.hi0.ok": 190819, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+b2grow1.pkl 4000 {"UT.leaf.ok": 2136948, "TR.ok": 685001, "FU.TR.ok": 301999, "UT.other.ok": 764209, "FU.UT.other.ok": 193430, "FU.UT.leaf.ok": 203847, "TR.hi0.ok": 193722, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+b2grow2.pkl 4000 {"UT.leaf.ok": 2236929, "TR.ok": 720363, "FU.TR.ok": 318434, "UT.other.ok": 794888, "FU.UT.other.ok": 196132, "FU.UT.leaf.ok": 209596, "TR.hi0.ok": 198577, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+b2t0test.pkl 135 {"UT.leaf.ok": 2238465, "TR.ok": 721014, "FU.TR.ok": 318767, "UT.other.ok": 795209, "FU.UT.other.ok": 196153, "FU.UT.leaf.ok": 209650, "TR.hi0.ok": 198646, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+cbadext.pkl 3756 {"UT.leaf.ok": 2280448, "TR.ok": 734812, "FU.TR.ok": 324345, "UT.other.ok": 803643, "FU.UT.other.ok": 199666, "FU.UT.leaf.ok": 212018, "TR.hi0.ok": 198764, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+d3s.pkl 4000 {"UT.leaf.ok": 2306201, "TR.ok": 750935, "FU.TR.ok": 327357, "UT.other.ok": 827126, "FU.UT.other.ok": 202550, "FU.UT.leaf.ok": 214722, "TR.hi0.ok": 221413, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+deep2.pkl 4000 {"UT.leaf.ok": 2331491, "TR.ok": 768202, "FU.TR.ok": 330551, "UT.other.ok": 850310, "FU.UT.other.ok": 205373, "FU.UT.leaf.ok": 217100, "TR.hi0.ok": 244184, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+deep3.pkl 4000 {"UT.leaf.ok": 2357075, "TR.ok": 784341, "FU.TR.ok": 333496, "UT.other.ok": 873838, "FU.UT.other.ok": 208244, "FU.UT.leaf.ok": 219899, "TR.hi0.ok": 266945, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+e3exp.pkl 4000 {"UT.leaf.ok": 2374176, "TR.ok": 802492, "FU.TR.ok": 334145, "UT.other.ok": 890153, "FU.UT.other.ok": 212237, "FU.UT.leaf.ok": 224583, "TR.hi0.ok": 285239, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+expP.pkl 4000 {"UT.leaf.ok": 2406365, "TR.ok": 816814, "FU.TR.ok": 336996, "UT.other.ok": 912357, "FU.UT.other.ok": 220139, "FU.UT.leaf.ok": 231945, "TR.hi0.ok": 300707, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+ext1.pkl 4000 {"UT.leaf.ok": 2422275, "TR.ok": 823533, "FU.TR.ok": 337604, "UT.other.ok": 922197, "FU.UT.other.ok": 223222, "FU.UT.leaf.ok": 237731, "TR.hi0.ok": 310314, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+ext1x.pkl 4000 {"UT.leaf.ok": 2447523, "TR.ok": 836089, "FU.TR.ok": 339266, "UT.other.ok": 944783, "FU.UT.other.ok": 232819, "FU.UT.leaf.ok": 243373, "TR.hi0.ok": 328984, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+ext2b2.pkl 4000 {"UT.leaf.ok": 2492182, "TR.ok": 849139, "FU.TR.ok": 345560, "UT.other.ok": 958222, "FU.UT.other.ok": 236460, "FU.UT.leaf.ok": 243801, "TR.hi0.ok": 330716, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+ext2b2G.pkl 1940 {"UT.leaf.ok": 2512749, "TR.ok": 854438, "FU.TR.ok": 348102, "UT.other.ok": 963810, "FU.UT.other.ok": 238414, "FU.UT.leaf.ok": 244171, "TR.hi0.ok": 331792, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+ext2b2S.pkl 2133 {"UT.leaf.ok": 2537625, "TR.ok": 862417, "FU.TR.ok": 351966, "UT.other.ok": 971873, "FU.UT.other.ok": 240168, "FU.UT.leaf.ok": 244242, "TR.hi0.ok": 332472, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+ext2b2Sf.pkl 0 {"UT.leaf.ok": 2537625, "TR.ok": 862417, "FU.TR.ok": 351966, "UT.other.ok": 971873, "FU.UT.other.ok": 240168, "FU.UT.leaf.ok": 244242, "TR.hi0.ok": 332472, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+ext2b2St.pkl 2133 {"UT.leaf.ok": 2562501, "TR.ok": 870396, "FU.TR.ok": 355830, "UT.other.ok": 979936, "FU.UT.other.ok": 241922, "FU.UT.leaf.ok": 244313, "TR.hi0.ok": 333152, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+ext3s.pkl 4000 {"UT.leaf.ok": 2577482, "TR.ok": 883662, "FU.TR.ok": 356329, "UT.other.ok": 990829, "FU.UT.other.ok": 243235, "FU.UT.leaf.ok": 250769, "TR.hi0.ok": 346969, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftA.pkl 4000 {"UT.leaf.ok": 2614165, "TR.ok": 901278, "FU.TR.ok": 361893, "UT.other.ok": 1005520, "FU.UT.other.ok": 246185, "FU.UT.leaf.ok": 251121, "TR.hi0.ok": 352492, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftAb.pkl 0 {"UT.leaf.ok": 2614165, "TR.ok": 901278, "FU.TR.ok": 361893, "UT.other.ok": 1005520, "FU.UT.other.ok": 246185, "FU.UT.leaf.ok": 251121, "TR.hi0.ok": 352492, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftAn.pkl 4000 {"UT.leaf.ok": 2650848, "TR.ok": 918894, "FU.TR.ok": 367457, "UT.other.ok": 1020211, "FU.UT.other.ok": 249135, "FU.UT.leaf.ok": 251473, "TR.hi0.ok": 358015, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftB.pkl 4000 {"UT.leaf.ok": 2696482, "TR.ok": 944618, "FU.TR.ok": 377012, "UT.other.ok": 1033817, "FU.UT.other.ok": 250366, "FU.UT.leaf.ok": 254302, "TR.hi0.ok": 363679, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftBb.pkl 756 {"UT.leaf.ok": 2705257, "TR.ok": 947642, "FU.TR.ok": 378524, "UT.other.ok": 1035887, "FU.UT.other.ok": 250366, "FU.UT.leaf.ok": 254698, "TR.hi0.ok": 363823, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftBb2.pkl 4000 {"UT.leaf.ok": 2749728, "TR.ok": 972500, "FU.TR.ok": 387325, "UT.other.ok": 1049797, "FU.UT.other.ok": 251614, "FU.UT.leaf.ok": 257368, "TR.hi0.ok": 369571, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftBb2G.pkl 4000 {"UT.leaf.ok": 2795461, "TR.ok": 998883, "FU.TR.ok": 396681, "UT.other.ok": 1063068, "FU.UT.other.ok": 252659, "FU.UT.leaf.ok": 261058, "TR.hi0.ok": 374757, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftBb2S.pkl 4000 {"UT.leaf.ok": 2837509, "TR.ok": 1021477, "FU.TR.ok": 404442, "UT.other.ok": 1078067, "FU.UT.other.ok": 254324, "FU.UT.leaf.ok": 262136, "TR.hi0.ok": 381129, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftBb2Sf.pkl 468 {"UT.leaf.ok": 2842804, "TR.ok": 1023349, "FU.TR.ok": 405378, "UT.other.ok": 1079417, "FU.UT.other.ok": 254324, "FU.UT.leaf.ok": 262244, "TR.hi0.ok": 381273, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftBb2St.pkl 4000 {"UT.leaf.ok": 2884755, "TR.ok": 1046145, "FU.TR.ok": 413192, "UT.other.ok": 1094387, "FU.UT.other.ok": 255963, "FU.UT.leaf.ok": 263298, "TR.hi0.ok": 387714, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftBb2St_g0.pkl 2738 {"UT.leaf.ok": 2912759, "TR.ok": 1060815, "FU.TR.ok": 418146, "UT.other.ok": 1103854, "FU.UT.other.ok": 257205, "FU.UT.leaf.ok": 263530, "TR.hi0.ok": 393808, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftBb2St_g1.pkl 4000 {"UT.leaf.ok": 2954525, "TR.ok": 1085369, "FU.TR.ok": 426755, "UT.other.ok": 1117099, "FU.UT.other.ok": 258581, "FU.UT.leaf.ok": 263768, "TR.hi0.ok": 402711, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftBb2St_g2.pkl 2711 {"UT.leaf.ok": 2982277, "TR.ok": 1099900, "FU.TR.ok": 431667, "UT.other.ok": 1126515, "FU.UT.other.ok": 259818, "FU.UT.leaf.ok": 264000, "TR.hi0.ok": 406067, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftBb2St_p0.pkl 2711 {"UT.leaf.ok": 3012740, "TR.ok": 1114431, "FU.TR.ok": 436579, "UT.other.ok": 1135931, "FU.UT.other.ok": 261055, "FU.UT.leaf.ok": 266943, "TR.hi0.ok": 409423, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftBb2St_p1.pkl 3064 {"UT.leaf.ok": 3047463, "TR.ok": 1131727, "FU.TR.ok": 442507, "UT.other.ok": 1146315, "FU.UT.other.ok": 262347, "FU.UT.leaf.ok": 270244, "TR.hi0.ok": 413136, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftBb2St_x0.pkl 2708 {"UT.leaf.ok": 3075176, "TR.ok": 1146243, "FU.TR.ok": 447413, "UT.other.ok": 1158428, "FU.UT.other.ok": 263582, "FU.UT.leaf.ok": 270475, "TR.hi0.ok": 416492, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftBb2St_x1.pkl 4000 {"UT.leaf.ok": 3116263, "TR.ok": 1168203, "FU.TR.ok": 454873, "UT.other.ok": 1176088, "FU.UT.other.ok": 265339, "FU.UT.leaf.ok": 270807, "TR.hi0.ok": 421384, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftBb2St_x2.pkl 2673 {"UT.leaf.ok": 3143679, "TR.ok": 1182504, "FU.TR.ok": 459724, "UT.other.ok": 1187974, "FU.UT.other.ok": 266571, "FU.UT.leaf.ok": 271037, "TR.hi0.ok": 424646, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftBn.pkl 4000 {"UT.leaf.ok": 3189378, "TR.ok": 1208363, "FU.TR.ok": 469309, "UT.other.ok": 1201653, "FU.UT.other.ok": 267832, "FU.UT.leaf.ok": 273855, "TR.hi0.ok": 430335, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+graftBn2.pkl 4000 {"UT.leaf.ok": 3236227, "TR.ok": 1235168, "FU.TR.ok": 479818, "UT.other.ok": 1214552, "FU.UT.other.ok": 268893, "FU.UT.leaf.ok": 276854, "TR.hi0.ok": 435676, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+shapegrow.pkl 2372 {"UT.leaf.ok": 3271865, "TR.ok": 1247150, "FU.TR.ok": 485758, "UT.other.ok": 1220719, "FU.UT.other.ok": 269302, "FU.UT.leaf.ok": 281765, "TR.hi0.ok": 436876, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+std_a.pkl 4000 {"UT.leaf.ok": 3292133, "TR.ok": 1248731, "FU.TR.ok": 485796, "UT.other.ok": 1228170, "FU.UT.other.ok": 275387, "FU.UT.leaf.ok": 286972, "TR.hi0.ok": 439156, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+std_ab2.pkl 67 {"UT.leaf.ok": 3292447, "TR.ok": 1248827, "FU.TR.ok": 485843, "UT.other.ok": 1228203, "FU.UT.other.ok": 275408, "FU.UT.leaf.ok": 287012, "TR.hi0.ok": 439166, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+std_ab2G.pkl 41 {"UT.leaf.ok": 3292645, "TR.ok": 1248871, "FU.TR.ok": 485864, "UT.other.ok": 1228228, "FU.UT.other.ok": 275429, "FU.UT.leaf.ok": 287040, "TR.hi0.ok": 439167, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+std_ab2S.pkl 26 {"UT.leaf.ok": 3292761, "TR.ok": 1248923, "FU.TR.ok": 485890, "UT.other.ok": 1228236, "FU.UT.other.ok": 275429, "FU.UT.leaf.ok": 287052, "TR.hi0.ok": 439176, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+std_an2.pkl 4000 {"UT.leaf.ok": 3312934, "TR.ok": 1250482, "FU.TR.ok": 485921, "UT.other.ok": 1235716, "FU.UT.other.ok": 281517, "FU.UT.leaf.ok": 292171, "TR.hi0.ok": 441514, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+t0ext.pkl 4000 {"UT.leaf.ok": 3334373, "TR.ok": 1262147, "FU.TR.ok": 487383, "UT.other.ok": 1252669, "FU.UT.other.ok": 285592, "FU.UT.leaf.ok": 297919, "TR.hi0.ok": 457051, "UT.leaf.FAIL": 4, "FU.UT.leaf.FAIL": 17}
+FINAL
+487383 FU.TR.ok
+17 FU.UT.leaf.FAIL
+297919 FU.UT.leaf.ok
+285592 FU.UT.other.ok
+457051 TR.hi0.ok
+1262147 TR.ok
+4 UT.leaf.FAIL
+3334373 UT.leaf.ok
+1252669 UT.other.ok
+EX FU.UT.leaf FAIL (27, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(6,2,1)(7,2,1)(8,0,0)(9,1,1)(10,1,1)(11,1,0)(9,1,1)(10,1,1)(11,1,0)', {'k': 14, 'c': 18, 'u': '0', 'g': 'p_{p_{p_{1}(0)}(0)}(0)', 's': 'p(p_{p_{p_{1}(0)}(0)}(0))', 'pre': 'p_{p_{p(1)}(0)}(0)', 'a': 'p(1)'})
+EX UT.leaf FAIL (42, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(8,3,1)(7,2,0)(5,3,1)(6,3,1)(7,2,0)(7,2,0)(7,1,0)(8,2,1)(9,2,1)(10,2,0)(8,2,1)(9,2,1)(10,1,0)(9,2,0)(10,3,1)(11,3,1)(12,2,0)(13,3,1)(12,2,0)(10,3,1)(11,3,1)(12,2,0)(12,2,0)', {'k': 15, 'c': 21, 'u': '0', 'g': 'p_{p_{p_{p(1)}(0)}(p_{p_{p(1)}(0)+p(1)}(0)+p_{p_{p(1)}(0)}(p_{p_{p(1)}(0)+p(1)}(0)+p_{p_{p(1)}(0)}(0)))}(0)+p_{p_{p_{p(1)}(0)}(p_{p_{p(1)}(0)}(p_{p(1)+1}(0)))}(0)', 's': 'p_{p_{p(1)}(0)}(p_{p_{p(1)}(0)}(p_{p_{p(1)}(0)}(0)+p_{p(1)}(p_{p_{p_{p(1)}(0)}(p_{p_{p(1)}(0)+p(1)}(0)+p_{p_{p(1)}(0)}(p_{p_{p(1)}(0)+p(1)}(0)+p_{p_{p(1)}(0)}(0)))}(0)+p_{p_{p_{p(1)}(0)}(p_{p_{p(1)}(0)}(p_{p(1)+1}(0)))}(0))))', 'pre': 'p_{p_{p_{p(1)}(0)}(p_{p_{p(1)}(0)+p(1)}(0)+p_{p_{p(1)}(0)}(p_{p_{p(1)}(0)+p(1)}(0)+p_{p_{p(1)}(0)}(0)))}(0)', 'a': 'p_{p(1)}(0)'})
