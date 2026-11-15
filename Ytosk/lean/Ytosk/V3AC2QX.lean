@@ -10,7 +10,8 @@ At these matrices the component is `≤` a component of the state `X′` itself,
 
 `C2QFrameX` is the residual with the true form of the second field.  `X′` is the state after the counted children
 `CL M r` with their values in `M[n]`, `X_M` the state with their values in `M`, `s′ = qnS = v_N(q)`:
-1. `X′` and `X_M`, split at `Ω_{s′+1}`, have a kind of `PH3cKindG` at the level `s′` (as in `C2QFrameM`);
+1. `X′ = X_M`, or `X′` and `X_M`, split at `Ω_{s′+1}`, have a kind of `PH3cKindG` at the level `s′` (as in
+   `C2QFrameM`; if `X′ = X_M` the frame of `q` cannot rewrite);
 2. every component of `s′` at the level `v(r)` is `≤ Ω_{s′}` or `≤ X′` (this is `QVSF` of the frame);
 3. at every level `u ≤ v(r)`, every component of `s′` is `≤ Ω_{s′}`, or `≤ X′`, or `≤` a component of `v(r)`, or
    `≤` a component of `X′`.
@@ -35,7 +36,8 @@ set_option linter.unusedVariables false
 /-- **Residual (C2, the state before `q` in `M[n]` against the state of `r` in `M`)**, in the form that holds on the
 grafted matrices.  `X′` is the state after the counted children `CL M r` with their values in `M[n]`, `X_M` the state
 with their values in `M` (the argument of `o_M(r)`), `s′ = qnS = v_N(q)`.
-1. `X′` and `X_M`, split at `Ω_{s′+1}`, have one of the kinds `eq`, `pre`, `cut` of `PH3cKindG` at the level `s′`.
+1. `X′ = X_M`, or `X′` and `X_M`, split at `Ω_{s′+1}`, have one of the kinds `eq`, `pre`, `cut` of `PH3cKindG` at
+   the level `s′`.
 2. Every component of `s′` at the level `v(r)` is `≤ Ω_{s′}` or `≤ X′`.
 3. At every level `u ≤ v(r)`, each component of `s′` is `≤ Ω_{s′}`, or `≤ X′`, or `≤` a component of `v(r)`, or `≤`
    a component of `X′`.
@@ -44,10 +46,11 @@ def C2QFrameX (M : Mat) (ρ : Valn) (r L q : Nat) : Prop :=
   ∀ n, 2 ≤ n →
     (∀ m, 1 ≤ m → m < n → ∀ τ, Cons (G2 M r L m) τ → Good3 (G2 M r L m) τ) →
     ∀ σ, Cons (G2 M r L n) σ → Good3 (G2 M r L n) σ →
-      PH3cKindG (spArg (ρ.v r) z (sumN ((CL M r).map σ.o)))
-        (split (spArg (ρ.v r) z (sumN ((CL M r).map ρ.o))) (psi (succ (qnS M ρ r L q)) z z)).1
-        (split (spArg (ρ.v r) z (sumN ((CL M r).map ρ.o))) (psi (succ (qnS M ρ r L q)) z z)).2
-        (qnS M ρ r L q) ∧
+      (spArg (ρ.v r) z (sumN ((CL M r).map σ.o)) = spArg (ρ.v r) z (sumN ((CL M r).map ρ.o)) ∨
+        PH3cKindG (spArg (ρ.v r) z (sumN ((CL M r).map σ.o)))
+          (split (spArg (ρ.v r) z (sumN ((CL M r).map ρ.o))) (psi (succ (qnS M ρ r L q)) z z)).1
+          (split (spArg (ρ.v r) z (sumN ((CL M r).map ρ.o))) (psi (succ (qnS M ρ r L q)) z z)).2
+          (qnS M ρ r L q)) ∧
         (∀ g ∈ comps (ρ.v r) (qnS M ρ r L q),
           g ≤ psi (qnS M ρ r L q) z z ∨ g ≤ spArg (ρ.v r) z (sumN ((CL M r).map σ.o))) ∧
         ∀ u, ¬ lt (ρ.v r) u = true → ∀ g ∈ comps u (qnS M ρ r L q),
@@ -66,7 +69,7 @@ theorem c2QFrameX_of_M {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : St
   have hVot : isOT (ρ.v r) = true := I.good.ot_v r hrM
   intro n hn hlow σ hCN hGN
   obtain ⟨hK, hDom⟩ := hQM n hn hlow σ hCN hGN
-  refine ⟨hK, ?_, ?_⟩
+  refine ⟨Or.inr hK, ?_, ?_⟩
   · intro g hg
     rcases hDom (ρ.v r) (fun h => lt_irrefl' _ h) g hg with h | h | ⟨d, hd, -⟩
     · exact Or.inl h
@@ -81,6 +84,7 @@ theorem c2QFrameX_of_M {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : St
 /-- **`C2QFrame` from `C2QFrameX`**, the root relation `T2C2RootRel4` and the seed fact of `T2BelowAtV3U2`.
 - `QPHs`: the kind is kept when the argument of the child goes down (`ph3cKindG_squeeze`), and the argument `Y` of
   `o_N(q)` is at most `X_M`: when the frame of `q` rewrites, `o_N(r) = ψ_V(H(s′, Y))` is `◁` `o_M(r) = ψ_V(X_M)`.
+  If `X′ = X_M` the frame does not rewrite (`X′ < Y ≤ X_M`).
 - `QVSF` is the second field.
 - `FrameDom V X′ s′ (H s′ Y)`: the components of `X′` are dominated because `X′` is equal to, or `◁`, `X_M`
   (`T2C2RootRel4`) and `H(s′, Y) < X_M`; the components of `s′` by the third field, where a component below a
@@ -146,8 +150,13 @@ theorem c2QFrame_of_X {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : Ste
     have hcOT : isOT (psi s y z) = true := by rw [← hsy]; exact hGN.ot_o q hqN
     have hYX : y ≤ spArg (ρ.v r) z (sumN ((CL M r).map ρ.o)) :=
       le_trans (le_H hcOT) (le_of_lt (hHX s y hsy ht))
-    rw [hs] at ht ⊢
-    exact ph3cKindG_squeeze hK ht.1 hYX
+    rcases hK with he | hK
+    · -- `X′ = X_M`: the frame cannot rewrite
+      exfalso
+      rw [he] at ht
+      exact lt_irrefl' _ (lt_of_lt_of_le (show _ < _ from ht.1) hYX)
+    · rw [hs] at ht ⊢
+      exact ph3cKindG_squeeze hK ht.1 hYX
   · -- `QVSF`
     intro s y hsy g hg
     rw [hsub s y hsy] at hg ⊢

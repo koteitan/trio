@@ -5,11 +5,12 @@
 values in `M` (the argument of `o_M(r)`), `s′ = qnS = v_N(q)`.
 
 Residual `C2QCut`: `X′` is a G3 cut of the high part of `X_M` at the level `s′`
-(`X′ ∈ cutsNSG s′ hi`, `hi ≠ X′`, where `hi` is the part of `X_M` that is `≥ Ω_{s′+1}`).
+(`X′ ∈ cutsNSG s′ hi`, where `hi` is the part of `X_M` that is `≥ Ω_{s′+1}`).
 
 `c2QFrameX_of_cut` proves the three fields of `C2QFrameX` (`V3AC2QX.lean`) from `C2QCut` and the root relation
 `T2C2RootRel4`:
-- the kind: `cut` is one of the kinds of `PH3cKindG` (`s′ ≠ 0` because `v(r) < s′`);
+- the kind: if `hi ≠ X′`, `cut` is one of the kinds of `PH3cKindG` (`s′ ≠ 0` because `v(r) < s′`); if `hi = X′`
+  and the low part of `X_M` is not `0`, the kind is `eq`; if `hi = X′` and the low part is `0`, then `X′ = X_M`;
 - a cut at the level `s′` contains `Ω_{s′}` at a position that the components see: for `u ≤ s′`, every component of
   `s′` at `u` is a component of the cut at `u` (`comps_cutsHG`, `comps_cutsNSG`; the top-level summands of `hi` have
   subscripts `> s′`, so the path to the position passes only subscripts `≥ s′` or `> s′`).  So the components of `s′`
@@ -85,15 +86,13 @@ theorem comps_cutsNSG {s u : T} (hu : ¬ lt s u = true) :
 
 /-- **Residual (C2): the state before `q` in `M[n]` is a G3 cut of the state of `r` in `M`.**  `X′` is the state
 after the counted children `CL M r` with their values in `M[n]`, `X_M` the state with their values in `M`,
-`s′ = qnS = v_N(q)`, `hi` the part of `X_M` that is `≥ Ω_{s′+1}`.  Then `hi ≠ X′` and `X′ ∈ cutsNSG s′ hi`. -/
+`s′ = qnS = v_N(q)`, `hi` the part of `X_M` that is `≥ Ω_{s′+1}`.  Then `X′ ∈ cutsNSG s′ hi`. -/
 def C2QCut (M : Mat) (ρ : Valn) (r L q : Nat) : Prop :=
   ∀ n, 2 ≤ n →
     (∀ m, 1 ≤ m → m < n → ∀ τ, Cons (G2 M r L m) τ → Good3 (G2 M r L m) τ) →
     ∀ σ, Cons (G2 M r L n) σ → Good3 (G2 M r L n) σ →
-      (split (spArg (ρ.v r) z (sumN ((CL M r).map ρ.o))) (psi (succ (qnS M ρ r L q)) z z)).1 ≠
-          spArg (ρ.v r) z (sumN ((CL M r).map σ.o)) ∧
-        spArg (ρ.v r) z (sumN ((CL M r).map σ.o)) ∈ cutsNSG (qnS M ρ r L q)
-          (split (spArg (ρ.v r) z (sumN ((CL M r).map ρ.o))) (psi (succ (qnS M ρ r L q)) z z)).1
+      spArg (ρ.v r) z (sumN ((CL M r).map σ.o)) ∈ cutsNSG (qnS M ρ r L q)
+        (split (spArg (ρ.v r) z (sumN ((CL M r).map ρ.o))) (psi (succ (qnS M ρ r L q)) z z)).1
 
 /-- **`C2QFrameX` from `C2QCut`** and the root relation `T2C2RootRel4`. -/
 theorem c2QFrameX_of_cut {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk)
@@ -105,7 +104,7 @@ theorem c2QFrameX_of_cut {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : 
   have hS := C.ne
   have I : Inv3W M ρ rk := coreW C.S C.I
   intro n hn hlow σ hCN hGN
-  obtain ⟨hne, hcut⟩ := hCut n hn hlow σ hCN hGN
+  have hcut := hCut n hn hlow σ hCN hGN
   have hrx : r < r + L := par_lt M 2 _ _ hr
   have hrM : r < M.length := by omega
   have hVs : ρ.v r < qnS M ρ r L q := qnS_gt M ρ r L q
@@ -117,7 +116,17 @@ theorem c2QFrameX_of_cut {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : 
   have hcomp : ∀ u, ¬ lt (ρ.v r) u = true → ∀ g ∈ comps u (qnS M ρ r L q),
       g ∈ comps u (spArg (ρ.v r) z (sumN ((CL M r).map σ.o))) := fun u hu g hg =>
     comps_cutsNSG (not_lt_of_le_lev (le_of_lt hVs) hu) hcut (split_fst_ge _ _) g hg
-  refine ⟨Or.inr ⟨hne, Or.inr ⟨hsz, hcut⟩⟩, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_⟩
+  · -- the kind, or `X′ = X_M`
+    by_cases hne : (split (spArg (ρ.v r) z (sumN ((CL M r).map ρ.o))) (psi (succ (qnS M ρ r L q)) z z)).1 =
+        spArg (ρ.v r) z (sumN ((CL M r).map σ.o))
+    · by_cases hlo : (split (spArg (ρ.v r) z (sumN ((CL M r).map ρ.o))) (psi (succ (qnS M ρ r L q)) z z)).2 = z
+      · left
+        have hsp := split_app (psi (succ (qnS M ρ r L q)) z z) (spArg (ρ.v r) z (sumN ((CL M r).map ρ.o)))
+        rw [hlo, app_z_right, hne] at hsp
+        exact hsp
+      · exact Or.inr (Or.inl ⟨hne, hlo⟩)
+    · exact Or.inr (Or.inr ⟨hne, Or.inr ⟨hsz, hcut⟩⟩)
   · -- the level `v(r)`: `ψ_{v(r)}(X′)` is standard
     intro g hg
     have hgX := hcomp (ρ.v r) (fun h => lt_irrefl' _ h) g hg

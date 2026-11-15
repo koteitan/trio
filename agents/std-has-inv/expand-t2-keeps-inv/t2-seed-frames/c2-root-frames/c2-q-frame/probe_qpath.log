@@ -1,0 +1,17 @@
+files ['c2mats.json', 'gen_c2_s11.json', 'gen_c2_s12.json', 'gen_c2_s13.json', 'gen_up_1.json', 'gen_up_11.json', 'gen_up_12.json', 'graft_c2_hi.json', 'graft_c2_lc.json', 'graft_c2_rw.json', 'graft_c2_a.json'] distinct matrices 20402 nmax 2
+20401 C2 matrices
+4890 length of the path c0 .. q - 1: 2
+14658 length of the path c0 .. q - 1: 3
+711 length of the path c0 .. q - 1: 4
+142 length of the path c0 .. q - 1: 5
+20401 o_N(c0) in cutsHG s' (o_M(c0)).True
+20401 pairs (M, n)
+20401 q - 1 is in the subtree of c0.True
+13653 s' <= v_M(i) on the path.False
+6748 s' <= v_M(i) on the path.True
+20401 s' <= v_M(q).True
+13653 s' <= v_N(i) on the path.False
+6748 s' <= v_N(i) on the path.True
+20401 v_N(q) <= v_N(c0) (siblings).True
+EX s' <= v_M(i) on the path (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', 2)
+EX s' <= v_N(i) on the path (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', 2)
