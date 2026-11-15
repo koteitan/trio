@@ -13,8 +13,7 @@
   - `T0AbsWeakRes M ρ r L`: 落とす側の吸収が破れる列でだけ、`AbsAt ∨ BadAbsShape ∨ UpgAbsShape`。
   - `T0NotBumpKid M ρ r L`: 第 2 欄 `NotBumpKidXU` そのもの。
 - `t0AbsWU_of`・`hAbsU_of`: 3 つの残りから `T0AbsWU`・`hAbsU`。
-- 種の列（t0-seeds の `T0SeedAbsG`・`T0SeedAbsP`）: `T0BumpMono` と種の列での `AbsDropAt`（`T0SeedAbsDropG`・`T0SeedAbsDropP`）から
-  （`t0SeedAbsG_of`・`t0SeedAbsP_of`）。
+- 種の列（t0-seeds）では `W_T ≤ W_N` が具体的に証明できる（V3AT0SeedMono）。そこでは `T0BumpMono` は要らない。
 -/
 import Ytosk.V3AT0S23
 import Ytosk.V3T0CarrierAbsU
@@ -68,38 +67,6 @@ theorem hAbsU_of
     t0AbsWU_of C hlen hL (hm M ρ rk C r L hlen hL hp he1) (hw M ρ rk C r L hlen hL hp he1)
       (hk M ρ rk C r L hlen hL hp he1)
 
-/-! ## 種の列 -/
-
-/-- **Residual: the drop-side absorption at the seed column of S2** (`r` the bump child of `g`). -/
-def T0SeedAbsDropG (M : Mat) (ρ : Valn) (r L : Nat) : Prop :=
-  ∀ τ, Cons (M.take (r + L)) τ → ∀ g, par M 0 r = some g → col M r = bump M g → entry M 1 g ≠ 0 →
-    entry M 2 g ≠ 0 → AbsDropAt M (r + L) ρ τ g
-
-/-- **Residual: the drop-side absorption at the seed column of S3** (`g` the bump child of `pp`). -/
-def T0SeedAbsDropP (M : Mat) (ρ : Valn) (r L : Nat) : Prop :=
-  ∀ τ, Cons (M.take (r + L)) τ → ∀ g, par M 0 r = some g → ∀ pp, par M 0 g = some pp → entry M 1 pp ≠ 0 →
-    entry M 2 pp ≠ 0 → col M g = bump M pp → AbsDropAt M (r + L) ρ τ pp
-
-/-- **`T0SeedAbsG`** from the monotonicity and the drop side at `g`. -/
-theorem t0SeedAbsG_of {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) {r L : Nat}
-    (hlen : r + L + 1 = M.length) (hL : 0 < L)
-    (hm : T0BumpMono M r L) (hd : T0SeedAbsDropG M ρ r L) : T0SeedAbsG M ρ r L := by
-  intro n hn σ hCN g hg hjb h1 h2
-  have I1 := C.pre (r + L) (by omega) (by omega)
-  exact absAt_of_drop_mono (hd _ I1.cons g hg hjb h1 h2)
-    (hm _ I1.cons n hn σ hCN g (par_lt M 0 r g hg) h1 h2)
-
-/-- **`T0SeedAbsP`** from the monotonicity and the drop side at `pp`. -/
-theorem t0SeedAbsP_of {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) {r L : Nat}
-    (hlen : r + L + 1 = M.length) (hL : 0 < L)
-    (hm : T0BumpMono M r L) (hd : T0SeedAbsDropP M ρ r L) : T0SeedAbsP M ρ r L := by
-  intro n hn σ hCN g hg pp hpg h1 h2 hjb
-  have I1 := C.pre (r + L) (by omega) (by omega)
-  exact absAt_of_drop_mono (hd _ I1.cons g hg pp hpg h1 h2 hjb)
-    (hm _ I1.cons n hn σ hCN pp (lt_trans (par_lt M 0 g pp hpg) (par_lt M 0 r g hg)) h1 h2)
-
 end Ytosk.AT0
 
 #print axioms Ytosk.AT0.hAbsU_of
-#print axioms Ytosk.AT0.t0SeedAbsG_of
-#print axioms Ytosk.AT0.t0SeedAbsP_of

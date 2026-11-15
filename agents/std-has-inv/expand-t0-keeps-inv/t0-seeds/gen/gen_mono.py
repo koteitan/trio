@@ -22,10 +22,14 @@ bump の子の下の列の値が `T` から `N` で減らないことが具体�
 `W_T(g) ≤ W_N(g)`（`t0_mono_seedG`）、`W_T(p) ≤ W_N(p)`（`t0_mono_seedP`）。未証明の補題は使わない。
 
 - `bumpW_prefix_le`（一般）: 接頭辞 `N.take k` から `N` へ、bump の子の下の値が減らなければ `bumpW` は減らない。
-- `t0SeedAbsG_of_drop`・`t0SeedAbsP_of_drop`: 種の列での落とす側の吸収 `T0SeedAbsDropG`・`T0SeedAbsDropP`（V3AT0Abs）から
-  `T0SeedAbsG`・`T0SeedAbsP`。`T0BumpMono` は要らない。
-- `hSeeds_of_drop`: `HDropInputsV3` と 4 つの残り `T0S2SumW`・`T0SeedAbsDropG`・`T0S3Sum`・`T0SeedAbsDropP`（どれも `M` と
-  `M.take x` だけの主張）から `hSeeds`。
+- 落とす側の吸収 `AbsDropAt`（V3AT0Abs）が種の列で成り立てば `AbsAt M N` が出る（`absAt_of_drop_mono`）。落とす側の吸収は
+  S3 の種の列で偽になりうる（38 列の標準形、agents/…/t0-seeds/README.md）ので、仮定にはしない。
+- 残り（例外の場合だけ）:
+  - `T0SeedS2R`: S2 で、`r` の子が弱く変わるか、`g` で落とす側の吸収が破れるとき。
+  - `T0SeedS3R`: S3 で、`r` での落としが弱いか、`p` で落とす側の吸収が破れるとき。
+  - 細かい道の残り `T0SeedAbsGW`・`T0SeedAbsPW`: 落とす側の吸収が破れる種の列での `AbsAt M N`。
+- `hSeeds_of_R`: `HDropInputsV3` と `T0SeedS2R`・`T0SeedS3R` から `hSeeds`。
+- `hSeeds_of_weak`: `HDropInputsV3` と `T0S2SumW`・`T0SeedAbsGW`・`T0S3Sum`・`T0SeedAbsPW` から `hSeeds`。
 
 生成: agents/std-has-inv/expand-t0-keeps-inv/t0-seeds/gen/gen_mono.py
 -/
@@ -224,7 +228,36 @@ tail = '''    have hlN := lenN0 hlen hn (M := M) (L := L)
 '''
 out.append(head + t + '\n' + tail)
 out.append('''
-/-! ## 種の列の吸収を落とす側から -/
+/-! ## 種の列の吸収 -/
+
+/-- **Residual: the absorption at the seed column of S2 where the drop side fails** (`r` the bump child of `g`):
+if the drop-side absorption at `g` fails, still `AbsAt M M[n] g`. -/
+def T0SeedAbsGW (M : Mat) (ρ : Valn) (r L : Nat) : Prop :=
+  ∀ τ, Cons (M.take (r + L)) τ → ∀ n, 2 ≤ n → ∀ σ, Cons (TRIO.gexp M r L 0 0 n) σ →
+    ∀ g, par M 0 r = some g → col M r = bump M g → entry M 1 g ≠ 0 → entry M 2 g ≠ 0 →
+      ¬ AbsDropAt M (r + L) ρ τ g → AbsAt M (TRIO.gexp M r L 0 0 n) ρ σ g
+
+/-- **Residual: the absorption at the seed column of S3 where the drop side fails** (`g` the bump child of `pp`). -/
+def T0SeedAbsPW (M : Mat) (ρ : Valn) (r L : Nat) : Prop :=
+  ∀ τ, Cons (M.take (r + L)) τ → ∀ n, 2 ≤ n → ∀ σ, Cons (TRIO.gexp M r L 0 0 n) σ →
+    ∀ g, par M 0 r = some g → ∀ pp, par M 0 g = some pp → entry M 1 pp ≠ 0 → entry M 2 pp ≠ 0 →
+      col M g = bump M pp → ¬ AbsDropAt M (r + L) ρ τ pp → AbsAt M (TRIO.gexp M r L 0 0 n) ρ σ pp
+
+/-- **Residual: S2 in the exceptional cases**: a child `k < x` of `r` changes weakly in `M.take x`
+(`o_τ(k) ≠ o_ρ(k)` and not `v_τ(k) ⊴ v_ρ(k)`), or the drop-side absorption at `g` fails. -/
+def T0SeedS2R (M : Mat) (ρ : Valn) (r L : Nat) : Prop :=
+  ∀ τ, Cons (M.take (r + L)) τ → ∀ n, 2 ≤ n → ∀ σ, Cons (TRIO.gexp M r L 0 0 n) σ →
+    ∀ g, par M 0 r = some g → col M r = bump M g → entry M 1 g ≠ 0 → entry M 2 g ≠ 0 →
+      ((∃ k ∈ children M r, k < r + L ∧ τ.o k ≠ ρ.o k ∧ ¬ LhdE (τ.v k) (ρ.v k)) ∨
+        ¬ AbsDropAt M (r + L) ρ τ g) → Lhd z (σ.v g) (ρ.v g)
+
+/-- **Residual: S3 in the exceptional cases**: the drop at `r` is weak (not `o_τ(r) ◁ o_ρ(r)`), or the drop-side
+absorption at `pp` fails. -/
+def T0SeedS3R (M : Mat) (ρ : Valn) (r L : Nat) : Prop :=
+  ∀ τ, Cons (M.take (r + L)) τ → ∀ n, 2 ≤ n → ∀ σ, Cons (TRIO.gexp M r L 0 0 n) σ →
+    ∀ g, par M 0 r = some g → ∀ pp, par M 0 g = some pp → entry M 1 pp ≠ 0 → entry M 2 pp ≠ 0 →
+      col M g = bump M pp →
+      (¬ Lhd z (τ.o r) (ρ.o r) ∨ ¬ AbsDropAt M (r + L) ρ τ pp) → Lhd z (σ.v pp) (ρ.v pp)
 
 section
 variable {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) {r L : Nat}
@@ -232,40 +265,110 @@ variable {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk
   (he1 : entry M 1 (r + L) = 0)
 include C hlen hL hp he1
 
-/-- **`T0SeedAbsG`** from the drop side at `g` (no monotonicity hypothesis). -/
-theorem t0SeedAbsG_of_drop (hd : T0SeedAbsDropG M ρ r L) : T0SeedAbsG M ρ r L := by
+/-- **`T0SeedAbsG`** from the residual where the drop side fails (the rest by the monotonicity at `g`). -/
+theorem t0SeedAbsG_of_W (hd : T0SeedAbsGW M ρ r L) : T0SeedAbsG M ρ r L := by
   intro n hn σ hCN g hg hjb h1 h2
   have I1 := C.pre (r + L) (by omega) (by omega)
-  exact absAt_of_drop_mono (hd _ I1.cons g hg hjb h1 h2)
-    (t0_mono_seedG (coreC C.S C.I) (t0DropF2_step C hlen hL hp he1) hlen hL hp he1 hn hCN g hg hjb h1 h2)
+  by_cases hA : AbsDropAt M (r + L) ρ (drop1 M (r + L) rk) g
+  · exact absAt_of_drop_mono hA
+      (t0_mono_seedG (coreC C.S C.I) (t0DropF2_step C hlen hL hp he1) hlen hL hp he1 hn hCN g hg hjb h1 h2)
+  · exact hd _ I1.cons n hn σ hCN g hg hjb h1 h2 hA
 
-/-- **`T0SeedAbsP`** from the drop side at `pp` (no monotonicity hypothesis). -/
-theorem t0SeedAbsP_of_drop (hd : T0SeedAbsDropP M ρ r L) : T0SeedAbsP M ρ r L := by
+/-- **`T0SeedAbsP`** from the residual where the drop side fails (the rest by the monotonicity at `pp`). -/
+theorem t0SeedAbsP_of_W (hd : T0SeedAbsPW M ρ r L) : T0SeedAbsP M ρ r L := by
   intro n hn σ hCN g hg pp hpg h1 h2 hjb
   have I1 := C.pre (r + L) (by omega) (by omega)
-  exact absAt_of_drop_mono (hd _ I1.cons g hg pp hpg h1 h2 hjb)
-    (t0_mono_seedP (coreC C.S C.I) (t0DropF2_step C hlen hL hp he1) hlen hL hp he1 hn hCN g hg pp hpg h1 h2
-      hjb)
+  by_cases hA : AbsDropAt M (r + L) ρ (drop1 M (r + L) rk) pp
+  · exact absAt_of_drop_mono hA
+      (t0_mono_seedP (coreC C.S C.I) (t0DropF2_step C hlen hL hp he1) hlen hL hp he1 hn hCN g hg pp hpg h1 h2
+        hjb)
+  · exact hd _ I1.cons n hn σ hCN g hg pp hpg h1 h2 hjb hA
+
+/-- **S2 at a step** from the drop inputs and S2 in the exceptional cases. -/
+theorem t0SeedS2_of_R (R : DropInputsV3 M ρ rk) (h : T0SeedS2R M ρ r L) : T0SeedS2 M ρ r L := by
+  intro n hn2 σ hCN g hg hjb h1 h2
+  have I1 := C.pre (r + L) (by omega) (by omega)
+  by_cases hw : (∃ k ∈ children M r, k < r + L ∧ (drop1 M (r + L) rk).o k ≠ ρ.o k ∧
+      ¬ LhdE ((drop1 M (r + L) rk).v k) (ρ.v k)) ∨ ¬ AbsDropAt M (r + L) ρ (drop1 M (r + L) rk) g
+  · exact h _ I1.cons n hn2 σ hCN g hg hjb h1 h2 hw
+  · have hA : AbsDropAt M (r + L) ρ (drop1 M (r + L) rk) g := by
+      by_contra h'; exact hw (Or.inr h')
+    have IC := coreC C.S C.I
+    have hDC := t0DropF2_step C hlen hL hp he1
+    have hlT : (M.take (r + L)).length = r + L := by rw [List.length_take]; omega
+    have hsum : T0S2Sum M ρ r L := t0S2Sum_of_W C hlen hL hp he1 R (fun τ hτ g' hg' hjb' h1' h2' hex => by
+      exfalso
+      obtain ⟨k, hk, hkx, hne, hnl⟩ := hex
+      have hag := agree_of_cons I1.cons hτ I1.rank
+      have hko := (hag k (by rw [hlT]; exact hkx)).1
+      have hkv := (hag k (by rw [hlT]; exact hkx)).2
+      exact hw (Or.inl ⟨k, hk, hkx, by rw [hko]; exact hne, by rw [hkv]; exact hnl⟩))
+    exact t0_S2_sum2 IC hDC hlen hL hp he1 (hsum _ I1.cons g hg hjb h1 h2) hn2 hCN
+      (fun g' hg' hjb' h1' h2' => by
+        have hgg : g' = g := Option.some.inj (hg'.symm.trans hg)
+        rw [hgg]
+        exact absAt_of_drop_mono hA (t0_mono_seedG IC hDC hlen hL hp he1 hn2 hCN g hg hjb h1 h2))
+      g hg hjb h1 h2
+
+/-- **S3 at a step** from S3 in the exceptional cases. -/
+theorem t0SeedS3_of_R (h : T0SeedS3R M ρ r L) : T0SeedS3 M ρ r L := by
+  intro n hn2 σ hCN g hg pp hpg h1 h2 hjb
+  have I1 := C.pre (r + L) (by omega) (by omega)
+  by_cases hw : ¬ Lhd z ((drop1 M (r + L) rk).o r) (ρ.o r) ∨
+      ¬ AbsDropAt M (r + L) ρ (drop1 M (r + L) rk) pp
+  · exact h _ I1.cons n hn2 σ hCN g hg pp hpg h1 h2 hjb hw
+  · have hl : Lhd z ((drop1 M (r + L) rk).o r) (ρ.o r) := by
+      by_contra h'; exact hw (Or.inl h')
+    have hA : AbsDropAt M (r + L) ρ (drop1 M (r + L) rk) pp := by
+      by_contra h'; exact hw (Or.inr h')
+    have IC := coreC C.S C.I
+    have hDC := t0DropF2_step C hlen hL hp he1
+    have K := t0NCtx2 IC hDC hlen hL hp he1 hn2 hCN
+    obtain ⟨hor, hom⟩ := o_r_omid hlen hL hp (by omega) C.S.r0p C.S.z2 C.S.sibDec C.S.z1c C.S.uat C.S.uab he1
+      (C.S.r12 _ he1) hn2 C.I.cons C.I.good
+    have hsum : Lhd z (app (omid M r L ρ) ((drop1 M (r + L) rk).o r)) (ρ.o r) := by
+      rw [hom, hor]; rw [hor] at hl
+      exact lhd_sum_of_lhd hl (by rw [← hom]; exact K.le)
+    exact t0_S3_sum2 IC hDC hlen hL hp he1 hsum hn2 hCN
+      (fun g' hg' pp' hpg' h1' h2' hjb' => by
+        have hgg : g' = g := Option.some.inj (hg'.symm.trans hg)
+        rw [hgg] at hpg'
+        have hpp : pp' = pp := Option.some.inj (hpg'.symm.trans hpg)
+        rw [hpp]
+        exact absAt_of_drop_mono hA (t0_mono_seedP IC hDC hlen hL hp he1 hn2 hCN g hg pp hpg h1 h2 hjb))
+      g hg pp hpg h1 h2 hjb
 
 end
 
-/-- **The hypothesis `hSeeds` of `translation_order_res30`** from the drop inputs and four residuals about `M` and
-`M.take x` alone: the two sum-level facts in the weak cases and the drop-side absorption at the two seed columns. -/
-theorem hSeeds_of_drop (hDI : HDropInputsV3)
-    (h2w : T0AtV3 (fun M ρ r L => T0S2SumW M ρ r L)) (h2a : T0AtV3 (fun M ρ r L => T0SeedAbsDropG M ρ r L))
-    (h3s : T0AtV3 (fun M ρ r L => T0S3Sum M ρ r L)) (h3a : T0AtV3 (fun M ρ r L => T0SeedAbsDropP M ρ r L)) :
+/-- **The hypothesis `hSeeds` of `translation_order_res30`** from the drop inputs and S2, S3 in their exceptional
+cases only. -/
+theorem hSeeds_of_R (hDI : HDropInputsV3)
+    (h2 : T0AtV3 (fun M ρ r L => T0SeedS2R M ρ r L)) (h3 : T0AtV3 (fun M ρ r L => T0SeedS3R M ρ r L)) :
+    T0AtV3 (fun M ρ r L => ∀ n, 2 ≤ n → ∀ σ,
+      Cons (TRIO.gexp M r L 0 0 n) σ → T0SeedsN M ρ r L n σ) :=
+  hSeeds_of_S2_S3
+    (fun M ρ rk C r L hlen hL hp he1 => t0SeedS2_of_R C hlen hL hp he1
+      (hDI M ρ rk C.std C.ne (by omega) C.I) (h2 M ρ rk C r L hlen hL hp he1))
+    (fun M ρ rk C r L hlen hL hp he1 => t0SeedS3_of_R C hlen hL hp he1 (h3 M ρ rk C r L hlen hL hp he1))
+
+/-- **`hSeeds` by the finer route**: the sum-level facts in the weak cases and the absorption at the seed columns
+where the drop side fails. -/
+theorem hSeeds_of_weak (hDI : HDropInputsV3)
+    (h2w : T0AtV3 (fun M ρ r L => T0S2SumW M ρ r L)) (h2a : T0AtV3 (fun M ρ r L => T0SeedAbsGW M ρ r L))
+    (h3s : T0AtV3 (fun M ρ r L => T0S3Sum M ρ r L)) (h3a : T0AtV3 (fun M ρ r L => T0SeedAbsPW M ρ r L)) :
     T0AtV3 (fun M ρ r L => ∀ n, 2 ≤ n → ∀ σ,
       Cons (TRIO.gexp M r L 0 0 n) σ → T0SeedsN M ρ r L n σ) :=
   hSeeds_of_sumsW hDI h2w
-    (fun M ρ rk C r L hlen hL hp he1 => t0SeedAbsG_of_drop C hlen hL hp he1 (h2a M ρ rk C r L hlen hL hp he1))
+    (fun M ρ rk C r L hlen hL hp he1 => t0SeedAbsG_of_W C hlen hL hp he1 (h2a M ρ rk C r L hlen hL hp he1))
     h3s
-    (fun M ρ rk C r L hlen hL hp he1 => t0SeedAbsP_of_drop C hlen hL hp he1 (h3a M ρ rk C r L hlen hL hp he1))
+    (fun M ρ rk C r L hlen hL hp he1 => t0SeedAbsP_of_W C hlen hL hp he1 (h3a M ρ rk C r L hlen hL hp he1))
 
 end Ytosk.AT0
 
 #print axioms Ytosk.AT0.bumpW_prefix_le
 #print axioms Ytosk.AT0.t0_mono_seedG
 #print axioms Ytosk.AT0.t0_mono_seedP
-#print axioms Ytosk.AT0.hSeeds_of_drop
+#print axioms Ytosk.AT0.hSeeds_of_R
+#print axioms Ytosk.AT0.hSeeds_of_weak
 ''')
 print('\n\n'.join(out))
