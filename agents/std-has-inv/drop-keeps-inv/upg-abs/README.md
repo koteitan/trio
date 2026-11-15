@@ -28,7 +28,7 @@ No children. This lemma is a leaf.
   - The quantifier over the decompositions is not needed. `W = bumpW M ρ k` is the only `W` with `v(k) = V + W` (`upg_target_val`, `add_right_injective`). Measured as well: 1 decomposition in each of 106,944 instances.
   - If `W < ε_0`, the strong alternative holds: below `ε_0` every smaller standard term is `◁` (`lhd_lt_small`).
   - If `V < ε_0`, the weak alternative holds: `V + 1 < ε_0`, and a standard term below `ε_0` has `CS` (`cs_of_lt_E0`).
-- Classes with respect to `ε_0` (`probe_small.py`; random samples of at most 3,000 matrices of each of the 79 sets below 100 MB; log `log_small_cap3000.txt`): see the numbers at the end of this list.
+- Classes with respect to `ε_0` (`probe_small.py`; random samples of at most 1,000 matrices of each of the 79 sets below 100 MB; log `log_small_cap1000.txt`): see the numbers at the end of this list.
 - Measured classes of the original form (`probe_ua.py`; random samples of at most 3,000 matrices of each of the 79 sets below 100 MB; 106,944 instances, 0 failures; log `log_ua_cap3000.txt`):
   - no summand of `V` is below `W`: 69,616; all such summands are `◁ W`: 4,834; the absorption fails: 32,494.
   - where it fails: `CS (V + 1)` holds in 31,118, only `WCS2` in 1,376.

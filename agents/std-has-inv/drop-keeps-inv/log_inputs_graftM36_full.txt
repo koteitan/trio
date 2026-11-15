@@ -1,0 +1,1 @@
+SET graftM36.pkl 24690 524 {"ab.cases": 8898, "hard.cases": 109081, "n": 24690, "ua.cases": 12597, "vst.cases": 141085, "wsC.cases": 4475}

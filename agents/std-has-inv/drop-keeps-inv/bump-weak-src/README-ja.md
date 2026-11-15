@@ -40,4 +40,4 @@ Lean: `HBumpWeakSrc`, `BumpWeakShapeD`, `BumpWeakShapeI`, `WeakCSBump`, `WeakCSU
 - 以前に見つかった偽の形（`V3BumpDrop.lean`・`V3BumpDropB.lean` のコメント）: 形 `children M i = [j]`・`k` が `j` の最初の子（`Bad2` の行列を展開したもので偽）。`WCS` を使う成分の条件（`g ≤ Ω_{v′}` の代わりに `g < Ω_1`）は graftE で偽。
 - これらの部分の以前の測定: `tmp/claude/measure_ws.py`、`tmp/wf/WfReM/hdropB.py`、`tmp/wf/WfDrE/pv2.py`。
 - 数（79 集合、195,819 行列。例外 0）。形: 元の形の事例は 6,571 件で、すべて `k = x − 1`。だから深い形の事例は 0 件。弱い源が数える子を持つ事例は 0 件。`WeakCSBump`: 22,934 件（`CS` が成り立つのは 21,113 件、`WCS2` だけなのは 1,821 件）。`WeakCSUpg`: 166 件。要らなくなった `WeakCS2` の事例: 行 2 が 0 の `i = x − 1` が 32,494 件、`CS` が成り立つ上げの元が 903 件。そのほかの `WeakCS2` の事例: 0 件。
-- `ε_0` についての数（`probe_small.py`。3 集合。ログ `log_small_cap3000.txt`）。bump 型の列での事例のうち、`v′(i) < ε_0` は 400 件（証明済み、`CS`）。`WeakCSBump` の事例はそのほかの 1,198 件: `CS` が成り立つのは 1,064 件、`WCS2` だけなのは 134 件。
+- `ε_0` についての数（`probe_small.py`。3 集合。ログ `log_small_cap1000.txt`）。bump 型の列での事例のうち、`v′(i) < ε_0` は 400 件（証明済み、`CS`）。`WeakCSBump` の事例はそのほかの 1,198 件: `CS` が成り立つのは 1,064 件、`WCS2` だけなのは 134 件。
