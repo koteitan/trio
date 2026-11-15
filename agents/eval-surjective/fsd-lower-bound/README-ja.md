@@ -21,7 +21,7 @@ Lean: `HEngPath`, `HCntAtG0`, `HCntStep0`, `HCntRoot2` (`WfCofC3.lean` and the f
 - ✅ [lb-engine](lb-engine/README-ja.md) — 1 つの枠についての項の補題と、上下の組を鎖に沿って運ぶエンジン
 - 🟡 [lb-t1](lb-t1/README-ja.md) — `t = 1` の下界（`HEngPath`）
 - 🟡 [lb-t0](lb-t0/README-ja.md) — `t = 0` の下界（`HCntAtG0`・`HCntStep0`）
-- ⬜ [lb-t2](lb-t2/README-ja.md) — `t = 2` の、最後の根での下界（`HCntRoot2`）
+- 🚨 [lb-t2](lb-t2/README-ja.md) — `t = 2` の、最後の根での下界（`HCntRoot2`）
 
 ## ポイント
 

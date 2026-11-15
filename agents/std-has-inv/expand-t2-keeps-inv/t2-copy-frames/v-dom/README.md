@@ -4,7 +4,7 @@
 
 the components of `V′` are dominated at each copy frame (`VDomU`)
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

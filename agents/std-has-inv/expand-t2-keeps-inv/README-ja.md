@@ -16,11 +16,11 @@ Lean: `ExpOutV3 2` (`V3MainV3.lean`), `T2AtV3` (`V3TranslationInputsV3.lean`), `
 
 ## ツリー
 
-- ⬜ [t2-below](t2-below/README-ja.md) — `M[n]` の `x` より前の種の列（`T2BelowAtV3U2`）
+- 🚨 [t2-below](t2-below/README-ja.md) — `M[n]` の `x` より前の種の列（`T2BelowAtV3U2`）
 - 🟡 [t2-seed-frames](t2-seed-frames/README-ja.md) — すべての `M[n]` での種の列の枠（`SeedVFResV3R21`）
-- ⬜ [c2-kids](c2-kids/README-ja.md) — C2 の場合: `M[n]` での `r` の数える子の値（`C2Kids6`）
-- ⬜ [c2-root-rel](c2-root-rel/README-ja.md) — C2 の場合: すべての数える子から作る `o(r)` の引数は増えない（`T2C2RootRel4`）
-- ⬜ [sibling-v-le](sibling-v-le/README-ja.md) — 隣り合う同じ列の兄弟 `u < w` で `v(w) ≤ v(u)`（`HSibColV3`）
+- 🚨 [c2-kids](c2-kids/README-ja.md) — C2 の場合: `M[n]` での `r` の数える子の値（`C2Kids6`）
+- 🚨 [c2-root-rel](c2-root-rel/README-ja.md) — C2 の場合: すべての数える子から作る `o(r)` の引数は増えない（`T2C2RootRel4`）
+- 🚨 [sibling-v-le](sibling-v-le/README-ja.md) — 隣り合う同じ列の兄弟 `u < w` で `v(w) ≤ v(u)`（`HSibColV3`）
 - 🟡 [t2-copy-frames](t2-copy-frames/README-ja.md) — `M[n]` の写しの枠が成分の条件を満たす
 
 依存（子ではない）: [frame-holds](../frame-holds/README-ja.md)、[drop-keeps-inv](../drop-keeps-inv/README-ja.md)

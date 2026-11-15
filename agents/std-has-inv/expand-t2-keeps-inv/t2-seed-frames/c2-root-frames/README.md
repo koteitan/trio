@@ -4,7 +4,7 @@
 
 case C2: the frames of `r` in every `M[n]` satisfy the seed properties (`SeedFr QPF`, `SeedFr QVF`)
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

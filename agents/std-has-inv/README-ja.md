@@ -17,8 +17,8 @@ Lean: `inv3V3_all`, `ExpOutV3`, `StepCtx3`, `ctx3` (`V3MainV3.lean`), `Inv3V3` (
 ## ツリー
 
 - ✅ [base-has-inv](base-has-inv/README-ja.md) — `SRO[n]` は不変条件を持つ
-- ⬜ [frame-holds](frame-holds/README-ja.md) — 最後の列の枠の欄と葉の条件が、すべての標準形で成り立つ（`HFrameV3`）
-- ⬜ [drop-keeps-inv](drop-keeps-inv/README-ja.md) — 最後の列を除く補題の入力が、すべての標準形の最後の列で成り立つ（`HDropInputsV3`）
+- 🚨 [frame-holds](frame-holds/README-ja.md) — 最後の列の枠の欄と葉の条件が、すべての標準形で成り立つ（`HFrameV3`）
+- 🚨 [drop-keeps-inv](drop-keeps-inv/README-ja.md) — 最後の列を除く補題の入力が、すべての標準形の最後の列で成り立つ（`HDropInputsV3`）
 - 🟡 [expand-t0-keeps-inv](expand-t0-keeps-inv/README-ja.md) — 型 `t = 0` の展開は不変条件を保ち、値を下げる
 - 🟡 [expand-t1-keeps-inv](expand-t1-keeps-inv/README-ja.md) — 型 `t = 1` の展開は不変条件を保ち、値を下げる
 - 🟡 [expand-t2-keeps-inv](expand-t2-keeps-inv/README-ja.md) — 型 `t = 2` の展開は不変条件を保ち、値を下げる

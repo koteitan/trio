@@ -4,7 +4,7 @@
 
 `HCntRoot2` when `x − 1` upgrades to `x`
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

@@ -4,7 +4,7 @@
 
 the local inputs of `t = 1`, `q = r` (`HQRInputsStepV3`)
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

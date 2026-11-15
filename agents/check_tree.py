@@ -19,7 +19,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 NAV = "[← Back](../README.md) | [English](README.md) | [Japanese](README-ja.md)"
-MARKS = "✅🟡⬜"
+MARKS = "✅🟡🚨"
 FILES = {"en": "README.md", "ja": "README-ja.md"}
 STATUS = re.compile(r"^(?:Status|状態): ([%s])" % MARKS, re.M)
 TREE_HEAD = re.compile(r"^## (?:Tree|ツリー)\s*$", re.M)

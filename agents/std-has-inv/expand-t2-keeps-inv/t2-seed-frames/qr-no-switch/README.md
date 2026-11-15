@@ -4,7 +4,7 @@
 
 case qr: the trigger at the last child before `x` does not switch off in the drop (`QRNoSwitchD`)
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

@@ -16,8 +16,8 @@ Lean: `ExpOutV3 1`, `expOut1_of_step_inputs` (`V3QRStepV3.lean`), `qr_engineDQ2`
 
 ## ツリー
 
-- ⬜ [t1-qr-inputs](t1-qr-inputs/README-ja.md) — `t = 1`・`q = r` の局所の入力（`HQRInputsStepV3`）
-- ⬜ [t1-qn-inputs](t1-qn-inputs/README-ja.md) — `t = 1`・`q ≠ r` の局所の入力（`HQNInputsV3`）
+- 🚨 [t1-qr-inputs](t1-qr-inputs/README-ja.md) — `t = 1`・`q = r` の局所の入力（`HQRInputsStepV3`）
+- 🚨 [t1-qn-inputs](t1-qn-inputs/README-ja.md) — `t = 1`・`q ≠ r` の局所の入力（`HQNInputsV3`）
 
 依存（子ではない）: [frame-holds](../frame-holds/README-ja.md)、[drop-keeps-inv](../drop-keeps-inv/README-ja.md)
 

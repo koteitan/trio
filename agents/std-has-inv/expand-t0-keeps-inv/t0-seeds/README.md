@@ -4,7 +4,7 @@
 
 the values around `g = P_0(r)` drop by `◁` in `M[n]` (`T0SeedsN`)
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

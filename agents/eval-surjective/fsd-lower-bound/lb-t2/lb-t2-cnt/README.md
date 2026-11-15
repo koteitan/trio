@@ -4,7 +4,7 @@
 
 `HCntRoot2` when `x` is a counted child of `q = P_0(x)`
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

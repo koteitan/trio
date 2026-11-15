@@ -4,7 +4,7 @@
 
 the seed columns of `M[n]` before `x` (`T2BelowAtV3U2`)
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

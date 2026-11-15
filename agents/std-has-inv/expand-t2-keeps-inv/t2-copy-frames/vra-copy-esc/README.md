@@ -4,7 +4,7 @@
 
 a component of a copy frame that escapes the three bounds lies at a level of the source column (`T2VRACopyEsc2`)
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

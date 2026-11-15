@@ -4,7 +4,7 @@
 
 case C2: the argument of `o(r)` built from all counted children does not grow (`T2C2RootRel4`)
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

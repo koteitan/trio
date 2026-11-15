@@ -14,12 +14,12 @@ Lean: `t2VRAV2_of`, `T2VRAK` (`V3T2VRA.lean`), `qVRAshK_KVRA` (`V3T2VRAK.lean`),
 
 ## ツリー
 
-- ⬜ [fd-shift](fd-shift/README-ja.md) — 本当の写しの枠で、`FrameDom` はシフトで保たれる（`FDshAt`）
-- ⬜ [vra-qn-dom](vra-qn-dom/README-ja.md) — qn の場合: `r` の段での `s′ = v_N(q)` の成分（`T2VRAQNDom`）
-- ⬜ [vra-seed-c](vra-seed-c/README-ja.md) — C の場合: `M[n]` での `r` の枠が `VSmallRAll` の条件を満たす（`T2VRASeedC`）
-- ⬜ [vra-copy-esc](vra-copy-esc/README-ja.md) — 写しの枠で 3 つの上界を外れる成分は、元の列の段にある（`T2VRACopyEsc2`）
-- ⬜ [v-dom](v-dom/README-ja.md) — 写しの枠で `V′` の成分は押さえられる（`VDomU`）
-- ⬜ [kag-prefix](kag-prefix/README-ja.md) — 写しの枠で `a` と `s − V` の成分は押さえられる（`KAG2P`）
+- 🚨 [fd-shift](fd-shift/README-ja.md) — 本当の写しの枠で、`FrameDom` はシフトで保たれる（`FDshAt`）
+- 🚨 [vra-qn-dom](vra-qn-dom/README-ja.md) — qn の場合: `r` の段での `s′ = v_N(q)` の成分（`T2VRAQNDom`）
+- 🚨 [vra-seed-c](vra-seed-c/README-ja.md) — C の場合: `M[n]` での `r` の枠が `VSmallRAll` の条件を満たす（`T2VRASeedC`）
+- 🚨 [vra-copy-esc](vra-copy-esc/README-ja.md) — 写しの枠で 3 つの上界を外れる成分は、元の列の段にある（`T2VRACopyEsc2`）
+- 🚨 [v-dom](v-dom/README-ja.md) — 写しの枠で `V′` の成分は押さえられる（`VDomU`）
+- 🚨 [kag-prefix](kag-prefix/README-ja.md) — 写しの枠で `a` と `s − V` の成分は押さえられる（`KAG2P`）
 
 ## ポイント
 

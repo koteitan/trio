@@ -4,7 +4,7 @@
 
 the inputs of the drop lemma hold at the last column of every standard matrix (`HDropInputsV3`)
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

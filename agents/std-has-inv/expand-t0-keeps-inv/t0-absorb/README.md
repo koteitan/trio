@@ -4,7 +4,7 @@
 
 the absorption input of `t = 0` (`T0AbsWU`)
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

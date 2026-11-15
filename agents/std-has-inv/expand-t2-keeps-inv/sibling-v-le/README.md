@@ -4,7 +4,7 @@
 
 for adjacent same-column siblings `u < w`, `v(w) ≤ v(u)` (`HSibColV3`)
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

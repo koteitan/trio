@@ -4,7 +4,7 @@
 
 case qn: the components of `s′ = v_N(q)` at the levels of `r` (`T2VRAQNDom`)
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

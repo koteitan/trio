@@ -27,38 +27,38 @@
 
 - ✅ Lean で証明済みで、その下に未証明の仮定がない。
 - 🟡 帰着済み: このツリーの、まだ未証明のほかの補題から Lean で証明済み。その補題は、子か、`## ツリー` の
-  「依存」に挙げた補題である。子孫に ⬜ がない 🟡 の補題は、そのディレクトリの中に作業が残っていない。
-- ⬜ 未証明。Lean では最上位の定理の仮定になっているか、まだ述べていない。
+  「依存」に挙げた補題である。子孫に 🚨 がない 🟡 の補題は、そのディレクトリの中に作業が残っていない。
+- 🚨 未証明。Lean では最上位の定理の仮定になっているか、まだ述べていない。
 
 ツリーの全体（ほかの README は直接の子だけを載せる）:
 
 - ✅ [eval-defined](eval-defined/README-ja.md) — 標準形 `M ≠ SRO` で `eval(M)` が定まる
 - 🟡 [std-has-inv](std-has-inv/README-ja.md) — 標準形 `M`（`≠ SRO`、`≠ []`）は値の不変条件 `Inv3V3` を持ち、`eval(M[n]) < eval(M)`
   - ✅ [base-has-inv](std-has-inv/base-has-inv/README-ja.md) — `SRO[n]` は不変条件を持つ
-  - ⬜ [frame-holds](std-has-inv/frame-holds/README-ja.md) — 最後の列の枠の欄と葉の条件が、すべての標準形で成り立つ（`HFrameV3`）
-  - ⬜ [drop-keeps-inv](std-has-inv/drop-keeps-inv/README-ja.md) — 最後の列を除く補題の入力が、すべての標準形の最後の列で成り立つ（`HDropInputsV3`）
+  - 🚨 [frame-holds](std-has-inv/frame-holds/README-ja.md) — 最後の列の枠の欄と葉の条件が、すべての標準形で成り立つ（`HFrameV3`）
+  - 🚨 [drop-keeps-inv](std-has-inv/drop-keeps-inv/README-ja.md) — 最後の列を除く補題の入力が、すべての標準形の最後の列で成り立つ（`HDropInputsV3`）
   - 🟡 [expand-t0-keeps-inv](std-has-inv/expand-t0-keeps-inv/README-ja.md) — 型 `t = 0` の展開は不変条件を保ち、値を下げる
-    - ⬜ [t0-absorb](std-has-inv/expand-t0-keeps-inv/t0-absorb/README-ja.md) — `t = 0` の吸収の入力（`T0AbsWU`）
-    - ⬜ [t0-seeds](std-has-inv/expand-t0-keeps-inv/t0-seeds/README-ja.md) — `g = P_0(r)` のまわりの値は `M[n]` で `◁` の意味で下がる（`T0SeedsN`）
+    - 🚨 [t0-absorb](std-has-inv/expand-t0-keeps-inv/t0-absorb/README-ja.md) — `t = 0` の吸収の入力（`T0AbsWU`）
+    - 🚨 [t0-seeds](std-has-inv/expand-t0-keeps-inv/t0-seeds/README-ja.md) — `g = P_0(r)` のまわりの値は `M[n]` で `◁` の意味で下がる（`T0SeedsN`）
   - 🟡 [expand-t1-keeps-inv](std-has-inv/expand-t1-keeps-inv/README-ja.md) — 型 `t = 1` の展開は不変条件を保ち、値を下げる
-    - ⬜ [t1-qr-inputs](std-has-inv/expand-t1-keeps-inv/t1-qr-inputs/README-ja.md) — `t = 1`・`q = r` の局所の入力（`HQRInputsStepV3`）
-    - ⬜ [t1-qn-inputs](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/README-ja.md) — `t = 1`・`q ≠ r` の局所の入力（`HQNInputsV3`）
+    - 🚨 [t1-qr-inputs](std-has-inv/expand-t1-keeps-inv/t1-qr-inputs/README-ja.md) — `t = 1`・`q = r` の局所の入力（`HQRInputsStepV3`）
+    - 🚨 [t1-qn-inputs](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/README-ja.md) — `t = 1`・`q ≠ r` の局所の入力（`HQNInputsV3`）
   - 🟡 [expand-t2-keeps-inv](std-has-inv/expand-t2-keeps-inv/README-ja.md) — 型 `t = 2` の展開は不変条件を保ち、値を下げる
-    - ⬜ [t2-below](std-has-inv/expand-t2-keeps-inv/t2-below/README-ja.md) — `M[n]` の `x` より前の種の列（`T2BelowAtV3U2`）
+    - 🚨 [t2-below](std-has-inv/expand-t2-keeps-inv/t2-below/README-ja.md) — `M[n]` の `x` より前の種の列（`T2BelowAtV3U2`）
     - 🟡 [t2-seed-frames](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/README-ja.md) — すべての `M[n]` での種の列の枠（`SeedVFResV3R21`）
-      - ⬜ [qr-no-switch](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qr-no-switch/README-ja.md) — qr の場合: `x` の前の最後の子での引き金は、最後の列を除いても消えない（`QRNoSwitchD`）
-      - ⬜ [c2-root-frames](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/README-ja.md) — C2 の場合: すべての `M[n]` で `r` の枠が種の性質を満たす（`SeedFr QPF`・`SeedFr QVF`）
-      - ⬜ [qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README-ja.md) — qn の場合: `s′ = v_N(q)` の成分は押さえられる（`T2SeedQNDomF`）
-    - ⬜ [c2-kids](std-has-inv/expand-t2-keeps-inv/c2-kids/README-ja.md) — C2 の場合: `M[n]` での `r` の数える子の値（`C2Kids6`）
-    - ⬜ [c2-root-rel](std-has-inv/expand-t2-keeps-inv/c2-root-rel/README-ja.md) — C2 の場合: すべての数える子から作る `o(r)` の引数は増えない（`T2C2RootRel4`）
-    - ⬜ [sibling-v-le](std-has-inv/expand-t2-keeps-inv/sibling-v-le/README-ja.md) — 隣り合う同じ列の兄弟 `u < w` で `v(w) ≤ v(u)`（`HSibColV3`）
+      - 🚨 [qr-no-switch](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qr-no-switch/README-ja.md) — qr の場合: `x` の前の最後の子での引き金は、最後の列を除いても消えない（`QRNoSwitchD`）
+      - 🚨 [c2-root-frames](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/README-ja.md) — C2 の場合: すべての `M[n]` で `r` の枠が種の性質を満たす（`SeedFr QPF`・`SeedFr QVF`）
+      - 🚨 [qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README-ja.md) — qn の場合: `s′ = v_N(q)` の成分は押さえられる（`T2SeedQNDomF`）
+    - 🚨 [c2-kids](std-has-inv/expand-t2-keeps-inv/c2-kids/README-ja.md) — C2 の場合: `M[n]` での `r` の数える子の値（`C2Kids6`）
+    - 🚨 [c2-root-rel](std-has-inv/expand-t2-keeps-inv/c2-root-rel/README-ja.md) — C2 の場合: すべての数える子から作る `o(r)` の引数は増えない（`T2C2RootRel4`）
+    - 🚨 [sibling-v-le](std-has-inv/expand-t2-keeps-inv/sibling-v-le/README-ja.md) — 隣り合う同じ列の兄弟 `u < w` で `v(w) ≤ v(u)`（`HSibColV3`）
     - 🟡 [t2-copy-frames](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/README-ja.md) — `M[n]` の写しの枠が成分の条件を満たす
-      - ⬜ [fd-shift](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/README-ja.md) — 本当の写しの枠で、`FrameDom` はシフトで保たれる（`FDshAt`）
-      - ⬜ [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README-ja.md) — qn の場合: `r` の段での `s′ = v_N(q)` の成分（`T2VRAQNDom`）
-      - ⬜ [vra-seed-c](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/README-ja.md) — C の場合: `M[n]` での `r` の枠が `VSmallRAll` の条件を満たす（`T2VRASeedC`）
-      - ⬜ [vra-copy-esc](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/README-ja.md) — 写しの枠で 3 つの上界を外れる成分は、元の列の段にある（`T2VRACopyEsc2`）
-      - ⬜ [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README-ja.md) — 写しの枠で `V′` の成分は押さえられる（`VDomU`）
-      - ⬜ [kag-prefix](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/README-ja.md) — 写しの枠で `a` と `s − V` の成分は押さえられる（`KAG2P`）
+      - 🚨 [fd-shift](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/README-ja.md) — 本当の写しの枠で、`FrameDom` はシフトで保たれる（`FDshAt`）
+      - 🚨 [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README-ja.md) — qn の場合: `r` の段での `s′ = v_N(q)` の成分（`T2VRAQNDom`）
+      - 🚨 [vra-seed-c](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/README-ja.md) — C の場合: `M[n]` での `r` の枠が `VSmallRAll` の条件を満たす（`T2VRASeedC`）
+      - 🚨 [vra-copy-esc](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/README-ja.md) — 写しの枠で 3 つの上界を外れる成分は、元の列の段にある（`T2VRACopyEsc2`）
+      - 🚨 [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README-ja.md) — 写しの枠で `V′` の成分は押さえられる（`VDomU`）
+      - 🚨 [kag-prefix](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/README-ja.md) — 写しの枠で `a` と `s − V` の成分は押さえられる（`KAG2P`）
 - 🟡 [eval-order-preserving](eval-order-preserving/README-ja.md) — `B < A` ならば `eval(B) < eval(A)`
 - 🟡 [eval-surjective](eval-surjective/README-ja.md) — 極限より下の標準形の項は、ある標準形 `B` の `eval(B)` である
   - 🟡 [right-path](eval-surjective/right-path/README-ja.md) — `eval(A)` の右端の道は、最後の列に届く列の道に従う
@@ -66,11 +66,11 @@
     - ✅ [lb-engine](eval-surjective/fsd-lower-bound/lb-engine/README-ja.md) — 1 つの枠についての項の補題と、上下の組を鎖に沿って運ぶエンジン
     - 🟡 [lb-t1](eval-surjective/fsd-lower-bound/lb-t1/README-ja.md) — `t = 1` の下界（`HEngPath`）
     - 🟡 [lb-t0](eval-surjective/fsd-lower-bound/lb-t0/README-ja.md) — `t = 0` の下界（`HCntAtG0`・`HCntStep0`）
-    - ⬜ [lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README-ja.md) — `t = 2` の、最後の根での下界（`HCntRoot2`）
-      - ⬜ [engine-on-call-set](eval-surjective/fsd-lower-bound/lb-t2/engine-on-call-set/README-ja.md) — `DepX`・`glueQ` に縛られない、任意の呼び出しの集合についてのエンジン
-      - ⬜ [lb-t2-cnt](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-cnt/README-ja.md) — `x` が `q = P_0(x)` の数える子のときの `HCntRoot2`
-      - ⬜ [lb-t2-bump](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/README-ja.md) — `x` が `q = P_0(x)` の bump の子のときの `HCntRoot2`
-      - ⬜ [lb-t2-upg](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-upg/README-ja.md) — `x − 1` が `x` へ上げるときの `HCntRoot2`
+    - 🚨 [lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README-ja.md) — `t = 2` の、最後の根での下界（`HCntRoot2`）
+      - 🚨 [engine-on-call-set](eval-surjective/fsd-lower-bound/lb-t2/engine-on-call-set/README-ja.md) — `DepX`・`glueQ` に縛られない、任意の呼び出しの集合についてのエンジン
+      - 🚨 [lb-t2-cnt](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-cnt/README-ja.md) — `x` が `q = P_0(x)` の数える子のときの `HCntRoot2`
+      - 🚨 [lb-t2-bump](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/README-ja.md) — `x` が `q = P_0(x)` の bump の子のときの `HCntRoot2`
+      - 🚨 [lb-t2-upg](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-upg/README-ja.md) — `x − 1` が `x` へ上げるときの `HCntRoot2`
 
 ## ポイント
 
@@ -78,7 +78,7 @@
   `translation_surj_res39`（`V3LBT0B.lean`）。名前空間は `Ytosk.V3Main.SeedPF`。全体のビルドは通っていて
   （1455 jobs）、`sorry` はなく、公理は `propext`・`Classical.choice`・`Quot.sound`。
 - このツリーの未証明の補題は、この 2 つの定理の仮定とちょうど一致する: 「順序保存の残り」17 個
-  （`std-has-inv` の下の ⬜ の葉。そのうち `SeedVFResV3R21` は 3 つのディレクトリに分けてある）と、
+  （`std-has-inv` の下の 🚨 の葉。そのうち `SeedVFResV3R21` は 3 つのディレクトリに分けてある）と、
   `HCntRoot2`（`eval-surjective/fsd-lower-bound/lb-t2`）。
 - 順序保存と全射は、どちらも `std-has-inv` に依存する。順序保存にはほかに何も要らない。
   全射には、加えて `lb-t2` だけが要る。

@@ -4,7 +4,7 @@
 
 case C: the frames of `r` in `M[n]` satisfy the condition of `VSmallRAll` (`T2VRASeedC`)
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

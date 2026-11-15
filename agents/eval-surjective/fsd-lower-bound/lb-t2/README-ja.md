@@ -4,7 +4,7 @@
 
 `t = 2` の、最後の根での下界（`HCntRoot2`）
 
-状態: ⬜ 未証明
+状態: 🚨 未証明
 
 ## 補題
 
@@ -16,10 +16,10 @@ Lean: `WfCofC3.HCntRoot2` (`WfCofC3.lean`); design note `HCntV2` in the same fil
 
 ## ツリー
 
-- ⬜ [engine-on-call-set](engine-on-call-set/README-ja.md) — `DepX`・`glueQ` に縛られない、任意の呼び出しの集合についてのエンジン
-- ⬜ [lb-t2-cnt](lb-t2-cnt/README-ja.md) — `x` が `q = P_0(x)` の数える子のときの `HCntRoot2`
-- ⬜ [lb-t2-bump](lb-t2-bump/README-ja.md) — `x` が `q = P_0(x)` の bump の子のときの `HCntRoot2`
-- ⬜ [lb-t2-upg](lb-t2-upg/README-ja.md) — `x − 1` が `x` へ上げるときの `HCntRoot2`
+- 🚨 [engine-on-call-set](engine-on-call-set/README-ja.md) — `DepX`・`glueQ` に縛られない、任意の呼び出しの集合についてのエンジン
+- 🚨 [lb-t2-cnt](lb-t2-cnt/README-ja.md) — `x` が `q = P_0(x)` の数える子のときの `HCntRoot2`
+- 🚨 [lb-t2-bump](lb-t2-bump/README-ja.md) — `x` が `q = P_0(x)` の bump の子のときの `HCntRoot2`
+- 🚨 [lb-t2-upg](lb-t2-upg/README-ja.md) — `x − 1` が `x` へ上げるときの `HCntRoot2`
 
 ## ポイント
 

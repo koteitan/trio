@@ -4,7 +4,7 @@
 
 case qn: the components of `s′ = v_N(q)` are dominated (`T2SeedQNDomF`)
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

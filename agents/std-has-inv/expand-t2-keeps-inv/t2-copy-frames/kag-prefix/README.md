@@ -4,7 +4,7 @@
 
 the components of `a` and of `s − V` are dominated at each copy frame (`KAG2P`)
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

@@ -4,7 +4,7 @@
 
 case C2: the values of the counted children of `r` in `M[n]` (`C2Kids6`)
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 

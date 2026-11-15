@@ -4,7 +4,7 @@
 
 the lower bound for `t = 2` at the last root (`HCntRoot2`)
 
-Status: ⬜ open
+Status: 🚨 open
 
 ## Lemma
 
@@ -16,10 +16,10 @@ Lean: `WfCofC3.HCntRoot2` (`WfCofC3.lean`); design note `HCntV2` in the same fil
 
 ## Tree
 
-- ⬜ [engine-on-call-set](engine-on-call-set/README.md) — the engine for an arbitrary set of calls, not tied to `DepX` and `glueQ`
-- ⬜ [lb-t2-cnt](lb-t2-cnt/README.md) — `HCntRoot2` when `x` is a counted child of `q = P_0(x)`
-- ⬜ [lb-t2-bump](lb-t2-bump/README.md) — `HCntRoot2` when `x` is the bump child of `q = P_0(x)`
-- ⬜ [lb-t2-upg](lb-t2-upg/README.md) — `HCntRoot2` when `x − 1` upgrades to `x`
+- 🚨 [engine-on-call-set](engine-on-call-set/README.md) — the engine for an arbitrary set of calls, not tied to `DepX` and `glueQ`
+- 🚨 [lb-t2-cnt](lb-t2-cnt/README.md) — `HCntRoot2` when `x` is a counted child of `q = P_0(x)`
+- 🚨 [lb-t2-bump](lb-t2-bump/README.md) — `HCntRoot2` when `x` is the bump child of `q = P_0(x)`
+- 🚨 [lb-t2-upg](lb-t2-upg/README.md) — `HCntRoot2` when `x − 1` upgrades to `x`
 
 ## Points
 
