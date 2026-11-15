@@ -15,13 +15,13 @@
 3. `q = P_0(x) ≠ r` のとき: `o_N(q)` は標準形、`N` での `q` の数える子の値は左から右へ増えない
 4. `AbsWNxU M N x ρ σ` と `NotBumpKidXU M N x ρ σ`（`t0-absorb` と同じ組）
 
-下の 2 つの子から証明済み。`t2Below_of_seedG_absW` は `translation_order_res30` の仮定 `hBXU2` とちょうど同じ型で、`T2AtV3 T2BelowSeedAtG` と `T2AtV3 T2BelowAbsAtW` をとる（`draft_fit.lean` が、その仮定に型が合うことを確かめている）。
+下の 2 つの子から証明済み。`t2Below_of_seedH_absW` は `translation_order_res30` の仮定 `hBXU2` とちょうど同じ型で、`T2AtV3 T2BelowSeedAtH` と `T2AtV3 T2BelowAbsAtW` をとる（`draft_fit.lean` が、その仮定に型が合うことを確かめている）。
 
-Lean: `T2BelowAtV3U2`, `T2BelowResXU2` (`V3T2BelowNarrow.lean`), `T2Seed` (`V3ExpT2BA.lean`), `good_below_of` (`V3ExpT2BX.lean`); `q_group` (`V3ABlwQ.lean`), `t2Below_of_seed_abs` (`V3ABlwSplit.lean`), `seed_dec_notC` (`V3ABlwDec.lean`), `rclaimU_vacuous` (`V3ABlwRw.lean`), `seedFactsD_of_rel` (`V3ABlwRel.lean`), `absAt_of_not_lt` (`V3ABlwAbs.lean`), `seedRel_sv` (`V3ABlwSV.lean`), `hiAt_of_rer`, `svClosed_of_core`, `t2Below_of_seedG_absW` (`V3ABlwCore.lean`)
+Lean: `T2BelowAtV3U2`, `T2BelowResXU2` (`V3T2BelowNarrow.lean`), `T2Seed` (`V3ExpT2BA.lean`), `good_below_of` (`V3ExpT2BX.lean`); `q_group` (`V3ABlwQ.lean`), `t2Below_of_seed_abs` (`V3ABlwSplit.lean`), `seed_dec_notC` (`V3ABlwDec.lean`), `rclaimU_vacuous` (`V3ABlwRw.lean`), `seedFactsD_of_rel` (`V3ABlwRel.lean`), `absAt_of_not_lt` (`V3ABlwAbs.lean`), `seedRel_sv` (`V3ABlwSV.lean`), `hiAt_of_rer`, `svClosed_of_core` (`V3ABlwCore.lean`), `core_of_fs`, `t2Below_of_seedH_absW` (`V3ABlwFs.lean`), `seedRelN_of_fs` (`V3ABlwFsN.lean`)
 
 ## ツリー
 
-- 🚨 [t2-seed-facts](t2-seed-facts/README-ja.md) — 各 `M[n]` の種 `r` で: `o_M(r)` と `o_N(r)` の引数の関係 `SeedRelN`（sv の場合は閉じた形の核心 `SVCore`）。C の場合は `r` の数える子の減少も（`T2BelowSeedAtG`）
+- 🚨 [t2-seed-facts](t2-seed-facts/README-ja.md) — 各 `M[n]` の種 `r` で: `o_M(r)` と `o_N(r)` の引数の関係 `SeedRelN`（sv の場合は閉じた形についての等式 1 つ `SVFs`）。C の場合は `r` の数える子の減少も（`T2BelowSeedAtH`）
 - 🚨 [t2-absorb](t2-absorb/README-ja.md) — `t = 2` の吸収の入力、`bnd = x`。bump の項が下がる列で（`T2BelowAbsAtW`）
 
 ## ポイント

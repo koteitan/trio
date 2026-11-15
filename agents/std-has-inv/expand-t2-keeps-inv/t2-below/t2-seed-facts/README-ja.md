@@ -2,7 +2,7 @@
 
 # t2-seed-facts
 
-各 `M[n]` の種 `r` で: `o_M(r)` と `o_N(r)` の引数の関係 `SeedRelN`（sv の場合は閉じた形の核心 `SVCore`）。C の場合は `r` の数える子の減少も（`T2BelowSeedAtG`）
+各 `M[n]` の種 `r` で: `o_M(r)` と `o_N(r)` の引数の関係 `SeedRelN`（sv の場合は閉じた形についての等式 1 つ `SVFs`）。C の場合は `r` の数える子の減少も（`T2BelowSeedAtH`）
 
 状態: 🚨 未証明
 
@@ -19,9 +19,9 @@ sv の場合以外: `n ≥ 2`（`1 ≤ m < n` で `M[m]` の `Good3` を仮定�
   - `RelR V X′ X`: 段 `u ≤ V`、`X′ < c ≤ X` である `c`、`g ∈ comps u X′` のすべてについて、`g < X′`、または `{0} ∪ comps u c ∪ comps u V` のある `d` で `g ≤ d`
 - C の場合（`q = P_0(x) ≠ r` で、`q` が `M` での `r` の最後の数える子でない）: `N` での `r` の数える子の値は左から右へ増えない
 
-sv の場合（`q = r` で、`x − 1` が `x` へ上げる）は、`M` と `T = M.take x` だけについての主張（`SVCore M ρ r L`）: `o_M(r) = ψ_V(X)`、`X₁` を `o_T(r)` の引数、`X_k = σ^k(X₁)`、`σ = sh V (V+1)` として、すべての `k ≥ 1` で `X_k < X`、`REr X X_k`、`RelR V X_k X`。
+sv の場合（`q = r` で、`x − 1` が `x` へ上げる）は、`M` と `T = M.take x` だけについての主張（`SVFs M ρ r L`）: `o_M(r) = ψ_V(X)`、`X₁` を `o_T(r)` の引数、`X_k = σ^k(X₁)`、`σ = sh V (V+1)` として、すべての `k ≥ 1` で、範囲内の自然数 `j`（`ValidLt X j`）があって `X_k = fs X j`（`X` の基本列の `j` 番目）であり、`X_k` は `X` から最後の加数を除いたものではない。
 
-Lean: `SeedRelN`, `SVCore`, `hiAt_of_rer`, `svClosed_of_core`, `T2BelowSeedAtG`, `t2Below_of_seedG_absW` (`V3ABlwCore.lean`)。`SeedRel`, `seedFactsD_of_rel` (`V3ABlwRel.lean`)。`SVClosed`, `seedRel_sv` (`V3ABlwSV.lean`)。以前の形 `T2BelowSeedAtF` (`V3ABlwSV.lean`), `T2BelowSeedAtE` (`V3ABlwRel.lean`), `T2BelowSeedAt` (`V3ABlwSplit.lean`), `T2BelowSeedAtC` (`V3ABlwDec.lean`), `T2BelowSeedAtD`, `RwAbove` (`V3ABlwRw.lean`)
+Lean: `SVFs`, `core_of_fs`, `svCore_of_fs`, `T2BelowSeedAtH`, `t2Below_of_seedH_absW` (`V3ABlwFs.lean`)。`seedRelN_of_fs` (`V3ABlwFsN.lean`)。`SeedRelN`, `SVCore`, `hiAt_of_rer`, `svClosed_of_core` (`V3ABlwCore.lean`)。`SeedRel`, `seedFactsD_of_rel` (`V3ABlwRel.lean`)。`SVClosed`, `seedRel_sv` (`V3ABlwSV.lean`)。以前の形 `T2BelowSeedAtG` (`V3ABlwCore.lean`), `T2BelowSeedAtF` (`V3ABlwSV.lean`), `T2BelowSeedAtE` (`V3ABlwRel.lean`), `T2BelowSeedAt` (`V3ABlwSplit.lean`), `T2BelowSeedAtC` (`V3ABlwDec.lean`), `T2BelowSeedAtD`, `RwAbove` (`V3ABlwRw.lean`)
 
 ## ツリー
 
@@ -29,10 +29,14 @@ Lean: `SeedRelN`, `SVCore`, `hiAt_of_rer`, `svClosed_of_core`, `T2BelowSeedAtG`,
 
 ## ポイント
 
+- 等式 1 つからの sv の場合（証明済み、`svCore_of_fs`・`core_of_fs`）: 自然数の添字での基本列の元 `fs X j` は `X` より小さく（`fs_lt`）、`fs X j ◁ X` を満たし（`lhd_fs`・`lhd_natT_z`）、よって `RelR V (fs X j) X`。`fs` は最後の加数に作用する（`fs_app`）ので、`X` との違いは右端だけである。だから `SVFs` から `SVCore`（`X_k < X`、`REr X X_k`、`RelR V X_k X`）が出て、そこから `SVClosed`、各 `M[n]` の各付値での `SeedRel` が出る。例: `M = (0,0,0)(1,1,1)(2,1,0)(1,1,1)`、`V = 0`、`X = ψ_ω(Ω_ω)`、`X₁ = ψ_ω(Ω_1)`、`X_k = ψ_ω(Ω_{k+1}) = fs X (k+1)`。
+- `SVFs` の測定（`../probe_svfs.py`、`../svfs_small_cap20000.log`。79 集合から各 20000 行列を抽出）: sv の場合の歩 20,826 個、`k = 1, …, 4`、83,304 件、失敗 0。そのすべてで `X` の共終数の類は `ω` である（だから `ValidLt` はどの添字でも成り立つ）。最小の添字は 79,416 件で `j = k + 1`、残りで `k + 2, …, k + 5`。
+- ほかの場合の `o_N(r)` の引数 `X′` についての同じ条件（`../probe_fsarg.py`、`../fsarg_small_cap6000.log`。79 集合から各 6000 行列を抽出、`n = 2, 3`）: ある自然数 `j` で `X′ = fs X j` となるのは、C1 の 9,964 件すべて（と sv の 18,372 件すべて）、qr の 113,882 件中 59,336 件（ちょうど `X′ ◁ X` が成り立つ件）、qn の 63,020 件中 23,894 件。C2 の 2,038 件では 1 件もない。成り立つ所では、これと `X′` の標準形・加数が高いことから `SeedRelN` が出る（`seedRelN_of_fs`）。qr・qn・C2 については補題の形にならない。
+- 偽の形: 同じ等式を `fsD` と添字の条件 `DV` で書いたもの（`fsD_lt`・`lhd_fsD`）。`X` の共終数の類が `ω` のとき `DV X j` は偽で、測定した sv の件はすべてそうである。
 - `SeedRel` は、`SeedRelN` に「`X` の加数はすべて `Ω_{V+1}` 以上」を足したもの。この欄は `X′ < X`、`X′` の加数が高いこと、`REr` から出る（`hiAt_of_rer`・`seedRel_of_N`）。`SVClosed` は、`SVCore` に反復の標準形と加数が高いことを足したもの。これらは証明済み（`svClosed_of_core`: `isOT_shIt`、および `T2SeedSVFix.hi` と `allGe_sh`）。
 - `SeedRel` から出るもの（証明済み、`seedFactsD_of_rel`）: すべての `U` での `RClaimU U ρ σ r`、`REr`、`o_N(r) ◁ o_M(r)`、`o_N(r)` の標準形。加数が高いので `H V X = X`、`H V X′ = X′`（`H_of_high`）。`RelR` から `RelRU` が出る。`V` の成分 `d` で押さえられる成分は、`RClaimU` の前提で処理する。`RelR V X′ X` から `PRelA V X′ X`、よって `◁`（`lhdE_psi_of_prelA`）。標準形は Buchholz 氏の補題 3.4（`closed_of_relR`）。
-- sv の場合の閉じた形（証明済み、`seedRel_sv`）: `seed_r_value_svV3` で `o_N(r) = ψ_V(σ^{n−1}(X₁))`。その入力 `SVRel` は歩の文脈で証明済み（`sv_rw_ofV3`・`t2SVStrict_holds`）で、もう 1 つの入力である `N` での `r` の数える子の減少は `seed_dec_notC`。だから `SVClosed` から、各 `M[n]` の各付値での `SeedRel` が出る。直接の測定（`../probe_sv.py`、`../sv_small_cap20000.log`。79 集合から各 20000 行列を抽出）: sv の場合の歩 20,826 個、`k = 1, …, 4`、83,304 件、どの欄も失敗 0。閉じた形は 41,652 回の照合（`k = 1, 2`）のすべてで評価器の値と一致する。
-- `SeedRel` がどこかで強すぎると分かった場合のために、弱い形でも足りることを証明してある: `T2BelowSeedAtF` と `T2BelowSeedAtE`（すべての欄のある `SeedRel`。`T2BelowSeedAtE` ではすべての場合に、閉じた形なしで）、`T2BelowSeedAtC`（`t2-below` の 4 欄そのまま、減少は C の場合だけ）と、`T2BelowSeedAtD`（さらに `RClaimU` は `RwAbove M ρ r` のときだけ。`RwAbove` は、`r` がある `k` の最後の数える子で、`k` の `r` での枠が `M` で書き換えること。そうでなければ `r` に道の段がなく、`RClaimU` は前件が空で成り立つ。`rclaimU_vacuous`）。
+- sv の場合の閉じた形、等式の 1 つ手前の段（証明済み、`seedRel_sv`）: `seed_r_value_svV3` で `o_N(r) = ψ_V(σ^{n−1}(X₁))`。その入力 `SVRel` は歩の文脈で証明済み（`sv_rw_ofV3`・`t2SVStrict_holds`）で、もう 1 つの入力である `N` での `r` の数える子の減少は `seed_dec_notC`。だから `SVClosed` から、各 `M[n]` の各付値での `SeedRel` が出る。直接の測定（`../probe_sv.py`、`../sv_small_cap20000.log`。79 集合から各 20000 行列を抽出）: sv の場合の歩 20,826 個、`k = 1, …, 4`、83,304 件、どの欄も失敗 0。閉じた形は 41,652 回の照合（`k = 1, 2`）のすべてで評価器の値と一致する。
+- `SVFs` か `SeedRel` がどこかで強すぎると分かった場合のために、弱い形でも足りることを証明してある: `T2BelowSeedAtG`（sv の場合は `SVCore`）、`T2BelowSeedAtF` と `T2BelowSeedAtE`（すべての欄のある `SeedRel`。`T2BelowSeedAtE` ではすべての場合に、閉じた形なしで）、`T2BelowSeedAtC`（`t2-below` の 4 欄そのまま、減少は C の場合だけ）と、`T2BelowSeedAtD`（さらに `RClaimU` は `RwAbove M ρ r` のときだけ。`RwAbove` は、`r` がある `k` の最後の数える子で、`k` の `r` での枠が `M` で書き換えること。そうでなければ `r` に道の段がなく、`RClaimU` は前件が空で成り立つ。`rclaimU_vacuous`）。
 - `SeedRel` の欄ごとの測定（`../probe_rel.py`。`relR` は `tools/lhd_exact.py` で厳密に判定。断らない限り `n = 2, 3`）:
   - 100 MB 未満の 79 集合のすべての行列（5,142,121 行列。`../rel_full_part0.log`・`../rel_full_A.log`・`../rel_full_B.log`）: 2,116,124 件、どの欄も失敗 0
   - 大きい 7 集合から各 100,000 行列を抽出（`../rel_big_cap100000.log`）: 344,746 件、どの欄も失敗 0（その前の、各 20000 行列の抽出 `../rel_big_cap20000.log` では 68,942 件、失敗 0）。この 7 集合は全数では測っていない
