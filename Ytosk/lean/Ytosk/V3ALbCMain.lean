@@ -218,6 +218,30 @@ theorem clsCnt_of_not {A : Mat}
     rw [show A.length - 1 - 1 = i by omega]; exact hi
   · omega
 
+/-- In class cnt the last column is a counted child of its parent. -/
+theorem clsCnt_counted {A : Mat} (h : ClsCnt A) {q : Nat} (hq : par A 0 (A.length - 1) = some q) :
+    Counted A q (A.length - 1) := by
+  refine ⟨h.1 q hq, fun hu => ?_⟩
+  have hu1 := hu.1
+  unfold isUpg at hu1
+  obtain ⟨k0, _, hk0⟩ := List.any_eq_true.mp hu1
+  exact h.2 k0 (of_decide_eq_true hk0)
+
+/-- The class is not empty: `(0,0,0)(1,1,1)`. -/
+example : ClsCnt [(0, 0, 0), (1, 1, 1)] := by
+  refine ⟨fun q hq => ?_, fun i hi => ?_⟩
+  · have h0 : par [(0, 0, 0), (1, 1, 1)] 0 1 = some 0 := by decide
+    have hq' : par [(0, 0, 0), (1, 1, 1)] 0 1 = some q := hq
+    rw [h0] at hq'; cases hq'; decide
+  · rcases Nat.lt_or_ge i 2 with h | h
+    · have h01 : i = 0 ∨ i = 1 := by omega
+      rcases h01 with rfl | rfl
+      · revert hi; decide
+      · revert hi; decide
+    · unfold upg at hi
+      rw [if_pos (Or.inl (entry_out (show ([(0, 0, 0), (1, 1, 1)] : Mat).length ≤ i from h) 1))] at hi
+      cases hi
+
 open Ytosk.WfCofH2 Ytosk.WfCofH3 Ytosk.WfCofC1 Ytosk.WfCofC3 in
 /-- **`HCntRoot2` restricted to class cnt.** -/
 def HCntRoot2Cnt : Prop :=

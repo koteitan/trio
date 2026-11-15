@@ -1,0 +1,21 @@
+56941 B-high=True
+170823 B-prefix=True
+170823 J=True
+170823 LB=True
+170823 LBs=True
+170823 UB=True
+37511 bump q=r=False
+56941 cl-last=True
+37511 class x: bump
+56941 class x: cnt
+9186 class x: upg
+56941 cnt q=r=True
+56941 noupg=True
+56941 old-form=True
+170823 rootLB=True
+9186 upg q=r=True
+170823 vN=True
+4672 vx=False
+52269 vx=True
+EX bump q=r (3, '(0,0,0)(1,1,1)(2,1,1)', None)
+EX vx (4, '(0,0,0)(1,1,1)(1,1,0)(2,2,1)', None)
