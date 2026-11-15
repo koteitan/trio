@@ -1,0 +1,10 @@
+=== totals over 7 sets, 1974273 matrices (CAP=300000)
+equal: first counted, upg(c)=i 3088231
+frames 49540163
+keep: first counted, upg(c)=i, last counted 3088231
+keep: first counted, upg(c)=i, not last counted 111604
+matrices 1974270
+=== smallest examples
+equal: first counted, upg(c)=i (4, '(0,0,0)(1,1,1)(2,1,0)(3,2,1)', '(1, 2)')
+keep: first counted, upg(c)=i, last counted (4, '(0,0,0)(1,1,1)(2,1,0)(3,2,1)', '(1, 2)')
+keep: first counted, upg(c)=i, not last counted (5, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(2,0,0)', '(1, 2)')
