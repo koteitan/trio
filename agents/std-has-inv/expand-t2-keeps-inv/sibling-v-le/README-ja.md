@@ -10,16 +10,16 @@
 
 標準形 `N ≠ SRO` と付値 `τ`（`Cons`・`Rk`・`Good3`）について: `u < w` が `p` の子で、その間に `p` の子がなく、`col u = col w ≠ bump N p`、両方が `p` の数える子ではなく、`w` が「子を持つ bump の子」を持つとする。このとき `v(w) ≤ v(u)`。
 
-下の 2 つの子と、順序の側のほかの 16 個の残りから証明されている: `hSibColV3_of_route4`（`V3ASibCopy0.lean`）。証明は、兄弟の比較 `SibColW M ρ` を `Inv3V3` の横に置いて `Std.exp` の帰納法で運ぶ。
+下の 2 つの子と、順序の側のほかの 16 個の残りから証明されている: `hSibColV3_of_route5`（`V3ASibCopy2.lean`）。証明は、兄弟の比較 `SibColW M ρ` を `Inv3V3` の横に置いて `Std.exp` の帰納法で運ぶ。
 
-Lean: `HSibColV3`, `SibColU3`, `sibColU_of_3` (`V3SibColLeaf.lean`), `decPSibM_of_sibCol` (`V3SibMerge.lean`); `v_lt_of_upg_under_bump`, `upg_leaf_under_bump`, `HSibColV4`, `hSibColV3_of_4` (`V3ASibInfl.lean`); `HSibR1`, `HSibR2`, `hSibColV3_iff_R` (`V3ASibSplit.lean`); `sibColW_take_x`, `sibColW_prefix`, `inv3V3_sib_all`, `hSibColV3_of_joint` (`V3ASibCarry.lean`); `loc_or_infl_drop`, `loc_or_infl_prefix`, `sib_before_copies`, `sibStepV3_of_U4` (`V3ASibStep.lean`); `sibBase_holds` (`V3ASibBase.lean`); `expOutV3S_2`, `hSibColV3_of_route` (`V3ASibLocal.lean`); `stepMonoV3_t2` (`V3ASibMono2.lean`); `stepMonoV3_t0`, `hSibColV3_of_route3` (`V3ASibMono0.lean`); `sibCopy_t0`, `hSibColV3_of_route4` (`V3ASibCopy0.lean`)
+Lean: `HSibColV3`, `SibColU3`, `sibColU_of_3` (`V3SibColLeaf.lean`), `decPSibM_of_sibCol` (`V3SibMerge.lean`); `v_lt_of_upg_under_bump`, `upg_leaf_under_bump`, `HSibColV4`, `hSibColV3_of_4` (`V3ASibInfl.lean`); `HSibR1`, `HSibR2`, `hSibColV3_iff_R` (`V3ASibSplit.lean`); `sibColW_take_x`, `sibColW_prefix`, `inv3V3_sib_all`, `hSibColV3_of_joint` (`V3ASibCarry.lean`); `loc_or_infl_drop`, `loc_or_infl_prefix`, `sib_before_copies`, `sibStepV3_of_U4` (`V3ASibStep.lean`); `sibBase_holds` (`V3ASibBase.lean`); `expOutV3S_2`, `hSibColV3_of_route` (`V3ASibLocal.lean`); `stepMonoV3_t2` (`V3ASibMono2.lean`); `stepMonoV3_t0`, `hSibColV3_of_route3` (`V3ASibMono0.lean`); `sibCopy_t0` (`V3ASibCopy0.lean`); `sibCopy_t2_step`, `sibColW_expand_t2`, `hSibColV3_of_route5` (`V3ASibCopy2.lean`)
 
 ## ツリー
 
 - 🚨 [pair-before-copies](pair-before-copies/README-ja.md) — 型 `t = 1` の歩で、`M[n]` の写しより前の兄弟の組について `v_N(w) ≤ v_M(w)`（`StepMonoSib1`）
-- 🚨 [pair-in-copies](pair-in-copies/README-ja.md) — 型 `t = 1` または `t = 2` の歩で、`M[n]` の写しに届く兄弟の組について `v_N(w) ≤ v_N(u)`（`SibCopyU12`）
+- 🚨 [pair-in-copies](pair-in-copies/README-ja.md) — 型 `t = 1` の歩で、`M[n]` の写しに届く兄弟の組について `v_N(w) ≤ v_N(u)`（`SibCopyU1`）
 
-依存（子ではない）: 順序の側のほかの残り。`hSibColV3_of_route4` の仮定である: [frame-holds](../../frame-holds/README-ja.md)、[drop-keeps-inv](../../drop-keeps-inv/README-ja.md)、[t0-absorb](../../expand-t0-keeps-inv/t0-absorb/README-ja.md)、[t0-seeds](../../expand-t0-keeps-inv/t0-seeds/README-ja.md)、[t1-qr-inputs](../../expand-t1-keeps-inv/t1-qr-inputs/README-ja.md)、[t1-qn-inputs](../../expand-t1-keeps-inv/t1-qn-inputs/README-ja.md)、[t2-below](../t2-below/README-ja.md)、[t2-seed-frames](../t2-seed-frames/README-ja.md)、[c2-kids](../c2-kids/README-ja.md)、[c2-root-rel](../c2-root-rel/README-ja.md)、[t2-copy-frames](../t2-copy-frames/README-ja.md)
+依存（子ではない）: 順序の側のほかの残り。`hSibColV3_of_route5` の仮定である: [frame-holds](../../frame-holds/README-ja.md)、[drop-keeps-inv](../../drop-keeps-inv/README-ja.md)、[t0-absorb](../../expand-t0-keeps-inv/t0-absorb/README-ja.md)、[t0-seeds](../../expand-t0-keeps-inv/t0-seeds/README-ja.md)、[t1-qr-inputs](../../expand-t1-keeps-inv/t1-qr-inputs/README-ja.md)、[t1-qn-inputs](../../expand-t1-keeps-inv/t1-qn-inputs/README-ja.md)、[t2-below](../t2-below/README-ja.md)、[t2-seed-frames](../t2-seed-frames/README-ja.md)、[c2-kids](../c2-kids/README-ja.md)、[c2-root-rel](../c2-root-rel/README-ja.md)、[t2-copy-frames](../t2-copy-frames/README-ja.md)
 
 ## ポイント
 
@@ -40,7 +40,9 @@ Lean: `HSibColV3`, `SibColU3`, `sibColU_of_3` (`V3SibColLeaf.lean`), `decPSibM_o
   - 展開 `N = M[n]`、`n ≥ 2`、`w < x` の組: `sib_before_copies`。その組は `M` の組である。`v_N(u) = v_M(u)` であるか、`N` の増大の場合である（`N` の接頭辞を `N.take x = M.take x` までたどる `loc_or_infl_prefix`、`M` からの `loc_or_infl_drop`）。したがって要るのは `v_N(w) ≤ v_M(w)` だけ（`StepMonoSibV3`）。
   - すべての `i < x` での `v_N(i) ≤ v_M(i)`: `t = 2`（`stepMonoV3_t2`、残り `T2BelowAtV3U2` から）と `t = 0`（`stepMonoV3_t0`、`t = 0` の残りから）。`t = 2` では、エンジンは根の比較の手前でこれを持っていて（`t2_assembleRootXU` の `hoff`・`hdl`）、根だけを残す。`V3ASibMono2.lean` は `t2_assembleRootXU`、それを呼ぶ 3 つの補題、`t2_rootV3U` を、結論を替えて繰り返している（写しはスクリプトで作った。証明は最後の歩まで同じ）。`t = 0` では `N` の値が具体的に書ける（`t0_vals`、`T0DFU0`）。
   - 展開、`x ≤ w` の組（写し）、`t = 0`: `sibCopy_t0`。写しは元と同じ列で、その中の `v` の値は具体的に書ける（`t0_vals`）: 写し `k < n − 1` では `M` の値、最後の写しでは `M.take x` の値。写しの列の下の組は、`M` の組か `M.take x` の組のシフトである（`children_copy0`）。写しの根の組では `v_N(w) ∈ {ρ.v r, ρ′.v r}`、`v_N(u) = ρ.v r`。
+  - 展開、`x ≤ w` の組、`t = 2`: `sibCopy_t2_step`、`sibColW_expand_t2`。`P = M[n − 1]` として: `N` の `x < w` の組 `(u, w)` は、`P` の組を `L` だけシフトしたもので、`P` で同じ列、同じガードを持つ（`children_shift2`、`col_copy2`、`SibDec`、`le1_window`）。写しの事実（`copy_facts_gexp`）は、ガードつきの列で `v_N(i + L) = shf V V′ (v_P(i))`、ほかの列で `v_N(i + L) = v_P(i)` を与え、`shf` は狭義単調（`shf_lt_shf`）。`P` の比較は、`n = 2` では接頭辞の場合、`n ≥ 3` では帰納法の仮定。写しの根 `x` の行 2 は 0。
   - 2 つの不変条件を合わせた帰納法: `inv3V3_sib_all`、`hSibColV3_of_joint`。これは、`M` とその真の接頭辞の兄弟の比較を局所的な入力としたエンジンの出力（`ExpOutV3S t`）を要る。`t = 0, 1` のエンジンは兄弟の比較を読まない。`t = 2`: `expOutV3S_2`（`V3ASibLocal.lean`）は、それを読む 3 つの補題を局所的な形で述べ直し（`seedVFResV3R20_ofL`、`seedVFResV3R8_ofL`、`seedVFResV3R2_ofL`）、`inv3V3_res30` の変換を 1 つの歩で繰り返す。
+- 残っているもの: 型 `t = 1` の歩での 2 つの主張（子）。`t = 1` のエンジン（`qr_chainV3f_step`、`t1_chainB`）が返すものは、`t = 0`・`t = 2` のエンジンより少ない: 子を見る。
 - 以前の道「主張を展開で運ぶ」がうまくいかなかった理由と、直った理由: 「写しより前の組で値が変わる」。`v(u)` が変わるなら増大の場合になる。`v(w)` の変化は減少である。
 - この道の測定（`route.py`、`route_cap3000.log`: 79 集合、各集合で最大 3,000 行列、`N = M[n]`、`n = 2, 3`、`P = M[n − 1]`。失敗 0）。すべての `i < x` で `v_N(i) ≤ v_M(i)` と `o_N(i) ≤ o_M(i)`（歩の数: `t = 0` が 87,918、`t = 1` が 180,306、`t = 2` が 119,666）。`w < x` の残りの組（`t = 0` が 858、`t = 1` が 2,268、`t = 2` が 910）: その組は `M` の組、`v_N(u) = v_M(u)`、`v_N(w) ≤ v_M(w)`（狭義は 170、1,080、162）。`w` が写しの根である組: `t = 0` だけ（1,410）。`u = w − L`、`v_N(w) = v_P(w − L)`、`v_P(u) ≤ v_N(u)`。写しの中の組（`t = 0` が 900、`t = 1` が 2,660、`t = 2` が 792）: `u ≥ x` で、`(u − L, w − L)` は `P` の組。
 - うまくいかなかった道。
