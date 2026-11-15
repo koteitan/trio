@@ -1,0 +1,39 @@
+set graftM36.pkl 20000 {'t0 steps': 23, 'S3 steps': 6, 'S2 steps': 4}
+set graftM36x.pkl 18227 {'t0 steps': 310, 'S3 steps': 236, 'S2 steps': 14}
+set lift1.pkl 15190 {'t0 steps': 1384, 'S2 steps': 1062, 'S3 steps': 196}
+set lift2.pkl 7279 {'t0 steps': 5, 'S2 steps': 5}
+set g36_1.pkl 1102 {'t0 steps': 274, 'S2 steps': 55, 'S3 steps': 48}
+set g36_2.pkl 5962 {'t0 steps': 1735, 'S2 steps': 337, 'S3 steps': 271}
+set hunt_found.pkl 10 {'t0 steps': 10, 'S2 steps': 10}
+set graft36.pkl 100 {}
+set graft36b.pkl 3461 {}
+set graft36c.pkl 11451 {}
+set graft4.pkl 17293 {'t0 steps': 3543, 'S2 steps': 607, 'S3 steps': 224}
+set graft5.pkl 12214 {'t0 steps': 2004, 'S2 steps': 153, 'S3 steps': 107}
+set graft2.pkl 9680 {'t0 steps': 3783, 'S2 steps': 2281, 'S3 steps': 87}
+set graft3.pkl 6638 {'t0 steps': 4146, 'S2 steps': 2255, 'S3 steps': 34}
+set graftQ1.pkl 4540 {}
+set graftH.pkl 20000 {'t0 steps': 5877, 'S2 steps': 1018, 'S3 steps': 865, 'window at other: AbsAt=False': 1}
+set graftD.pkl 20000 {'t0 steps': 4414, 'S2 steps': 426, 'S3 steps': 352, 'window at other: AbsAt=False': 1}
+set graftF.pkl 20000 {'t0 steps': 5198, 'S2 steps': 106, 'S3 steps': 14}
+set graftG.pkl 20000 {'t0 steps': 4766, 'S2 steps': 69, 'S3 steps': 37}
+set graftE.pkl 20000 {'t0 steps': 2412, 'S3 steps': 144, 'S2 steps': 195}
+set graftw1.pkl 9306 {}
+set graftw2.pkl 20000 {}
+set graftQ2.pkl 20000 {}
+set graftA1.pkl 20000 {}
+set graftA2.pkl 20000 {}
+set graftU.pkl 20000 {'t0 steps': 4310, 'S2 steps': 719, 'S3 steps': 622}
+set graftC.pkl 11486 {'t0 steps': 3299, 'S2 steps': 2, 'S3 steps': 1}
+set graft_b2.pkl 7977 {'t0 steps': 871, 'S3 steps': 53, 'S2 steps': 272}
+set graft_sib.pkl 3474 {'t0 steps': 3474, 'S2 steps': 3474}
+set graftR.pkl 20000 {'t0 steps': 4070, 'S2 steps': 431, 'S3 steps': 761}
+set Cprime.pkl 20000 {'t0 steps': 5051, 'S2 steps': 407, 'S3 steps': 200}
+set b2grow1.pkl 6517 {'t0 steps': 1410, 'S2 steps': 422, 'S3 steps': 144}
+set b2grow2.pkl 10081 {'t0 steps': 2113, 'S2 steps': 561, 'S3 steps': 141}
+set cbadext.pkl 3756 {'t0 steps': 24, 'S2 steps': 20}
+set d3s.pkl 15000 {'t0 steps': 2447, 'S2 steps': 209, 'S3 steps': 135}
+set deep2.pkl 20000 {'t0 steps': 3073, 'S2 steps': 245, 'S3 steps': 160}
+set deep3.pkl 20000 {'t0 steps': 3244, 'S3 steps': 179, 'S2 steps': 293}
+set e3exp.pkl 20000 {'t0 steps': 2721, 'S3 steps': 73, 'S2 steps': 569}
+set expP.pkl 20000 {'t0 steps': 3764, 'S2 steps': 1013, 'S3 steps': 299, 'window at S2 seed g: AbsAt=True': 5}
