@@ -1,0 +1,17 @@
+SET graftA3.pkl {"hard.cases": 7949, "place X1/low: at most y1": 10, "place X1/low: instances": 10, "place X1/other: at most y1": 16, "place X1/other: instances": 8, "place after: at most y1": 36, "place after: instances": 12}
+SET graftQ3.pkl {"hard.cases": 14578, "place X1/low: at most y1": 10, "place X1/low: instances": 10, "place X1/other: at most y1": 16, "place X1/other: instances": 8, "place after: at most y1": 53, "place after: instances": 15}
+SET expPt2.pkl {"hard.cases": 15936, "place X1/low: at most y1": 42, "place X1/low: instances": 42, "place X1/other: at most y1": 56, "place X1/other: instances": 23, "place after: at most y1": 53, "place after: instances": 15}
+SET ext2.pkl {"hard.cases": 18184, "place X1/low: at most y1": 64, "place X1/low: instances": 64, "place X1/other: at most y1": 66, "place X1/other: instances": 28, "place after: at most y1": 53, "place after: instances": 15}
+SET ext2n2.pkl {"hard.cases": 20474, "place X1/low: at most y1": 84, "place X1/low: instances": 84, "place X1/other: at most y1": 91, "place X1/other: instances": 38, "place after: at most y1": 55, "place after: instances": 16}
+SET std_b.pkl {"hard.cases": 20506, "place X1/low: at most y1": 92, "place X1/low: instances": 92, "place X1/other: at most y1": 91, "place X1/other: instances": 38, "place after: at most y1": 55, "place after: instances": 16}
+SET t2ext.pkl {"hard.cases": 22616, "place X1/low: at most y1": 224, "place X1/low: instances": 224, "place X1/other: at most y1": 278, "place X1/other: instances": 100, "place after: at most y1": 90, "place after: instances": 28}
+     22616 hard.cases
+       224 place X1/low: at most y1
+       224 place X1/low: instances
+       278 place X1/other: at most y1
+       100 place X1/other: instances
+        90 place after: at most y1
+        28 place after: instances
+EX place X1/low: at most y1 (9, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(4,1,0)(1,1,0)(2,2,1)(3,2,0)(4,3,0)', "(5, 6, '0')")
+EX place X1/other: at most y1 (11, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,0,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(4,2,0)(5,3,1)', "(0, 1, 'p(1)')")
+EX place after: at most y1 (15, '(0,0,0)(1,1,1)(2,1,0)(3,2,1)(4,2,0)(5,3,0)(6,1,0)(7,2,1)(8,2,0)(7,2,0)(8,3,1)(9,3,0)(8,3,0)(9,4,1)(10,4,0)', "(6, 9, '0')")

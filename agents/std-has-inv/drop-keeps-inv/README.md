@@ -18,7 +18,7 @@ For every standard `M` (`≠ SRO`, length `≥ 2`) with `Inv3V3 M ρ rk`, the fi
 `hDropInputsV3_of_parts` proves `HDropInputsV3` from four residuals, one for each of `hard`, `ws`, `ab`, `ua` (the open children). The four residuals follow from `HDropInputsV3` (`parts_of_hDropInputsV3`): none of them is stronger than the input it replaces. What is proved:
 
 - `vst` is proved (no residual).
-- `hard` is reduced to the components in a gap that four term lemmas do not cover; on the samples no instance has such a component (`hard-gap`). A second form of this residual, without premises on the component, is the bound at two places of the new state (`HHardTail`, `hDropInputsV3_of_tail`).
+- `hard` is reduced to the components in a gap that four term lemmas do not cover; on the samples no instance has such a component (`hard-gap`). A second form of this residual is the bound for the components above the new state at two places of the new state (`HHardTail`, `hDropInputsV3_of_tail`); on the samples no component is above the new state there.
 - `ws`: the second part (`WeakCS2`) follows from the drop conclusion and is needed only at two kinds of columns, above `ε_0`; the first part is proved for the weak source `k = x − 1` (`bump-weak-src`).
 - `ua`: only the canonical last term is needed, and the cases where the bump term or `v(P_1(x − 1))` is below `ε_0`, or `v(P_1(x − 1))` is a prefix of `v(P_0(x − 1))`, are proved (`upg-abs`).
 - `ab` is proved at a column that has `x` as a bump child and whose earlier bump terms do not change, and where the bump term is below `ε_0` (`bump-abs`).
