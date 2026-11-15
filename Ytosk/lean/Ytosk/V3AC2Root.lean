@@ -34,6 +34,10 @@ Proved here:
 - `QVSF` at the frame of `q` when it rewrites with a nonzero high part: it is `QVRAt` at the level `v(r)`, a field of
   the open lemma `T2VRASeedC` (`c2QFrame_of_W`); the weak residual `C2QFrameW` asks `QVSF` only in the other case.
 
+- the value of `q` in `M[n]` from the value of `r` in `M[n − 1]` (`C2_qvalue`, `C2_qvalue_V`):
+  `o_N(q) = ψ_{s′}(step(s′, 0, s′, σ(X_{n−1})))`, by the copy facts of the first copy block, without the C1
+  condition `un` of `C_frameV3`.  It is not used by the entry points; it is the first step of a proof of `C2QFrameW`.
+
 So `C2LastShape` is no longer a residual (`hSh_holds`).  Entry points with the open lemmas of the tree as hypotheses:
 `hC2R4_of_rwHi` (`C2Kids6`, `T2BelowAtV3U2`, residual `C2LastRwHi`), `hC2R4_of_rw` (the same with `C2LastRw`),
 `hC2r_QPF_of_qW`, `hC2r_QVF_of_qW`, `hVF21_of_qW` (`C2Kids6`, `T2BelowAtV3U2`, `T2VRASeedC`, residual `C2QFrameW`),
@@ -1077,6 +1081,113 @@ theorem c2QFrame_of_W {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : Ste
   · exact hV h
 
 #print axioms c2QFrame_of_W
+
+/-! ## The value of `q` in `M[n]` -/
+
+/-- **The value of `q` in `M[n]`** (`q ≠ r`, any C configuration, `n ≥ 2`), from the value of `r` in `P = M[n − 1]`:
+`v_N(q) = s′ = qnS`, and `o_N(q) = ψ_{s′}(step(s′, 0, s′, σ(X_P)))`, where `X_P` is the argument of `o_P(r)` and
+`σ = sh (v_P(r)) s′`.  The only counted child of `q` is the first copy `x′` of `r` (`C_qframe`), and
+`o_N(x′) = ψ_{s′}(σ(X_P))` by the copy facts (`o_copy_root`).  As in `C_frameV3`, without the C1 condition `un`. -/
+theorem C2_qvalue {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
+    (hM : Std M) (hS : M ≠ SRO) (I : Inv3W M ρ rk)
+    (hz : col M (M.length - 1) ≠ (0, 0, 0)) (h2 : TRIO.srow M (M.length - 1) = 2)
+    {r L q : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r)
+    {n : Nat} (hn : 2 ≤ n) {σ ρP : Valn}
+    (hCN : Cons (TRIO.gexp M r L (entry M 0 (r + L) - entry M 0 r) (entry M 1 (r + L) - entry M 1 r) n) σ)
+    (hGN : Good3 (TRIO.gexp M r L (entry M 0 (r + L) - entry M 0 r) (entry M 1 (r + L) - entry M 1 r) n) σ)
+    (hCP : Cons (TRIO.gexp M r L (entry M 0 (r + L) - entry M 0 r) (entry M 1 (r + L) - entry M 1 r) (n - 1)) ρP)
+    (hGP : Good3 (TRIO.gexp M r L (entry M 0 (r + L) - entry M 0 r) (entry M 1 (r + L) - entry M 1 r) (n - 1)) ρP) :
+    σ.v q = qnS M ρ r L q ∧
+    σ.o q = psi (qnS M ρ r L q) (step (qnS M ρ r L q) z (qnS M ρ r L q) (sh (ρP.v r) (qnS M ρ r L q)
+      (spArg (ρP.v r) z (sumN ((CL (TRIO.gexp M r L (entry M 0 (r + L) - entry M 0 r)
+        (entry M 1 (r + L) - entry M 1 r) (n - 1)) r).map ρP.o)))) z) z := by
+  obtain ⟨hX, hJ⟩ := sInvXJ_std hM hS
+  have hrx : r < r + L := par_lt M 2 _ _ hr
+  have hqx : q < r + L := par_lt M 0 _ _ hq
+  have hvr : σ.v r = ρ.v r := (C_root hM hS I hz h2 hlen hr hq hqr hn hCN).1
+  have hvq : σ.v q = qnS M ρ r L q := vq_eq_gexp hM hS I hz h2 hlen hr hn hCN hq hqr
+  set d0 := entry M 0 (r + L) - entry M 0 r with hd0def
+  set d1 := entry M 1 (r + L) - entry M 1 r with hd1def
+  set N := TRIO.gexp M r L d0 d1 n with hN
+  set P := TRIO.gexp M r L d0 d1 (n - 1) with hP
+  have hL0 : 0 < L := by omega
+  have hA : Anc0 M r (r + L) := anc0_of_par M 2 r (r + L) hr
+  have he0lt := anc0_e0_lt hA (by omega)
+  have hd0e : entry M 0 (r + L) = entry M 0 r + d0 := by omega
+  have hd0 : 0 < d0 := by omega
+  obtain ⟨he2r, h1lt⟩ := par2_facts hX.z2 (by omega) hr
+  have hd1 : 0 < d1 := by omega
+  have hgx : TRIO.le1 M r (r + L) := by
+    obtain ⟨_, _, _, _, hle, _⟩ := (par2_iff M (show r + L < M.length by omega)).mp hr
+    exact hle
+  have hlN : N.length = r + n * L := TRIO.gexp_length hlen
+  have hlP : P.length = r + (n - 1) * L := TRIO.gexp_length hlen
+  have hnL2 : 2 * L ≤ n * L := Nat.mul_le_mul_right L hn
+  have hn1L : L ≤ (n - 1) * L := Nat.le_mul_of_pos_left L (by omega)
+  have hxN : r + L < N.length := by omega
+  have hrP : r < P.length := by omega
+  have hqN : q < N.length := by omega
+  have hlen2 : 2 ≤ M.length := by omega
+  have hzT : ¬ (TRIO.entry M 0 (M.length - 1) = 0 ∧ TRIO.entry M 1 (M.length - 1) = 0 ∧
+      TRIO.entry M 2 (M.length - 1) = 0) := fun h => hz ((col_zero_iff M _).mpr h)
+  have hexp : ∀ m, expand M m = TRIO.gexp M r L d0 d1 m := by
+    intro m
+    have h := expand_eq_gexp M m hlen2 hzT (by rw [h2, show M.length - 1 = r + L by omega]; exact hr)
+    rw [h2, show M.length - 1 = r + L by omega] at h
+    simp only [show (0 < 2) from by omega, show (1 < 2) from by omega, if_true,
+      Nat.add_sub_cancel_left] at h
+    exact h
+  obtain ⟨rkN, hRN⟩ : ∃ rk', Rk N rk' := by
+    obtain ⟨rk', h'⟩ := rk_expand_t2 hX hJ hz h2 I.rank n (by omega)
+    rw [hexp n] at h'; exact ⟨rk', h'⟩
+  obtain ⟨rkP, hRP⟩ : ∃ rk', Rk P rk' := by
+    obtain ⟨rk', h'⟩ := rk_expand_t2 hX hJ hz h2 I.rank (n - 1) (by omega)
+    rw [hexp (n - 1)] at h'; exact ⟨rk', h'⟩
+  obtain ⟨hCLNq, hvx⟩ := C_qframe hM hS I hz h2 hlen hr hq hqr hn hCN hRN hvr
+  have hvxq : σ.v (r + L) = qnS M ρ r L q := by rw [hvx, hvq, qnS_vxs]
+  -- the copy root `x′`
+  have hCR := t2CopyResV3 hM hS I hz h2 r L hlen hr
+  have hBEP : BumpE2 P := by rw [hP, ← hexp (n - 1)]; exact (sInvX_expand hX (n - 1)).loc.2.2.1
+  obtain ⟨hKV, hB', hV', hVV⟩ := hCR n hn σ ρP hCN hCP hGP
+  have hK := t2GuardKids_gexp hlen hL0 hA hd0e hn hd0 hd1 hgx he2r hBEP
+  have hRK := t2RootKids_gexp hlen hL0 hA hd0e hn hd0 hd1 hgx he2r hX.r0p hX.loc.1
+  have hF := copy_facts_gexp hlen hL0 hA hd0e hn hd0 hd1 hgx he2r hBEP hCN hCP hGP hRP hK hKV hRK hB' hV' hVV
+  have hox := o_copy_root hCN hCP hGP hF hrP hxN hV' hVV rfl
+  have hoq := o_last_form (Lc := []) hCN hqN (hGN.ot_v q hqN) (by rw [hCLNq]; rfl)
+    (fun c hc => single_o hCN hGN (mem_children (cl_mem_children hc)).2) (cl_vals hCN hGN hqN).2 hox
+  refine ⟨hvq, ?_⟩
+  rw [hoq, hvxq, hvq]; rfl
+
+#print axioms C2_qvalue
+
+/-- **`C2_qvalue` with `v_P(r) = v_M(r)`**: for `n = 2`, `P = M.take x` and `r` is not topped there (`topP_C`,
+`v_take_of_untopped`); for `n ≥ 3`, `C_root` at `n − 1`. -/
+theorem C2_qvalue_V {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
+    (hM : Std M) (hS : M ≠ SRO) (I : Inv3W M ρ rk)
+    (hz : col M (M.length - 1) ≠ (0, 0, 0)) (h2 : TRIO.srow M (M.length - 1) = 2)
+    {r L q : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r)
+    {n : Nat} (hn : 2 ≤ n) {σ ρP : Valn}
+    (hCN : Cons (G2 M r L n) σ) (hGN : Good3 (G2 M r L n) σ)
+    (hCP : Cons (G2 M r L (n - 1)) ρP) (hGP : Good3 (G2 M r L (n - 1)) ρP) :
+    ρP.v r = ρ.v r ∧
+    σ.o q = psi (qnS M ρ r L q) (step (qnS M ρ r L q) z (qnS M ρ r L q) (sh (ρ.v r) (qnS M ρ r L q)
+      (spArg (ρ.v r) z (sumN ((CL (G2 M r L (n - 1)) r).map ρP.o)))) z) z := by
+  have hrx : r < r + L := par_lt M 2 _ _ hr
+  have hvP : ρP.v r = ρ.v r := by
+    rcases Nat.lt_or_ge n 3 with h | h
+    · have hn2 : n = 2 := by omega
+      subst hn2
+      have hP1 : G2 M r L (2 - 1) = M.take (r + L) := gexp_one_gen hlen
+      rw [hP1] at hCP
+      exact v_take_of_untopped I hlen hrx (topP_C hM hS I hlen hr hq hqr) hCP
+    · exact (C_root hM hS I hz h2 hlen hr hq hqr (show 2 ≤ n - 1 by omega) hCP).1
+  obtain ⟨-, hoq⟩ := C2_qvalue hM hS I hz h2 hlen hr hq hqr hn hCN hGN hCP hGP
+  rw [hvP] at hoq
+  exact ⟨hvP, hoq⟩
+
+#print axioms C2_qvalue_V
 
 /-! ## The hypotheses of the top theorems -/
 
