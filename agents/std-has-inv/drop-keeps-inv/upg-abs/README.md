@@ -39,4 +39,4 @@ No children. This lemma is a leaf.
 - The second part of the original input `ws` (`WeakCS2`) at `i = x − 1` is the weak alternative here, under the premise that `V + 1` is not `⊴ v(x − 1)`. The induction does not use `WeakCS2` there (see `bump-weak-src`).
 - False form found earlier: the strong alternative alone (`UpgAbsX`).
 - Earlier probes: `tmp/wf/WfInvD/invd.py`, `tmp/wf/WfReM/hdropB.py` (an earlier form with one more conjunct).
-- Numbers for `ε_0` (3 sets; 5,466 instances of the original form; 0 failures). `W < ε_0` (proved, strong): 1,910. `W` not below `ε_0` and `V < ε_0` (proved, `CS (V + 1)`): 2,480. The residual `UpgAbsE` has the other 1,076 instances: no summand of `V` below `W` 1,006, all such summands `◁ W` 37, weak with `CS (V + 1)` 1, weak with `WCS2` only 32.
+- Numbers for `ε_0` (79 sets; 38,491 instances of the original form; 0 failures). `W < ε_0` (proved, strong): 19,004. `W` not below `ε_0` and `V < ε_0` (proved, `CS (V + 1)`): 17,542. The residual `UpgAbsE` has the other 1,945 instances: no summand of `V` below `W` 1,064, all such summands `◁ W` 391, weak with `CS (V + 1)` 12, weak with `WCS2` only 478.
