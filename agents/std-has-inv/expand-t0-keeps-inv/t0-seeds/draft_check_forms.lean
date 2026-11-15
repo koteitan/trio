@@ -1,9 +1,10 @@
 /-
-Check of the forms only (2026-11-15, agents/…/t0-seeds): the two reductions `hSeeds_of_R` and `hAbsU_of2` have exactly the
-types of the hypotheses `hSeeds` and `hAbsU` of `translation_order_res30`. This file is a draft: it is not part of the
+Check of the forms only (2026-11-15, agents/…/t0-seeds): the two reductions `hSeeds_of_R2` and `hAbsU_of3` have exactly the
+types of the hypotheses `hSeeds` and `hAbsU` of `translation_order_res30`. The four residuals `h2`, `h3`, `hm`, `hw` below replace them. This file is a draft: it is not part of the
 build and it defines no theorem.
 -/
-import Ytosk.V3AT0AbsWeak
+import Ytosk.V3AT0SeedR2
+import Ytosk.V3AT0NotBump
 import Ytosk.V3KAG2Prefix
 
 namespace Ytosk.AT0
@@ -11,10 +12,9 @@ namespace Ytosk.AT0
 open T Ytosk Ytosk.V3Main Ytosk.V3Main.SeedPF WfExQ1 WfExQ2
 
 example (hDI : HDropInputsV3) (hF : HFrameV3)
-    (h2 : T0AtV3 (fun M ρ r L => T0SeedS2R M ρ r L)) (h3 : T0AtV3 (fun M ρ r L => T0SeedS3R M ρ r L))
+    (h2 : T0AtV3 (fun M ρ r L => T0SeedS2R2 M ρ r L)) (h3 : T0AtV3 (fun M ρ r L => T0SeedS3R2 M ρ r L))
     (hm : T0AtV3 (fun M _ r L => T0BumpMono M r L))
     (hw : T0AtV3 (fun M ρ r L => T0AbsWeakRes2 M ρ r L))
-    (hk : T0AtV3 (fun M ρ r L => T0NotBumpKid M ρ r L))
     (hQR : HQRInputsStepV3) (hQN : HQNInputsV3)
     (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
     (hSib3 : HSibColV3)
@@ -33,7 +33,7 @@ example (hDI : HDropInputsV3) (hF : HFrameV3)
     {A B : Mat} (hA : Std A) (hB : Std B) (hAS : A ≠ SRO)
     (hBE : B ≠ []) (hlt : TRIO.seqlex B A) :
     ∃ tA tB, Val A tA ∧ Val B tB ∧ isOT tA = true ∧ isOT tB = true ∧ tB < tA :=
-  translation_order_res30 hDI hF (hAbsU_of2 hDI hm hw hk) (hSeeds_of_R hDI h2 h3) hQR hQN hBXU2 hSib3 hVF21 hK6
+  translation_order_res30 hDI hF (hAbsU_of3 hDI hm hw) (hSeeds_of_R2 hDI h2 h3) hQR hQN hBXU2 hSib3 hVF21 hK6
     hC2R4 hFD hQNd hSC hCopy hVD hAGP hA hB hAS hBE hlt
 
 end Ytosk.AT0

@@ -34,3 +34,4 @@ Lean: `T0AbsWU` (`V3T0AbsUpg.lean`), `AbsWNxU`, `NotBumpKidXU`, `UpgAbsShape`, `
 - 強い形は標準形で偽: 強い吸収 `BumpAbsLo`、上げでの強い吸収 `T0UpgAbsV2`（生成集合 `std_a`・`std_b` に失敗がある。偽になる形は `r = x − 1`）、`r` より前のすべての列での `AbsWN`（39 列、`V3T0AbsFalse.lean`）。今の形は「悪い形」「上げの形」という選択肢を持つ。
 - 同じ組 `AbsWNxU`・`NotBumpKidXU` は `t = 2` にも現れる（`expand-t2-keeps-inv/t2-below`）。補題 `AbsDropAt`・`absAt_of_drop_mono`・`bumpW_prefix_le`（`V3AT0SeedMono.lean`）は歩の型によらない。
 - 以前の鎖でも `t = 0` の吸収は同じやり方で、落とす側（`absWN_take_t0`）と残り `HBumpExt`（`V3BumpExt.lean`: 標準形の接頭辞に沿って bump の項は減らない）から出していた。`T0BumpMono` は `M.take x` と `M[n]` についてのその場合。
+- 組み立てのための型の確認: `../t0-seeds/draft_check_forms.lean`（緑）が、`hm : T0AtV3 T0BumpMono`・`hw : T0AtV3 T0AbsWeakRes2` として `translation_order_res30` を `hAbsU_of3 hDI hm hw` に適用している。

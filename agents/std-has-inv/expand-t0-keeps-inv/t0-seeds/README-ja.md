@@ -24,7 +24,7 @@ Lean: `T0SeedsN` (`V3T0Bad.lean`), `RClaimU` (`V3RelRU.lean`), `T0SeedS2`, `T0Se
 - 🚨 [s2-weak](s2-weak/README-ja.md) — `r` の子が `M.take x` で弱く変わるとき、または `g` で落とす側の吸収が破れるときの S2（`T0SeedS2R`）
 - 🚨 [s3-weak](s3-weak/README-ja.md) — `r` での落としが弱いとき、または `p` で落とす側の吸収が破れるときの S3（`T0SeedS3R`）
 
-依存（子ではない）: [drop-keeps-inv](../../drop-keeps-inv/README-ja.md)（`HDropInputsV3` の欄 `ws`・`ab`）
+依存（子ではない）: [drop-keeps-inv](../../drop-keeps-inv/README-ja.md)（`HDropInputsV3`: `hSeeds_of_R` では欄 `ws`、`hSeeds_of_R2` では欄 `ab` も）
 
 ## ポイント
 
@@ -46,3 +46,4 @@ Lean: `T0SeedsN` (`V3T0Bad.lean`), `RClaimU` (`V3RelRU.lean`), `T0SeedS2`, `T0Se
 - S1 の分類（`cls.py`、8 集合、各 6,000 行列まで。ログ `cls_cap6000.log`）: 強い 21,858 件、弱くて `v(r) ≤ v(g)` 222 件、弱くて `v(r) > v(g)` 956 件。`r` での落としが弱いのは 14,258 歩のうち 589 歩で、`r = x − 1` が 111、`x − 1` より上の bump 型の `r` が 478。
 - 接ぎ木の試験（`graft1.py`・`graft2.py`）: `t = 0` で `AbsWN` が偽になる既知の 2 つの行列と、`HUAC` の 32 列の反例（`V3HUACFalse.lean`）を、各列で切って列 `(a,0,0)` で閉じた行列。S1・S2・S3 の失敗はない。
 - Lean のファイル `V3AT0S1.lean`・`V3AT0S23.lean`・`V3AT0SeedMono.lean` は `gen_s1.py`・`gen_s23.py`・`gen_mono.py` が既存のファイルの行範囲から生成する（`PV2`/`WCS2` にした写しと、吸収を 1 列にした写し）。元のファイルが変わったら、範囲を確かめて生成し直す。
+- 組み立てのための型の確認（`draft_check_forms.lean`、緑、ビルドには入れていない）: `translation_order_res30 hDI hF (hAbsU_of3 hDI hm hw) (hSeeds_of_R2 hDI h2 h3) …` は型が合う。ここで `hm : T0AtV3 T0BumpMono`、`hw : T0AtV3 T0AbsWeakRes2`（`../t0-absorb` を見よ）、`h2 : T0AtV3 T0SeedS2R2`、`h3 : T0AtV3 T0SeedS3R2`。この 4 つの主張で、最上位の定理の 2 つの仮定 `hAbsU`・`hSeeds` を置き換えられる。
