@@ -11,7 +11,8 @@ level `u` of a copy column `i + L` of `N` is (`pathLv_copy`)
 With `v_N(k + L) = f(v_P(k))` at the guarded and `= v_P(k)` at the unguarded columns, `T2VRACopyLev3` holds at the own
 level and at the levels of the first kind, except when `i` is unguarded and `k` is guarded.  The rest are two special
 cases of `T2VRACopyLev3` itself: `T2VRACopyLevRt` (path levels of the copy root) and `T2VRACopyLevU` (an unguarded
-column below a guarded one) (`t2VRACopyLev3_of_rt`, `inv3V3_resCpF8`).
+column below a guarded one) (`t2VRACopyLev3_of_rt`).  In `T2VRACopyLevRt` the levels `V` and (guarded) `V′` are
+immediate; the rest is `T2VRACopyLevRt2` (`t2VRACopyLevRt_of_2`, `inv3V3_resCpF8`).
 -/
 import Ytosk.V3ACpFVpKG
 
@@ -351,9 +352,48 @@ theorem hLev3_of_rt (hRt : T2AtV3 (fun M _ => T2VRACopyLevRt M)) (hU : T2AtV3 (f
     T2AtV3 (fun M _ => T2VRACopyLev3 M) :=
   fun M ρ rk C hz h2 => t2VRACopyLev3_of_rt C hz h2 (hRt M ρ rk C hz h2) (hU M ρ rk C hz h2)
 
+/-- **Residual (t2, copy): the path levels of the copy root other than `V` and `V′`.** In the setting of
+`T2VRACopyLevRt`, a level `u ≠ V` (and `u ≠ V′` if `i` is guarded) is a path level of `r` in `M[n − 1]`, and
+`u ≤ V` if `i` is guarded. -/
+def T2VRACopyLevRt2 (M : Mat) : Prop :=
+  ∀ r L, r + L + 1 = M.length → par M 2 (r + L) = some r → ∀ n, 2 ≤ n →
+    ∀ σ ρP, Cons (G2 M r L n) σ → Good3 (G2 M r L n) σ →
+    Cons (G2 M r L (n - 1)) ρP → Good3 (G2 M r L (n - 1)) ρP → VSmallRAll (G2 M r L (n - 1)) ρP →
+    ∀ i, r ≤ i → i < (G2 M r L (n - 1)).length →
+    ∀ (Lc : List Nat) (c : Nat) (R : List Nat), CL (G2 M r L n) (i + L) = Lc ++ c :: R →
+    ∀ s y, σ.o c = psi s y z →
+    (lt (spArg (σ.v (i + L)) z (sumN (Lc.map σ.o))) y = true ∧ lt (psi (σ.v (i + L)) z z) (psi s y z) = true) →
+    (split y (psi (succ s) z z)).1 ≠ z →
+    ∀ u, PathLvAll (G2 M r L n) σ (r + L) u → LevAt (G2 M r L n) σ (i + L) u →
+      ¬ lt (σ.v (i + L)) u = true →
+      (∀ w, LevAt (G2 M r L (n - 1)) ρP r w → LevAt (G2 M r L (n - 1)) ρP i w) →
+      u ≠ ρP.v r → (TRIO.le1 (G2 M r L (n - 1)) r i → u ≠ σ.v (r + L)) →
+      PathLvAll (G2 M r L (n - 1)) ρP r u ∧ (TRIO.le1 (G2 M r L (n - 1)) r i → u ≤ ρP.v r)
+
+/-- **`T2VRACopyLevRt` from `T2VRACopyLevRt2`**: at `u = V` the first case holds and at `u = V′` (guarded) the third,
+because `V` is a level of `r` in `M[n − 1]` and so of `i`. -/
+theorem t2VRACopyLevRt_of_2 {M : Mat} (h : T2VRACopyLevRt2 M) : T2VRACopyLevRt M := by
+  intro r L hlen hr n hn σ ρP hCN hGN hCP hGP hVP i hri hi Lc c R hCL s y hsy ht hhi u hroot hu hku htr
+  by_cases huV : u = ρP.v r
+  · left
+    refine ⟨?_, fun _ => ?_⟩
+    · rw [huV]; exact htr _ (Or.inl rfl)
+    · rw [huV]
+  · by_cases hg : TRIO.le1 (G2 M r L (n - 1)) r i ∧ u = σ.v (r + L)
+    · right; right
+      exact ⟨hg.1, hg.2, htr _ (Or.inl rfl)⟩
+    · left
+      obtain ⟨hp, hle⟩ := h r L hlen hr n hn σ ρP hCN hGN hCP hGP hVP i hri hi Lc c R hCL s y hsy ht hhi
+        u hroot hu hku htr huV (fun hgi huV' => hg ⟨hgi, huV'⟩)
+      exact ⟨htr u (Or.inr hp), hle⟩
+
+/-- The residual `T2VRACopyLevRt` of `hLev3_of_rt` from `T2VRACopyLevRt2`. -/
+theorem hRt_of_2 (h : T2AtV3 (fun M _ => T2VRACopyLevRt2 M)) : T2AtV3 (fun M _ => T2VRACopyLevRt M) :=
+  fun M ρ rk C hz h2 => t2VRACopyLevRt_of_2 (h M ρ rk C hz h2)
+
 /-- **Every standard matrix has `Inv3V3`** from the hypotheses `hDI`, `hF`, `hAbsU`, `hSeeds`, `hQR`, `hQN`, `hBXU2`,
 `hSib3`, `hVF21`, `hK6`, `hC2R4`, `hQNd` of `translation_order_res30`, the second field of `hAGP` at the rewriting frames
-(`KG2T`), and the leaves `FDInLow2`, `T2VRACDomT`, `T2VRASeedCLast2`, `T2VRACopyLevRt`, `T2VRACopyLevU`. -/
+(`KG2T`), and the leaves `FDInLow2`, `T2VRACDomT`, `T2VRASeedCLast2`, `T2VRACopyLevRt2`, `T2VRACopyLevU`. -/
 theorem inv3V3_resCpF8 (hDI : HDropInputsV3) (hF : HFrameV3)
     (hAbsU : T0AtV3 (fun M ρ r L => T0AbsWU M r L ρ))
     (hSeeds : T0AtV3 (fun M ρ r L => ∀ n, 2 ≤ n → ∀ σ,
@@ -372,11 +412,11 @@ theorem inv3V3_resCpF8 (hDI : HDropInputsV3) (hF : HFrameV3)
     (hLast2 : T2AtV3 (fun M ρ => T2VRASeedCLast2 M ρ))
     (hKG : T2AtV3 (fun M _ => T2VRAK KG2T M))
     (hLow : T2AtV3 (fun M _ => T2CopyK FDInLow2 M))
-    (hRt : T2AtV3 (fun M _ => T2VRACopyLevRt M))
+    (hRt2 : T2AtV3 (fun M _ => T2VRACopyLevRt2 M))
     (hU : T2AtV3 (fun M _ => T2VRACopyLevU M)) :
     ∀ M, Std M → M ≠ SRO → M ≠ [] → ∃ ρ rk, Inv3V3 M ρ rk :=
   inv3V3_resCpF7 hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hVF21 hK6 hC2R4 hQNd hDom hLast2 hKG hLow
-    (hLev3_of_rt hRt hU)
+    (hLev3_of_rt (hRt_of_2 hRt2) hU)
 
 #print axioms trig_sh_back
 #print axioms copyFrame_trig_back
@@ -384,6 +424,8 @@ theorem inv3V3_resCpF8 (hDI : HDropInputsV3) (hF : HFrameV3)
 #print axioms copyPar_step
 #print axioms t2VRACopyLev3_of_rt
 #print axioms hLev3_of_rt
+#print axioms t2VRACopyLevRt_of_2
+#print axioms hRt_of_2
 #print axioms inv3V3_resCpF8
 
 end Ytosk.ACpF
