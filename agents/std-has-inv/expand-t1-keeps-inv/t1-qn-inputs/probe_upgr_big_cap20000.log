@@ -1,0 +1,17 @@
+{"set": "graftA3.pkl", "n": 20000, "cum": {"qn.sources without W-candidate": 4648, "qn.sources with W-candidate": 1240, "hyp without W-candidate": 340, "upgR without W-candidate.cases": 340, "hyp: r is the first counted child of p.cases": 340, "hyp: P1(p) = P0(p).cases": 340, "hyp: row 2 of p is 1.cases": 340, "hyp: v(p) = v(r).cases": 340}}
+{"set": "graftQ3.pkl", "n": 20000, "cum": {"qn.sources without W-candidate": 11107, "qn.sources with W-candidate": 14781, "hyp without W-candidate": 1769, "upgR without W-candidate.cases": 1769, "hyp: r is the first counted child of p.cases": 1769, "hyp: P1(p) = P0(p).cases": 1769, "hyp: row 2 of p is 1.cases": 1769, "hyp: v(p) = v(r).cases": 1769}}
+{"set": "expPt2.pkl", "n": 20000, "cum": {"qn.sources without W-candidate": 11107, "qn.sources with W-candidate": 14781, "hyp without W-candidate": 1769, "upgR without W-candidate.cases": 1769, "hyp: r is the first counted child of p.cases": 1769, "hyp: P1(p) = P0(p).cases": 1769, "hyp: row 2 of p is 1.cases": 1769, "hyp: v(p) = v(r).cases": 1769}}
+{"set": "ext2.pkl", "n": 20000, "cum": {"qn.sources without W-candidate": 15787, "qn.sources with W-candidate": 14944, "hyp without W-candidate": 2279, "upgR without W-candidate.cases": 2279, "hyp: r is the first counted child of p.cases": 2279, "hyp: P1(p) = P0(p).cases": 2279, "hyp: row 2 of p is 1.cases": 2279, "hyp: v(p) = v(r).cases": 2279}}
+{"set": "ext2n2.pkl", "n": 20000, "cum": {"qn.sources without W-candidate": 20467, "qn.sources with W-candidate": 15107, "hyp without W-candidate": 2789, "upgR without W-candidate.cases": 2789, "hyp: r is the first counted child of p.cases": 2789, "hyp: P1(p) = P0(p).cases": 2789, "hyp: row 2 of p is 1.cases": 2789, "hyp: v(p) = v(r).cases": 2789}}
+{"set": "std_b.pkl", "n": 20000, "cum": {"qn.sources without W-candidate": 22497, "qn.sources with W-candidate": 15119, "hyp without W-candidate": 2854, "upgR without W-candidate.cases": 2854, "hyp: r is the first counted child of p.cases": 2854, "hyp: P1(p) = P0(p).cases": 2854, "hyp: row 2 of p is 1.cases": 2854, "hyp: v(p) = v(r).cases": 2854}}
+{"set": "t2ext.pkl", "n": 20000, "cum": {"qn.sources without W-candidate": 25186, "qn.sources with W-candidate": 15230, "hyp without W-candidate": 3098, "upgR without W-candidate.cases": 3098, "hyp: r is the first counted child of p.cases": 3098, "hyp: P1(p) = P0(p).cases": 3098, "hyp: row 2 of p is 1.cases": 3098, "hyp: v(p) = v(r).cases": 3098}}
+=== totals over 7 sets, 140000 matrices (CAP=20000)
+hyp without W-candidate 3098
+hyp: P1(p) = P0(p).cases 3098
+hyp: r is the first counted child of p.cases 3098
+hyp: row 2 of p is 1.cases 3098
+hyp: v(p) = v(r).cases 3098
+qn.sources with W-candidate 15230
+qn.sources without W-candidate 25186
+upgR without W-candidate.cases 3098
+=== smallest failures
