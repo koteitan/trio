@@ -116,9 +116,10 @@ def live(M, C, note, cls):
             if not o or o[2] != Z: continue
             s, y, _ = o
             B = spa(vi, sumN([C.o(d) for d in cl[:idx]]))
-            if not lt(B, y) or not lt((vi, Z, Z), (s, y, Z)) or not ohole(y): continue
+            if not lt(B, y) or not lt((vi, Z, Z), (s, y, Z)): continue
+            note('tp1S', lt(B, fsD(y, seed)), (i, c, Y.tstr(B), Y.tstr(y)))      # TP1S (V3AFrTP1S): no OHole premise
+            if not ohole(y): cls('tp1S', 'y without OHole'); continue
             note('tp1D', lt(B, fsD(y, (holelev(y), ONE, Z))), (i, c))
-            note('tp1S', lt(B, fsD(y, seed)), (i, c, Y.tstr(B), Y.tstr(y)))      # TP1 at the seed (what the consumer uses)
             if holelev(y) != mu: cls('tp1D', 'holeLev y != mu')
             cls('tp1D', 'B=0' if B == Z else ('B prefix of y' if pfx(B, y) else 'B other'))
     for i in range(x):
