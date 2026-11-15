@@ -4,20 +4,21 @@
 
 the engine for an arbitrary set of calls, not tied to `DepX` and `glueQ`
 
-Status: 🚨 open
+Status: ✅ proved
 
 ## Lemma
 
-Let `D` be a set of calls (a call is `(o, i)` or `(v, i)`), with base calls `Bo`, `Bv ⊆ D`, and let `σ` be a valuation with:
+Let `D` be the set of changed calls (a call is `(o, i)` or `(v, i)`), `E` a set of calls (the chain that carries the relation), `Bo`, `Bv` the base calls, `X ≤ |M|` a bound with `E ⊆ {i < X}`, and let `σ` be a valuation with:
 
-- `σ` equals `ρ` at every call outside `D`,
-- at every non-base call of `D`, `σ` satisfies the defining equation of `M`,
-- every non-base call of `D` has exactly one dependency in `D`,
-- the relation (`RO` for `o`, `RS` for `v`) holds at the base calls.
+- `σ` equals `ρ` at every call with a column `< X` outside `D`,
+- at every non-base call of `E`, `σ` satisfies the defining equation of `M`,
+- every non-base call of `E` has exactly one dependency in `D`, and that dependency is in `E` (`OShapeS`, `VShapeS`),
+- the relation (`RO` for `o`, `RS` for `v`) holds at the base calls,
+- at an `o` frame of `E` whose `D` child is an `o` base: the upper bound of the parent, or no trigger on the new side, or "a zero argument of the base stays zero" (`hLeaf`).
 
-Then the relation holds at every call of `D`.
+Then the relation holds at every call of `E`; in particular `fsD(ρ.o i, η) ≤ σ.o i` for every `(o, i)` in `E`.
 
-Lean: not stated yet; template: `lb_engine_gen` (`V3LBEngineG.lean`)
+Lean: `Ytosk.ALbE.lb_engine_chain` (the induction on the rank), `lb_engine_chain'` (the conclusion for all calls of `E`), `lb_chain_fsD` (the lower bound at an `o` call of `E`), `lb_engine_set` (the case `E = D`), `OShapeS`, `VShapeS` (`V3ALbESet.lean`)
 
 ## Tree
 
@@ -25,32 +26,45 @@ No children. This lemma is a leaf.
 
 ## Points
 
-- Interface: the intended Lean statement (planned file `Ytosk/lean/Ytosk/V3ALbESet.lean`, namespace `Ytosk.ALbE`; state on 2026-11-15 22:20, not yet checked in Lean and not yet measured). `M` is the old matrix `A`, `ρ` its valuation, `σ` the valuation of `N = A[n]` (any valuation), `D : Bool → Nat → Prop` the set of changed calls (`true` = `o`, `false` = `v`), `Bo`, `Bv : Nat → Prop` the base calls, `X` a bound for the columns of `D` (for `t = 2`: `X = x`).
+- Interface: the Lean statement (`Ytosk/lean/Ytosk/V3ALbESet.lean`, namespace `Ytosk.ALbE`; green, `leanman check` exit 0, axioms `propext`, `Classical.choice`, `Quot.sound`; the module `Ytosk.V3ALbESet` is built and can be imported). `M` is the old matrix `A`, `ρ` its valuation, `σ` the valuation of `N = A[n]` (any valuation), `D`, `E : Bool → Nat → Prop` (`true` = `o`, `false` = `v`), `Bo`, `Bv : Nat → Prop`, `X : Nat` (for `t = 2`: `X = x`).
 
   ```
-  theorem lb_engine_set (hC : Cons M ρ) (hG : Good3 M ρ) (hRM : Rk M rkM)
-      (hXM : X ≤ M.length) (hDX : ∀ b i, D b i → i < X)
+  theorem lb_engine_chain' (hC : Cons M ρ) (hG : Good3 M ρ) (hRM : Rk M rkM)
+      {D E : Bool → Nat → Prop} {Bo Bv : Nat → Prop} {X : Nat} (hXM : X ≤ M.length)
+      (hEX : ∀ b i, E b i → i < X)
       (hOffO : ∀ i, i < X → ¬ D true i → σ.o i = ρ.o i)
       (hOffV : ∀ i, i < X → ¬ D false i → σ.v i = ρ.v i)
       (hBo : ∀ i, Bo i → RO η (ρ.o i) (σ.o i))
       (hBv : ∀ i, Bv i → RS η (ρ.v i) (σ.v i))
-      (hEo : ∀ i, D true i → ¬ Bo i → σ.o i = oRhs M σ i)
-      (hEv : ∀ i, D false i → ¬ Bv i → σ.v i = vRhs M σ i)
-      (hOS : ∀ i, D true i → ¬ Bo i → OShapeS M D i)
-      (hVS : ∀ i, D false i → ¬ Bv i → VShapeS M D i)
-      (hSo : ∀ i, D true i → Single (σ.o i))
-      (hSv : ∀ i, D false i → isOT (σ.v i) = true)
-      (hLeaf : ∀ i L c R, D true i → ¬ Bo i → ¬ D false i → children M i = L ++ c :: R → Bo c →
+      (hEo : ∀ i, E true i → ¬ Bo i → σ.o i = oRhs M σ i)
+      (hEv : ∀ i, E false i → ¬ Bv i → σ.v i = vRhs M σ i)
+      (hOS : ∀ i, E true i → ¬ Bo i → OShapeS M D E i)
+      (hVS : ∀ i, E false i → ¬ Bv i → VShapeS M D E i)
+      (hSo : ∀ i, E true i → Single (σ.o i))
+      (hSv : ∀ i, E false i → isOT (σ.v i) = true)
+      (hLeaf : ∀ i L c R, E true i → ¬ Bo i → ¬ D false i → children M i = L ++ c :: R → Bo c →
         σ.o i ≤ ρ.o i ∨ (∀ s' y', σ.o c = psi s' y' z → ¬ Trig (ρ.v i) (preState M ρ i L) s' y') ∨
           (∀ s, ρ.o c = psi s z z → ∃ s', σ.o c = psi s' z z)) :
-      ∀ b i, D b i → EngLBG η ρ σ Bo b i
+      (∀ i, E true i → RO η (ρ.o i) (σ.o i)) ∧ (∀ i, E false i → RS η (ρ.v i) (σ.v i))
   ```
 
-  - `EngLBG η ρ σ Bo true i` is `RO η (ρ.o i) (σ.o i)` and "if `i` is not a base, a zero argument stays zero"; `EngLBG η ρ σ Bo false i` is `RS η (ρ.v i) (σ.v i)` (`V3LBEngineG.lean`).
-  - `OShapeS M D i` (`OShapeD` with `D` in place of `DepX M x`): either `D false i` and every child of `i` is uncounted; or `¬ D false i` and `children M i = L ++ c :: R` with `c` counted, `D true c`, every child in `R` uncounted, no counted child in `L` in `D`.
-  - `VShapeS M D i` (`VShape` with `D`): `entry M 1 i ≠ 0`, the row-1 parent of `i` is not in `D`, and either `entry M 2 i = 0` and `upg M i = some k` with `D false k` (any `k`, not only `i + 1`); or `entry M 2 i ≠ 0` and `children M i = L ++ [j]`, `col M j = bump M i`, `children M j = K ++ [k]`, `D true k`, no `d ∈ K` in `D`, and for every bump child `d ∈ L` no child of `d` in `D`.
-  - What a class lemma has to supply: the set `D` (all calls with a column `< x` whose value changes; `hOffO`, `hOffV` say that nothing else below `x` changes), the bases with `RO` / `RS` (both bounds; strict lower bound or `η ≠ 0`), "`σ` satisfies the equation of `A`" at the non-base calls (from `Cons N σ` and the equality of the two right sides), the two shapes, and `hLeaf` at an `o` frame whose `D` child is an `o` base (one of: the upper bound of the parent; no trigger on the new side; a zero argument of the base stays zero).
-  - Neither `DepX` nor `glueQ` nor the last column `x` occurs. A base may be an `o` call or a `v` call, in any number.
-- Reason: for `t = 2` the dependency set is not `DepX` (see the points of the parent).
+  - `lb_chain_fsD` has the same hypotheses and the conclusion `E true i → fsD (ρ.o i) η ≤ σ.o i`. `lb_engine_chain` is the form with the rank and with `EngLBG η ρ σ Bo b i` (`V3LBEngineG.lean`: `RO` and "if `i` is not a base, a zero argument stays zero", or `RS`). `lb_engine_set` is the case `E = D`.
+  - `OShapeS M D E i`: either `E false i` and every child of `i` is uncounted; or `¬ D false i` and `children M i = L ++ c :: R` with `c` counted, `E true c`, every child in `R` uncounted, no counted child in `L` in `D`.
+  - `VShapeS M D E i`: `entry M 1 i ≠ 0`, the row-1 parent of `i` is not in `D`, and either `entry M 2 i = 0` and `upg M i = some k` with `E false k` (any `k`, not only `i + 1`); or `entry M 2 i ≠ 0` and `children M i = L ++ [j]`, `col M j = bump M i`, `children M j = K ++ [k]`, `E true k`, no `d ∈ K` in `D`, and for every bump child `d ∈ L` no child of `d` in `D`.
+  - Neither `DepX` nor `glueQ` nor the last column occurs. A base may be an `o` call or a `v` call, in any number. `E ⊆ D` and `Bo`, `Bv ⊆ E` are not required.
+  - What a class lemma has to supply: `D` (the calls with a column `< x` whose value changes; `hOffO`, `hOffV` say that nothing else below `x` changes), the chain `E` from the base up to `(o, Rt)`, the base with `RO` (both bounds; strict lower bound or `η ≠ 0`), "`σ` satisfies the equation of `A`" at the non-base calls of `E` (from `Cons N σ` and the equality of the two right sides), the two shapes, `hSo`, `hSv` (from `Good3 N σ`), and `hLeaf`.
+- Why `D` and `E` are separate: for `t = 2` some changed calls carry no lower bound (see the false forms below). They are in `D` and not in `E`. A changed call that is not in `E` only has to stay out of the frames of the non-base calls of `E`.
+- Measured (`probe_walk.py`; std_a, 3,000 sampled matrices, `n = 2 … 5`; log `walk_std_a_cap3000_n5.log`). `D` = the calls below `x` whose value changes. Walk down from `(o, Rt)` (`Rt` = the last root) as long as the call satisfies the equation of `A` with `σ` and has the shape; the walk stops at the first call where one of the two fails (`sb`). `rb` = the lowest call of the walk such that the relation holds at it and at every call above it. With `E` = the walk down to `rb` and the single base `rb`, every hypothesis of the engine holds (the shapes and equations by construction; `hLeaf`, `hSo`, `hSv` measured, 0 failures).
+  - cnt (387 matrices): `sb = rb = (o, q)` for every `n`. The equation of `A` holds at `(o, q)` with `σ`; only its child `x` is outside the scope.
+  - upg (39): `sb = rb = (o, q)` for every `n`. The equation fails at `(o, q)` (`x` becomes a counted child).
+  - bump (38): `sb = (o, q)` in 36 and `sb = (o, P_0(q))` in 2 (there `q` is the target of an upgrade and topped by `x`, so `q` is not a counted child of `P_0(q)` in `A` and is one in `N`). For `n = 2, 3`: `rb = sb`. For `n = 4, 5`: `rb = (o, P_0(q))` in all 38.
+  - In all three classes the base is an `o` call. No `v` call is needed as a base.
+  - `hLeaf` at the frame above `rb`: the first alternative (`σ.o i ≤ ρ.o i`) holds in every instance. cnt and upg: the third alternative holds in every instance too. bump with base `(o, q)` (`n = 2, 3`): only the first one holds.
+  - The relation holds at `(o, Rt)` in every instance, for `n = 2 … 5`.
+- False forms (found by `probe_set.py` and `probe_walk.py`; the READMEs of `lb-t2-bump` and `lb-t2-upg` state the bounds at these calls from a measurement with `n = 2, 3` only):
+  - `RS` at the `v` bases `(v, q)` (bump) and `(v, x − 1)` (upg) is false already for `n = 2`: the last summand `W` of the old value has a successor argument (`W = ω^(P + 1)` for bump, `W = ω` for upg), so the field `isSucc y = false` of `RO` fails. Smallest: bump `(0,0,0)(1,1,1)(2,1,1)` (`v_A(1) = ω^2`, `v_N(1) = ω`); upg `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)` (`v_A(6) = ω`, `v_N(6) = 1`).
+  - The lower bound at `(v, q)` and at `(o, q)` in class bump is false for `n ≥ 4`. `(0,0,0)(1,1,1)(2,1,1)`, `n = 4`: `v_A(1) = ω^2`, `v_N(1) = ω`, `fsD(v_A(1), 2) = ω·2`; `o_A(1) = Ω_{ω^2}`, `o_N(1) = ψ_ω(Ω_{ω·4})`, `fsD(o_A(1), 2) = Ω_{ω·2} > o_N(1)`. At `(o, 0) = (o, P_0(q))` the trigger extracts `Ω_{ω·4}` and the bound holds.
+  - The lower bound at `(v, x − 1)` and at the `o` calls between `x − 1` and `q` in class upg is false for `n ≥ 4`. `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)`, `n = 4`: `v_A(6) = ω → 1`, `o_A(6) = Ω_ω → Ω_1`, `o_A(4) = ψ_{ω^2}(Ω_ω) → ψ_{ω^2}(Ω_1)`, and `fsD(·, 2)` of the old values is larger. The bound holds at `(o, q) = (o, 0)`.
+  - For `n = 2, 3` these bounds hold only because `fsD(·, 0)` and `fsD(·, 1)` are small. Measure with `n ≥ 4`.
+- The proof is the proof of `lb_engine_gen` with `σ` in place of the glued valuation: `oRhs_frame_gen`, `v_upgQ`, `v_bumpQ` are already stated for an arbitrary second valuation. The bump term of `σ` is computed inside the proof (`sib_before_lt` gives that the children of an earlier bump child lie below `X`).
 - In `t = 0` the glued valuation `glueQ` turned out to equal `σ` on every column. Stating the engine directly with `σ` removes that detour.
-- The proof of `lb_engine_gen` is an induction on the rank; the frame steps use only the term lemmas and the shape hypotheses, so it is expected to carry over. This has not been checked.
