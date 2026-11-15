@@ -4,48 +4,45 @@
 Case C2: `P_0(x) = q ≠ r`, `q` is not the last counted child of `r`, and `x − 1` upgrades.  In `N = M[n]` the counted
 children of `r` are those of `M` followed by `q` (`T2C2Kids`, from `C2Kids6`).  Write `CL M r = Lc₀ ++ [c₀]`.
 
-Three statements about `r` are open in the tree:
-- `T2C2RootRel4`: the state after `CL M r` in `N` is equal to, or `◁`, the state in `M`;
-- `SeedFr QPF M r L r` and `SeedFr QVF M r L r`: the frames of `r` in `N`.
+Three statements about `r` are hypotheses of `translation_order_res30`:
+- `T2C2RootRel4` (`hC2R4`): the state after `CL M r` in `N` is equal to, or `◁`, the state in `M`;
+- `SeedFr QPF M r L r` and `SeedFr QVF M r L r` (the fields `C2r` of `hVF21`): the frames of `r` in `N`.
 
-This file reduces them to three narrower residuals:
-- `C2LastShape`: the value of `c₀` in `N` is equal to, or `◁`, its value in `M`; when its subscript changes, `c₀` is
-  argument-free in `M` and the subscript goes down by `◁`;
-- `C2LastRw`: the relation of the states after `c₀`, only when the frame of `c₀` rewrites in `M`;
-- `C2QFrame`: `QPHs`, `QVSF` and `QFC` at the one new frame of `r`, the frame of `q`.
+They are proved here from the open lemmas `C2Kids6`, `T2BelowAtV3U2`, `T2VRASeedC` and two residuals:
+- `C2LastRwHi`: the relation of the states after `c₀`, only when the frame of `c₀` at `r` rewrites in `M` and the
+  arguments of `o(c₀)` in `N` and in `M` have different high parts at `Ω_{s+1}`;
+- `C2QFrameW`: `QPHs` and `QFC` at the one new frame of `r`, the frame of `q` (and `QVSF` when that frame does not
+  rewrite with a nonzero high part).
 
-Proved here:
-- the frames of `r` before `c₀` are those of `M` (the values agree by `T2C2Kids`);
-- the frame of `c₀`: `QPHs`, `QF3s`, `QFCo` by the lowering lemmas `qT2P_low`, `qT2F_low`, `qFCo_low`; `QVSF` by
-  `vs_changed_bound`;
-- `QF3s` at the frame of `q` is vacuous (`CL M r ≠ []`, `t2_qn_struct`);
-- `T2C2RootRel4` when the frame of `c₀` does not rewrite in `M` (`lhdE_step_nn'`): then it does not rewrite in `N`
-  either (`T2C2Kids`);
-- the second field of `T2C2Kids6` follows from `C2LastShape` (`kids_field2_of_shape`);
-- under `ψ_V` the root relation holds also in the rewriting case, without `C2LastRw` (`t2C2Root_psi_of`, `node_lhdD`);
-- `C2LastShape` follows from the open lemma `T2BelowAtV3U2` and `C2LastV` (the subscript of `c₀` alone):
-  `c2LastShape_of_v`, by the frame shape of `c₀` given by the engine below `x`;
-- `C2LastV` holds from `T2BelowAtV3U2` (`c2LastV_holds`): `P₁(c₀) = r`, `BumpInfo` of `c₀` from the engine, and the
-  absorption `AbsAt` at `c₀` from `AbsWNxU`, whose two bad shapes are impossible at `c₀`.
+Entry points (all with exactly the types of the hypotheses of the top theorem):
+- `hC2R4_of_rwHi` (`C2Kids6`, `T2BelowAtV3U2`, `C2LastRwHi`); `hC2R4_of_rw` (the same with `C2LastRw`);
+- `hC2r_QPF_of_qW`, `hC2r_QVF_of_qW`, `hVF21_of_qW` (`C2Kids6`, `T2BelowAtV3U2`, `T2VRASeedC`, `C2QFrameW`);
+  `hC2r_QPF_of_q`, `hC2r_QVF_of_q`, `hVF21_of_q` (`C2Kids6`, `T2BelowAtV3U2`, `C2QFrame`);
+- `kids_field2_holds`: the second field of `C2Kids6` from `T2BelowAtV3U2` (`V3AC2Kids.hK6_of_below`: `C2Kids6`
+  itself, and the versions of the entry points without `C2Kids6`).
 
-- `C2LastRw` when the arguments of `o(c₀)` in `M[n]` and in `M` have the same high part at `Ω_{s+1}`
-  (`lhdE_step_same_hi`, `c2LastRw_of_hi`); the pairs with different high parts are the residual `C2LastRwHi`.
-
+What is proved:
+- the frames of `r` before `c₀` are those of `M` (the values agree by `T2C2Kids`): `m_frames`;
+- `C2LastShape` (the value of `c₀` in `N` is equal to, or `◁`, its value in `M`; when its subscript changes, `c₀`
+  is argument-free in `M` and the subscript goes down by `◁`) holds from `T2BelowAtV3U2` (`c2LastShape_holds`):
+  - `C2LastV`, the subscript of `c₀` (`c2LastV_holds`): `P₁(c₀) = r`, `BumpInfo` of `c₀` from the engine below `x`,
+    `v_bump_lhdW` with the absorption `AbsAt` at `c₀` from `AbsWNxU`, whose two bad shapes are impossible at `c₀`;
+  - from `C2LastV` to `C2LastShape` (`c2LastShape_of_v`): the frame shape of `c₀` given by the engine
+    (`frameShape_below`) and `o_frame_lhdS`;
+- the frame of `c₀` at `r` (`seedFr_QPF_C2`, `seedFr_QVF_C2`): `QPHs`, `QF3s`, `QFCo` by the lowering lemmas
+  `qT2P_low`, `qT2F_low`, `qFCo_low`; `QVSF` by `vs_changed_bound`;
+- the frame of `q`: `QF3s` is vacuous (`CL M r ≠ []`, `t2_qn_struct`); `QVSF`, when the frame rewrites with a nonzero
+  high part, is `QVRAt` at the level `v(r)`, a field of `T2VRASeedC` (`c2QFrame_of_W`);
+- `T2C2RootRel4` when the frame of `c₀` does not rewrite in `M` (`t2C2RootRel4_of`, `lhdE_step_nn'`), and when it
+  rewrites with the same high part (`lhdE_step_same_hi`, `c2LastRw_of_hi`);
+- under `ψ_V` the root relation holds in all cases (`t2C2Root_psi_of`, `node_lhdD`);
 - `C2LastRwHi` from the no-crossing condition `C2NoCross` (`argRel_subtree`, `c2LastRwHi_of_noCross`): by induction
-  along the last counted children inside the subtree of `c₀`, the argument of `o(i)` in `M[n]` is equal to, or `◁`,
-  the one in `M`; `C2NoCross` is a sufficient condition, not a consequence of `C2LastRwHi`;
-- `QVSF` at the frame of `q` when it rewrites with a nonzero high part: it is `QVRAt` at the level `v(r)`, a field of
-  the open lemma `T2VRASeedC` (`c2QFrame_of_W`); the weak residual `C2QFrameW` asks `QVSF` only in the other case.
-
+  along the last counted children inside the subtree of `c₀`, the argument of `o(i)` in `N` is equal to, or `◁`, the
+  one in `M`.  `C2NoCross` is a sufficient condition, not a consequence of `C2LastRwHi`;
+- the second field of `T2C2Kids6` follows from `C2LastShape` (`kids_field2_of_shape`);
 - the value of `q` in `M[n]` from the value of `r` in `M[n − 1]` (`C2_qvalue`, `C2_qvalue_V`):
   `o_N(q) = ψ_{s′}(step(s′, 0, s′, σ(X_{n−1})))`, by the copy facts of the first copy block, without the C1
   condition `un` of `C_frameV3`.  It is not used by the entry points; it is the first step of a proof of `C2QFrameW`.
-
-So `C2LastShape` is no longer a residual (`hSh_holds`).  Entry points with the open lemmas of the tree as hypotheses:
-`hC2R4_of_rwHi` (`C2Kids6`, `T2BelowAtV3U2`, residual `C2LastRwHi`), `hC2R4_of_rw` (the same with `C2LastRw`),
-`hC2r_QPF_of_qW`, `hC2r_QVF_of_qW`, `hVF21_of_qW` (`C2Kids6`, `T2BelowAtV3U2`, `T2VRASeedC`, residual `C2QFrameW`),
-`hC2r_QPF_of_q`, `hC2r_QVF_of_q`, `hVF21_of_q` (`C2Kids6`, `T2BelowAtV3U2`, residual `C2QFrame`),
-`kids_field2_holds` (the second field of `C2Kids6` from `T2BelowAtV3U2`).
 -/
 import Ytosk.V3KAG2Prefix
 
@@ -63,16 +60,18 @@ theorem kids_of6 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
   c2Kids_of3 hM hS I hz h2 (c2Kids3_of4 hM hS I hz h2 (c2Kids4_of5 hM hS I hz h2
     (c2Kids5_of6 hM hS I hz h2 h)))
 
-/-- **Residual (C2, the last counted child `c₀` of `r` in `M`)**: its value in `M[n]` is equal to, or `◁`, its value
-in `M`; when its subscript changes, `c₀` is argument-free in `M` and the subscript goes down by `◁`. -/
+/-- **C2, the last counted child `c₀` of `r` in `M`**: its value in `M[n]` is equal to, or `◁`, its value in `M`;
+when its subscript changes, `c₀` is argument-free in `M` and the subscript goes down by `◁`.  It holds from
+`T2BelowAtV3U2` (`c2LastShape_holds`). -/
 def C2LastShape (M : Mat) (ρ : Valn) (r L q : Nat) : Prop :=
   ∀ n, 2 ≤ n → ∀ σ, Cons (G2 M r L n) σ → Good3 (G2 M r L n) σ →
     ∀ Lc0 c0, CL M r = Lc0 ++ [c0] →
       LhdE (σ.o c0) (ρ.o c0) ∧
       (σ.v c0 ≠ ρ.v c0 → ρ.o c0 = psi (ρ.v c0) z z ∧ Lhd z (σ.v c0) (ρ.v c0))
 
-/-- **Residual (C2, a rewriting frame of `c₀`)**: when the frame of `c₀` at `r` rewrites in `M`, the state after `c₀`
-with the value of `M[n]` is equal to, or `◁`, the state in `M`. -/
+/-- **C2, a rewriting frame of `c₀`**: when the frame of `c₀` at `r` rewrites in `M`, the state after `c₀` with the
+value of `M[n]` is equal to, or `◁`, the state in `M`.  It follows from the residual `C2LastRwHi`
+(`c2LastRw_of_hi`). -/
 def C2LastRw (M : Mat) (ρ : Valn) (r L q : Nat) : Prop :=
   ∀ n, 2 ≤ n → ∀ σ, Cons (G2 M r L n) σ → Good3 (G2 M r L n) σ →
     ∀ Lc0 c0 s y s' y', CL M r = Lc0 ++ [c0] → ρ.o c0 = psi s y z → σ.o c0 = psi s' y' z →
@@ -80,7 +79,8 @@ def C2LastRw (M : Mat) (ρ : Valn) (r L q : Nat) : Prop :=
       LhdE (step (ρ.v r) (spArg (ρ.v r) z (sumN (Lc0.map ρ.o))) s' y' z)
         (step (ρ.v r) (spArg (ρ.v r) z (sumN (Lc0.map ρ.o))) s y z)
 
-/-- **Residual (C2, the frame of `q` at `r` in `M[n]`)**: the state before `q` is the state after `CL M r`. -/
+/-- **C2, the frame of `q` at `r` in `M[n]`**: the state before `q` is the state after `CL M r`.  It follows from the
+residual `C2QFrameW` and `T2VRASeedC` (`c2QFrame_of_W`). -/
 def C2QFrame (M : Mat) (ρ : Valn) (r L q : Nat) : Prop :=
   ∀ n, 2 ≤ n →
     (∀ m, 1 ≤ m → m < n → ∀ τ, Cons (G2 M r L m) τ → Good3 (G2 M r L m) τ) →
@@ -433,7 +433,8 @@ end
 
 /-! ## `C2LastShape` from the engine below `x` -/
 
-/-- **Residual (C2, the subscript of `c₀`)**: `v(c₀)` in `M[n]` is equal to, or `◁`, `v(c₀)` in `M`. -/
+/-- **C2, the subscript of `c₀`**: `v(c₀)` in `M[n]` is equal to, or `◁`, `v(c₀)` in `M`.  It holds from
+`T2BelowAtV3U2` (`c2LastV_holds`). -/
 def C2LastV (M : Mat) (ρ : Valn) (r L q : Nat) : Prop :=
   ∀ n, 2 ≤ n → ∀ σ, Cons (G2 M r L n) σ → Good3 (G2 M r L n) σ →
     ∀ Lc0 c0, CL M r = Lc0 ++ [c0] → LhdE (σ.v c0) (ρ.v c0)
