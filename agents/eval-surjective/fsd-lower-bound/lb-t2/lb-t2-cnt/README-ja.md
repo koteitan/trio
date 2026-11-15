@@ -1,12 +1,12 @@
-[← Back](../README-ja.md) | [English](README.md) | [Japanese](README-ja.md)
+[← Back](../README.md) | [English](README.md) | [Japanese](README-ja.md)
 
 # lb-t2-cnt
 
 `x` が `q = P_0(x)` の数える子のときの `HCntRoot2`
 
-Status: 🚨 未証明
+状態: 🚨 未証明
 
-## Lemma
+## 補題
 
 類 cnt: 最後の列 `x` は `q = P_0(x)` の bump の子でなく、`x` へ上げる列がない（このとき `x` は `q` の数える子）。主張: `HCntRoot2` の `A` がこの類のとき、`N = A[k + 2]` で `fsD(o_A(Rt), k) ≤ o_N(Rt)`。
 
@@ -14,11 +14,11 @@ Status: 🚨 未証明
 
 Lean: `ALbC.seqS`・`ALbC.seqS_lb`・`ALbC.fsD_base_lt`（`V3ALbCTerm.lean`）、`ALbC.seed_r_value_cnt`・`ALbC.base_cnt`（`V3ALbCBase.lean`）。エンジンの段と類の定理は作業中（`V3ALbCMain.lean`）
 
-## Tree
+## ツリー
 
-子はない。この補題は葉。
+子はない。この補題は葉である。
 
-## Points
+## ポイント
 
 - `tmp/claude/t2base.py` の類の決め方: `col x = bump q` なら bump、そうでなく `upg(x − 1) = x` なら upg、それ以外が cnt。測定（`probe_cnt.py`、std_a と graftA、各 6,000 行列まで）: cnt 2,155、bump 1,330、upg 103。cnt と upg ではいつも `q = r`、bump ではいつも `q ≠ r`。Lean では `t2_qn_struct`（`V3InvT2.lean`）が「`q ≠ r` なら `col x = bump q`」を証明しているので、類 cnt では `q = r = P_2(x)`。
 - Lean で使う類の述語（これで 3 つの類が全体を覆う）: `∀ q, par A 0 x = some q → col A x ≠ bump A q` と `∀ i, upg A i ≠ some x`。
