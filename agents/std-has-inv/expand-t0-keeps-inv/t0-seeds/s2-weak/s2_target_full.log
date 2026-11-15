@@ -1,0 +1,100 @@
+graftM36.pkl 24690 weak=0
+graftM36x.pkl 18227 weak=0
+lift1.pkl 15190 weak=995
+lift2.pkl 7279 weak=1000
+g36_1.pkl 1102 weak=1000
+g36_2.pkl 5962 weak=1001
+hunt_found.pkl 10 weak=1011
+graft36.pkl 100 weak=1011
+graft36b.pkl 3461 weak=1011
+graft36c.pkl 11451 weak=1011
+cex36.pkl 1 weak=1011
+graft4.pkl 17293 weak=1333
+graft5.pkl 12214 weak=1333
+graft2.pkl 9680 weak=3040
+graft3.pkl 6638 weak=4567
+graftQ1.pkl 4540 weak=4567
+graftH.pkl 21905 weak=4567
+graftD.pkl 37749 weak=4611
+graftF.pkl 48754 weak=4611
+graftG.pkl 56699 weak=4611
+graftE.pkl 54990 weak=4654
+graftw1.pkl 9306 weak=4654
+graftw2.pkl 34209 weak=4654
+graftQ2.pkl 29364 weak=4654
+graftA1.pkl 59793 weak=4654
+graftA2.pkl 77059 weak=4654
+graftU.pkl 32339 weak=4654
+graftF_a.pkl 24377 weak=4654
+graftF_b.pkl 24377 weak=4654
+graftC.pkl 11486 weak=4654
+graft_b2.pkl 7977 weak=4908
+graft_sib.pkl 3474 weak=8087
+graftR.pkl 31558 weak=8087
+grafts_ab.pkl 0 weak=8087
+Cprime.pkl 404051 weak=8087
+b2grow1.pkl 6517 weak=8509
+b2grow2.pkl 10081 weak=9070
+b2t0test.pkl 135 weak=9115
+cbadext.pkl 3756 weak=9115
+d3s.pkl 15000 weak=9115
+deep2.pkl 128150 weak=9115
+deep3.pkl 123493 weak=9115
+e3exp.pkl 347644 weak=9115
+expP.pkl 614584 weak=9115
+ext1.pkl 1082667 weak=9115
+ext1x.pkl 119974 weak=9115
+ext2b2.pkl 4073 weak=9115
+ext2b2G.pkl 1940 weak=9115
+ext2b2S.pkl 2133 weak=9115
+ext2b2Sf.pkl 0 weak=9115
+ext2b2St.pkl 2133 weak=9115
+ext3s.pkl 592841 weak=9115
+graftA.pkl 13876 weak=9115
+graftAb.pkl 0 weak=9115
+graftAn.pkl 13876 weak=9115
+graftB.pkl 155926 weak=9151
+graftBb.pkl 756 weak=9187
+graftBb2.pkl 80228 weak=9223
+graftBb2G.pkl 49091 weak=9223
+graftBb2S.pkl 31137 weak=9259
+graftBb2Sf.pkl 468 weak=9295
+graftBb2St.pkl 30669 weak=9295
+graftBb2St_g0.pkl 2738 weak=9295
+graftBb2St_g1.pkl 8292 weak=9295
+graftBb2St_g2.pkl 2711 weak=9295
+graftBb2St_p0.pkl 2711 weak=9295
+graftBb2St_p1.pkl 3064 weak=9295
+graftBb2St_x0.pkl 2708 weak=9295
+graftBb2St_x1.pkl 5772 weak=9295
+graftBb2St_x2.pkl 2673 weak=9295
+graftBn.pkl 155170 weak=9295
+graftBn2.pkl 75698 weak=9295
+shapegrow.pkl 2372 weak=9388
+std_a.pkl 79201 weak=9388
+std_ab2.pkl 67 weak=9388
+std_ab2G.pkl 41 weak=9388
+std_ab2S.pkl 26 weak=9388
+std_an2.pkl 79134 weak=9388
+t0ext.pkl 181290 weak=9388
+TOTAL matrices 5142121
+  CF (components of w' are 0 or below a component of v_M(k)): True: 9388
+  CR (components of w' are 0 or below a component of v_M(r)): True: 9388
+  H (the hypothesis of lhd_sum_dom): True: 9388
+  S2 configurations: 139963
+  SUM (the sum-level fact): True: 9388
+  o_T(k) is the leaf psi_{w'}(0): True: 9388
+  target an ancestor above g, SUM True, H True, CF True, CR True, earlier children of r: none: 1566
+  target an ancestor above g, SUM True, H True, CF True, CR True, earlier children of r: some: 7822
+  upgrade target of x-1 in M: an ancestor above g: 9388
+  v_M(k) = v_M(t): True: 9388
+  weak child: 9388
+example [CF (components of w' are 0 or below a component of v_M(k)): True]: (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(7,0,0)  k=18
+example [CR (components of w' are 0 or below a component of v_M(r)): True]: (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(7,0,0)  k=18
+example [H (the hypothesis of lhd_sum_dom): True]: (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(7,0,0)  k=18
+example [SUM (the sum-level fact): True]: (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(7,0,0)  k=18
+example [o_T(k) is the leaf psi_{w'}(0): True]: (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(7,0,0)  
+example [target an ancestor above g, SUM True, H True, CF True, CR True, earlier children of r: none]: (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(7,0,0)  k=18 w'=p(1)+1 v_M(k)=p_{p(1)}(0) v_M(r)=p_{p(1)}(0)+p(1)
+example [target an ancestor above g, SUM True, H True, CF True, CR True, earlier children of r: some]: (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(7,2,0)(7,0,0)  k=19 w'=p(1)+1 v_M(k)=p_{p(1)}(0) v_M(r)=p_{p(1)}(0)+p(1)
+example [upgrade target of x-1 in M: an ancestor above g]: (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(7,0,0)  k=18 t=12 r=17 g=16
+example [v_M(k) = v_M(t): True]: (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(7,0,0)  
