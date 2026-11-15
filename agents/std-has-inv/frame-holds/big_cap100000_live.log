@@ -1,2 +1,7 @@
 graftA3.pkl@100000 n 100000 sec 668 {}
 graftQ3.pkl@100000 n 100000 sec 1098 {'ads.old.fail': 61131, 'tplos.old.fail': 122262}
+expPt2.pkl@100000 n 100000 sec 44 {}
+ext2.pkl@100000 n 100000 sec 95 {}
+ext2n2.pkl@100000 n 100000 sec 89 {}
+std_b.pkl@100000 n 100000 sec 30 {}
+t2ext.pkl@100000 n 100000 sec 60 {'holedom.fail': 210}

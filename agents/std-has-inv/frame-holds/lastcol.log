@@ -1166,3 +1166,2454 @@ graftQ2.pkl@600,len<=45 seeds 600 sec 85
     6 nonstd good3_bad tplosx|P:<b[1]
     57 nonstd good3_bad tplosx|P:gap
     58 nonstd good3_bad tplosx|P:pfx
+graftA1.pkl@600,len<=45 seeds 600 sec 146
+    70377 ext
+    68419 ext standard
+    182 nonstd CARRY_OK
+    110 nonstd CARRY_OK adsx.cases
+    41 nonstd CARRY_OK adsx.mats
+    110 nonstd CARRY_OK adsx|E:ok at E
+    51 nonstd CARRY_OK frame|seed>=E
+    286 nonstd CARRY_OK tp1D.cases
+    113 nonstd CARRY_OK tp1D|B other
+    23 nonstd CARRY_OK tp1D|B prefix of y
+    150 nonstd CARRY_OK tp1D|B=0
+    286 nonstd CARRY_OK tp1S.cases
+    219 nonstd CARRY_OK tplosx.cases
+    41 nonstd CARRY_OK tplosx.mats
+    219 nonstd CARRY_OK tplosx|E:ok at E
+    160 nonstd CARRY_OK tplosx|P:<b[0]
+    59 nonstd CARRY_OK tplosx|P:pfx
+    539 nonstd GOOD3 carry_bad
+    475 nonstd GOOD3 carry_bad adsx.cases
+    177 nonstd GOOD3 carry_bad adsx.mats
+    475 nonstd GOOD3 carry_bad adsx|E:ok at E
+    14 nonstd GOOD3 carry_bad aus.cases
+    8 nonstd GOOD3 carry_bad aus.mats
+    14 nonstd GOOD3 carry_bad aus|E:ok at E
+    183 nonstd GOOD3 carry_bad frame|seed>=E
+    8 nonstd GOOD3 carry_bad leafw.succ.cases
+    8 nonstd GOOD3 carry_bad leafw.succ.fail
+    6 nonstd GOOD3 carry_bad leafw.succ.fmats
+    6 nonstd GOOD3 carry_bad leafw.succ.mats
+    1287 nonstd GOOD3 carry_bad tp1D.cases
+    20 nonstd GOOD3 carry_bad tp1D.fail
+    478 nonstd GOOD3 carry_bad tp1D|B other
+    809 nonstd GOOD3 carry_bad tp1D|B=0
+    1287 nonstd GOOD3 carry_bad tp1S.cases
+    9 nonstd GOOD3 carry_bad tp1S.fail
+    839 nonstd GOOD3 carry_bad tplosx.cases
+    179 nonstd GOOD3 carry_bad tplosx.mats
+    839 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    566 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    5 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    3 nonstd GOOD3 carry_bad tplosx|P:gap
+    265 nonstd GOOD3 carry_bad tplosx|P:pfx
+    1237 nonstd good3_bad
+    1204 nonstd good3_bad adsx.cases
+    390 nonstd good3_bad adsx.mats
+    1204 nonstd good3_bad adsx|E:ok at E
+    24 nonstd good3_bad aus.cases
+    11 nonstd good3_bad aus.mats
+    24 nonstd good3_bad aus|E:ok at E
+    402 nonstd good3_bad frame|seed>=E
+    8 nonstd good3_bad leafw.succ.cases
+    8 nonstd good3_bad leafw.succ.fail
+    6 nonstd good3_bad leafw.succ.fmats
+    6 nonstd good3_bad leafw.succ.mats
+    3271 nonstd good3_bad tp1D.cases
+    14 nonstd good3_bad tp1D.fail
+    821 nonstd good3_bad tp1D|B other
+    2450 nonstd good3_bad tp1D|B=0
+    3271 nonstd good3_bad tp1S.cases
+    3 nonstd good3_bad tp1S.fail
+    2138 nonstd good3_bad tplosx.cases
+    399 nonstd good3_bad tplosx.mats
+    2138 nonstd good3_bad tplosx|E:ok at E
+    1504 nonstd good3_bad tplosx|P:<b[0]
+    3 nonstd good3_bad tplosx|P:<b[1]
+    40 nonstd good3_bad tplosx|P:gap
+    591 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad leafw.succ.fail (24, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,0)(7,3,0)(8,1,0)(1,0,0)(2,1,1)(3,1,1)(4,1,0)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,0)(8,3,0)(9,2,0)', '(0, 12)')
+   EX nonstd GOOD3 carry_bad tp1D.fail (20, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,0,0)(6,1,0)(7,0,0)(8,0,0)(9,0,0)(7,0,0)(6,1,0)(7,0,0)(6,1,0)(1,1,0)(2,2,1)(3,2,1)(4,0,0)(5,1,0)(6,1,0)', '')
+   EX nonstd GOOD3 carry_bad tp1S.fail (20, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,0,0)(6,1,0)(7,0,0)(8,0,0)(9,0,0)(7,0,0)(6,1,0)(7,0,0)(6,1,0)(1,1,0)(2,2,1)(3,2,1)(4,0,0)(5,1,0)(6,1,0)', '')
+   EX nonstd good3_bad leafw.succ.fail (36, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,0)(8,3,0)(9,4,0)(10,4,0)(11,3,0)(12,4,0)(13,4,0)(14,3,0)(1,0,0)(2,1,1)(3,1,1)(4,1,0)(2,1,1)(3,1,0)(4,2,1)(5,2,1)(6,1,0)(7,2,1)(8,2,0)(9,3,0)(10,4,0)(11,4,0)(12,3,0)(13,4,0)(14,4,0)(15,4,0)', '(0, 18)')
+   EX nonstd good3_bad tp1D.fail (21, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(4,0,0)(5,1,0)(6,0,0)(7,1,0)(8,0,0)(9,0,0)(1,1,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(5,0,0)(6,1,0)(7,0,0)(8,1,0)(9,1,0)', '')
+   EX nonstd good3_bad tp1S.fail (26, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,0,0)(6,1,0)(7,0,0)(8,1,0)(6,1,0)(6,0,0)(7,1,0)(7,1,0)(7,1,0)(1,1,0)(2,2,1)(3,2,1)(4,0,0)(5,1,0)(6,0,0)(7,1,0)(8,0,0)(7,1,0)(7,0,0)(8,1,0)(9,1,0)', '')
+graftA2.pkl@600,len<=45 seeds 600 sec 128
+    72755 ext
+    71129 ext standard
+    140 nonstd CARRY_OK
+    372 nonstd CARRY_OK adsx.cases
+    70 nonstd CARRY_OK adsx.mats
+    372 nonstd CARRY_OK adsx|E:ok at E
+    6 nonstd CARRY_OK aus.cases
+    4 nonstd CARRY_OK aus.mats
+    6 nonstd CARRY_OK aus|E:ok at E
+    70 nonstd CARRY_OK frame|seed>=E
+    2 nonstd CARRY_OK leaf.cases
+    1 nonstd CARRY_OK leaf.fail
+    1 nonstd CARRY_OK leaf.fmats
+    2 nonstd CARRY_OK leaf.mats
+    2 nonstd CARRY_OK leafS.cases
+    3 nonstd CARRY_OK leafw.succ.cases
+    3 nonstd CARRY_OK leafw.succ.fail
+    2 nonstd CARRY_OK leafw.succ.fmats
+    2 nonstd CARRY_OK leafw.succ.mats
+    2 nonstd CARRY_OK leaf|Dframe (t=1, q!=r)
+    2 nonstd CARRY_OK leaf|P:nonpfx
+    570 nonstd CARRY_OK tp1D.cases
+    1 nonstd CARRY_OK tp1D.fail
+    262 nonstd CARRY_OK tp1D|B other
+    308 nonstd CARRY_OK tp1D|B=0
+    570 nonstd CARRY_OK tp1S.cases
+    422 nonstd CARRY_OK tplosx.cases
+    70 nonstd CARRY_OK tplosx.mats
+    422 nonstd CARRY_OK tplosx|E:ok at E
+    361 nonstd CARRY_OK tplosx|P:<b[0]
+    4 nonstd CARRY_OK tplosx|P:<b[1]
+    2 nonstd CARRY_OK tplosx|P:gap
+    55 nonstd CARRY_OK tplosx|P:pfx
+    446 nonstd GOOD3 carry_bad
+    143 nonstd GOOD3 carry_bad adsx.cases
+    77 nonstd GOOD3 carry_bad adsx.mats
+    143 nonstd GOOD3 carry_bad adsx|E:ok at E
+    88 nonstd GOOD3 carry_bad frame|seed>=E
+    3 nonstd GOOD3 carry_bad leafw.succ.cases
+    3 nonstd GOOD3 carry_bad leafw.succ.fail
+    3 nonstd GOOD3 carry_bad leafw.succ.fmats
+    3 nonstd GOOD3 carry_bad leafw.succ.mats
+    502 nonstd GOOD3 carry_bad tp1D.cases
+    10 nonstd GOOD3 carry_bad tp1D.fail
+    156 nonstd GOOD3 carry_bad tp1D|B other
+    2 nonstd GOOD3 carry_bad tp1D|B prefix of y
+    344 nonstd GOOD3 carry_bad tp1D|B=0
+    502 nonstd GOOD3 carry_bad tp1S.cases
+    5 nonstd GOOD3 carry_bad tp1S.fail
+    237 nonstd GOOD3 carry_bad tplosx.cases
+    78 nonstd GOOD3 carry_bad tplosx.mats
+    237 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    156 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    1 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    4 nonstd GOOD3 carry_bad tplosx|P:gap
+    76 nonstd GOOD3 carry_bad tplosx|P:pfx
+    1040 nonstd good3_bad
+    1128 nonstd good3_bad adsx.cases
+    288 nonstd good3_bad adsx.mats
+    1128 nonstd good3_bad adsx|E:ok at E
+    24 nonstd good3_bad aus.cases
+    12 nonstd good3_bad aus.mats
+    24 nonstd good3_bad aus|E:ok at E
+    305 nonstd good3_bad frame|seed>=E
+    1 nonstd good3_bad leafw.succ.cases
+    1 nonstd good3_bad leafw.succ.fail
+    1 nonstd good3_bad leafw.succ.fmats
+    1 nonstd good3_bad leafw.succ.mats
+    2437 nonstd good3_bad tp1D.cases
+    7 nonstd good3_bad tp1D.fail
+    744 nonstd good3_bad tp1D|B other
+    1 nonstd good3_bad tp1D|B prefix of y
+    1692 nonstd good3_bad tp1D|B=0
+    2437 nonstd good3_bad tp1S.cases
+    2 nonstd good3_bad tp1S.fail
+    1521 nonstd good3_bad tplosx.cases
+    296 nonstd good3_bad tplosx.mats
+    1521 nonstd good3_bad tplosx|E:ok at E
+    1158 nonstd good3_bad tplosx|P:<b[0]
+    3 nonstd good3_bad tplosx|P:<b[1]
+    30 nonstd good3_bad tplosx|P:gap
+    330 nonstd good3_bad tplosx|P:pfx
+   EX nonstd CARRY_OK leaf.fail (13, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)', "(0, 4, 'p(1+1)', 'p_{1}(0)')")
+   EX nonstd CARRY_OK leafw.succ.fail (44, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,0)(4,3,1)(5,3,1)(6,3,0)(4,3,0)(5,4,1)(6,4,1)(7,3,0)(8,4,1)(9,4,1)(10,3,0)(11,4,0)(12,4,0)(13,4,0)(14,3,0)(15,4,0)(16,4,0)(17,4,0)(18,3,0)(19,4,0)(20,3,0)(8,3,0)(9,4,1)(10,4,1)(11,3,0)(12,4,0)(13,4,0)(14,4,0)(15,3,0)(16,4,0)(17,4,0)(18,4,0)(19,3,0)(20,4,0)(21,4,0)', '(16, 30)')
+   EX nonstd CARRY_OK leaf|P:nonpfx (13, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)', '')
+   EX nonstd CARRY_OK tp1D.fail (13, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)', '')
+   EX nonstd GOOD3 carry_bad leafw.succ.fail (22, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,0)(8,0,0)(9,1,0)(5,0,0)(1,1,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(7,0,0)(8,1,0)(9,0,0)(10,1,0)(6,1,0)', '(0, 11)')
+   EX nonstd GOOD3 carry_bad tp1D.fail (20, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(4,0,0)(5,1,0)(6,0,0)(7,1,0)(8,0,0)(9,0,0)(2,0,0)(1,1,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(5,0,0)(6,1,0)(7,1,0)', '')
+   EX nonstd GOOD3 carry_bad tp1S.fail (20, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(4,0,0)(5,1,0)(6,0,0)(7,1,0)(8,0,0)(9,0,0)(2,0,0)(1,1,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(5,0,0)(6,1,0)(7,1,0)', '')
+   EX nonstd good3_bad leafw.succ.fail (23, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,0)(6,2,1)(7,2,0)(8,3,0)(9,2,0)(10,3,0)(1,1,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(6,1,0)(7,2,1)(8,2,0)(9,3,0)(10,2,0)(11,3,0)(12,4,0)', '(0, 11)')
+   EX nonstd good3_bad tp1D.fail (22, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(4,0,0)(5,1,0)(6,0,0)(7,1,0)(8,0,0)(9,0,0)(8,0,0)(1,1,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(5,0,0)(6,1,0)(7,0,0)(8,1,0)(9,1,0)', '')
+   EX nonstd good3_bad tp1S.fail (32, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(4,1,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,0)(7,3,1)(8,3,1)(9,2,0)(10,3,1)(11,3,1)(12,2,0)(13,3,1)(14,3,1)(15,2,0)(16,3,0)(17,4,0)(18,3,0)(10,2,0)(11,3,1)(12,3,1)(13,3,0)', '')
+graftU.pkl@600,len<=45 seeds 600 sec 91
+    48006 ext
+    47103 ext standard
+    380 nonstd CARRY_OK
+    5 nonstd CARRY_OK adsx.cases
+    1 nonstd CARRY_OK adsx.mats
+    5 nonstd CARRY_OK adsx|E:ok at E
+    2 nonstd CARRY_OK aus.cases
+    1 nonstd CARRY_OK aus.mats
+    2 nonstd CARRY_OK aus|E:ok at E
+    1 nonstd CARRY_OK frame|seed>=E
+    4 nonstd CARRY_OK tp1D.cases
+    2 nonstd CARRY_OK tp1D|B other
+    2 nonstd CARRY_OK tp1D|B=0
+    4 nonstd CARRY_OK tp1S.cases
+    9 nonstd CARRY_OK tplosx.cases
+    1 nonstd CARRY_OK tplosx.mats
+    9 nonstd CARRY_OK tplosx|E:ok at E
+    5 nonstd CARRY_OK tplosx|P:<b[0]
+    3 nonstd CARRY_OK tplosx|P:gap
+    1 nonstd CARRY_OK tplosx|P:pfx
+    335 nonstd GOOD3 carry_bad
+    740 nonstd GOOD3 carry_bad adsx.cases
+    156 nonstd GOOD3 carry_bad adsx.mats
+    2 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    738 nonstd GOOD3 carry_bad adsx|E:ok at E
+    441 nonstd GOOD3 carry_bad aus.cases
+    156 nonstd GOOD3 carry_bad aus.mats
+    2 nonstd GOOD3 carry_bad aus|E:needs more than E
+    439 nonstd GOOD3 carry_bad aus|E:ok at E
+    156 nonstd GOOD3 carry_bad frame|seed>=E
+    683 nonstd GOOD3 carry_bad tp1D.cases
+    231 nonstd GOOD3 carry_bad tp1D|B other
+    452 nonstd GOOD3 carry_bad tp1D|B=0
+    683 nonstd GOOD3 carry_bad tp1S.cases
+    1396 nonstd GOOD3 carry_bad tplosx.cases
+    156 nonstd GOOD3 carry_bad tplosx.mats
+    57 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    1339 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    746 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    33 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    461 nonstd GOOD3 carry_bad tplosx|P:gap
+    156 nonstd GOOD3 carry_bad tplosx|P:pfx
+    188 nonstd good3_bad
+    439 nonstd good3_bad adsx.cases
+    90 nonstd good3_bad adsx.mats
+    5 nonstd good3_bad adsx|E:needs more than E
+    434 nonstd good3_bad adsx|E:ok at E
+    209 nonstd good3_bad aus.cases
+    90 nonstd good3_bad aus.mats
+    4 nonstd good3_bad aus|E:needs more than E
+    205 nonstd good3_bad aus|E:ok at E
+    90 nonstd good3_bad frame|seed>=E
+    338 nonstd good3_bad tp1D.cases
+    130 nonstd good3_bad tp1D|B other
+    208 nonstd good3_bad tp1D|B=0
+    338 nonstd good3_bad tp1S.cases
+    690 nonstd good3_bad tplosx.cases
+    90 nonstd good3_bad tplosx.mats
+    3 nonstd good3_bad tplosx|E:needs more than E
+    687 nonstd good3_bad tplosx|E:ok at E
+    450 nonstd good3_bad tplosx|P:<b[0]
+    9 nonstd good3_bad tplosx|P:<b[1]
+    141 nonstd good3_bad tplosx|P:gap
+    90 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (40, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,2,1)(12,0,0)(13,1,1)(14,0,0)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,2,1)(12,3,0)(11,3,1)(12,3,1)(13,2,0)', '')
+   EX nonstd GOOD3 carry_bad aus|E:needs more than E (40, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,2,1)(12,0,0)(13,1,1)(14,0,0)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,2,1)(12,3,0)(11,3,1)(12,3,1)(13,2,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (38, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,0,0)(13,1,1)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,2,1)(12,3,0)(11,3,1)(12,3,1)(13,2,0)', '')
+   EX nonstd good3_bad adsx|E:needs more than E (42, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,0,0)(13,1,1)(14,1,1)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,2,1)(14,0,0)(12,3,0)(11,3,1)(12,3,1)(13,1,0)(13,1,0)(14,1,0)', '')
+   EX nonstd good3_bad aus|E:needs more than E (42, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,0,0)(13,1,1)(14,1,1)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,2,1)(14,0,0)(12,3,0)(11,3,1)(12,3,1)(13,1,0)(13,1,0)(14,1,0)', '')
+   EX nonstd good3_bad tplosx|E:needs more than E (39, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,0,0)(13,1,1)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,2,1)(12,3,0)(12,3,0)(11,3,1)(12,3,1)(13,2,0)', '')
+graftF_a.pkl@600,len<=45 seeds 600 sec 25
+    18290 ext
+    16925 ext standard
+    43 nonstd CARRY_OK
+    1 nonstd CARRY_OK frame|seed>=E
+    99 nonstd GOOD3 carry_bad
+    5 nonstd GOOD3 carry_bad frame|seed>=E
+    10 nonstd GOOD3 carry_bad tp1D.cases
+    10 nonstd GOOD3 carry_bad tp1D|B=0
+    10 nonstd GOOD3 carry_bad tp1S.cases
+    5 nonstd GOOD3 carry_bad tplosx.cases
+    5 nonstd GOOD3 carry_bad tplosx.mats
+    5 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    5 nonstd GOOD3 carry_bad tplosx|P:pfx
+    1223 nonstd good3_bad
+    340 nonstd good3_bad frame|seed>=E
+    735 nonstd good3_bad tp1D.cases
+    11 nonstd good3_bad tp1D|B other
+    724 nonstd good3_bad tp1D|B=0
+    735 nonstd good3_bad tp1S.cases
+    33 nonstd good3_bad tplosx.cases
+    25 nonstd good3_bad tplosx.mats
+    33 nonstd good3_bad tplosx|E:ok at E
+    5 nonstd good3_bad tplosx|P:<b[0]
+    3 nonstd good3_bad tplosx|P:gap
+    25 nonstd good3_bad tplosx|P:pfx
+graftF_b.pkl@600,len<=45 seeds 600 sec 25
+    18478 ext
+    17119 ext standard
+    50 nonstd CARRY_OK
+    6 nonstd CARRY_OK frame|seed>=E
+    8 nonstd CARRY_OK tp1D.cases
+    1 nonstd CARRY_OK tp1D|B other
+    7 nonstd CARRY_OK tp1D|B=0
+    8 nonstd CARRY_OK tp1S.cases
+    105 nonstd GOOD3 carry_bad
+    7 nonstd GOOD3 carry_bad frame|seed>=E
+    5 nonstd GOOD3 carry_bad tp1D.cases
+    5 nonstd GOOD3 carry_bad tp1D|B=0
+    5 nonstd GOOD3 carry_bad tp1S.cases
+    7 nonstd GOOD3 carry_bad tplosx.cases
+    7 nonstd GOOD3 carry_bad tplosx.mats
+    7 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    7 nonstd GOOD3 carry_bad tplosx|P:pfx
+    1204 nonstd good3_bad
+    332 nonstd good3_bad frame|seed>=E
+    695 nonstd good3_bad tp1D.cases
+    16 nonstd good3_bad tp1D|B other
+    1 nonstd good3_bad tp1D|B prefix of y
+    678 nonstd good3_bad tp1D|B=0
+    695 nonstd good3_bad tp1S.cases
+    34 nonstd good3_bad tplosx.cases
+    25 nonstd good3_bad tplosx.mats
+    34 nonstd good3_bad tplosx|E:ok at E
+    5 nonstd good3_bad tplosx|P:<b[0]
+    4 nonstd good3_bad tplosx|P:gap
+    25 nonstd good3_bad tplosx|P:pfx
+graftC.pkl@600,len<=45 seeds 600 sec 19
+    17375 ext
+    15653 ext standard
+    119 nonstd CARRY_OK
+    17 nonstd CARRY_OK frame|seed>=E
+    6 nonstd CARRY_OK leafw.succ.cases
+    6 nonstd CARRY_OK leafw.succ.fail
+    6 nonstd CARRY_OK leafw.succ.fmats
+    6 nonstd CARRY_OK leafw.succ.mats
+    71 nonstd CARRY_OK tp1D.cases
+    15 nonstd CARRY_OK tp1D|B other
+    2 nonstd CARRY_OK tp1D|B prefix of y
+    54 nonstd CARRY_OK tp1D|B=0
+    71 nonstd CARRY_OK tp1S.cases
+    766 nonstd GOOD3 carry_bad
+    171 nonstd GOOD3 carry_bad frame|seed>=E
+    15 nonstd GOOD3 carry_bad leafw.succ.cases
+    15 nonstd GOOD3 carry_bad leafw.succ.fail
+    13 nonstd GOOD3 carry_bad leafw.succ.fmats
+    13 nonstd GOOD3 carry_bad leafw.succ.mats
+    766 nonstd GOOD3 carry_bad tp1D.cases
+    47 nonstd GOOD3 carry_bad tp1D.fail
+    239 nonstd GOOD3 carry_bad tp1D|B other
+    2 nonstd GOOD3 carry_bad tp1D|B prefix of y
+    525 nonstd GOOD3 carry_bad tp1D|B=0
+    766 nonstd GOOD3 carry_bad tp1S.cases
+    5 nonstd GOOD3 carry_bad tp1S.fail
+    837 nonstd good3_bad
+    203 nonstd good3_bad frame|seed>=E
+    7 nonstd good3_bad leafw.succ.cases
+    7 nonstd good3_bad leafw.succ.fail
+    5 nonstd good3_bad leafw.succ.fmats
+    5 nonstd good3_bad leafw.succ.mats
+    603 nonstd good3_bad tp1D.cases
+    3 nonstd good3_bad tp1D.fail
+    44 nonstd good3_bad tp1D|B other
+    109 nonstd good3_bad tp1D|B prefix of y
+    450 nonstd good3_bad tp1D|B=0
+    603 nonstd good3_bad tp1S.cases
+   EX nonstd CARRY_OK leafw.succ.fail (10, '(0,0,0)(1,1,1)(2,1,0)(3,2,1)(4,1,0)(5,1,0)(3,1,0)(4,2,1)(5,1,0)(6,2,0)', '(2, 6)')
+   EX nonstd GOOD3 carry_bad leafw.succ.fail (11, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(4,3,0)(5,1,0)(6,0,0)(4,2,0)(5,3,0)(6,1,0)(7,2,0)', '(3, 7)')
+   EX nonstd GOOD3 carry_bad tp1D.fail (9, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(4,1,0)(5,1,0)(3,1,0)(4,2,0)(5,2,0)', '')
+   EX nonstd GOOD3 carry_bad tp1S.fail (10, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(4,1,0)(5,2,0)(4,0,0)(3,1,0)(4,2,0)(5,2,0)', '')
+   EX nonstd good3_bad leafw.succ.fail (11, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(4,1,0)(5,0,0)(3,1,0)(4,2,0)(5,1,0)(5,1,0)(6,2,0)', '(2, 6)')
+   EX nonstd good3_bad tp1D.fail (14, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(4,2,0)(5,0,0)(3,1,0)(4,2,0)(5,1,0)(6,0,0)(4,1,0)(5,2,0)(5,2,0)(6,2,0)', '')
+graft_b2.pkl@600,len<=45 seeds 600 sec 103
+    47453 ext
+    43643 ext standard
+    9 nonstd CARRY_OK
+    6 nonstd CARRY_OK adsx.cases
+    2 nonstd CARRY_OK adsx.mats
+    6 nonstd CARRY_OK adsx|E:ok at E
+    4 nonstd CARRY_OK aus.cases
+    2 nonstd CARRY_OK aus.mats
+    4 nonstd CARRY_OK aus|E:ok at E
+    2 nonstd CARRY_OK frame|seed>=E
+    8 nonstd CARRY_OK tp1D.cases
+    4 nonstd CARRY_OK tp1D|B other
+    4 nonstd CARRY_OK tp1D|B=0
+    8 nonstd CARRY_OK tp1S.cases
+    10 nonstd CARRY_OK tplosx.cases
+    2 nonstd CARRY_OK tplosx.mats
+    10 nonstd CARRY_OK tplosx|E:ok at E
+    8 nonstd CARRY_OK tplosx|P:<b[0]
+    2 nonstd CARRY_OK tplosx|P:pfx
+    1994 nonstd GOOD3 carry_bad
+    2159 nonstd GOOD3 carry_bad adsx.cases
+    979 nonstd GOOD3 carry_bad adsx.mats
+    1 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    2158 nonstd GOOD3 carry_bad adsx|E:ok at E
+    527 nonstd GOOD3 carry_bad aus.cases
+    348 nonstd GOOD3 carry_bad aus.mats
+    527 nonstd GOOD3 carry_bad aus|E:ok at E
+    981 nonstd GOOD3 carry_bad frame|seed>=E
+    1 nonstd GOOD3 carry_bad leafw.succ.cases
+    1 nonstd GOOD3 carry_bad leafw.succ.fail
+    1 nonstd GOOD3 carry_bad leafw.succ.fmats
+    1 nonstd GOOD3 carry_bad leafw.succ.mats
+    5593 nonstd GOOD3 carry_bad tp1D.cases
+    2 nonstd GOOD3 carry_bad tp1D.fail
+    2038 nonstd GOOD3 carry_bad tp1D|B other
+    3555 nonstd GOOD3 carry_bad tp1D|B=0
+    5593 nonstd GOOD3 carry_bad tp1S.cases
+    7572 nonstd GOOD3 carry_bad tplosx.cases
+    981 nonstd GOOD3 carry_bad tplosx.mats
+    1 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    7571 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    5273 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    1208 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    154 nonstd GOOD3 carry_bad tplosx|P:gap
+    937 nonstd GOOD3 carry_bad tplosx|P:pfx
+    1807 nonstd good3_bad
+    1228 nonstd good3_bad adsx.cases
+    681 nonstd good3_bad adsx.mats
+    5 nonstd good3_bad adsx|E:needs more than E
+    1223 nonstd good3_bad adsx|E:ok at E
+    262 nonstd good3_bad aus.cases
+    216 nonstd good3_bad aus.mats
+    262 nonstd good3_bad aus|E:ok at E
+    734 nonstd good3_bad frame|seed>=E
+    3946 nonstd good3_bad tp1D.cases
+    1559 nonstd good3_bad tp1D|B other
+    2387 nonstd good3_bad tp1D|B=0
+    3946 nonstd good3_bad tp1S.cases
+    3604 nonstd good3_bad tplosx.cases
+    690 nonstd good3_bad tplosx.mats
+    10 nonstd good3_bad tplosx|E:needs more than E
+    3594 nonstd good3_bad tplosx|E:ok at E
+    2763 nonstd good3_bad tplosx|P:<b[0]
+    40 nonstd good3_bad tplosx|P:<b[1]
+    253 nonstd good3_bad tplosx|P:gap
+    548 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (42, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,0)(7,3,1)(8,3,1)(9,2,0)(10,3,1)(11,3,1)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(7,2,0)(7,2,0)(6,2,0)(7,3,1)(8,3,1)(9,2,0)(9,2,0)(9,2,0)(8,2,0)(9,3,1)(10,3,1)(11,1,0)(10,3,1)(11,2,0)', '')
+   EX nonstd GOOD3 carry_bad leafw.succ.fail (39, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,2,0)(3,2,0)(4,3,1)(5,3,1)(6,3,0)(4,3,1)(5,3,1)(6,2,0)(7,3,1)(8,3,1)(9,2,0)(10,3,1)(11,3,1)(12,1,0)(13,2,0)(5,3,0)(6,4,1)(7,4,1)(8,3,0)(7,4,1)(6,4,0)(7,5,1)(8,5,1)(9,3,0)(10,4,0)', '(29, 34)')
+   EX nonstd GOOD3 carry_bad tp1D.fail (40, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(10,2,0)(11,3,1)(12,3,1)(13,2,0)(12,3,1)(13,2,0)(12,3,1)(11,3,0)(12,4,1)(13,4,1)(14,2,0)(13,4,1)(14,3,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (42, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,0)(7,3,1)(8,3,1)(9,2,0)(10,3,1)(11,3,1)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(7,2,0)(7,2,0)(6,2,0)(7,3,1)(8,3,1)(9,2,0)(9,2,0)(9,2,0)(8,2,0)(9,3,1)(10,3,1)(11,1,0)(10,3,1)(11,2,0)', '')
+   EX nonstd good3_bad adsx|E:needs more than E (30, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(8,1,0)(9,2,1)(7,2,0)(6,3,0)(7,4,1)(8,4,1)(9,2,0)(10,1,0)(11,1,0)(9,2,0)(10,2,0)', '')
+   EX nonstd good3_bad tplosx|E:needs more than E (30, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(8,1,0)(9,2,1)(7,2,0)(6,3,0)(7,4,1)(8,4,1)(9,2,0)(10,1,0)(11,1,0)(9,2,0)(10,2,0)', '')
+graft_sib.pkl@600,len<=45 seeds 600 sec 73
+    43436 ext
+    40783 ext standard
+    6 nonstd GOOD3 carry_bad
+    14 nonstd GOOD3 carry_bad adsx.cases
+    6 nonstd GOOD3 carry_bad adsx.mats
+    14 nonstd GOOD3 carry_bad adsx|E:ok at E
+    2 nonstd GOOD3 carry_bad aus.cases
+    2 nonstd GOOD3 carry_bad aus.mats
+    2 nonstd GOOD3 carry_bad aus|E:ok at E
+    6 nonstd GOOD3 carry_bad frame|seed>=E
+    34 nonstd GOOD3 carry_bad tp1D.cases
+    16 nonstd GOOD3 carry_bad tp1D|B other
+    18 nonstd GOOD3 carry_bad tp1D|B=0
+    34 nonstd GOOD3 carry_bad tp1S.cases
+    35 nonstd GOOD3 carry_bad tplosx.cases
+    6 nonstd GOOD3 carry_bad tplosx.mats
+    35 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    25 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    4 nonstd GOOD3 carry_bad tplosx|P:gap
+    6 nonstd GOOD3 carry_bad tplosx|P:pfx
+    2647 nonstd good3_bad
+    2085 nonstd good3_bad adsx.cases
+    1064 nonstd good3_bad adsx.mats
+    2085 nonstd good3_bad adsx|E:ok at E
+    432 nonstd good3_bad aus.cases
+    365 nonstd good3_bad aus.mats
+    432 nonstd good3_bad aus|E:ok at E
+    1064 nonstd good3_bad frame|seed>=E
+    4748 nonstd good3_bad tp1D.cases
+    2362 nonstd good3_bad tp1D|B other
+    2386 nonstd good3_bad tp1D|B=0
+    4748 nonstd good3_bad tp1S.cases
+    6128 nonstd good3_bad tplosx.cases
+    1064 nonstd good3_bad tplosx.mats
+    6128 nonstd good3_bad tplosx|E:ok at E
+    5080 nonstd good3_bad tplosx|P:<b[0]
+    80 nonstd good3_bad tplosx|P:<b[1]
+    968 nonstd good3_bad tplosx|P:pfx
+graftR.pkl@600,len<=45 seeds 600 sec 66
+    46476 ext
+    45697 ext standard
+    149 nonstd CARRY_OK
+    1 nonstd CARRY_OK adsx.cases
+    1 nonstd CARRY_OK adsx.mats
+    1 nonstd CARRY_OK adsx|E:ok at E
+    1 nonstd CARRY_OK frame|seed>=E
+    2 nonstd CARRY_OK tp1D.cases
+    1 nonstd CARRY_OK tp1D|B other
+    1 nonstd CARRY_OK tp1D|B=0
+    2 nonstd CARRY_OK tp1S.cases
+    3 nonstd CARRY_OK tplosx.cases
+    1 nonstd CARRY_OK tplosx.mats
+    3 nonstd CARRY_OK tplosx|E:ok at E
+    2 nonstd CARRY_OK tplosx|P:gap
+    1 nonstd CARRY_OK tplosx|P:pfx
+    100 nonstd GOOD3 carry_bad
+    157 nonstd GOOD3 carry_bad adsx.cases
+    49 nonstd GOOD3 carry_bad adsx.mats
+    2 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    155 nonstd GOOD3 carry_bad adsx|E:ok at E
+    75 nonstd GOOD3 carry_bad aus.cases
+    49 nonstd GOOD3 carry_bad aus.mats
+    75 nonstd GOOD3 carry_bad aus|E:ok at E
+    49 nonstd GOOD3 carry_bad frame|seed>=E
+    143 nonstd GOOD3 carry_bad tp1D.cases
+    57 nonstd GOOD3 carry_bad tp1D|B other
+    86 nonstd GOOD3 carry_bad tp1D|B=0
+    143 nonstd GOOD3 carry_bad tp1S.cases
+    291 nonstd GOOD3 carry_bad tplosx.cases
+    49 nonstd GOOD3 carry_bad tplosx.mats
+    4 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    287 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    110 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    60 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    71 nonstd GOOD3 carry_bad tplosx|P:gap
+    50 nonstd GOOD3 carry_bad tplosx|P:pfx
+    530 nonstd good3_bad
+    972 nonstd good3_bad adsx.cases
+    232 nonstd good3_bad adsx.mats
+    972 nonstd good3_bad adsx|E:ok at E
+    480 nonstd good3_bad aus.cases
+    232 nonstd good3_bad aus.mats
+    480 nonstd good3_bad aus|E:ok at E
+    232 nonstd good3_bad frame|seed>=E
+    991 nonstd good3_bad tp1D.cases
+    1 nonstd good3_bad tp1D.fail
+    242 nonstd good3_bad tp1D|B other
+    749 nonstd good3_bad tp1D|B=0
+    991 nonstd good3_bad tp1S.cases
+    1 nonstd good3_bad tp1S.fail
+    1443 nonstd good3_bad tplosx.cases
+    232 nonstd good3_bad tplosx.mats
+    1443 nonstd good3_bad tplosx|E:ok at E
+    1177 nonstd good3_bad tplosx|P:<b[0]
+    16 nonstd good3_bad tplosx|P:<b[1]
+    18 nonstd good3_bad tplosx|P:gap
+    232 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (38, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,2,1)(12,0,0)(13,1,1)(14,1,1)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,2,1)(12,3,1)(13,2,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (38, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,2,1)(12,0,0)(13,1,1)(14,1,1)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,2,1)(12,3,1)(13,2,0)', '')
+   EX nonstd good3_bad tp1D.fail (45, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,0,0)(13,1,1)(14,1,1)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,1,0)(12,3,0)(13,3,0)(12,3,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,2,0)', '')
+   EX nonstd good3_bad tp1S.fail (45, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,0,0)(13,1,1)(14,1,1)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,1,0)(12,3,0)(13,3,0)(12,3,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,2,0)', '')
+grafts_ab.pkl@600,len<=45 seeds 0 sec 0
+Cprime.pkl@600,len<=45 seeds 600 sec 55
+    42014 ext
+    39769 ext standard
+    72 nonstd CARRY_OK
+    2 nonstd CARRY_OK leaf.cases
+    2 nonstd CARRY_OK leaf.fail
+    1 nonstd CARRY_OK leaf.fmats
+    1 nonstd CARRY_OK leaf.mats
+    2 nonstd CARRY_OK leafw.lim.cases
+    2 nonstd CARRY_OK leafw.lim.fail
+    1 nonstd CARRY_OK leafw.lim.fmats
+    1 nonstd CARRY_OK leafw.lim.mats
+    2 nonstd CARRY_OK leaf|P:nonpfx
+    418 nonstd GOOD3 carry_bad
+    26 nonstd GOOD3 carry_bad adsx.cases
+    15 nonstd GOOD3 carry_bad adsx.mats
+    26 nonstd GOOD3 carry_bad adsx|E:ok at E
+    67 nonstd GOOD3 carry_bad frame|seed>=E
+    3 nonstd GOOD3 carry_bad leaf.cases
+    3 nonstd GOOD3 carry_bad leaf.fail
+    2 nonstd GOOD3 carry_bad leaf.fmats
+    2 nonstd GOOD3 carry_bad leaf.mats
+    3 nonstd GOOD3 carry_bad leafw.lim.cases
+    3 nonstd GOOD3 carry_bad leafw.lim.fail
+    2 nonstd GOOD3 carry_bad leafw.lim.fmats
+    2 nonstd GOOD3 carry_bad leafw.lim.mats
+    2 nonstd GOOD3 carry_bad leafw.succ.cases
+    2 nonstd GOOD3 carry_bad leafw.succ.fail
+    2 nonstd GOOD3 carry_bad leafw.succ.fmats
+    2 nonstd GOOD3 carry_bad leafw.succ.mats
+    3 nonstd GOOD3 carry_bad leaf|P:nonpfx
+    300 nonstd GOOD3 carry_bad tp1D.cases
+    1 nonstd GOOD3 carry_bad tp1D.fail
+    125 nonstd GOOD3 carry_bad tp1D|B other
+    175 nonstd GOOD3 carry_bad tp1D|B=0
+    300 nonstd GOOD3 carry_bad tp1S.cases
+    102 nonstd GOOD3 carry_bad tplosx.cases
+    37 nonstd GOOD3 carry_bad tplosx.mats
+    102 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    5 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    50 nonstd GOOD3 carry_bad tplosx|P:gap
+    47 nonstd GOOD3 carry_bad tplosx|P:pfx
+    1755 nonstd good3_bad
+    133 nonstd good3_bad adsx.cases
+    61 nonstd good3_bad adsx.mats
+    133 nonstd good3_bad adsx|E:ok at E
+    419 nonstd good3_bad frame|seed>=E
+    1 nonstd good3_bad leaf.cases
+    1 nonstd good3_bad leaf.fail
+    1 nonstd good3_bad leaf.fmats
+    1 nonstd good3_bad leaf.mats
+    1 nonstd good3_bad leafw.lim.cases
+    1 nonstd good3_bad leafw.lim.fail
+    1 nonstd good3_bad leafw.lim.fmats
+    1 nonstd good3_bad leafw.lim.mats
+    1 nonstd good3_bad leaf|P:nonpfx
+    2640 nonstd good3_bad tp1D.cases
+    11 nonstd good3_bad tp1D.fail
+    246 nonstd good3_bad tp1D|B other
+    65 nonstd good3_bad tp1D|B prefix of y
+    2329 nonstd good3_bad tp1D|B=0
+    2640 nonstd good3_bad tp1S.cases
+    468 nonstd good3_bad tplosx.cases
+    197 nonstd good3_bad tplosx.mats
+    468 nonstd good3_bad tplosx|E:ok at E
+    127 nonstd good3_bad tplosx|P:<b[0]
+    89 nonstd good3_bad tplosx|P:gap
+    252 nonstd good3_bad tplosx|P:pfx
+   EX nonstd CARRY_OK leaf.fail (24, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,0,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,0,0)(8,1,0)', "(0, 4, 'p(p(p(1)))', 'p(p_{1}(0))')")
+   EX nonstd CARRY_OK leafw.lim.fail (24, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,0,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,0,0)(8,1,0)', '(0, 4)')
+   EX nonstd CARRY_OK leaf|P:nonpfx (24, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,0,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,0,0)(8,1,0)', '')
+   EX nonstd GOOD3 carry_bad leaf.fail (23, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,0,0)(3,0,0)(4,0,0)(3,0,0)(2,1,1)(3,0,0)(4,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,0,0)(7,1,0)', "(0, 4, 'p(p(p(1)+p(1)+1)+p(p(1)))', 'p(p_{1}(0))')")
+   EX nonstd GOOD3 carry_bad leafw.lim.fail (23, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,0,0)(3,0,0)(4,0,0)(3,0,0)(2,1,1)(3,0,0)(4,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,0,0)(7,1,0)', '(0, 4)')
+   EX nonstd GOOD3 carry_bad leafw.succ.fail (11, '(0,0,0)(1,1,0)(2,0,0)(3,0,0)(1,0,0)(2,1,0)(3,0,0)(2,0,0)(3,1,0)(4,0,0)(5,1,0)', '(0, 4)')
+   EX nonstd GOOD3 carry_bad leaf|P:nonpfx (23, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,0,0)(3,0,0)(4,0,0)(3,0,0)(2,1,1)(3,0,0)(4,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,0,0)(7,1,0)', '')
+   EX nonstd GOOD3 carry_bad tp1D.fail (10, '(0,0,0)(1,1,0)(2,0,0)(3,0,0)(1,0,0)(2,1,0)(3,0,0)(2,0,0)(3,1,0)(4,1,0)', '')
+   EX nonstd good3_bad leaf.fail (24, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,0,0)(3,0,0)(4,0,0)(3,0,0)(2,1,1)(3,0,0)(4,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,0,0)(5,0,0)(6,1,0)', "(0, 4, 'p(p(p(1)+p(1)+1)+p(p(1)))', 'p(p_{1}(0))')")
+   EX nonstd good3_bad leafw.lim.fail (24, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,0,0)(3,0,0)(4,0,0)(3,0,0)(2,1,1)(3,0,0)(4,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,0,0)(5,0,0)(6,1,0)', '(0, 4)')
+   EX nonstd good3_bad leaf|P:nonpfx (24, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,0,0)(3,0,0)(4,0,0)(3,0,0)(2,1,1)(3,0,0)(4,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,0,0)(5,0,0)(6,1,0)', '')
+   EX nonstd good3_bad tp1D.fail (16, '(0,0,0)(1,1,1)(2,1,1)(2,0,0)(3,1,1)(4,1,1)(3,1,1)(4,1,1)(3,1,1)(4,1,0)(5,2,1)(6,2,1)(5,2,0)(6,3,1)(7,3,1)(8,1,0)', '')
+b2grow1.pkl@600,len<=45 seeds 600 sec 86
+    47987 ext
+    43872 ext standard
+    8 nonstd CARRY_OK
+    1719 nonstd GOOD3 carry_bad
+    1933 nonstd GOOD3 carry_bad adsx.cases
+    845 nonstd GOOD3 carry_bad adsx.mats
+    1933 nonstd GOOD3 carry_bad adsx|E:ok at E
+    460 nonstd GOOD3 carry_bad aus.cases
+    356 nonstd GOOD3 carry_bad aus.mats
+    460 nonstd GOOD3 carry_bad aus|E:ok at E
+    845 nonstd GOOD3 carry_bad frame|seed>=E
+    4434 nonstd GOOD3 carry_bad tp1D.cases
+    1744 nonstd GOOD3 carry_bad tp1D|B other
+    2690 nonstd GOOD3 carry_bad tp1D|B=0
+    4434 nonstd GOOD3 carry_bad tp1S.cases
+    6199 nonstd GOOD3 carry_bad tplosx.cases
+    845 nonstd GOOD3 carry_bad tplosx.mats
+    6199 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    5184 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    170 nonstd GOOD3 carry_bad tplosx|P:gap
+    845 nonstd GOOD3 carry_bad tplosx|P:pfx
+    2388 nonstd good3_bad
+    2220 nonstd good3_bad adsx.cases
+    1025 nonstd good3_bad adsx.mats
+    2220 nonstd good3_bad adsx|E:ok at E
+    547 nonstd good3_bad aus.cases
+    399 nonstd good3_bad aus.mats
+    547 nonstd good3_bad aus|E:ok at E
+    1109 nonstd good3_bad frame|seed>=E
+    5645 nonstd good3_bad tp1D.cases
+    2556 nonstd good3_bad tp1D|B other
+    3089 nonstd good3_bad tp1D|B=0
+    5645 nonstd good3_bad tp1S.cases
+    5806 nonstd good3_bad tplosx.cases
+    1025 nonstd good3_bad tplosx.mats
+    5806 nonstd good3_bad tplosx|E:ok at E
+    4904 nonstd good3_bad tplosx|P:<b[0]
+    15 nonstd good3_bad tplosx|P:gap
+    887 nonstd good3_bad tplosx|P:pfx
+b2grow2.pkl@600,len<=45 seeds 600 sec 113
+    50045 ext
+    45742 ext standard
+    9 nonstd CARRY_OK
+    1866 nonstd GOOD3 carry_bad
+    2155 nonstd GOOD3 carry_bad adsx.cases
+    916 nonstd GOOD3 carry_bad adsx.mats
+    2155 nonstd GOOD3 carry_bad adsx|E:ok at E
+    309 nonstd GOOD3 carry_bad aus.cases
+    275 nonstd GOOD3 carry_bad aus.mats
+    309 nonstd GOOD3 carry_bad aus|E:ok at E
+    939 nonstd GOOD3 carry_bad frame|seed>=E
+    20 nonstd GOOD3 carry_bad leafw.succ.cases
+    20 nonstd GOOD3 carry_bad leafw.succ.fail
+    16 nonstd GOOD3 carry_bad leafw.succ.fmats
+    16 nonstd GOOD3 carry_bad leafw.succ.mats
+    5792 nonstd GOOD3 carry_bad tp1D.cases
+    14 nonstd GOOD3 carry_bad tp1D.fail
+    2557 nonstd GOOD3 carry_bad tp1D|B other
+    3235 nonstd GOOD3 carry_bad tp1D|B=0
+    5792 nonstd GOOD3 carry_bad tp1S.cases
+    7081 nonstd GOOD3 carry_bad tplosx.cases
+    916 nonstd GOOD3 carry_bad tplosx.mats
+    7081 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    5160 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    756 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    249 nonstd GOOD3 carry_bad tplosx|P:gap
+    916 nonstd GOOD3 carry_bad tplosx|P:pfx
+    2428 nonstd good3_bad
+    1923 nonstd good3_bad adsx.cases
+    1065 nonstd good3_bad adsx.mats
+    1923 nonstd good3_bad adsx|E:ok at E
+    344 nonstd good3_bad aus.cases
+    305 nonstd good3_bad aus.mats
+    344 nonstd good3_bad aus|E:ok at E
+    1153 nonstd good3_bad frame|seed>=E
+    6485 nonstd good3_bad tp1D.cases
+    7 nonstd good3_bad tp1D.fail
+    2657 nonstd good3_bad tp1D|B other
+    3828 nonstd good3_bad tp1D|B=0
+    6485 nonstd good3_bad tp1S.cases
+    3 nonstd good3_bad tp1S.fail
+    4600 nonstd good3_bad tplosx.cases
+    1065 nonstd good3_bad tplosx.mats
+    4600 nonstd good3_bad tplosx|E:ok at E
+    3709 nonstd good3_bad tplosx|P:<b[0]
+    196 nonstd good3_bad tplosx|P:<b[1]
+    37 nonstd good3_bad tplosx|P:gap
+    658 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad leafw.succ.fail (29, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(6,3,1)(7,2,0)(5,3,0)(6,4,1)(7,4,1)(8,2,0)(9,3,0)', '(18, 24)')
+   EX nonstd GOOD3 carry_bad tp1D.fail (36, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(6,2,0)(7,3,1)(8,3,1)(9,2,0)(5,3,0)(6,4,1)(7,4,1)(8,2,0)(7,3,0)', '')
+   EX nonstd good3_bad tp1D.fail (42, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(6,2,0)(7,3,1)(8,3,1)(9,2,0)(8,2,0)(9,3,1)(10,3,1)(11,2,0)(7,3,0)(8,4,1)(9,4,1)(10,2,0)(9,3,0)', '')
+   EX nonstd good3_bad tp1S.fail (43, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(6,2,0)(7,3,1)(8,3,1)(9,2,0)(8,2,0)(9,3,1)(10,3,1)(11,2,0)(5,3,0)(6,4,1)(7,4,1)(8,2,0)(7,2,0)(8,3,1)(9,3,1)(10,2,0)(9,3,0)', '')
+b2t0test.pkl@600,len<=45 seeds 135 sec 11
+    8604 ext
+    8604 ext standard
+cbadext.pkl@600,len<=45 seeds 600 sec 40
+    34715 ext
+    33829 ext standard
+    148 nonstd CARRY_OK
+    116 nonstd CARRY_OK adsx.cases
+    34 nonstd CARRY_OK adsx.mats
+    6 nonstd CARRY_OK adsx|E:needs more than E
+    110 nonstd CARRY_OK adsx|E:ok at E
+    51 nonstd CARRY_OK aus.cases
+    29 nonstd CARRY_OK aus.mats
+    6 nonstd CARRY_OK aus|E:needs more than E
+    45 nonstd CARRY_OK aus|E:ok at E
+    71 nonstd CARRY_OK frame|seed>=E
+    58 nonstd CARRY_OK leaf.cases
+    6 nonstd CARRY_OK leaf.fail
+    3 nonstd CARRY_OK leaf.fmats
+    33 nonstd CARRY_OK leaf.mats
+    56 nonstd CARRY_OK leafS.cases
+    16 nonstd CARRY_OK leafw.lim.cases
+    7 nonstd CARRY_OK leafw.lim.fail
+    5 nonstd CARRY_OK leafw.lim.fmats
+    11 nonstd CARRY_OK leafw.lim.mats
+    5 nonstd CARRY_OK leafw.succ.cases
+    5 nonstd CARRY_OK leafw.succ.fail
+    5 nonstd CARRY_OK leafw.succ.fmats
+    5 nonstd CARRY_OK leafw.succ.mats
+    56 nonstd CARRY_OK leaf|Dframe (t=1, q!=r)
+    51 nonstd CARRY_OK leaf|P:nonpfx
+    7 nonstd CARRY_OK leaf|P:pfx
+    390 nonstd CARRY_OK tp1D.cases
+    6 nonstd CARRY_OK tp1D.fail
+    192 nonstd CARRY_OK tp1D|B other
+    198 nonstd CARRY_OK tp1D|B=0
+    390 nonstd CARRY_OK tp1S.cases
+    251 nonstd CARRY_OK tplosx.cases
+    34 nonstd CARRY_OK tplosx.mats
+    3 nonstd CARRY_OK tplosx|E:needs more than E
+    248 nonstd CARRY_OK tplosx|E:ok at E
+    75 nonstd CARRY_OK tplosx|P:<b[0]
+    40 nonstd CARRY_OK tplosx|P:<b[1]
+    106 nonstd CARRY_OK tplosx|P:gap
+    30 nonstd CARRY_OK tplosx|P:pfx
+    238 nonstd GOOD3 carry_bad
+    381 nonstd GOOD3 carry_bad adsx.cases
+    160 nonstd GOOD3 carry_bad adsx.mats
+    21 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    360 nonstd GOOD3 carry_bad adsx|E:ok at E
+    119 nonstd GOOD3 carry_bad aus.cases
+    90 nonstd GOOD3 carry_bad aus.mats
+    13 nonstd GOOD3 carry_bad aus|E:needs more than E
+    106 nonstd GOOD3 carry_bad aus|E:ok at E
+    172 nonstd GOOD3 carry_bad frame|seed>=E
+    115 nonstd GOOD3 carry_bad leaf.cases
+    13 nonstd GOOD3 carry_bad leaf.fail
+    9 nonstd GOOD3 carry_bad leaf.fmats
+    79 nonstd GOOD3 carry_bad leaf.mats
+    115 nonstd GOOD3 carry_bad leafS.cases
+    14 nonstd GOOD3 carry_bad leafw.lim.cases
+    8 nonstd GOOD3 carry_bad leafw.lim.fail
+    5 nonstd GOOD3 carry_bad leafw.lim.fmats
+    10 nonstd GOOD3 carry_bad leafw.lim.mats
+    5 nonstd GOOD3 carry_bad leafw.succ.cases
+    5 nonstd GOOD3 carry_bad leafw.succ.fail
+    5 nonstd GOOD3 carry_bad leafw.succ.fmats
+    5 nonstd GOOD3 carry_bad leafw.succ.mats
+    115 nonstd GOOD3 carry_bad leaf|Dframe (t=1, q!=r)
+    82 nonstd GOOD3 carry_bad leaf|P:nonpfx
+    33 nonstd GOOD3 carry_bad leaf|P:pfx
+    646 nonstd GOOD3 carry_bad tp1D.cases
+    13 nonstd GOOD3 carry_bad tp1D.fail
+    290 nonstd GOOD3 carry_bad tp1D|B other
+    356 nonstd GOOD3 carry_bad tp1D|B=0
+    646 nonstd GOOD3 carry_bad tp1S.cases
+    880 nonstd GOOD3 carry_bad tplosx.cases
+    172 nonstd GOOD3 carry_bad tplosx.mats
+    17 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    863 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    206 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    166 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    391 nonstd GOOD3 carry_bad tplosx|P:gap
+    117 nonstd GOOD3 carry_bad tplosx|P:pfx
+    500 nonstd good3_bad
+    414 nonstd good3_bad adsx.cases
+    146 nonstd good3_bad adsx.mats
+    2 nonstd good3_bad adsx|E:needs more than E
+    412 nonstd good3_bad adsx|E:ok at E
+    115 nonstd good3_bad aus.cases
+    89 nonstd good3_bad aus.mats
+    2 nonstd good3_bad aus|E:needs more than E
+    113 nonstd good3_bad aus|E:ok at E
+    228 nonstd good3_bad frame|seed>=E
+    23 nonstd good3_bad leaf.cases
+    18 nonstd good3_bad leaf.mats
+    19 nonstd good3_bad leafS.cases
+    21 nonstd good3_bad leafw.lim.cases
+    17 nonstd good3_bad leafw.lim.mats
+    19 nonstd good3_bad leaf|Dframe (t=1, q!=r)
+    23 nonstd good3_bad leaf|P:pfx
+    720 nonstd good3_bad tp1D.cases
+    287 nonstd good3_bad tp1D|B other
+    14 nonstd good3_bad tp1D|B prefix of y
+    419 nonstd good3_bad tp1D|B=0
+    720 nonstd good3_bad tp1S.cases
+    777 nonstd good3_bad tplosx.cases
+    158 nonstd good3_bad tplosx.mats
+    2 nonstd good3_bad tplosx|E:needs more than E
+    775 nonstd good3_bad tplosx|E:ok at E
+    511 nonstd good3_bad tplosx|P:<b[0]
+    56 nonstd good3_bad tplosx|P:<b[1]
+    112 nonstd good3_bad tplosx|P:gap
+    98 nonstd good3_bad tplosx|P:pfx
+   EX nonstd CARRY_OK adsx|E:needs more than E (35, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(6,3,0)(7,4,1)(8,4,1)(9,4,0)(7,4,1)(8,4,1)(9,2,0)', '')
+   EX nonstd CARRY_OK aus|E:needs more than E (35, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(6,3,0)(7,4,1)(8,4,1)(9,4,0)(7,4,1)(8,4,1)(9,2,0)', '')
+   EX nonstd CARRY_OK leaf.fail (35, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(6,3,0)(7,4,1)(8,4,1)(9,4,0)(7,4,1)(8,4,1)(9,2,0)', "(8, 12, 'p_{p(1)}(p_{p_{p(1)}(0)}(0))', 'p_{p(1)+1}(0)')")
+   EX nonstd CARRY_OK leafw.lim.fail (28, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(10,2,0)', '(8, 12)')
+   EX nonstd CARRY_OK leafw.succ.fail (28, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(10,2,0)', '(8, 12)')
+   EX nonstd CARRY_OK leaf|P:nonpfx (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,2,0)', '')
+   EX nonstd CARRY_OK tp1D.fail (35, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(6,3,0)(7,4,1)(8,4,1)(9,4,0)(7,4,1)(8,4,1)(9,2,0)', '')
+   EX nonstd CARRY_OK tplosx|E:needs more than E (35, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(6,3,0)(7,4,1)(8,4,1)(9,4,0)(7,4,1)(8,4,1)(9,2,0)', '')
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (23, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(6,3,1)(7,2,0)', '')
+   EX nonstd GOOD3 carry_bad aus|E:needs more than E (35, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(10,0,0)(11,1,1)(12,1,1)(13,1,0)(11,1,1)(12,1,1)(6,3,1)(7,2,0)', '')
+   EX nonstd GOOD3 carry_bad leaf.fail (35, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(10,0,0)(11,1,1)(12,1,1)(13,1,0)(11,1,1)(12,1,1)(6,3,1)(7,2,0)', "(8, 12, 'p_{p(1)}(p_{p_{p(1)}(0)}(0))', 'p_{p(1)+1}(0)')")
+   EX nonstd GOOD3 carry_bad leafw.lim.fail (29, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(9,2,1)(10,2,0)', '(8, 12)')
+   EX nonstd GOOD3 carry_bad leafw.succ.fail (29, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(9,2,1)(10,2,0)', '(8, 12)')
+   EX nonstd GOOD3 carry_bad leaf|P:nonpfx (24, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,0,0)(6,3,1)(7,2,0)', '')
+   EX nonstd GOOD3 carry_bad tp1D.fail (35, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(10,0,0)(11,1,1)(12,1,1)(13,1,0)(11,1,1)(12,1,1)(6,3,1)(7,2,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (23, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(6,3,1)(7,2,0)', '')
+   EX nonstd good3_bad adsx|E:needs more than E (35, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(6,2,0)(7,3,1)(8,3,1)(9,3,0)(7,3,1)(8,3,1)(9,2,0)', '')
+   EX nonstd good3_bad aus|E:needs more than E (35, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(6,2,0)(7,3,1)(8,3,1)(9,3,0)(7,3,1)(8,3,1)(9,2,0)', '')
+   EX nonstd good3_bad tplosx|E:needs more than E (35, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(6,2,0)(7,3,1)(8,3,1)(9,3,0)(7,3,1)(8,3,1)(9,2,0)', '')
+d3s.pkl@600,len<=45 seeds 600 sec 90
+    78864 ext
+    76968 ext standard
+    61 nonstd CARRY_OK
+    269 nonstd GOOD3 carry_bad
+    18 nonstd GOOD3 carry_bad adsx.cases
+    9 nonstd GOOD3 carry_bad adsx.mats
+    18 nonstd GOOD3 carry_bad adsx|E:ok at E
+    30 nonstd GOOD3 carry_bad frame|seed>=E
+    317 nonstd GOOD3 carry_bad tp1D.cases
+    2 nonstd GOOD3 carry_bad tp1D.fail
+    26 nonstd GOOD3 carry_bad tp1D|B other
+    291 nonstd GOOD3 carry_bad tp1D|B=0
+    317 nonstd GOOD3 carry_bad tp1S.cases
+    115 nonstd GOOD3 carry_bad tplosx.cases
+    27 nonstd GOOD3 carry_bad tplosx.mats
+    115 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    18 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    7 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    32 nonstd GOOD3 carry_bad tplosx|P:gap
+    58 nonstd GOOD3 carry_bad tplosx|P:pfx
+    1566 nonstd good3_bad
+    149 nonstd good3_bad adsx.cases
+    55 nonstd good3_bad adsx.mats
+    149 nonstd good3_bad adsx|E:ok at E
+    3 nonstd good3_bad aus.cases
+    3 nonstd good3_bad aus.mats
+    3 nonstd good3_bad aus|E:ok at E
+    298 nonstd good3_bad frame|seed>=E
+    2 nonstd good3_bad leaf.cases
+    1 nonstd good3_bad leaf.fail
+    1 nonstd good3_bad leaf.fmats
+    2 nonstd good3_bad leaf.mats
+    2 nonstd good3_bad leafS.cases
+    2 nonstd good3_bad leaf|Dframe (t=1, q!=r)
+    2 nonstd good3_bad leaf|P:nonpfx
+    3455 nonstd good3_bad tp1D.cases
+    3 nonstd good3_bad tp1D.fail
+    181 nonstd good3_bad tp1D|B other
+    17 nonstd good3_bad tp1D|B prefix of y
+    3257 nonstd good3_bad tp1D|B=0
+    3455 nonstd good3_bad tp1S.cases
+    746 nonstd good3_bad tplosx.cases
+    248 nonstd good3_bad tplosx.mats
+    746 nonstd good3_bad tplosx|E:ok at E
+    268 nonstd good3_bad tplosx|P:<b[0]
+    4 nonstd good3_bad tplosx|P:<b[1]
+    7 nonstd good3_bad tplosx|P:gap
+    467 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad tp1D.fail (31, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,0)(9,1,0)(10,1,0)(11,0,0)(12,1,1)(13,1,0)(14,1,0)(15,1,0)(16,0,0)(17,1,1)(18,1,0)(19,1,0)(20,0,0)(21,1,1)(22,1,0)(23,1,0)(24,0,0)(25,1,1)(26,0,0)(27,1,1)(25,1,0)(26,2,1)(27,1,0)', '')
+   EX nonstd good3_bad leaf.fail (34, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(9,1,0)(7,1,1)(8,1,1)(9,0,0)(10,1,1)(11,1,1)(12,1,0)(10,1,1)(11,1,1)(11,1,0)(12,2,1)(13,2,1)(14,2,0)(12,2,1)(13,2,1)(14,1,0)', "(21, 25, 'p(1+1)', 'p_{1}(0)')")
+   EX nonstd good3_bad leaf|P:nonpfx (34, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(9,1,0)(7,1,1)(8,1,1)(9,0,0)(10,1,1)(11,1,1)(12,1,0)(10,1,1)(11,1,1)(11,1,0)(12,2,1)(13,2,1)(14,2,0)(12,2,1)(13,2,1)(14,1,0)', '')
+   EX nonstd good3_bad tp1D.fail (31, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(9,0,0)(10,1,0)(11,1,0)(12,0,0)(13,1,0)(14,1,0)(15,0,0)(16,1,0)(17,0,0)(18,1,0)(19,0,0)(20,1,0)(21,0,0)(22,0,0)(22,0,0)(21,0,0)(22,0,0)(22,0,0)(21,0,0)(20,0,0)(21,1,0)(22,1,0)', '')
+deep2.pkl@600,len<=45 seeds 600 sec 89
+    79371 ext
+    77567 ext standard
+    69 nonstd CARRY_OK
+    2 nonstd CARRY_OK frame|seed>=E
+    32 nonstd CARRY_OK tp1D.cases
+    2 nonstd CARRY_OK tp1D|B other
+    30 nonstd CARRY_OK tp1D|B=0
+    32 nonstd CARRY_OK tp1S.cases
+    2 nonstd CARRY_OK tplosx.cases
+    2 nonstd CARRY_OK tplosx.mats
+    2 nonstd CARRY_OK tplosx|E:ok at E
+    2 nonstd CARRY_OK tplosx|P:pfx
+    284 nonstd GOOD3 carry_bad
+    38 nonstd GOOD3 carry_bad adsx.cases
+    19 nonstd GOOD3 carry_bad adsx.mats
+    38 nonstd GOOD3 carry_bad adsx|E:ok at E
+    35 nonstd GOOD3 carry_bad frame|seed>=E
+    219 nonstd GOOD3 carry_bad tp1D.cases
+    3 nonstd GOOD3 carry_bad tp1D.fail
+    24 nonstd GOOD3 carry_bad tp1D|B other
+    195 nonstd GOOD3 carry_bad tp1D|B=0
+    219 nonstd GOOD3 carry_bad tp1S.cases
+    168 nonstd GOOD3 carry_bad tplosx.cases
+    34 nonstd GOOD3 carry_bad tplosx.mats
+    168 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    33 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    2 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    72 nonstd GOOD3 carry_bad tplosx|P:gap
+    61 nonstd GOOD3 carry_bad tplosx|P:pfx
+    1451 nonstd good3_bad
+    153 nonstd good3_bad adsx.cases
+    49 nonstd good3_bad adsx.mats
+    153 nonstd good3_bad adsx|E:ok at E
+    1 nonstd good3_bad aus.cases
+    1 nonstd good3_bad aus.mats
+    1 nonstd good3_bad aus|E:ok at E
+    281 nonstd good3_bad frame|seed>=E
+    3274 nonstd good3_bad tp1D.cases
+    195 nonstd good3_bad tp1D|B other
+    22 nonstd good3_bad tp1D|B prefix of y
+    3057 nonstd good3_bad tp1D|B=0
+    3274 nonstd good3_bad tp1S.cases
+    655 nonstd good3_bad tplosx.cases
+    235 nonstd good3_bad tplosx.mats
+    655 nonstd good3_bad tplosx|E:ok at E
+    231 nonstd good3_bad tplosx|P:<b[0]
+    15 nonstd good3_bad tplosx|P:gap
+    409 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad tp1D.fail (32, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(4,1,1)(5,1,1)(6,1,0)(4,1,1)(5,1,1)(6,1,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(7,1,1)(8,1,0)(9,2,1)(10,2,1)(11,1,0)', '')
+deep3.pkl@600,len<=45 seeds 600 sec 89
+    77193 ext
+    75344 ext standard
+    53 nonstd CARRY_OK
+    279 nonstd GOOD3 carry_bad
+    18 nonstd GOOD3 carry_bad adsx.cases
+    15 nonstd GOOD3 carry_bad adsx.mats
+    18 nonstd GOOD3 carry_bad adsx|E:ok at E
+    36 nonstd GOOD3 carry_bad frame|seed>=E
+    2 nonstd GOOD3 carry_bad leafw.succ.cases
+    2 nonstd GOOD3 carry_bad leafw.succ.fail
+    2 nonstd GOOD3 carry_bad leafw.succ.fmats
+    2 nonstd GOOD3 carry_bad leafw.succ.mats
+    258 nonstd GOOD3 carry_bad tp1D.cases
+    48 nonstd GOOD3 carry_bad tp1D|B other
+    210 nonstd GOOD3 carry_bad tp1D|B=0
+    258 nonstd GOOD3 carry_bad tp1S.cases
+    175 nonstd GOOD3 carry_bad tplosx.cases
+    33 nonstd GOOD3 carry_bad tplosx.mats
+    175 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    89 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    5 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    14 nonstd GOOD3 carry_bad tplosx|P:gap
+    67 nonstd GOOD3 carry_bad tplosx|P:pfx
+    1517 nonstd good3_bad
+    225 nonstd good3_bad adsx.cases
+    61 nonstd good3_bad adsx.mats
+    225 nonstd good3_bad adsx|E:ok at E
+    2 nonstd good3_bad aus.cases
+    1 nonstd good3_bad aus.mats
+    2 nonstd good3_bad aus|E:ok at E
+    274 nonstd good3_bad frame|seed>=E
+    3137 nonstd good3_bad tp1D.cases
+    164 nonstd good3_bad tp1D|B other
+    21 nonstd good3_bad tp1D|B prefix of y
+    2952 nonstd good3_bad tp1D|B=0
+    3137 nonstd good3_bad tp1S.cases
+    747 nonstd good3_bad tplosx.cases
+    236 nonstd good3_bad tplosx.mats
+    747 nonstd good3_bad tplosx|E:ok at E
+    239 nonstd good3_bad tplosx|P:<b[0]
+    109 nonstd good3_bad tplosx|P:gap
+    399 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad leafw.succ.fail (32, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,0)(9,2,0)(10,2,0)(11,1,0)(12,2,0)(13,2,0)(14,1,0)(15,2,0)(16,0,0)(17,1,1)(18,1,0)(19,2,0)(20,2,0)(21,1,0)(22,2,0)(23,2,0)(24,1,0)(25,2,0)(26,0,0)(27,0,0)(25,1,0)(26,2,0)(27,0,0)(28,1,0)', '(24, 28)')
+e3exp.pkl@600,len<=45 seeds 600 sec 40
+    33403 ext
+    30903 ext standard
+    50 nonstd CARRY_OK
+    22 nonstd CARRY_OK frame|seed>=E
+    101 nonstd CARRY_OK tp1D.cases
+    16 nonstd CARRY_OK tp1D|B other
+    6 nonstd CARRY_OK tp1D|B prefix of y
+    79 nonstd CARRY_OK tp1D|B=0
+    101 nonstd CARRY_OK tp1S.cases
+    16 nonstd CARRY_OK tplosx.cases
+    16 nonstd CARRY_OK tplosx.mats
+    16 nonstd CARRY_OK tplosx|E:ok at E
+    16 nonstd CARRY_OK tplosx|P:pfx
+    582 nonstd GOOD3 carry_bad
+    48 nonstd GOOD3 carry_bad adsx.cases
+    45 nonstd GOOD3 carry_bad adsx.mats
+    3 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    45 nonstd GOOD3 carry_bad adsx|E:ok at E
+    189 nonstd GOOD3 carry_bad frame|seed>=E
+    4 nonstd GOOD3 carry_bad leafw.succ.cases
+    4 nonstd GOOD3 carry_bad leafw.succ.fail
+    4 nonstd GOOD3 carry_bad leafw.succ.fmats
+    4 nonstd GOOD3 carry_bad leafw.succ.mats
+    1022 nonstd GOOD3 carry_bad tp1D.cases
+    48 nonstd GOOD3 carry_bad tp1D.fail
+    153 nonstd GOOD3 carry_bad tp1D|B other
+    869 nonstd GOOD3 carry_bad tp1D|B=0
+    1022 nonstd GOOD3 carry_bad tp1S.cases
+    20 nonstd GOOD3 carry_bad tp1S.fail
+    237 nonstd GOOD3 carry_bad tplosx.cases
+    107 nonstd GOOD3 carry_bad tplosx.mats
+    6 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    231 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    69 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    9 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    39 nonstd GOOD3 carry_bad tplosx|P:gap
+    120 nonstd GOOD3 carry_bad tplosx|P:pfx
+    1868 nonstd good3_bad
+    34 nonstd good3_bad adsx.cases
+    31 nonstd good3_bad adsx.mats
+    1 nonstd good3_bad adsx|E:needs more than E
+    33 nonstd good3_bad adsx|E:ok at E
+    588 nonstd good3_bad frame|seed>=E
+    4 nonstd good3_bad leafw.succ.cases
+    4 nonstd good3_bad leafw.succ.fail
+    4 nonstd good3_bad leafw.succ.fmats
+    4 nonstd good3_bad leafw.succ.mats
+    4022 nonstd good3_bad tp1D.cases
+    35 nonstd good3_bad tp1D.fail
+    138 nonstd good3_bad tp1D|B other
+    24 nonstd good3_bad tp1D|B prefix of y
+    3860 nonstd good3_bad tp1D|B=0
+    4022 nonstd good3_bad tp1S.cases
+    6 nonstd good3_bad tp1S.fail
+    273 nonstd good3_bad tplosx.cases
+    157 nonstd good3_bad tplosx.mats
+    2 nonstd good3_bad tplosx|E:needs more than E
+    271 nonstd good3_bad tplosx|E:ok at E
+    31 nonstd good3_bad tplosx|P:<b[0]
+    27 nonstd good3_bad tplosx|P:gap
+    215 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (19, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,2,0)(6,0,0)(7,1,0)(8,0,0)(9,1,0)(9,0,0)(10,1,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(7,2,0)(8,1,0)', '')
+   EX nonstd GOOD3 carry_bad leafw.succ.fail (21, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(4,2,0)(5,1,0)(6,2,0)(7,2,0)(8,1,0)(9,2,0)(10,1,0)(11,2,0)(11,0,0)(6,1,0)(7,2,0)(8,2,0)(9,1,0)(10,2,0)(11,1,0)(12,2,0)(12,2,0)', '(5, 13)')
+   EX nonstd GOOD3 carry_bad tp1D.fail (16, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(4,2,0)(5,2,0)(6,1,0)(7,2,0)(8,2,0)(9,1,0)(8,1,0)(3,1,0)(4,2,0)(5,2,0)(6,2,0)(7,2,0)', '')
+   EX nonstd GOOD3 carry_bad tp1S.fail (17, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,0)(8,0,0)(9,1,0)(10,0,0)(11,0,0)(10,0,0)(9,0,0)(7,0,0)(8,1,0)(9,1,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (19, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,2,0)(6,0,0)(7,1,0)(8,0,0)(9,1,0)(9,0,0)(10,1,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(7,2,0)(8,1,0)', '')
+   EX nonstd good3_bad adsx|E:needs more than E (19, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,0,0)(9,1,1)(10,0,0)(11,0,0)(12,0,0)(13,0,0)(6,0,0)(5,1,0)(6,2,1)(7,2,1)(8,1,0)', '')
+   EX nonstd good3_bad leafw.succ.fail (21, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(4,1,0)(5,2,1)(5,2,0)(6,3,0)(7,3,0)(8,2,0)(9,3,0)(9,1,0)(4,1,0)(5,2,1)(5,2,0)(6,3,0)(7,3,0)(8,2,0)(9,3,0)(9,3,0)', '(3, 13)')
+   EX nonstd good3_bad tp1D.fail (13, '(0,0,0)(1,1,0)(2,2,0)(3,2,0)(4,1,0)(5,1,0)(6,1,0)(7,1,0)(3,2,0)(1,1,0)(2,2,0)(3,2,0)(4,2,0)', '')
+   EX nonstd good3_bad tp1S.fail (17, '(0,0,0)(1,1,0)(2,2,0)(3,1,0)(4,2,0)(5,1,0)(6,2,0)(7,0,0)(8,1,0)(9,2,0)(10,1,0)(11,1,0)(12,1,0)(7,0,0)(4,1,0)(5,2,0)(6,2,0)', '')
+   EX nonstd good3_bad tplosx|E:needs more than E (19, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,0,0)(9,1,1)(10,0,0)(11,0,0)(12,0,0)(13,0,0)(6,0,0)(5,1,0)(6,2,1)(7,2,1)(8,1,0)', '')
+expP.pkl@600,len<=45 seeds 600 sec 44
+    41054 ext
+    38414 ext standard
+    207 nonstd CARRY_OK
+    33 nonstd CARRY_OK adsx.cases
+    1 nonstd CARRY_OK adsx.fail
+    1 nonstd CARRY_OK adsx.fmats
+    9 nonstd CARRY_OK adsx.mats
+    32 nonstd CARRY_OK adsx|E:ok at E
+    1 nonstd CARRY_OK adsx|bad-disjunct
+    15 nonstd CARRY_OK aus.cases
+    1 nonstd CARRY_OK aus.fail
+    1 nonstd CARRY_OK aus.fmats
+    6 nonstd CARRY_OK aus.mats
+    1 nonstd CARRY_OK aus|E:needs more than E
+    14 nonstd CARRY_OK aus|E:ok at E
+    74 nonstd CARRY_OK frame|seed>=E
+    20 nonstd CARRY_OK leaf.cases
+    8 nonstd CARRY_OK leaf.fail
+    5 nonstd CARRY_OK leaf.fmats
+    10 nonstd CARRY_OK leaf.mats
+    15 nonstd CARRY_OK leafS.cases
+    1 nonstd CARRY_OK leafS.fail
+    8 nonstd CARRY_OK leafw.lim.cases
+    5 nonstd CARRY_OK leafw.lim.fail
+    4 nonstd CARRY_OK leafw.lim.fmats
+    6 nonstd CARRY_OK leafw.lim.mats
+    1 nonstd CARRY_OK leafw.succ.cases
+    1 nonstd CARRY_OK leafw.succ.fail
+    1 nonstd CARRY_OK leafw.succ.fmats
+    1 nonstd CARRY_OK leafw.succ.mats
+    15 nonstd CARRY_OK leaf|Dframe (t=1, q!=r)
+    20 nonstd CARRY_OK leaf|P:nonpfx
+    322 nonstd CARRY_OK tp1D.cases
+    4 nonstd CARRY_OK tp1D.fail
+    22 nonstd CARRY_OK tp1D|B other
+    100 nonstd CARRY_OK tp1D|B prefix of y
+    200 nonstd CARRY_OK tp1D|B=0
+    322 nonstd CARRY_OK tp1S.cases
+    1 nonstd CARRY_OK tp1S.fail
+    78 nonstd CARRY_OK tplosx.cases
+    1 nonstd CARRY_OK tplosx.fail
+    1 nonstd CARRY_OK tplosx.fmats
+    37 nonstd CARRY_OK tplosx.mats
+    77 nonstd CARRY_OK tplosx|E:ok at E
+    11 nonstd CARRY_OK tplosx|P:<b[0]
+    25 nonstd CARRY_OK tplosx|P:<b[1]
+    4 nonstd CARRY_OK tplosx|P:gap
+    37 nonstd CARRY_OK tplosx|P:pfx
+    1 nonstd CARRY_OK tplosx|bad-disjunct
+    1658 nonstd GOOD3 carry_bad
+    300 nonstd GOOD3 carry_bad adsx.cases
+    1 nonstd GOOD3 carry_bad adsx.fail
+    1 nonstd GOOD3 carry_bad adsx.fmats
+    180 nonstd GOOD3 carry_bad adsx.mats
+    18 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    279 nonstd GOOD3 carry_bad adsx|E:ok at E
+    3 nonstd GOOD3 carry_bad adsx|bad-disjunct
+    8 nonstd GOOD3 carry_bad aus.cases
+    6 nonstd GOOD3 carry_bad aus.mats
+    8 nonstd GOOD3 carry_bad aus|E:ok at E
+    542 nonstd GOOD3 carry_bad frame|seed>=E
+    1 nonstd GOOD3 carry_bad leaf.cases
+    1 nonstd GOOD3 carry_bad leaf.fail
+    1 nonstd GOOD3 carry_bad leaf.fmats
+    1 nonstd GOOD3 carry_bad leaf.mats
+    1 nonstd GOOD3 carry_bad leafw.lim.cases
+    1 nonstd GOOD3 carry_bad leafw.lim.fail
+    1 nonstd GOOD3 carry_bad leafw.lim.fmats
+    1 nonstd GOOD3 carry_bad leafw.lim.mats
+    18 nonstd GOOD3 carry_bad leafw.succ.cases
+    18 nonstd GOOD3 carry_bad leafw.succ.fail
+    12 nonstd GOOD3 carry_bad leafw.succ.fmats
+    12 nonstd GOOD3 carry_bad leafw.succ.mats
+    1 nonstd GOOD3 carry_bad leaf|P:nonpfx
+    2625 nonstd GOOD3 carry_bad tp1D.cases
+    143 nonstd GOOD3 carry_bad tp1D.fail
+    821 nonstd GOOD3 carry_bad tp1D|B other
+    13 nonstd GOOD3 carry_bad tp1D|B prefix of y
+    1791 nonstd GOOD3 carry_bad tp1D|B=0
+    2625 nonstd GOOD3 carry_bad tp1S.cases
+    7 nonstd GOOD3 carry_bad tp1S.fail
+    785 nonstd GOOD3 carry_bad tplosx.cases
+    2 nonstd GOOD3 carry_bad tplosx.fail
+    1 nonstd GOOD3 carry_bad tplosx.fmats
+    236 nonstd GOOD3 carry_bad tplosx.mats
+    40 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    739 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    79 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    55 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    386 nonstd GOOD3 carry_bad tplosx|P:gap
+    259 nonstd GOOD3 carry_bad tplosx|P:pfx
+    6 nonstd GOOD3 carry_bad tplosx|bad-disjunct
+    775 nonstd good3_bad
+    170 nonstd good3_bad adsx.cases
+    86 nonstd good3_bad adsx.mats
+    3 nonstd good3_bad adsx|E:needs more than E
+    167 nonstd good3_bad adsx|E:ok at E
+    2 nonstd good3_bad aus.cases
+    1 nonstd good3_bad aus.mats
+    2 nonstd good3_bad aus|E:ok at E
+    276 nonstd good3_bad frame|seed>=E
+    6 nonstd good3_bad leaf.cases
+    4 nonstd good3_bad leaf.fail
+    2 nonstd good3_bad leaf.fmats
+    3 nonstd good3_bad leaf.mats
+    2 nonstd good3_bad leafS.cases
+    6 nonstd good3_bad leafw.lim.cases
+    4 nonstd good3_bad leafw.lim.fail
+    2 nonstd good3_bad leafw.lim.fmats
+    3 nonstd good3_bad leafw.lim.mats
+    2 nonstd good3_bad leafw.succ.cases
+    2 nonstd good3_bad leafw.succ.fail
+    2 nonstd good3_bad leafw.succ.fmats
+    2 nonstd good3_bad leafw.succ.mats
+    2 nonstd good3_bad leaf|Dframe (t=1, q!=r)
+    6 nonstd good3_bad leaf|P:nonpfx
+    1465 nonstd good3_bad tp1D.cases
+    44 nonstd good3_bad tp1D.fail
+    422 nonstd good3_bad tp1D|B other
+    1 nonstd good3_bad tp1D|B prefix of y
+    1042 nonstd good3_bad tp1D|B=0
+    1465 nonstd good3_bad tp1S.cases
+    469 nonstd good3_bad tplosx.cases
+    140 nonstd good3_bad tplosx.mats
+    6 nonstd good3_bad tplosx|E:needs more than E
+    463 nonstd good3_bad tplosx|E:ok at E
+    44 nonstd good3_bad tplosx|P:<b[0]
+    23 nonstd good3_bad tplosx|P:<b[1]
+    199 nonstd good3_bad tplosx|P:gap
+    203 nonstd good3_bad tplosx|P:pfx
+   EX nonstd CARRY_OK adsx.fail (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,0,0)(6,1,0)(7,0,0)(4,1,0)(5,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(7,1,0)', "(17, 'p(p_{1}(p(p_{1}(1)))+p_{1}(1))', 'p(p_{1}(p_{1}(0)))')")
+   EX nonstd CARRY_OK aus.fail (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,0,0)(6,1,0)(7,0,0)(4,1,0)(5,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(7,1,0)', "(16, 17, 'p(p_{1}(p(p_{1}(1)))+p_{1}(1))', 'p(p_{1}(p_{1}(0)))')")
+   EX nonstd CARRY_OK aus|E:needs more than E (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,0,0)(6,1,0)(7,0,0)(4,1,0)(5,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(7,1,0)', '')
+   EX nonstd CARRY_OK leaf.fail (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,0,0)(6,1,0)(7,0,0)(4,1,0)(5,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(7,1,0)', "(0, 4, 'p(p_{1}(p(p_{1}(1)))+p_{1}(1))', 'p(p_{1}(p_{1}(0)))')")
+   EX nonstd CARRY_OK leafS.fail (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,0,0)(6,1,0)(7,0,0)(4,1,0)(5,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(7,1,0)', '')
+   EX nonstd CARRY_OK leafw.lim.fail (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,0,0)(6,1,0)(7,0,0)(4,1,0)(5,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(7,1,0)', '(0, 4)')
+   EX nonstd CARRY_OK leafw.succ.fail (21, '(0,0,0)(1,1,1)(2,1,0)(3,2,1)(4,1,0)(5,0,0)(6,1,1)(7,1,0)(8,2,1)(8,2,1)(8,2,0)(9,3,1)(9,1,0)(6,1,0)(7,2,1)(8,2,0)(9,3,1)(9,3,1)(9,3,0)(10,4,1)(10,4,0)', '(5, 13)')
+   EX nonstd CARRY_OK leaf|P:nonpfx (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,0,0)(6,1,0)(7,0,0)(4,1,0)(5,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(7,1,0)', '')
+   EX nonstd CARRY_OK tp1D.fail (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,0,0)(6,1,0)(7,0,0)(4,1,0)(5,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(7,1,0)', '')
+   EX nonstd CARRY_OK tp1S.fail (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,0,0)(6,1,0)(7,0,0)(4,1,0)(5,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(7,1,0)', '')
+   EX nonstd CARRY_OK tplosx.fail (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,0,0)(6,1,0)(7,0,0)(4,1,0)(5,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(7,1,0)', "(15, 'p(p_{1}(p(p_{1}(1)))+p_{1}(1))+p(1)', 'p(p_{1}(p_{1}(0)))')")
+   EX nonstd GOOD3 carry_bad adsx.fail (23, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,0)(6,1,0)(7,0,0)(8,1,1)(9,0,0)(10,1,1)(10,1,0)(11,2,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,0)(8,1,0)(9,0,0)(10,1,1)(11,1,0)', "(14, 'p(p_{p(1)}(p_{p(1)}(p_{p(1)}(p(p_{p(1)}(p(p_{p(1)}(0)+p_{1}(p_{1+1}(0)))))))))', 'p(p_{p(1)}(p_{p(1)}(p_{p(1)}(p(p_{p(1)}(p_{1}(0)))))))')")
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (13, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(4,1,0)(5,0,0)(6,0,0)(7,0,0)(2,1,0)(3,2,1)(4,2,1)(5,1,0)', '')
+   EX nonstd GOOD3 carry_bad leaf.fail (26, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(5,0,0)(6,1,0)(7,1,0)(8,1,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(7,0,0)(8,1,0)(9,1,0)(10,2,0)', "(0, 4, 'p(p_{p(1+1)}(p(p_{1}(p_{1}(p_{1}(0))))))', 'p(p_{p(1+1)}(p(p_{1+1}(0))))')")
+   EX nonstd GOOD3 carry_bad leafw.lim.fail (26, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(5,0,0)(6,1,0)(7,1,0)(8,1,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(7,0,0)(8,1,0)(9,1,0)(10,2,0)', '(0, 4)')
+   EX nonstd GOOD3 carry_bad leafw.succ.fail (14, '(0,0,0)(1,1,1)(2,1,0)(2,0,0)(3,1,1)(4,0,0)(5,1,0)(6,2,0)(3,1,0)(4,2,1)(5,0,0)(6,1,0)(7,2,0)(8,3,0)', '(3, 8)')
+   EX nonstd GOOD3 carry_bad leaf|P:nonpfx (26, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(5,0,0)(6,1,0)(7,1,0)(8,1,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(7,0,0)(8,1,0)(9,1,0)(10,2,0)', '')
+   EX nonstd GOOD3 carry_bad tp1D.fail (12, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,0,0)(6,1,0)(6,1,0)(6,0,0)(4,1,0)(5,2,1)(6,1,0)', '')
+   EX nonstd GOOD3 carry_bad tp1S.fail (17, '(0,0,0)(1,1,1)(2,0,0)(3,1,0)(4,0,0)(5,1,0)(6,0,0)(5,1,0)(6,0,0)(5,1,0)(5,1,0)(5,1,0)(1,1,0)(2,2,1)(3,0,0)(4,1,0)(5,1,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx.fail (23, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,0)(6,1,0)(7,0,0)(8,1,1)(9,0,0)(10,1,1)(10,1,0)(11,2,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,0)(8,1,0)(9,0,0)(10,1,1)(11,1,0)', "(1, 'p(p_{p(1)}(p_{p(1)}(p_{p(1)}(p(p_{p(1)}(p(p_{p(1)}(0)+p_{1}(p_{1+1}(0)))))))))', 'p(p_{p(1)}(p_{p(1)}(p_{p(1)}(p(p_{p(1)}(p_{1}(0)))))))')")
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (13, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(4,1,0)(5,0,0)(6,0,0)(7,0,0)(2,1,0)(3,2,1)(4,2,1)(5,1,0)', '')
+   EX nonstd good3_bad adsx|E:needs more than E (16, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,0)(7,0,0)(8,1,0)(7,0,0)(7,0,0)(5,1,0)(6,2,1)(7,2,1)(8,1,0)', '')
+   EX nonstd good3_bad leaf.fail (35, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,1,0)(5,1,0)(4,1,0)(5,1,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(7,1,0)(7,1,0)(6,1,0)(7,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,0,0)(8,1,0)(9,1,0)(9,1,0)(10,2,0)', "(0, 4, 'p(p_{1}(p_{1}(0)+p_{1}(0))+p_{1}(p_{1}(0)))', 'p(p_{1+1}(0))')")
+   EX nonstd good3_bad leafw.lim.fail (35, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,1,0)(5,1,0)(4,1,0)(5,1,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(7,1,0)(7,1,0)(6,1,0)(7,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,0,0)(8,1,0)(9,1,0)(9,1,0)(10,2,0)', '(0, 4)')
+   EX nonstd good3_bad leafw.succ.fail (21, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,1,0)(5,2,1)(6,0,0)(7,1,1)(8,1,1)(8,1,0)(9,2,1)(10,1,0)(5,2,0)(6,3,1)(7,0,0)(8,1,1)(9,1,1)(9,1,0)(10,2,1)(11,2,0)', '(5, 13)')
+   EX nonstd good3_bad leaf|P:nonpfx (35, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,1,0)(5,1,0)(4,1,0)(5,1,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(7,1,0)(7,1,0)(6,1,0)(7,1,0)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,0,0)(8,1,0)(9,1,0)(9,1,0)(10,1,0)', '')
+   EX nonstd good3_bad tp1D.fail (15, '(0,0,0)(1,1,1)(2,0,0)(3,1,1)(4,0,0)(5,0,0)(5,0,0)(4,0,0)(5,0,0)(4,0,0)(1,1,0)(2,2,1)(3,0,0)(4,1,1)(5,1,0)', '')
+   EX nonstd good3_bad tplosx|E:needs more than E (16, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,0)(7,0,0)(8,1,0)(7,0,0)(7,0,0)(5,1,0)(6,2,1)(7,2,1)(8,1,0)', '')
+ext1.pkl@600,len<=45 seeds 600 sec 18
+    23521 ext
+    21966 ext standard
+    60 nonstd CARRY_OK
+    378 nonstd GOOD3 carry_bad
+    16 nonstd GOOD3 carry_bad adsx.cases
+    16 nonstd GOOD3 carry_bad adsx.mats
+    1 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    15 nonstd GOOD3 carry_bad adsx|E:ok at E
+    58 nonstd GOOD3 carry_bad frame|seed>=E
+    1 nonstd GOOD3 carry_bad leafw.succ.cases
+    1 nonstd GOOD3 carry_bad leafw.succ.fail
+    1 nonstd GOOD3 carry_bad leafw.succ.fmats
+    1 nonstd GOOD3 carry_bad leafw.succ.mats
+    164 nonstd GOOD3 carry_bad tp1D.cases
+    1 nonstd GOOD3 carry_bad tp1D.fail
+    52 nonstd GOOD3 carry_bad tp1D|B other
+    112 nonstd GOOD3 carry_bad tp1D|B=0
+    164 nonstd GOOD3 carry_bad tp1S.cases
+    78 nonstd GOOD3 carry_bad tplosx.cases
+    42 nonstd GOOD3 carry_bad tplosx.mats
+    2 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    76 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    5 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    1 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    29 nonstd GOOD3 carry_bad tplosx|P:gap
+    43 nonstd GOOD3 carry_bad tplosx|P:pfx
+    1117 nonstd good3_bad
+    21 nonstd good3_bad adsx.cases
+    21 nonstd good3_bad adsx.mats
+    21 nonstd good3_bad adsx|E:ok at E
+    247 nonstd good3_bad frame|seed>=E
+    2 nonstd good3_bad leafw.succ.cases
+    2 nonstd good3_bad leafw.succ.fail
+    2 nonstd good3_bad leafw.succ.fmats
+    2 nonstd good3_bad leafw.succ.mats
+    863 nonstd good3_bad tp1D.cases
+    3 nonstd good3_bad tp1D.fail
+    56 nonstd good3_bad tp1D|B other
+    32 nonstd good3_bad tp1D|B prefix of y
+    775 nonstd good3_bad tp1D|B=0
+    863 nonstd good3_bad tp1S.cases
+    126 nonstd good3_bad tplosx.cases
+    79 nonstd good3_bad tplosx.mats
+    126 nonstd good3_bad tplosx|E:ok at E
+    7 nonstd good3_bad tplosx|P:<b[0]
+    28 nonstd good3_bad tplosx|P:gap
+    91 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (12, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(4,2,1)(5,1,0)', '')
+   EX nonstd GOOD3 carry_bad leafw.succ.fail (14, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,0,0)(9,0,0)(7,1,0)(8,2,1)(9,0,0)(10,1,0)', '(6, 10)')
+   EX nonstd GOOD3 carry_bad tp1D.fail (12, '(0,0,0)(1,1,1)(2,1,0)(3,0,0)(4,1,1)(5,0,0)(6,0,0)(5,0,0)(6,0,0)(4,1,0)(5,2,1)(6,1,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (12, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(4,2,1)(5,1,0)', '')
+   EX nonstd good3_bad leafw.succ.fail (10, '(0,0,0)(1,1,1)(2,0,0)(3,0,0)(1,1,0)(2,2,1)(3,0,0)(3,0,0)(3,0,0)(4,1,0)', '(0, 4)')
+   EX nonstd good3_bad tp1D.fail (11, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(5,1,1)(4,1,0)(5,2,1)(6,2,1)(7,1,0)', '')
+ext1x.pkl@600,len<=45 seeds 600 sec 48
+    34145 ext
+    25090 ext standard
+    666 nonstd CARRY_OK
+    2 nonstd CARRY_OK adsx.cases
+    1 nonstd CARRY_OK adsx.mats
+    2 nonstd CARRY_OK adsx|E:ok at E
+    1 nonstd CARRY_OK aus.cases
+    1 nonstd CARRY_OK aus.mats
+    1 nonstd CARRY_OK aus|E:ok at E
+    255 nonstd CARRY_OK frame|seed>=E
+    2 nonstd CARRY_OK leaf.cases
+    2 nonstd CARRY_OK leaf.mats
+    1 nonstd CARRY_OK leafS.cases
+    2 nonstd CARRY_OK leafw.lim.cases
+    2 nonstd CARRY_OK leafw.lim.mats
+    4 nonstd CARRY_OK leafw.succ.cases
+    4 nonstd CARRY_OK leafw.succ.fail
+    2 nonstd CARRY_OK leafw.succ.fmats
+    2 nonstd CARRY_OK leafw.succ.mats
+    1 nonstd CARRY_OK leaf|Dframe (t=1, q!=r)
+    2 nonstd CARRY_OK leaf|P:nonpfx
+    1174 nonstd CARRY_OK tp1D.cases
+    98 nonstd CARRY_OK tp1D|B other
+    292 nonstd CARRY_OK tp1D|B prefix of y
+    784 nonstd CARRY_OK tp1D|B=0
+    1174 nonstd CARRY_OK tp1S.cases
+    22 nonstd CARRY_OK tplosx.cases
+    19 nonstd CARRY_OK tplosx.mats
+    22 nonstd CARRY_OK tplosx|E:ok at E
+    3 nonstd CARRY_OK tplosx|P:<b[0]
+    19 nonstd CARRY_OK tplosx|P:pfx
+    3038 nonstd GOOD3 carry_bad
+    124 nonstd GOOD3 carry_bad adsx.cases
+    83 nonstd GOOD3 carry_bad adsx.mats
+    124 nonstd GOOD3 carry_bad adsx|E:ok at E
+    905 nonstd GOOD3 carry_bad frame|seed>=E
+    61 nonstd GOOD3 carry_bad leafw.succ.cases
+    61 nonstd GOOD3 carry_bad leafw.succ.fail
+    37 nonstd GOOD3 carry_bad leafw.succ.fmats
+    37 nonstd GOOD3 carry_bad leafw.succ.mats
+    4625 nonstd GOOD3 carry_bad tp1D.cases
+    19 nonstd GOOD3 carry_bad tp1D.fail
+    1065 nonstd GOOD3 carry_bad tp1D|B other
+    70 nonstd GOOD3 carry_bad tp1D|B prefix of y
+    3490 nonstd GOOD3 carry_bad tp1D|B=0
+    4625 nonstd GOOD3 carry_bad tp1S.cases
+    514 nonstd GOOD3 carry_bad tplosx.cases
+    210 nonstd GOOD3 carry_bad tplosx.mats
+    514 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    102 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    34 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    108 nonstd GOOD3 carry_bad tplosx|P:gap
+    270 nonstd GOOD3 carry_bad tplosx|P:pfx
+    5351 nonstd good3_bad
+    81 nonstd good3_bad adsx.cases
+    61 nonstd good3_bad adsx.mats
+    81 nonstd good3_bad adsx|E:ok at E
+    2 nonstd good3_bad aus.cases
+    2 nonstd good3_bad aus.mats
+    2 nonstd good3_bad aus|E:ok at E
+    1731 nonstd good3_bad frame|seed>=E
+    4 nonstd good3_bad leaf.cases
+    2 nonstd good3_bad leaf.fail
+    2 nonstd good3_bad leaf.fmats
+    4 nonstd good3_bad leaf.mats
+    2 nonstd good3_bad leafS.cases
+    4 nonstd good3_bad leafw.lim.cases
+    2 nonstd good3_bad leafw.lim.fail
+    2 nonstd good3_bad leafw.lim.fmats
+    4 nonstd good3_bad leafw.lim.mats
+    14 nonstd good3_bad leafw.succ.cases
+    14 nonstd good3_bad leafw.succ.fail
+    8 nonstd good3_bad leafw.succ.fmats
+    8 nonstd good3_bad leafw.succ.mats
+    2 nonstd good3_bad leaf|Dframe (t=1, q!=r)
+    4 nonstd good3_bad leaf|P:nonpfx
+    10175 nonstd good3_bad tp1D.cases
+    16 nonstd good3_bad tp1D.fail
+    514 nonstd good3_bad tp1D|B other
+    364 nonstd good3_bad tp1D|B prefix of y
+    9297 nonstd good3_bad tp1D|B=0
+    10175 nonstd good3_bad tp1S.cases
+    542 nonstd good3_bad tplosx.cases
+    391 nonstd good3_bad tplosx.mats
+    542 nonstd good3_bad tplosx|E:ok at E
+    57 nonstd good3_bad tplosx|P:<b[0]
+    4 nonstd good3_bad tplosx|P:<b[1]
+    71 nonstd good3_bad tplosx|P:gap
+    410 nonstd good3_bad tplosx|P:pfx
+   EX nonstd CARRY_OK leafw.succ.fail (35, '(0,0,0)(1,1,1)(2,1,0)(3,2,1)(3,2,1)(3,2,0)(4,1,0)(5,2,1)(5,2,0)(6,3,1)(6,3,0)(7,3,0)(8,1,0)(3,1,0)(4,2,1)(4,2,1)(4,2,0)(5,1,0)(6,2,1)(6,2,0)(7,3,1)(7,3,0)(8,3,0)(9,1,0)(4,1,0)(5,2,1)(5,2,1)(5,2,0)(6,1,0)(7,2,1)(7,2,0)(8,3,1)(8,3,0)(9,3,0)(10,2,0)', '(2, 13)')
+   EX nonstd CARRY_OK leaf|P:nonpfx (23, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,0)(5,1,0)(5,1,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,0)(7,1,0)(7,1,0)(6,1,0)', '')
+   EX nonstd GOOD3 carry_bad leafw.succ.fail (14, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(4,0,0)(5,1,1)(5,1,1)(5,0,0)(3,1,0)(4,2,0)(5,0,0)(6,1,1)(6,1,1)(6,1,0)', '(2, 8)')
+   EX nonstd GOOD3 carry_bad tp1D.fail (14, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,1)(4,2,0)(5,3,1)(6,3,1)(6,3,0)(5,2,0)(6,3,1)(7,3,1)(8,1,0)', '')
+   EX nonstd good3_bad leaf.fail (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,0)(5,1,0)(5,1,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,0)(7,1,0)(8,2,0)', "(0, 4, 'p(p_{p(1)}(p_{p(1)}(0)+p_{p(1)}(0)+p_{1}(0)))', 'p(p_{p(1)+1}(0))')")
+   EX nonstd good3_bad leafw.lim.fail (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,0)(5,1,0)(5,1,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,0)(7,1,0)(8,2,0)', '(0, 4)')
+   EX nonstd good3_bad leafw.succ.fail (19, '(0,0,0)(1,1,1)(2,1,0)(2,0,0)(3,1,1)(4,1,0)(4,0,0)(5,1,0)(6,0,0)(7,1,0)(8,0,0)(3,0,0)(4,1,1)(5,1,0)(5,0,0)(6,1,0)(7,0,0)(8,1,0)(9,1,0)', '(3, 11)')
+   EX nonstd good3_bad leaf|P:nonpfx (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,0)(5,1,0)(5,1,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,0)(7,1,0)(8,1,0)', '')
+   EX nonstd good3_bad tp1D.fail (14, '(0,0,0)(1,1,1)(2,0,0)(3,1,1)(4,0,0)(5,0,0)(4,0,0)(5,0,0)(4,0,0)(3,1,0)(4,2,1)(5,0,0)(4,2,1)(5,1,0)', '')
+ext2b2.pkl@600,len<=45 seeds 600 sec 49
+    54080 ext
+    53622 ext standard
+    166 nonstd CARRY_OK
+    2 nonstd CARRY_OK frame|seed>=E
+    2 nonstd CARRY_OK tp1D.cases
+    2 nonstd CARRY_OK tp1D|B prefix of y
+    2 nonstd CARRY_OK tp1S.cases
+    20 nonstd CARRY_OK tplosx.cases
+    2 nonstd CARRY_OK tplosx.mats
+    20 nonstd CARRY_OK tplosx|E:ok at E
+    12 nonstd CARRY_OK tplosx|P:<b[0]
+    8 nonstd CARRY_OK tplosx|P:pfx
+    86 nonstd GOOD3 carry_bad
+    6 nonstd GOOD3 carry_bad adsx.cases
+    4 nonstd GOOD3 carry_bad adsx.mats
+    6 nonstd GOOD3 carry_bad adsx|E:ok at E
+    6 nonstd GOOD3 carry_bad frame|seed>=E
+    9 nonstd GOOD3 carry_bad tp1D.cases
+    5 nonstd GOOD3 carry_bad tp1D|B other
+    4 nonstd GOOD3 carry_bad tp1D|B=0
+    9 nonstd GOOD3 carry_bad tp1S.cases
+    26 nonstd GOOD3 carry_bad tplosx.cases
+    6 nonstd GOOD3 carry_bad tplosx.mats
+    26 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    13 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    1 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    6 nonstd GOOD3 carry_bad tplosx|P:gap
+    6 nonstd GOOD3 carry_bad tplosx|P:pfx
+    206 nonstd good3_bad
+    77 nonstd good3_bad adsx.cases
+    25 nonstd good3_bad adsx.mats
+    77 nonstd good3_bad adsx|E:ok at E
+    9 nonstd good3_bad aus.cases
+    6 nonstd good3_bad aus.mats
+    9 nonstd good3_bad aus|E:ok at E
+    49 nonstd good3_bad frame|seed>=E
+    213 nonstd good3_bad tp1D.cases
+    82 nonstd good3_bad tp1D|B other
+    1 nonstd good3_bad tp1D|B prefix of y
+    130 nonstd good3_bad tp1D|B=0
+    213 nonstd good3_bad tp1S.cases
+    232 nonstd good3_bad tplosx.cases
+    33 nonstd good3_bad tplosx.mats
+    232 nonstd good3_bad tplosx|E:ok at E
+    163 nonstd good3_bad tplosx|P:<b[0]
+    1 nonstd good3_bad tplosx|P:gap
+    68 nonstd good3_bad tplosx|P:pfx
+ext2b2G.pkl@600,len<=45 seeds 600 sec 37
+    40692 ext
+    40278 ext standard
+    114 nonstd CARRY_OK
+    6 nonstd CARRY_OK frame|seed>=E
+    6 nonstd CARRY_OK tp1D.cases
+    6 nonstd CARRY_OK tp1D|B prefix of y
+    6 nonstd CARRY_OK tp1S.cases
+    56 nonstd CARRY_OK tplosx.cases
+    6 nonstd CARRY_OK tplosx.mats
+    56 nonstd CARRY_OK tplosx|E:ok at E
+    38 nonstd CARRY_OK tplosx|P:<b[0]
+    18 nonstd CARRY_OK tplosx|P:pfx
+    7 nonstd GOOD3 carry_bad
+    5 nonstd GOOD3 carry_bad adsx.cases
+    4 nonstd GOOD3 carry_bad adsx.mats
+    5 nonstd GOOD3 carry_bad adsx|E:ok at E
+    4 nonstd GOOD3 carry_bad frame|seed>=E
+    10 nonstd GOOD3 carry_bad tp1D.cases
+    5 nonstd GOOD3 carry_bad tp1D|B other
+    5 nonstd GOOD3 carry_bad tp1D|B=0
+    10 nonstd GOOD3 carry_bad tp1S.cases
+    12 nonstd GOOD3 carry_bad tplosx.cases
+    4 nonstd GOOD3 carry_bad tplosx.mats
+    12 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    9 nonstd GOOD3 carry_bad tplosx|P:gap
+    3 nonstd GOOD3 carry_bad tplosx|P:pfx
+    293 nonstd good3_bad
+    74 nonstd good3_bad adsx.cases
+    24 nonstd good3_bad adsx.mats
+    74 nonstd good3_bad adsx|E:ok at E
+    25 nonstd good3_bad aus.cases
+    12 nonstd good3_bad aus.mats
+    25 nonstd good3_bad aus|E:ok at E
+    86 nonstd good3_bad frame|seed>=E
+    286 nonstd good3_bad tp1D.cases
+    108 nonstd good3_bad tp1D|B other
+    2 nonstd good3_bad tp1D|B prefix of y
+    176 nonstd good3_bad tp1D|B=0
+    286 nonstd good3_bad tp1S.cases
+    263 nonstd good3_bad tplosx.cases
+    54 nonstd good3_bad tplosx.mats
+    263 nonstd good3_bad tplosx|E:ok at E
+    183 nonstd good3_bad tplosx|P:<b[0]
+    80 nonstd good3_bad tplosx|P:pfx
+ext2b2S.pkl@600,len<=45 seeds 600 sec 55
+    65725 ext
+    65289 ext standard
+    174 nonstd CARRY_OK
+    134 nonstd GOOD3 carry_bad
+    13 nonstd GOOD3 carry_bad adsx.cases
+    7 nonstd GOOD3 carry_bad adsx.mats
+    13 nonstd GOOD3 carry_bad adsx|E:ok at E
+    7 nonstd GOOD3 carry_bad frame|seed>=E
+    17 nonstd GOOD3 carry_bad tp1D.cases
+    9 nonstd GOOD3 carry_bad tp1D|B other
+    8 nonstd GOOD3 carry_bad tp1D|B=0
+    17 nonstd GOOD3 carry_bad tp1S.cases
+    19 nonstd GOOD3 carry_bad tplosx.cases
+    7 nonstd GOOD3 carry_bad tplosx.mats
+    19 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    3 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    13 nonstd GOOD3 carry_bad tplosx|P:gap
+    3 nonstd GOOD3 carry_bad tplosx|P:pfx
+    128 nonstd good3_bad
+    125 nonstd good3_bad adsx.cases
+    38 nonstd good3_bad adsx.mats
+    125 nonstd good3_bad adsx|E:ok at E
+    4 nonstd good3_bad aus.cases
+    2 nonstd good3_bad aus.mats
+    4 nonstd good3_bad aus|E:ok at E
+    38 nonstd good3_bad frame|seed>=E
+    214 nonstd good3_bad tp1D.cases
+    76 nonstd good3_bad tp1D|B other
+    138 nonstd good3_bad tp1D|B=0
+    214 nonstd good3_bad tp1S.cases
+    272 nonstd good3_bad tplosx.cases
+    38 nonstd good3_bad tplosx.mats
+    272 nonstd good3_bad tplosx|E:ok at E
+    201 nonstd good3_bad tplosx|P:<b[0]
+    6 nonstd good3_bad tplosx|P:gap
+    65 nonstd good3_bad tplosx|P:pfx
+ext2b2Sf.pkl@600,len<=45 seeds 0 sec 0
+ext2b2St.pkl@600,len<=45 seeds 600 sec 59
+    65725 ext
+    65289 ext standard
+    174 nonstd CARRY_OK
+    134 nonstd GOOD3 carry_bad
+    13 nonstd GOOD3 carry_bad adsx.cases
+    7 nonstd GOOD3 carry_bad adsx.mats
+    13 nonstd GOOD3 carry_bad adsx|E:ok at E
+    7 nonstd GOOD3 carry_bad frame|seed>=E
+    17 nonstd GOOD3 carry_bad tp1D.cases
+    9 nonstd GOOD3 carry_bad tp1D|B other
+    8 nonstd GOOD3 carry_bad tp1D|B=0
+    17 nonstd GOOD3 carry_bad tp1S.cases
+    19 nonstd GOOD3 carry_bad tplosx.cases
+    7 nonstd GOOD3 carry_bad tplosx.mats
+    19 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    3 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    13 nonstd GOOD3 carry_bad tplosx|P:gap
+    3 nonstd GOOD3 carry_bad tplosx|P:pfx
+    128 nonstd good3_bad
+    125 nonstd good3_bad adsx.cases
+    38 nonstd good3_bad adsx.mats
+    125 nonstd good3_bad adsx|E:ok at E
+    4 nonstd good3_bad aus.cases
+    2 nonstd good3_bad aus.mats
+    4 nonstd good3_bad aus|E:ok at E
+    38 nonstd good3_bad frame|seed>=E
+    214 nonstd good3_bad tp1D.cases
+    76 nonstd good3_bad tp1D|B other
+    138 nonstd good3_bad tp1D|B=0
+    214 nonstd good3_bad tp1S.cases
+    272 nonstd good3_bad tplosx.cases
+    38 nonstd good3_bad tplosx.mats
+    272 nonstd good3_bad tplosx|E:ok at E
+    201 nonstd good3_bad tplosx|P:<b[0]
+    6 nonstd good3_bad tplosx|P:gap
+    65 nonstd good3_bad tplosx|P:pfx
+ext3s.pkl@600,len<=45 seeds 600 sec 25
+    29339 ext
+    28450 ext standard
+    15 nonstd CARRY_OK
+    1 nonstd CARRY_OK frame|seed>=E
+    2 nonstd CARRY_OK tplosx.cases
+    1 nonstd CARRY_OK tplosx.mats
+    2 nonstd CARRY_OK tplosx|E:ok at E
+    2 nonstd CARRY_OK tplosx|P:pfx
+    149 nonstd GOOD3 carry_bad
+    2 nonstd GOOD3 carry_bad adsx.cases
+    2 nonstd GOOD3 carry_bad adsx.mats
+    2 nonstd GOOD3 carry_bad adsx|E:ok at E
+    16 nonstd GOOD3 carry_bad frame|seed>=E
+    1 nonstd GOOD3 carry_bad tp1D.cases
+    1 nonstd GOOD3 carry_bad tp1D|B other
+    1 nonstd GOOD3 carry_bad tp1S.cases
+    19 nonstd GOOD3 carry_bad tplosx.cases
+    16 nonstd GOOD3 carry_bad tplosx.mats
+    19 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    4 nonstd GOOD3 carry_bad tplosx|P:gap
+    15 nonstd GOOD3 carry_bad tplosx|P:pfx
+    725 nonstd good3_bad
+    7 nonstd good3_bad adsx.cases
+    7 nonstd good3_bad adsx.mats
+    7 nonstd good3_bad adsx|E:ok at E
+    154 nonstd good3_bad frame|seed>=E
+    738 nonstd good3_bad tp1D.cases
+    12 nonstd good3_bad tp1D|B other
+    10 nonstd good3_bad tp1D|B prefix of y
+    716 nonstd good3_bad tp1D|B=0
+    738 nonstd good3_bad tp1S.cases
+    68 nonstd good3_bad tplosx.cases
+    40 nonstd good3_bad tplosx.mats
+    68 nonstd good3_bad tplosx|E:ok at E
+    13 nonstd good3_bad tplosx|P:<b[0]
+    55 nonstd good3_bad tplosx|P:pfx
+graftA.pkl@600,len<=45 seeds 600 sec 39
+    43402 ext
+    42849 ext standard
+    26 nonstd CARRY_OK
+    246 nonstd GOOD3 carry_bad
+    200 nonstd GOOD3 carry_bad adsx.cases
+    155 nonstd GOOD3 carry_bad adsx.mats
+    83 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    117 nonstd GOOD3 carry_bad adsx|E:ok at E
+    155 nonstd GOOD3 carry_bad frame|seed>=E
+    861 nonstd GOOD3 carry_bad tp1D.cases
+    376 nonstd GOOD3 carry_bad tp1D|B other
+    485 nonstd GOOD3 carry_bad tp1D|B=0
+    861 nonstd GOOD3 carry_bad tp1S.cases
+    1181 nonstd GOOD3 carry_bad tplosx.cases
+    155 nonstd GOOD3 carry_bad tplosx.mats
+    166 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    1015 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    162 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    42 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    757 nonstd GOOD3 carry_bad tplosx|P:gap
+    220 nonstd GOOD3 carry_bad tplosx|P:pfx
+    281 nonstd good3_bad
+    551 nonstd good3_bad adsx.cases
+    185 nonstd good3_bad adsx.mats
+    50 nonstd good3_bad adsx|E:needs more than E
+    501 nonstd good3_bad adsx|E:ok at E
+    190 nonstd good3_bad frame|seed>=E
+    991 nonstd good3_bad tp1D.cases
+    380 nonstd good3_bad tp1D|B other
+    611 nonstd good3_bad tp1D|B=0
+    991 nonstd good3_bad tp1S.cases
+    1529 nonstd good3_bad tplosx.cases
+    190 nonstd good3_bad tplosx.mats
+    100 nonstd good3_bad tplosx|E:needs more than E
+    1429 nonstd good3_bad tplosx|E:ok at E
+    610 nonstd good3_bad tplosx|P:<b[0]
+    40 nonstd good3_bad tplosx|P:<b[1]
+    569 nonstd good3_bad tplosx|P:gap
+    310 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (15, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(4,2,0)(5,3,1)(6,3,1)(7,2,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (15, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(4,2,0)(5,3,1)(6,3,1)(7,2,0)', '')
+   EX nonstd good3_bad adsx|E:needs more than E (17, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(8,2,1)(9,2,0)(6,2,0)(7,3,1)(8,3,1)(9,2,0)', '')
+   EX nonstd good3_bad tplosx|E:needs more than E (17, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(8,2,1)(9,2,0)(6,2,0)(7,3,1)(8,3,1)(9,2,0)', '')
+graftAb.pkl@600,len<=45 seeds 0 sec 0
+graftAn.pkl@600,len<=45 seeds 600 sec 42
+    43402 ext
+    42849 ext standard
+    26 nonstd CARRY_OK
+    246 nonstd GOOD3 carry_bad
+    200 nonstd GOOD3 carry_bad adsx.cases
+    155 nonstd GOOD3 carry_bad adsx.mats
+    83 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    117 nonstd GOOD3 carry_bad adsx|E:ok at E
+    155 nonstd GOOD3 carry_bad frame|seed>=E
+    861 nonstd GOOD3 carry_bad tp1D.cases
+    376 nonstd GOOD3 carry_bad tp1D|B other
+    485 nonstd GOOD3 carry_bad tp1D|B=0
+    861 nonstd GOOD3 carry_bad tp1S.cases
+    1181 nonstd GOOD3 carry_bad tplosx.cases
+    155 nonstd GOOD3 carry_bad tplosx.mats
+    166 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    1015 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    162 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    42 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    757 nonstd GOOD3 carry_bad tplosx|P:gap
+    220 nonstd GOOD3 carry_bad tplosx|P:pfx
+    281 nonstd good3_bad
+    551 nonstd good3_bad adsx.cases
+    185 nonstd good3_bad adsx.mats
+    50 nonstd good3_bad adsx|E:needs more than E
+    501 nonstd good3_bad adsx|E:ok at E
+    190 nonstd good3_bad frame|seed>=E
+    991 nonstd good3_bad tp1D.cases
+    380 nonstd good3_bad tp1D|B other
+    611 nonstd good3_bad tp1D|B=0
+    991 nonstd good3_bad tp1S.cases
+    1529 nonstd good3_bad tplosx.cases
+    190 nonstd good3_bad tplosx.mats
+    100 nonstd good3_bad tplosx|E:needs more than E
+    1429 nonstd good3_bad tplosx|E:ok at E
+    610 nonstd good3_bad tplosx|P:<b[0]
+    40 nonstd good3_bad tplosx|P:<b[1]
+    569 nonstd good3_bad tplosx|P:gap
+    310 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (15, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(4,2,0)(5,3,1)(6,3,1)(7,2,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (15, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(4,2,0)(5,3,1)(6,3,1)(7,2,0)', '')
+   EX nonstd good3_bad adsx|E:needs more than E (17, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(8,2,1)(9,2,0)(6,2,0)(7,3,1)(8,3,1)(9,2,0)', '')
+   EX nonstd good3_bad tplosx|E:needs more than E (17, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(8,2,1)(9,2,0)(6,2,0)(7,3,1)(8,3,1)(9,2,0)', '')
+graftB.pkl@600,len<=45 seeds 600 sec 55
+    47313 ext
+    47000 ext standard
+    22 nonstd CARRY_OK
+    205 nonstd GOOD3 carry_bad
+    338 nonstd GOOD3 carry_bad adsx.cases
+    76 nonstd GOOD3 carry_bad adsx.mats
+    5 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    332 nonstd GOOD3 carry_bad adsx|E:ok at E
+    1 nonstd GOOD3 carry_bad adsx|bad-disjunct
+    82 nonstd GOOD3 carry_bad frame|seed>=E
+    491 nonstd GOOD3 carry_bad tp1D.cases
+    242 nonstd GOOD3 carry_bad tp1D|B other
+    249 nonstd GOOD3 carry_bad tp1D|B=0
+    491 nonstd GOOD3 carry_bad tp1S.cases
+    744 nonstd GOOD3 carry_bad tplosx.cases
+    82 nonstd GOOD3 carry_bad tplosx.mats
+    10 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    732 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    558 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    7 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    56 nonstd GOOD3 carry_bad tplosx|P:gap
+    121 nonstd GOOD3 carry_bad tplosx|P:pfx
+    2 nonstd GOOD3 carry_bad tplosx|bad-disjunct
+    86 nonstd good3_bad
+    90 nonstd good3_bad adsx.cases
+    29 nonstd good3_bad adsx.mats
+    8 nonstd good3_bad adsx|E:needs more than E
+    82 nonstd good3_bad adsx|E:ok at E
+    41 nonstd good3_bad frame|seed>=E
+    191 nonstd good3_bad tp1D.cases
+    90 nonstd good3_bad tp1D|B other
+    101 nonstd good3_bad tp1D|B=0
+    191 nonstd good3_bad tp1S.cases
+    280 nonstd good3_bad tplosx.cases
+    41 nonstd good3_bad tplosx.mats
+    16 nonstd good3_bad tplosx|E:needs more than E
+    264 nonstd good3_bad tplosx|E:ok at E
+    148 nonstd good3_bad tplosx|P:<b[0]
+    1 nonstd good3_bad tplosx|P:<b[1]
+    51 nonstd good3_bad tplosx|P:gap
+    80 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (28, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,0)(4,3,1)(5,3,1)(6,3,0)(4,3,0)(5,4,1)(6,4,1)(7,3,0)(8,4,1)(9,4,1)(10,3,0)(11,4,1)(12,4,1)(6,4,0)(7,5,1)(8,5,1)(9,2,0)(8,5,1)(9,4,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (28, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,0)(4,3,1)(5,3,1)(6,3,0)(4,3,0)(5,4,1)(6,4,1)(7,3,0)(8,4,1)(9,4,1)(10,3,0)(11,4,1)(12,4,1)(6,4,0)(7,5,1)(8,5,1)(9,2,0)(8,5,1)(9,4,0)', '')
+   EX nonstd good3_bad adsx|E:needs more than E (24, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,0)(3,3,1)(4,3,1)(5,2,0)(6,3,1)(7,3,1)(8,2,0)(9,3,0)(10,3,0)(10,1,0)(7,3,0)(8,4,1)(9,4,1)(10,2,0)(9,4,1)(10,3,0)', '')
+   EX nonstd good3_bad tplosx|E:needs more than E (24, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,0)(3,3,1)(4,3,1)(5,2,0)(6,3,1)(7,3,1)(8,2,0)(9,3,0)(10,3,0)(10,1,0)(7,3,0)(8,4,1)(9,4,1)(10,2,0)(9,4,1)(10,3,0)', '')
+graftBb.pkl@600,len<=45 seeds 600 sec 38
+    41805 ext
+    41557 ext standard
+    50 nonstd CARRY_OK
+    53 nonstd GOOD3 carry_bad
+    62 nonstd GOOD3 carry_bad adsx.cases
+    26 nonstd GOOD3 carry_bad adsx.mats
+    62 nonstd GOOD3 carry_bad adsx|E:ok at E
+    18 nonstd GOOD3 carry_bad aus.cases
+    13 nonstd GOOD3 carry_bad aus.mats
+    18 nonstd GOOD3 carry_bad aus|E:ok at E
+    26 nonstd GOOD3 carry_bad frame|seed>=E
+    104 nonstd GOOD3 carry_bad tp1D.cases
+    52 nonstd GOOD3 carry_bad tp1D|B other
+    52 nonstd GOOD3 carry_bad tp1D|B=0
+    104 nonstd GOOD3 carry_bad tp1S.cases
+    166 nonstd GOOD3 carry_bad tplosx.cases
+    26 nonstd GOOD3 carry_bad tplosx.mats
+    166 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    49 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    91 nonstd GOOD3 carry_bad tplosx|P:gap
+    26 nonstd GOOD3 carry_bad tplosx|P:pfx
+    145 nonstd good3_bad
+    122 nonstd good3_bad adsx.cases
+    58 nonstd good3_bad adsx.mats
+    122 nonstd good3_bad adsx|E:ok at E
+    32 nonstd good3_bad aus.cases
+    26 nonstd good3_bad aus.mats
+    32 nonstd good3_bad aus|E:ok at E
+    58 nonstd good3_bad frame|seed>=E
+    232 nonstd good3_bad tp1D.cases
+    116 nonstd good3_bad tp1D|B other
+    116 nonstd good3_bad tp1D|B=0
+    232 nonstd good3_bad tp1S.cases
+    354 nonstd good3_bad tplosx.cases
+    58 nonstd good3_bad tplosx.mats
+    354 nonstd good3_bad tplosx|E:ok at E
+    296 nonstd good3_bad tplosx|P:<b[0]
+    58 nonstd good3_bad tplosx|P:pfx
+graftBb2.pkl@600,len<=45 seeds 600 sec 53
+    47526 ext
+    47249 ext standard
+    31 nonstd CARRY_OK
+    127 nonstd GOOD3 carry_bad
+    84 nonstd GOOD3 carry_bad adsx.cases
+    48 nonstd GOOD3 carry_bad adsx.mats
+    9 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    75 nonstd GOOD3 carry_bad adsx|E:ok at E
+    55 nonstd GOOD3 carry_bad frame|seed>=E
+    258 nonstd GOOD3 carry_bad tp1D.cases
+    102 nonstd GOOD3 carry_bad tp1D|B other
+    156 nonstd GOOD3 carry_bad tp1D|B=0
+    258 nonstd GOOD3 carry_bad tp1S.cases
+    391 nonstd GOOD3 carry_bad tplosx.cases
+    55 nonstd GOOD3 carry_bad tplosx.mats
+    18 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    373 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    167 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    17 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    104 nonstd GOOD3 carry_bad tplosx|P:gap
+    103 nonstd GOOD3 carry_bad tplosx|P:pfx
+    119 nonstd good3_bad
+    87 nonstd good3_bad adsx.cases
+    38 nonstd good3_bad adsx.mats
+    6 nonstd good3_bad adsx|E:needs more than E
+    81 nonstd good3_bad adsx|E:ok at E
+    46 nonstd good3_bad frame|seed>=E
+    226 nonstd good3_bad tp1D.cases
+    93 nonstd good3_bad tp1D|B other
+    133 nonstd good3_bad tp1D|B=0
+    226 nonstd good3_bad tp1S.cases
+    348 nonstd good3_bad tplosx.cases
+    46 nonstd good3_bad tplosx.mats
+    12 nonstd good3_bad tplosx|E:needs more than E
+    336 nonstd good3_bad tplosx|E:ok at E
+    168 nonstd good3_bad tplosx|P:<b[0]
+    7 nonstd good3_bad tplosx|P:<b[1]
+    75 nonstd good3_bad tplosx|P:gap
+    98 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (25, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,0)(4,3,1)(5,3,1)(6,3,0)(4,3,0)(5,4,1)(6,4,1)(7,3,0)(8,4,1)(9,4,0)(6,4,0)(7,5,1)(8,5,1)(9,1,0)(8,5,1)(9,4,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (25, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,0)(4,3,1)(5,3,1)(6,3,0)(4,3,0)(5,4,1)(6,4,1)(7,3,0)(8,4,1)(9,4,0)(6,4,0)(7,5,1)(8,5,1)(9,1,0)(8,5,1)(9,4,0)', '')
+   EX nonstd good3_bad adsx|E:needs more than E (23, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,1,0)(12,2,0)(13,3,0)(7,2,0)(8,3,1)(9,3,1)(10,1,0)(9,3,1)(10,2,0)', '')
+   EX nonstd good3_bad tplosx|E:needs more than E (23, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,1,0)(12,2,0)(13,3,0)(7,2,0)(8,3,1)(9,3,1)(10,1,0)(9,3,1)(10,2,0)', '')
+graftBb2G.pkl@600,len<=45 seeds 600 sec 50
+    45519 ext
+    45416 ext standard
+    90 nonstd GOOD3 carry_bad
+    87 nonstd GOOD3 carry_bad adsx.cases
+    36 nonstd GOOD3 carry_bad adsx.mats
+    87 nonstd GOOD3 carry_bad adsx|E:ok at E
+    36 nonstd GOOD3 carry_bad frame|seed>=E
+    235 nonstd GOOD3 carry_bad tp1D.cases
+    89 nonstd GOOD3 carry_bad tp1D|B other
+    146 nonstd GOOD3 carry_bad tp1D|B=0
+    235 nonstd GOOD3 carry_bad tp1S.cases
+    351 nonstd GOOD3 carry_bad tplosx.cases
+    36 nonstd GOOD3 carry_bad tplosx.mats
+    351 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    252 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    2 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    29 nonstd GOOD3 carry_bad tplosx|P:gap
+    68 nonstd GOOD3 carry_bad tplosx|P:pfx
+    13 nonstd good3_bad
+    2 nonstd good3_bad adsx.cases
+    1 nonstd good3_bad adsx.mats
+    2 nonstd good3_bad adsx|E:ok at E
+    1 nonstd good3_bad frame|seed>=E
+    2 nonstd good3_bad tp1D.cases
+    1 nonstd good3_bad tp1D|B other
+    1 nonstd good3_bad tp1D|B=0
+    2 nonstd good3_bad tp1S.cases
+    4 nonstd good3_bad tplosx.cases
+    1 nonstd good3_bad tplosx.mats
+    4 nonstd good3_bad tplosx|E:ok at E
+    2 nonstd good3_bad tplosx|P:<b[0]
+    1 nonstd good3_bad tplosx|P:gap
+    1 nonstd good3_bad tplosx|P:pfx
+graftBb2S.pkl@600,len<=45 seeds 600 sec 52
+    45130 ext
+    44584 ext standard
+    112 nonstd CARRY_OK
+    148 nonstd GOOD3 carry_bad
+    101 nonstd GOOD3 carry_bad adsx.cases
+    63 nonstd GOOD3 carry_bad adsx.mats
+    7 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    94 nonstd GOOD3 carry_bad adsx|E:ok at E
+    74 nonstd GOOD3 carry_bad frame|seed>=E
+    392 nonstd GOOD3 carry_bad tp1D.cases
+    172 nonstd GOOD3 carry_bad tp1D|B other
+    220 nonstd GOOD3 carry_bad tp1D|B=0
+    392 nonstd GOOD3 carry_bad tp1S.cases
+    514 nonstd GOOD3 carry_bad tplosx.cases
+    74 nonstd GOOD3 carry_bad tplosx.mats
+    14 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    500 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    242 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    15 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    128 nonstd GOOD3 carry_bad tplosx|P:gap
+    129 nonstd GOOD3 carry_bad tplosx|P:pfx
+    286 nonstd good3_bad
+    151 nonstd good3_bad adsx.cases
+    71 nonstd good3_bad adsx.mats
+    10 nonstd good3_bad adsx|E:needs more than E
+    141 nonstd good3_bad adsx|E:ok at E
+    97 nonstd good3_bad frame|seed>=E
+    434 nonstd good3_bad tp1D.cases
+    182 nonstd good3_bad tp1D|B other
+    252 nonstd good3_bad tp1D|B=0
+    434 nonstd good3_bad tp1S.cases
+    663 nonstd good3_bad tplosx.cases
+    97 nonstd good3_bad tplosx.mats
+    20 nonstd good3_bad tplosx|E:needs more than E
+    643 nonstd good3_bad tplosx|E:ok at E
+    384 nonstd good3_bad tplosx|P:<b[0]
+    2 nonstd good3_bad tplosx|P:<b[1]
+    77 nonstd good3_bad tplosx|P:gap
+    200 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (25, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,0)(4,3,1)(5,3,1)(6,3,0)(4,3,0)(5,4,1)(6,4,1)(7,3,0)(8,4,1)(9,4,0)(6,4,0)(7,5,1)(8,5,1)(9,1,0)(8,5,1)(9,4,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (25, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,0)(4,3,1)(5,3,1)(6,3,0)(4,3,0)(5,4,1)(6,4,1)(7,3,0)(8,4,1)(9,4,0)(6,4,0)(7,5,1)(8,5,1)(9,1,0)(8,5,1)(9,4,0)', '')
+   EX nonstd good3_bad adsx|E:needs more than E (23, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,0)(11,3,1)(12,3,0)(13,4,0)(7,2,0)(8,3,1)(9,3,1)(10,1,0)(9,3,1)(10,2,0)', '')
+   EX nonstd good3_bad tplosx|E:needs more than E (23, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,0)(11,3,1)(12,3,0)(13,4,0)(7,2,0)(8,3,1)(9,3,1)(10,1,0)(9,3,1)(10,2,0)', '')
+graftBb2Sf.pkl@600,len<=45 seeds 468 sec 32
+    34500 ext
+    34176 ext standard
+    72 nonstd CARRY_OK
+    72 nonstd GOOD3 carry_bad
+    84 nonstd GOOD3 carry_bad adsx.cases
+    36 nonstd GOOD3 carry_bad adsx.mats
+    84 nonstd GOOD3 carry_bad adsx|E:ok at E
+    24 nonstd GOOD3 carry_bad aus.cases
+    18 nonstd GOOD3 carry_bad aus.mats
+    24 nonstd GOOD3 carry_bad aus|E:ok at E
+    36 nonstd GOOD3 carry_bad frame|seed>=E
+    144 nonstd GOOD3 carry_bad tp1D.cases
+    72 nonstd GOOD3 carry_bad tp1D|B other
+    72 nonstd GOOD3 carry_bad tp1D|B=0
+    144 nonstd GOOD3 carry_bad tp1S.cases
+    228 nonstd GOOD3 carry_bad tplosx.cases
+    36 nonstd GOOD3 carry_bad tplosx.mats
+    228 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    66 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    126 nonstd GOOD3 carry_bad tplosx|P:gap
+    36 nonstd GOOD3 carry_bad tplosx|P:pfx
+    180 nonstd good3_bad
+    168 nonstd good3_bad adsx.cases
+    72 nonstd good3_bad adsx.mats
+    168 nonstd good3_bad adsx|E:ok at E
+    48 nonstd good3_bad aus.cases
+    36 nonstd good3_bad aus.mats
+    48 nonstd good3_bad aus|E:ok at E
+    72 nonstd good3_bad frame|seed>=E
+    288 nonstd good3_bad tp1D.cases
+    144 nonstd good3_bad tp1D|B other
+    144 nonstd good3_bad tp1D|B=0
+    288 nonstd good3_bad tp1S.cases
+    456 nonstd good3_bad tplosx.cases
+    72 nonstd good3_bad tplosx.mats
+    456 nonstd good3_bad tplosx|E:ok at E
+    384 nonstd good3_bad tplosx|P:<b[0]
+    72 nonstd good3_bad tplosx|P:pfx
+graftBb2St.pkl@600,len<=45 seeds 600 sec 48
+    45298 ext
+    44746 ext standard
+    106 nonstd CARRY_OK
+    147 nonstd GOOD3 carry_bad
+    101 nonstd GOOD3 carry_bad adsx.cases
+    63 nonstd GOOD3 carry_bad adsx.mats
+    7 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    94 nonstd GOOD3 carry_bad adsx|E:ok at E
+    75 nonstd GOOD3 carry_bad frame|seed>=E
+    413 nonstd GOOD3 carry_bad tp1D.cases
+    182 nonstd GOOD3 carry_bad tp1D|B other
+    231 nonstd GOOD3 carry_bad tp1D|B=0
+    413 nonstd GOOD3 carry_bad tp1S.cases
+    550 nonstd GOOD3 carry_bad tplosx.cases
+    75 nonstd GOOD3 carry_bad tplosx.mats
+    14 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    536 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    256 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    17 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    140 nonstd GOOD3 carry_bad tplosx|P:gap
+    137 nonstd GOOD3 carry_bad tplosx|P:pfx
+    299 nonstd good3_bad
+    152 nonstd good3_bad adsx.cases
+    72 nonstd good3_bad adsx.mats
+    10 nonstd good3_bad adsx|E:needs more than E
+    142 nonstd good3_bad adsx|E:ok at E
+    101 nonstd good3_bad frame|seed>=E
+    459 nonstd good3_bad tp1D.cases
+    193 nonstd good3_bad tp1D|B other
+    266 nonstd good3_bad tp1D|B=0
+    459 nonstd good3_bad tp1S.cases
+    700 nonstd good3_bad tplosx.cases
+    101 nonstd good3_bad tplosx.mats
+    20 nonstd good3_bad tplosx|E:needs more than E
+    680 nonstd good3_bad tplosx|E:ok at E
+    408 nonstd good3_bad tplosx|P:<b[0]
+    2 nonstd good3_bad tplosx|P:<b[1]
+    77 nonstd good3_bad tplosx|P:gap
+    213 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (25, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,0)(4,3,1)(5,3,1)(6,3,0)(4,3,0)(5,4,1)(6,4,1)(7,3,0)(8,4,1)(9,4,0)(6,4,0)(7,5,1)(8,5,1)(9,1,0)(8,5,1)(9,4,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (25, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,0)(4,3,1)(5,3,1)(6,3,0)(4,3,0)(5,4,1)(6,4,1)(7,3,0)(8,4,1)(9,4,0)(6,4,0)(7,5,1)(8,5,1)(9,1,0)(8,5,1)(9,4,0)', '')
+   EX nonstd good3_bad adsx|E:needs more than E (23, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,0)(11,3,1)(12,3,0)(13,4,0)(7,2,0)(8,3,1)(9,3,1)(10,1,0)(9,3,1)(10,2,0)', '')
+   EX nonstd good3_bad tplosx|E:needs more than E (23, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,0)(11,3,1)(12,3,0)(13,4,0)(7,2,0)(8,3,1)(9,3,1)(10,1,0)(9,3,1)(10,2,0)', '')
+graftBb2St_g0.pkl@600,len<=45 seeds 600 sec 43
+    38522 ext
+    38438 ext standard
+    84 nonstd GOOD3 carry_bad
+    76 nonstd GOOD3 carry_bad adsx.cases
+    26 nonstd GOOD3 carry_bad adsx.mats
+    1 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    75 nonstd GOOD3 carry_bad adsx|E:ok at E
+    26 nonstd GOOD3 carry_bad frame|seed>=E
+    130 nonstd GOOD3 carry_bad tp1D.cases
+    42 nonstd GOOD3 carry_bad tp1D|B other
+    88 nonstd GOOD3 carry_bad tp1D|B=0
+    130 nonstd GOOD3 carry_bad tp1S.cases
+    244 nonstd GOOD3 carry_bad tplosx.cases
+    26 nonstd GOOD3 carry_bad tplosx.mats
+    2 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    242 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    184 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    4 nonstd GOOD3 carry_bad tplosx|P:gap
+    56 nonstd GOOD3 carry_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (36, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(9,1,0)(7,1,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,0)(10,3,1)(11,3,1)(12,2,0)(13,3,1)(14,3,1)(15,1,0)(15,0,0)(16,1,1)(17,1,1)(14,3,0)(15,4,1)(16,4,1)(17,1,0)(17,1,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (36, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(9,1,0)(7,1,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,0)(10,3,1)(11,3,1)(12,2,0)(13,3,1)(14,3,1)(15,1,0)(15,0,0)(16,1,1)(17,1,1)(14,3,0)(15,4,1)(16,4,1)(17,1,0)(17,1,0)', '')
+graftBb2St_g1.pkl@600,len<=45 seeds 600 sec 60
+    49580 ext
+    49488 ext standard
+    92 nonstd GOOD3 carry_bad
+    100 nonstd GOOD3 carry_bad adsx.cases
+    34 nonstd GOOD3 carry_bad adsx.mats
+    100 nonstd GOOD3 carry_bad adsx|E:ok at E
+    34 nonstd GOOD3 carry_bad frame|seed>=E
+    220 nonstd GOOD3 carry_bad tp1D.cases
+    76 nonstd GOOD3 carry_bad tp1D|B other
+    144 nonstd GOOD3 carry_bad tp1D|B=0
+    220 nonstd GOOD3 carry_bad tp1S.cases
+    322 nonstd GOOD3 carry_bad tplosx.cases
+    34 nonstd GOOD3 carry_bad tplosx.mats
+    322 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    266 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    56 nonstd GOOD3 carry_bad tplosx|P:pfx
+graftBb2St_g2.pkl@600,len<=45 seeds 600 sec 67
+    40672 ext
+    39550 ext standard
+    868 nonstd GOOD3 carry_bad
+    1028 nonstd GOOD3 carry_bad adsx.cases
+    697 nonstd GOOD3 carry_bad adsx.mats
+    135 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    893 nonstd GOOD3 carry_bad adsx|E:ok at E
+    1 nonstd GOOD3 carry_bad aus.cases
+    1 nonstd GOOD3 carry_bad aus.mats
+    1 nonstd GOOD3 carry_bad aus|E:ok at E
+    851 nonstd GOOD3 carry_bad frame|seed>=E
+    3881 nonstd GOOD3 carry_bad tp1D.cases
+    1768 nonstd GOOD3 carry_bad tp1D|B other
+    2113 nonstd GOOD3 carry_bad tp1D|B=0
+    3881 nonstd GOOD3 carry_bad tp1S.cases
+    5429 nonstd GOOD3 carry_bad tplosx.cases
+    851 nonstd GOOD3 carry_bad tplosx.mats
+    270 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    5159 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    1630 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    125 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    2168 nonstd GOOD3 carry_bad tplosx|P:gap
+    1506 nonstd GOOD3 carry_bad tplosx|P:pfx
+    254 nonstd good3_bad
+    842 nonstd good3_bad adsx.cases
+    254 nonstd good3_bad adsx.mats
+    92 nonstd good3_bad adsx|E:needs more than E
+    750 nonstd good3_bad adsx|E:ok at E
+    254 nonstd good3_bad frame|seed>=E
+    1424 nonstd good3_bad tp1D.cases
+    550 nonstd good3_bad tp1D|B other
+    874 nonstd good3_bad tp1D|B=0
+    1424 nonstd good3_bad tp1S.cases
+    2214 nonstd good3_bad tplosx.cases
+    254 nonstd good3_bad tplosx.mats
+    184 nonstd good3_bad tplosx|E:needs more than E
+    2030 nonstd good3_bad tplosx|E:ok at E
+    907 nonstd good3_bad tplosx|P:<b[0]
+    42 nonstd good3_bad tplosx|P:<b[1]
+    876 nonstd good3_bad tplosx|P:gap
+    389 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (17, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,0,0)(4,2,0)(5,3,1)(6,3,1)(7,1,0)(6,3,1)(7,2,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (17, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,0,0)(4,2,0)(5,3,1)(6,3,1)(7,1,0)(6,3,1)(7,2,0)', '')
+   EX nonstd good3_bad adsx|E:needs more than E (19, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(7,2,0)(8,3,1)(9,3,1)(10,1,0)(9,3,1)(10,2,0)', '')
+   EX nonstd good3_bad tplosx|E:needs more than E (19, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(7,2,0)(8,3,1)(9,3,1)(10,1,0)(9,3,1)(10,2,0)', '')
+graftBb2St_p0.pkl@600,len<=45 seeds 600 sec 63
+    40686 ext
+    40667 ext standard
+    19 nonstd GOOD3 carry_bad
+    6 nonstd GOOD3 carry_bad adsx.cases
+    2 nonstd GOOD3 carry_bad adsx.mats
+    1 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    5 nonstd GOOD3 carry_bad adsx|E:ok at E
+    2 nonstd GOOD3 carry_bad frame|seed>=E
+    10 nonstd GOOD3 carry_bad tp1D.cases
+    4 nonstd GOOD3 carry_bad tp1D|B other
+    6 nonstd GOOD3 carry_bad tp1D|B=0
+    10 nonstd GOOD3 carry_bad tp1S.cases
+    22 nonstd GOOD3 carry_bad tplosx.cases
+    2 nonstd GOOD3 carry_bad tplosx.mats
+    2 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    20 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    14 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    2 nonstd GOOD3 carry_bad tplosx|P:gap
+    6 nonstd GOOD3 carry_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (36, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(9,1,0)(7,1,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,0)(10,3,1)(11,3,1)(12,2,0)(13,3,1)(14,3,1)(15,1,0)(15,0,0)(16,1,1)(17,1,1)(14,3,0)(15,4,1)(16,4,1)(17,1,0)(17,1,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (36, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(9,1,0)(7,1,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,0)(10,3,1)(11,3,1)(12,2,0)(13,3,1)(14,3,1)(15,1,0)(15,0,0)(16,1,1)(17,1,1)(14,3,0)(15,4,1)(16,4,1)(17,1,0)(17,1,0)', '')
+graftBb2St_p1.pkl@600,len<=45 seeds 600 sec 72
+    46122 ext
+    43945 ext standard
+    17 nonstd GOOD3 carry_bad
+    2160 nonstd good3_bad
+    626 nonstd good3_bad adsx.cases
+    416 nonstd good3_bad adsx.mats
+    626 nonstd good3_bad adsx|E:ok at E
+    7 nonstd good3_bad aus.cases
+    5 nonstd good3_bad aus.mats
+    7 nonstd good3_bad aus|E:ok at E
+    585 nonstd good3_bad frame|seed>=E
+    2275 nonstd good3_bad tp1D.cases
+    902 nonstd good3_bad tp1D|B other
+    1 nonstd good3_bad tp1D|B prefix of y
+    1372 nonstd good3_bad tp1D|B=0
+    2275 nonstd good3_bad tp1S.cases
+    3454 nonstd good3_bad tplosx.cases
+    585 nonstd good3_bad tplosx.mats
+    3454 nonstd good3_bad tplosx|E:ok at E
+    2170 nonstd good3_bad tplosx|P:<b[0]
+    1284 nonstd good3_bad tplosx|P:pfx
+graftBb2St_x0.pkl@600,len<=45 seeds 600 sec 52
+    42258 ext
+    42243 ext standard
+    15 nonstd GOOD3 carry_bad
+graftBb2St_x1.pkl@600,len<=45 seeds 600 sec 54
+    46076 ext
+    45185 ext standard
+    575 nonstd CARRY_OK
+    316 nonstd GOOD3 carry_bad
+    17 nonstd GOOD3 carry_bad adsx.cases
+    6 nonstd GOOD3 carry_bad adsx.mats
+    16 nonstd GOOD3 carry_bad adsx|E:ok at E
+    1 nonstd GOOD3 carry_bad adsx|bad-disjunct
+    6 nonstd GOOD3 carry_bad frame|seed>=E
+    33 nonstd GOOD3 carry_bad tp1D.cases
+    8 nonstd GOOD3 carry_bad tp1D|B other
+    25 nonstd GOOD3 carry_bad tp1D|B=0
+    33 nonstd GOOD3 carry_bad tp1S.cases
+    46 nonstd GOOD3 carry_bad tplosx.cases
+    6 nonstd GOOD3 carry_bad tplosx.mats
+    44 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    31 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    4 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    2 nonstd GOOD3 carry_bad tplosx|P:gap
+    7 nonstd GOOD3 carry_bad tplosx|P:pfx
+    2 nonstd GOOD3 carry_bad tplosx|bad-disjunct
+graftBb2St_x2.pkl@600,len<=45 seeds 600 sec 60
+    44812 ext
+    44633 ext standard
+    179 nonstd GOOD3 carry_bad
+    190 nonstd GOOD3 carry_bad adsx.cases
+    74 nonstd GOOD3 carry_bad adsx.mats
+    5 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    185 nonstd GOOD3 carry_bad adsx|E:ok at E
+    74 nonstd GOOD3 carry_bad frame|seed>=E
+    462 nonstd GOOD3 carry_bad tp1D.cases
+    133 nonstd GOOD3 carry_bad tp1D|B other
+    329 nonstd GOOD3 carry_bad tp1D|B=0
+    462 nonstd GOOD3 carry_bad tp1S.cases
+    628 nonstd GOOD3 carry_bad tplosx.cases
+    74 nonstd GOOD3 carry_bad tplosx.mats
+    10 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    618 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    433 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    50 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    34 nonstd GOOD3 carry_bad tplosx|P:gap
+    111 nonstd GOOD3 carry_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (18, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,0,0)(8,1,1)(4,2,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,1,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (18, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,0,0)(8,1,1)(4,2,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,1,0)', '')
+graftBn.pkl@600,len<=45 seeds 600 sec 70
+    47152 ext
+    46851 ext standard
+    19 nonstd CARRY_OK
+    198 nonstd GOOD3 carry_bad
+    338 nonstd GOOD3 carry_bad adsx.cases
+    77 nonstd GOOD3 carry_bad adsx.mats
+    5 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    332 nonstd GOOD3 carry_bad adsx|E:ok at E
+    1 nonstd GOOD3 carry_bad adsx|bad-disjunct
+    1 nonstd GOOD3 carry_bad aus.cases
+    1 nonstd GOOD3 carry_bad aus.mats
+    1 nonstd GOOD3 carry_bad aus|E:ok at E
+    85 nonstd GOOD3 carry_bad frame|seed>=E
+    543 nonstd GOOD3 carry_bad tp1D.cases
+    272 nonstd GOOD3 carry_bad tp1D|B other
+    271 nonstd GOOD3 carry_bad tp1D|B=0
+    543 nonstd GOOD3 carry_bad tp1S.cases
+    813 nonstd GOOD3 carry_bad tplosx.cases
+    85 nonstd GOOD3 carry_bad tplosx.mats
+    10 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    801 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    605 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    10 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    62 nonstd GOOD3 carry_bad tplosx|P:gap
+    134 nonstd GOOD3 carry_bad tplosx|P:pfx
+    2 nonstd GOOD3 carry_bad tplosx|bad-disjunct
+    84 nonstd good3_bad
+    93 nonstd good3_bad adsx.cases
+    28 nonstd good3_bad adsx.mats
+    9 nonstd good3_bad adsx|E:needs more than E
+    84 nonstd good3_bad adsx|E:ok at E
+    2 nonstd good3_bad aus.cases
+    1 nonstd good3_bad aus.mats
+    2 nonstd good3_bad aus|E:ok at E
+    39 nonstd good3_bad frame|seed>=E
+    190 nonstd good3_bad tp1D.cases
+    89 nonstd good3_bad tp1D|B other
+    101 nonstd good3_bad tp1D|B=0
+    190 nonstd good3_bad tp1S.cases
+    278 nonstd good3_bad tplosx.cases
+    39 nonstd good3_bad tplosx.mats
+    18 nonstd good3_bad tplosx|E:needs more than E
+    260 nonstd good3_bad tplosx|E:ok at E
+    147 nonstd good3_bad tplosx|P:<b[0]
+    52 nonstd good3_bad tplosx|P:gap
+    79 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (28, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,0)(4,3,1)(5,3,1)(6,3,0)(4,3,0)(5,4,1)(6,4,1)(7,3,0)(8,4,1)(9,4,1)(10,3,0)(11,4,1)(12,4,1)(6,4,0)(7,5,1)(8,5,1)(9,2,0)(8,5,1)(9,4,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (28, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,0)(4,3,1)(5,3,1)(6,3,0)(4,3,0)(5,4,1)(6,4,1)(7,3,0)(8,4,1)(9,4,1)(10,3,0)(11,4,1)(12,4,1)(6,4,0)(7,5,1)(8,5,1)(9,2,0)(8,5,1)(9,4,0)', '')
+   EX nonstd good3_bad adsx|E:needs more than E (24, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,0)(3,3,1)(4,3,1)(5,2,0)(6,3,1)(7,3,1)(8,2,0)(9,3,0)(10,3,0)(10,1,0)(7,3,0)(8,4,1)(9,4,1)(10,2,0)(9,4,1)(10,3,0)', '')
+   EX nonstd good3_bad tplosx|E:needs more than E (24, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,0)(3,3,1)(4,3,1)(5,2,0)(6,3,1)(7,3,1)(8,2,0)(9,3,0)(10,3,0)(10,1,0)(7,3,0)(8,4,1)(9,4,1)(10,2,0)(9,4,1)(10,3,0)', '')
+graftBn2.pkl@600,len<=45 seeds 600 sec 71
+    50251 ext
+    49801 ext standard
+    368 nonstd GOOD3 carry_bad
+    568 nonstd GOOD3 carry_bad adsx.cases
+    155 nonstd GOOD3 carry_bad adsx.mats
+    6 nonstd GOOD3 carry_bad adsx|E:needs more than E
+    562 nonstd GOOD3 carry_bad adsx|E:ok at E
+    169 nonstd GOOD3 carry_bad frame|seed>=E
+    1031 nonstd GOOD3 carry_bad tp1D.cases
+    492 nonstd GOOD3 carry_bad tp1D|B other
+    539 nonstd GOOD3 carry_bad tp1D|B=0
+    1031 nonstd GOOD3 carry_bad tp1S.cases
+    1587 nonstd GOOD3 carry_bad tplosx.cases
+    169 nonstd GOOD3 carry_bad tplosx.mats
+    12 nonstd GOOD3 carry_bad tplosx|E:needs more than E
+    1575 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    1220 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    19 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    63 nonstd GOOD3 carry_bad tplosx|P:gap
+    285 nonstd GOOD3 carry_bad tplosx|P:pfx
+    82 nonstd good3_bad
+    60 nonstd good3_bad adsx.cases
+    17 nonstd good3_bad adsx.mats
+    3 nonstd good3_bad adsx|E:needs more than E
+    57 nonstd good3_bad adsx|E:ok at E
+    35 nonstd good3_bad frame|seed>=E
+    157 nonstd good3_bad tp1D.cases
+    75 nonstd good3_bad tp1D|B other
+    82 nonstd good3_bad tp1D|B=0
+    157 nonstd good3_bad tp1S.cases
+    263 nonstd good3_bad tplosx.cases
+    35 nonstd good3_bad tplosx.mats
+    6 nonstd good3_bad tplosx|E:needs more than E
+    257 nonstd good3_bad tplosx|E:ok at E
+    131 nonstd good3_bad tplosx|P:<b[0]
+    3 nonstd good3_bad tplosx|P:<b[1]
+    42 nonstd good3_bad tplosx|P:gap
+    87 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad adsx|E:needs more than E (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(11,2,0)(12,2,0)(3,2,0)(4,3,1)(5,3,1)(6,1,0)(5,3,1)(6,2,0)', '')
+   EX nonstd GOOD3 carry_bad tplosx|E:needs more than E (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(11,2,0)(12,2,0)(3,2,0)(4,3,1)(5,3,1)(6,1,0)(5,3,1)(6,2,0)', '')
+   EX nonstd good3_bad adsx|E:needs more than E (27, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(11,2,1)(12,2,0)(13,3,1)(14,3,0)(9,2,0)(10,3,1)(11,3,1)(12,1,0)(11,3,1)(12,2,0)', '')
+   EX nonstd good3_bad tplosx|E:needs more than E (27, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(11,2,1)(12,2,0)(13,3,1)(14,3,0)(9,2,0)(10,3,1)(11,3,1)(12,1,0)(11,3,1)(12,2,0)', '')
+shapegrow.pkl@600,len<=45 seeds 600 sec 70
+    41431 ext
+    37533 ext standard
+    1 nonstd CARRY_OK
+    1336 nonstd GOOD3 carry_bad
+    1352 nonstd GOOD3 carry_bad adsx.cases
+    692 nonstd GOOD3 carry_bad adsx.mats
+    1352 nonstd GOOD3 carry_bad adsx|E:ok at E
+    301 nonstd GOOD3 carry_bad aus.cases
+    239 nonstd GOOD3 carry_bad aus.mats
+    301 nonstd GOOD3 carry_bad aus|E:ok at E
+    696 nonstd GOOD3 carry_bad frame|seed>=E
+    3125 nonstd GOOD3 carry_bad tp1D.cases
+    2 nonstd GOOD3 carry_bad tp1D.fail
+    1577 nonstd GOOD3 carry_bad tp1D|B other
+    1548 nonstd GOOD3 carry_bad tp1D|B=0
+    3125 nonstd GOOD3 carry_bad tp1S.cases
+    4395 nonstd GOOD3 carry_bad tplosx.cases
+    692 nonstd GOOD3 carry_bad tplosx.mats
+    4395 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    3503 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    80 nonstd GOOD3 carry_bad tplosx|P:<b[1]
+    120 nonstd GOOD3 carry_bad tplosx|P:gap
+    692 nonstd GOOD3 carry_bad tplosx|P:pfx
+    2561 nonstd good3_bad
+    1983 nonstd good3_bad adsx.cases
+    1112 nonstd good3_bad adsx.mats
+    1983 nonstd good3_bad adsx|E:ok at E
+    400 nonstd good3_bad aus.cases
+    299 nonstd good3_bad aus.mats
+    400 nonstd good3_bad aus|E:ok at E
+    1121 nonstd good3_bad frame|seed>=E
+    5356 nonstd good3_bad tp1D.cases
+    2670 nonstd good3_bad tp1D|B other
+    2686 nonstd good3_bad tp1D|B=0
+    5356 nonstd good3_bad tp1S.cases
+    6363 nonstd good3_bad tplosx.cases
+    1112 nonstd good3_bad tplosx.mats
+    6363 nonstd good3_bad tplosx|E:ok at E
+    5191 nonstd good3_bad tplosx|P:<b[0]
+    160 nonstd good3_bad tplosx|P:<b[1]
+    20 nonstd good3_bad tplosx|P:gap
+    992 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad tp1D.fail (33, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(7,2,0)(7,2,0)(5,3,0)(6,4,1)(7,4,1)(8,2,0)(8,2,0)(7,4,1)(8,3,0)', '')
+std_a.pkl@600,len<=45 seeds 600 sec 14
+    10916 ext
+    9767 ext standard
+    39 nonstd CARRY_OK
+    3 nonstd CARRY_OK frame|seed>=E
+    1 nonstd CARRY_OK tplosx.cases
+    1 nonstd CARRY_OK tplosx.mats
+    1 nonstd CARRY_OK tplosx|E:ok at E
+    1 nonstd CARRY_OK tplosx|P:pfx
+    402 nonstd GOOD3 carry_bad
+    14 nonstd GOOD3 carry_bad frame|seed>=E
+    32 nonstd GOOD3 carry_bad tp1D.cases
+    1 nonstd GOOD3 carry_bad tp1D.fail
+    13 nonstd GOOD3 carry_bad tp1D|B other
+    19 nonstd GOOD3 carry_bad tp1D|B=0
+    32 nonstd GOOD3 carry_bad tp1S.cases
+    2 nonstd GOOD3 carry_bad tplosx.cases
+    1 nonstd GOOD3 carry_bad tplosx.mats
+    2 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    1 nonstd GOOD3 carry_bad tplosx|P:gap
+    1 nonstd GOOD3 carry_bad tplosx|P:pfx
+    708 nonstd good3_bad
+    2 nonstd good3_bad adsx.cases
+    2 nonstd good3_bad adsx.mats
+    2 nonstd good3_bad adsx|E:ok at E
+    135 nonstd good3_bad frame|seed>=E
+    104 nonstd good3_bad tp1D.cases
+    6 nonstd good3_bad tp1D|B other
+    3 nonstd good3_bad tp1D|B prefix of y
+    95 nonstd good3_bad tp1D|B=0
+    104 nonstd good3_bad tp1S.cases
+    11 nonstd good3_bad tplosx.cases
+    6 nonstd good3_bad tplosx.mats
+    11 nonstd good3_bad tplosx|E:ok at E
+    2 nonstd good3_bad tplosx|P:<b[0]
+    4 nonstd good3_bad tplosx|P:gap
+    5 nonstd good3_bad tplosx|P:pfx
+   EX nonstd GOOD3 carry_bad tp1D.fail (12, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,1,0)(5,0,0)(3,1,0)(4,2,1)(5,2,0)', '')
+std_ab2.pkl@600,len<=45 seeds 67 sec 2
+    1986 ext
+    1886 ext standard
+    6 nonstd CARRY_OK
+    25 nonstd GOOD3 carry_bad
+    3 nonstd GOOD3 carry_bad adsx.cases
+    3 nonstd GOOD3 carry_bad adsx.mats
+    3 nonstd GOOD3 carry_bad adsx|E:ok at E
+    11 nonstd GOOD3 carry_bad frame|seed>=E
+    12 nonstd GOOD3 carry_bad tp1D.cases
+    9 nonstd GOOD3 carry_bad tp1D|B other
+    3 nonstd GOOD3 carry_bad tp1D|B=0
+    12 nonstd GOOD3 carry_bad tp1S.cases
+    9 nonstd GOOD3 carry_bad tplosx.cases
+    3 nonstd GOOD3 carry_bad tplosx.mats
+    9 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    6 nonstd GOOD3 carry_bad tplosx|P:gap
+    3 nonstd GOOD3 carry_bad tplosx|P:pfx
+    69 nonstd good3_bad
+    16 nonstd good3_bad adsx.cases
+    16 nonstd good3_bad adsx.mats
+    16 nonstd good3_bad adsx|E:ok at E
+    17 nonstd good3_bad frame|seed>=E
+    32 nonstd good3_bad tp1D.cases
+    16 nonstd good3_bad tp1D|B other
+    16 nonstd good3_bad tp1D|B=0
+    32 nonstd good3_bad tp1S.cases
+    48 nonstd good3_bad tplosx.cases
+    16 nonstd good3_bad tplosx.mats
+    48 nonstd good3_bad tplosx|E:ok at E
+    32 nonstd good3_bad tplosx|P:<b[0]
+    16 nonstd good3_bad tplosx|P:pfx
+std_ab2G.pkl@600,len<=45 seeds 41 sec 1
+    977 ext
+    922 ext standard
+    2 nonstd CARRY_OK
+    20 nonstd GOOD3 carry_bad
+    8 nonstd GOOD3 carry_bad frame|seed>=E
+    6 nonstd GOOD3 carry_bad tp1D.cases
+    6 nonstd GOOD3 carry_bad tp1D|B other
+    6 nonstd GOOD3 carry_bad tp1S.cases
+    33 nonstd good3_bad
+    7 nonstd good3_bad adsx.cases
+    7 nonstd good3_bad adsx.mats
+    7 nonstd good3_bad adsx|E:ok at E
+    8 nonstd good3_bad frame|seed>=E
+    14 nonstd good3_bad tp1D.cases
+    7 nonstd good3_bad tp1D|B other
+    7 nonstd good3_bad tp1D|B=0
+    14 nonstd good3_bad tp1S.cases
+    21 nonstd good3_bad tplosx.cases
+    7 nonstd good3_bad tplosx.mats
+    21 nonstd good3_bad tplosx|E:ok at E
+    14 nonstd good3_bad tplosx|P:<b[0]
+    7 nonstd good3_bad tplosx|P:pfx
+std_ab2S.pkl@600,len<=45 seeds 26 sec 1
+    1009 ext
+    964 ext standard
+    4 nonstd CARRY_OK
+    5 nonstd GOOD3 carry_bad
+    3 nonstd GOOD3 carry_bad adsx.cases
+    3 nonstd GOOD3 carry_bad adsx.mats
+    3 nonstd GOOD3 carry_bad adsx|E:ok at E
+    3 nonstd GOOD3 carry_bad frame|seed>=E
+    6 nonstd GOOD3 carry_bad tp1D.cases
+    3 nonstd GOOD3 carry_bad tp1D|B other
+    3 nonstd GOOD3 carry_bad tp1D|B=0
+    6 nonstd GOOD3 carry_bad tp1S.cases
+    9 nonstd GOOD3 carry_bad tplosx.cases
+    3 nonstd GOOD3 carry_bad tplosx.mats
+    9 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    6 nonstd GOOD3 carry_bad tplosx|P:gap
+    3 nonstd GOOD3 carry_bad tplosx|P:pfx
+    36 nonstd good3_bad
+    9 nonstd good3_bad adsx.cases
+    9 nonstd good3_bad adsx.mats
+    9 nonstd good3_bad adsx|E:ok at E
+    9 nonstd good3_bad frame|seed>=E
+    18 nonstd good3_bad tp1D.cases
+    9 nonstd good3_bad tp1D|B other
+    9 nonstd good3_bad tp1D|B=0
+    18 nonstd good3_bad tp1S.cases
+    27 nonstd good3_bad tplosx.cases
+    9 nonstd good3_bad tplosx.mats
+    27 nonstd good3_bad tplosx|E:ok at E
+    18 nonstd good3_bad tplosx|P:<b[0]
+    9 nonstd good3_bad tplosx|P:pfx
+std_an2.pkl@600,len<=45 seeds 600 sec 12
+    10800 ext
+    9692 ext standard
+    38 nonstd CARRY_OK
+    6 nonstd CARRY_OK frame|seed>=E
+    3 nonstd CARRY_OK tplosx.cases
+    3 nonstd CARRY_OK tplosx.mats
+    3 nonstd CARRY_OK tplosx|E:ok at E
+    3 nonstd CARRY_OK tplosx|P:pfx
+    379 nonstd GOOD3 carry_bad
+    8 nonstd GOOD3 carry_bad frame|seed>=E
+    10 nonstd GOOD3 carry_bad tp1D.cases
+    5 nonstd GOOD3 carry_bad tp1D|B other
+    5 nonstd GOOD3 carry_bad tp1D|B=0
+    10 nonstd GOOD3 carry_bad tp1S.cases
+    6 nonstd GOOD3 carry_bad tplosx.cases
+    4 nonstd GOOD3 carry_bad tplosx.mats
+    6 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    1 nonstd GOOD3 carry_bad tplosx|P:<b[0]
+    1 nonstd GOOD3 carry_bad tplosx|P:gap
+    4 nonstd GOOD3 carry_bad tplosx|P:pfx
+    691 nonstd good3_bad
+    2 nonstd good3_bad adsx.cases
+    2 nonstd good3_bad adsx.mats
+    2 nonstd good3_bad adsx|E:ok at E
+    147 nonstd good3_bad frame|seed>=E
+    100 nonstd good3_bad tp1D.cases
+    4 nonstd good3_bad tp1D|B other
+    1 nonstd good3_bad tp1D|B prefix of y
+    95 nonstd good3_bad tp1D|B=0
+    100 nonstd good3_bad tp1S.cases
+    11 nonstd good3_bad tplosx.cases
+    6 nonstd good3_bad tplosx.mats
+    11 nonstd good3_bad tplosx|E:ok at E
+    2 nonstd good3_bad tplosx|P:<b[0]
+    4 nonstd good3_bad tplosx|P:gap
+    5 nonstd good3_bad tplosx|P:pfx
+t0ext.pkl@600,len<=45 seeds 600 sec 57
+    38996 ext
+    38056 ext standard
+    19 nonstd CARRY_OK
+    133 nonstd GOOD3 carry_bad
+    20 nonstd GOOD3 carry_bad adsx.cases
+    9 nonstd GOOD3 carry_bad adsx.mats
+    20 nonstd GOOD3 carry_bad adsx|E:ok at E
+    15 nonstd GOOD3 carry_bad frame|seed>=E
+    62 nonstd GOOD3 carry_bad tp1D.cases
+    10 nonstd GOOD3 carry_bad tp1D|B other
+    52 nonstd GOOD3 carry_bad tp1D|B=0
+    62 nonstd GOOD3 carry_bad tp1S.cases
+    52 nonstd GOOD3 carry_bad tplosx.cases
+    12 nonstd GOOD3 carry_bad tplosx.mats
+    52 nonstd GOOD3 carry_bad tplosx|E:ok at E
+    40 nonstd GOOD3 carry_bad tplosx|P:gap
+    12 nonstd GOOD3 carry_bad tplosx|P:pfx
+    788 nonstd good3_bad
+    83 nonstd good3_bad adsx.cases
+    36 nonstd good3_bad adsx.mats
+    83 nonstd good3_bad adsx|E:ok at E
+    198 nonstd good3_bad frame|seed>=E
+    1609 nonstd good3_bad tp1D.cases
+    2 nonstd good3_bad tp1D.fail
+    78 nonstd good3_bad tp1D|B other
+    44 nonstd good3_bad tp1D|B prefix of y
+    1487 nonstd good3_bad tp1D|B=0
+    1609 nonstd good3_bad tp1S.cases
+    194 nonstd good3_bad tplosx.cases
+    77 nonstd good3_bad tplosx.mats
+    194 nonstd good3_bad tplosx|E:ok at E
+    67 nonstd good3_bad tplosx|P:<b[0]
+    35 nonstd good3_bad tplosx|P:gap
+    92 nonstd good3_bad tplosx|P:pfx
+   EX nonstd good3_bad tp1D.fail (25, '(0,0,0)(1,1,0)(2,1,0)(3,0,0)(4,1,0)(5,1,0)(6,0,0)(7,1,0)(8,0,0)(9,0,0)(8,0,0)(7,1,0)(8,0,0)(9,0,0)(7,1,0)(8,0,0)(9,0,0)(7,1,0)(7,0,0)(8,1,0)(9,0,0)(10,0,0)(9,0,0)(8,1,0)(9,1,0)', '')
