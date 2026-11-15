@@ -39,16 +39,17 @@ No children. This lemma is a leaf.
 - `loc` (c), (d), (e) had no completed measurement before this run: the probe `tmp/codex/inv3v3_qrstep_audit_20261101.py` was written and never produced its output file.
 - Measured in this run (`probe_qr.py`), 0 failures and 0 unresolved cases in every line:
 
-  | | capped sample (`probe_qr_cap6000.log`: first 6,000 matrices of each of the 79 sets below 100 MB, 352,927 matrices) | four whole sets (`probe_qr_4sets_full.log`: `std_a`, `graftH`, `graftR`, `graftU`, 165,003 matrices) |
-  |---|---|---|
-  | sources with `q = r` | 48,332 (`L = 1`: 26,838, `L ≥ 2`: 21,494) | 27,363 (`L = 1`: 10,899, `L ≥ 2`: 16,464) |
-  | `ua`, cases with an upgrade at `x − 1` | 14,152; weak 2,275 (`L = 1`: 1,159, `L ≥ 2`: 1,116) | 5,497; weak 216 (`L = 1`: 173, `L ≥ 2`: 43) |
-  | `loc` (a), (b): strict decrease | 922,328 `o` calls, 103,918 `v` calls | 398,886 and 92,424 |
-  | `loc` (c): `FStep` witness found | 825,664 frames | 344,160 frames |
-  | `loc` (d): single terms; transfer to the last summand | 18,808 calls; 49,022 pairs (call, `η`) with the antecedent, of 546,223 tested | 30,406; 77,275 of 1,050,979 |
-  | `loc` (e): single terms and `DQ` witness | 85,110 calls | 62,018 calls |
-  | `vsf` | 85,110 instances | 62,018 instances |
+  | | capped sample (`probe_qr_cap6000.log`: first 6,000 matrices of each of the 79 sets below 100 MB, 352,927 matrices) | four whole sets (`probe_qr_4sets_full.log`: `std_a`, `graftH`, `graftR`, `graftU`, 165,003 matrices) | seven whole sets (`probe_qr_7sets_full.log`: `d3s`, `deep2`, `deep3`, `graftD`, `graftE`, `graftF`, `graftG`, 464,835 matrices) |
+  |---|---|---|---|
+  | sources with `q = r` | 48,332 (`L = 1`: 26,838, `L ≥ 2`: 21,494) | 27,363 (`L = 1`: 10,899, `L ≥ 2`: 16,464) | 82,041 (`L = 1`: 57,086, `L ≥ 2`: 24,955) |
+  | `ua`, cases with an upgrade at `x − 1` | 14,152; weak 2,275 (`L = 1`: 1,159, `L ≥ 2`: 1,116) | 5,497; weak 216 (`L = 1`: 173, `L ≥ 2`: 43) | 31,635; weak 5,797 (`L = 1`: 5,391, `L ≥ 2`: 406) |
+  | `loc` (a), (b): strict decrease | 922,328 `o` calls, 103,918 `v` calls | 398,886 and 92,424 | 2,778,112 and 268,090 |
+  | `loc` (c): `FStep` witness found | 825,664 frames | 344,160 frames | 2,614,030 frames |
+  | `loc` (d): single terms; transfer to the last summand | 18,808 calls; 49,022 pairs (call, `η`) with the antecedent, of 546,223 tested | 30,406; 77,275 of 1,050,979 | 46,556; 197,693 of 1,349,532 |
+  | `loc` (e): single terms and `DQ` witness | 85,110 calls | 62,018 calls | 221,534 calls |
+  | `vsf` | 85,110 instances | 62,018 instances | 221,534 instances |
 
+- In the run on the seven whole sets the list of candidate indices `η` was cut at its cap in 39 searches (0 in the other two runs); a witness was found in each of them.
 - In every measured frame the witness of `FStep` and of the bump term is found with the index `η′ = 0`. Reading of the definitions (not checked in Lean): `DQ.mk` allows any re-exposed summands `Q` below the old last summand, and `fsD(Ω_{μ+1}, 0) = 0` at the leaf, so `DQ 0` only says that the new term follows the rightmost path of the old one, with the leaf `Ω_{μ+1}` replaced by smaller summands.
 - `ua`: in every measured case the target `k` of the upgrade of `x − 1` is a proper row-0 ancestor of `r` (never `r`, never `x`). The field is asked for every `L`, and the weak case occurs for `L ≥ 2` as well (1,116 in the capped sample), although the consumer reads only `L = 1`.
 - The field `loc` contains the comparison (`DQC`) that the lower bound of `t = 1` uses as its upper bound at the frame of the parent of the leaf (`hEngPath_of`, `V3LBT1.lean`).
