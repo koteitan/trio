@@ -1,0 +1,21 @@
+files ['c2mats.json', 'gen_c2_s11.json', 'gen_c2_s12.json', 'gen_up_1.json', 'gen_up_11.json', 'gen_up_12.json'] distinct matrices 4960 nmax 3
+4959 C2 matrices
+42078 C2NoCross, field 1: FrameShape at a column of subT(c0).True
+30 C2NoCross, field 2 (a column of subT(c0)).True
+20 C2NoCross, field 2 (the frame of c0 at r).True
+14862 FrameShape case 1
+10412 FrameShape case 2
+16804 FrameShape case 3
+16804 changed v: CL_M(i) = CL_N(i) = [].True
+27216 columns of subT(c0) with a changed o
+30 inner frame: NoCross.True
+9924 inner frame: no rewriting in M
+30 inner frame: rewriting in M, high parts differ
+458 inner frame: rewriting in M, same high part
+9918 pairs (M, n)
+20 r frame: NoCross.True
+9024 r frame: no rewriting in M
+20 r frame: rewriting in M, high parts differ
+874 r frame: rewriting in M, same high part
+10412 same v: ArgRel(i).True
+10412 same v: the last counted child goes down by Lhd z, the others are equal.True

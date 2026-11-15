@@ -81,6 +81,11 @@ def measure(M, nmax):
                 tc = lt(Bc, yc) and lt((a0, Z, Z), (sc, yc, Z))
                 cnt['C2LastRwHi: lo_M = 0: %s, lo_N = 0: %s, rewrites in N: %s, the frame of the last child of c0 rewrites in M: %s, LhdE(y_N, y_M): %s' % (
                     lM_ == Z, lN_ == Z, tN, tc, lhdE(y2, y))] += 1
+                # one level down: the last counted child c of c0, in M and in N
+                scN, ycN, _ = CN.o(c)
+                hc_, lc_ = split(yc, (succ(sc), Z, Z)); hcN_, lcN_ = split(ycN, (succ(sc), Z, Z))
+                cnt['C2LastRwHi, one level down: CL_N(c0) = CL_M(c0): %s, same v(c0): %s, same subscript of c: %s, high parts of the arguments of o(c) equal: %s' % (
+                    CN.CL(c0) == clc, CN.v(c0) == a0, scN == sc, hcN_ == hc_)] += 1
             cnt['c0 rewrites in M: hi_M = 0: %s, hi_N = hi_M: %s, lo_M = 0: %s, lo_N = 0: %s, s_N = s_M: %s' % (
                 hM_ == Z, hN_ == hM_, lM_ == Z, lN_ == Z, s2 == s)] += 1
         # T2C2RootRel4

@@ -1,6 +1,7 @@
 files ['gen_c2_s11.json', 'gen_c2_s12.json', 'gen_up_1.json', 'gen_up_11.json', 'gen_up_12.json'] distinct matrices 3001 nmax 3
 3001 C2 matrices
 576 C2LastRw.True
+20 C2LastRwHi, one level down: CL_N(c0) = CL_M(c0): True, same v(c0): True, same subscript of c: True, high parts of the arguments of o(c) equal: False
 20 C2LastRwHi.True
 20 C2LastRwHi: lo_M = 0: True, lo_N = 0: True, rewrites in N: True, the frame of the last child of c0 rewrites in M: True, LhdE(y_N, y_M): True
 6002 C2LastShape: LhdE(o_N c0, o_M c0).True
