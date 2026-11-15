@@ -1,23 +1,27 @@
 /-
-**lb-t2-bump, case C1: the rule of the last counted child from two statements about terms (2026-11-15, LbB).**
+**lb-t2-bump, case C1: the frame of the rule of the last counted child (2026-11-15, agent LbB).**
 
 `C1RuleC` (V3ALbBFlow) is a statement about one `o` frame of `M` and of `T = M.take x`. Here the matrix part is
-proved, and two statements about terms are left:
+proved: under the premises of the rule, the two frames have the same shape and differ only in the value of the
+chain child `j`.
 
-- `TermTCo`  : `V < v`: `fsD(ψ_v(step(v, pre, a)), k) < sh^k(ψ_v(step(v, pre, a₂)))`,
-- `TermTCarg`: `fsD(step(V, pre, a), k) < sh^k(step(V, pre, a₂))`,
-
-for standard terms with `V < V′`, `a = ψ_s(y)`, `a₂ = ψ_{s₂}(y₂)`, `V < s₂`, `a₂ ≤ a` and
-`fsD(a, k) < sh^k(a₂)` (`sh = sh V V′`). Brute force: agents/…/lb-t2-bump/bump-c/c1-rules/test_rules.py.
-
-Matrix part:
 - `sib_before_unchanged` : if `j` is a child of `w` that is counted in `T`, no call below an earlier child `d` of
   `w` changes. (A change below `d` enters through an upgrade into the next column after the subtree of `d`
   (`ICC`); that column is a child of `w`, an upgrade target and topped in `T` (`TopC`), so it is not `j`, and the
   argument repeats.)
-- the frame of `w` is the same in `M` and `T` (`cl_eq_take_of`), `v(w)` and the earlier counted children keep
-  their values (`chg_off`), the chain child satisfies `o_T(j) ≤ o_M(j)` (`PO.le`).
-- `c1RuleC_of_terms` : `TermTCo` and `TermTCarg` give `C1RuleC`.
+- `c1RuleC_frame` : `v_T(w) = v_M(w) = v`; the arguments of `o_M(w)`, `o_T(w)` are `step(v, pre, a)`,
+  `step(v, pre, a₂)` with the same `pre`, `a = o_M(j) = ψ_s(y)`, `a₂ = o_T(j) = ψ_{s₂}(y₂)`; and `FrameC`:
+  `V < s₂`, `a₂ ≤ a`, `fsD(a, k) < sh^k(a₂)`, with the standard-form facts. (The frame of `w` is the same in `M`
+  and `T`: `cnt_eqNG`, `q` uncounted at `r` in both; `v(w)` and the earlier counted children keep their values:
+  `chg_off`, `TopC`, `sib_before_unchanged`; `o_T(j) ≤ o_M(j)`: `PO.le`.)
+
+**False form.** The conclusion of the rule does not follow from `FrameC` alone, as a statement about terms:
+`FrameC V V′ V pre s y s₂ y₂ k` does not imply `fsD(step(V, pre, a), k) < sh^k(step(V, pre, a₂))`.
+Counterexample (standard terms): `V = 0`, `V′ = 1`, `pre = 0`, `a = ψ_1(Ω_{ω·2})`, `a₂ = Ω_1`, `k = 1`:
+`fsD(a, 1) = ψ_1(Ω_{ω+1}) < Ω_2 = sh(a₂)`, but the old frame triggers and gives `Ω_{ω·2}`, with
+`fsD(Ω_{ω·2}, 1) = Ω_{ω+1} > Ω_2 = sh(step(0, 0, Ω_1))`. Random sampling up to term size 5 did not find it
+(agents/…/lb-t2-bump/bump-c/c1-rules/test_rules.py, cex_term.py). A proof of `C1RuleC` needs more of the relation
+between `a` and `a₂` than `FrameC` (they are the same context around the changed leaf).
 -/
 import Ytosk.V3ALbBForm
 
@@ -26,23 +30,13 @@ open T Classical Ytosk Ytosk.V3Main Ytosk.V3Main.SeedPF Ytosk.WfExQ1 Ytosk.WfExQ
 set_option linter.unusedVariables false
 set_option linter.unusedSectionVars false
 
-/-- The rule of the last counted child off `r`, as a statement about terms. -/
-def TermTCo : Prop :=
-  ∀ (V V' v pre s y s2 y2 : T) (k : Nat),
-    isOT V = true → isOT V' = true → V < V' → V < v → V < s2 → isOT pre = true →
-    isOT (psi s y z) = true → isOT (psi s2 y2 z) = true → psi s2 y2 z ≤ psi s y z →
-    isOT (psi v (step v pre s y z) z) = true → isOT (psi v (step v pre s2 y2 z) z) = true →
-    fsD (psi s y z) (natT k) < shIt V V' (psi s2 y2 z) k →
-    fsD (psi v (step v pre s y z) z) (natT k) < shIt V V' (psi v (step v pre s2 y2 z) z) k
-
-/-- The rule of the last counted child at `r`, as a statement about terms. -/
-def TermTCarg : Prop :=
-  ∀ (V V' pre s y s2 y2 : T) (k : Nat),
-    isOT V = true → isOT V' = true → V < V' → V < s2 → isOT pre = true →
-    isOT (psi s y z) = true → isOT (psi s2 y2 z) = true → psi s2 y2 z ≤ psi s y z →
-    isOT (psi V (step V pre s y z) z) = true → isOT (psi V (step V pre s2 y2 z) z) = true →
-    fsD (psi s y z) (natT k) < shIt V V' (psi s2 y2 z) k →
-    fsD (step V pre s y z) (natT k) < shIt V V' (step V pre s2 y2 z) k
+/-- The facts about the two frames of the rule of the last counted child: `a = ψ_s(y)` the old value of the
+chain child, `a₂ = ψ_{s₂}(y₂)` its value in the prefix, `v` and `pre` common to both frames. -/
+def FrameC (V V' v pre s y s2 y2 : T) (k : Nat) : Prop :=
+  isOT V = true ∧ isOT V' = true ∧ V < V' ∧ V < s2 ∧ isOT pre = true ∧
+    isOT (psi s y z) = true ∧ isOT (psi s2 y2 z) = true ∧ psi s2 y2 z ≤ psi s y z ∧
+    isOT (psi v (step v pre s y z) z) = true ∧ isOT (psi v (step v pre s2 y2 z) z) = true ∧
+    fsD (psi s y z) (natT k) < shIt V V' (psi s2 y2 z) k
 
 /-- `natT k < Ω_a` for `a ≠ 0`. -/
 theorem natT_lt_om {a : T} (ha : a ≠ z) (k : Nat) : natT k < psi a z z := by
@@ -121,9 +115,25 @@ theorem sib_before_unchanged {w j : Nat} (hj : j ∈ children M w) (hjx : j < x)
 
 end
 
-/-- **`C1RuleC` from the two statements about terms.** -/
-theorem c1RuleC_of_terms (hTo : TermTCo) (hTa : TermTCarg) : C1RuleC := by
-  intro M ρ rk Ctx hz h2 r L q hlen hr hq hqr hncl hun τ hτ k w j hwx hj hjx hcj hlater hjH hjP
+/-- **The frame of the rule of the last counted child** (case C1): under the premises of `C1RuleC`, the frames of
+`w` in `M` and in `T = M.take x` have the same `v` and the same state `pre` before the chain child `j`, and the
+values of `j` satisfy `FrameC`. -/
+theorem c1RuleC_frame {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (Ctx : StepCtx3 M ρ rk)
+    (hz : col M (M.length - 1) ≠ (0, 0, 0)) (h2 : TRIO.srow M (M.length - 1) = 2)
+    {r L q : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r) (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q])
+    (hun : upg M (r + L - 1) = none) {τ : Valn} (hτ : Cons (M.take (r + L)) τ) (k : Nat)
+    {w j : Nat} (hwx : w < r + L) (hj : j ∈ children M w) (hjx : j < r + L)
+    (hcj : Counted (M.take (r + L)) w j)
+    (hlater : ∀ j' ∈ children M w, j < j' → j' < r + L → ¬ Counted (M.take (r + L)) w j')
+    (hjH : HighD M r j)
+    (hjP : FPV M (r + L) (SVk M ρ τ r L q k) j ∨ FPA M (r + L) (SAk M ρ τ r L q k) j) :
+    ∃ pre, FrameC (ρ.v r) (qnS M ρ r L q) (ρ.v w) pre (ρ.v j) (argT M ρ j) (τ.v j)
+        (argT (M.take (r + L)) τ j) k ∧
+      τ.v w = ρ.v w ∧
+      argT M ρ w = step (ρ.v w) pre (ρ.v j) (argT M ρ j) z ∧
+      argT (M.take (r + L)) τ w = step (ρ.v w) pre (τ.v j) (argT (M.take (r + L)) τ j) z ∧
+      ρ.o j = psi (ρ.v j) (argT M ρ j) z ∧ τ.o j = psi (τ.v j) (argT (M.take (r + L)) τ j) z := by
   have hM := Ctx.std
   have hS := Ctx.ne
   have I : Inv3W M ρ rk := coreW Ctx.S Ctx.I
@@ -321,20 +331,10 @@ theorem c1RuleC_of_terms (hTo : TermTCo) (hTa : TermTCarg) : C1RuleC := by
   rw [hojM, hojT] at hprem hle
   rw [hargM] at hotM
   rw [hargT] at hotT
-  unfold SAk
-  by_cases hwr : w = r
-  · rw [if_pos hwr]
-    rw [hwr] at hargM hargT hotM hotT
-    rw [hargM, hargT]
-    exact hTa _ _ _ _ _ _ _ k hVot hs'ot hVs' hVj (by rw [hwr] at hpreot; exact hpreot) haM haT hle hotM hotT hprem
-  · rw [if_neg hwr, hoMw, hoTw, hargM, hargT]
-    have hAw : Anc0 M r w := anc0_par hjH.1 hjH.2.1 hpj
-    have hwH : HighD M r w := highD_of_anc hjH hAw (anc0_of_child hj) hwr
-    have hVw : ρ.v r < ρ.v w := by
-      rw [← hvw]; exact (high_v I.e00 I.r01 (by omega) hτ hG hRk hvr w hwx hwH).1
-    exact hTo _ _ _ _ _ _ _ _ k hVot hs'ot hVs' hVw hVj hpreot haM haT hle hotM hotT hprem
+  exact ⟨_, ⟨hVot, hs'ot, hVs', hVj, hpreot, haM, haT, hle, hotM, hotT, hprem⟩, hvw, hargM, hargT,
+    hojM, hojT⟩
 
 end Ytosk.ALbB
 
 #print axioms Ytosk.ALbB.sib_before_unchanged
-#print axioms Ytosk.ALbB.c1RuleC_of_terms
+#print axioms Ytosk.ALbB.c1RuleC_frame
