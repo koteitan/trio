@@ -10,15 +10,15 @@ C2 の場合: すべての `M[n]` で `r` の枠が種の性質を満たす（`S
 
 C2 の場合: `P_0(x) = q ≠ r`、`q` は `r` の最後の数える子でない、`upg M (x − 1) = some k`。`n ≥ 2` と、`Good3` を満たす `M[n]` の付値 `σ` について、`M[n]` での種の列 `r` の各枠は、`QPF`（`PH3cG`・`FC3` のための種の性質）と `QVF`（`VSmallF`・`FrameClosed` のための種の性質）を満たす。
 
-`hC2r_QPF_of_qCut` と `hC2r_QVF_of_qCut` は、2 つの欄 `C2r` を、`C2Kids6`（`../../c2-kids`）、`T2BelowAtV3U2`（`../../t2-below`）、仮定 `hC2R4`（`../../c2-root-rel`）、残り `C2QCut`（下の子）から証明する。`hVF21_of_qCut` は、これらとほかの 2 つの欄から `translation_order_res30` の仮定 `hVF21` を組み立てる。`C2Kids6` は証明済み（`hK6_holds`、`../../c2-kids`）。`hVF21_of_below_cut` が使うのは、ほかの 2 つの欄、`T2BelowAtV3U2`、C2 の 2 つの残り `C2LastRwHi`・`C2QCut` だけである。
+`hC2r_QPF_of_below_cutL` と `hC2r_QVF_of_below_cutL` は、2 つの欄 `C2r` を、`T2BelowAtV3U2`（`../../t2-below`）と残り 1 つ `C2QCutL`（下の子）から証明する。`hVF21_of_below_cutL` は、これらとほかの 2 つの欄から `translation_order_res30` の仮定 `hVF21` を組み立てる。ほかの入力はもう仮定ではない: `C2Kids6` は `T2BelowAtV3U2` から出る（`hK6_of_below`。`../../c2-kids` では未証明の補題なしでも証明されている）。根の関係 `hC2R4`（`../../c2-root-rel`）は `C2QCutL` から出る（`hC2R4_of_cutL`）。
 
-Lean: `SeedFr` (`V3PSeedAllG.lean`), `QPF` (`V3SeedPFAll.lean`), `QVF` (`V3SeedVFAll.lean`); fields `SeedPFResV3R19.C2r`, `SeedVFResV3R21.C2r`; `C2QFrame`, `snoc_split`, `m_frames`, `seedFr_QPF_C2`, `seedFr_QVF_C2`, `hC2r_QPF_of`, `hC2r_QVF_of`, `hVF21_of`, `hSh_holds`, `C2QFrameW`, `c2QFrame_of_W`, `hQf_of_W`, `hC2r_QPF_of_q`, `hC2r_QVF_of_q`, `hVF21_of_q`, `hC2r_QPF_of_qW`, `hC2r_QVF_of_qW`, `hVF21_of_qW`, `C2QFrameD`, `c2QFrame_of_D`, `hQf_of_D`, `hC2r_QPF_of_qD`, `hC2r_QVF_of_qD`, `hVF21_of_qD`, `C2QFrameM`, `c2QFrameD_of_M`, `hQf_of_M`, `hC2r_QPF_of_qM`, `hC2r_QVF_of_qM`, `hVF21_of_qM` (`V3AC2Root.lean`, 名前空間 `Ytosk.AC2`); `C2QFrameX`, `c2QFrame_of_X`, `hQf_of_X`, `hC2r_QPF_of_qX`, `hC2r_QVF_of_qX`, `hVF21_of_qX`, `hC2r_QPF_of_below_X`, `hC2r_QVF_of_below_X`, `hVF21_of_below_X` (`V3AC2QX.lean`); `C2QCut`, `c2QFrameX_of_cut`, `hQX_of_cut`, `hC2r_QPF_of_qCut`, `hC2r_QVF_of_qCut`, `hVF21_of_qCut`, `hC2r_QPF_of_below_cut`, `hC2r_QVF_of_below_cut`, `hVF21_of_below_cut` (`V3AC2QCut.lean`); `hC2r_QPF_of_below`, `hC2r_QVF_of_below`, `hVF21_of_below`, `hC2r_QPF_of_below_W`, `hC2r_QVF_of_below_W`, `hVF21_of_below_W`, `hC2r_QPF_of_below_D`, `hC2r_QVF_of_below_D`, `hVF21_of_below_D`, `hVF21_of_below_M` (`V3AC2Kids.lean`)
+Lean: `SeedFr` (`V3PSeedAllG.lean`), `QPF` (`V3SeedPFAll.lean`), `QVF` (`V3SeedVFAll.lean`); fields `SeedPFResV3R19.C2r`, `SeedVFResV3R21.C2r`; `C2QFrame`, `snoc_split`, `m_frames`, `seedFr_QPF_C2`, `seedFr_QVF_C2`, `hC2r_QPF_of`, `hC2r_QVF_of`, `hVF21_of`, `hSh_holds`, `C2QFrameW`, `c2QFrame_of_W`, `hQf_of_W`, `hC2r_QPF_of_q`, `hC2r_QVF_of_q`, `hVF21_of_q`, `hC2r_QPF_of_qW`, `hC2r_QVF_of_qW`, `hVF21_of_qW`, `C2QFrameD`, `c2QFrame_of_D`, `hQf_of_D`, `hC2r_QPF_of_qD`, `hC2r_QVF_of_qD`, `hVF21_of_qD`, `C2QFrameM`, `c2QFrameD_of_M`, `hQf_of_M`, `hC2r_QPF_of_qM`, `hC2r_QVF_of_qM`, `hVF21_of_qM` (`V3AC2Root.lean`, 名前空間 `Ytosk.AC2`); `C2QFrameX`, `c2QFrame_of_X`, `hQf_of_X`, `hC2r_QPF_of_qX`, `hC2r_QVF_of_qX`, `hVF21_of_qX`, `hC2r_QPF_of_below_X`, `hC2r_QVF_of_below_X`, `hVF21_of_below_X` (`V3AC2QX.lean`); `C2QCut`, `c2QFrameX_of_cut`, `hQX_of_cut`, `hC2r_QPF_of_qCut`, `hC2r_QVF_of_qCut`, `hVF21_of_qCut`, `hC2r_QPF_of_below_cut`, `hC2r_QVF_of_below_cut`, `hVF21_of_below_cut` (`V3AC2QCut.lean`); `C2QCutL`, `c2QCut_of_cutL`, `hQCut_of_cutL`, `hC2R4_of_cutL`, `hC2r_QPF_of_below_cutL`, `hC2r_QVF_of_below_cutL`, `hVF21_of_below_cutL` (`V3AC2QCutL.lean`); `hC2r_QPF_of_below`, `hC2r_QVF_of_below`, `hVF21_of_below`, `hC2r_QPF_of_below_W`, `hC2r_QVF_of_below_W`, `hVF21_of_below_W`, `hC2r_QPF_of_below_D`, `hC2r_QVF_of_below_D`, `hVF21_of_below_D`, `hVF21_of_below_M` (`V3AC2Kids.lean`)
 
 ## ツリー
 
-- 🚨 [c2-q-frame](c2-q-frame/README-ja.md) — C2 の場合: `M[n]` での `q` の前の状態は、`M` での `r` の状態の切り口である（`C2QCut`）
+- 🚨 [c2-q-frame](c2-q-frame/README-ja.md) — C2 の場合: `M[n]` での `q` の前の状態は、`M` での `r` の状態の切り口である（`C2QCutL`）
 
-依存（子ではない）: [t2-below](../../t2-below/README-ja.md), [c2-root-rel](../../c2-root-rel/README-ja.md)
+依存（子ではない）: [t2-below](../../t2-below/README-ja.md)
 
 ## ポイント
 
@@ -27,12 +27,12 @@ Lean: `SeedFr` (`V3PSeedAllG.lean`), `QPF` (`V3SeedPFAll.lean`), `QVF` (`V3SeedV
 - 証明済み（`seedFr_QPF_C2`・`seedFr_QVF_C2`、緑、公理は `propext`・`Classical.choice`・`Quot.sound`）:
   - `c0` より前の枠: 値は `M` のものと同じ（`T2C2Kids`）なので、性質は `M` の不変条件（`ph`・`fc3`・`vs`・`fc`・`fo`）そのもの。
   - `c0` の枠: 前の状態は `M` のもので、子は `◁` で下がるか変わらない（`C2LastShape`。`c2LastShape_holds` で `T2BelowAtV3U2` から証明済み。`../../c2-root-rel` を参照）。`QPHs`・`QF3s`・`QFCo` は `qT2P_low`・`qT2F_low`・`qFCo_low` で下がった子へ移る。`QVSF` は、`c0` の添字が変わるとき（そのとき `c0` は引数なし）`vs_changed_bound` で出る。
-  - `q` の枠: `QF3s` は空虚（状態のリストが空でない）。子が標準形であることは `Good3` から。`QPHs`・`QVSF`・`QFC` が主張 `C2QFrame` である。これは、2 つの状態 `X'`（`N` での `q` の前）と `X_M`（`M` での `r`）についての 1 つの主張から出る: `X'` は `X_M` の、段 `v_N(q)` での G3 の切り口である（`C2QCut`）。根の関係 `T2C2RootRel4` と `T2BelowAtV3U2` の種の事実を合わせて使う（`c2QFrameX_of_cut`・`c2QFrame_of_X`。詳しくは `c2-q-frame`）。残りに `q` の値は現れない。
+  - `q` の枠: `QF3s` は空虚（状態のリストが空でない）。子が標準形であることは `Good3` から。`QPHs`・`QVSF`・`QFC` が主張 `C2QFrame` である。これは、2 つの状態 `X'`（`N` での `q` の前）と `X_M`（`M` での `r`）についての 1 つの主張から出る: `X'` は `X_M` の、段 `v_N(q)` での G3 の切り口である（`C2QCut`）。根の関係 `T2C2RootRel4` と `T2BelowAtV3U2` の種の事実を合わせて使う（`c2QFrameX_of_cut`・`c2QFrame_of_X`。詳しくは `c2-q-frame`）。残りに `q` の値は現れない。置き換えられる添字が `v_N(q)` に対して `◁` の上にあるという条件をつけると（`C2QCutL`）、切り口は根の関係も与える（`lhd_of_cutLN`）。だから残りは `C2QCutL` だけである。
 - 以前の残り `C2QFrameM`・`C2QFrameD` は偽である: その支配の欄が、接ぎ木で作った C2 の行列で破れる（最小は 34 列。`c2-q-frame`）。名前に `M`・`D` のつく入口の定理は Lean のファイルに残してあるが、仮定が偽である。
 - 欄ごと・枠ごとの測定（`probe_c2r.py`、ログ `probe_c2r_86sets.log`。86 集合の C2 の行列 2,462 個、`n = 2, 3, 4`、7,386 組）で失敗 0:
   - `c0` より前: 6 枠（`Lc0 ≠ []` の行列は 2 個だけ）。
   - `c0`: `QVSF` 7,386 件。枠が書き換えるのは 516 組（`QFC` 516 件）。`QPHs` と `QF3s` は該当なし（枠が書き換えるとき、前の状態は 0 で高い部分も 0）。
   - `q`: 7,386 組すべてで枠が書き換え、状態は 0 でない。`QPHs`・`QFC`・`QVSF` がそれぞれ 7,386 件。
 - 生成した C2 の行列での測定（`../../c2-root-rel/probe_c2res.py`、ログ `../../c2-root-rel/probe_c2res_gen.log`・`probe_c2res_gen_s13.log`）: `C2LastShape` と `C2QFrame` の 3 欄は、さらに 3,001 個の行列（`n = 2, 3`、6,002 組）と、第 3 世代の 1,441 個（2,882 組）で失敗 0。
-- 接ぎ木で作った C2 の行列（`../../c2-root-rel/graft_c2.py`。9,471 + 4,885 個、`n = 2, 3`、28,712 組）での測定で失敗 0: 枠ごとの測定は `probe_c2r.py`（ログ `probe_c2r_graft_a.log`・`probe_c2r_graft_b.log`）、`C2LastShape`・`C2QFrame` の各欄・`T2C2RootRel4` は `../../c2-root-rel/probe_c2res.py`（ログはそこの `probe_c2res_graft_a.log`・`probe_c2res_graft_b.log`）。だから 2 つの目標は、qn の場合が破れる接ぎ木の行列（`../qn-dom-f`）でも成り立つ。
+- 接ぎ木で作った C2 の行列（`../../c2-root-rel/graft_c2.py`。9,471 + 4,885 個、`n = 2, 3`、28,712 組。第 2 世代の 6,528 個、13,056 組は `probe_c2res.py` だけ。ログ `probe_c2res_graft_g2.log`）での測定で失敗 0: 枠ごとの測定は `probe_c2r.py`（ログ `probe_c2r_graft_a.log`・`probe_c2r_graft_b.log`）、`C2LastShape`・`C2QFrame` の各欄・`T2C2RootRel4` は `../../c2-root-rel/probe_c2res.py`（ログはそこの `probe_c2res_graft_a.log`・`probe_c2res_graft_b.log`）。だから 2 つの目標は、qn の場合が破れる接ぎ木の行列（`../qn-dom-f`）でも成り立つ。
 - 関連: `../../c2-root-rel` は `c0` のあとの状態に同じ `C2LastShape` を使う。

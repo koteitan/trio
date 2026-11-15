@@ -1,0 +1,9 @@
+files ['graft_c2_g2a.json', 'graft_c2_g2b.json'] distinct matrices 6528 nmax 3
+6528 C2 matrices
+13056 C2QCut: hi != X' and X' in cutsNSG s' hi.True
+13056 KindM kind: cut, low part of X_M is 0: True
+13056 KindM: PH3cKindG X' (split X_M) s'.True
+13056 X' != 0.True
+13056 X' < X_M.True
+13056 Y_n <= X_M.True
+13056 pairs (M, n)

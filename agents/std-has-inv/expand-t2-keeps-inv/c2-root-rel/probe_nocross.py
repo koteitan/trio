@@ -8,7 +8,7 @@ For every column i with c0 <= i < q in the subtree of c0 whose o changes:
 The same for the frame of c0 at r.  The lines "C2NoCross" are the two fields of the Lean definition (V3AC2Root.lean),
 at all columns of the subtree of c0.  usage: nice -n 15 python3 probe_nocross.py nmax file.json [...]"""
 import sys, os, json, collections
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import probe_c2res as PR
 from probe_c2res import A, trio, Y, Z, ONE, lt, le, lhd, lhdE, summ, mstr, spa, sumN, split, succ, H
 def measure(M, nmax):

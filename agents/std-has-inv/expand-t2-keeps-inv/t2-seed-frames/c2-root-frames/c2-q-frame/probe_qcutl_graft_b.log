@@ -1,0 +1,7 @@
+files ['graft_c2_hi.json', 'graft_c2_rw.json', 'graft_c2_lc.json'] distinct matrices 4885 nmax 3
+4885 C2 matrices
+9770 C2QCutL.True
+9770 number of positions that give X': 1
+9770 pairs (M, n)
+9770 the replaced subscript is v_M(q): True
+9770 v_N(q) = v_M(q) or v_N(q) <| v_M(q).True
