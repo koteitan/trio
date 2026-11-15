@@ -2,17 +2,21 @@
 
 # c2-q-frame
 
-case C2: the frame of `q` at `r` in `M[n]` (`C2QFrame`)
+case C2: the frame of `q` at `r` in `M[n]` (`C2QFrameW`)
 
 Status: 🚨 open
 
 ## Lemma
 
-Case C2, `n ≥ 2`, `Good3` for the expansions `M[m]`, `1 ≤ m < n`, and `σ` a valuation of `N = M[n]` with `Good3`. Let `V = v_M(r)` and let the state list be `Lv = (o_N(c))_{c ∈ CL M r}` (the counted children of `r` before `q` in `N`). Then `QPHs V Lv (o_N(q))`, `QVSF V Lv (o_N(q))` and `QFC V Lv (o_N(q))`.
+Case C2, `n ≥ 2`, `Good3` for the expansions `M[m]`, `1 ≤ m < n`, and `σ` a valuation of `N = M[n]` with `Good3`. Let `V = v_M(r)`, let the state list be `Lv = (o_N(c))_{c ∈ CL M r}` (the counted children of `r` before `q` in `N`), `X' = spArg(V, 0, Σ Lv)`, and `o_N(q) = ψ_s'(Y)`. Then
 
-With `X' = spArg(V, 0, Σ Lv)` and `o_N(q) = ψ_s'(Y)`: `QVSF` says that every component of `s'` at the level `V` is `≤ Ω_s'` or `≤ X'`; if `X' < Y` (the frame rewrites; `Ω_V < ψ_s'(Y)` holds because `V < s'`), `QFC` says `FrameDom V X' s' (H s' Y)`, and `QPHs` says that `X'` and the split of `Y` at `Ω_{s'+1}` have one of the kinds `eq`, `pre`, `cut` (`PH3cKindG`).
+1. `QPHs V Lv (o_N(q))`: if the frame rewrites (`X' < Y`; `Ω_V < ψ_s'(Y)` holds because `V < s'`) and `X' ≠ 0`, then `X'` and the split of `Y` at `Ω_{s'+1}` have one of the kinds `eq`, `pre`, `cut` (`PH3cKindG`),
+2. `QFC V Lv (o_N(q))`: if the frame rewrites, `FrameDom V X' s' (H s' Y)`,
+3. `QVSF V Lv (o_N(q))` (every component of `s'` at the level `V` is `≤ Ω_s'` or `≤ X'`), asked only when the frame does not rewrite with a nonzero high part of `Y`.
 
-Lean: `C2QFrame` (`V3AC2Root.lean`, namespace `Ytosk.AC2`); used by `seedFr_QPF_C2`, `seedFr_QVF_C2`
+`C2QFrame` is the same with `QVSF` asked always; `c2QFrame_of_W` proves it from `C2QFrameW` and `T2VRASeedC` (`../../../t2-copy-frames/vra-seed-c`).
+
+Lean: `C2QFrameW`, `C2QFrame`, `c2QFrame_of_W`, `hQf_of_W` (`V3AC2Root.lean`, namespace `Ytosk.AC2`); used by `seedFr_QPF_C2`, `seedFr_QVF_C2`
 
 ## Tree
 
@@ -20,11 +24,13 @@ No children. This lemma is a leaf.
 
 ## Points
 
-- Measured with 0 failures: the 2,462 C2 matrices of the 86 sets, `n = 2, 3, 4` (7,386 pairs; `../probe_c2r.py`, `../../../c2-root-rel/probe_c2res.py`), and 3,001 generated C2 matrices, `n = 2, 3` (6,002 pairs; `../../../c2-root-rel/probe_c2res_gen.log`).
+- Measured with 0 failures (`../../../c2-root-rel/probe_c2res.py`, logs `probe_c2res_86sets.log`, `probe_c2res_gen.log` there; also `../probe_c2r.py`): fields 1 and 2 in 7,386 pairs (the 2,462 C2 matrices of the 86 sets, `n = 2, 3, 4`) and 6,002 pairs (3,001 generated C2 matrices, `n = 2, 3`). Field 3 has no instance: in all 13,388 pairs the frame rewrites with a nonzero high part. `QVSF` itself holds in all of them.
 - In every measured pair the frame rewrites, `X' ≠ 0`, the kind is `cut` and the low part of `Y` is 0.
+- Proved (`c2QFrame_of_W`, green, axioms `propext`, `Classical.choice`, `Quot.sound`): when the frame rewrites with a nonzero high part, `QVSF` is `QVRAt` at the level `v(r)`, a field of the open lemma `T2VRASeedC` (`comps V V = []`), as in `t2SeedCDomR_of` for the case C1.
+- `QVSF` cannot be reduced to its first alternative: "every component of `s'` at the level `V` is `≤ Ω_s'`" is false in 3,346 of 4,959 measured matrices (`probe_qframe.log`).
 - Known in Lean about this frame: `s' = v_N(q) = qnS M ρ r L q = V + ω^E` (`vq_eq_gexp`), `CL N q = [x']` and `v_N(x') = v_N(q)` (`C_qframe`, `t2C2QKids_of_kids`), where `x' = r + L` is the first copy of `r`. So `Y = step(s', 0, s', y')` with `o_N(x') = ψ_s'(y')`.
 - Measured explicit form (`probe_qframe.py`, log `probe_qframe.log`; 4,959 C2 matrices, `n = 2, 3, 4`, 14,877 pairs, 0 failures). Let `σ = sh V s'`, `X_m` = the state of `r` in `M[m]` (`X_1` in `M.take x`), `Y_n` = the argument of `o_N(q)`. Then `s'` and `X'` do not depend on `n`; the argument of `o_N(x')` is `σ(X_{n−1})`; `Y_n = step(s', 0, s', σ(X_{n−1})) = σ(X_{n−1})`; the low part of `Y_n` at `Ω_{s'+1}` is 0; `X' < Y_n`; and `X_n = H(s', Y_n) = Y_n`. So `X_n = σ^{n−1}(X_1)`: the states of `r` are the same iterates as in the case C1, and the frame of `q` is the state `X'` with the child `ψ_s'(σ^{n−1}(X_1))`.
 - Measured relation of the state before `q` to these iterates (same probe, `n = 2`, 4,959 matrices): `X_1 < X'`, `X' ◁ σ(X_1)` (strict, exact `◁`), and `σ(X_1) < X_M` (the state of `r` in `M`).
 - The same frame in the case C1 (`x − 1` does not upgrade) is proved in `seed_frames_CV3` and `seed_frames_C3V3` from the explicit value `o_N(q) = ψ_s'(step(s', 0, s', σ(σ^{n−2} X_1)))` with `seed_kind`, `SeedExt` and the residuals `CRel`, `T2SeedCBig`, `T2SeedCDom`. There the state before `q` is `X_1` itself, because the children of `r` have the same values in `M.take x` and in `N`. In C2 they differ (`x − 1` has its upgrade in `N` and not in `M.take x`), and the state before `q` is `X'`. `C_frameV3`, which gives the explicit value in C1, assumes the C1 condition `un`.
-- Route, not carried out: (1) the explicit value `Y_n = σ^{n−1}(X_1)` in C2 (the copy facts of the first copy block without `un`, by induction on `n` as `seed_r_value_CV3`); (2) the three fields for the state `X'` in place of `X_1`, from `X_1 < X' ◁ σ(X_1)`.
-- `QVSF` here is a statement about `M` alone when the first alternative is used: the components of `qnS = V + ω^E` at the level `V`. The cases qn and C1 have the analogous residuals `T2SeedQNDomF` (`../../qn-dom-f`) and `T2SeedCDom`.
+- Route for field 1, not carried out. The inputs of `seed_kind` (`V3PSeedOG.lean`) with `X'` in place of `X_1` were measured on the 4,959 matrices (`probe_qframe.log`, lines "route:"), all true: every summand of `X'` is `≥ Ω_{s'+1}`; `X' ∈ cutsNSG s' (σ(X'))` (and `σ(X') ≠ X'`); `SeedExt s' X' (σ^k(X_1))` holds for `k = 1, 2` by its third alternative (`X'` is a cut of the high part). `SeedExt s' X' X_1` is false (`X_1 < X'`), so `n = 2` is read off `SeedExt s' X' (σ(X_1))` directly and `n ≥ 3` goes through `seed_ext`, `seed_kind`. What is needed first is the explicit value `Y_n = σ^{n−1}(X_1)` in C2 (the copy facts of the first copy block without `un`, by induction on `n` as `seed_r_value_CV3`).
+- The other agent's residual `T2VRASeedCLast2` (`V3ACpFSeedCDom.lean`, `../../../t2-copy-frames/vra-seed-c`) is `QVRAt` at this same frame.

@@ -9,6 +9,7 @@ files ['gen_c2_s11.json', 'gen_c2_s12.json', 'gen_up_1.json', 'gen_up_11.json', 
 6002 C2QFrame: QFC.True
 6002 C2QFrame: QPHs.True
 6002 C2QFrame: QVSF.True
+6002 C2QFrameW: instances of the QVSF field (the frame does not rewrite with a nonzero high part): 0
 6002 T2C2Kids: CL_N(r) = CL_M(r) ++ [q].True
 2712 T2C2Kids: field 2.True
 6002 T2C2Kids: o_N = o_M on Lc0.True

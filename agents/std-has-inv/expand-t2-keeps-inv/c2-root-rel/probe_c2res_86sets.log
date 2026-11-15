@@ -7,6 +7,7 @@ files ['c2mats.json'] distinct matrices 2463 nmax 4
 7386 C2QFrame: QFC.True
 7386 C2QFrame: QPHs.True
 7386 C2QFrame: QVSF.True
+7386 C2QFrameW: instances of the QVSF field (the frame does not rewrite with a nonzero high part): 0
 7386 T2C2Kids: CL_N(r) = CL_M(r) ++ [q].True
 522 T2C2Kids: field 2.True
 7386 T2C2Kids: o_N = o_M on Lc0.True

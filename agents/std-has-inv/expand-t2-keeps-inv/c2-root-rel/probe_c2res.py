@@ -3,6 +3,7 @@
   C2LastRw     : the frame of c0 rewrites in M  ->  LhdE (step V B s' y') (step V B s y)
   C2LastRwHi   : the same, only when the high parts of y' and y at Omega_{s+1} differ
   C2QFrame     : QPHs, QVSF, QFC at the frame of q (state = state after CL_M(r) with the values of N)
+  C2QFrameW    : QPHs, QFC, and QVSF only when the frame of q does not rewrite with a nonzero high part
   T2C2RootRel4 : LhdE (spArg V 0 (sum o_N over CL_M r)) (spArg V 0 (sum o_M over CL_M r))
   T2C2Kids     : CL_N r = CL_M r ++ [q], v_N r = v_M r, o_N = o_M on Lc0, field 2 at c0
 Input: json lists of matrices (non-C2 matrices are skipped).  Lhd is decided exactly (tools/lhd_exact.py).
@@ -90,6 +91,10 @@ def measure(M, nmax):
         note('C2QFrame: QVSF', all(le(g, (sq, Z, Z)) or le(g, XN) for g in comps(V, sq)), n)
         tq = lt(XN, yq) and lt((V, Z, Z), (sq, yq, Z))
         cnt['q: rewrites %s' % tq] += 1
+        hiq = split(yq, (succ(sq), Z, Z))[0]
+        cnt['C2QFrameW: instances of the QVSF field (the frame does not rewrite with a nonzero high part): %d' % (0 if (tq and hiq != Z) else 1)] += 1
+        if not (tq and hiq != Z):
+            note('C2QFrameW: QVSF', all(le(g, (sq, Z, Z)) or le(g, XN) for g in comps(V, sq)), n)
         if tq:
             note('C2QFrame: QFC', frame_dom(V, XN, sq, H(sq, yq)), n)
             hi, lo = split(yq, (succ(sq), Z, Z))

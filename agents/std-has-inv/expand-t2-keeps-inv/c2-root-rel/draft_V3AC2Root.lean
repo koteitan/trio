@@ -31,8 +31,12 @@ Proved here:
 - `C2LastRw` when the arguments of `o(c₀)` in `M[n]` and in `M` have the same high part at `Ω_{s+1}`
   (`lhdE_step_same_hi`, `c2LastRw_of_hi`); the pairs with different high parts are the residual `C2LastRwHi`.
 
+- `QVSF` at the frame of `q` when it rewrites with a nonzero high part: it is `QVRAt` at the level `v(r)`, a field of
+  the open lemma `T2VRASeedC` (`c2QFrame_of_W`); the weak residual `C2QFrameW` asks `QVSF` only in the other case.
+
 So `C2LastShape` is no longer a residual (`hSh_holds`).  Entry points with the open lemmas of the tree as hypotheses:
 `hC2R4_of_rwHi` (`C2Kids6`, `T2BelowAtV3U2`, residual `C2LastRwHi`), `hC2R4_of_rw` (the same with `C2LastRw`),
+`hC2r_QPF_of_qW`, `hC2r_QVF_of_qW`, `hVF21_of_qW` (`C2Kids6`, `T2BelowAtV3U2`, `T2VRASeedC`, residual `C2QFrameW`),
 `hC2r_QPF_of_q`, `hC2r_QVF_of_q`, `hVF21_of_q` (`C2Kids6`, `T2BelowAtV3U2`, residual `C2QFrame`),
 `kids_field2_holds` (the second field of `C2Kids6` from `T2BelowAtV3U2`).
 -/
@@ -1024,6 +1028,56 @@ theorem c2LastRw_of_hi {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (I : In
 
 #print axioms c2LastRw_of_hi
 
+/-! ## The frame of `q`: `QVSF` from `T2VRASeedC` -/
+
+/-- **Residual (C2, the frame of `q` at `r` in `M[n]`), weak form**: `QPHs` and `QFC`, and `QVSF` only when the frame
+does not rewrite with a nonzero high part. -/
+def C2QFrameW (M : Mat) (ρ : Valn) (r L q : Nat) : Prop :=
+  ∀ n, 2 ≤ n →
+    (∀ m, 1 ≤ m → m < n → ∀ τ, Cons (G2 M r L m) τ → Good3 (G2 M r L m) τ) →
+    ∀ σ, Cons (G2 M r L n) σ → Good3 (G2 M r L n) σ →
+      G.QPHs (ρ.v r) ((CL M r).map σ.o) (σ.o q) ∧ QFC (ρ.v r) ((CL M r).map σ.o) (σ.o q) ∧
+        ((¬ ∃ s y, σ.o q = psi s y z ∧
+          (lt (spArg (ρ.v r) z (sumN ((CL M r).map σ.o))) y = true ∧ lt (psi (ρ.v r) z z) (psi s y z) = true) ∧
+          (split y (psi (succ s) z z)).1 ≠ z) →
+          QVSF (ρ.v r) ((CL M r).map σ.o) (σ.o q))
+
+/-- **`C2QFrame` from its weak form and `T2VRASeedC`**: when the frame of `q` rewrites with a nonzero high part,
+`QVSF` is `QVRAt` at the level `v(r)` (`comps V V = []`), a field of the open lemma `T2VRASeedC`. -/
+theorem c2QFrame_of_W {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk)
+    (hz : col M (M.length - 1) ≠ (0, 0, 0)) (h2 : TRIO.srow M (M.length - 1) = 2)
+    {r L q : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r) (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q])
+    (hSC : T2VRASeedC M) (hW : C2QFrameW M ρ r L q) : C2QFrame M ρ r L q := by
+  have hM := C.std
+  have hS := C.ne
+  have I : Inv3W M ρ rk := coreW C.S C.I
+  intro n hn hlow σ hCN hGN
+  obtain ⟨hP, hF, hV⟩ := hW n hn hlow σ hCN hGN
+  refine ⟨hP, ?_, hF⟩
+  by_cases h : ∃ s y, σ.o q = psi s y z ∧
+      (lt (spArg (ρ.v r) z (sumN ((CL M r).map σ.o))) y = true ∧ lt (psi (ρ.v r) z z) (psi s y z) = true) ∧
+      (split y (psi (succ s) z z)).1 ≠ z
+  · obtain ⟨s, y, hsy, ht, hhi⟩ := h
+    have hrx : r < r + L := par_lt M 2 _ _ hr
+    have hrM : r < M.length := by omega
+    obtain ⟨hvr, hclN'⟩ := C_root hM hS I hz h2 hlen hr hq hqr hn hCN
+    have hclN := hclN' hncl
+    have hQ := hSC r L hlen hr ⟨q, hq, hqr, hncl⟩ n hn σ hCN hGN (CL M r) q [] hclN (σ.v r) (Or.inl rfl)
+    rw [hvr] at hQ
+    have hVot : isOT (ρ.v r) = true := I.good.ot_v r hrM
+    intro s2 y2 hsy2 g hg
+    rw [hsy] at hsy2
+    simp only [psi.injEq] at hsy2
+    rw [← hsy2.1] at hg ⊢
+    rcases hQ s y hsy ht hhi (fun hlt => lt_irrefl' _ hlt) g hg with h1 | h1 | ⟨d, hd, -⟩
+    · exact Or.inl h1
+    · exact Or.inr h1
+    · rw [comps_self_nil hVot] at hd; simp at hd
+  · exact hV h
+
+#print axioms c2QFrame_of_W
+
 /-! ## The hypotheses of the top theorems -/
 
 /-- **The hypothesis `hC2R4`** of `translation_order_res30` from `C2Kids6` and the residuals `C2LastShape`,
@@ -1154,6 +1208,50 @@ theorem hC2R4_of_rwHi (hK6 : T2AtV3 (fun M ρ => C2Kids6 M ρ))
       (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = some k → T2C2RootRel4 M ρ r L q) :=
   hC2R4_of_rw hK6 hBXU2 (hRw_of_hi hBXU2 hHi)
 
+/-- **`C2QFrame` at every C2 configuration** from the open lemma `T2VRASeedC` and the weak residual `C2QFrameW`. -/
+theorem hQf_of_W (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
+    (hW : T2AtV3 (fun M ρ => C2At C2QFrameW M ρ)) : T2AtV3 (fun M ρ => C2At C2QFrame M ρ) :=
+  fun M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu =>
+    c2QFrame_of_W C hz h2 hlen hr hq hqr hncl (hSC M ρ rk C hz h2)
+      (hW M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu)
+
+/-- **The field `C2r` of `SeedPFResV3R19`** from `C2Kids6`, `T2BelowAtV3U2`, `T2VRASeedC` and the residual
+`C2QFrameW`. -/
+theorem hC2r_QPF_of_qW (hK6 : T2AtV3 (fun M ρ => C2Kids6 M ρ))
+    (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ)) (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
+    (hW : T2AtV3 (fun M ρ => C2At C2QFrameW M ρ)) :
+    T2AtV3 (fun M ρ => ∀ r L q k,
+      r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
+      (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = some k → SeedFr QPF M r L r) :=
+  hC2r_QPF_of_q hK6 hBXU2 (hQf_of_W hSC hW)
+
+/-- **The field `C2r` of `SeedVFResV3R21`** from `C2Kids6`, `T2BelowAtV3U2`, `T2VRASeedC` and the residual
+`C2QFrameW`. -/
+theorem hC2r_QVF_of_qW (hK6 : T2AtV3 (fun M ρ => C2Kids6 M ρ))
+    (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ)) (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
+    (hW : T2AtV3 (fun M ρ => C2At C2QFrameW M ρ)) :
+    T2AtV3 (fun M ρ => ∀ r L q k,
+      r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
+      (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = some k → SeedFr QVF M r L r) :=
+  hC2r_QVF_of_q hK6 hBXU2 (hQf_of_W hSC hW)
+
+/-- **The hypothesis `hVF21`** from its two other fields, `C2Kids6`, `T2BelowAtV3U2`, `T2VRASeedC` and the residual
+`C2QFrameW`. -/
+theorem hVF21_of_qW (hK6 : T2AtV3 (fun M ρ => C2Kids6 M ρ))
+    (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ)) (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
+    (hW : T2AtV3 (fun M ρ => C2At C2QFrameW M ρ))
+    (hqr : T2AtV3 (fun M ρ => ∀ r L, r + L + 1 = M.length → par M 2 (r + L) = some r →
+      par M 0 (r + L) = some r → (∀ i, upg M i ≠ some (r + L)) → ∀ Lc, CL M r = Lc ++ [r + L] →
+      QRNoSwitchD M ρ r L Lc))
+    (hqn : T2AtV3 (fun M ρ => ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r →
+      par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2SeedQNDomF M ρ r L q Lc)) :
+    T2AtV3 (fun M ρ => SeedVFResV3R21 M ρ) :=
+  hVF21_of_q hK6 hBXU2 (hQf_of_W hSC hW) hqr hqn
+
+#print axioms hQf_of_W
+#print axioms hC2r_QPF_of_qW
+#print axioms hC2r_QVF_of_qW
+#print axioms hVF21_of_qW
 #print axioms hRw_of_hi
 #print axioms hC2R4_of_rwHi
 #print axioms hSh_holds

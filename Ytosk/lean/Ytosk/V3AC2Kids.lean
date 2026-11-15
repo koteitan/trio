@@ -8,7 +8,8 @@ last counted child `c₀` of `r` goes down by `◁` or stays, `C2LastShape`; a `
 
 - `hK6_of_below`: `hK6` from `hBXU2`.
 - `hC2R4_of_below_hi`: `hC2R4` from `hBXU2` and the residual `C2LastRwHi` (`hC2R4_of_below`: with `C2LastRw`).
-- `hC2r_QPF_of_below`, `hC2r_QVF_of_below`, `hVF21_of_below`: the fields `C2r` from `hBXU2` and the residual `C2QFrame`.
+- `hC2r_QPF_of_below_W`, `hC2r_QVF_of_below_W`, `hVF21_of_below_W`: the fields `C2r` from `hBXU2`, `hSC` and the
+  residual `C2QFrameW` (`hC2r_QPF_of_below`, `hC2r_QVF_of_below`, `hVF21_of_below`: from `hBXU2` and `C2QFrame`).
 -/
 import Ytosk.V3AC2Root
 import Ytosk.V3AQSC2KidsF1
@@ -73,6 +74,39 @@ theorem hVF21_of_below (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
     T2AtV3 (fun M ρ => SeedVFResV3R21 M ρ) :=
   hVF21_of_q (hK6_of_below hBXU2) hBXU2 hQf hqr hqn
 
+/-- **The field `C2r` of `SeedPFResV3R19`** from the open lemmas `T2BelowAtV3U2`, `T2VRASeedC` and the residual
+`C2QFrameW`. -/
+theorem hC2r_QPF_of_below_W (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
+    (hSC : T2AtV3 (fun M _ => T2VRASeedC M)) (hW : T2AtV3 (fun M ρ => C2At C2QFrameW M ρ)) :
+    T2AtV3 (fun M ρ => ∀ r L q k,
+      r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
+      (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = some k → SeedFr QPF M r L r) :=
+  hC2r_QPF_of_below hBXU2 (hQf_of_W hSC hW)
+
+/-- **The field `C2r` of `SeedVFResV3R21`** from the open lemmas `T2BelowAtV3U2`, `T2VRASeedC` and the residual
+`C2QFrameW`. -/
+theorem hC2r_QVF_of_below_W (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
+    (hSC : T2AtV3 (fun M _ => T2VRASeedC M)) (hW : T2AtV3 (fun M ρ => C2At C2QFrameW M ρ)) :
+    T2AtV3 (fun M ρ => ∀ r L q k,
+      r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
+      (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = some k → SeedFr QVF M r L r) :=
+  hC2r_QVF_of_below hBXU2 (hQf_of_W hSC hW)
+
+/-- **The hypothesis `hVF21`** from its two other fields, the open lemmas `T2BelowAtV3U2`, `T2VRASeedC` and the
+residual `C2QFrameW`. -/
+theorem hVF21_of_below_W (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
+    (hSC : T2AtV3 (fun M _ => T2VRASeedC M)) (hW : T2AtV3 (fun M ρ => C2At C2QFrameW M ρ))
+    (hqr : T2AtV3 (fun M ρ => ∀ r L, r + L + 1 = M.length → par M 2 (r + L) = some r →
+      par M 0 (r + L) = some r → (∀ i, upg M i ≠ some (r + L)) → ∀ Lc, CL M r = Lc ++ [r + L] →
+      QRNoSwitchD M ρ r L Lc))
+    (hqn : T2AtV3 (fun M ρ => ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r →
+      par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2SeedQNDomF M ρ r L q Lc)) :
+    T2AtV3 (fun M ρ => SeedVFResV3R21 M ρ) :=
+  hVF21_of_below hBXU2 (hQf_of_W hSC hW) hqr hqn
+
+#print axioms hC2r_QPF_of_below_W
+#print axioms hC2r_QVF_of_below_W
+#print axioms hVF21_of_below_W
 #print axioms hK7_of_below
 #print axioms hK6_of_below
 #print axioms hC2R4_of_below

@@ -4,7 +4,8 @@ For every C2 matrix and n = 2 .. nmax (X_1 = the state of r in T = M.take x, sig
   arg of o_N(x') = sigma(X_{n-1})   (X_{n-1} = the state of r in M[n-1]);
   Y_n := arg of o_N(q) = step(s', 0, s', sigma(X_{n-1}));  the low part of Y_n at Omega_{s'+1} is 0;
   X_n = H(s', Y_n) = Y_n   (the frame of q rewrites and the state of r in N is Y_n), so X_n = sigma^{n-1}(X_1);
-  the state X' before q:  X' < Y_n;  X' vs sigma(X_1);  X' independent of n.
+  the state X' before q:  X' < Y_n;  X' vs sigma(X_1);  X' independent of n;
+  the inputs of the proof of the case C1 (seed_kind) with X' in place of X_1 (lines "route:").
 usage: nice -n 15 python3 probe_qframe.py nmax file.json [file.json ...]"""
 import sys, os, json, collections
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'c2-root-rel'))
@@ -58,6 +59,23 @@ def measure(M, nmax):
             XMs = spa(V, sumN([C.o(d) for d in clM]))
             cnt["X_M vs sigma(X_1): %s" % ('eq' if XMs == sX1 else ('lt' if lt(XMs, sX1) else 'gt'))] += 1
         Xprev = XN
+        if n == 2:
+            # the inputs of the C1 route (seed_kind, V3PSeedOG.lean) with the state X' in place of X_1
+            th1 = (succ(s1), Z, Z); th0 = (s1, Z, Z)
+            note("route: every summand of X' is >= Omega_{s'+1}", all(not lt(g, th1) for g in summ(Xp)), n)
+            sXp = sh(V, s1, Xp)
+            cnt["route: sigma(X') = X': %s, X' in cutsNSG s' (sigma X'): %s" % (sXp == Xp, Xp in A.cutsNSG(s1, sXp))] += 1
+            Yk = X1
+            for k in range(0, 3):
+                hiY = split(Yk, th1)[0]
+                e1 = Yk == Xp
+                e2 = len(summ(Xp)) < len(summ(Yk)) and summ(Yk)[:len(summ(Xp))] == summ(Xp) and all(not lt(g, th0) for g in summ(Yk)[len(summ(Xp)):])
+                e3 = Xp in A.cutsNSG(s1, hiY) and hiY != Xp and all(not lt(g, th0) for g in summ(Yk))
+                cnt["route: SeedExt s' X' (sigma^%d X_1): %s" % (k, 'eq' if e1 else ('pre' if e2 else ('cut' if e3 else 'no')))] += 1
+                Yk = sh(V, s1, Yk)
+            note("route: every component of s' at the level V is <= Omega_{s'}", all(le(g, (s1, Z, Z)) for g in PR.comps(V, s1)), n)
+            fs1 = shf(V, s1, s1)
+            cnt["route: s' is a summand prefix of shf V s' s': %s" % (summ(fs1)[:len(summ(s1))] == summ(s1))] += 1
     return cnt, ex
 def work(args):
     batch, nmax = args

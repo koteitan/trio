@@ -13,5 +13,14 @@ files ['c2mats.json', 'gen_c2_s11.json', 'gen_c2_s12.json', 'gen_up_1.json', 'ge
 14877 arg of o_N(x') = sigma(X_{n-1}).True
 14877 low part of Y_n is 0.True
 14877 pairs (M, n)
+4959 route: SeedExt s' X' (sigma^0 X_1): no
+4959 route: SeedExt s' X' (sigma^1 X_1): cut
+4959 route: SeedExt s' X' (sigma^2 X_1): cut
+3346 route: every component of s' at the level V is <= Omega_{s'}.False
+1613 route: every component of s' at the level V is <= Omega_{s'}.True
+4959 route: every summand of X' is >= Omega_{s'+1}.True
+4959 route: s' is a summand prefix of shf V s' s': True
+4959 route: sigma(X') = X': False, X' in cutsNSG s' (sigma X'): True
 9918 s' independent of n.True
 4959 v_T(r) = v_M(r).True
+EX route: every component of s' at the level V is <= Omega_{s'} (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(4,2,1)', 2)
