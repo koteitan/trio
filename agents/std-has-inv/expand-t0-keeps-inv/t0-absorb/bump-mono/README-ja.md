@@ -12,7 +12,7 @@
 
 `T` は `N` の接頭辞 `N.take x` である。
 
-Lean: `T0BumpMono` (`V3T0AbW.lean`), `bumpW_prefix_le`, `t0_mono_seedG`, `t0_mono_seedP` (`V3AT0SeedMono.lean`), `T0OMonoDep`, `t0BumpMono_of_oMono` (`V3AT0BumpMono.lean`)
+Lean: `T0BumpMono` (`V3T0AbW.lean`), `bumpW_prefix_le`, `t0_mono_seedG`, `t0_mono_seedP` (`V3AT0SeedMono.lean`), `T0OMonoDep`, `t0BumpMono_of_oMono` (`V3AT0BumpMono.lean`), `step_mono_state`, `step_mono_child`, `step_mono_leaf` (`V3AT0StepMono.lean`)
 
 ## ツリー
 
@@ -32,7 +32,8 @@ Lean: `T0BumpMono` (`V3T0AbW.lean`), `bumpW_prefix_le`, `t0_mono_seedG`, `t0_mon
   - `ov`: 両側で `o(i) = ψ_{v(i)}(0)`
   - `vpar`・`vupg`: `add` は両方の引数について単調。`vupg` では `v(k)` の最後の加数は `k` の bump の項（`last_v_bumpW`、`V3ExpT1L.lean`）
   - `vbump`: `bumpW_prefix_le`
-- 1 段についての 2 つの主張の、項の総当たり（`mono_terms.py`、両方の枠が標準形、状態の加数は子以上）:
+- この道の 3 つの項の補題は Lean で証明済み（`V3AT0StepMono.lean`）: 1 段は状態について単調（`step_mono_state`。大きい方の状態と子が標準形のとき）、添字が等しい子について単調（`step_mono_child`）、葉の子の添字について単調（`step_mono_leaf`）。
+- 1 段についての 2 つの主張の、項の総当たり。Lean の証明より前に行った（`mono_terms.py`、両方の枠が標準形、状態の加数は子以上）:
   - 状態についての単調性: 大きさ 5 以下の単項・大きさ 3 以下の `v`・大きさ 5 以下の状態の 6,684,581 組すべてで成り立つ（`mono_terms_5_3_5.log`）。単項 6 以下・`v` 2 以下・状態 5 以下の 6,779,053 組（`mono_terms_6_2_5_M1.log`）、単項 5 以下・`v` 2 以下・状態 6 以下の 42,901,778 組（`mono_terms_5_2_6_M1.log`）でもすべて成り立つ
   - 子についての単調性: 一般には偽（6,206,381 組のうち 20,134 組。例: `v = 0`、状態 `0`、子 `ψ_0(Ω_2) < ψ_1(1)`。小さい方の子が引き金を引き、より大きい `H` になる）。添字が等しい 1,842,876 組ではすべて成り立つ
   - 作業の規則が求める大きさ 8〜9 には届いていない

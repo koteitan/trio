@@ -12,7 +12,7 @@ At a step of type `t = 0`, for every valuation `τ` of `T = M.take x`, every `n 
 
 `T` is the prefix `N.take x` of `N`.
 
-Lean: `T0BumpMono` (`V3T0AbW.lean`), `bumpW_prefix_le`, `t0_mono_seedG`, `t0_mono_seedP` (`V3AT0SeedMono.lean`), `T0OMonoDep`, `t0BumpMono_of_oMono` (`V3AT0BumpMono.lean`)
+Lean: `T0BumpMono` (`V3T0AbW.lean`), `bumpW_prefix_le`, `t0_mono_seedG`, `t0_mono_seedP` (`V3AT0SeedMono.lean`), `T0OMonoDep`, `t0BumpMono_of_oMono` (`V3AT0BumpMono.lean`), `step_mono_state`, `step_mono_child`, `step_mono_leaf` (`V3AT0StepMono.lean`)
 
 ## Tree
 
@@ -32,7 +32,8 @@ No children. This lemma is a leaf.
   - `ov`: `o(i) = ψ_{v(i)}(0)` on both sides,
   - `vpar`, `vupg`: `add` is monotone in both arguments; for `vupg` the last summand of `v(k)` is the bump term of `k` (`last_v_bumpW`, `V3ExpT1L.lean`),
   - `vbump`: `bumpW_prefix_le`.
-- Brute force on terms for the two statements about one step (`mono_terms.py`, both frames standard, the summands of the state at least the child):
+- The three term lemmas of this route are proved in Lean (`V3AT0StepMono.lean`): one step is monotone in the state (`step_mono_state`, for a standard larger state and a standard child), monotone in the child for equal subscripts (`step_mono_child`), and monotone in the subscript of a leaf child (`step_mono_leaf`).
+- Brute force on terms for the two statements about one step, done before the Lean proofs (`mono_terms.py`, both frames standard, the summands of the state at least the child):
   - monotone in the state: true in all 6,684,581 pairs with singles of size ≤ 5, `v` of size ≤ 3, states of size ≤ 5 (`mono_terms_5_3_5.log`), in all 6,779,053 pairs with singles ≤ 6, `v` ≤ 2, states ≤ 5 (`mono_terms_6_2_5_M1.log`), and in all 42,901,778 pairs with singles ≤ 5, `v` ≤ 2, states ≤ 6 (`mono_terms_5_2_6_M1.log`),
   - monotone in the child: false in general (20,134 of 6,206,381 pairs, e.g. `v = 0`, state `0`, children `ψ_0(Ω_2) < ψ_1(1)`, where the smaller child triggers with a larger `H`); true in all 1,842,876 pairs with equal subscripts.
   - The sizes 8–9 asked by the working rules are not reached.
