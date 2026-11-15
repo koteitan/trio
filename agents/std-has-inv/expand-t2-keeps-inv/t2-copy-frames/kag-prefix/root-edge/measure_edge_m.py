@@ -8,6 +8,9 @@ RootEdgeM (only if q != r):  V = v_M(r),  V' = qnS M rho r L q = add V (omega (s
   Counted: steps with q != r, steps with a lost summand, steps with a lost summand that has a nonzero component,
   failures of RootEdgeM, of the strong form (g <= Omega_{V'} alone) and of the shape (lev (last V') = V) at the
   steps with a lost nonzero component.
+  'table': per step, the subscript w of W = last V' against V (w=0, w=V, w<V, w>V), whether a summand of V is lost,
+  whether a lost summand has a nonzero component at the level 0, and whether the strong form holds.
+The level-u form RootEdgeMU at the levels of the copy frames is KAEdge at the frames: ../../v-dom/measure_res.py.
 KAEdgeOff: its antecedent is v_P(r) != v_M(r). For n >= 3 it is false (vr_N). For n = 2, P = M.take x:
   counted: steps with v_take(r) != v_M(r); at those steps KAEdge V V' u is measured at the copy frames of n = 2
   (V = v_take(r), V' = v_{M[2]}(r + L), levels as T2VRAK).
@@ -46,6 +49,9 @@ def measure(matrix):
         X = sumN([ONE] + [C.bumpTerm(q, j) for j in C.ch(q) if j < x])
         V2 = Y.sf(Y.add(VM, Y.omega(X)))
         ok, strong, shape, lost, nz = kaedge(VM, V2, Z)
+        W = last(V2); w = W[0]
+        cls = 'w=0' if w == Z else ('w=V' if w == VM else ('w<V' if lt(w, VM) else 'w>V'))
+        note('table: %s lost=%s nonzero=%s strong=%s' % (cls, lost, nz, strong), ('V', T(VM), 'V2', T(V2)))
         if lost: cnt['RootEdgeM: steps with a lost summand'] += 1
         if nz:
             cnt['RootEdgeM: steps with a lost nonzero component'] += 1

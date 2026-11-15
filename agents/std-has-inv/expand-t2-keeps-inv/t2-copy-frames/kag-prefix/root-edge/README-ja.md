@@ -14,7 +14,9 @@
 
 とする。`V` の加数 `s` で `V′` の加数でないものについて、`s` の段 `0` の成分 `g` はすべて、`g ≤ Ω_{V′}`、または `V′` の最後の加数がある `y` で `ψ_V(y)`。
 
-Lean: `RootEdgeM`, `KAEdge`, `t2VRAK_KAEdge_of_M` (`V3ACpVEdgeM.lean`、`V3ACpVKA.lean`、名前空間 `Ytosk.ACpV`)、`qnS` (`V3T2SeedQNL.lean`)。最上位の定理の形では `T2AtV3 (fun M ρ => RootEdgeM M ρ)`。
+Lean: `RootEdgeM`, `RootEdgeMU`, `KAEdge`, `t2VRAK_KAEdge_of_M`, `t2VRAK_KAEdge_of_MU` (`V3ACpVEdgeM.lean`、`V3ACpVKA.lean`、名前空間 `Ytosk.ACpV`)、`qnS` (`V3T2SeedQNL.lean`)。最上位の定理の形では `T2AtV3 (fun M ρ => RootEdgeM M ρ)`。
+
+帰着には弱い形で足りる: 同じ主張を、段 `0` でなく写しの枠の段 `u` でとったもの（`RootEdgeMU M ρ u`。最上位の定理の形では `T2AtV3 (fun M ρ => T2VRAK (fun _ _ _ _ _ u => RootEdgeMU M ρ u) M)`。`t2VRAK_KAG2P_of_MU3` が使う）。
 
 ## ツリー
 

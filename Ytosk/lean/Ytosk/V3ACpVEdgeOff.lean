@@ -150,9 +150,18 @@ theorem t2VRAK_KAG2P_of_M3
     V3Main.T2AtV3 (fun M _ => T2VRAK V3Main.SeedPF.KAG2P M) :=
   t2VRAK_KAG2P_of_M hRM t2VRAK_KAEdgeOff hG
 
+/-- **The hypothesis `hAGP` of `translation_order_res30`** from `RootEdgeMU` at the levels of the copy frames and
+`KG3`. -/
+theorem t2VRAK_KAG2P_of_MU3
+    (hRM : V3Main.T2AtV3 (fun M ρ => T2VRAK (fun _ _ _ _ _ u => RootEdgeMU M ρ u) M))
+    (hG : V3Main.T2AtV3 (fun M _ => T2VRAK (fun V _ a Lv cv u => KG3 V a Lv cv u) M)) :
+    V3Main.T2AtV3 (fun M _ => T2VRAK V3Main.SeedPF.KAG2P M) :=
+  t2VRAK_KAG2P_of_edge3 (t2VRAK_KAEdge_of_MU hRM t2VRAK_KAEdgeOff) hG
+
 #print axioms vr_take_eq
 #print axioms vP_eq_ctx
 #print axioms t2VRAK_KAEdgeOff
 #print axioms t2VRAK_KAG2P_of_M3
+#print axioms t2VRAK_KAG2P_of_MU3
 
 end Ytosk.ACpV

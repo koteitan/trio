@@ -8,8 +8,9 @@
 
 So when `v_P(r) = v_M(r)`:
 - in the first case `V` is an initial part of `V′` and `KAEdge` holds (`kAEdge_of_prefix`),
-- in the second case `KAEdge` is a statement about `M` and its valuation `ρ` alone: the residual `RootEdgeM`
-  (asked at the level `0`, which gives every level, `comps_sub_z`).
+- in the second case `KAEdge` is a statement about the values of `M` under its valuation `ρ`: the residual
+  `RootEdgeMU M ρ u` at the level `u` of the copy frame, or the stronger `RootEdgeM` (the level `0`, which gives
+  every level, `comps_sub_z`; it does not mention the copy frames).
 `v_P(r) = v_M(r)` is proved for `n ≥ 3` (`vr_N`); for `n = 2` only `≤` is proved (`vr_take_le`). The frames with
 `v_P(r) ≠ v_M(r)` keep the old statement: the residual `KAEdgeOff`.
 -/
@@ -27,6 +28,11 @@ set_option linter.unusedVariables false
 def RootEdgeM (M : Mat) (ρ : Valn) : Prop :=
   ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
     KAEdge (ρ.v r) (qnS M ρ r L q) z
+
+/-- **The same residual at a level `u`** (the values are those of `M`; the level is the level of a copy frame). -/
+def RootEdgeMU (M : Mat) (ρ : Valn) (u : T) : Prop :=
+  ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
+    KAEdge (ρ.v r) (qnS M ρ r L q) u
 
 /-- **Residual at the frames with `v_P(r) ≠ v_M(r)`** (possible only for `n = 2`): the root edge as before. -/
 def KAEdgeOff (M : Mat) (ρ : Valn) (V V' u : T) : Prop :=
@@ -106,9 +112,14 @@ theorem vx_shape_ctx {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : V3Ma
     refine ⟨q, hq, hqr, ?_⟩
     rw [h3, hvq]; exact qnS_vxs M ρ r L q
 
-/-- **The root edge at the copy frames** from the residual on `M` and the frames with `v_P(r) ≠ v_M(r)`. -/
-theorem t2VRAK_KAEdge_of_M
-    (hRM : V3Main.T2AtV3 (fun M ρ => RootEdgeM M ρ))
+/-- The residual at the level `0` gives it at every level. -/
+theorem rootEdgeMU_of_M {M : Mat} {ρ : Valn} (h : RootEdgeM M ρ) (u : T) : RootEdgeMU M ρ u :=
+  fun r L q hlen hr hq hqr => kAEdge_of_zero (h r L q hlen hr hq hqr)
+
+/-- **The root edge at the copy frames** from the residual on the values of `M` at the levels of the copy frames,
+and the frames with `v_P(r) ≠ v_M(r)`. -/
+theorem t2VRAK_KAEdge_of_MU
+    (hRM : V3Main.T2AtV3 (fun M ρ => T2VRAK (fun _ _ _ _ _ u => RootEdgeMU M ρ u) M))
     (hO : V3Main.T2AtV3 (fun M ρ => T2VRAK (fun V V' _ _ _ u => KAEdgeOff M ρ V V' u) M)) :
     V3Main.T2AtV3 (fun M _ => T2VRAK (fun V V' _ _ _ u => KAEdge V V' u) M) := by
   intro M ρ rk C hz h2 r L hlen hr n hn σ ρP hCN hCP hGP i hri hi hg Lc c R hCL u hu huV
@@ -118,13 +129,24 @@ theorem t2VRAK_KAEdge_of_M
     · rw [hVM, h1]
       exact kAEdge_of_prefix
     · rw [hVM, h3]
-      exact kAEdge_of_zero (hRM M ρ rk C hz h2 r L q hlen hr hq hqr)
+      exact hRM M ρ rk C hz h2 r L hlen hr n hn σ ρP hCN hCP hGP i hri hi hg Lc c R hCL u hu huV
+        r L q hlen hr hq hqr
   · refine hO M ρ rk C hz h2 r L hlen hr n hn σ ρP hCN hCP hGP i hri hi hg Lc c R hCL u hu huV ?_
     intro r' L' hlen' hr' hEq
     have hrl : r' + L' = r + L := by omega
     rw [hrl, hr] at hr'
     cases hr'
     exact hVM hEq
+
+/-- **The root edge at the copy frames** from the residual on `M` (level `0`) and the frames with
+`v_P(r) ≠ v_M(r)`. -/
+theorem t2VRAK_KAEdge_of_M
+    (hRM : V3Main.T2AtV3 (fun M ρ => RootEdgeM M ρ))
+    (hO : V3Main.T2AtV3 (fun M ρ => T2VRAK (fun V V' _ _ _ u => KAEdgeOff M ρ V V' u) M)) :
+    V3Main.T2AtV3 (fun M _ => T2VRAK (fun V V' _ _ _ u => KAEdge V V' u) M) :=
+  t2VRAK_KAEdge_of_MU
+    (fun M ρ rk C hz h2 r L hlen hr n hn σ ρP hCN hCP hGP i hri hi hg Lc c R hCL u hu huV =>
+      rootEdgeMU_of_M (hRM M ρ rk C hz h2) u) hO
 
 /-- **The hypothesis `hAGP` of `translation_order_res30`** from `RootEdgeM`, `KAEdgeOff` and `KG3`. -/
 theorem t2VRAK_KAG2P_of_M
@@ -135,6 +157,7 @@ theorem t2VRAK_KAG2P_of_M
   t2VRAK_KAG2P_of_edge3 (t2VRAK_KAEdge_of_M hRM hO) hG
 
 #print axioms vx_shape_ctx
+#print axioms t2VRAK_KAEdge_of_MU
 #print axioms t2VRAK_KAEdge_of_M
 #print axioms t2VRAK_KAG2P_of_M
 

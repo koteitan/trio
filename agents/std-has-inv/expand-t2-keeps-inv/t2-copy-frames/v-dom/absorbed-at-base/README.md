@@ -2,23 +2,24 @@
 
 # absorbed-at-base
 
-the components of the summands of `V′` that are absorbed at the base of the descent are dominated (`VDomUR`)
+the components of the summands of `V′` that are absorbed at the base of the descent are dominated (`VDomUR2`)
 
 Status: 🚨 open
 
 ## Lemma
 
-At a copy frame `(a, Lv)` and a level `u` (as supplied by `T2VRAK`): let `a*` be the base of the descent from `a` (while the head of `a − V` has a subscript `s₀ > V`, replace `a` by `s₀`), and `h = ψ_s(y)` the head of `a* − V` (so `s ≤ V`). For every summand `q` of `V′` with
+At a copy frame `(a, Lv)` and a level `u` (as supplied by `T2VRAK`): let `a*` be the base of the descent from `a` (while the head of `a − V` has a subscript `s₀ > V`, replace `a` by `s₀`), and `h = ψ_s(y)` the head of `a* − V` (so `s ≤ V`). A summand `q` of `V′` has `AbsBase V V′ u a* q` if
 
 - `q < h` (`q` is absorbed in `f(a*) = V′ + (a* − V)`),
 - `u < s`,
-- not (`s = V` and `q` is a summand of `V`),
+- not (`s = V` and `q` is a summand of `V`).
 
-every component `g` of `q` at `u` satisfies `g ≤ Ω_{f(a)}`, or `g ≤ sh V V′ (spArg(a, 0, ΣLv))`, or `g ≤ d` for a component `d` of `f(a)` at `u`.
+Then every component `g` of `q` at `u` satisfies `g ≤ Ω_{f(a)}`, or `g ≤ sh V V′ (spArg(a, 0, ΣLv))`, or `g ≤ d` for a component `d` of `f(a)` at `u` (the conclusion of `VDomU`, at `a`), in two cases:
 
-The three conditions on `q` are `AbsBase V V′ u a* q`. The conclusion is the conclusion of `VDomU`, at `a`.
+- (A) `q` is a summand of `V` with `AbsBase` (then `s < V`),
+- (B) `q = P_0(x) ≠ r` at the step (the copy root upgrades), and `q` is the last summand of `V′` with `AbsBase`.
 
-Lean: `VDomUR`, `AbsBase`, `desc` (`V3ACpVVDom.lean`, namespace `Ytosk.ACpV`). In the form of the top theorem: `T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomUR V V' a Lv u) M)`.
+Lean: `VDomUR2`, `VDomUR`, `AbsBase`, `desc`, `t2VRAK_VDomUR_of_2`, `t2VRAK_VDomU_of_R2` (`V3ACpVVDom2.lean`, `V3ACpVVDom.lean`, namespace `Ytosk.ACpV`). In the form of the top theorem: `T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomUR2 M V V' a Lv u) M)`.
 
 ## Tree
 
@@ -26,11 +27,9 @@ No children. This lemma is a leaf.
 
 ## Points
 
-- It gives `VDomU` (`../README.md`, `t2VRAK_VDomU_of_R`), and `VDomU` gives it (`vDomUR_of_vDomU`): it is `VDomU` restricted to the components of the summands with `AbsBase`. It is not proved.
+- It gives `VDomU` (`../README.md`, `t2VRAK_VDomU_of_R2`), and `VDomU` gives it (`vDomUR2_of_vDomU`): it is `VDomU` restricted to the components of the summands in (A) and (B). So the measurements of `VDomU` cover it (0 failures on the 86 sets, `../README.md`). It is not proved.
+- `VDomUR` is the same for every summand `q` of `V′` with `AbsBase`. `VDomUR2` follows the shape of `V′` (`vP_eq_ctx`, `vx_shape_ctx`): `V = v_M(r)`, and `V′` is `V + 1` or, in the upgrade case, `V + W` with `W = ω^(1 + Σ bump terms of q in M before x)` a single summand. A summand of `V′` is a summand of `V`, or `1` (its only component is `0`, `comps_one`), or `W`.
 - False for terms alone: the form with the conclusion at `a*` fails in 12,252 of 1,568,303 random tuples of standard terms of size ≤ 8 (`../term_rec.py`, `../term_rec_rnd8.log`). The proof needs the matrix.
-- Two kinds of instances, by the subscript `s` of the head `h` of `a* − V`:
-  - `s = V`: then `q` is not a summand of `V`. With `V′ = add V W` (`../README.md`) it is `q = W`, the last summand of `V′`, absorbed by a summand `ψ_V(y)`. For `W = 1` the only component is `0`. So this kind needs the upgrade case `W = last(v_N(q₀))`, `q₀ = P_0(x)`. Example with a nonzero component: the matrix printed by `../one.py` in `../show_ante.py`'s first hit (`r = 25`, `i = 26`, `W = ω`, component `1`).
-  - `s < V`: `h` is a summand with a subscript strictly between `u` and `V`, and `q < h`.
-- What the matrix would have to give: `h` is the summand that a column on the row-1 chain from `r` to `i` (or a column reached by the descent) adds to `V`; `u` is a path level, the `v` of a row-0 ancestor of `i` with rewriting frames down to `i`.
-- Measured (`../probe5.py`, `../probe6.py`; 15 and 12 sets, 1,500 and 2,500 matrices each): the instances of `AbsBase` occur (3,053 in the second sample), and there every component of `q` at `u` is `0`. Instances with a nonzero component exist and are rare.
-- Measurement on the 86 sets: see `../README.md`.
+- Measured (`../measure_res.py`): summands with `AbsBase` occur (1,033 instances in 31,630 `t = 2` matrices of the first 11 sets of `../measure_res_small.log`, 88 in 68,970 matrices of the five big sets). In the samples of `../probe5.py` and `../probe6.py` (27 set samples, 3,053 instances in the second) every component of such a `q` at `u` is `0`.
+- An instance of (B) with a nonzero component (`../one.py`): `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,0)(7,3,1)(8,3,1)(9,2,0)(10,3,1)(11,2,0)(7,2,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(6,3,1)(7,2,0)(6,3,0)(5,3,1)(6,3,1)(7,2,0)(6,3,1)(7,2,0)(6,3,0)(5,3,1)(6,3,1)`, `r = 25`, `i = 26`, `u = 0`: `r + L` upgrades to `q = 38`, `W = ω`, the head of `a − V` is `ψ_V(…)` and absorbs `W`; the component is `1`. No instance of (A) with a nonzero component was seen.
+- What the matrix would have to give for (A): `h` is a summand with a subscript strictly between `u` and `V` that some column on the row-1 chain from `r` to `i` (or a column reached by the descent) adds to `V`; `u` is a path level, the `v` of a row-0 ancestor of `i` with rewriting frames down to `i`. For (B): `W` is absorbed by a summand `ψ_V(y)`; when `W = ψ_V(y′)` too (the measured shape of the root edge, `../../kag-prefix/root-edge`), `y′ < y` and the open part is the components of `y′` below the level `V`.

@@ -14,15 +14,15 @@
 
 ここで `V = v_P(r)`、`V′ = v_N(r + L)`、`a = v_P(i)`、`P = M[n − 1]`、`N = M[n]`、`f(a) = V′ + σ(a − V)`。
 
-Lean: `VDomU` (`V3T2VRAK3.lean`), `vDomU_false` (`V3VDomUPrefix.lean`)。帰着: `t2VRAK_VDomU_of_R`, `vDomU_of_R`, `vDomUR_of_vDomU`, `vdu_desc`, `vdu_step`, `vdu_base`, `desc`, `AbsBase`, `VDomUR` (`V3ACpVVDom.lean`、名前空間 `Ytosk.ACpV`)。
+Lean: `VDomU` (`V3T2VRAK3.lean`), `vDomU_false` (`V3VDomUPrefix.lean`)。帰着: `t2VRAK_VDomU_of_R2`, `t2VRAK_VDomUR_of_2`, `VDomUR2` (`V3ACpVVDom2.lean`)、`t2VRAK_VDomU_of_R`, `vDomU_of_R`, `vDomUR_of_vDomU`, `vdu_desc`, `vdu_step`, `vdu_base`, `desc`, `AbsBase`, `VDomUR` (`V3ACpVVDom.lean`)。名前空間 `Ytosk.ACpV`。
 
 ## ツリー
 
-- 🚨 [absorbed-at-base](absorbed-at-base/README-ja.md) — 下りの底で、`V′` の吸収される加数の成分は押さえられる（`VDomUR`）
+- 🚨 [absorbed-at-base](absorbed-at-base/README-ja.md) — 下りの底で吸収される `V′` の加数の成分は押さえられる（`VDomUR2`）
 
 ## ポイント
 
-- **証明済み（`t2VRAK_VDomU_of_R`、緑、公理は `propext`・`Classical.choice`・`Quot.sound`）**: `translation_order_res30` の仮定 `hVD` は、その型のまま、写しの枠での残り `VDomUR` から出る。帰着は項についての主張である（`vDomU_of_R`: 標準形の `V < V′`、標準形の `a`、`u ≤ V`）。行列から使うのは標準形と `V < V′` だけ（`t2CopyResV3`）。
+- **証明済み（`t2VRAK_VDomU_of_R2`、緑、公理は `propext`・`Classical.choice`・`Quot.sound`）**: `translation_order_res30` の仮定 `hVD` は、その型のまま、写しの枠での残り `VDomUR2` から出る。`VDomUR2` は `VDomUR` を `V′` の形で分けたもの（`t2VRAK_VDomUR_of_2`）。`t2VRAK_VDomU_of_R` は `VDomUR` からの段。帰着は項についての主張である（`vDomU_of_R`: 標準形の `V < V′`、標準形の `a`、`u ≤ V`）。行列から使うのは標準形と `V < V′` だけ（`t2CopyResV3`）。
 - `VDomUR` は、`VDomU` を `V′` の一部の加数（下の `AbsBase` を満たすもの）の成分だけに求めたものである。`VDomU` から `VDomUR` が出る（`vDomUR_of_vDomU`）。だから前の主張より強いものを示す必要はなく、`VDomU` の前の測定がそのまま当てはまる。
 - 欄は 1 つ: `∀ g ∈ comps u V′, …`。使う場所は 1 つ: `qVRAshK_KVRA3`（`V3T2VRAK3.lean` の `hVpart`）。`t2_small_of_framesV3U4`（`V3T2SmallV3U3.lean`）の `t2VRAK_KVRA3_of` を通る。使う側が `VDomU` を読むのは、`cv = ψ_s(y)`、`V < s`、書き換えの条件 `B < y`・`Ω_a < ψ_s(y)`、`y` の高い部分が 0 でないこと、を得たあとだけ。そういう枠だけで求める形でも足りる。`hVD` の型はすべての写しの枠で求めている。
 - 帰着のしくみ。`V′` の加数 `q` の成分 `g` について:
@@ -31,7 +31,7 @@ Lean: `VDomU` (`V3T2VRAK3.lean`), `vDomU_false` (`V3VDomUPrefix.lean`)。帰着:
   - 吸収される `q` が無害な場合: `s ≤ u`（段 `u` の成分がない、または `q = ψ_s(y′)`、`s = u`、`y′ < y` で、標準形から `comps u q ≤ y′`）。`s = V` で `q` が `V` の加数（成分は `h` の添字 `V` の成分）。
   - 残りが `AbsBase V V′ u a* q`: 底で吸収される `q` で、`u < s`、かつ「`s = V` で `q` が `V` の加数」でないもの。残り `VDomUR` は、こういう `q` の成分に `VDomU` の 3 つの選択肢（`a*` でなく `a` でのもの）を求める。
 - 項の補題は Lean の前に総当たりで試した（`term_rec.py`）: 大きさ 5 以下の標準形すべて（組 `(V, V′, a, u)` 11,523,080 個）と、大きさ 8 以下の項から作った乱択の組 1,568,303 個（60% は `V′ = V + W`、`a = V + X`）。1 歩と帰着の失敗は 0（試験は `a*` での結論を使った。これは `a` での結論を含む）。残りそのものは項だけでは偽（`a*` での形は、乱択の組のうち 12,252 個で破れる）。
-- 行列から来る関係。15 集合・各 1,500 行列で測った（`probe4.py`、`probe4_cap.log`。根 9,707 個）: `V = v_M(r)`（`n = 2` でも）。`V′ = add V W` で、`W = 1`、または `r + L` が `q = P_0(x)` へ上がるとき `W = last(v_N(q))`。Lean では、すべての写しの枠で `V = v_M(r)`（`vP_eq_ctx`、`V3ACpVEdgeOff.lean`）、`V′ = V + 1` または `V′ = qnS M ρ r L q = V + ω^(1 + Σ M での q の bump の項のうち x より前のもの)`（`vx_shape_ctx`、`V3ACpVEdgeM.lean`。`vx_eq`・`vr_N`・`vq_eq_gexp` から）。`P_1(x) = r`（`par1_x_r`）。この 2 つの補題は `VDomUR` にはまだ使っていない。
+- 行列から来る関係。15 集合・各 1,500 行列で測った（`probe4.py`、`probe4_cap.log`。根 9,707 個）: `V = v_M(r)`（`n = 2` でも）。`V′ = add V W` で、`W = 1`、または `r + L` が `q = P_0(x)` へ上がるとき `W = last(v_N(q))`。Lean では、すべての写しの枠で `V = v_M(r)`（`vP_eq_ctx`、`V3ACpVEdgeOff.lean`）、`V′ = V + 1` または `V′ = qnS M ρ r L q = V + ω^(1 + Σ M での q の bump の項のうち x より前のもの)`（`vx_shape_ctx`、`V3ACpVEdgeM.lean`。`vx_eq`・`vr_N`・`vq_eq_gexp` から）。`P_1(x) = r`（`par1_x_r`）。`VDomUR2` はこれを使う: `V′` の加数は、`V` の加数か、`1` か、上げの場合の `V′` の最後の加数 `W`。
 - 同じ標本で測った構造（`probe2.py`・`probe3.py`・`probe5.py`）: `V′` の成分で第 2 の選択肢 `sh B` が要るものはない。`Ω_{f(a)}` を超える成分は、いつも `f(a)` に残る `V′` の加数の中にある。底で吸収され、0 でない成分を持つ加数は、どれも無害な種類: 添字 `V` を通るもの（`s = V`）1,246 個、`s ≤ u` のもの 38 個。この標本では、`AbsBase` を満たす加数に 0 でない成分を持つものはない。ほかの行列にはある（`absorbed-at-base` を見よ）。
 - 前に試して通らなかった道（Lean にある）: すべての `M[n]` での行 1 の 1 段の形 `VAncStep` と `HVAncStd` は、接ぎ木の標準形で偽（`V3VAnc.lean`、`V3VAncStd.lean`、`Ytosk/desc.md` の「T2VAncStep は偽」）。すべての段での `VDomF` は `graftE` で 9 件破れる。項だけの主張は、`V` が `V′` の先頭部分でも偽（`vDomU_false`、項の大きさ 8〜9、`tmp/claude/vdomu_term.py`）。
 - このディレクトリの測定: `common.py`（`T2VRAK` が量化するとおりの枠）、`probe1.py`〜`probe5.py`、`measure_res.py`（この担当の 2 つの残りを 1 回で測る）、`term_rec.py`。

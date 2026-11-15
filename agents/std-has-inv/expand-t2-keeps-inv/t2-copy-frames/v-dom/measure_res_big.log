@@ -1,0 +1,14 @@
+graftA3.pkl used 3000 of 258623 2 s {}
+graftQ3.pkl used 3000 of 215650 3 s {}
+expPt2.pkl used 3000 of 2460115 70 s {"KAEdge: (n,u)": 7987, "KAEdge: lost summand": 854, "KAEdge: lost summand with a nonzero component": 66, "frame*level": 24379, "roots": 5825, "t2 matrices": 3000}
+ext2.pkl used 3000 of 1497986 76 s {"KAEdge: (n,u)": 8834, "KAEdge: lost summand": 886, "KAEdge: lost summand with a nonzero component": 70, "frame*level": 26867, "roots": 6465, "t2 matrices": 3370}
+ext2n2.pkl used 3000 of 1493913 84 s {"KAEdge: (n,u)": 9708, "KAEdge: lost summand": 924, "KAEdge: lost summand with a nonzero component": 74, "frame*level": 29287, "roots": 7156, "t2 matrices": 3762}
+std_b.pkl used 3000 of 7410825 104 s {"KAEdge: (n,u)": 10444, "KAEdge: lost summand": 934, "KAEdge: lost summand with a nonzero component": 74, "frame*level": 31058, "roots": 7877, "t2 matrices": 4224}
+t2ext.pkl used 3000 of 1207960 113 s {"KAEdge: (n,u)": 12390, "KAEdge: lost summand": 1152, "KAEdge: lost summand with a nonzero component": 74, "frame*level": 34173, "roots": 9211, "t2 matrices": 5234}
+12390 KAEdge: (n,u)
+1152 KAEdge: lost summand
+74 KAEdge: lost summand with a nonzero component
+34173 frame*level
+9211 roots
+5234 t2 matrices
+seconds 113

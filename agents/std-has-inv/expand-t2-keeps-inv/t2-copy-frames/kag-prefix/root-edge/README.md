@@ -14,7 +14,9 @@ At a step of type `t = 2` with `q = P_0(x) ≠ r` (then `x` is the bump child of
 
 For every summand `s` of `V` that is not a summand of `V′`, every component `g` of `s` at the level `0` satisfies `g ≤ Ω_{V′}`, or the last summand of `V′` is `ψ_V(y)` for some `y`.
 
-Lean: `RootEdgeM`, `KAEdge`, `t2VRAK_KAEdge_of_M` (`V3ACpVEdgeM.lean`, `V3ACpVKA.lean`, namespace `Ytosk.ACpV`); `qnS` (`V3T2SeedQNL.lean`). In the form of the top theorem: `T2AtV3 (fun M ρ => RootEdgeM M ρ)`.
+Lean: `RootEdgeM`, `RootEdgeMU`, `KAEdge`, `t2VRAK_KAEdge_of_M`, `t2VRAK_KAEdge_of_MU` (`V3ACpVEdgeM.lean`, `V3ACpVKA.lean`, namespace `Ytosk.ACpV`); `qnS` (`V3T2SeedQNL.lean`). In the form of the top theorem: `T2AtV3 (fun M ρ => RootEdgeM M ρ)`.
+
+A weaker form is enough for the reduction: the same statement at the level `u` of a copy frame instead of the level `0` (`RootEdgeMU M ρ u`; in the form of the top theorem `T2AtV3 (fun M ρ => T2VRAK (fun _ _ _ _ _ u => RootEdgeMU M ρ u) M)`, used by `t2VRAK_KAG2P_of_MU3`).
 
 ## Tree
 

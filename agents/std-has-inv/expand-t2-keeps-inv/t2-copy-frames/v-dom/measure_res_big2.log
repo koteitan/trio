@@ -1,0 +1,13 @@
+expPt2.pkl used 40000 of 2460115 672 s {"KAEdge: (n,u)": 107807, "KAEdge: lost summand": 13482, "KAEdge: lost summand with a nonzero component": 1092, "VDomUR: antecedent": 82, "frame*level": 322521, "roots": 77982, "t2 matrices": 40000}
+ext2.pkl used 40000 of 1497986 724 s {"KAEdge: (n,u)": 119360, "KAEdge: lost summand": 14110, "KAEdge: lost summand with a nonzero component": 1122, "VDomUR: antecedent": 82, "frame*level": 356782, "roots": 86736, "t2 matrices": 45007}
+ext2n2.pkl used 40000 of 1493913 767 s {"KAEdge: (n,u)": 130632, "KAEdge: lost summand": 14658, "KAEdge: lost summand with a nonzero component": 1152, "VDomUR: antecedent": 82, "frame*level": 389897, "roots": 95432, "t2 matrices": 49995}
+std_b.pkl used 40000 of 7410825 798 s {"KAEdge: (n,u)": 139763, "KAEdge: lost summand": 14800, "KAEdge: lost summand with a nonzero component": 1160, "VDomUR: antecedent": 88, "frame*level": 411308, "roots": 104426, "t2 matrices": 55791}
+t2ext.pkl used 40000 of 1207960 862 s {"KAEdge: (n,u)": 164725, "KAEdge: lost summand": 17780, "KAEdge: lost summand with a nonzero component": 1160, "VDomUR: antecedent": 88, "frame*level": 450646, "roots": 121804, "t2 matrices": 68970}
+164725 KAEdge: (n,u)
+17780 KAEdge: lost summand
+1160 KAEdge: lost summand with a nonzero component
+88 VDomUR: antecedent
+450646 frame*level
+121804 roots
+68970 t2 matrices
+seconds 862
