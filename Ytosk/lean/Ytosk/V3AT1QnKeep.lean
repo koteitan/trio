@@ -12,6 +12,8 @@ argument of the child at the subscript of the column). Then `c` upgrades to `i`.
   cofinality `ω`), and `v(p) = v(r)`.
 - `hQNRes6_of_keep`, `hQN_of_keep`: `HQNInputsV3` from `HFrameV3`, `HKeepUpg` (`KeepUpg` at every step context) and
   `HQNBadV3` (the four fields `vlt`, `window`, `rest`, `carry`, asked only when there is a bad call at the seed).
+- `EqUpg M ρ`: a counted child `c` of `i` with `o(c) = o(i)` upgrades to `i`. `qnUpgR_of_eq`: `EqUpg M ρ` gives `QnUpgR`
+  (`r` is a counted child of `P₀(r)`). `hQN_of_eq`: the same as `hQN_of_keep` with `HEqUpg`.
 - `qnInputs_of_clean_keep`: at a source without bad calls at the seed, `QnInputsV3` from `HFrameV3` and `KeepUpg M ρ`.
 - `expOut1_of_keep`: the `t = 1` step `ExpOutV3 1` from `HFrameV3`, `HQRInputsStepV3`, `HKeepUpg`, `HQNBadV3`.
 
@@ -139,6 +141,43 @@ theorem hQNRes6_of_keep (hK : HKeepUpg) (hB : HQNBadV3) : HQNRes6V3 :=
 theorem hQN_of_keep (hF : HFrameV3) (hK : HKeepUpg) (hB : HQNBadV3) : HQNInputsV3 :=
   hQN_of_res6 hF (hQNRes6_of_keep hK hB)
 
+/-! ## The same with the values compared directly -/
+
+/-- **A counted child with the `o` value of its parent upgrades to the parent.** -/
+def EqUpg (M : Mat) (ρ : Valn) : Prop :=
+  ∀ i c, c ∈ children M i → Counted M i c → ρ.o i = ρ.o c → upg M c = some i
+
+/-- **`QnUpgR` from `EqUpg`**: `r` is a counted child of `P₀(r)`, because its row 2 is zero. -/
+theorem qnUpgR_of_eq {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) {r L : Nat}
+    (hlen : r + L + 1 = M.length) (h1 : par M 1 (r + L) = some r) (hE : EqUpg M ρ) :
+    QnUpgR M ρ (r + L) r := by
+  intro p hp _ ho
+  have S := C.S
+  have hrx : r < r + L := par_lt M 1 (r + L) r h1
+  have hr2 : entry M 2 r = 0 := by
+    have h2 := S.z2 r
+    by_contra hne
+    exact no_par1_of_e2 S.z1c (show r + L < M.length by omega) (by omega) h1
+  have hrm : r ∈ children M p := mem_children_iff.mpr ⟨by omega, hp⟩
+  refine hE p r hrm ⟨?_, ?_⟩ ho
+  · intro h3
+    have h2 : entry M 2 r = 1 := e2_of_col (show col M r = (entry M 0 p + 1, entry M 1 p, 1) from h3)
+    omega
+  · rintro ⟨hu, _⟩
+    unfold isUpg at hu
+    rw [List.any_eq_true] at hu
+    obtain ⟨k0, _, hk0⟩ := hu
+    have := upg_target_e2 (of_decide_eq_true hk0)
+    omega
+
+/-- `EqUpg` at every step context. -/
+def HEqUpg : Prop := ∀ M ρ rk, StepCtx3 M ρ rk → EqUpg M ρ
+
+/-- **`HQNInputsV3` from the frame lemma, `HEqUpg` and `HQNBadV3`.** -/
+theorem hQN_of_eq (hF : HFrameV3) (hE : HEqUpg) (hB : HQNBadV3) : HQNInputsV3 :=
+  hQN_of_res6 hF fun M ρ rk C r L hlen hL h1 hx2 hqr br hro =>
+    ⟨fun _ => qnUpgR_of_eq C hlen h1 (hE M ρ rk C), hB M ρ rk C r L hlen hL h1 hx2 hqr br hro⟩
+
 /-- **A source without bad calls at the seed**: `QnInputsV3` from the frame lemma and `KeepUpg` of the matrix. -/
 theorem qnInputs_of_clean_keep (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     (C : StepCtx3 M ρ rk) {r L : Nat} (hlen : r + L + 1 = M.length) (hL : 0 < L)
@@ -157,6 +196,8 @@ theorem expOut1_of_keep (hF : HFrameV3) (hQR : HQRInputsStepV3) (hK : HKeepUpg) 
 #print axioms qnUpgR_of_keep
 #print axioms hQN_of_keep
 #print axioms qnInputs_of_clean_keep
+#print axioms qnUpgR_of_eq
+#print axioms hQN_of_eq
 #print axioms expOut1_of_keep
 
 end Ytosk.AT1
