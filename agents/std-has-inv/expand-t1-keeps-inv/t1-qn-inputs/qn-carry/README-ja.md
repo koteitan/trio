@@ -2,15 +2,15 @@
 
 # qn-carry
 
-`M[n]` での、運ぶ 8 欄と根の順序（`carry`、`StepT1Carry`）
+種の段に悪い呼び出しがあるとき: `M[n]` での、運ぶ 8 欄と根の順序（`carry`、`StepT1Carry`）
 
 Status: 🚨 未証明
 
 ## Lemma
 
-型 `t = 1` で `P_0(x) ≠ r` の段で、`n ≥ 2`、`B` を `ζ_{n-2}` での悪い呼び出しの集合、`ρP` を `M[n-1]` の評価で `Good3` と `Inv3V3` をみたすもの、`σ` を `N = M[n]` の評価で `Good3` をみたし、`B` の閉包の外のすべての呼び出しで貼り合わせ（`ζ_{n-2}` での `glueZ`）に一致するものとする。このとき `σ` は `N` で `CarryV3` の 8 欄（`vs`: `VSmallF`、`fc`: `FrameClosed`、`fo`: `FrameOT`、`kd`: `BumpKidsDec`、`td`: `BumpTermDec`、`ph`: `PH3cG`、`fc3`: `FC3`、`vra`: `VSmallRAll`）と `RootP N σ`（根の `o` が左から右へ増えない）をみたす。
+型 `t = 1` で `P_0(x) ≠ r` の段で、種の段 `ζ_0` での悪い呼び出しになる列があるとする。`n ≥ 2`、`B` を `ζ_{n-2}` での悪い呼び出しの集合、`ρP` を `M[n-1]` の評価で `Good3` と `Inv3V3` をみたすもの、`σ` を `N = M[n]` の評価で `Good3` をみたし、`B` の閉包の外のすべての呼び出しで貼り合わせ（`ζ_{n-2}` での `glueZ`）に一致するものとする。このとき `σ` は `N` で `CarryV3` の 8 欄（`vs`: `VSmallF`、`fc`: `FrameClosed`、`fo`: `FrameOT`、`kd`: `BumpKidsDec`、`td`: `BumpTermDec`、`ph`: `PH3cG`、`fc3`: `FC3`、`vra`: `VSmallRAll`）と `RootP N σ`（根の `o` が左から右へ増えない）をみたす。
 
-Lean: `QnResV3` の欄 `carry`、`StepT1Carry`、`stepT1B_of_carry`（`V3AT1QnInn.lean`）; `CarryV3`、`inv3V3_of_parts`（`WfExQ2.lean`）; `RootP`（`V3RootPN.lean`）; `WfQnA8.StepT1B`
+Lean: `QnRes2V3` の欄 `carry`（`V3AT1QnCarry.lean`）; `StepT1Carry`、`stepT1B_of_carry`（`V3AT1QnInn.lean`）; `CarryV3`、`inv3V3_of_parts`（`WfExQ2.lean`）; `RootP`（`V3RootPN.lean`）; `WfQnA8.StepT1B`
 
 ## Tree
 
@@ -18,9 +18,9 @@ Lean: `QnResV3` の欄 `carry`、`StepT1Carry`、`stepT1B_of_carry`（`V3AT1QnIn
 
 ## Points
 
-- 欄 `step`（`StepT1B PnV3`、`N` での `Inv3V3` の 23 欄すべて）を置き換えたもの。残りの 14 欄は `stepT1B_of_carry` で片づく（親の README）。`q = r` で `expStepQ_V3` がしている分け方と同じである。
-- 実測（86 集合の監査。すべての `M[n]` の真の評価で。`n = 2, 3`、源 4,384,740 個）: `vs` 304,387,097、`fc` 119,125,990、`fo` 304,387,097、`kd` 65,064,395、`td` 168,381,707、`ph` 12,812,342、`fc3` 48,593,327、`vra` 227,180,790、`rootP` 8,769,480 件、失敗 0。
-- 悪い呼び出しのない行列（`graftQ1`〜`graftQ3` 以外のすべての集合）で中身があるのは、束のうちこの欄だけである。
-- 悪い呼び出しがない場合（このとき `σ` はすべての列で `glueZ`）の材料。`glueZ` 用の古い生産者は `M` の不変条件の欄を 1 つずつ取り、それらはどれも `Inv3V3` の欄である: `expStep_frameClosed_t1S`、`expStep_frameOT_t1`、`expStep_bumpDec_t1`、`expStep_rootP_t1`、`G.expStep_ph3c_t1S`、`G.expStep_fc3_t1S`（古い不変条件用に `expStep_core_inv3V2`（`V3ExpInv2.lean`）で組み立ててある）、そして `expStep_frameMapT1` と `vsmallRAll_of_mapT1`（`V3T1VSRAll.lean`）。`VSmallF` にはそこで残りがあった（`expStep_vsmallFS`、`V3ExpT1A.lean`）。これらは `ExpStepT1At`（`V3Good3N.lean`）の形で述べてあり、その仮定には `o_{M[n-1]}(r) = ζ_{n-2}`、`D` の上の上界 `fsD(o(c), ζ) ≤ o(c)`、穴のデータ `HoleData` が入る。`StepT1Carry` は（`StepT1B` と同じく）これらを与えない。道（試していない）: これらを標準の評価について別に証明し（`M[n-1]` の評価は `cons_unique` で一意; `o_{M[n]}(r) = ζ_{n-1}` は `r` での貼り合わせとの一致（`r` は `hrB_of` により閉包の外）と `fsD_here` から出る）、古い生産者を当てる。
-- 悪い呼び出しがある場合、閉包の上の値は貼り合わせではない。それらについての事実はエンジン（`ResT1B`）から来るが、エンジンは段の仮定ではない。この場合の道は分かっていない。
+- `StepT1Carry` は欄 `step`（`StepT1B PnV3`、`N` での `Inv3V3` の 23 欄すべて）を置き換えたもの。残りの 14 欄は `stepT1B_of_carry` で片づく（親の README）。`q = r` で `expStepQ_V3` がしている分け方と同じである。
+- 種の段に悪い呼び出しがなければ `StepT1Carry` は証明済み（`carry_clean`、親の README）。残るのは、種の段に悪い呼び出しがある場合である。86 集合の中でそういう源は `graftQ1`、`graftQ2`、`graftQ3` にしか現れない。
+- 実測（86 集合の監査。すべての `M[n]` の真の評価で。`n = 2, 3`、源 4,384,740 個、悪い呼び出しの有無を問わない）: `vs` 304,387,097、`fc` 119,125,990、`fo` 304,387,097、`kd` 65,064,395、`td` 168,381,707、`ph` 12,812,342、`fc3` 48,593,327、`vra` 227,180,790、`rootP` 8,769,480 件、失敗 0。
+- 悪い呼び出しがあると、閉包の上の値は貼り合わせではない: 悪い呼び出し `i` での真の値は `v_N(i) = V_i + A[ζ]`（窓の項がもう吸収されない）で、変化は `o(i)`、`o(P_0(i))`、その祖先へ上っていく。これらの値についての事実は閉包の上のエンジン（`ResT1B`、`engine_t1B`: 値が `◁` で下がる）から来るが、エンジンは段の仮定ではない。この場合の道は分かっていない。
+- 部分的な道（Lean には書いていない）: その段自身の集合 `B` が空である段 `n`（窓が狭くなるので、種の段に悪い呼び出しがあっても起こりうる）では、`qn_glue` と、`carry_clean` の生産者のうち `M[n-1]` の枠の写像を使わない 7 個（`fc`、`fo`、`kd`、`td`、`ph`、`fc3`、`rootP`）がそのまま使える。`vra` と `vs` には `M[n-1]` での `FrameMapT1` と穴の情報が要るが、そこでは評価が貼り合わせでない。
 - `q = r` では同じ 8 欄が `DQ` の貼り合わせについて証明されている（`WfExQ4`〜`WfExQ11`、`expStepQ_V3f`）。`vs` には残り `VSFResQ` がある。

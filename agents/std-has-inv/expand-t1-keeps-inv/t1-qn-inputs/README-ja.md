@@ -10,15 +10,15 @@ Status: 🟡 帰着済み（まだ開いている補題から Lean で証明済�
 
 型 `t = 1` で `P_0(x) ≠ r` の段で、`o_M(r) = ψ_{v(r)}(br)` となる `br` に対し、束 `QnInputsV3 M ρ rk r L d0 br` が成り立つ。`q ≠ r` のエンジンの 7 個の入力 `inn`、`vlt`、`before`、`kids`、`window`、`rest`、`step` である。
 
-`hQN_of_res` が、枠の補題 `HFrameV3` と、より狭い束 `HQNResV3`（6 欄: `wit`、`vlt`、`kids`、`window`、`rest`、`carry`）からこれを証明する。このディレクトリの子は `HQNResV3` の欄である。
+`hQN_of_res2` が、枠の補題 `HFrameV3` と、より狭い束 `HQNRes2V3`（6 欄: `wit`、`vlt`、`kids`、`window`、`rest`、`carry`。`carry` は種の段に悪い呼び出しがあるときだけ求める）からこれを証明する。このディレクトリの子は `HQNRes2V3` の欄である。種の段に悪い呼び出しがない行列では、残るのは `wit` だけである。
 
-Lean: `HQNInputsV3`、`QnInputsV3`（`V3T1V3.lean`）; `hQN_of_res`、`HQNResV3`、`QnResV3`、`QnWit`、`StepT1Carry`、`bad_before`、`climb`、`tpLoSXIn_of_wit`、`stepT1B_of_carry`（`V3AT1QnInn.lean`、名前空間 `Ytosk.AT1`）
+Lean: `HQNInputsV3`、`QnInputsV3`（`V3T1V3.lean`）; `hQN_of_res`、`HQNResV3`、`QnResV3`、`QnWit`、`StepT1Carry`、`bad_before`、`climb`、`tpLoSXIn_of_wit`、`stepT1B_of_carry`（`V3AT1QnInn.lean`）; `hQN_of_res2`、`HQNRes2V3`、`QnRes2V3`、`qn_setup`、`qn_chain_o_r`、`bad_seed`、`qn_glue`、`qn_chain_fm`、`carry_clean`（`V3AT1QnCarry.lean`）; 名前空間 `Ytosk.AT1`
 
 ## Tree
 
 - 🚨 [qn-bad-calls](qn-bad-calls/README-ja.md) — 悪い呼び出しでの事実: 比較が破れる所の証人は悪い呼び出しである、`V < A`、`D` に入るバンプの孫は `r` 以後、窓の項は `◁ A`（`wit`、`vlt`、`kids`、`window`）
 - 🚨 [qn-closure-frames](qn-closure-frames/README-ja.md) — `M[n]` で、悪い呼び出しの閉包の枠での 3 条件（`rest`、`ResT1Bv`）
-- 🚨 [qn-carry](qn-carry/README-ja.md) — `M[n]` での、運ぶ 8 欄と根の順序（`carry`、`StepT1Carry`）
+- 🚨 [qn-carry](qn-carry/README-ja.md) — 種の段に悪い呼び出しがあるとき: `M[n]` での、運ぶ 8 欄と根の順序（`carry`、`StepT1Carry`）
 
 依存（子ではない）: [frame-holds](../../frame-holds/README-ja.md)
 
@@ -43,8 +43,15 @@ Lean: `HQNInputsV3`、`QnInputsV3`（`V3T1V3.lean`）; `hQN_of_res`、`HQNResV3`
   - `tpLoSXIn_of_wit`: 欄 `inn` を、`QnWit`（`TPLoSXIn` の証人 `i` 自身が悪い呼び出しである）、`before`、`kids` から出す。閉包の主張は補題 `climb` である: `x` は悪い呼び出し `i` の行 0 の真の子孫（`i < r ≤ k` で、`k` は `i` の孫）; 依存が `i` の部分木を出るのは `o(i) → o(P_0(i))` だけで、`o(i)` には `v(i)` からしか届かない。`i` に数える子がなく、`i` は親のバンプの子でなく、`i` は上げない（`i` の行 2 が 0 でない）からである。よって `i` の部分木の外の `D` の呼び出しはすべて閉包に入る。
   - `stepT1B_of_carry`: 欄 `step` を、`StepT1Carry`（`M[n]` での `CarryV3` の 8 欄と `RootP`）と `HFrameV3` から出す。`cons`、`good` は段の仮定、`rank` は `rk_gexp_t1`、`rootS` は `rootS_of_good`、枠の 8 欄と `tp1`、`tp1w` は、`M[n]` が標準形なので `HFrameV3` から出る（`frameAtN_of_glob`）。
   - `hQN_of_res`: `HFrameV3 → HQNResV3 → HQNInputsV3`。
+- `V3AT1QnCarry.lean` で証明済み（緑、公理は同じ）: 種の段 `ζ_0` に悪い呼び出しがないときの欄 `carry`。
+  - `qn_setup`: 古いエンジンの穴のデータ（`HoleData`）を段の文脈だけから作る（`WfQnH3.hole0`、`hcb_of_cof`、`base_seed`、`seedOK_of_lhd_top`）。
+  - `qn_chain_o_r`: `M[n]` のどの評価も `o(r) = ζ_{n-1}`、`v(r) = v_M(r)`、`Good3` をみたす。段 `StepT1B` はこれらを与えないので、エンジン `t1_main_vlocSX3` を、この主張を運ぶ性質にしてもう一度走らせる。`o(r)` は閉包の外（`hrB_of`）なので、貼り合わせの値 `fsD(o(r), ζ_{n-2}) = ζ_{n-1}` に等しい。評価の一意性（`cons_unique`）で任意の評価に移す。
+  - `bad_seed`: `ζ_m` での悪い呼び出しは `ζ_0` での悪い呼び出しである（添字が大きくなると窓 `[A[ζ], A)` は狭くなる: `fsD_mono_eta`、`gamS_mono`）。よって種に悪い呼び出しがなければ、閉包はどの段でも空で、`M[n]` の評価はすべての列で古いエンジンの貼り合わせ `glueZ` に等しい（`qn_glue`）。
+  - `qn_chain_fm`: `M[n]` のどの評価も `FrameMapT1` をみたす（エンジンの 3 回目の実行。基底は `frameMapT1_takeG3` で、その 2 つの仮定は `q ≠ r` では空虚）。
+  - `carry_clean`: 貼り合わせの上では古い生産者が使える（`expStep_frameClosed_t1S`、`expStep_frameOT_t1`、`expStep_bumpDec_t1`、`expStep_rootP_t1`、`G.expStep_ph3c_t1S`、`G.expStep_fc3_t1S`、`expStep_frameMapT1` と `vsmallRAll_of_mapT1`、`expStep_vsmallFS`）。9 個の連言は合同で評価に移る。`expStep_vsmallFS` の残り `VSFRes` は、`vsf_frameS` と `PassRootRes` から出る。`PassRootRes` は標準形では定理である（`passRootRes_of_S1`、`s1Std`）。この場合に残りはない。
+  - `hQN_of_res2`: `HFrameV3 → HQNRes2V3 → HQNInputsV3`。
 - この実行より前の実測。86 集合すべて（空でない 83 集合、19,687,193 行列、`q ≠ r` の源 4,384,740 個、`n = 2, 3`; `tmp/codex/inv3v3_frame_qn_full_20261101.jsonl`、測定 `tmp/codex/inv3v3_frame_qn_audit_20261101.py`）で、どの欄も失敗 0: `before`、`kids`、`vlt`、`window` は悪い呼び出し 173,021 個ずつ; `inn` は証人の対 346,042 個; `rest` は第 1 条件 304,711 件、第 2 条件 676,252 件、第 3 条件 0 件（前件が成り立たない）; `step` は `M[n]` での `Inv3V3` の 23 欄それぞれ（例: `vs` 304,387,097、`vra` 227,180,790、`rootP` 8,769,480）。
-- 悪い呼び出しは接ぎ木の 3 集合 `graftQ1`、`graftQ2`、`graftQ3` にしか現れない（397 + 18,496 + 154,128 = 173,021 件）。残りの空でない 80 集合には悪い呼び出しも証人の対もない。そこでは欄 `inn`、`vlt`、`before`、`kids`、`window`、`rest` は空虚で、中身があるのは `step` だけである。
+- 悪い呼び出しは接ぎ木の 3 集合 `graftQ1`、`graftQ2`、`graftQ3` にしか現れない（397 + 18,496 + 154,128 = 173,021 件）。残りの空でない 80 集合には悪い呼び出しも証人の対もない。そこでは欄 `vlt`、`before`、`kids`、`window`、`rest` は空虚で、`step` は証明済み（`carry_clean`）、`inn` は「証人の対が存在しない」という主張になる（残り `wit`）。
 - この実行での実測（`probe_bad.py`、`probe_cand.py`、`probe_wit.py`; 記録 `*_cap6000.log`: 100 MB 未満の 79 集合それぞれの先頭 6,000 行列、352,927 行列、源 119,521 個）:
   - 候補とは、`v(i) ∈ D`、悪い形、`W_i = A` をみたす列 `i < x`（窓の条件なし）。候補は 10,133 個で、42 集合に現れる。どの候補でも: `i` の行 2 は 0 でない; `r = i + 2`; `i + 1` は `i` のバンプの子; `D` に入る `i` のバンプの孫は `r` だけ。
   - 悪い呼び出しは 5,620 個（すべて `graftQ1`、`graftQ2`）。どの悪い呼び出しでも: その行列の悪い呼び出しはそれ 1 個だけ; `V_i` は 1 項; 窓に入るのはちょうどその項; `V_i < A`; `V_i ◁ A`。
@@ -52,4 +59,5 @@ Lean: `HQNInputsV3`、`QnInputsV3`（`V3T1V3.lean`）; `hQN_of_res`、`HQNResV3`
 - 偽の形（実測、`probe_cand_cap6000.log`）:
   - 「すべての候補で `V_i < A`」は偽: 候補 10,133 個のうち 330 個。最小: `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(5,1,1)(6,0,0)(7,1,1)(8,1,1)(9,0,0)(10,1,1)(11,1,0)(12,1,0)(13,0,0)(10,0,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,0)(8,1,0)`、`i = 19`、`r = 21`。したがって `vlt` には窓の条件が要り、`QnWit` をすべての候補についての主張に替えることはできない。
   - 「すべての候補で、`V_i` の項 `q < A` はどれも `q ◁ A`」は偽: 11,786 項のうち 3,183 項。最小: `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,0)`、`i = 6`、`r = 8`。
-- 古いエンジンの貼り合わせ（`glueZ`、`D` の上では値 `fsD(·, ζ)`）が真の評価になるのは、悪い呼び出しがないときちょうどである。段 `StepT1B` が与えるのは閉包の外での貼り合わせとの一致だけで、`o_{M[n-1]}(r) = ζ_{n-2}` も鎖の穴のデータ（`HoleData`）も与えない。運ぶ欄の古い生産者（`ExpStepT1At`）はこれらを仮定に取る。
+- 悪い呼び出しがない場合の確認（`probe_vsf.py`、`probe_vsf_cap6000.log`、同じ上限つき標本）: 種に悪い呼び出しのない源 116,088 個、ある源 3,433 個（すべて `graftQ1`、`graftQ2`）。変化した `D` の子での `VSmallF` の条件（古い残り `VSFRes`。前者の場合は今は証明済み）は、枠 301,194 + 16,496 件のすべてで成り立つ。
+- 段 `StepT1B` が与えるのは閉包の外での貼り合わせとの一致だけで、`o_{M[n-1]}(r) = ζ_{n-2}` も、任意の評価の `Good3` も与えない。これらは、運ぶ性質を替えてエンジンをもう一度走らせて得た（`qn_chain_o_r`）。同じ手で、標準の評価についての他の事実も段に渡せる。

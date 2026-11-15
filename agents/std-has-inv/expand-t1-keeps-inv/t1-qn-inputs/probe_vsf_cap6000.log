@@ -1,0 +1,87 @@
+{"set": "graftM36.pkl", "n": 6000, "cum": {}}
+{"set": "graftM36x.pkl", "n": 6000, "cum": {"qn.sources clean": 2263, "vsf clean.cases": 9010, "vsf components clean": 112776}}
+{"set": "lift1.pkl", "n": 6000, "cum": {"qn.sources clean": 4174, "vsf clean.cases": 12202, "vsf components clean": 125112}}
+{"set": "lift2.pkl", "n": 6000, "cum": {"qn.sources clean": 6226, "vsf clean.cases": 16486, "vsf components clean": 148317}}
+{"set": "g36_1.pkl", "n": 1102, "cum": {"qn.sources clean": 6593, "vsf clean.cases": 18082, "vsf components clean": 168368}}
+{"set": "g36_2.pkl", "n": 5962, "cum": {"qn.sources clean": 8766, "vsf clean.cases": 28296, "vsf components clean": 443196}}
+{"set": "hunt_found.pkl", "n": 10, "cum": {"qn.sources clean": 8766, "vsf clean.cases": 28296, "vsf components clean": 443196}}
+{"set": "graft36.pkl", "n": 100, "cum": {"qn.sources clean": 8766, "vsf clean.cases": 28296, "vsf components clean": 443196}}
+{"set": "graft36b.pkl", "n": 3461, "cum": {"qn.sources clean": 8766, "vsf clean.cases": 28296, "vsf components clean": 443196}}
+{"set": "graft36c.pkl", "n": 6000, "cum": {"qn.sources clean": 8766, "vsf clean.cases": 28296, "vsf components clean": 443196}}
+{"set": "cex36.pkl", "n": 1, "cum": {"qn.sources clean": 8766, "vsf clean.cases": 28296, "vsf components clean": 443196}}
+{"set": "graft4.pkl", "n": 6000, "cum": {"qn.sources clean": 11329, "vsf clean.cases": 34022, "vsf components clean": 535238}}
+{"set": "graft5.pkl", "n": 6000, "cum": {"qn.sources clean": 13867, "vsf clean.cases": 35876, "vsf components clean": 543289}}
+{"set": "graft2.pkl", "n": 6000, "cum": {"qn.sources clean": 15591, "vsf clean.cases": 40220, "vsf components clean": 582905}}
+{"set": "graft3.pkl", "n": 6000, "cum": {"qn.sources clean": 17191, "vsf clean.cases": 45052, "vsf components clean": 695560}}
+{"set": "graftQ1.pkl", "n": 4540, "cum": {"qn.sources clean": 21427, "vsf clean.cases": 61086, "vsf components clean": 730933, "qn.sources dirty": 304, "vsf dirty.cases": 1646, "vsf components dirty": 2516}}
+{"set": "graftH.pkl", "n": 6000, "cum": {"qn.sources clean": 23087, "vsf clean.cases": 62696, "vsf components clean": 757229, "qn.sources dirty": 304, "vsf dirty.cases": 1646, "vsf components dirty": 2516}}
+{"set": "graftD.pkl", "n": 6000, "cum": {"qn.sources clean": 26112, "vsf clean.cases": 63964, "vsf components clean": 759019, "qn.sources dirty": 304, "vsf dirty.cases": 1646, "vsf components dirty": 2516}}
+{"set": "graftF.pkl", "n": 6000, "cum": {"qn.sources clean": 27935, "vsf clean.cases": 64078, "vsf components clean": 759747, "qn.sources dirty": 304, "vsf dirty.cases": 1646, "vsf components dirty": 2516}}
+{"set": "graftG.pkl", "n": 6000, "cum": {"qn.sources clean": 29433, "vsf clean.cases": 64078, "vsf components clean": 759747, "qn.sources dirty": 304, "vsf dirty.cases": 1646, "vsf components dirty": 2516}}
+{"set": "graftE.pkl", "n": 6000, "cum": {"qn.sources clean": 32341, "vsf clean.cases": 67564, "vsf components clean": 767698, "qn.sources dirty": 304, "vsf dirty.cases": 1646, "vsf components dirty": 2516}}
+{"set": "graftw1.pkl", "n": 6000, "cum": {"qn.sources clean": 32341, "vsf clean.cases": 67564, "vsf components clean": 767698, "qn.sources dirty": 304, "vsf dirty.cases": 1646, "vsf components dirty": 2516}}
+{"set": "graftw2.pkl", "n": 6000, "cum": {"qn.sources clean": 32341, "vsf clean.cases": 67564, "vsf components clean": 767698, "qn.sources dirty": 304, "vsf dirty.cases": 1646, "vsf components dirty": 2516}}
+{"set": "graftQ2.pkl", "n": 6000, "cum": {"qn.sources clean": 35212, "vsf clean.cases": 74018, "vsf components clean": 788832, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftA1.pkl", "n": 6000, "cum": {"qn.sources clean": 38517, "vsf clean.cases": 87098, "vsf components clean": 954154, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftA2.pkl", "n": 6000, "cum": {"qn.sources clean": 40332, "vsf clean.cases": 90652, "vsf components clean": 980482, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftU.pkl", "n": 6000, "cum": {"qn.sources clean": 43227, "vsf clean.cases": 109840, "vsf components clean": 1279112, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftF_a.pkl", "n": 6000, "cum": {"qn.sources clean": 44833, "vsf clean.cases": 110120, "vsf components clean": 1280836, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftF_b.pkl", "n": 6000, "cum": {"qn.sources clean": 46427, "vsf clean.cases": 110416, "vsf components clean": 1282642, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftC.pkl", "n": 6000, "cum": {"qn.sources clean": 48401, "vsf clean.cases": 110416, "vsf components clean": 1282642, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graft_b2.pkl", "n": 6000, "cum": {"qn.sources clean": 50570, "vsf clean.cases": 123568, "vsf components clean": 1624736, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graft_sib.pkl", "n": 3474, "cum": {"qn.sources clean": 50570, "vsf clean.cases": 123568, "vsf components clean": 1624736, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftR.pkl", "n": 6000, "cum": {"qn.sources clean": 53194, "vsf clean.cases": 145892, "vsf components clean": 2042257, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "grafts_ab.pkl", "n": 0, "cum": {"qn.sources clean": 53194, "vsf clean.cases": 145892, "vsf components clean": 2042257, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "Cprime.pkl", "n": 6000, "cum": {"qn.sources clean": 54998, "vsf clean.cases": 148336, "vsf components clean": 2109866, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "b2grow1.pkl", "n": 6000, "cum": {"qn.sources clean": 57887, "vsf clean.cases": 162100, "vsf components clean": 2235453, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "b2grow2.pkl", "n": 6000, "cum": {"qn.sources clean": 60677, "vsf clean.cases": 172346, "vsf components clean": 2333310, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "b2t0test.pkl", "n": 135, "cum": {"qn.sources clean": 60677, "vsf clean.cases": 172346, "vsf components clean": 2333310, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "cbadext.pkl", "n": 3756, "cum": {"qn.sources clean": 60915, "vsf clean.cases": 173144, "vsf components clean": 2334990, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "d3s.pkl", "n": 6000, "cum": {"qn.sources clean": 63415, "vsf clean.cases": 183972, "vsf components clean": 2842469, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "deep2.pkl", "n": 6000, "cum": {"qn.sources clean": 65856, "vsf clean.cases": 194192, "vsf components clean": 3346465, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "deep3.pkl", "n": 6000, "cum": {"qn.sources clean": 68291, "vsf clean.cases": 204302, "vsf components clean": 3842313, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "e3exp.pkl", "n": 6000, "cum": {"qn.sources clean": 69517, "vsf clean.cases": 204302, "vsf components clean": 3842313, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "expP.pkl", "n": 6000, "cum": {"qn.sources clean": 69517, "vsf clean.cases": 204302, "vsf components clean": 3842313, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "ext1.pkl", "n": 6000, "cum": {"qn.sources clean": 70494, "vsf clean.cases": 204308, "vsf components clean": 3842360, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "ext1x.pkl", "n": 6000, "cum": {"qn.sources clean": 72081, "vsf clean.cases": 204716, "vsf components clean": 3854623, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "ext2b2.pkl", "n": 4073, "cum": {"qn.sources clean": 72737, "vsf clean.cases": 208500, "vsf components clean": 3903155, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "ext2b2G.pkl", "n": 1940, "cum": {"qn.sources clean": 72903, "vsf clean.cases": 208632, "vsf components clean": 3904637, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "ext2b2S.pkl", "n": 2133, "cum": {"qn.sources clean": 73393, "vsf clean.cases": 212284, "vsf components clean": 3951687, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "ext2b2Sf.pkl", "n": 0, "cum": {"qn.sources clean": 73393, "vsf clean.cases": 212284, "vsf components clean": 3951687, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "ext2b2St.pkl", "n": 2133, "cum": {"qn.sources clean": 73883, "vsf clean.cases": 215936, "vsf components clean": 3998737, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "ext3s.pkl", "n": 6000, "cum": {"qn.sources clean": 74433, "vsf clean.cases": 215936, "vsf components clean": 3998737, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftA.pkl", "n": 6000, "cum": {"qn.sources clean": 77807, "vsf clean.cases": 224932, "vsf components clean": 4077099, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftAb.pkl", "n": 0, "cum": {"qn.sources clean": 77807, "vsf clean.cases": 224932, "vsf components clean": 4077099, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftAn.pkl", "n": 6000, "cum": {"qn.sources clean": 81181, "vsf clean.cases": 233928, "vsf components clean": 4155461, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftB.pkl", "n": 6000, "cum": {"qn.sources clean": 83945, "vsf clean.cases": 236536, "vsf components clean": 4187004, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftBb.pkl", "n": 756, "cum": {"qn.sources clean": 84341, "vsf clean.cases": 237880, "vsf components clean": 4201368, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftBb2.pkl", "n": 6000, "cum": {"qn.sources clean": 86868, "vsf clean.cases": 241004, "vsf components clean": 4283587, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftBb2G.pkl", "n": 6000, "cum": {"qn.sources clean": 89410, "vsf clean.cases": 243712, "vsf components clean": 4380814, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftBb2S.pkl", "n": 6000, "cum": {"qn.sources clean": 92460, "vsf clean.cases": 249476, "vsf components clean": 4429457, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftBb2Sf.pkl", "n": 468, "cum": {"qn.sources clean": 92712, "vsf clean.cases": 250436, "vsf components clean": 4437269, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftBb2St.pkl", "n": 6000, "cum": {"qn.sources clean": 95762, "vsf clean.cases": 256200, "vsf components clean": 4485912, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftBb2St_g0.pkl", "n": 2738, "cum": {"qn.sources clean": 95762, "vsf clean.cases": 256200, "vsf components clean": 4485912, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftBb2St_g1.pkl", "n": 6000, "cum": {"qn.sources clean": 101762, "vsf clean.cases": 266388, "vsf components clean": 4791435, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftBb2St_g2.pkl", "n": 2711, "cum": {"qn.sources clean": 101762, "vsf clean.cases": 266388, "vsf components clean": 4791435, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftBb2St_p0.pkl", "n": 2711, "cum": {"qn.sources clean": 101762, "vsf clean.cases": 266388, "vsf components clean": 4791435, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftBb2St_p1.pkl", "n": 3064, "cum": {"qn.sources clean": 104826, "vsf clean.cases": 279692, "vsf components clean": 5057514, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftBb2St_x0.pkl", "n": 2708, "cum": {"qn.sources clean": 104826, "vsf clean.cases": 279692, "vsf components clean": 5057514, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftBb2St_x1.pkl", "n": 5772, "cum": {"qn.sources clean": 107890, "vsf clean.cases": 292996, "vsf components clean": 5363920, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftBb2St_x2.pkl", "n": 2673, "cum": {"qn.sources clean": 107890, "vsf clean.cases": 292996, "vsf components clean": 5363920, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftBn.pkl", "n": 6000, "cum": {"qn.sources clean": 110654, "vsf clean.cases": 295604, "vsf components clean": 5395463, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "graftBn2.pkl", "n": 6000, "cum": {"qn.sources clean": 113418, "vsf clean.cases": 298212, "vsf components clean": 5427006, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "shapegrow.pkl", "n": 2372, "cum": {"qn.sources clean": 114775, "vsf clean.cases": 301110, "vsf components clean": 5499247, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "std_a.pkl", "n": 6000, "cum": {"qn.sources clean": 115414, "vsf clean.cases": 301142, "vsf components clean": 5499407, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "std_ab2.pkl", "n": 67, "cum": {"qn.sources clean": 115431, "vsf clean.cases": 301152, "vsf components clean": 5499433, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "std_ab2G.pkl", "n": 41, "cum": {"qn.sources clean": 115437, "vsf clean.cases": 301152, "vsf components clean": 5499433, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "std_ab2S.pkl", "n": 26, "cum": {"qn.sources clean": 115448, "vsf clean.cases": 301162, "vsf components clean": 5499459, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "std_an2.pkl", "n": 6000, "cum": {"qn.sources clean": 116088, "vsf clean.cases": 301194, "vsf components clean": 5499619, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+{"set": "t0ext.pkl", "n": 6000, "cum": {"qn.sources clean": 116088, "vsf clean.cases": 301194, "vsf components clean": 5499619, "qn.sources dirty": 3433, "vsf dirty.cases": 16496, "vsf components dirty": 36368}}
+=== totals over 79 sets, 352927 matrices (CAP=6000)
+qn.sources clean 116088
+qn.sources dirty 3433
+vsf clean.cases 301194
+vsf components clean 5499619
+vsf components dirty 36368
+vsf dirty.cases 16496
+=== smallest failures
