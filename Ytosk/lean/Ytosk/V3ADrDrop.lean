@@ -15,7 +15,9 @@
   frame `g_levelBI`, `bump_relBI`, `bump_dropBI` is a copy of `g_levelB2`, `bump_relB2`, `bump_dropB2` of WfSdP2.lean.
 - `hDropInputsV3_of_I : HDropInputsI → HDropInputsV3`, where `HDropInputsI` has the inputs `HardArgI`, the shape of `ws`,
   `WeakCSBump`, `WeakCSUpg`, `ab`, `ua`.
-- `ua` is needed only for the canonical last term `W = bumpW M ρ k` (`UpgAbsC`, `ua_of_upgAbsC`).
+- `ua` is needed only for the canonical last term `W = bumpW M ρ k` (`UpgAbsC`, `ua_of_upgAbsC`), and only when `W` is not
+  below `ε_0` (`UpgAbsE`, `upgAbsC_of_E`). Below `ε_0` a standard term has `CS` (`cs_of_lt_E0`), which removes these
+  instances from `WeakCSBump`.
 - `ab` is proved at a column that has `x` as a bump child and whose earlier bump terms do not change (`bumpAbs_lost`);
   the residual is `BumpAbsR`.
 - `hard_descent`, `hard_descent2`: `HardArgI` follows from its gap form `HardGapI` (only the components that are not components
@@ -335,12 +337,53 @@ theorem po_of_hardI {i : Nat} (hi : i < x) (hv : PV2 M ρ ρ' i)
 
 end
 
+/-! ## Below `ε_0` -/
+
+/-- **A standard term below `ε_0` has `CS`**: its components at the level `0` are below `Ω_1`. -/
+theorem cs_of_lt_E0 : ∀ {t : T}, isOT t = true → t < E0 → CS t
+  | z, _, _ => fun g hg => by simp [comps] at hg
+  | psi a b c, hot, hlt => by
+    obtain ⟨rfl, hb⟩ := lt_E0_iff.mp hlt
+    obtain ⟨_, _, hc, hhead, hcomps⟩ := isOT_psi_iff.mp hot
+    have hcE : c < E0 := by
+      cases c with
+      | z => exact T.z_lt_psi _ _ _
+      | psi a' b' c' =>
+        have hle : psi a' b' z ≤ psi z b z := hhead
+        have ha' : a' = z := by
+          rcases (le_iff _ _).mp hle with h | h
+          · rcases psi_lt_psi.mp h with h | ⟨h, _⟩ | ⟨h, _, _⟩
+            · exact absurd h (T.not_lt_z _)
+            · exact h
+            · exact h
+          · simp only [psi.injEq] at h; exact h.1
+        subst ha'
+        have hb' : b' ≤ b := by
+          rcases (le_iff _ _).mp hle with h | h
+          · rcases psi_lt_psi.mp h with h | ⟨_, h⟩ | ⟨_, h, _⟩
+            · exact absurd h (T.not_lt_z _)
+            · exact le_of_lt h
+            · exact le_of_eq h
+          · simp only [psi.injEq] at h; exact le_of_eq h.2.1
+        exact lt_E0_iff.mpr ⟨rfl, lt_of_le_of_lt hb' hb⟩
+    have ih := cs_of_lt_E0 hc hcE
+    intro g hg
+    simp only [comps, List.mem_append] at hg
+    rcases hg with hg | hg
+    · rw [if_neg (show ¬ lt z z = true from T.lt_irrefl' z)] at hg
+      simp only [List.mem_cons, List.append_nil] at hg
+      rcases hg with rfl | hg
+      · exact hb
+      · exact lt_trans (hcomps g hg) hb
+    · exact ih g hg
+
 /-! ## The bump frame with the inductive forms of the component condition -/
 
-/-- **The component condition at a bump-type column** (the part of `WeakCS2` used in the bump frame). -/
+/-- **The component condition at a bump-type column** (the part of `WeakCS2` used in the bump frame), for a standard
+`v′(i)` that is not below `ε_0` (below `ε_0` it has `CS`, `cs_of_lt_E0`). -/
 def WeakCSBump (M : Mat) (x : Nat) (ρ ρ' : Valn) : Prop :=
   ∀ i, i < x → entry M 1 i ≠ 0 → entry M 2 i ≠ 0 → ChgX M x false i →
-    ¬ LhdE (ρ'.v i) (ρ.v i) → WCSP2 M ρ i (ρ'.v i)
+    ¬ LhdE (ρ'.v i) (ρ.v i) → isOT (ρ'.v i) = true → ¬ ρ'.v i < E0 → WCSP2 M ρ i (ρ'.v i)
 
 /-- **The component condition at an upgrade source** (the part of `WeakCS2` used in the `v` step at a column `i` with
 `i + 1 < x` and row 2 zero that upgrades to `k`): when `v(k)` changes weakly (`PV2` at `k` is known) and `v′(k)` does
@@ -394,7 +437,15 @@ theorem shapeSrcB_of_I {M : Mat} {x : Nat} {ρ ρ' : Valn} (hI : BumpWeakShapeI 
     shape_at hI h1 h2 hj hjb hk hok hkx (fun h => hD k h) hxi hxc
 
 theorem WeakCS2.toBump {M : Mat} {x : Nat} {ρ ρ' : Valn} (h : WeakCS2 M x ρ ρ') : WeakCSBump M x ρ ρ' :=
-  fun i hi _ _ _ hl => h i hi hl
+  fun i hi _ _ _ hl _ _ => h i hi hl
+
+/-- The component condition at a bump-type column, from `WeakCSBump`. -/
+theorem WeakCSBump.at {M : Mat} {x : Nat} {ρ ρ' : Valn} (h : WeakCSBump M x ρ ρ') {i : Nat} (hi : i < x)
+    (h1 : entry M 1 i ≠ 0) (h2 : entry M 2 i ≠ 0) (hCv : ChgX M x false i)
+    (hl : ¬ LhdE (ρ'.v i) (ρ.v i)) (hot : isOT (ρ'.v i) = true) : WCSP2 M ρ i (ρ'.v i) := by
+  by_cases hE : ρ'.v i < E0
+  · exact Or.inl (cs_of_lt_E0 hot hE)
+  · exact h i hi h1 h2 hCv hl hot hE
 
 theorem WeakCS2.toUpg {M : Mat} {x : Nat} {ρ ρ' : Valn} (h : WeakCS2 M x ρ ρ') : WeakCSUpg M x ρ ρ' :=
   fun i k hi _ _ e' e _ hl _ => by
@@ -804,7 +855,7 @@ theorem bump_relBI {M : Mat} {x : Nat} (hx : x + 1 = M.length)
         rcases hkx with ⟨hk1, hk2⟩ | hk'
         · exact Or.inl ⟨hk1, hk2, hli⟩
         · exact Or.inr hk'
-      have hwc := hWCb i hi h1 h2 hCv hli
+      have hwc := hWCb.at hi h1 h2 hCv hli hv'ot
       have hωle : omega G' ≤ omega G := omega_le_omega hG'ot hGot hWk
       have hotL : ∀ t ∈ one :: (Pl ++ [omega G']), isOT t = true := fun t ht => by
         rcases List.mem_cons.mp ht with rfl | ht
@@ -1630,6 +1681,28 @@ theorem ua_of_upgAbsC {M : Mat} {ρ : Valn} (hC : Cons M ρ) (hG : Good3 M ρ) (
   rw [hWe]
   exact h i k hi hu
 
+/-- **`UpgAbsC` when the bump term of `k` is not below `ε_0`.** Below `ε_0` every smaller standard term is `◁`
+(`lhd_lt_small`), so the strong alternative holds. -/
+def UpgAbsE (M : Mat) (ρ : Valn) : Prop :=
+  ∀ i k, i + 1 = M.length - 1 → upg M i = some k → ¬ bumpW M ρ k < E0 →
+    (∀ q ∈ summands (vOpt ρ (par M 1 i)), q < bumpW M ρ k → Lhd z q (bumpW M ρ k)) ∨
+      WCSP2 M ρ i (add (vOpt ρ (par M 1 i)) one)
+
+theorem UpgAbsC.toE {M : Mat} {ρ : Valn} (h : UpgAbsC M ρ) : UpgAbsE M ρ :=
+  fun i k hi hu _ => h i k hi hu
+
+theorem upgAbsC_of_E {M : Mat} {ρ : Valn} (hG : Good3 M ρ) (hl : 2 ≤ M.length) (h : UpgAbsE M ρ) :
+    UpgAbsC M ρ := by
+  intro i k hi hu
+  by_cases hE : bumpW M ρ k < E0
+  · left
+    have hVot : isOT (vOpt ρ (par M 1 i)) = true := by
+      cases hp : par M 1 i with
+      | none => rfl
+      | some m => exact hG.ot_v m (by have := par_lt M 1 i m hp; omega)
+    exact fun q hq hlt => lhd_lt_small (isOT_mem_summands hVot hq) hE hlt
+  · exact h i k hi hu hE
+
 /-- **The weak side alone** (a stronger form of `UpgAbsC`; measured with 0 failures, see `agents/std-has-inv/
 drop-keeps-inv/upg-abs`): whenever `x − 1` upgrades, `v(P_1(x − 1)) + 1` has the weak component condition. -/
 def UpgSide (M : Mat) (ρ : Valn) : Prop :=
@@ -1656,9 +1729,10 @@ def HBumpWeakSrc : Prop :=
 def HBumpAbs : Prop :=
   ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk → BumpAbsR M (M.length - 1) ρ
 
-/-- Residual `ua`: the absorption at the upgrade of `x − 1` (canonical form), or its weak route. -/
+/-- Residual `ua`: the absorption at the upgrade of `x − 1` (canonical form, bump term not below `ε_0`), or its weak
+route. -/
 def HUpgAbsC : Prop :=
-  ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk → UpgAbsC M ρ
+  ∀ M ρ rk, Std M → M ≠ SRO → 2 ≤ M.length → Inv3V3 M ρ rk → UpgAbsE M ρ
 
 theorem hDropInputsI_of_parts (hH : HHardGap) (hW : HBumpWeakSrc) (hA : HBumpAbs) (hU : HUpgAbsC) :
     HDropInputsI :=
@@ -1672,7 +1746,7 @@ theorem hDropInputsI_of_parts (hH : HHardGap) (hW : HBumpWeakSrc) (hA : HBumpAbs
         (hW M ρ rk hM hS hl I).1,
       (hW M ρ rk hM hS hl I).2.1, (hW M ρ rk hM hS hl I).2.2,
       bumpAbsCB2_of_R hx I.good (hA M ρ rk hM hS hl I),
-    ua_of_upgAbsC I.cons I.good hl (hU M ρ rk hM hS hl I)⟩
+    ua_of_upgAbsC I.cons I.good hl (upgAbsC_of_E I.good hl (hU M ρ rk hM hS hl I))⟩
 
 /-- **`HDropInputsV3` from the four residuals** `HHardGap`, `HBumpWeakSrc`, `HBumpAbs`, `HUpgAbsC`. -/
 theorem hDropInputsV3_of_parts (hH : HHardGap) (hW : HBumpWeakSrc) (hA : HBumpAbs) (hU : HUpgAbsC) :
@@ -1686,6 +1760,7 @@ theorem parts_of_hDropInputsV3 (h : HDropInputsV3) : HHardGap ∧ HBumpWeakSrc �
       WeakCS2.toUpg (h M ρ rk hM hS hl I).ws.2⟩,
     fun M ρ rk hM hS hl I => BumpAbsCB2.toR (h M ρ rk hM hS hl I).ab,
     fun M ρ rk hM hS hl I => by
+      apply UpgAbsC.toE
       intro i k hi hu
       have hiM : i < M.length := by omega
       obtain ⟨_, _, _, _, hv, hs⟩ := upg_target_val I.cons I.good hiM hu
@@ -1701,6 +1776,8 @@ theorem parts_of_hDropInputsV3 (h : HDropInputsV3) : HHardGap ∧ HBumpWeakSrc �
 #print axioms hard_descent2
 #print axioms weakCS2_of_drop
 #print axioms shapeI_of_D
+#print axioms cs_of_lt_E0
+#print axioms upgAbsC_of_E
 #print axioms bumpAbsCB2_of_R
 #print axioms hDropInputsV3_of_I
 #print axioms hDropInputsV3_of_parts
