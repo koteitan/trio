@@ -21,7 +21,7 @@
 - `hard` は、ある区間の成分についての主張に帰着した（`hard-gap`）。
 - `ws`: 後半（`WeakCS2`）は最後の列を除く補題の結論から出て、2 種類の列でだけ要る。前半は弱い源 `k = x − 1` について証明済み（`bump-weak-src`）。
 - `ua`: 標準の最後の項だけが要る（`upg-abs`）。
-- `ab` は元のまま（`bump-abs`）。
+- `ab` は、`x` を bump の子に持ち、それより前の bump の項が変わらない列で証明済み（`bump-abs`）。
 
 Lean: `HDropInputsV3`, `DropInputsV3`, `dropV3_of_inputs`, `hDropV3_of_inputs` (`V3DropV3.lean`), `hDropInputsV3_of_parts`, `parts_of_hDropInputsV3`, `hDropInputsV3_of_I`, `HDropInputsI`, `drop_all_hardWIB` (`V3ADrDrop.lean`), `HardArg` (`V3DropStrong.lean`), `VSmallNew` (`V3DropMain.lean`), `BumpWeakSrcB2` (`WfSdP2.lean`), `BumpAbsCB2` (`WfSdH4.lean`)
 
@@ -30,7 +30,7 @@ Lean: `HDropInputsV3`, `DropInputsV3`, `dropV3_of_inputs`, `hDropV3_of_inputs` (
 - ✅ [vst-from-drop](vst-from-drop/README-ja.md) — 入力 `vst`（`VSmallNew`）は、子での最後の列を除く補題の結論と `M` の `VSmallF` から出る
 - 🚨 [hard-gap](hard-gap/README-ja.md) — 子の高い部分が下がる書き換えの枠で、新しい引数の成分のうち古い子より大きいものは、新しい状態以下（`HHardGap`）
 - 🚨 [bump-weak-src](bump-weak-src/README-ja.md) — `x` が数える子のとき bump の子の下に深い弱い源はなく、弱く変わった `v′` は bump 型の列と上げの元で弱い成分の条件を満たす（`HBumpWeakSrc`）
-- 🚨 [bump-abs](bump-abs/README-ja.md) — 変わる bump の項で、`v(P_1 i)` の加数は `◁` で吸収される、または弱い道が成り立つ（`HBumpAbs`）
+- 🚨 [bump-abs](bump-abs/README-ja.md) — 変わる bump の項で、葉の bump の子が消える場合を除いて、`v(P_1 i)` の加数は `◁` で吸収される、または弱い道が成り立つ（`HBumpAbs`）
 - 🚨 [upg-abs](upg-abs/README-ja.md) — `x − 1` の上げが消えるところで、`v(P_1(x − 1))` の加数は `◁` で吸収される、または弱い条件が成り立つ（`HUpgAbsC`）
 
 ## ポイント
@@ -46,7 +46,7 @@ Lean: `HDropInputsV3`, `DropInputsV3`, `dropV3_of_inputs`, `hDropV3_of_inputs` (
   - `ua`: `pv_of_hardW2` の `i = x − 1` で、`x − 1` の上げが消え、吸収が成り立たないとき。
 - `ρ′` については前もって何も分からない。`M.take x` の不変条件は最後の列を除く補題から出す（`prefix_inv`）。入力を証明するときに使えるのは、`Inv3V3 M ρ rk`、構造 `SInv M`、`Cons (M.take x) ρ′`、`chg_off`（`ChgX` の外では値が同じ）、`chg_struct` である。
 - うまくいった方法（2026-11-15）。最後の列を除く補題は、`M.take x` の呼び出しの順位についての帰納法である。入力は 1 つの呼び出しで使い、そこでは順位の小さい呼び出しすべての結論（`PO`・`PV2`）が分かっている。だから入力は、これらを前提に加えた帰納的な形に置き換えられる。これらから出る入力は入力でなくなる。`V3ADrDrop.lean` に、帰納法の定理の写しをこの変更つきで置いた: `po_of_hardI`・`pv_of_hardWI`・`drop_all_hardWI`（元は `WfDrE1.lean` の `po_of_hard2`・`pv_of_hardW2`・`drop_all_hardW2`）と、bump の枠 `g_levelBI`・`bump_relBI`・`bump_dropBI`（元は `WfSdP2.lean` の `g_levelB2`・`bump_relB2`・`bump_dropB2`）。帰納法のあとで、元の欄を結論から取り戻す（`vsmallNew_of_drop`・`hardArg_of_I`・`weakCS2_of_drop`・`shapeSrcB_of_I`）。これで型は `HDropInputsV3` と正確に一致する。
-- 狭める限界。型 `DropInputsV3` を正確に作らなければならないので、欄を狭められるのは、狭い形と最後の列を除く補題の結論から元の欄が出るときだけである。`vst`・`hard`・`ws` の両方の部分ではこれができる（`PV2` の弱い場合が `WCSP2` と `CntX` を含む）。`ab` と `ua` ではできない。`v′(i) ⊴ v(i)` のとき結論は吸収について何も言わず、`ab` は帰納法が使わないガードも含む。`ab`・`ua` をさらに狭めるには型 `DropInputsV3` を変える必要がある（オーケストレーターの判断）。帰納法そのものが要るのは、`ab` は `σ′ = ρ′`・`i < x`・`StrongG` の場合だけ、`ua` の弱い側は吸収が成り立たない場合だけである。
+- 狭める限界。型 `DropInputsV3` を正確に作らなければならないので、欄を狭められるのは、狭い形と最後の列を除く補題の結論から元の欄が出るときだけである。`vst`・`hard`・`ws` の両方の部分ではこれができる（`PV2` の弱い場合が `WCSP2` と `CntX` を含む）。`ab` と `ua` のうち帰納法が使わない部分ではできない。`v′(i) ⊴ v(i)` のとき結論は吸収について何も言わず、`ab` は帰納法が使わないガードも含む。これらの部分を外すには型 `DropInputsV3` を変える必要がある（オーケストレーターの判断）。帰納法そのものが要るのは、`ab` は `σ′ = ρ′`・`i < x`・`StrongG` の場合だけ、`ua` の弱い側は吸収が成り立たない場合だけである。`ab`・`ua` のうち直接証明できた場合は残りから外せる（`ab` の、葉の bump の子が消える場合で行った）。
 - 項の補題 `comps_small_of_lhd`（`V3ADrDrop.lean`）: `v′ ◁ v` で `v′` が標準形、`v` の段 `a` の成分がすべて `Ω_v` 以下または `B` 以下なら、`v′` の段 `a` の成分はすべて `Ω_{v′}` 以下または `B` 以下。証明は悪い成分の大きさについての降下で、`◁` の定義の `c` に悪い成分の先頭の添字を選ぶ。同じ降下で、`c` に悪い成分そのものを選ぶと `hard_descent` が出る。
 - 元の形での実測（欄ごと。`probe_inputs.py`。100 MB 未満の 79 集合のそれぞれから最大 3,000 個の無作為な標本、195,821 行列。ログ `log_inputs_cap3000.txt`）: `hard` 348,634 件、`vst` 500,824 件、`ws` の形 6,571 件、`ws` の成分の条件 56,497 件、`ab` 5,085 件、`ua` 106,944 件。どの欄も例外 0。100 MB を超える 7 集合はここでは測っていない。4 つの残りは元の入力から Lean で出る（`parts_of_hDropInputsV3`）ので、元の入力の以前の測定がそのまま当てはまる。
 - 以前に見つかった偽の形: 上げでの強い吸収（`UpgAbsX`）、形 `HDropU`（特別な族 `Bad2` を展開した行列で破れる）。今の入力は弱めた条件（`WCS2`・`BumpAbsCB2`）を使う。
