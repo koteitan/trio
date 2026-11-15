@@ -26,7 +26,7 @@ No children. This lemma is a leaf.
 
 ## Points
 
-- Interface: the Lean statement (`Ytosk/lean/Ytosk/V3ALbESet.lean`, namespace `Ytosk.ALbE`; green, `leanman check` exit 0, axioms `propext`, `Classical.choice`, `Quot.sound`; the module `Ytosk.V3ALbESet` is built and can be imported). `M` is the old matrix `A`, `ρ` its valuation, `σ` the valuation of `N = A[n]` (any valuation), `D`, `E : Bool → Nat → Prop` (`true` = `o`, `false` = `v`), `Bo`, `Bv : Nat → Prop`, `X : Nat` (for `t = 2`: `X = x`).
+- Interface: the Lean statement (`Ytosk/lean/Ytosk/V3ALbESet.lean`, namespace `Ytosk.ALbE`; green, `leanman check` exit 0, axioms `propext`, `Classical.choice`, `Quot.sound`; the module `Ytosk.V3ALbESet` is built and can be imported). `M` is the old matrix `A`, `ρ` its valuation, `σ` the valuation of `N = A[n]` (any valuation), `D`, `E : Bool → Nat → Prop` (`true` = `o`, `false` = `v`), `Bo`, `Bv : Nat → Prop`, `X : Nat` (for `t = 2`: `X = x`, or `X = r + 1` with the base `(o, r)`).
 
   ```
   theorem lb_engine_chain' (hC : Cons M ρ) (hG : Good3 M ρ) (hRM : Rk M rkM)
@@ -69,10 +69,10 @@ No children. This lemma is a leaf.
   - Frame types on the walk: last counted child 747,336; subscript only 181,647; bump frame 181,647; upgrade frame 66,921.
   - `hLeaf` at the frame above `rb` (when it is an `o` frame; 72,925 frames): the first alternative (`σ.o i ≤ ρ.o i`) holds in every instance. cnt and upg: the third alternative holds in every instance too. bump: with base `(o, q)` only the first holds (15,030); with base `(o, P_0(q))` the third holds as well.
   - `hSo`, `hSv` (single / standard form of the new values on the walk) and the relation at `(o, Rt)` hold in every pair.
-- False forms (found by `probe_set.py` and `probe_walk.py`; the READMEs of `lb-t2-bump` and `lb-t2-upg` state the bounds at these calls from a measurement with `n = 2, 3` only):
+- False forms (found by `probe_set.py` and `probe_walk.py`; the earlier measurement `tmp/claude/t2base.py` used `n = 2, 3` only; the agents of `lb-t2-bump` and `lb-t2-upg` found the same independently, with counts, see their READMEs):
   - `RS` at the `v` bases `(v, q)` (bump) and `(v, x − 1)` (upg) is false already for `n = 2`: the last summand `W` of the old value has a successor argument (`W = ω^(P + 1)` for bump, `W = ω` for upg), so the field `isSucc y = false` of `RO` fails. Smallest: bump `(0,0,0)(1,1,1)(2,1,1)` (`v_A(1) = ω^2`, `v_N(1) = ω`); upg `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)` (`v_A(6) = ω`, `v_N(6) = 1`).
-  - The lower bound at `(v, q)` and at `(o, q)` in class bump is false for `n ≥ 4`. `(0,0,0)(1,1,1)(2,1,1)`, `n = 4`: `v_A(1) = ω^2`, `v_N(1) = ω`, `fsD(v_A(1), 2) = ω·2`; `o_A(1) = Ω_{ω^2}`, `o_N(1) = ψ_ω(Ω_{ω·4})`, `fsD(o_A(1), 2) = Ω_{ω·2} > o_N(1)`. At `(o, 0) = (o, P_0(q))` the trigger extracts `Ω_{ω·4}` and the bound holds.
-  - The lower bound at `(v, x − 1)` and at the `o` calls between `x − 1` and `q` in class upg is false for `n ≥ 4`. `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)`, `n = 4`: `v_A(6) = ω → 1`, `o_A(6) = Ω_ω → Ω_1`, `o_A(4) = ψ_{ω^2}(Ω_ω) → ψ_{ω^2}(Ω_1)`, and `fsD(·, 2)` of the old values is larger. The bound holds at `(o, q) = (o, 0)`.
+  - The lower bound at `(v, q)` and at `(o, q)` in class bump is false for `n ≥ 4`. `(0,0,0)(1,1,1)(2,1,1)`, `n = 4`: `v_A(1) = ω^2`, `v_N(1) = ω`, `fsD(v_A(1), 2) = ω·2`; `o_A(1) = Ω_{ω^2}`, `o_N(1) = ψ_ω(Ω_{ω·4})`, `fsD(o_A(1), 2) = Ω_{ω·2} > o_N(1)`. At `(o, 0) = (o, P_0(q))` the bound holds: `o_N(0) = ψ_0(Ω_{ω·4})`, `fsD(o_A(0), 2) = ψ_0(Ω_{ω·2})`.
+  - The lower bound at `(v, x − 1)`, at `(o, x − 1)` and at a call between `x − 1` and `q` in class upg is false for `n ≥ 4`. `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)` (`x − 1 = 6`, `q = 0`), `n = 4`: `v_A(6) = ω → 1`, `o_A(6) = Ω_ω → Ω_1`, `o_A(4) = ψ_{ω^2}(Ω_ω) → ψ_{ω^2}(Ω_1)`, and `fsD(·, 2)` of the old values is larger. The bound holds at `(o, q) = (o, 0)`.
   - For `n = 2, 3` these bounds hold only because `fsD(·, 0)` and `fsD(·, 1)` are small. Measure with `n ≥ 4`.
 - The proof is the proof of `lb_engine_gen` with `σ` in place of the glued valuation: `oRhs_frame_gen`, `v_upgQ`, `v_bumpQ` are already stated for an arbitrary second valuation. The bump term of `σ` is computed inside the proof (`sib_before_lt` gives that the children of an earlier bump child lie below `X`).
 - In `t = 0` the glued valuation `glueQ` turned out to equal `σ` on every column. Stating the engine directly with `σ` removes that detour.
