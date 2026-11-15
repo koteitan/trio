@@ -19,8 +19,8 @@ No children. This lemma is a leaf.
 ## Points
 
 - Where the drop-side absorption holds at `g`, `AbsAt M N g` is proved: `W_T(g) ≤ W_N(g)` (`t0_mono_seedG`), so the window of `AbsAt` lies inside the drop-side window (`absAt_of_drop_mono`). Only the failing case is left.
-- No instance of the premise in the measurements (`../../resid.py`, exact `◁`): on all matrices of the 79 sets below 100 MB (139,963 S2 configurations) the drop-side window at `g` is nonempty in 202 configurations, always with `q ◁ W_M(g)`; in the five big sets measured (93,969 S2 configurations, `../../resid_big.log`) it is nonempty in 220, always with `q ◁ W_M(g)`. So the statement is not tested by any instance.
-- The conclusion itself, without the premise: the window of `AbsAt M N g` (`n = 2, 3`) is nonempty in 90 instances on the 79 sets and in 131 on the five big sets, always with `q ◁ W_M(g)`.
+- No instance of the premise in the measurements (`../../resid.py`, exact `◁`): on all matrices of the 79 sets below 100 MB (139,963 S2 configurations) the drop-side window at `g` is nonempty in 202 configurations, always with `q ◁ W_M(g)`; in the seven big sets (125,242 S2 configurations, `../../resid_big.log`) it is nonempty in 280, always with `q ◁ W_M(g)`. So the statement is not tested by any instance.
+- The conclusion itself, without the premise: the window of `AbsAt M N g` (`n = 2, 3`) is nonempty in 90 instances on the 79 sets and in 138 on the seven big sets, always with `q ◁ W_M(g)`.
 - What the drop inputs give in the failing case (`weak_of_absDrop_failT`, `V3AT0SeedR2.lean`): `WkVA (v_τ(g)) (v_M(g))`, `WCSP2 M ρ g (v_τ(g))`, and `g` has no counted child in `M`.
 - It is the statement of [abs-weak](../../../t0-absorb/abs-weak/README.md) at the column `g`, with the conclusion `AbsAt` alone: S2 asks for `v_N(g) ◁ v_M(g)`, which the two shapes of `abs-weak` do not give.
 - Not examined: whether the premise can hold at all in an S2 configuration.

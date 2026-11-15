@@ -5,6 +5,8 @@ For every bump-type column i < r where the drop-side absorption fails (some summ
 W_T <= q < W_M and not q <| W_M):
   W_N = W_M  (then the window of AbsAt is empty; proved in Lean for the columns whose v does not depend on x)
   AbsAt, BadAbsShape, UpgAbsShape
+  BadShape1 M i (the part of BadAbsShape that speaks of M alone)
+  T0AbsWeakRes4: BadShape1 M i, or for n = 2, 3: AbsAt or UpgAbsShape
 The matrix M[n] is evaluated only at the steps that have such a column.
 usage: CAP=10000 nice -n 15 python3 weak_dep.py OUT.log set1.pkl ...      (one process)"""
 import sys
@@ -13,6 +15,12 @@ from common import *
 from pv2 import load
 sys.path.insert(0, '/home/koteitan/proofs/trio/agents/std-has-inv/expand-t0-keeps-inv/t0-absorb')
 from absorb import bad_abs_shape, upg_abs_shape
+def shape1(C, i):
+    m = C.e.par(0, i)
+    if m is None or C.e.par(1, i) != m or C.CL(i): return False
+    clm = C.CL(m)
+    if not clm or clm[-1] != i: return False
+    return all(C.upg(j) != i for j in range(len(C.M)))
 def measure(m, cnt, ex):
     M = list(map(tuple, m))
     if not M < SRO: return
@@ -34,6 +42,9 @@ def measure(m, cnt, ex):
         if tw and not all(lhd(q, WM) for q in tw): bad.append(i)
     if not bad: return
     cnt['steps with a failing column'] += 1
+    s1 = {i: shape1(C, i) for i in bad}
+    alt = {i: True for i in bad}
+    for i in bad: cnt['failing column: BadShape1 M i = %s' % s1[i]] += 1
     for n in (2, 3):
         CN = Ctx(expand(M, n))
         if not CN.ok: cnt['N eval fails'] += 1; continue
@@ -49,6 +60,13 @@ def measure(m, cnt, ex):
             if WN != WM:
                 ok = absat or bs or us
                 cnt['T0AbsWeakRes3 (W_N != W_M)=%s' % ok] += 1
+            if not (absat or us): alt[i] = False
+            if s1[i] != bs: cnt['BadShape1 M i and BadAbsShape M N i differ'] += 1
+    for i in bad:
+        ok4 = s1[i] or alt[i]
+        key = 'T0AbsWeakRes4=%s (BadShape1 %s, AbsAt or UpgAbsShape for n = 2, 3: %s)' % (ok4, s1[i], alt[i])
+        cnt[key] += 1
+        if key not in ex or len(M) < ex[key][0]: ex[key] = (len(M), mstr(M), 'i=%d r=%d' % (i, r))
 if __name__ == '__main__':
     CAP = int(os.environ.get('CAP', '0'))
     outf = sys.argv[1]
