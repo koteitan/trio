@@ -20,6 +20,7 @@ Lean: `HSibColV3`, `SibColU3`, `sibColU_of_3` (`V3SibColLeaf.lean`), `decPSibM_o
 
 ## ツリー
 
+- 🟡 [step-mono](step-mono/README-ja.md) — 展開の歩で、最後の列より前の値は増えない: `i < x` で `v_N(i) ≤ v_M(i)`（`StepMonoV3`）
 - 🟡 [pair-before-copies](pair-before-copies/README-ja.md) — `P_0(x) ≠ P_1(x)` である型 `t = 1` の歩で、`M[n]` の写しより前の兄弟の組について `v_N(w) ≤ v_M(w)`（`StepMonoSib1N`）
 - 🟡 [pair-in-copies](pair-in-copies/README-ja.md) — 型 `t = 1` の歩で、`M[n]` の写しに届く兄弟の組について `v_N(w) ≤ v_N(u)`（`SibCopyU1`）
 

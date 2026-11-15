@@ -20,6 +20,7 @@ Lean: `HSibColV3`, `SibColU3`, `sibColU_of_3` (`V3SibColLeaf.lean`), `decPSibM_o
 
 ## Tree
 
+- 🟡 [step-mono](step-mono/README.md) — at an expansion step the values before the last column do not grow: `v_N(i) ≤ v_M(i)` for `i < x` (`StepMonoV3`)
 - 🟡 [pair-before-copies](pair-before-copies/README.md) — at a step of type `t = 1` with `P_0(x) ≠ P_1(x)`, for a sibling pair of `M[n]` before the copies, `v_N(w) ≤ v_M(w)` (`StepMonoSib1N`)
 - 🟡 [pair-in-copies](pair-in-copies/README.md) — at a step of type `t = 1`, for a sibling pair of `M[n]` that reaches the copies, `v_N(w) ≤ v_N(u)` (`SibCopyU1`)
 
