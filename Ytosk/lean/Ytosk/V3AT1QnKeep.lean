@@ -14,6 +14,8 @@ argument of the child at the subscript of the column). Then `c` upgrades to `i`.
   `HQNBadV3` (the four fields `vlt`, `window`, `rest`, `carry`, asked only when there is a bad call at the seed).
 - `EqUpg M ρ`: a counted child `c` of `i` with `o(c) = o(i)` upgrades to `i`. `qnUpgR_of_eq`: `EqUpg M ρ` gives `QnUpgR`
   (`r` is a counted child of `P₀(r)`). `hQN_of_eq`: the same as `hQN_of_keep` with `HEqUpg`.
+- `keep_of_eq`, `eq_of_keep`: at the last counted child `c` of `i`, `o(i) = o(c)` holds exactly when the frame is such
+  a frame. `eqUpg_last_of_keep`: `KeepUpg` gives the statement of `EqUpg` at the last counted child.
 - `qnInputs_of_clean_keep`: at a source without bad calls at the seed, `QnInputsV3` from `HFrameV3` and `KeepUpg M ρ`.
 - `expOut1_of_keep`: the `t = 1` step `ExpOutV3 1` from `HFrameV3`, `HQRInputsStepV3`, `HKeepUpg`, `HQNBadV3`.
 
@@ -193,6 +195,73 @@ theorem expOut1_of_keep (hF : HFrameV3) (hQR : HQRInputsStepV3) (hK : HKeepUpg) 
     ExpOutV3 1 :=
   expOut1_of_res6 hF hQR (hQNRes6_of_keep hK hB)
 
+/-! ## At the last counted child the two hypotheses are the same -/
+
+/-- **At the last counted child, equal values mean a keep frame.** The other case of `step_cases` would make `y`
+contain `ψ_s(y)`. -/
+theorem keep_of_eq {M : Mat} {ρ : Valn} (hC : Cons M ρ) (hG : Good3 M ρ) {i c : Nat} {L R : List Nat}
+    (hi : i < M.length) (hch : children M i = L ++ c :: R) (hcb : col M c ≠ bump M i)
+    (hcu : ¬ (isUpg M c = true ∧ topped M c = true))
+    (hR : ∀ d ∈ R, col M d = bump M i ∨ (isUpg M d = true ∧ topped M d = true))
+    (ho : ρ.o i = ρ.o c) :
+    ∃ y, ρ.o c = psi (ρ.v i) y z ∧ y ≠ z ∧ lt (preState M ρ i L) y = true ∧
+      (split y (psi (succ (ρ.v i)) z z)).2 = z := by
+  have hcm : c ∈ children M i := by rw [hch]; simp
+  have hcM := (mem_children hcm).2
+  have hframe := o_frame hC hG hi hch hcb hcu hR hcM
+  obtain ⟨s, y, hsy⟩ := o_psi_form hC hcM
+  have hcot : isOT (psi s y z) = true := by rw [← hsy]; exact hG.ot_o c hcM
+  rw [hsy, spArg_single, ho, hsy] at hframe
+  have hs : s = ρ.v i := (T.psi.inj hframe).1
+  have hstep : y = step (ρ.v i) (preState M ρ i L) s y z := (T.psi.inj hframe).2.1
+  rcases step_cases (a := ρ.v i) (b := preState M ρ i L) hcot with ⟨Bq, he⟩ | ⟨_, hlo, hyz, hlt1, _⟩
+  · exfalso
+    have h1 : y = app Bq (psi s y z) := hstep.trans he
+    have h2 := congrArg size h1
+    rw [size_app] at h2
+    have := size_arg_lt s y z
+    omega
+  · exact ⟨y, by rw [hsy, hs], hyz, hlt1, by rw [← hs]; exact hlo⟩
+
+/-- **At the last counted child, a keep frame gives equal values.** -/
+theorem eq_of_keep {M : Mat} {ρ : Valn} (hC : Cons M ρ) (hG : Good3 M ρ) {i c : Nat} {L R : List Nat}
+    (hi : i < M.length) (hch : children M i = L ++ c :: R) (hcb : col M c ≠ bump M i)
+    (hcu : ¬ (isUpg M c = true ∧ topped M c = true))
+    (hR : ∀ d ∈ R, col M d = bump M i ∨ (isUpg M d = true ∧ topped M d = true))
+    {y : T} (hy : ρ.o c = psi (ρ.v i) y z) (hyz : y ≠ z) (hlt : lt (preState M ρ i L) y = true)
+    (hlo : (split y (psi (succ (ρ.v i)) z z)).2 = z) : ρ.o i = ρ.o c := by
+  have hcm : c ∈ children M i := by rw [hch]; simp
+  have hcM := (mem_children hcm).2
+  have hframe := o_frame hC hG hi hch hcb hcu hR hcM
+  have hcot : isOT (psi (ρ.v i) y z) = true := by rw [← hy]; exact hG.ot_o c hcM
+  rw [hy, spArg_single] at hframe
+  have hzy : lt z y = true := by
+    cases y with
+    | z => exact absurd rfl hyz
+    | psi a b c => simp [lt]
+  have hpp : psi (ρ.v i) z z < psi (ρ.v i) y z := psi_lt_psi_z_iff.mpr (Or.inr ⟨rfl, hzy⟩)
+  have htr : lt (preState M ρ i L) y = true ∧ lt (psi (ρ.v i) z z) (psi (ρ.v i) y z) = true := ⟨hlt, hpp⟩
+  have hst : step (ρ.v i) (preState M ρ i L) (ρ.v i) y z = y := by
+    unfold step
+    rw [if_pos htr, H_eq hcot, if_pos hlo, app_z_right]
+    have := split_app (psi (succ (ρ.v i)) z z) y
+    rw [hlo, app_z_right] at this
+    exact this
+  rw [hframe, hst, hy]
+
+/-- **`KeepUpg` gives `EqUpg` at the last counted child.** -/
+theorem eqUpg_last_of_keep {M : Mat} {ρ : Valn} (hC : Cons M ρ) (hG : Good3 M ρ) (hK : KeepUpg M ρ)
+    {i c : Nat} {L R : List Nat}
+    (hi : i < M.length) (hch : children M i = L ++ c :: R) (hcb : col M c ≠ bump M i)
+    (hcu : ¬ (isUpg M c = true ∧ topped M c = true))
+    (hR : ∀ d ∈ R, col M d = bump M i ∨ (isUpg M d = true ∧ topped M d = true))
+    (ho : ρ.o i = ρ.o c) : upg M c = some i := by
+  obtain ⟨y, hy, hyz, hlt, hlo⟩ := keep_of_eq hC hG hi hch hcb hcu hR ho
+  exact hK i hi L c R hch ⟨hcb, hcu⟩ y hy hyz hlt hlo
+
+#print axioms keep_of_eq
+#print axioms eq_of_keep
+#print axioms eqUpg_last_of_keep
 #print axioms qnUpgR_of_keep
 #print axioms hQN_of_keep
 #print axioms qnInputs_of_clean_keep

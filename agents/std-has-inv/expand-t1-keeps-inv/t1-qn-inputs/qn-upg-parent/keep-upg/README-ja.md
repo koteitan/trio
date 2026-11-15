@@ -12,7 +12,7 @@ Status: 🚨 未証明
 
 親は、値を直接比べる形の主張（`EqUpg`）からも出る: `i` の数える子 `c` が `o(c) = o(i)` を満たすなら、`c` は `i` へ上げる。2 つの主張のどちらか一方があれば足りる。
 
-Lean: `KeepUpg`、`HKeepUpg`、`qnUpgR_of_keep`、`hQNRes6_of_keep`、`hQN_of_keep`、`qnInputs_of_clean_keep`、`expOut1_of_keep`、`EqUpg`、`HEqUpg`、`qnUpgR_of_eq`、`hQN_of_eq`（`V3AT1QnKeep.lean`）
+Lean: `KeepUpg`、`HKeepUpg`、`qnUpgR_of_keep`、`hQNRes6_of_keep`、`hQN_of_keep`、`qnInputs_of_clean_keep`、`expOut1_of_keep`、`EqUpg`、`HEqUpg`、`qnUpgR_of_eq`、`hQN_of_eq`、`keep_of_eq`、`eq_of_keep`、`eqUpg_last_of_keep`（`V3AT1QnKeep.lean`）
 
 ## Tree
 
@@ -23,7 +23,7 @@ Lean: `KeepUpg`、`HKeepUpg`、`qnUpgR_of_keep`、`hQNRes6_of_keep`、`hQN_of_ke
 - 仮定が言うのは、`i` での `c` の枠が書き換えを起こし、`o(c)` の添字が `v(i)` で（したがって `v(c) = v(i)`）、新しい状態が `y` そのものになること（`step_cases` の 2 番目の場合）。以下、このような枠を「保つ枠」と呼ぶ。`c` が最後の数える子なら、保つ枠では `o(i) = o(c)` になる。
 - この主張は親 `qn-upg-parent` より強い: `q ≠ r` の源での `P_0(r)` における `r` の枠だけでなく、すべての標準形のすべての枠についての主張である。親はこれから出る（`qnUpgR_of_keep`、`V3AT1QnKeep.lean`、緑、公理は `propext`、`Classical.choice`、`Quot.sound`）: `QnUpgR` の仮定のもとで、`p = P_0(r)` での `r` の枠は保つ枠になる。証明の中身: `p` の、`D` に入る数える子は `r` である（`p` の後ろの子は数えず、`r` は行 1 の親なので行 2 が 0、`no_par1_of_e2`）; 枠は引数 `br` を保つ（`step_cases` の他の場合は `br` の最後の項の共終数が `ω` になる）; `v(p) = v(r)`。
 - `hQN_of_keep`: `HFrameV3`、`HKeepUpg`（この主張をすべての段の文脈で）、`HQNBadV3`（4 欄 `vlt`、`window`、`rest`、`carry`。種の段に悪い呼び出しがあるときだけ求める）から `HQNInputsV3`。`qnInputs_of_clean_keep`: 種の段に悪い呼び出しがない源で、`HFrameV3` と `KeepUpg M ρ` から束が出る。
-- `qnUpgR_of_eq`: `EqUpg` から `QnUpgR`。数行で済む: `r` は行 2 が 0 なので `P_0(r)` の数える子で、`QnUpgR` の仮定は `o(P_0 r) = o(r)` である。`hQN_of_eq` は `hQN_of_keep` の `HKeepUpg` を `HEqUpg` に替えたもの。`KeepUpg` と `EqUpg` の間の含意は、Lean ではどちら向きも証明していない。測定した枠では、`EqUpg` の仮定が成り立つのは、ちょうど最後の数える子での保つ枠である（下の表の、最後の数える子の行と `o(i) = o(c)` の行）。つまりそこでは、`EqUpg` は最後の数える子での `KeepUpg` である。
+- `qnUpgR_of_eq`: `EqUpg` から `QnUpgR`。数行で済む: `r` は行 2 が 0 なので `P_0(r)` の数える子で、`QnUpgR` の仮定は `o(P_0 r) = o(r)` である。`hQN_of_eq` は `hQN_of_keep` の `HKeepUpg` を `HEqUpg` に替えたもの。`i` の最後の数える子 `c` では、2 つの仮定は同じである: `o(i) = o(c)` が成り立つのは、ちょうど枠が保つ枠であるとき（`keep_of_eq`: `step_cases` の他の場合は、`y` が `ψ_s(y)` を含むことになる; `eq_of_keep`）。したがって `KeepUpg` から、最後の数える子での `EqUpg` の主張が出る（`eqUpg_last_of_keep`）。親が使うのは、最後の数える子での主張だけである（`P_0(r)` での `r` の枠がそれに当たる）。`KeepUpg` がそれより多く言うのは、子が最後の数える子でない保つ枠（実測 425,409 個）について。`EqUpg` がそれより多く言うのは、`o(i) = o(c)` で子が最後の数える子でない枠（実測では 0 個: 下の表で、最後の数える子の行と `o(i) = o(c)` の行は同じ数である）について。
 - この主張がどこかの標準形で偽だと分かった場合、親はもとの形（`QnUpgR`。W 候補のある源でだけ求める）のまま開いている。
 - 実測（`../../probe_fcu.py`。源だけでなく、すべての行列のすべての枠）。例外 0:
 
