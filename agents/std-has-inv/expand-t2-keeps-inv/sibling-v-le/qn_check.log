@@ -1,0 +1,34 @@
+== Cex.N columns 33 evaluates True
+   Good3 failures 0 of 66 | other fields with failures: {'VSmallF': 2}
+   SibColW pairs 3 violations [] | at the proper prefixes: pairs 29 violations []
+== Cex.N[2] columns 39 evaluates True
+   Good3 failures 0 of 78 | other fields with failures: {'VSmallF': 2}
+   SibColW pairs 2 violations [] | at the proper prefixes: pairs 41 violations []
+   step monotonicity: v failures [] o failures [] | v changed at 0 of 32 columns | root(N) < root(K): True
+== Cex.N[3] columns 46 evaluates True
+   Good3 failures 0 of 92 | other fields with failures: {'VSmallF': 3}
+   SibColW pairs 2 violations [] | at the proper prefixes: pairs 55 violations []
+   step monotonicity: v failures [] o failures [] | v changed at 0 of 32 columns | root(N) < root(K): True
+== CexV.M columns 26 evaluates True
+   Good3 failures 0 of 52 | other fields with failures: {}
+   SibColW pairs 3 violations [] | at the proper prefixes: pairs 15 violations []
+== CexV.M[2] columns 46 evaluates True
+   Good3 failures 0 of 92 | other fields with failures: {'VSmallF': 2}
+   SibColW pairs 4 violations [] | at the proper prefixes: pairs 68 violations []
+   step monotonicity: v failures [] o failures [] | v changed at 1 of 25 columns | root(N) < root(K): True
+== CexV.M[3] columns 67 evaluates True
+   Good3 failures 0 of 134 | other fields with failures: {'VSmallF': 4}
+   SibColW pairs 6 violations [] | at the proper prefixes: pairs 165 violations []
+   step monotonicity: v failures [] o failures [] | v changed at 1 of 25 columns | root(N) < root(K): True
+== CexF.M columns 25 evaluates True
+   Good3 failures 0 of 50 | other fields with failures: {}
+   SibColW pairs 5 violations [] | at the proper prefixes: pairs 47 violations []
+== CexF.M[2] columns 40 evaluates True
+   Good3 failures 0 of 80 | other fields with failures: {'VSmallF': 2}
+   SibColW pairs 6 violations [] | at the proper prefixes: pairs 115 violations []
+   step monotonicity: v failures [] o failures [] | v changed at 1 of 24 columns | root(N) < root(K): True
+== CexF.M[3] columns 56 evaluates True
+   Good3 failures 0 of 112 | other fields with failures: {'VSmallF': 4}
+   SibColW pairs 8 violations [] | at the proper prefixes: pairs 219 violations []
+   step monotonicity: v failures [] o failures [] | v changed at 1 of 24 columns | root(N) < root(K): True
+exit 0
