@@ -1,0 +1,30 @@
+progress 2000 new 122 {'not std': 1669, 'new open instances': 122, "len(L') = 1": 122, 'oT(c) = oM(c): False': 122, "QRNoSwitchD (B' < y'): True": 122, 'same subscript: True': 122, 'X <= B: True': 122, 'not an open instance': 39}
+progress 4000 new 248 {'not std': 3307, 'new open instances': 248, "len(L') = 1": 248, 'oT(c) = oM(c): False': 248, "QRNoSwitchD (B' < y'): True": 248, 'same subscript: True': 248, 'X <= B: True': 248, 'not an open instance': 73}
+progress 6000 new 409 {'not std': 4926, 'new open instances': 409, "len(L') = 1": 409, 'oT(c) = oM(c): False': 409, "QRNoSwitchD (B' < y'): True": 409, 'same subscript: True': 409, 'X <= B: True': 409, 'not an open instance': 107}
+progress 8000 new 558 {'not std': 6555, 'new open instances': 558, "len(L') = 1": 558, 'oT(c) = oM(c): False': 558, "QRNoSwitchD (B' < y'): True": 558, 'same subscript: True': 558, 'X <= B: True': 558, 'not an open instance': 140}
+progress 10000 new 719 {'not std': 8154, 'new open instances': 719, "len(L') = 1": 719, 'oT(c) = oM(c): False': 719, "QRNoSwitchD (B' < y'): True": 719, 'same subscript: True': 719, 'X <= B: True': 719, 'not an open instance': 185}
+progress 12000 new 864 {'not std': 9761, 'new open instances': 864, "len(L') = 1": 864, 'oT(c) = oM(c): False': 864, "QRNoSwitchD (B' < y'): True": 864, 'same subscript: True': 864, 'X <= B: True': 864, 'not an open instance': 213}
+progress 14000 new 1019 {'not std': 11387, 'new open instances': 1019, "len(L') = 1": 1019, 'oT(c) = oM(c): False': 1019, "QRNoSwitchD (B' < y'): True": 1019, 'same subscript: True': 1019, 'X <= B: True': 1019, 'not an open instance': 238}
+progress 16000 new 1194 {'not std': 12969, 'new open instances': 1194, "len(L') = 1": 1194, 'oT(c) = oM(c): False': 1194, "QRNoSwitchD (B' < y'): True": 1194, 'same subscript: True': 1194, 'X <= B: True': 1194, 'not an open instance': 261}
+progress 18000 new 1362 {'not std': 14536, 'new open instances': 1362, "len(L') = 1": 1362, 'oT(c) = oM(c): False': 1362, "QRNoSwitchD (B' < y'): True": 1362, 'same subscript: True': 1362, 'X <= B: True': 1362, 'not an open instance': 300}
+progress 20000 new 1542 {'not std': 16121, 'new open instances': 1542, "len(L') = 1": 1542, 'oT(c) = oM(c): False': 1542, "QRNoSwitchD (B' < y'): True": 1542, 'same subscript: True': 1542, 'X <= B: True': 1542, 'not an open instance': 322}
+progress 22000 new 1696 {'not std': 17734, 'new open instances': 1696, "len(L') = 1": 1696, 'oT(c) = oM(c): False': 1696, "QRNoSwitchD (B' < y'): True": 1696, 'same subscript: True': 1696, 'X <= B: True': 1696, 'not an open instance': 353}
+progress 24000 new 1862 {'not std': 19306, 'new open instances': 1862, "len(L') = 1": 1862, 'oT(c) = oM(c): False': 1862, "QRNoSwitchD (B' < y'): True": 1862, 'same subscript: True': 1862, 'X <= B: True': 1862, 'not an open instance': 381}
+progress 26000 new 2028 {'not std': 20906, 'new open instances': 2028, "len(L') = 1": 2028, 'oT(c) = oM(c): False': 2028, "QRNoSwitchD (B' < y'): True": 2028, 'same subscript: True': 2028, 'X <= B: True': 2028, 'not an open instance': 401}
+progress 28000 new 2206 {'not std': 22491, 'new open instances': 2206, "len(L') = 1": 2206, 'oT(c) = oM(c): False': 2206, "QRNoSwitchD (B' < y'): True": 2206, 'same subscript: True': 2206, 'X <= B: True': 2206, 'not an open instance': 429}
+progress 30000 new 2385 {'not std': 24049, 'new open instances': 2385, "len(L') = 1": 2385, 'oT(c) = oM(c): False': 2385, "QRNoSwitchD (B' < y'): True": 2385, 'same subscript: True': 2385, 'X <= B: True': 2385, 'not an open instance': 448}
+progress 32000 new 2560 {'not std': 25623, 'new open instances': 2560, "len(L') = 1": 2560, 'oT(c) = oM(c): False': 2560, "QRNoSwitchD (B' < y'): True": 2560, 'same subscript: True': 2560, 'X <= B: True': 2560, 'not an open instance': 480}
+progress 34000 new 2723 {'not std': 27209, 'new open instances': 2723, "len(L') = 1": 2723, 'oT(c) = oM(c): False': 2723, "QRNoSwitchD (B' < y'): True": 2723, 'same subscript: True': 2723, 'X <= B: True': 2723, 'not an open instance': 512}
+progress 36000 new 2906 {'not std': 28779, 'new open instances': 2906, "len(L') = 1": 2906, 'oT(c) = oM(c): False': 2906, "QRNoSwitchD (B' < y'): True": 2906, 'same subscript: True': 2906, 'X <= B: True': 2906, 'not an open instance': 539}
+progress 38000 new 3100 {'not std': 30335, 'new open instances': 3100, "len(L') = 1": 3100, 'oT(c) = oM(c): False': 3100, "QRNoSwitchD (B' < y'): True": 3100, 'same subscript: True': 3100, 'X <= B: True': 3100, 'not an open instance': 573}
+seed 32 rounds 40000 base 547 new 3267
+3267 QRNoSwitchD (B' < y'): True
+3267 X <= B: True
+3267 len(L') = 1
+3267 new open instances
+599 not an open instance
+31910 not std
+3267 oT(c) = oM(c): False
+3267 same subscript: True
+EX new open instances (19, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(8,3,1)(9,3,1)(10,1,0)(10,1,0)(3,2,1)', None)
+EX oT(c) = oM(c): False (19, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(8,3,1)(9,3,1)(10,1,0)(10,1,0)(3,2,1)', None)
