@@ -20,6 +20,7 @@ Entry points (the types of the hypotheses of `translation_order_res30`):
 - `hC2R4_of_cutA`: `hC2R4` from `C2QCutA`;
 - `hC2r_QPF_of_below_cutA`, `hC2r_QVF_of_below_cutA`: the fields `C2r` from `T2BelowAtV3U2` and `C2QCutA`;
 - `hVF21_of_below_cutA`: `hVF21` from its two other fields, `T2BelowAtV3U2` and `C2QCutA`.
+`V3AC2QCutB.lean` proves the first field of `C2QCutA` from the sibling hypothesis `HSibColV3` (residual `C2QCutB`).
 -/
 import Ytosk.V3AC2QCutL
 
