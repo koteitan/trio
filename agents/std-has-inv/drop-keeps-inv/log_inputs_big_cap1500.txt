@@ -1,0 +1,60 @@
+SET graftA3.pkl 1500 101 {"ab.guard": 44687, "hard.cases": 7949, "hard.cases.cs=x-1:0": 7949, "hard.cases.t1.u0": 7002, "hard.cases.t1.uA": 947, "hard.nonempty": 7949, "n": 1500, "n.t1": 1500, "ua.cases": 195, "ua.cases.t1.uA": 195, "ua.strong": 73, "ua.vacuous": 119, "ua.weak.CS": 3, "vst.cases": 5137, "vst.cases.cs=x-1:0": 4942, "vst.cases.cs=x-1:1": 195, "vst.cases.t1.u0": 4271, "vst.cases.t1.uA": 866, "vst.dom_by_old_comps": 5107, "vst.dom_by_old_or_Om": 30, "vst.nonempty": 4195, "wsC.byCS": 165, "wsC.cases": 168, "wsC.cases.i=x-1:0": 165, "wsC.cases.i=x-1:1": 3, "wsC.cases.t1.u0": 162, "wsC.cases.t1.uA": 6, "wsS.weaksrc.k<x": 19, "wsS.weaksrc.k=x": 130}
+SET graftQ3.pkl 1500 148 {"ab.cases": 932, "ab.cases.W1=W:0": 932, "ab.cases.t1.u0": 932, "ab.guard": 76095, "ab.strong": 932, "hard.cases": 6629, "hard.cases.cs=x-1:0": 6629, "hard.cases.t1.u0": 6517, "hard.cases.t1.uA": 112, "hard.nonempty": 6629, "n": 1500, "n.t1": 1500, "ua.cases": 26, "ua.cases.t1.uA": 26, "ua.strong": 7, "ua.vacuous": 4, "ua.weak.CS": 14, "ua.weak.WCS2": 1, "vst.cases": 3247, "vst.cases.cs=x-1:0": 3221, "vst.cases.cs=x-1:1": 26, "vst.cases.t1.u0": 3191, "vst.cases.t1.uA": 56, "vst.dom_by_old_comps": 3034, "vst.dom_by_old_or_Om": 213, "vst.nonempty": 439, "wsC.byCS": 1071, "wsC.cases": 1076, "wsC.cases.i=x-1:0": 1061, "wsC.cases.i=x-1:1": 15, "wsC.cases.t1.u0": 1059, "wsC.cases.t1.uA": 17, "wsS.cases": 12, "wsS.cases.t1.uA": 12, "wsS.weaksrc.k<x": 33, "wsS.weaksrc.k=x": 1021}
+SET expPt2.pkl 1500 164 {"ab.cases": 7, "ab.cases.W1=W:0": 7, "ab.cases.t2.u0": 7, "ab.guard": 19958, "ab.strong": 7, "hard.cases": 1358, "hard.cases.cs=x-1:0": 1358, "hard.cases.t2.u0": 1184, "hard.cases.t2.u1": 68, "hard.cases.t2.uA": 106, "hard.nonempty": 1358, "n": 1500, "n.t2": 1500, "ua.cases": 90, "ua.cases.t2.u1": 46, "ua.cases.t2.uA": 44, "ua.strong": 27, "ua.vacuous": 63, "vst.cases": 1592, "vst.cases.cs=x-1:0": 1465, "vst.cases.cs=x-1:1": 127, "vst.cases.t2.u0": 1414, "vst.cases.t2.u1": 102, "vst.cases.t2.uA": 76, "vst.dom_by_old_comps": 1592, "vst.nonempty": 1010}
+SET ext2.pkl 1500 173 {"ab.cases": 4, "ab.cases.W1=W:0": 4, "ab.cases.t2.u0": 4, "ab.guard": 10715, "ab.strong": 4, "hard.cases": 2248, "hard.cases.cs=x-1:0": 2248, "hard.cases.t0.u0": 285, "hard.cases.t0.uA": 106, "hard.cases.t1.u0": 1226, "hard.cases.t1.uA": 412, "hard.cases.t2.u0": 102, "hard.cases.t2.u1": 7, "hard.cases.t2.uA": 110, "hard.nonempty": 2248, "n": 1500, "n.t0": 478, "n.t1": 840, "n.t2": 182, "ua.cases": 250, "ua.cases.t0.uA": 54, "ua.cases.t1.uA": 156, "ua.cases.t2.u1": 5, "ua.cases.t2.uA": 35, "ua.strong": 22, "ua.vacuous": 228, "vst.cases": 1773, "vst.cases.cs=x-1:0": 1516, "vst.cases.cs=x-1:1": 257, "vst.cases.t0.u0": 314, "vst.cases.t0.uA": 87, "vst.cases.t1.u0": 740, "vst.cases.t1.uA": 357, "vst.cases.t2.u0": 153, "vst.cases.t2.u1": 13, "vst.cases.t2.uA": 109, "vst.dom_by_old_comps": 1771, "vst.dom_by_old_or_Om": 2, "vst.nonempty": 1254, "wsC.byCS": 8, "wsC.cases": 8, "wsC.cases.i=x-1:0": 8, "wsC.cases.t1.u0": 8, "wsS.weaksrc.k=x": 8}
+SET ext2n2.pkl 1500 183 {"ab.cases": 2, "ab.cases.W1=W:0": 2, "ab.cases.t2.u0": 2, "ab.guard": 10710, "ab.strong": 2, "hard.cases": 2290, "hard.cases.cs=x-1:0": 2290, "hard.cases.t0.u0": 253, "hard.cases.t0.uA": 89, "hard.cases.t1.u0": 1274, "hard.cases.t1.uA": 420, "hard.cases.t2.u0": 100, "hard.cases.t2.u1": 19, "hard.cases.t2.uA": 135, "hard.nonempty": 2290, "n": 1500, "n.t0": 434, "n.t1": 863, "n.t2": 203, "ua.cases": 256, "ua.cases.t0.uA": 42, "ua.cases.t1.uA": 160, "ua.cases.t2.u1": 8, "ua.cases.t2.uA": 46, "ua.strong": 15, "ua.vacuous": 241, "vst.cases": 1799, "vst.cases.cs=x-1:0": 1539, "vst.cases.cs=x-1:1": 260, "vst.cases.t0.u0": 306, "vst.cases.t0.uA": 72, "vst.cases.t1.u0": 723, "vst.cases.t1.uA": 351, "vst.cases.t2.u0": 186, "vst.cases.t2.u1": 13, "vst.cases.t2.uA": 148, "vst.dom_by_old_comps": 1798, "vst.dom_by_old_or_Om": 1, "vst.nonempty": 1276, "wsC.byCS": 12, "wsC.cases": 12, "wsC.cases.i=x-1:0": 12, "wsC.cases.t1.u0": 12, "wsS.weaksrc.k<x": 1, "wsS.weaksrc.k=x": 10}
+SET std_b.pkl 1500 202 {"ab.guard": 8905, "hard.cases": 32, "hard.cases.cs=x-1:0": 32, "hard.cases.t0.u0": 6, "hard.cases.t0.uA": 2, "hard.cases.t1.u0": 10, "hard.cases.t1.uA": 6, "hard.cases.t2.u0": 2, "hard.cases.t2.u1": 2, "hard.cases.t2.uA": 4, "hard.nonempty": 32, "n": 1500, "n.t0": 777, "n.t1": 488, "n.t2": 235, "ua.cases": 101, "ua.cases.t0.uA": 37, "ua.cases.t1.uA": 38, "ua.cases.t2.u1": 16, "ua.cases.t2.uA": 10, "ua.strong": 8, "ua.vacuous": 93, "vst.cases": 176, "vst.cases.cs=x-1:0": 60, "vst.cases.cs=x-1:1": 116, "vst.cases.t0.u0": 21, "vst.cases.t0.uA": 41, "vst.cases.t1.u0": 10, "vst.cases.t1.uA": 39, "vst.cases.t2.u0": 37, "vst.cases.t2.u1": 16, "vst.cases.t2.uA": 12, "vst.dom_by_old_comps": 175, "vst.dom_by_old_or_Om": 1, "vst.nonempty": 44, "wsC.byCS": 2, "wsC.cases": 2, "wsC.cases.i=x-1:0": 2, "wsC.cases.t1.u0": 2, "wsS.weaksrc.k=x": 2}
+SET t2ext.pkl 1500 210 {"ab.cases": 20, "ab.cases.W1=W:0": 20, "ab.cases.t2.u0": 20, "ab.guard": 13528, "ab.strong": 20, "hard.cases": 2110, "hard.cases.cs=x-1:0": 2110, "hard.cases.t0.u0": 147, "hard.cases.t0.uA": 30, "hard.cases.t1.u0": 886, "hard.cases.t1.uA": 336, "hard.cases.t2.u0": 383, "hard.cases.t2.u1": 16, "hard.cases.t2.uA": 312, "hard.nonempty": 2110, "n": 1500, "n.t0": 216, "n.t1": 788, "n.t2": 496, "ua.cases": 314, "ua.cases.t0.uA": 34, "ua.cases.t1.uA": 141, "ua.cases.t2.u1": 11, "ua.cases.t2.uA": 128, "ua.strong": 85, "ua.vacuous": 229, "vst.cases": 1810, "vst.cases.cs=x-1:0": 1401, "vst.cases.cs=x-1:1": 409, "vst.cases.t0.u0": 192, "vst.cases.t0.uA": 50, "vst.cases.t1.u0": 661, "vst.cases.t1.uA": 275, "vst.cases.t2.u0": 364, "vst.cases.t2.u1": 29, "vst.cases.t2.uA": 239, "vst.dom_by_old_comps": 1803, "vst.dom_by_old_or_Om": 7, "vst.nonempty": 996, "wsC.byCS": 29, "wsC.cases": 30, "wsC.cases.i=x-1:0": 30, "wsC.cases.t1.u0": 30, "wsS.weaksrc.k=x": 30}
+TOTAL
+       965 ab.cases
+       965 ab.cases.W1=W:0
+       932 ab.cases.t1.u0
+        33 ab.cases.t2.u0
+    184598 ab.guard
+       965 ab.strong
+     22616 hard.cases
+     22616 hard.cases.cs=x-1:0
+       691 hard.cases.t0.u0
+       227 hard.cases.t0.uA
+     16915 hard.cases.t1.u0
+      2233 hard.cases.t1.uA
+      1771 hard.cases.t2.u0
+       112 hard.cases.t2.u1
+       667 hard.cases.t2.uA
+     22616 hard.nonempty
+     10500 n
+      1905 n.t0
+      5979 n.t1
+      2616 n.t2
+      1232 ua.cases
+       167 ua.cases.t0.uA
+       716 ua.cases.t1.uA
+        86 ua.cases.t2.u1
+       263 ua.cases.t2.uA
+       237 ua.strong
+       977 ua.vacuous
+        17 ua.weak.CS
+         1 ua.weak.WCS2
+     15534 vst.cases
+     14144 vst.cases.cs=x-1:0
+      1390 vst.cases.cs=x-1:1
+       833 vst.cases.t0.u0
+       250 vst.cases.t0.uA
+      9596 vst.cases.t1.u0
+      1944 vst.cases.t1.uA
+      2154 vst.cases.t2.u0
+       173 vst.cases.t2.u1
+       584 vst.cases.t2.uA
+     15280 vst.dom_by_old_comps
+       254 vst.dom_by_old_or_Om
+      9214 vst.nonempty
+      1287 wsC.byCS
+      1296 wsC.cases
+      1278 wsC.cases.i=x-1:0
+        18 wsC.cases.i=x-1:1
+      1273 wsC.cases.t1.u0
+        23 wsC.cases.t1.uA
+        12 wsS.cases
+        12 wsS.cases.t1.uA
+        53 wsS.weaksrc.k<x
+      1201 wsS.weaksrc.k=x

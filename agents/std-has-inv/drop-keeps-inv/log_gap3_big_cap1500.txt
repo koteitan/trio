@@ -1,0 +1,12 @@
+SET graftA3.pkl {"hard.all open comps removed by hard_main, hard_prefix, hard_arg": 1896, "hard.cases": 7949, "open comps removed by hard_arg": 2773, "open comps removed by hard_main": 3774, "open comps removed by hard_prefix": 101}
+SET graftQ3.pkl {"hard.all open comps removed by hard_main, hard_prefix, hard_arg": 4131, "hard.cases": 14578, "open comps removed by hard_arg": 7407, "open comps removed by hard_main": 3774, "open comps removed by hard_prefix": 241}
+SET expPt2.pkl {"hard.all open comps removed by hard_main, hard_prefix, hard_arg": 4346, "hard.cases": 15936, "open comps removed by hard_arg": 7853, "open comps removed by hard_main": 3835, "open comps removed by hard_prefix": 327}
+SET ext2.pkl {"hard.all open comps removed by hard_main, hard_prefix, hard_arg": 4790, "hard.cases": 18184, "open comps removed by hard_arg": 9174, "open comps removed by hard_main": 3857, "open comps removed by hard_prefix": 339}
+SET ext2n2.pkl {"hard.all open comps removed by hard_main, hard_prefix, hard_arg": 5201, "hard.cases": 20474, "open comps removed by hard_arg": 10339, "open comps removed by hard_main": 3868, "open comps removed by hard_prefix": 353}
+SET std_b.pkl {"hard.all open comps removed by hard_main, hard_prefix, hard_arg": 5201, "hard.cases": 20506, "open comps removed by hard_arg": 10339, "open comps removed by hard_main": 3868, "open comps removed by hard_prefix": 353}
+SET t2ext.pkl {"hard.all open comps removed by hard_main, hard_prefix, hard_arg": 5567, "hard.cases": 22616, "open comps removed by hard_arg": 11045, "open comps removed by hard_main": 3940, "open comps removed by hard_prefix": 360}
+      5567 hard.all open comps removed by hard_main, hard_prefix, hard_arg
+     22616 hard.cases
+     11045 open comps removed by hard_arg
+      3940 open comps removed by hard_main
+       360 open comps removed by hard_prefix
