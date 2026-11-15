@@ -1,0 +1,8 @@
+=== totals over 79 sets, 5142121 matrices (CAP=0)
+columns with a child of row 1 = e1 + 1 32589170
+matrices 5142112
+same row 1 as the parent: e2(p)=0, e2(c)=0 792392
+same row 1 as the parent: e2(p)=1, e2(c)=0 8194570
+=== smallest examples
+same row 1 as the parent: e2(p)=0, e2(c)=0 (4, '(0,0,0)(1,1,1)(1,0,0)(2,1,0)', (0, 2))
+same row 1 as the parent: e2(p)=1, e2(c)=0 (4, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)', (1, 2))

@@ -1,0 +1,27 @@
+=== totals over 79 sets, 5142121 matrices (CAP=0)
+e1(p)=e1(c), e2(p)=0, later child, upg(c): ancestor 134703
+e1(p)=e1(c), e2(p)=0, later child, upg(c): none 657689
+e1(p)=e1(c), e2(p)=1, first child, upg(c): parent 5616145
+e1(p)=e1(c), e2(p)=1, later child, upg(c): parent 2578425
+e1(p)>e1(c), e2(p)=0, first child, upg(c): ancestor 1780815
+e1(p)>e1(c), e2(p)=0, first child, upg(c): none 3105618
+e1(p)>e1(c), e2(p)=0, later child, upg(c): ancestor 72579
+e1(p)>e1(c), e2(p)=0, later child, upg(c): none 501737
+e1(p)>e1(c), e2(p)=1, first child, upg(c): ancestor 2659827
+e1(p)>e1(c), e2(p)=1, first child, upg(c): none 5230317
+e1(p)>e1(c), e2(p)=1, later child, upg(c): ancestor 288560
+e1(p)>e1(c), e2(p)=1, later child, upg(c): none 639302
+matrices 5142112
+=== smallest examples
+e1(p)=e1(c), e2(p)=0, later child, upg(c): ancestor (6, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(3,1,0)(4,2,0)', (2, 4))
+e1(p)=e1(c), e2(p)=0, later child, upg(c): none (4, '(0,0,0)(1,1,1)(1,0,0)(2,1,0)', (0, 2))
+e1(p)=e1(c), e2(p)=1, first child, upg(c): parent (4, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)', (1, 2))
+e1(p)=e1(c), e2(p)=1, later child, upg(c): parent (5, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)', (1, 3))
+e1(p)>e1(c), e2(p)=0, first child, upg(c): ancestor (6, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(4,1,0)(5,2,0)', (3, 4))
+e1(p)>e1(c), e2(p)=0, first child, upg(c): none (4, '(0,0,0)(1,1,0)(2,0,0)(3,1,0)', (1, 2))
+e1(p)>e1(c), e2(p)=0, later child, upg(c): ancestor (7, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(4,2,0)(4,1,0)(5,2,0)', (3, 5))
+e1(p)>e1(c), e2(p)=0, later child, upg(c): none (5, '(0,0,0)(1,1,0)(2,1,0)(2,0,0)(3,1,0)', (1, 3))
+e1(p)>e1(c), e2(p)=1, first child, upg(c): ancestor (6, '(0,0,0)(1,1,1)(2,1,0)(3,2,1)(4,1,0)(5,2,0)', (3, 4))
+e1(p)>e1(c), e2(p)=1, first child, upg(c): none (4, '(0,0,0)(1,1,1)(2,0,0)(3,1,0)', (1, 2))
+e1(p)>e1(c), e2(p)=1, later child, upg(c): ancestor (7, '(0,0,0)(1,1,1)(2,1,0)(3,2,1)(4,2,0)(4,1,0)(5,2,0)', (3, 5))
+e1(p)>e1(c), e2(p)=1, later child, upg(c): none (5, '(0,0,0)(1,1,1)(2,1,0)(2,0,0)(3,1,1)', (1, 3))
