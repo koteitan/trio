@@ -2,18 +2,21 @@
 
 # bump-weak-src
 
-bump の子の下の弱い源は悪い形を持ち、弱く変わった `v′` は弱い成分の条件を満たす（`HBumpWeakSrc`）
+`x` が数える子のとき bump の子の下に深い弱い源はなく、弱く変わった `v′` は bump 型の列と上げの元で弱い成分の条件を満たす（`HBumpWeakSrc`）
 
 状態: 🚨 未証明
 
 ## 補題
 
-`M` を `Inv3V3 M ρ rk` を満たす標準形（`≠ SRO`、長さ `≥ 2`）、`x` をその最後の列、`ρ′` を `M.take x` の標準の付値とする。このとき `BumpWeakSrcB2 M x ρ ρ′` が成り立つ。これは 2 つの部分からなる。
+`M` を `Inv3V3 M ρ rk` を満たす標準形（`≠ SRO`、長さ `≥ 2`）、`x` をその最後の列、`ρ′` を `M.take x` の標準の付値とする。次の 3 つが成り立つ。
 
-- 形（`BumpWeakShapeSrcB`）。`i` は行 1・行 2 が 0 でなく、`j` は `i` の bump の子、`k` は `j` の子で `o(k) = ψ_w(y)`、`w ≠ 0` とする。`k` が弱い源であるとする: `k < x`、`o′(k) ≠ o(k)` で、`v′(k)` が `⊴ v(k)` でない（または `k = x` が `j` のただ 1 つの子で、`v′(i)` が `⊴ v(i)` でない）。`x` が `i` の数える子なら、`x − 1` の上げは吸収に失敗し（`UpgBad M ρ (x − 1)`）、行列は悪い位置を持つ（`BadPos M`: `x − 1` の親が、`x` の上にある列の bump の子である）。
-- 成分の条件（`WeakCS2`）。`v′(i)` が `⊴ v(i)` でないすべての `i < x` について、`CS (v′(i))`（`v′(i)` の段 `0` の成分はすべて `Ω_1` より小さい）、または `WCS2 (v(P_0 i)) (v′(i))`（すべての段 `u ≤ v(P_0 i)` で、`v′(i)` の成分は `Ω_{v′(i)}` 以下、または `v(P_0 i)` のある成分以下）。
+- 深い形（`BumpWeakShapeD`）。`i` は行 1・行 2 が 0 でなく、`j` は `i` の bump の子、`k` は `j` の子で `k + 1 < x`、`o(k) = ψ_w(y)`、`w ≠ 0` とする。`k` が弱い源で（`o′(k) ≠ o(k)`、`v′(k)` が `⊴ v(k)` でない）、`k` で `PV2` が成り立ち、`k` が `M` で数える子を持たないとする。`x` が `i` の数える子なら、`x − 1` の上げは吸収に失敗し（`UpgBad M ρ (x − 1)`）、行列は悪い位置を持つ（`BadPos M`）。
+- bump 型の列での成分の条件（`WeakCSBump`）。`i < x` は行 1・行 2 が 0 でなく、`v(i)` は変わりうる呼び出しとする（`ChgX M x false i`）。`v′(i)` が `⊴ v(i)` でなければ `WCSP2 M ρ i (v′(i))`、すなわち `CS (v′(i))` または `WCS2 (v(P_0 i)) (v′(i))`。
+- 上げの元での成分の条件（`WeakCSUpg`）。`i + 1 < x`、`i` の行 2 が 0、`i` が `k` へ上げるとする（このとき `v′(i) = v′(k)`、`v(i) = v(k)`）。`k` で `PV2` が成り立ち、`v′(k)` が `⊴ v(k)` でなく、`CS (v′(k))` が成り立たないなら、`WCSP2 M ρ i (v′(k))`。
 
-Lean: `HBumpWeakSrc` (`V3ADrDrop.lean`), `BumpWeakSrcB2` (`WfSdP2.lean`), `BumpWeakShapeSrcB` (`V3BumpDropB.lean`), `WeakCS2`, `WCSP2`, `WCS2` (`WfDrE1.lean`), `UpgBad`, `BadPos` (`V3DropMain.lean`)
+`hDropInputsI_of_parts`・`shapeSrcB_of_I`・`weakCS2_of_drop` で、これから入力 `ws`（`BumpWeakSrcB2 = BumpWeakShapeSrcB ∧ WeakCS2`）が出る。
+
+Lean: `HBumpWeakSrc`, `BumpWeakShapeD`, `BumpWeakShapeI`, `WeakCSBump`, `WeakCSUpg`, `shape_at`, `shapeI_of_D`, `upgBad_of_weak_last`, `shapeSrcB_of_I`, `weakCS2_of_drop`, `bump_relBI` (`V3ADrDrop.lean`), `BumpWeakSrcB2` (`WfSdP2.lean`), `BumpWeakShapeSrcB` (`V3BumpDropB.lean`), `WeakCS2`, `WCSP2`, `WCS2` (`WfDrE1.lean`), `UpgBad`, `BadPos`, `CntX` (`V3DropMain.lean`)
 
 ## ツリー
 
@@ -21,12 +24,18 @@ Lean: `HBumpWeakSrc` (`V3ADrDrop.lean`), `BumpWeakSrcB2` (`WfSdP2.lean`), `BumpW
 
 ## ポイント
 
-- 形を使う場所: `bump_relB2`（`WfSdP2.lean`）。bump 型の列 `i` での `v` の段の弱い場合で、`x` が `i` の数える子のとき。`CntX M ρ i` の 3 番目の場合を与える。
-- 成分の条件を使う場所: (1) `bump_relB2` の弱い場合。bump 型の `i` での結論 `PV2` の成分 `WCSP2 M ρ i (v′(i))` そのものである。(2) `pv_of_hardWI` で、`i + 1 < x`、行 2 が 0 の列 `i` が `k` へ上げ、`v(k)` が弱く変わるとき。そこでは `v′(i) = v′(k)` で、`WCSP2 M ρ k (v′(k))` は `k` での `PV2` から既に分かっている。求められるのは、`P_0(k)` を `P_0(i)` に替えた同じ条件である。`CS (v′(k))` が成り立てば、この使い方では証明するものが残らない。
-- `i = x − 1` での成分の条件は次のとおり: `v′(x − 1) = v(P_1(x − 1)) + 1` が `⊴ v(x − 1)` でなければ `WCSP2 M ρ (x − 1) (v(P_1(x − 1)) + 1)`。これは入力 `ua` の弱い側である（`upg-abs` を見る）。`x − 1` の行 2 が 0 のとき、帰納法は `x − 1` では `WeakCS2` を使わず、`ua` を使う。
-- 実測（`probe_inputs.py`。16 集合のそれぞれから最大 3,000 個の無作為な標本、37,213 行列。例外 0）:
-  - 形: 1,528 件。すべて `x − 1` が祖先へ上げる場合（`t = 0`: 230 件、`t = 1`: 1,298 件）。`x` が `i` の数える子という条件を外した弱い源は、`k < x` が 7,331 件、`k = x` が 2,034 件。
-  - 成分の条件: 14,755 件。そのうち `CS` が成り立つのは 13,891 件で、`WCS2` が要るのは 864 件。8,734 件は `i = x − 1`。
-- 帰納的な形は作っていない。2 つの部分はどちらも bump の枠の中で使い、そこでは bump の子の子 `k` での結論が分かっている（`bump_relB2` の `hIH`）。弱い源 `k < x` では、`k` での `PV2` から `CntX M ρ k` が出る。その 2 番目の場合は `col M j = bump M i` に反し、3 番目の場合は形の結論である。だから `k` での `PV2` を前提にすれば、形が残るのは `k` が数える子を持たないときだけである。これは定義を読んで得たもので、Lean にはしていない。
+- 元の入力は 2 つの部分からなる。形（`BumpWeakShapeSrcB`）: `i` の bump の子 `j` の下の弱い源 `k`（`k < x` で `o′(k) ≠ o(k)`、`v′(k)` が `⊴ v(k)` でない。または `k = x` が `j` のただ 1 つの子で、`v′(i)` が `⊴ v(i)` でない）があり、`x` が `i` の数える子なら、`UpgBad M ρ (x − 1) ∧ BadPos M`。成分の条件（`WeakCS2`）: `v′(i)` が `⊴ v(i)` でないすべての `i < x` について `WCSP2 M ρ i (v′(i))`。
+- 使う場所: 形は `bump_relBI`（bump 型の `i` での `v` の段の弱い場合で、`x` が `i` の数える子のとき。`CntX M ρ i` の 3 番目の場合を与える）。成分の条件は `bump_relBI`（弱い場合。結論 `PV2` の成分 `WCSP2 M ρ i (v′(i))` そのもの）と、`pv_of_hardWI` の上げの元。
+- 成分の条件について証明済みのこと（`V3ADrDrop.lean`）:
+  - `weakCS2_of_drop`: `WeakCS2` は最後の列を除く補題の結論から出る。`PV2` の弱い場合が `WCSP2` を含むからである。だから残るのは、帰納法がこれを使う 2 か所だけである（`WeakCSBump`・`WeakCSUpg`）。
+  - 上げの元 `i`（`k` へ上げる）では、`WCSP2 M ρ k (v′(k))` が `k` での `PV2` から分かっている。`CS (v′(k))` が成り立てば、`i` での条件が出る。残るのは `CS` がない場合で、`P_0(k)` を `P_0(i)` に替えた `WCS2` である。
+  - 行 2 が 0 の `i = x − 1` での `WeakCS2` の事例は要らない。そこでは帰納法は `ua` を使い（`upg-abs` を見る）、その弱い側が同じ条件である。
+- 形について証明済みのこと（`V3ADrDrop.lean`）:
+  - `shape_at`: `k = x` の場合は「`x` は `i` の子」に反する。`k < x` では、`k` での `PV2`（帰納法の中で分かっている）から `CntX M ρ k` が出る。その 2 番目の場合は `col M j = bump M i` に反し、3 番目の場合は結論である。だから残るのは、数える子を持たない弱い源だけである（`BumpWeakShapeI`）。
+  - `shapeI_of_D`・`upgBad_of_weak_last`: `k = x − 1` では結論が成り立つ。`v(x − 1)` が変わるのは上げが消えるときだけである。吸収が強ければ `v′(x − 1) ⊴ v(x − 1)`（`v_frame_xm1`）なので `UpgBad`。そして `x − 1` は `i` の bump の子 `j` の子で、これが `BadPos` である。
+- 深い形の意味。`BadPos` は、`x − 1` の親が `x` の上にある列の bump の子であることを言う。紙の上では、`x` が `i` の子で `k + 1 < x` のとき、列 `x − 1` は `k` の真下にある（`j` の変わった子は `M.take x` での最後の子。`chg_only_last`）。だからその親は `x` の上にある列の子ではなく、`BadPos` は偽である。つまり深い形は、その前提の配置が起こらないことを言う。これは Lean にしていない。
+- 今の形での実測（`probe_ws.py`。100 MB 未満の各集合から最大 3,000 個の無作為な標本。ログ `log_ws_cap3000.txt`）: 数はこの一覧の最後を見る。
+- 元の入力の実測（`probe_inputs.py`。100 MB 未満の 79 集合のそれぞれから最大 3,000 個、195,821 行列、例外 0）: 形 6,571 件（すべて `x − 1` が祖先へ上げる場合）。成分の条件 56,497 件で、そのうち `i = x − 1` が 32,494 件、`CS` が成り立つのが 53,134 件。
 - 以前に見つかった偽の形（`V3BumpDrop.lean`・`V3BumpDropB.lean` のコメント）: 形 `children M i = [j]`・`k` が `j` の最初の子（`Bad2` の行列を展開したもので偽）。`WCS` を使う成分の条件（`g ≤ Ω_{v′}` の代わりに `g < Ω_1`）は graftE で偽。
 - これらの部分の以前の測定: `tmp/claude/measure_ws.py`、`tmp/wf/WfReM/hdropB.py`、`tmp/wf/WfDrE/pv2.py`。
+- 数（21 集合、52,213 行列。例外 0）。形: 元の形の事例は 1,914 件で、すべて `k = x − 1`。だから深い形の事例は 0 件。弱い源が数える子を持つ事例は 0 件。`WeakCSBump`: 6,357 件（`CS` が成り立つのは 5,464 件、`WCS2` だけなのは 893 件）。`WeakCSUpg`: 10 件。要らなくなった `WeakCS2` の事例: 行 2 が 0 の `i = x − 1` が 10,583 件、`CS` が成り立つ上げの元が 479 件。そのほかの `WeakCS2` の事例: 0 件。

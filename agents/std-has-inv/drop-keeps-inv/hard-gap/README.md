@@ -16,11 +16,18 @@ Let `M` be standard (`≠ SRO`, length `≥ 2`) with `Inv3V3 M ρ rk`, `x` its l
 - the high part of `y′` is below the high part of `y` (the high part of an argument is its part at or above `Ω_{s+1}`),
 - the drop conclusion `PO`, `PV2` holds at `cs` and at every column `c < x` whose `o` call has a smaller rank than the `o` call of `i`.
 
-Then every component `g` of `y′` at the level `a` with `ψ_s(y) < g` and with head subscript above `s` satisfies `g ≤ H s y′`.
+Let `g` be a component of `y′` at the level `a` such that
+
+- `g` is not a component of `y′` at the level `s`,
+- `ψ_s(y) < g` and `B < g`,
+- the head subscript of `g` is above `s`,
+- `g ≤ H s y`.
+
+Then `g ≤ H s y′`.
 
 `hardArgI_of_gap` and `hardArg_of_I` give the input `hard` (`HardArg`) from this.
 
-Lean: `HHardGap`, `HardGapI`, `HardArgI`, `hard_descent`, `hardArgI_of_gap`, `hardArg_of_I`, `po_of_hardI` (`V3ADrDrop.lean`), `HardArg`, `node_ot_hard` (`V3DropStrong.lean`)
+Lean: `HHardGap`, `HardGapI`, `HardArgI`, `hard_descent`, `hard_descent2`, `hardArgI_of_gap`, `hardArg_of_I`, `po_of_hardI` (`V3ADrDrop.lean`), `HardArg`, `node_ot_hard` (`V3DropStrong.lean`)
 
 ## Tree
 
@@ -29,19 +36,24 @@ No children. This lemma is a leaf.
 ## Points
 
 - Where it is used: once, in the `o` step of the drop lemma at `i` (`po_of_hardI`), through `node_ot_hard`. It gives that the new value `o′(i) = ψ_a(H s y′)` is standard. In the other cases of that step (the high parts are equal, or `a = s`, or one side does not rewrite) the `⊴` relation of the child suffices.
-- What is proved (`V3ADrDrop.lean`):
+- What is proved (`V3ADrDrop.lean`). The input `HardArg` asks `g ≤ H s y′` for every component `g` of `y′` at the level `a`.
   - The inductive form `HardArgI`: the induction of the drop lemma supplies `v′(i) = v(i)` and the drop conclusion at every call of smaller rank; after the induction `HardArg` is recovered (`hardArg_of_I`).
-  - `hard_descent`: descent on the size of a bad component `g` (`g > H s y′`), from `ψ_s(y′) ◁ ψ_s(y)` (`PO` at `cs`). If `g ≤ ψ_s(y)`, the definition of `◁` with `c = g` gives a component of `g` that is bad and smaller. If `g = ψ_s(β) + γ > ψ_s(y)`, then `β ≥ y > H s y′` is a bad component and smaller. A head subscript below `s` gives `g < ψ_s(y)`. What is left: `g > ψ_s(y)` with head subscript above `s`.
-- Two more reductions that hold on paper and are not in Lean:
-  - A component of `y′` at the level `s` is below `y′ ≤ H s y′`, because `ψ_s(y′)` is standard. So an open component is reached through a subterm with a subscript in `[a, s)`.
-  - The definition of `◁` with `c = ψ_s(y)` and `VSmallF M ρ` at `(i, cs)` give: an open component is at most `B`, or at most `y`, or at most a component of `y` at the level `a`; in the last two cases it is at most `H s y`, because `y ≤ H s y` and the old value `ψ_a(H s y)` is standard. So a bad component lies above `H s y′` and at most at `H s y`.
+  - `hard_descent`: descent on the size of a bad component `g` (`g > H s y′`), from `ψ_s(y′) ◁ ψ_s(y)` (`PO` at `cs`). If `g ≤ ψ_s(y)`, the definition of `◁` with `c = g` gives a component of `g` that is bad and smaller. If `g = ψ_s(β) + γ > ψ_s(y)`, then `β ≥ y > H s y′` is a bad component and smaller. A head subscript below `s` gives `g < ψ_s(y)`.
+  - `hard_descent2`: a component of `y′` at the level `s` is below `y′ ≤ H s y′`, because `ψ_s(y′)` is standard. A component `g ≤ B` is below `y′`. The definition of `◁` with `c = ψ_s(y)` and `VSmallF M ρ` at `(i, cs)` give that a component above `ψ_s(y)` is at most `B`, or at most `y`, or at most a component of `y` at the level `a`; in the last two cases it is at most `H s y`, because the old value `ψ_a(H s y)` is standard (`FrameOT`).
+- An open component is reached through a subterm `ψ_λ(β)` of `y′` with `a ≤ λ < s` (it is not a component at the level `s`), and it lies above `ψ_s(y)`, `B` and `H s y′`, and at most at `H s y`.
 - Measured classes of the instances of `HardArg` (`probe_hard.py`; random samples of at most 4,000 matrices of the sets Cprime, d3s, std_a, graftE, t0ext; 23,757 instances, 0 failures):
   - In every instance every component of `y′` at the level `a` is at most the high part of `y′` (this is stronger than `≤ H s y′`).
   - The low part of `y′` is `0` in 23,002 instances.
   - The high part of `y′` is a proper prefix (as a list of summands) of the high part of `y` in 1,495 instances; in 22,262 the two differ inside a summand.
   - `x` lies three or more levels below `cs` in 20,226 instances. `cs = x − 1` never occurs. `B = 0` in 12,753.
+- Measured gap (`probe_gap.py`; random samples of at most 1,000 matrices of each of the 79 sets below 100 MB; log `log_gap_cap1000.txt`; 120,237 instances of `HardArg`, 0 failures). The count is for the components that are not components at the level `s`, lie above `ψ_s(y)` and have a head subscript above `s`:
+  - 82,909 instances have no such component. For them the lemma is proved.
+  - 37,328 instances have 102,054 such components. Of these 63,658 are at most `B` (excluded by the premise `B < g`), 3,078 are components of the common prefix `P` of the two high parts, 844 are not components of `P` but at most `P`, and 34,474 are only at most the high part of `y′`.
+  - Of the 98,976 components outside `P`, 42,278 are also components of `y` at the level `a`; the others are new terms.
+- Example of an open component. `M = (0,0,0)(1,1,0)(2,2,0)(3,2,0)(3,0,0)(4,1,0)(5,2,0)(3,0,0)`, `i = 0`, `cs = 1`, `a = 0`, `s = 1`, `B = 0`: `y′ = ψ_2(Ω_2 + ψ_0(Ω_2))`, `y = ψ_2(Ω_2 + ψ_0(Ω_2) + 1)`. The open component is `Ω_2`, the argument of the unchanged value `o(4) = ψ_0(Ω_2)` of column 4, which has `v = 0 < s`. It sits in the common prefix of the arguments of the two differing summands, one level below the high parts. (`show_gap.py`)
 - False: the term form with the relation at `cs` only (`bf_hard.py`). `a = 0`, `s = 1`, `y′ = Ω_v` with `v = ψ_0(Ω_{Ω_1})`, `y = Ω_{Ω_1}`: `ψ_1(y′)` and `ψ_1(y)` are standard, `ψ_1(y′) ◁ ψ_1(y)`, the old value `ψ_0(H 1 y)` is standard, the high parts are `y′ < y`, but the component `Ω_{Ω_1}` of `y′` (inside the subscript `v`) is above `H 1 y′ = y′`. In a matrix this is excluded by the drop conclusion at the grandchild: the subscript would change from `Ω_1` to `ψ_0(Ω_{Ω_1})`, which is neither `⊴` nor the weak alternative of `PV2`. So a proof needs the drop conclusion at the descendants of `cs`; this is why `HardGapI` carries it for every call of smaller rank.
-- Route, not carried out. Write the high parts as `hi′ = P + N′` and `hi = P + N` with `P` the common prefix of summands.
-  - A component `g` of `P` is at most `P`: `g` is smaller in size than `P`, so it does not extend `P`; if `g > P`, then `g` exceeds `P` at some summand and so exceeds `H s y`, against the old value being standard. This covers the case where `hi′` is a proper prefix of `hi` and the low part is `0`.
-  - Open: the components of the new tail `N′`. They come from the changed child of `cs`. On paper, when the first summand of `N` has a subscript above the head subscript `e` of `N′`: the definition of `◁` with `c = ψ_s(P + Ω_{e+1})` gives, for a largest bad component `g`, that `g ≤ P + Ω_{e+1}` or that `g` is a component at the level `a` of the subscript `e`, that is, of a new `v′` of a descendant. For the old values a bound on such components is `VSmallRAll` (levels `PathLvAll`). For the new values it is not available; `comps_small_of_lhd` transfers such a bound from `v` to `v′ ◁ v`. The case where the first summands of `N′` and `N` have the same subscript is not analysed.
-- Probes: `probe_hard.py`, `probe_gap.py`, `bf_hard.py`, `show_hard.py`, `show_hard2.py` in the parent directory.
+- Route, not carried out. `y′` and `y` share their structure along the path of the changed children: at each level the two states have a common prefix of summands, then one summand that differs, either in its subscript or only in its argument, and in the second case the same holds one level deeper.
+  - A component of a common prefix `P` at the top level is at most `P`: it is smaller in size than `P`, so it does not extend `P`; if it were above `P`, it would exceed `P` at some summand and so exceed `H s y` (`comps_lt_prefix` in `FS.lean` is this argument). The same argument one level deeper covers the example above: `g` in the prefix `X′` of the argument `X` with `g < ψ_e(X)` gives `g ≤ ψ_e(X′)`.
+  - Open: the components that are new terms. They come from the changed subscripts `v′` of the descendants. On paper, when the first differing summands have different subscripts `e < e″`: the definition of `◁` with `c = ψ_s(P + Ω_{e+1})` gives, for a largest bad component `g`, that `g ≤ P + Ω_{e+1}` or that `g` is a component at the level `a` of the subscript `e`. For the old values a bound on such components is `VSmallRAll` (levels `PathLvAll`). For the new values it is not available; `comps_small_of_lhd` transfers such a bound from `v` to `v′ ◁ v`.
+  - A proof along these lines is an induction along the path of the changed children that carries the upper levels `a`, like the levels `PathLvAll` of `VSmallRAll`.
+- Probes: `probe_hard.py`, `probe_gap.py`, `bf_hard.py`, `show_hard.py`, `show_hard2.py`, `show_gap.py` in the parent directory.
