@@ -1,0 +1,41 @@
+2462 C2 matrices
+7386 T2C2RootRel4.True
+7386 c0: QF3s antecedent M False, N False
+6870 c0: QFC antecedent M False, N False
+516 c0: QFC antecedent M True, N True
+516 c0: QFC.True
+7386 c0: QPHs antecedent M False, N False
+7386 c0: QVSF.True
+6864 c0: arg M 0, arg N 0, CL_M(c0) empty
+522 c0: arg M pos, arg N pos, CL_M(c0) nonempty
+7386 c0: isOT child.True
+7386 c0: o_N vs o_M: lhd
+6870 c0: trigger False
+6870 c0: trigger M False, N False
+516 c0: trigger M True, N True
+516 c0: trigger True
+522 c0: v_N vs v_M: eq
+6864 c0: v_N vs v_M: lhd
+6 early: QFC.True
+6 early: QVSF.True
+6 early: isOT child.True
+6 early: trigger True
+7386 frames (M, n)
+7386 kids: o_N(d) = o_M(d) on Lc0.True
+4924 kids: o_N(d), d in CL_M(r), independent of n.True
+1 outside SRO
+7386 q: B vs y: B < y
+7386 q: QFC.True
+7386 q: QPHs.True
+7386 q: QVSF.True
+7386 q: isOT child.True
+7386 q: kind cut, lo 0
+7386 q: state before is 0: False
+7386 q: trigger True
+7386 rootrel: X_N vs X_M: lhd
+7386 struct: CL_N(r) = CL_M(r) ++ [q].True
+7386 struct: v_N(r) = v_M(r).True
+
+real	0m21.459s
+user	0m41.780s
+sys	0m0.293s
