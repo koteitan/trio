@@ -289,6 +289,25 @@ theorem t2VRACopyEsc4_of_lev3 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} 
     · exact lt_irrefl' _ (lt_of_lt_of_le h2' h)
     · exact h3 h
 
+/-- **`T2VRACopyVp`** (V3ACpFEscLev) at a step of type `t = 2` from the levels and `T2VRAK KG2T`: the level `V′` can
+only fall in the third case of `T2VRACopyLev3`. -/
+theorem t2VRACopyVp_of_lev3 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk)
+    (hz : col M (M.length - 1) ≠ (0, 0, 0)) (h2 : TRIO.srow M (M.length - 1) = 2)
+    (hL : T2VRACopyLev3 M) (hKG : T2VRAK KG2T M) : T2VRACopyVp M := by
+  intro r L hlen hr n hn σ ρP hCN hGN hCP hGP hVP i hri hi hgd Lc c R hCL hu s y hsy ht hhi hku g hg
+  obtain ⟨hF, hV', hVV⟩ := copyFacts_step C hz h2 hlen hr hn hCN hCP hGP
+  have hrP : r < (G2 M r L (n - 1)).length := Nat.lt_of_le_of_lt hri hi
+  have hV := hGP.ot_v r hrP
+  rcases hL r L hlen hr n hn σ ρP hCN hGN hCP hGP hVP i hri hi Lc c R hCL s y hsy ht hhi (σ.v (r + L)) hu hku with
+    ⟨_, h⟩ | ⟨_, u', hu', hVu', heq⟩ | ⟨_, _, hVlev⟩
+  · exact absurd hVV (not_lt.mpr (h hgd))
+  · have hlt := lt_shf hV hV' (le_of_lt hVV) (levAt_ot hGP hi hu') hVu'
+    rw [← heq] at hlt
+    exact absurd hlt (lt_irrefl' _)
+  · exact copyFrame_VRA_Vp hF hCP hGP hrP hV' hVV hri hi hgd
+      (fun Lc0 c0 R0 h0 => hKG r L hlen hr n hn σ ρP hCN hCP hGP i hri hi hgd Lc0 c0 R0 h0 (ρP.v r) hVlev
+        (le_refl _)) Lc c R hCL s y hsy ht hhi hku g hg
+
 /-- The residual `T2VRACopyEsc4` of `hN_res6`, `inv3V3_resCpF4` from the levels and `T2VRAK KG2T`. -/
 theorem hE4_of_lev3 (hL : T2AtV3 (fun M _ => T2VRACopyLev3 M)) (hKG : T2AtV3 (fun M _ => T2VRAK KG2T M)) :
     T2AtV3 (fun M _ => T2VRACopyEsc4 M) :=
@@ -324,6 +343,7 @@ theorem inv3V3_resCpF7 (hDI : HDropInputsV3) (hF : HFrameV3)
 #print axioms comps_sh_backVp
 #print axioms qVRAt_sh_Vp
 #print axioms t2VRACopyEsc4_of_lev3
+#print axioms t2VRACopyVp_of_lev3
 #print axioms inv3V3_resCpF7
 
 end Ytosk.ACpF
