@@ -1,0 +1,16 @@
+# done /home/koteitan/proofs/trio/tmp/wf/WfInvA/graftA3.pkl matrices 100000 cum sv steps 0 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfQnA/graftQ3.pkl matrices 100000 cum sv steps 0 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/expPt2.pkl matrices 100000 cum sv steps 3361 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2.pkl matrices 100000 cum sv steps 3863 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2n2.pkl matrices 100000 cum sv steps 4277 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/std_b.pkl matrices 100000 cum sv steps 5205 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/t2ext.pkl matrices 100000 cum sv steps 5948 cum FAIL 0
+5948 base ok
+5948 hole ok
+4431 m = 1
+894 m = 2
+598 m = 3
+25 m = 4
+35688 shift ok
+35688 side ok
+exit 0
