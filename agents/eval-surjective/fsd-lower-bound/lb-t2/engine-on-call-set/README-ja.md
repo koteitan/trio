@@ -18,7 +18,7 @@
 
 このとき、`E` のすべての呼び出しで関係が成り立つ。とくに `E` の `(o, i)` で `fsD(ρ.o i, η) ≤ σ.o i`。
 
-Lean: `Ytosk.ALbE.lb_engine_chain`（順位の帰納法）、`lb_engine_chain'`（`E` のすべての呼び出しについての結論）、`lb_chain_fsD`（`E` の `o` の呼び出しでの下界）、`lb_engine_set`（`E = D` の場合）、`OShapeS`、`VShapeS`（`V3ALbESet.lean`）
+Lean: `Ytosk.ALbE.lb_engine_chain`（順位の帰納法）、`lb_engine_chain'`（`E` のすべての呼び出しについての結論）、`lb_chain_fsD`（`E` の `o` の呼び出しでの下界）、`lb_engine_set`（`E = D` の場合）、`OShapeS`、`VShapeS`（`V3ALbESet.lean`）。`lb_engine_val`・`lb_val_fsD`（値の形。`D` と `X` がない）、`OShapeV`、`VShapeV`、`lb_engine_depX`（`o(x)` に届く呼び出しの上の形。既存の形 `OShapeD`・`VShape` から）（`V3ALbEVal.lean`）
 
 ## ツリー
 
@@ -52,6 +52,8 @@ Lean: `Ytosk.ALbE.lb_engine_chain`（順位の帰納法）、`lb_engine_chain'`�
   - `OShapeS M D E i`: `E false i` で `i` の子がすべて数えない子であるか、`¬ D false i` で `children M i = L ++ c :: R`、`c` は数える子、`E true c`、`R` の子はすべて数えない子、`L` の数える子は `D` に入らない。
   - `VShapeS M D E i`: `entry M 1 i ≠ 0`、`i` の行 1 の親は `D` に入らない、かつ、`entry M 2 i = 0` で `upg M i = some k`・`E false k`（`k` は `i + 1` に限らない）であるか、`entry M 2 i ≠ 0` で `children M i = L ++ [j]`、`col M j = bump M i`、`children M j = K ++ [k]`、`E true k`、`K` の `d` は `D` に入らない、`L` の bump の子 `d` の子は `D` に入らない。
   - `DepX`・`glueQ`・最後の列は現れない。基は `o` の呼び出しでも `v` の呼び出しでもよく、いくつあってもよい。`E ⊆ D` と `Bo`・`Bv ⊆ E` は要求しない。
+  - 値の形 `lb_engine_val`（`V3ALbEVal.lean`、緑、モジュールはビルド済み）: `D` も `X` もない。仮定は `hEM : ∀ b i, E b i → i < M.length`、上と同じ `hBo`・`hBv`・`hEo`・`hEv`・`hSo`・`hSv`、`hOS : … → OShapeV M ρ σ E i`、`hVS : … → VShapeV M ρ σ E i`、`¬ D false i` を `σ.v i = ρ.v i` に替えた `hLeaf`。結論は同じ。`OShapeV`・`VShapeV` は `OShapeS`・`VShapeS` の「`D` に入らない」を「`σ` の値が `ρ` の値と同じ」に替えたもの（`σ.v i = ρ.v i`、`σ.o d = ρ.o d`、行 1 の親 `m` で `σ.v m = ρ.v m`）。`D` を「`σ` と `ρ` の値が違う呼び出し」に取った `lb_engine_chain'` である。
+  - `o(x)` に届く呼び出しの上の形 `lb_engine_depX`（`V3ALbEVal.lean`）: `D = E = DepX M x` の `X` より前の部分。既存の形 `OShapeD M x i`・`VShape M x i`（`hOS_t1X` と `oShapeD_of_oShape`、`dv_shapeX` が与える）と、`hScO`・`hScU`・`hScB`（「集合の中の依存は `X` より前にある」）を仮定する。`lb_engine_gen` の仮定で、つないだ付値を `σ.o i = oRhs M σ i`・`hOffO`・`hOffV` に替えたもの。cnt の型に `X = x`・`Bo = {q}` で合う。
   - 型ごとの補題が渡すもの: `D`（列が `x` より前で値が変わる呼び出し。`hOffO`・`hOffV` は「`x` より前でほかに変わるものがない」）、基から `(o, Rt)` までの鎖 `E`、基での `RO`（上界と下界の両方。下界は狭義か `η ≠ 0`）、`E` の基でない呼び出しで「`σ` が `A` の等式を満たす」こと（`Cons N σ` と 2 つの右辺の一致から）、2 つの形、`hSo`・`hSv`（`Good3 N σ` から）、`hLeaf`。
 - `D` と `E` を分ける理由: `t = 2` では、値は変わるが下界が成り立たない呼び出しがある（下の「偽の形」）。それらは `D` に入り、`E` には入らない。`E` に入らない変わる呼び出しは、`E` の基でない呼び出しの枠に現れなければよい。
 - 測定（`probe_walk.py`、std_a の 3,000 個の標本、`n = 2 … 5`、ログ `walk_std_a_cap3000_n5.log`）。`D` = `x` より前で値が変わる呼び出し。`(o, Rt)`（`Rt` = 最後の根）から、呼び出しが `σ` で `A` の等式を満たし形を持つあいだ下へたどる。どちらかが破れる最初の呼び出しで止まる（`sb`）。`rb` = たどった道の上で、それ自身とそれより上のすべての呼び出しで関係が成り立つ一番下の呼び出し。`E` = `rb` までの道、基 = `rb` だけ、とすると、エンジンの仮定はすべて成り立つ（形と等式は作り方から。`hLeaf`・`hSo`・`hSv` は測定で例外 0）。
