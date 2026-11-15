@@ -1,0 +1,10 @@
+files ['prefix_c2.json'] distinct matrices 326 nmax 3
+326 C2 matrices
+652 C2QCutA.True
+652 C2QCutA: the replaced subterm is Omega_{v_M(q)} with nothing after it: True
+652 C2QCutL.True
+652 X' != X_M.True
+652 number of positions that give X': 1
+652 pairs (M, n)
+652 the replaced subscript is v_M(q): True
+652 v_N(q) = v_M(q) or v_N(q) <| v_M(q).True

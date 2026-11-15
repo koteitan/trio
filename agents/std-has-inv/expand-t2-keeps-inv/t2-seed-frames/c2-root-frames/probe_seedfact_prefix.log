@@ -1,0 +1,5 @@
+files ['prefix_c2.json'] distinct matrices 326 nmax 3
+326 C2 matrices
+652 C2LastShape.True
+652 pairs (M, n)
+652 seed fact: o_N(r) <| o_M(r).True
