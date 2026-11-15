@@ -30,5 +30,19 @@ No children. This lemma is a leaf.
 - Every frame with a moving component that is not one of `a − V` has `P_1(c) = i`, row 2 of `c` equal to 1 and no upgrade at `c`. Then `s = a + W` and `s − a = W = ω^(1 + bump terms of c)`. So the open part is about the moving components of `W`, the bump summand of the child `c`: with `W = ψ_w(y′)`, they are `y′`, its moving components and those of `w − V`. `w` is the `v` of a child of a bump child of `c`, and the high part of `y′` comes from the argument of the `o` of that column.
 - At the frames that the user reads (`cv = ψ_s(y)`, `V < s`, the trigger, a nonzero high part of `y`), the user `qVRAshK_KVRA3` also has `QVRAt a Lv cv u`, the statement of `VSmallRAll` of `P = M[n − 1]` at this frame and level: every component `g` of `s` at `u` is `≤ Ω_s`, `≤ spArg(a, 0, ΣLv)`, or below a component `d` of `a` at `u`. The moving components of `s − a` are components of `s`. So at those frames the first two alternatives of `KG3` are free, and its content is only this: when a moving component of `s − a` is above `Ω_s` and above the state, the `d` can be taken at a moving position of `a − V`. The type of `hAGP` asks `KG3` at every copy frame, also where the user does not read it.
 - Measured (`../../v-dom/probe_trig.py`, `../../v-dom/probe_trig_cap.log`, 16 sets, 1,500 matrices each; 20,055 pairs (frame, level) that the user reads and 30,989 that it does not): a moving component of `s − a` that is not a moving component of `a − V` is `≤ Ω_s` (1,196 read, 8,575 unread) or `≤` the state (125 read, 9 unread). The third alternative was never needed for it.
+- By position (`probe_kg3.py`, `probe_kg3_cap.log`, 16 sets, 1,500 matrices each). Write `s − a = ψ_w(Y) + c′`. A moving component is `Y`, a moving component of `Y`, or a moving component of `w − V`; none came from `c′`. The first alternative that holds, counted per component:
+
+  | `w` against `a` | position | literally in `a − V` | `≤ Ω_s` | `≤` the state |
+  |---|---|---|---|---|
+  | `w = a` | `Y` | 27 | 1,318 | 90 |
+  | `w = a` | in `Y` | 438 | 2,485 | 44 |
+  | `w = a` | in `w − V` | 564 | 0 | 0 |
+  | `w < a` | `Y` | 194 | 63 | 0 |
+  | `w < a` | in `Y` | 64 | 48 | 0 |
+  | `w < a` | in `w − V` | 32 | 0 | 0 |
+  | `w > a` | `Y` | 88 | 5,017 | 0 |
+  | `w > a` | in `w − V` | 188 | 1,577 | 0 |
+
+  For `w = a` the components of `w − V` are those of `a − V` by definition. The state is needed only for `w = a`, for `Y` and its moving components: `Y` is the argument of the bump summand `ω^X` of `c`; `w` is the `v` of a child of a bump child of `c` (`bumpX_index`, `V3VAncPos.lean`), and `w = a` says that this column has the same `v` as `i`. In 437 pairs (frame, level) `s < a`.
 - A route that is not tried: derive `s = add a W` from `Cons P` (the equation `vRhs` at `c`), so that the residual speaks of `W` in terms of the matrix; for `W = 1` there is no moving component.
 - An earlier form without the third alternative (`KAG`) is false: 2,643 failures on the grafted sets (`tmp/claude/measure_kag2.py`, `V3T2VRAK2.lean`).
