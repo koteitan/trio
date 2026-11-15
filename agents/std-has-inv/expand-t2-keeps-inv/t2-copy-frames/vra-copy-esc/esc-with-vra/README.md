@@ -4,7 +4,7 @@
 
 the levels of the copy columns, with `VSmallRAll` of `M[n − 1]` as a hypothesis (`T2VRACopyEsc4`)
 
-Status: 🚨 open
+Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 ## Lemma
 
@@ -13,11 +13,12 @@ Status: 🚨 open
 1. `u` is a level of `i` in `P`, and `u ≤ V` if `i` is guarded (a descendant of `r` in row 1 in `P`);
 2. `i` is guarded and `u = f(u′)` for a level `u′ > V` of `i` in `P` (`f = shf V V′`, `V = v_P(r)`, `V′ = v_N(r + L)`).
 
-Lean: `T2VRACopyEsc4`, `t2VRACopyEsc4_of_3`, `copyFrame_VRA_high`, `vsmallRAll_expand_t2V3U4`, `hN_of_in4`, `hN_res6`, `inv3V3_resCpF4` (`V3ACpFEsc4.lean`); `comps_sh_fwd`, `qVRAt_sh_high` (`V3ACpFHigh.lean`); the intermediate form `T2VRACopyEsc3`, `t2VRACopyEsc3_of_2`, `vsmallRAll_expand_t2V3U3` (`V3ACpFCopyEsc3.lean`)
+Lean: `T2VRACopyEsc4`, `t2VRACopyEsc4_of_3`, `copyFrame_VRA_high`, `vsmallRAll_expand_t2V3U4`, `hN_of_in4`, `hN_res6`, `inv3V3_resCpF4` (`V3ACpFEsc4.lean`); `comps_sh_fwd`, `qVRAt_sh_high` (`V3ACpFHigh.lean`); the intermediate form `T2VRACopyEsc3`, `t2VRACopyEsc3_of_2`, `vsmallRAll_expand_t2V3U3` (`V3ACpFCopyEsc3.lean`); the split `t2VRACopyEsc4_of_lev`, `hE4_of_lev` (`V3ACpFEscLev.lean`)
 
 ## Tree
 
-No children. This lemma is a leaf.
+- 🚨 [copy-levels](copy-levels/README.md) — every level of a copy column is a level of the source column, the image of one above `V`, or `V′` (`T2VRACopyLev`)
+- 🚨 [copy-level-vp](copy-level-vp/README.md) — at the level `V′` of a guarded copy column the frame satisfies the condition of `VSmallRAll` (`T2VRACopyVp`)
 
 ## Points
 
@@ -31,5 +32,4 @@ No children. This lemma is a leaf.
   - alternative 2 holds: 8,309 pairs (all at guarded columns);
   - neither holds: 2,450 pairs, all at guarded columns with `u = V′` (12,008 components, none escapes). Smallest example: `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,0,0)(4,2,0)(5,3,1)(6,3,1)(7,1,0)(1,1,1)`, `n = 2`, column 5 of `M[1]`, `V = 0`, `V′ = 1`.
   - At an unguarded column every level of the copy is a level of the source column.
-- So a proof needs two things. The correspondence of the levels: every level `u ≤ v_N(i + L)` of `i + L` in `N` is of the form 1, of the form 2, or `V′` (0 exceptions in the sample). The path of `i + L` in `N` passes through `r + L`, then through the seed columns `q = P_0(x)`, …, `r`. And at the level `V′` of a guarded column, `QVRAt` of the frame of `N` itself.
-- No proof of the residual was attempted.
+- The statement is split into the two children, proved in Lean (`t2VRACopyEsc4_of_lev`, `hE4_of_lev`): the correspondence of the levels with no mention of components (copy-levels: every level `u ≤ v_N(i + L)` of `i + L` in `N` is of the form 1, of the form 2, or `V′`; 184,452 pairs (frame, level) in the sample, with or without a component, 0 exceptions), and `QVRAt` of the frame of `N` at the level `V′` of a guarded column (copy-level-vp). In the third case the premise of `T2VRACopyEsc4` contradicts `QVRAt`.

@@ -5,6 +5,7 @@ For each (frame, level u of the copy column in N, u <= v_N(k)) with at least one
   open   : neither; then the premise has to be refuted (no component escapes the three bounds).
            split by guarded/unguarded and by: u = V' (= f(V)); u = f(u') for a level u' >= V of i in P; other.
 'esc' counts the components that escape the three bounds (the premise of the residual).
+'nocomp ...': the same classification of the pairs (frame, level) without a component of s at the level.
 Usage: CAP=600 NP=2 nice -n 15 python3 probe_esc4.py SET.pkl ..."""
 import sys, json, collections, os, random
 from multiprocessing import Pool
@@ -47,7 +48,16 @@ def measure(matrix):
             for u in pN[k] | {a}:
                 if lt(a, u): continue
                 cs = comps(u, s)
-                if not cs: continue
+                if not cs:
+                    # the pure statement about levels, also at the levels without a component of s
+                    if u in UP and (not guard or le(u, V)): cnt['nocomp concl1'] += 1
+                    elif guard and any(lt(V, u2) and shf(V, V2, u2) == u for u2 in UP): cnt['nocomp concl2'] += 1
+                    elif guard and u == V2: cnt["nocomp guarded u = V'"] += 1
+                    else:
+                        cnt['nocomp other'] += 1
+                        if 'nocomp other' not in ex or len(M) < len(ex['nocomp other']['matrix']):
+                            ex['nocomp other'] = dict(matrix=M, n=n, i=i, c=c, u=T(u), V=T(V), V2=T(V2), a=T(a), guard=guard)
+                    continue
                 ds = comps(u, a)
                 esc = sum(1 for g in cs if not (le(g, (s, Z, Z)) or le(g, B) or any(le(g, d) for d in ds)))
                 cnt['esc'] += esc
