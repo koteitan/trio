@@ -69,13 +69,14 @@ theorem isOT_bumpTerm_loc {N : Mat} {σ : Valn} {i j : Nat}
   · rfl
 
 /-- **The bump term `bumpW` grows from a prefix `N.take k` to `N`**, when the values under the bump children of
-`i` before `k` grow. -/
-theorem bumpW_prefix_le {N : Mat} {k : Nat} {τ σ : Valn} {i : Nat} (hi : i < k)
+`i` before `k` grow; both bump terms are in standard form. -/
+theorem bumpW_prefix_le_full {N : Mat} {k : Nat} {τ σ : Valn} {i : Nat} (hi : i < k)
     (hle : ∀ j ∈ children N i, j < k → col N j = bump N i → ∀ e ∈ children N j, e < k → τ.o e ≤ σ.o e)
     (hotτ : ∀ j ∈ children N i, j < k → col N j = bump N i → ∀ e ∈ children N j, e < k →
       isOT (τ.o e) = true)
     (hotσ : ∀ j ∈ children N i, col N j = bump N i → ∀ e ∈ children N j, isOT (σ.o e) = true) :
-    bumpW (N.take k) τ i ≤ bumpW N σ i := by
+    bumpW (N.take k) τ i ≤ bumpW N σ i ∧ isOT (bumpW (N.take k) τ i) = true ∧
+      isOT (bumpW N σ i) = true := by
   unfold bumpW
   have hfx : ∀ j ∈ (children N i).filter (fun d => decide (d < k)), j ∈ children N i ∧ j < k := by
     intro j hj; rw [List.mem_filter] at hj; exact ⟨hj.1, by simpa using hj.2⟩
@@ -96,6 +97,7 @@ theorem bumpW_prefix_le {N : Mat} {k : Nat} {τ σ : Valn} {i : Nat} (hi : i < k
     · obtain ⟨j, hj, rfl⟩ := List.mem_map.mp ht
       exact isOT_bumpTerm_loc (hotσ j (hl j hj))
   rw [children_take]
+  refine ⟨?_, isOT_omega (isOT_sumN _ hotT), isOT_omega (isOT_sumN _ (hotN _ (fun j hj => hj)))⟩
   apply omega_le_omega (isOT_sumN _ hotT) (isOT_sumN _ (hotN _ (fun j hj => hj)))
   have hle1 : sumN (one :: ((children N i).filter (fun d => decide (d < k))).map (bumpTerm (N.take k) τ i)) ≤
       sumN (one :: ((children N i).filter (fun d => decide (d < k))).map (bumpTerm N σ i)) :=
@@ -109,6 +111,16 @@ theorem bumpW_prefix_le {N : Mat} {k : Nat} {τ σ : Valn} {i : Nat} (hi : i < k
   · exact hotN _ (fun j hj => (hfx j hj).1)
   · intro t ht; obtain ⟨j, hj, rfl⟩ := List.mem_map.mp ht
     exact isOT_bumpTerm_loc (hotσ j (List.mem_filter.mp hj).1)
+
+/-- **The bump term `bumpW` grows from a prefix `N.take k` to `N`** (`bumpW_prefix_le_full` without the standard
+forms). -/
+theorem bumpW_prefix_le {N : Mat} {k : Nat} {τ σ : Valn} {i : Nat} (hi : i < k)
+    (hle : ∀ j ∈ children N i, j < k → col N j = bump N i → ∀ e ∈ children N j, e < k → τ.o e ≤ σ.o e)
+    (hotτ : ∀ j ∈ children N i, j < k → col N j = bump N i → ∀ e ∈ children N j, e < k →
+      isOT (τ.o e) = true)
+    (hotσ : ∀ j ∈ children N i, col N j = bump N i → ∀ e ∈ children N j, isOT (σ.o e) = true) :
+    bumpW (N.take k) τ i ≤ bumpW N σ i :=
+  (bumpW_prefix_le_full hi hle hotτ hotσ).1
 
 end Ytosk.AT0
 
