@@ -35,5 +35,6 @@ Lean: `T2VRASeedC`, `T2SVc0`, `t2VRASeedSVC_of` (`V3T2VRASV.lean`)。帰着: `t2
   - `QVRAt`: すべての枠と段で失敗 0。前提（引き金、`hi(y) ≠ 0`、その段に成分がある）が成り立つのは、子 `q` の（枠, 段）の対 3,474 個、`M` の最後の子の 6 個、その前の子の 12 個である。この主張の中身は `q` の枠である。
 - `T2VRASeedC` の以前の測定: 86 集合で失敗 0、72.2 万件（`Ytosk/redesign.md`）。
 - 同じ測定を集合ごとに行列 3,000 個で行った（C1 の行列 5,850 個、C2 の行列 1,302 個。`seedc_small_cap3000.log`）: 形・段・添字・`QVRAt` のどれも失敗 0。
+- 100 MB 以上の集合（expPt2・ext2・ext2n2・std_b・t2ext のそれぞれから型 `t = 2` の行列 1,500 個。`../fd-shift/probe_big.py`・`../fd-shift/big_cap1500.log`）: C1 の行列 119 個、C2 はなし。`QVRAt`、`T2VRACDomT`（2,484 成分）、`C1Lit`（2,484 成分）、`C1LevT`（238 件）のどれも失敗 0。
 - エージェント QN は、展開で `VSmallRAll` が破れる標準形（接ぎ木、26 列以上）を qn の配置で見つけた（`../vra-qn-dom/README-ja.md`）。そのエージェントの接ぎ木の行列 4,793 個（`../../t2-seed-frames/qn-dom-f/graft3_matrices.txt`。うち C1 が 1,093 個、C2 が 8 個）で、このディレクトリの主張は失敗 0 である（`probe_txt.py`・`seedc_graft3.log`）。これらの接ぎ木の第 2 世代（そのエージェントの `graft5.py` と同じ作り方の標準形 416 個、`../vra-copy-esc/gen2.py`。うち C1 が 98 個。`seedc_gen2.log`）でも同じである。
 - C1 の部分のもう 1 つの帰着が c1-last-dom にある: `q` の枠を、成分の包含と段についての主張から出す。標準形を通る段は証明済みである（`hSC_res_lit`）。
