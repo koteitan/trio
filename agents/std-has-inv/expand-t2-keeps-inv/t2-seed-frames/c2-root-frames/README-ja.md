@@ -35,4 +35,5 @@ Lean: `SeedFr` (`V3PSeedAllG.lean`), `QPF` (`V3SeedPFAll.lean`), `QVF` (`V3SeedV
   - `q`: 7,386 組すべてで枠が書き換え、状態は 0 でない。`QPHs`・`QFC`・`QVSF` がそれぞれ 7,386 件。
 - 生成した C2 の行列での測定（`../../c2-root-rel/probe_c2res.py`、ログ `../../c2-root-rel/probe_c2res_gen.log`・`probe_c2res_gen_s13.log`）: `C2LastShape` と `C2QFrame` の 3 欄は、さらに 3,001 個の行列（`n = 2, 3`、6,002 組）と、第 3 世代の 1,441 個（2,882 組）で失敗 0。
 - 接ぎ木で作った C2 の行列（`../../c2-root-rel/graft_c2.py`。9,471 + 4,885 個、`n = 2, 3`、28,712 組。第 2 世代の 6,528 個、13,056 組は `probe_c2res.py` だけ。ログ `probe_c2res_graft_g2.log`）での測定で失敗 0: 枠ごとの測定は `probe_c2r.py`（ログ `probe_c2r_graft_a.log`・`probe_c2r_graft_b.log`）、`C2LastShape`・`C2QFrame` の各欄・`T2C2RootRel4` は `../../c2-root-rel/probe_c2res.py`（ログはそこの `probe_c2res_graft_a.log`・`probe_c2res_graft_b.log`）。だから 2 つの目標は、qn の場合が破れる接ぎ木の行列（`../qn-dom-f`）でも成り立つ。
+- ここの証明が使う、未証明の補題 `T2BelowAtV3U2` の 2 つの事実を直接測定した（`probe_seedfact.py`、ログ `probe_seedfact.log`。C2 の行列 26,911 個。接ぎ木の 2 世代を含む。`n = 2, 3`、53,822 組）。失敗 0: 種の事実 `o_N(r) ◁ o_M(r)`（`◁` は厳密な判定）と `C2LastShape`。
 - 関連: `../../c2-root-rel` は `c0` のあとの状態に同じ `C2LastShape` を使う。

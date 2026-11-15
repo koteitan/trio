@@ -1,0 +1,5 @@
+files ['c2mats.json', 'gen_c2_s11.json', 'gen_c2_s12.json', 'gen_c2_s13.json', 'gen_up_1.json', 'gen_up_11.json', 'gen_up_12.json', 'graft_c2_a.json', 'graft_c2_hi.json', 'graft_c2_rw.json', 'graft_c2_lc.json', 'graft_c2_g2a.json', 'graft_c2_g2b.json'] distinct matrices 26912 nmax 3
+26911 C2 matrices
+53822 C2LastShape.True
+53822 pairs (M, n)
+53822 seed fact: o_N(r) <| o_M(r).True
