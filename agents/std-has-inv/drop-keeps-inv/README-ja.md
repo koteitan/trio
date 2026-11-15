@@ -19,9 +19,9 @@
 
 - `vst` は証明済み（残りなし）。
 - `hard` は、ある区間の成分についての主張に帰着した（`hard-gap`）。
-- `ws`: 後半（`WeakCS2`）は最後の列を除く補題の結論から出て、2 種類の列でだけ要る。前半は弱い源 `k = x − 1` について証明済み（`bump-weak-src`）。
-- `ua`: 標準の最後の項だけが要る（`upg-abs`）。
-- `ab` は、`x` を bump の子に持ち、それより前の bump の項が変わらない列で証明済み（`bump-abs`）。
+- `ws`: 後半（`WeakCS2`）は最後の列を除く補題の結論から出て、2 種類の列で、`ε_0` 以上でだけ要る。前半は弱い源 `k = x − 1` について証明済み（`bump-weak-src`）。
+- `ua`: 標準の最後の項だけが要る。bump の項または `v(P_1(x − 1))` が `ε_0` 未満の場合は証明済み（`upg-abs`）。
+- `ab` は、`x` を bump の子に持ち、それより前の bump の項が変わらない列と、bump の項が `ε_0` 未満の場合で証明済み（`bump-abs`）。
 
 Lean: `HDropInputsV3`, `DropInputsV3`, `dropV3_of_inputs`, `hDropV3_of_inputs` (`V3DropV3.lean`), `hDropInputsV3_of_parts`, `parts_of_hDropInputsV3`, `hDropInputsV3_of_I`, `HDropInputsI`, `drop_all_hardWIB` (`V3ADrDrop.lean`), `HardArg` (`V3DropStrong.lean`), `VSmallNew` (`V3DropMain.lean`), `BumpWeakSrcB2` (`WfSdP2.lean`), `BumpAbsCB2` (`WfSdH4.lean`)
 
@@ -30,8 +30,8 @@ Lean: `HDropInputsV3`, `DropInputsV3`, `dropV3_of_inputs`, `hDropV3_of_inputs` (
 - ✅ [vst-from-drop](vst-from-drop/README-ja.md) — 入力 `vst`（`VSmallNew`）は、子での最後の列を除く補題の結論と `M` の `VSmallF` から出る
 - 🚨 [hard-gap](hard-gap/README-ja.md) — 子の高い部分が下がる書き換えの枠で、新しい引数の成分のうち古い子より大きいものは、新しい状態以下（`HHardGap`）
 - 🚨 [bump-weak-src](bump-weak-src/README-ja.md) — `x` が数える子のとき bump の子の下に深い弱い源はなく、弱く変わった `v′` は bump 型の列と上げの元で弱い成分の条件を満たす（`HBumpWeakSrc`）
-- 🚨 [bump-abs](bump-abs/README-ja.md) — 変わる bump の項で、葉の bump の子が消える場合を除いて、`v(P_1 i)` の加数は `◁` で吸収される、または弱い道が成り立つ（`HBumpAbs`）
-- 🚨 [upg-abs](upg-abs/README-ja.md) — `x − 1` の上げが消えるところで、`v(P_1(x − 1))` の加数は `◁` で吸収される、または弱い条件が成り立つ（`HUpgAbsC`）
+- 🚨 [bump-abs](bump-abs/README-ja.md) — 変わる bump の項で、`ε_0` 以上かつ葉の bump の子が消える場合を除いて、`v(P_1 i)` の加数は `◁` で吸収される、または弱い道が成り立つ（`HBumpAbs`）
+- 🚨 [upg-abs](upg-abs/README-ja.md) — `x − 1` の上げが消えるところで、`ε_0` 以上では、`v(P_1(x − 1))` の加数は `◁` で吸収される、または弱い条件が成り立つ（`HUpgAbsC`）
 
 ## ポイント
 

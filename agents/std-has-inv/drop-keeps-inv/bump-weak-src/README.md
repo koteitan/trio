@@ -11,12 +11,12 @@ Status: 🚨 open
 Let `M` be standard (`≠ SRO`, length `≥ 2`) with `Inv3V3 M ρ rk`, `x` its last column, `ρ′` the canonical valuation of `M.take x`. Three statements hold.
 
 - Deep shape (`BumpWeakShapeD`). Let `i` have rows 1 and 2 nonzero, `j` a bump child of `i`, `k` a child of `j` with `k + 1 < x` and `o(k) = ψ_w(y)`, `w ≠ 0`. Assume `k` is a weak source (`o′(k) ≠ o(k)`, `v′(k)` is not `⊴ v(k)`), `PV2` holds at `k`, and `k` has no counted child in `M`. If `x` is a counted child of `i`, then the upgrade of `x − 1` fails the absorption (`UpgBad M ρ (x − 1)`) and the matrix has the bad position (`BadPos M`).
-- Component condition at a bump-type column (`WeakCSBump`). Let `i < x` have rows 1 and 2 nonzero, with `v(i)` among the calls that can change (`ChgX M x false i`). If `v′(i)` is not `⊴ v(i)`, then `WCSP2 M ρ i (v′(i))`: `CS (v′(i))` or `WCS2 (v(P_0 i)) (v′(i))`.
+- Component condition at a bump-type column (`WeakCSBump`). Let `i < x` have rows 1 and 2 nonzero, with `v(i)` among the calls that can change (`ChgX M x false i`). If `v′(i)` is standard, not below `ε_0` and not `⊴ v(i)`, then `WCSP2 M ρ i (v′(i))`: `CS (v′(i))` or `WCS2 (v(P_0 i)) (v′(i))`.
 - Component condition at an upgrade source (`WeakCSUpg`). Let `i + 1 < x`, row 2 of `i` zero, `i` upgrade to `k` (so `v′(i) = v′(k)` and `v(i) = v(k)`). If `PV2` holds at `k`, `v′(k)` is not `⊴ v(k)` and `CS (v′(k))` fails, then `WCSP2 M ρ i (v′(k))`.
 
 `hDropInputsI_of_parts`, `shapeSrcB_of_I` and `weakCS2_of_drop` give the input `ws` (`BumpWeakSrcB2 = BumpWeakShapeSrcB ∧ WeakCS2`) from this.
 
-Lean: `HBumpWeakSrc`, `BumpWeakShapeD`, `BumpWeakShapeI`, `WeakCSBump`, `WeakCSUpg`, `shape_at`, `shapeI_of_D`, `upgBad_of_weak_last`, `shapeSrcB_of_I`, `weakCS2_of_drop`, `bump_relBI` (`V3ADrDrop.lean`), `BumpWeakSrcB2` (`WfSdP2.lean`), `BumpWeakShapeSrcB` (`V3BumpDropB.lean`), `WeakCS2`, `WCSP2`, `WCS2` (`WfDrE1.lean`), `UpgBad`, `BadPos`, `CntX` (`V3DropMain.lean`)
+Lean: `HBumpWeakSrc`, `BumpWeakShapeD`, `BumpWeakShapeI`, `WeakCSBump`, `WeakCSUpg`, `shape_at`, `shapeI_of_D`, `upgBad_of_weak_last`, `shapeSrcB_of_I`, `weakCS2_of_drop`, `cs_of_lt_E0`, `bump_relBI` (`V3ADrDrop.lean`), `BumpWeakSrcB2` (`WfSdP2.lean`), `BumpWeakShapeSrcB` (`V3BumpDropB.lean`), `WeakCS2`, `WCSP2`, `WCS2` (`WfDrE1.lean`), `UpgBad`, `BadPos`, `CntX` (`V3DropMain.lean`)
 
 ## Tree
 
@@ -27,6 +27,7 @@ No children. This lemma is a leaf.
 - The original input has two parts. Shape (`BumpWeakShapeSrcB`): a weak source `k` under a bump child `j` of `i` (either `k < x` with `o′(k) ≠ o(k)` and `v′(k)` not `⊴ v(k)`, or `k = x` the only child of `j` with `v′(i)` not `⊴ v(i)`), with `x` a counted child of `i`, implies `UpgBad M ρ (x − 1) ∧ BadPos M`. Component condition (`WeakCS2`): for every `i < x` with `v′(i)` not `⊴ v(i)`, `WCSP2 M ρ i (v′(i))`.
 - Where they are used: the shape in `bump_relBI` (weak case of the `v` step at a bump-type `i`, when `x` is a counted child of `i`; it gives the third alternative of `CntX M ρ i`). The component condition in `bump_relBI` (weak case: it is the component `WCSP2 M ρ i (v′(i))` of the conclusion `PV2`), and in `pv_of_hardWI` at an upgrade source.
 - Proved for the component condition (`V3ADrDrop.lean`):
+  - `cs_of_lt_E0`: a standard term below `ε_0` has `CS`. So at a bump-type column only a `v′(i)` that is not below `ε_0` remains.
   - `weakCS2_of_drop`: `WeakCS2` follows from the drop conclusion, because the weak alternative of `PV2` contains `WCSP2`. So only the two places where the induction uses it remain (`WeakCSBump`, `WeakCSUpg`).
   - At an upgrade source `i` (upgrading to `k`), `WCSP2 M ρ k (v′(k))` is known from `PV2` at `k`; if `CS (v′(k))` holds, the condition at `i` follows. What is left is the case without `CS`: `WCS2` relative to `P_0(i)` in place of `P_0(k)`.
   - The instances of `WeakCS2` at `i = x − 1` with row 2 zero are not needed: there the induction uses `ua` (see `upg-abs`), whose weak alternative is the same condition.
@@ -39,3 +40,4 @@ No children. This lemma is a leaf.
 - False forms found earlier (comments in `V3BumpDrop.lean`, `V3BumpDropB.lean`): the shape `children M i = [j]`, `k` first child of `j` (false on the expansions of `Bad2` matrices); the component condition with `WCS` (`g < Ω_1` in place of `g ≤ Ω_{v′}`), false on graftE.
 - Earlier probes for these parts: `tmp/claude/measure_ws.py`, `tmp/wf/WfReM/hdropB.py`, `tmp/wf/WfDrE/pv2.py`.
 - Numbers (79 sets, 195,819 matrices; 0 failures). Shape: 6,571 instances of the original form, all at `k = x − 1`; so the deep shape has 0 instances, and 0 of the instances have a weak source with a counted child. `WeakCSBump`: 22,934 instances (`CS` holds in 21,113, only `WCS2` in 1,821). `WeakCSUpg`: 166 instances. Instances of `WeakCS2` that are no longer needed: 32,494 at `i = x − 1` with row 2 zero, 903 at an upgrade source with `CS`; other instances of `WeakCS2`: 0.
+- Numbers for `ε_0` (`probe_small.py`; 3 sets; log `log_small_cap3000.txt`). Of the instances at a bump-type column, `v′(i) < ε_0` in 400 (proved, `CS`). `WeakCSBump` has the other 1,198 instances: `CS` holds in 1,064, only `WCS2` in 134.

@@ -22,7 +22,8 @@ ja = ("- 数（%d 集合、%s 行列。例外 %d）。形: 元の形の事例は
          f(g('WeakCS2 at an upgrade source with CS (not needed)')), f(sum(v for k, v in d.items() if k.startswith('WeakCS2 other')))))
 for p, line, key in [('bump-weak-src/README.md', en, '- Numbers ('), ('bump-weak-src/README-ja.md', ja, '- 数（')]:
     s = open(p).read().rstrip('\n').split('\n')
-    assert s[-1].startswith('- NUMBERS') or s[-1].startswith(key), s[-1][:40]
-    s[-1] = line.rstrip('\n')
+    idx = [n for n, l in enumerate(s) if l.startswith(key) or l.startswith('- NUMBERS')]
+    assert len(idx) == 1, (p, idx)
+    s[idx[0]] = line.rstrip('\n')
     open(p, 'w').write('\n'.join(s) + '\n')
 print(en); print(ja)

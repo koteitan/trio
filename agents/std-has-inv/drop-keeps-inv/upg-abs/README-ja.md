@@ -2,20 +2,20 @@
 
 # upg-abs
 
-`x − 1` の上げが消えるところで、`v(P_1(x − 1))` の加数は `◁` で吸収される、または弱い条件が成り立つ（`HUpgAbsC`）
+`x − 1` の上げが消えるところで、`ε_0` 以上では、`v(P_1(x − 1))` の加数は `◁` で吸収される、または弱い条件が成り立つ（`HUpgAbsC`）
 
 状態: 🚨 未証明
 
 ## 補題
 
-`M` を `Inv3V3 M ρ rk` を満たす標準形（`≠ SRO`、長さ `≥ 2`）、`x` をその最後の列とする。`x − 1` が `k` へ上げるとする。`V = v(P_1(x − 1))`、`W = bumpW M ρ k`（`k` の bump の項）と書く。このとき `v(x − 1) = v(k) = V + W`。次のどちらかが成り立つ（`UpgAbsC M ρ`）。
+`M` を `Inv3V3 M ρ rk` を満たす標準形（`≠ SRO`、長さ `≥ 2`）、`x` をその最後の列とする。`x − 1` が `k` へ上げるとする。`V = v(P_1(x − 1))`、`W = bumpW M ρ k`（`k` の bump の項）と書く。このとき `v(x − 1) = v(k) = V + W`。`W` も `V` も `ε_0` 未満でないとする。次のどちらかが成り立つ（`UpgAbsE M ρ`）。
 
 - 強い場合: `V` の加数 `q` で `q < W` のものは、すべて `q ◁ W`。
 - 弱い場合: `WCSP2 M ρ (x − 1) (V + 1)`。すなわち `CS (V + 1)`（`V + 1` の段 `0` の成分はすべて `Ω_1` より小さい）、または `WCS2 (v(P_0(x − 1))) (V + 1)`（すべての段 `u ≤ v(P_0(x − 1))` で、`V + 1` の成分は `Ω_{V+1}` 以下、または `v(P_0(x − 1))` のある成分以下）。
 
-`ua_of_upgAbsC` で、これから `DropInputsV3` の入力 `ua`（`v(k) = V + W`、`W ≠ 0` となるすべての `W` について述べている）が出る。
+`upgAbsC_of_E` と `ua_of_upgAbsC` で、これから `DropInputsV3` の入力 `ua`（`v(k) = V + W`、`W ≠ 0` となるすべての `W` について、`ε_0` についての前提なしで述べている）が出る。
 
-Lean: `HUpgAbsC`, `UpgAbsC`, `ua_of_upgAbsC`, `UpgSide`, `UpgSide.toC` (`V3ADrDrop.lean`), `WCSP2`, `WCS2` (`WfDrE1.lean`), `upg_target_val` (`V3GroupA.lean`), `add_right_injective` (`V3T2UpgAbs.lean`)
+Lean: `HUpgAbsC`, `UpgAbsE`, `upgAbsC_of_E`, `UpgAbsC`, `ua_of_upgAbsC`, `cs_of_lt_E0`, `add_one_lt_E0`, `UpgSide`, `UpgSide.toC` (`V3ADrDrop.lean`), `WCSP2`, `WCS2` (`WfDrE1.lean`), `upg_target_val` (`V3GroupA.lean`), `add_right_injective` (`V3T2UpgAbs.lean`), `lhd_lt_small` (`V3DropAsm.lean`)
 
 ## ツリー
 
@@ -24,8 +24,12 @@ Lean: `HUpgAbsC`, `UpgAbsC`, `ua_of_upgAbsC`, `UpgSide`, `UpgSide.toC` (`V3ADrDr
 ## ポイント
 
 - 使う場所: 1 か所。最後の列を除く補題の、行 2 が 0 の `i = x − 1` での `v` の段（`pv_of_hardWI`）。`M.take x` では列 `x − 1` は最後の列で上げを持たないので、`v′(x − 1) = V + 1`。強い場合からは `V + 1 ⊴ V + W` が出る（`v_frame_xm1`）。そうでないとき、`x − 1` での `PV2` の弱い場合に `WCSP2 M ρ (x − 1) (V + 1)` が要る。
-- 証明済み: 分解についての量化は要らない。`v(k) = V + W` となる `W` は `W = bumpW M ρ k` だけである（`upg_target_val`・`add_right_injective`）。実測でも、106,944 件のすべてで分解は 1 つ。
-- 分類の実測（`probe_ua.py`。100 MB 未満の 79 集合のそれぞれから最大 3,000 個の無作為な標本。106,944 件、例外 0。ログ `log_ua_cap3000.txt`）:
+- 証明済み（`V3ADrDrop.lean`）:
+  - 分解についての量化は要らない。`v(k) = V + W` となる `W` は `W = bumpW M ρ k` だけである（`upg_target_val`・`add_right_injective`）。実測でも、106,944 件のすべてで分解は 1 つ。
+  - `W < ε_0` なら強い場合が成り立つ。`ε_0` 未満では、より小さい標準形の項はすべて `◁` である（`lhd_lt_small`）。
+  - `V < ε_0` なら弱い場合が成り立つ。`V + 1 < ε_0` で、`ε_0` 未満の標準形の項は `CS` を満たす（`cs_of_lt_E0`）。
+- `ε_0` についての分類（`probe_small.py`。100 MB 未満の 79 集合のそれぞれから最大 3,000 個の無作為な標本。ログ `log_small_cap3000.txt`）: 数はこの一覧の最後を見る。
+- 元の形の分類の実測（`probe_ua.py`。100 MB 未満の 79 集合のそれぞれから最大 3,000 個の無作為な標本。106,944 件、例外 0。ログ `log_ua_cap3000.txt`）:
   - `V` に `W` より小さい加数がない: 69,616 件。そのような加数がすべて `◁ W`: 4,834 件。吸収が成り立たない: 32,494 件。
   - 成り立たないとき: `CS (V + 1)` が成り立つのは 31,118 件、`WCS2` だけなのは 1,376 件。
   - `k = x` は 5,928 件、`k` が `x − 1` の祖先なのは 101,016 件。すべての事例で `P_0(x − 1) ≠ P_1(x − 1)`。
@@ -35,3 +39,4 @@ Lean: `HUpgAbsC`, `UpgAbsC`, `ua_of_upgAbsC`, `UpgSide`, `UpgSide.toC` (`V3ADrDr
 - 元の入力 `ws` の後半（`WeakCS2`）の `i = x − 1` の場合は、`V + 1` が `⊴ v(x − 1)` でないという前提のもとでの、ここの弱い側である。帰納法はそこで `WeakCS2` を使わない（`bump-weak-src` を見る）。
 - 以前に見つかった偽の形: 強い場合だけの形（`UpgAbsX`）。
 - 以前の測定: `tmp/wf/WfInvD/invd.py`、`tmp/wf/WfReM/hdropB.py`（欄が 1 つ多い以前の形）。
+- `ε_0` についての数（3 集合。元の形の事例 5,466 件。例外 0）。`W < ε_0`（証明済み、強い場合）: 1,910 件。`W` が `ε_0` 未満でなく `V < ε_0`（証明済み、`CS (V + 1)`）: 2,480 件。残り `UpgAbsE` の事例はそのほかの 1,076 件: `V` に `W` より小さい加数がない 1,006 件、そのような加数がすべて `◁ W` 37 件、弱い場合で `CS (V + 1)` が成り立つ 1 件、弱い場合で `WCS2` だけ 32 件。

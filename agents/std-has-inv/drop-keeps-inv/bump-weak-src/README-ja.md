@@ -11,12 +11,12 @@
 `M` を `Inv3V3 M ρ rk` を満たす標準形（`≠ SRO`、長さ `≥ 2`）、`x` をその最後の列、`ρ′` を `M.take x` の標準の付値とする。次の 3 つが成り立つ。
 
 - 深い形（`BumpWeakShapeD`）。`i` は行 1・行 2 が 0 でなく、`j` は `i` の bump の子、`k` は `j` の子で `k + 1 < x`、`o(k) = ψ_w(y)`、`w ≠ 0` とする。`k` が弱い源で（`o′(k) ≠ o(k)`、`v′(k)` が `⊴ v(k)` でない）、`k` で `PV2` が成り立ち、`k` が `M` で数える子を持たないとする。`x` が `i` の数える子なら、`x − 1` の上げは吸収に失敗し（`UpgBad M ρ (x − 1)`）、行列は悪い位置を持つ（`BadPos M`）。
-- bump 型の列での成分の条件（`WeakCSBump`）。`i < x` は行 1・行 2 が 0 でなく、`v(i)` は変わりうる呼び出しとする（`ChgX M x false i`）。`v′(i)` が `⊴ v(i)` でなければ `WCSP2 M ρ i (v′(i))`、すなわち `CS (v′(i))` または `WCS2 (v(P_0 i)) (v′(i))`。
+- bump 型の列での成分の条件（`WeakCSBump`）。`i < x` は行 1・行 2 が 0 でなく、`v(i)` は変わりうる呼び出しとする（`ChgX M x false i`）。`v′(i)` が標準形で、`ε_0` 未満でなく、`⊴ v(i)` でなければ `WCSP2 M ρ i (v′(i))`、すなわち `CS (v′(i))` または `WCS2 (v(P_0 i)) (v′(i))`。
 - 上げの元での成分の条件（`WeakCSUpg`）。`i + 1 < x`、`i` の行 2 が 0、`i` が `k` へ上げるとする（このとき `v′(i) = v′(k)`、`v(i) = v(k)`）。`k` で `PV2` が成り立ち、`v′(k)` が `⊴ v(k)` でなく、`CS (v′(k))` が成り立たないなら、`WCSP2 M ρ i (v′(k))`。
 
 `hDropInputsI_of_parts`・`shapeSrcB_of_I`・`weakCS2_of_drop` で、これから入力 `ws`（`BumpWeakSrcB2 = BumpWeakShapeSrcB ∧ WeakCS2`）が出る。
 
-Lean: `HBumpWeakSrc`, `BumpWeakShapeD`, `BumpWeakShapeI`, `WeakCSBump`, `WeakCSUpg`, `shape_at`, `shapeI_of_D`, `upgBad_of_weak_last`, `shapeSrcB_of_I`, `weakCS2_of_drop`, `bump_relBI` (`V3ADrDrop.lean`), `BumpWeakSrcB2` (`WfSdP2.lean`), `BumpWeakShapeSrcB` (`V3BumpDropB.lean`), `WeakCS2`, `WCSP2`, `WCS2` (`WfDrE1.lean`), `UpgBad`, `BadPos`, `CntX` (`V3DropMain.lean`)
+Lean: `HBumpWeakSrc`, `BumpWeakShapeD`, `BumpWeakShapeI`, `WeakCSBump`, `WeakCSUpg`, `shape_at`, `shapeI_of_D`, `upgBad_of_weak_last`, `shapeSrcB_of_I`, `weakCS2_of_drop`, `cs_of_lt_E0`, `bump_relBI` (`V3ADrDrop.lean`), `BumpWeakSrcB2` (`WfSdP2.lean`), `BumpWeakShapeSrcB` (`V3BumpDropB.lean`), `WeakCS2`, `WCSP2`, `WCS2` (`WfDrE1.lean`), `UpgBad`, `BadPos`, `CntX` (`V3DropMain.lean`)
 
 ## ツリー
 
@@ -27,6 +27,7 @@ Lean: `HBumpWeakSrc`, `BumpWeakShapeD`, `BumpWeakShapeI`, `WeakCSBump`, `WeakCSU
 - 元の入力は 2 つの部分からなる。形（`BumpWeakShapeSrcB`）: `i` の bump の子 `j` の下の弱い源 `k`（`k < x` で `o′(k) ≠ o(k)`、`v′(k)` が `⊴ v(k)` でない。または `k = x` が `j` のただ 1 つの子で、`v′(i)` が `⊴ v(i)` でない）があり、`x` が `i` の数える子なら、`UpgBad M ρ (x − 1) ∧ BadPos M`。成分の条件（`WeakCS2`）: `v′(i)` が `⊴ v(i)` でないすべての `i < x` について `WCSP2 M ρ i (v′(i))`。
 - 使う場所: 形は `bump_relBI`（bump 型の `i` での `v` の段の弱い場合で、`x` が `i` の数える子のとき。`CntX M ρ i` の 3 番目の場合を与える）。成分の条件は `bump_relBI`（弱い場合。結論 `PV2` の成分 `WCSP2 M ρ i (v′(i))` そのもの）と、`pv_of_hardWI` の上げの元。
 - 成分の条件について証明済みのこと（`V3ADrDrop.lean`）:
+  - `cs_of_lt_E0`: `ε_0` 未満の標準形の項は `CS` を満たす。だから bump 型の列では、`ε_0` 未満でない `v′(i)` だけが残る。
   - `weakCS2_of_drop`: `WeakCS2` は最後の列を除く補題の結論から出る。`PV2` の弱い場合が `WCSP2` を含むからである。だから残るのは、帰納法がこれを使う 2 か所だけである（`WeakCSBump`・`WeakCSUpg`）。
   - 上げの元 `i`（`k` へ上げる）では、`WCSP2 M ρ k (v′(k))` が `k` での `PV2` から分かっている。`CS (v′(k))` が成り立てば、`i` での条件が出る。残るのは `CS` がない場合で、`P_0(k)` を `P_0(i)` に替えた `WCS2` である。
   - 行 2 が 0 の `i = x − 1` での `WeakCS2` の事例は要らない。そこでは帰納法は `ua` を使い（`upg-abs` を見る）、その弱い側が同じ条件である。
@@ -39,3 +40,4 @@ Lean: `HBumpWeakSrc`, `BumpWeakShapeD`, `BumpWeakShapeI`, `WeakCSBump`, `WeakCSU
 - 以前に見つかった偽の形（`V3BumpDrop.lean`・`V3BumpDropB.lean` のコメント）: 形 `children M i = [j]`・`k` が `j` の最初の子（`Bad2` の行列を展開したもので偽）。`WCS` を使う成分の条件（`g ≤ Ω_{v′}` の代わりに `g < Ω_1`）は graftE で偽。
 - これらの部分の以前の測定: `tmp/claude/measure_ws.py`、`tmp/wf/WfReM/hdropB.py`、`tmp/wf/WfDrE/pv2.py`。
 - 数（79 集合、195,819 行列。例外 0）。形: 元の形の事例は 6,571 件で、すべて `k = x − 1`。だから深い形の事例は 0 件。弱い源が数える子を持つ事例は 0 件。`WeakCSBump`: 22,934 件（`CS` が成り立つのは 21,113 件、`WCS2` だけなのは 1,821 件）。`WeakCSUpg`: 166 件。要らなくなった `WeakCS2` の事例: 行 2 が 0 の `i = x − 1` が 32,494 件、`CS` が成り立つ上げの元が 903 件。そのほかの `WeakCS2` の事例: 0 件。
+- `ε_0` についての数（`probe_small.py`。3 集合。ログ `log_small_cap3000.txt`）。bump 型の列での事例のうち、`v′(i) < ε_0` は 400 件（証明済み、`CS`）。`WeakCSBump` の事例はそのほかの 1,198 件: `CS` が成り立つのは 1,064 件、`WCS2` だけなのは 134 件。

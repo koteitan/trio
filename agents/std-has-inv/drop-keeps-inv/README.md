@@ -19,9 +19,9 @@ For every standard `M` (`≠ SRO`, length `≥ 2`) with `Inv3V3 M ρ rk`, the fi
 
 - `vst` is proved (no residual).
 - `hard` is reduced to the components in a gap (`hard-gap`).
-- `ws`: the second part (`WeakCS2`) follows from the drop conclusion and is needed only at two kinds of columns; the first part is proved for the weak source `k = x − 1` (`bump-weak-src`).
-- `ua`: only the canonical last term is needed (`upg-abs`).
-- `ab` is proved at a column that has `x` as a bump child and whose earlier bump terms do not change (`bump-abs`).
+- `ws`: the second part (`WeakCS2`) follows from the drop conclusion and is needed only at two kinds of columns, above `ε_0`; the first part is proved for the weak source `k = x − 1` (`bump-weak-src`).
+- `ua`: only the canonical last term is needed, and the cases where the bump term or `v(P_1(x − 1))` is below `ε_0` are proved (`upg-abs`).
+- `ab` is proved at a column that has `x` as a bump child and whose earlier bump terms do not change, and where the bump term is below `ε_0` (`bump-abs`).
 
 Lean: `HDropInputsV3`, `DropInputsV3`, `dropV3_of_inputs`, `hDropV3_of_inputs` (`V3DropV3.lean`), `hDropInputsV3_of_parts`, `parts_of_hDropInputsV3`, `hDropInputsV3_of_I`, `HDropInputsI`, `drop_all_hardWIB` (`V3ADrDrop.lean`), `HardArg` (`V3DropStrong.lean`), `VSmallNew` (`V3DropMain.lean`), `BumpWeakSrcB2` (`WfSdP2.lean`), `BumpAbsCB2` (`WfSdH4.lean`)
 
@@ -30,8 +30,8 @@ Lean: `HDropInputsV3`, `DropInputsV3`, `dropV3_of_inputs`, `hDropV3_of_inputs` (
 - ✅ [vst-from-drop](vst-from-drop/README.md) — the input `vst` (`VSmallNew`) follows from the drop conclusion at the child and `VSmallF` of `M`
 - 🚨 [hard-gap](hard-gap/README.md) — in a rewriting frame whose child lowers its high part, the components of the new argument above the old child are at most the new state (`HHardGap`)
 - 🚨 [bump-weak-src](bump-weak-src/README.md) — there is no deep weak source under a bump child when `x` is a counted child, and a weakly changed `v′` has the weak component condition at a bump-type column and at an upgrade source (`HBumpWeakSrc`)
-- 🚨 [bump-abs](bump-abs/README.md) — at a bump term that changes, outside the lost leaf bump child, the summands of `v(P_1 i)` are absorbed by `◁`, or the weak route holds (`HBumpAbs`)
-- 🚨 [upg-abs](upg-abs/README.md) — at the lost upgrade of `x − 1`, the summands of `v(P_1(x − 1))` are absorbed by `◁`, or the weak condition holds (`HUpgAbsC`)
+- 🚨 [bump-abs](bump-abs/README.md) — at a bump term that changes, above `ε_0` and outside the lost leaf bump child, the summands of `v(P_1 i)` are absorbed by `◁`, or the weak route holds (`HBumpAbs`)
+- 🚨 [upg-abs](upg-abs/README.md) — at the lost upgrade of `x − 1`, above `ε_0`, the summands of `v(P_1(x − 1))` are absorbed by `◁`, or the weak condition holds (`HUpgAbsC`)
 
 ## Points
 
