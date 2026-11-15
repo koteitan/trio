@@ -135,6 +135,18 @@ theorem rootEdgeW_of_B {M : Mat} {ρ : Valn} {u : T}
   rw [h0] at hw0
   exact hw0 rfl
 
+/-- **A stronger form without components** (measured, not needed for the reduction): in the same case no summand of
+`v_M(r)` is lost in `qnS M ρ r L q`. -/
+def RootEdgeS (M : Mat) (ρ : Valn) (u : T) : Prop :=
+  ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
+    lev (last (qnS M ρ r L q)) ≠ z → lev (last (qnS M ρ r L q)) ≠ ρ.v r →
+    u < lev (last (qnS M ρ r L q)) →
+    ∀ s ∈ summands (ρ.v r), s ∈ summands (qnS M ρ r L q)
+
+theorem rootEdgeWB_of_S {M : Mat} {ρ : Valn} {u : T} (h : RootEdgeS M ρ u) : RootEdgeWB M ρ u :=
+  fun r L q hlen hr hq hqr hw0 hwV hwu s hs hs' _ _ _ =>
+    absurd (h r L q hlen hr hq hqr hw0 hwV hwu s hs) hs'
+
 /-- **The hypothesis `hAGP` of `translation_order_res30`** from `RootEdgeWB` at the levels of the copy frames and
 `KG3`. -/
 theorem t2VRAK_KAG2P_of_WB3
@@ -151,5 +163,6 @@ theorem t2VRAK_KAG2P_of_WB3
 #print axioms t2VRAK_VDomU_of_R3
 #print axioms vDomUR3_of_vDomU
 #print axioms t2VRAK_KAG2P_of_WB3
+#print axioms rootEdgeWB_of_S
 
 end Ytosk.ACpV

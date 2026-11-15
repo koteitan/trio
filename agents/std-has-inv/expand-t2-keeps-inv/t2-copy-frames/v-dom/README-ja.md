@@ -33,5 +33,10 @@ Lean: `VDomU` (`V3T2VRAK3.lean`), `vDomU_false` (`V3VDomUPrefix.lean`)。帰着:
 - 項の補題は Lean の前に総当たりで試した（`term_rec.py`）: 大きさ 5 以下の標準形すべて（組 `(V, V′, a, u)` 11,523,080 個）と、大きさ 8 以下の項から作った乱択の組 1,568,303 個（60% は `V′ = V + W`、`a = V + X`）。1 歩と帰着の失敗は 0（試験は `a*` での結論を使った。これは `a` での結論を含む）。残りそのものは項だけでは偽（`a*` での形は、乱択の組のうち 12,252 個で破れる）。
 - 行列から来る関係。15 集合・各 1,500 行列で測った（`probe4.py`、`probe4_cap.log`。根 9,707 個）: `V = v_M(r)`（`n = 2` でも）。`V′ = add V W` で、`W = 1`、または `r + L` が `q = P_0(x)` へ上がるとき `W = last(v_N(q))`。Lean では、すべての写しの枠で `V = v_M(r)`（`vP_eq_ctx`、`V3ACpVEdgeOff.lean`）、`V′ = V + 1` または `V′ = qnS M ρ r L q = V + ω^(1 + Σ M での q の bump の項のうち x より前のもの)`（`vx_shape_ctx`、`V3ACpVEdgeM.lean`。`vx_eq`・`vr_N`・`vq_eq_gexp` から）。`P_1(x) = r`（`par1_x_r`）。`VDomUR2` はこれを使う: `V′` の加数は、`V` の加数か、`1` か、上げの場合の `V′` の最後の加数 `W`。
 - 同じ標本で測った構造（`probe2.py`・`probe3.py`・`probe5.py`）: `V′` の成分で第 2 の選択肢 `sh B` が要るものはない。`Ω_{f(a)}` を超える成分は、いつも `f(a)` に残る `V′` の加数の中にある。底で吸収され、0 でない成分を持つ加数は、どれも無害な種類: 添字 `V` を通るもの（`s = V`）1,246 個、`s ≤ u` のもの 38 個。この標本では、`AbsBase` を満たす加数に 0 でない成分を持つものはない。ほかの行列にはある（`absorbed-at-base` を見よ）。
+- 写しの枠での測定（`measure_res.py`、`n = 2, 3`、種 11 の乱択の標本）: `VDomU`、`VDomUR`、結論を `a*` でとった `VDomUR` の強い形、のどれも失敗 0。
+  - 30 集合 `graftM36` … `graftC`。各 6,000 行列まで、13,000 以下なら集合全体（`measure_res_small.log`。スクリプトの第 1 版で、`VDomU` と強い形を測る。これらの集合のあとで止めた）: `t = 2` の行列 66,407 個、（枠, 段）の組 435,973 個。
+  - 大きい集合を除く残りの 49 集合。各 2,500 行列（`measure_res_rest.log`）: 行列 27,507 個、組 161,106 個。
+  - 大きい 5 集合 `std_b`・`expPt2`・`ext2n2`・`ext2`・`t2ext`。各 40,000 行列（`measure_res_big2.log`）: 行列 68,970 個、組 450,646 個。`graftA3` と `graftQ3` には `t = 2` の行列がない。
+  - `VDomU` の前の測定: `tmp/claude/vdu_20261106.log`（`VDomF` が破れる 5 集合で 273,009 件）と、ほかの集合でのすべての段の `VDomF`（`tmp/claude/t2vrak86_20261106.log`）。
 - 前に試して通らなかった道（Lean にある）: すべての `M[n]` での行 1 の 1 段の形 `VAncStep` と `HVAncStd` は、接ぎ木の標準形で偽（`V3VAnc.lean`、`V3VAncStd.lean`、`Ytosk/desc.md` の「T2VAncStep は偽」）。すべての段での `VDomF` は `graftE` で 9 件破れる。項だけの主張は、`V` が `V′` の先頭部分でも偽（`vDomU_false`、項の大きさ 8〜9、`tmp/claude/vdomu_term.py`）。
-- このディレクトリの測定: `common.py`（`T2VRAK` が量化するとおりの枠）、`probe1.py`〜`probe5.py`、`measure_res.py`（この担当の 2 つの残りを 1 回で測る）、`term_rec.py`。
+- このディレクトリの測定: `common.py`（`T2VRAK` が量化するとおりの枠）、`probe1.py`〜`probe6.py`、`probe_trig.py`、`measure_res.py`（目標と、残りの最初の形を 1 回で測る）、`measure_r3.py`（`VDomUR3` の場合）、`term_rec.py`、`one.py`、`show_ante.py`、`dump.py`。

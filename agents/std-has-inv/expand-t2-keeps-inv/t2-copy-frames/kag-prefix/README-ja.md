@@ -35,5 +35,6 @@ Lean: `KAG2P`, `kag2_first_of_prefix`, `kAG2_of_P` (`V3KAG2Prefix.lean`)。帰�
 - 15 集合・各 1,500 行列の標本での測定（`probe_ka.py`、`probe_ka_cap.log`）:
   - 第 1 欄: 成分 87,671 個は `≤ Ω_{f(a)}`。`Ω_{f(a)}` を超える 2,052 個はすべて、そのまま `f(a)` の成分である。先頭部分の場合以外では、そのすべて（168 個）が `a − V` から来ていて、`Q` から来るものはない。
   - 第 2 欄: 動く成分 3,256 個はそのまま `a − V` の動く成分。7,231 個は `≤ Ω_s`。134 個は `≤ spArg(a, 0, ΣLv)` が要る。第 3 の選択肢が `g ≠ d` で要ることはない。`a − V` の外に動く成分がある枠はどれも、`P_1(c) = i`、`c` の行 2 が 1、`c` に上げがない（だから `s = v_P(c) = a + ω^(1 + bump の項)`）。
+- 写しの枠での測定（`../v-dom/measure_res.py`。`../v-dom/README-ja.md` に挙げた 3 回の実行: `t = 2` の行列 162,884 個、（枠, 段）の組 1,047,725 個、86 集合）: 先頭部分の場合以外の第 1 欄、根の辺の主張 `KAEdge`、形 `V = v_M(r)`・`V′ = add V (last V′)` のどれも失敗 0。第 2 欄: `KAG2` は 2026-11-06 に 86 集合で失敗 0 と測定されている（`tmp/claude/kag2_20261106.log`、`tmp/claude/t2vrak86_20261106.log`）。
 - 項だけの主張は、先頭部分の場合以外では偽（項の大きさ 8〜9。`tmp/claude/kag2_term.py`・`kag2_prefix.py`）。
-- このディレクトリの測定: `probe_ka.py`（2 つの欄）、`probe_edge.py`（`KAEdge`）。枠と集合の読み込みは `../v-dom/common.py`。`KAEdge` の Lean の形そのものは `../v-dom/measure_res.py` で測る。
+- このディレクトリの測定: `probe_ka.py`（2 つの欄）、`probe_edge.py`・`probe_edge2.py`（枠での根の辺の主張）。`root-edge` の中: `measure_edge_m.py`（`M` だけで）、`measure_edge_w.py`（枠の段での残り）、`probe_w.py`。枠と集合の読み込みは `../v-dom/common.py`。
