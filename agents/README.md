@@ -26,8 +26,9 @@ Ytosk's method.**
 
 ## Plan
 
-The order in which the open lemmas are to be closed, up to the goal. It was written on 2026-11-15 from the
-READMEs of this tree. No new measurement was made for it.
+The order in which the open lemmas are to be closed, up to the goal. Rewritten on 2026-11-16 by the orchestrator,
+after the workflow of 2026-11-15 (15 agents in parallel, one per group of open lemmas; stopped on 2026-11-16 at
+02:05 at the user's request). The reason for the new order is in step 1.
 
 **The order may be changed.** It is a judgment, not a rule. Change it when there is a reason: a measurement, a
 failed route, a dependency that was not known, a shorter way. Then rewrite the steps and the table below, and
@@ -38,79 +39,88 @@ How far an open lemma has been tried. This is separate from the status mark: eve
 - 🧭 route known: there is no Lean proof yet, but the measurements are done and the method worked on a
   neighbouring case.
 - ❔ not examined: it was measured, and no proof of the present form was attempted. Its difficulty is not known.
-- ⛔ tried, set aside: proofs were attempted and the routes failed. It waits because it is hard. Its README lists
+- ⛔ tried, set aside: proofs were attempted and the routes failed, or the present form is false. Its README lists
   the failed routes.
 
 ### Steps
 
-1. **`lb-t2`** (🧭): the only open lemma that belongs to the surjectivity side alone.
-   - Why first: the method (the lower-bound engine) worked for `t = 0` and `t = 1`, and the measurements for
-     `t = 2` are done. It does not wait for the order residuals: it takes them as hypotheses, as `lb-t0` and
-     `lb-t1` do.
-   - Order inside: `lb-t2-cnt` (the largest class, the closest to existing lemmas), `engine-on-call-set`,
-     `lb-t2-bump`, `lb-t2-upg` (the smallest class). For each class: measure the explicit forms at the bases,
-     brute-force a candidate term lemma, prove the term lemma in Lean, then the matrix side, then the engine.
-   - To settle early: which fields of the `t = 2` order residuals give the upper bounds at the bases. This is
-     not identified.
-   - Done when `HCntRoot2` is no longer a hypothesis of the top theorem of surjectivity. Then both halves wait
-     only for `std-has-inv`.
-2. **Examine every ❔ lemma once** (16 leaves of `std-has-inv`). This step has no long proof attempt.
-   - Why here: how hard these lemmas are is not known. Examining is cheap, and its result decides the order of
-     step 3.
-   - For each lemma: list its fields and the places that use each field; measure the present form field by
-     field on all sets. Then record the result in its README and in the table: 🧭 with the route, or ⛔ with the
-     reason, or split the lemma into children.
-   - Start with the bundles, whose READMEs list several fields: `frame-holds`, `drop-keeps-inv`,
-     `t1-qr-inputs`, `t1-qn-inputs`, `t2-below`.
-3. **Prove the lemmas that step 2 leaves as 🧭.** Suggested order, to be decided again after step 2:
-   - `t = 0`: `t0-seeds` (the explicit forms of `o_N(g)`, `v_N(g)`, `v_N(p)` are already computed in Lean for
-     `lb-t0`), then `t0-absorb`. Then `t2-below`, which contains the same pair as `t0-absorb`.
-   - `t = 1`: `t1-qr-inputs`, `t1-qn-inputs`.
-   - Over all standard matrices: `frame-holds`, `drop-keeps-inv`. Every expansion step and the lower bounds use
-     them. `drop-keeps-inv` is about how a change of the last leaf propagates in a drop, as the core is.
-   - `t = 2`, in groups that share material: `qn-dom-f` with `vra-qn-dom`; `v-dom` with `kag-prefix`;
-     `fd-shift`; `vra-copy-esc`; `vra-seed-c`; the case C2 (`c2-root-frames`, `c2-root-rel`, and the upgrade
-     case of the first field of `c2-kids`).
-4. **The core of the order side** (⛔): `qr-no-switch`, the second field of `c2-kids`, `sibling-v-le`.
-   - Two unsolved types: "the change of the value of the last leaf does not switch a trigger", and
-     "monotonicity at the last leaf". Six routes were tried and each came back to the same core.
-   - Why late: the routes failed, and steps 2 and 3 may give what is missing, above all `drop-keeps-inv`.
-   - When it is taken up: read the failed routes in the three READMEs first. One candidate is recorded in
-     `qr-no-switch` and not tried.
-   - The goal is not reached without this step. Reasons to take it up earlier: a new idea; steps 2 and 3 showing
-     that other lemmas come back to the same core; a route that needs a new field in `Inv3V3` (a new field
-     changes what the lemmas of step 3 have to prove).
-5. **Goal.** When no 🚨 is left, the two top theorems have no hypothesis, and `eval` is an order isomorphism.
+1. **Repair `Inv3V3`.**
+   - Why first: `std-has-inv` is false. The standard matrix `Ytosk.AQN.Cex.N` (33 columns, below SRO) has no
+     valuation with `Inv3V3` (`not_inv3V3`, `V3AQNCex.lean`): the fields `vra` (`VSmallRAll`) and `fc`
+     (`FrameClosed`) fail. So the 17 order residuals are jointly inconsistent (`res30_hyps_false`), and every 🟡
+     that depends on `std-has-inv` is an implication from a false statement. Closing more leaves of the present
+     tree does not bring the goal closer until the invariant is changed.
+   - The failing shape is a graft that the 86 sets do not contain. The candidates for weaker fields and the places
+     that read the bound are in the points of [std-has-inv](std-has-inv/README.md).
+   - Before editing, list the declarations that read `vra` and `fc` (reachability, as in
+     `frame-holds/draft_deps3.lean`). Proofs that do not read them carry over.
+   - In the same change: remove the six fields that nothing reads ([frame-unused](std-has-inv/frame-holds/frame-unused/README.md);
+     the declarations to edit are in `frame-holds/refactor.md`), and drop the field `pf.qr` of the seed bundle,
+     which its only consumer does not need ([qr-no-switch](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qr-no-switch/README.md);
+     a draft of the assembly is `qr-no-switch/draft_assembly_noqr.lean`).
+   - Then restate [qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README.md) and
+     [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README.md), whose present forms are
+     false at grafted standard matrices.
+2. **Assemble [lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README.md)** (`HCntRoot2`) from the three class
+   theorems: `ALbU.hCntRoot2_of_cls` with `ALbB.hCntRoot2Bump_of_leavesA` (bump),
+   `ALbU.hCntRoot2Upg_on (ALbU.hCntRoot2Upg_holds …)` (upg), `ALbU.cnt_cls_parts` and `ALbC.hCntRoot2Cnt_of` (cnt).
+   - It does not wait for step 1: like `lb-t0` and `lb-t1`, it takes the order residuals as hypotheses. Then
+     `lb-t2` is 🟡 with the open leaves `c1-rules` and `c2-base`.
+3. **Measure every open leaf again on grafted matrices**, under the repaired invariant: besides the 86 sets, the
+   test set `qn-dom-f/graft3_matrices.txt` (4,793 standard matrices; more with `qn-dom-f/graft3.py`) with its
+   expansions, and the second generation `vra-copy-esc/gen2.py`. Restate or split the leaves that fail.
+   - Why: the counterexample came from a shape that the sets miss, and several leaves were measured only on the
+     sets. Already known: `VDomU`, the statement of [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README.md),
+     fails at 59 grafted matrices (measured by agent QN; not in Lean).
+4. **Prove the leaves**, in groups that share material:
+   - surjectivity: `c1-rules`, `c2-base`;
+   - `t = 0`: `abs-weak`, `s2-comp`, `s2-seed-abs`, `s3-comp`, `s3-seed-abs`;
+   - `t = 1`: `t1-qr-inputs`, `keep-upg`, `qn-bad-calls`, `qn-closure-frames`, `qn-carry`;
+   - over all standard matrices: `frame-qn`, `frame-leaf`, `hard-gap`, `bump-weak-src`, `bump-abs`, `upg-abs`;
+   - `t = 2`: `t2-seed-facts`, `t2-absorb`, `c2-q-frame`; `fd-inputs`, `absorbed-at-base`, `root-edge`,
+     `moving-comps`; `c1-last-dom`, `c2-last-frame`, `copy-levels`.
+5. **Goal.** When no 🚨 and no ❌ is left, the two top theorems have no hypothesis, and `eval` is an order
+   isomorphism.
 
 ### Open lemmas
 
-Every open leaf of the tree, in the order of the steps. "2 → 3" means: examine it in step 2, prove it in step 3.
+Every open leaf of the tree, in the order of the steps. "3 → 4" means: measure it again in step 3, prove it in
+step 4.
 
 | Step | Lemma | Tried | What is known |
 |---|---|---|---|
-| 1 | [lb-t2-cnt](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-cnt/README.md) | 🧭 | 4,311 measured instances; the bounds at the base `(o, q)` hold in all. Not stated in Lean. Next: measure the explicit form of the new argument of `o_N(q)`, then brute-force a base lemma |
-| 1 | [engine-on-call-set](eval-surjective/fsd-lower-bound/lb-t2/engine-on-call-set/README.md) | 🧭 | Not stated in Lean. The template is `lb_engine_gen`; it is expected to carry over, and this is not checked |
-| 1 | [lb-t2-bump](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/README.md) | 🧭 | 1,217 measured instances; the bounds at the bases `(v, q)`, `(o, q)` hold in all. A shape lemma for the closure of the base is needed (check `chg_struct`) |
-| 1 | [lb-t2-upg](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-upg/README.md) | 🧭 | 263 measured instances; the bounds at the bases hold in all. The smallest class: do it last |
-| 2 → 3 | [t0-seeds](std-has-inv/expand-t0-keeps-inv/t0-seeds/README.md) | ❔ | Measured, 0 failures on the 86 sets. The explicit forms it speaks of are already computed in Lean for `lb-t0` |
-| 2 → 3 | [t0-absorb](std-has-inv/expand-t0-keeps-inv/t0-absorb/README.md) | ❔ | Measured, 0 failures on the 86 sets. The strong forms are false. `t2-below` contains the same pair |
-| 2 → 3 | [t2-below](std-has-inv/expand-t2-keeps-inv/t2-below/README.md) | ❔ | Measured, 0 failures on the 86 sets. A bundle of four groups of facts at the seed columns |
-| 2 → 3 | [t1-qr-inputs](std-has-inv/expand-t1-keeps-inv/t1-qr-inputs/README.md) | ❔ | Measured, 0 failures on the 86 sets. A bundle of 3 fields, not examined field by field |
-| 2 → 3 | [t1-qn-inputs](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/README.md) | ❔ | Measured, 0 failures on the 86 sets. A bundle of 7 fields; the fields and their users are not listed yet |
-| 2 → 3 | [frame-holds](std-has-inv/frame-holds/README.md) | ❔ | Over all standard matrices. Not examined in the present form; the probes are for the earlier forms |
-| 2 → 3 | [drop-keeps-inv](std-has-inv/drop-keeps-inv/README.md) | ❔ | Five inputs; the drop lemma itself is proved. Earlier stronger forms were false. It is about the same propagation as the core |
-| 2 → 3 | [qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README.md) | ❔ | Measured, 0 failures. An earlier first field was false, and only on the `t = 2` extensions of an expanded set |
-| 2 → 3 | [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README.md) | ❔ | Measured, 0 failures on the 86 sets. With `qn-dom-f` it gives `T2SeedQNDom` |
-| 2 → 3 | [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README.md) | ❔ | Measured, 0 failures on the 86 sets. False for terms alone (term size 8–9): the proof needs the relation between `V`, `V′`, `a` from the matrix |
-| 2 → 3 | [kag-prefix](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/README.md) | ❔ | Measured, 0 failures on the 86 sets. Field 1 is proved in the initial-part case; outside it the statement is false for terms alone |
-| 2 → 3 | [fd-shift](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/README.md) | ❔ | Measured, 0 failures on the 86 sets. False for arbitrary terms. An expected route (`frameDom_of_kind`) is written down and not verified |
-| 2 → 3 | [vra-copy-esc](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/README.md) | ❔ | Measured, 0 failures on the 86 sets. A weakening of an earlier form |
-| 2 → 3 | [vra-seed-c](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/README.md) | ❔ | Measured, 0 failures on the 86 sets. The part for the case sv is proved |
-| 2 → 3 | [c2-root-frames](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/README.md) | ❔ | Measured, 0 failures on the 86 sets. Not examined in the present form |
-| 2 → 3 | [c2-root-rel](std-has-inv/expand-t2-keeps-inv/c2-root-rel/README.md) | ❔ | Measured, 0 failures on the 86 sets |
-| 4 | [qr-no-switch](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qr-no-switch/README.md) | ⛔ | 197 open instances. Some cases are proved. Five failed routes are in its README. One candidate is recorded and not tried |
-| 4 | [c2-kids](std-has-inv/expand-t2-keeps-inv/c2-kids/README.md) | ⛔ | Field 2 is the same core as `qr-no-switch`; it was not attacked on its own. Field 1 is proved except the upgrade case, and that case is not examined (step 3) |
-| 4 | [sibling-v-le](std-has-inv/expand-t2-keeps-inv/sibling-v-le/README.md) | ⛔ | About 240,000 open instances. The simple cases are proved. Three failed routes are in its README |
+| 1 | [frame-unused](std-has-inv/frame-holds/frame-unused/README.md) | 🧭 | Not to be proved: no declaration reads the six fields (checked in Lean). It disappears when they are removed from `Inv3V3` |
+| 1 | [qr-no-switch](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qr-no-switch/README.md) | ⛔ | Not needed: its only consumer `qr_w1_of` holds without it (`qr_w1_free`). It disappears when the seed bundle is assembled without `pf.qr`. No counterexample known |
+| 1 | [qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README.md) | ⛔ | False in its present form at a standard 25-column matrix (`AQN.CexF.not_t2SeedQNDomF`). Weak form proved (`t2SeedQNDomFW_holds`). Restate it with the repaired invariant |
+| 1 | [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README.md) | ⛔ | False for `Lc ≠ []` at a standard 26-column matrix (`AQN.CexV.not_t2VRAQNDom`). Proved for `Lc = []` and in the weak form `T2VRAQNDomW` |
+| 3 → 4 | [c1-rules](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/bump-c/c1-rules/README.md) | 🧭 | Two frame rules of the flow from `q` (`C1RuleCA`, `C1RuleBA`), about `A` and `A.take x`; about 86,000 rule instances, 0 failures. One frame lemma proved (`c1RuleC_frame`) |
+| 3 → 4 | [c2-base](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/bump-c/c2-base/README.md) | ❔ | The relation at the base `(o, r)` in case C2; 4,080 pairs, 0 failures. First a value theorem `X_n = sh^(n−1)(X_1)` for C2 |
+| 3 → 4 | [abs-weak](std-has-inv/expand-t0-keeps-inv/t0-absorb/abs-weak/README.md) | ❔ | `T0AbsWeakRes4`; on a sample of 534,616 matrices the bad shape `BadShape1` holds at all 23 columns where the absorption fails |
+| 3 → 4 | [s2-comp](std-has-inv/expand-t0-keeps-inv/t0-seeds/s2-weak/s2-comp/README.md) | ⛔ | `T0S2CompW`, about `M` and `M.take x`; 9,388 weak configurations, 0 failures. The sum-level form is reduced to it in Lean |
+| 3 → 4 | [s2-seed-abs](std-has-inv/expand-t0-keeps-inv/t0-seeds/s2-weak/s2-seed-abs/README.md) | ❔ | `T0SeedAbsGW`; the premise has no instance in the sets, so the statement is untested |
+| 3 → 4 | [s3-comp](std-has-inv/expand-t0-keeps-inv/t0-seeds/s3-weak/s3-comp/README.md) | ⛔ | `T0S3CompW`, about `M` and `M.take x`; 914 weak configurations on the 79 sets, 0 failures |
+| 3 → 4 | [s3-seed-abs](std-has-inv/expand-t0-keeps-inv/t0-seeds/s3-weak/s3-seed-abs/README.md) | ❔ | `T0SeedAbsPW`; one instance of the premise (38 columns), where it holds because the window is empty |
+| 3 → 4 | [t1-qr-inputs](std-has-inv/expand-t1-keeps-inv/t1-qr-inputs/README.md) | ⛔ | Examined field by field (`ua`, `loc` (a)–(e), `vsf`) with their consumers; 0 failures. No Lean reduction; the blocked routes are in its README |
+| 3 → 4 | [keep-upg](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/qn-upg-parent/keep-upg/README.md) | 🧭 | `KeepUpg` (or `EqUpg`): 0 exceptions on 7,116,382 matrices. A non-standard matrix with every audited field violates it, so it needs a new carried field |
+| 3 → 4 | [qn-bad-calls](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/qn-bad-calls/README.md) | ⛔ | Only the field `window` is left; bad calls occur only in `graftQ1`–`Q3`. The one idea tried is false |
+| 3 → 4 | [qn-closure-frames](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/qn-closure-frames/README.md) | ❔ | The field `rest` with a bad call at the seed; vacuous without bad calls (proved) |
+| 3 → 4 | [qn-carry](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/qn-carry/README.md) | ❔ | The field `carry` with a bad call at the seed; proved without bad calls (`carry_clean`) |
+| 3 → 4 | [frame-qn](std-has-inv/frame-holds/frame-qn/README.md) | ❔ | Three fields of one kind (a term below `X` is not in `[fsD(X, seed), X)`); 0 failures on 528,081 frames. The instances that are facts about terms are proved (`V3AFrTerm`, `V3AFrHole`) |
+| 3 → 4 | [frame-leaf](std-has-inv/frame-holds/frame-leaf/README.md) | 🧭 | Follows from the sum-prefix shape `TP1LeafPfx` (`tp1LeafG_of_pfx`, proved); all 2,234 measured leaf pairs have this shape. The shape is not proved |
+| 3 → 4 | [hard-gap](std-has-inv/drop-keeps-inv/hard-gap/README.md) | ⛔ | Narrowed to a tail form (`hard_tail`, `hard_sub`, green). False term forms were found: the relation at `cs` alone gives neither part of the tail residual |
+| 3 → 4 | [bump-weak-src](std-has-inv/drop-keeps-inv/bump-weak-src/README.md) | ❔ | Most cases proved; left: `WeakCSUpg` (166 instances, one fixed shape) and the deep shape, which on paper does not occur (not in Lean) |
+| 3 → 4 | [bump-abs](std-has-inv/drop-keeps-inv/bump-abs/README.md) | ❔ | Proved below `ε_0` and for the lost leaf bump child; the residual `BumpAbsR` has 991 instances, 0 failures |
+| 3 → 4 | [upg-abs](std-has-inv/drop-keeps-inv/upg-abs/README.md) | ❔ | Proved below `ε_0` and when `V` is a prefix of `v(P_0(x − 1))`; the stronger single form `UpgSide` holds in all 106,944 instances |
+| 3 → 4 | [t2-seed-facts](std-has-inv/expand-t2-keeps-inv/t2-below/t2-seed-facts/README.md) | 🧭 | The four seed fields follow from one relation `SeedRelN` (proved); in case sv reduced to `SVFs2` about `M` and `M.take x`; 0 failures |
+| 3 → 4 | [t2-absorb](std-has-inv/expand-t2-keeps-inv/t2-below/t2-absorb/README.md) | ❔ | Needed only at bump-type columns whose bump term goes down; 4,799,784 column instances measured, 0 failures |
+| 3 → 4 | [c2-q-frame](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/README.md) | 🧭 | `C2QCutB` (a G3 cut); 59,933 pairs plus 652, 0 failures; the invariant of a chain proof is measured at every changed call |
+| 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README.md) | ❔ | `FDIn` from `FDInLow2` (proved for terms); it would replace `hFD`, `hVD` and the first field of `hAGP`; 0 failures on 71,373 + 190,874 frames |
+| 3 → 4 | [absorbed-at-base](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/absorbed-at-base/README.md) | ⛔ | `VDomUR3`; few instances (24 and 51). Its parent statement `VDomU` fails at 59 grafted matrices (measured) |
+| 3 → 4 | [root-edge](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge/README.md) | ⛔ | `RootEdgeWC`; in every measured instance no summand is lost, and why is not understood |
+| 3 → 4 | [moving-comps](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/moving-comps/README.md) | ⛔ | `KG3`, a restriction of `KG2` (0 failures on the 86 sets); no route found |
+| 3 → 4 | [c1-last-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/README.md) | ❔ | 47,942 components, 0 failures. A second route with one step proved: two residuals `C1Lit`, `C1LevT` |
+| 3 → 4 | [c2-last-frame](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c2-last-frame/README.md) | ❔ | 922 pairs, 0 failures; not reducible to `M` alone in the way of `c1-last-dom`. No proof attempted |
+| 3 → 4 | [copy-levels](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/esc-with-vra/copy-levels/README.md) | ❔ | Which frames rewrite along the path; 184,452 + 190,795 pairs, 0 exceptions. Reduced in Lean to two narrower residuals: the path levels of the copy root (`T2VRACopyLevRt2`) and an unguarded column below a guarded one (`T2VRACopyLevU`) |
 
 ## Tree
 
@@ -121,36 +131,78 @@ Marks:
   lemmas named under "Depends on" in its `## Tree`. A 🟡 lemma without 🚨 descendants has no work left in its
   own directory.
 - 🚨 open: not proved. In Lean it is a hypothesis of the top theorems, or it is not stated yet.
+- ❌ false: refuted in Lean by a counterexample. Its README says where it fails and what may replace it. A 🟡
+  lemma that depends on a ❌ lemma is an implication from a false statement: it gives nothing until the ❌ lemma
+  is replaced by a true one.
 
 The whole tree (every other README lists only its direct children):
 
 - ✅ [eval-defined](eval-defined/README.md) — `eval(M)` is defined for every standard `M ≠ SRO`
-- 🟡 [std-has-inv](std-has-inv/README.md) — every standard `M` (`≠ SRO`, `≠ []`) carries the value invariant `Inv3V3`, and `eval(M[n]) < eval(M)`
+- ❌ [std-has-inv](std-has-inv/README.md) — every standard `M` (`≠ SRO`, `≠ []`) carries the value invariant `Inv3V3`, and `eval(M[n]) < eval(M)`
   - ✅ [base-has-inv](std-has-inv/base-has-inv/README.md) — `SRO[n]` has the invariant
-  - 🚨 [frame-holds](std-has-inv/frame-holds/README.md) — the frame fields of the last column and the leaf conditions hold at every standard matrix (`HFrameV3`)
-  - 🚨 [drop-keeps-inv](std-has-inv/drop-keeps-inv/README.md) — the inputs of the drop lemma hold at the last column of every standard matrix (`HDropInputsV3`)
+  - 🟡 [frame-holds](std-has-inv/frame-holds/README.md) — the frame fields of the last column and the leaf conditions hold at every standard matrix (`HFrameV3`)
+    - 🚨 [frame-qn](std-has-inv/frame-holds/frame-qn/README.md) — the three fields of the frame `t = 1`, `q ≠ r` hold at every standard matrix (`HFrameQN`)
+    - 🚨 [frame-leaf](std-has-inv/frame-holds/frame-leaf/README.md) — the limit leaves of a cut satisfy `s < fsD(k, η)` at every standard matrix (`HFrameLeaf`)
+    - 🚨 [frame-unused](std-has-inv/frame-holds/frame-unused/README.md) — the six fields that no theorem reads (`HFrameUnused`): to be removed from `Inv3V3`, not proved
+  - 🟡 [drop-keeps-inv](std-has-inv/drop-keeps-inv/README.md) — the inputs of the drop lemma hold at the last column of every standard matrix (`HDropInputsV3`)
+    - ✅ [vst-from-drop](std-has-inv/drop-keeps-inv/vst-from-drop/README.md) — the input `vst` (`VSmallNew`) follows from the drop conclusion at the child and `VSmallF` of `M`
+    - 🚨 [hard-gap](std-has-inv/drop-keeps-inv/hard-gap/README.md) — in a rewriting frame whose child lowers its high part, the components of the new argument above the old child are at most the new state (`HHardGap`)
+    - 🚨 [bump-weak-src](std-has-inv/drop-keeps-inv/bump-weak-src/README.md) — there is no deep weak source under a bump child when `x` is a counted child, and a weakly changed `v′` has the weak component condition at a bump-type column and at an upgrade source (`HBumpWeakSrc`)
+    - 🚨 [bump-abs](std-has-inv/drop-keeps-inv/bump-abs/README.md) — at a bump term that changes, above `ε_0` and outside the lost leaf bump child, the summands of `v(P_1 i)` are absorbed by `◁`, or the weak route holds (`HBumpAbs`)
+    - 🚨 [upg-abs](std-has-inv/drop-keeps-inv/upg-abs/README.md) — at the lost upgrade of `x − 1`, above `ε_0`, the summands of `v(P_1(x − 1))` are absorbed by `◁`, or the weak condition holds (`HUpgAbsC`)
   - 🟡 [expand-t0-keeps-inv](std-has-inv/expand-t0-keeps-inv/README.md) — the expansion of type `t = 0` keeps the invariant and lowers the value
-    - 🚨 [t0-absorb](std-has-inv/expand-t0-keeps-inv/t0-absorb/README.md) — the absorption input of `t = 0` (`T0AbsWU`)
-    - 🚨 [t0-seeds](std-has-inv/expand-t0-keeps-inv/t0-seeds/README.md) — the values around `g = P_0(r)` drop by `◁` in `M[n]` (`T0SeedsN`)
+    - 🟡 [t0-absorb](std-has-inv/expand-t0-keeps-inv/t0-absorb/README.md) — the absorption input of `t = 0` (`T0AbsWU`)
+      - ✅ [bump-mono](std-has-inv/expand-t0-keeps-inv/t0-absorb/bump-mono/README.md) — the values of the calls before `r` grow from `M.take x` to `M[n]` (`t0_mono_eng`, `t0_mono_base`)
+      - 🚨 [abs-weak](std-has-inv/expand-t0-keeps-inv/t0-absorb/abs-weak/README.md) — at a column where the drop-side absorption fails: `AbsAt` in `M[n]` or one of the two shapes (`T0AbsWeakRes`, `T0AbsWeakRes4`)
+      - ✅ [not-bump-kid](std-has-inv/expand-t0-keeps-inv/t0-absorb/not-bump-kid/README.md) — the parent of a bad column is not a bump child (`NotBumpKidXU`, `notBumpKidXU_struct`)
+    - 🟡 [t0-seeds](std-has-inv/expand-t0-keeps-inv/t0-seeds/README.md) — the values around `g = P_0(r)` drop by `◁` in `M[n]` (`T0SeedsN`)
+      - ✅ [s1-node](std-has-inv/expand-t0-keeps-inv/t0-seeds/s1-node/README.md) — S1: `o(g)` drops as a node with `RClaimU` when `r` is a counted child of `g` (`t0_S1_step`)
+      - 🟡 [s2-weak](std-has-inv/expand-t0-keeps-inv/t0-seeds/s2-weak/README.md) — S2 when a child of `r` changes weakly in `M.take x`, or the drop-side absorption fails at `g` (`T0SeedS2R`)
+        - 🚨 [s2-comp](std-has-inv/expand-t0-keeps-inv/t0-seeds/s2-weak/s2-comp/README.md) — the components of `v_τ(k)` at a weakly changed child `k` of `r` are `0` or at most components of `v_M(k)` (`T0S2CompW`)
+        - 🚨 [s2-seed-abs](std-has-inv/expand-t0-keeps-inv/t0-seeds/s2-weak/s2-seed-abs/README.md) — where the drop-side absorption fails at `g` (with `r` its bump child), still `AbsAt M M[n] g` (`T0SeedAbsGW`)
+      - 🟡 [s3-weak](std-has-inv/expand-t0-keeps-inv/t0-seeds/s3-weak/README.md) — S3 when the drop at `r` is weak, or the drop-side absorption fails at `p` (`T0SeedS3R`)
+        - 🚨 [s3-comp](std-has-inv/expand-t0-keeps-inv/t0-seeds/s3-weak/s3-comp/README.md) — at a weak drop at `r`, the components of `v_τ(r)` are `0` or at most components of `v_M(r)` (`T0S3CompW`)
+        - 🚨 [s3-seed-abs](std-has-inv/expand-t0-keeps-inv/t0-seeds/s3-weak/s3-seed-abs/README.md) — where the drop-side absorption fails at `p` (with `g` its bump child), still `AbsAt M M[n] p` (`T0SeedAbsPW`)
   - 🟡 [expand-t1-keeps-inv](std-has-inv/expand-t1-keeps-inv/README.md) — the expansion of type `t = 1` keeps the invariant and lowers the value
     - 🚨 [t1-qr-inputs](std-has-inv/expand-t1-keeps-inv/t1-qr-inputs/README.md) — the local inputs of `t = 1`, `q = r` (`HQRInputsStepV3`)
-    - 🚨 [t1-qn-inputs](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/README.md) — the local inputs of `t = 1`, `q ≠ r` (`HQNInputsV3`)
+    - 🟡 [t1-qn-inputs](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/README.md) — the local inputs of `t = 1`, `q ≠ r` (`HQNInputsV3`)
+      - 🟡 [qn-upg-parent](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/qn-upg-parent/README.md) — if some `v` call of `D` has the bump term `o(r)`, and `o(P_0 r)` is in `D` and equals `o(r)`, then `r` upgrades to `P_0(r)` (`upgR`, `QnUpgR`)
+        - 🚨 [keep-upg](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/qn-upg-parent/keep-upg/README.md) — a frame that keeps the argument of a counted child at the subscript of the column is the frame of a child that upgrades to the column (`KeepUpg`)
+      - 🚨 [qn-bad-calls](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/qn-bad-calls/README.md) — with a bad call at the seed level: the window summands at a bad call are `◁ A` (`window`)
+      - 🚨 [qn-closure-frames](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/qn-closure-frames/README.md) — with a bad call at the seed level: the three conditions at the frames of the closure of the bad calls in `M[n]` (`rest`, `ResT1Bv`)
+      - 🚨 [qn-carry](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/qn-carry/README.md) — with a bad call at the seed level: the 8 carried fields and the order of the roots at `M[n]` (`carry`, `StepT1Carry`)
   - 🟡 [expand-t2-keeps-inv](std-has-inv/expand-t2-keeps-inv/README.md) — the expansion of type `t = 2` keeps the invariant and lowers the value
-    - 🚨 [t2-below](std-has-inv/expand-t2-keeps-inv/t2-below/README.md) — the seed columns of `M[n]` before `x` (`T2BelowAtV3U2`)
+    - 🟡 [t2-below](std-has-inv/expand-t2-keeps-inv/t2-below/README.md) — the seed columns of `M[n]` before `x` (`T2BelowAtV3U2`)
+      - 🚨 [t2-seed-facts](std-has-inv/expand-t2-keeps-inv/t2-below/t2-seed-facts/README.md) — at the seed `r` of every `M[n]`: the relation `SeedRelN` between the arguments of `o_M(r)` and `o_N(r)` (in the case sv the base and the shift of a fundamental sequence, `SVFs2`); in the case C also the decrease of the counted children of `r` (`T2BelowSeedAtI`)
+      - 🚨 [t2-absorb](std-has-inv/expand-t2-keeps-inv/t2-below/t2-absorb/README.md) — the absorption input of `t = 2` with `bnd = x`, at the columns whose bump term goes down (`T2BelowAbsAtW`)
     - 🟡 [t2-seed-frames](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/README.md) — the frames of the seed column in every `M[n]` (`SeedVFResV3R21`)
       - 🚨 [qr-no-switch](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qr-no-switch/README.md) — case qr: the trigger at the last child before `x` does not switch off in the drop (`QRNoSwitchD`)
-      - 🚨 [c2-root-frames](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/README.md) — case C2: the frames of `r` in every `M[n]` satisfy the seed properties (`SeedFr QPF`, `SeedFr QVF`)
+      - 🟡 [c2-root-frames](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/README.md) — case C2: the frames of `r` in every `M[n]` satisfy the seed properties (`SeedFr QPF`, `SeedFr QVF`)
+        - 🚨 [c2-q-frame](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/README.md) — case C2: the state before `q` in `M[n]` is the state of `r` in `M` with one subterm replaced (`C2QCutB`)
       - 🚨 [qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README.md) — case qn: the components of `s′ = v_N(q)` are dominated (`T2SeedQNDomF`)
-    - 🚨 [c2-kids](std-has-inv/expand-t2-keeps-inv/c2-kids/README.md) — case C2: the values of the counted children of `r` in `M[n]` (`C2Kids6`)
-    - 🚨 [c2-root-rel](std-has-inv/expand-t2-keeps-inv/c2-root-rel/README.md) — case C2: the argument of `o(r)` built from all counted children does not grow (`T2C2RootRel4`)
-    - 🚨 [sibling-v-le](std-has-inv/expand-t2-keeps-inv/sibling-v-le/README.md) — for adjacent same-column siblings `u < w`, `v(w) ≤ v(u)` (`HSibColV3`)
+    - ✅ [c2-kids](std-has-inv/expand-t2-keeps-inv/c2-kids/README.md) — case C2: the values of the counted children of `r` in `M[n]` (`C2Kids6`)
+    - 🟡 [c2-root-rel](std-has-inv/expand-t2-keeps-inv/c2-root-rel/README.md) — case C2: the argument of `o(r)` built from all counted children does not grow (`T2C2RootRel4`)
+    - 🟡 [sibling-v-le](std-has-inv/expand-t2-keeps-inv/sibling-v-le/README.md) — for adjacent same-column siblings `u < w`, `v(w) ≤ v(u)` (`HSibColV3`)
+      - 🟡 [step-mono](std-has-inv/expand-t2-keeps-inv/sibling-v-le/step-mono/README.md) — at an expansion step the values before the last column do not grow: `v_N(i) ≤ v_M(i)` for `i < x` (`StepMonoV3`)
+      - 🟡 [pair-before-copies](std-has-inv/expand-t2-keeps-inv/sibling-v-le/pair-before-copies/README.md) — at a step of type `t = 1` with `P_0(x) ≠ P_1(x)`, for a sibling pair of `M[n]` before the copies, `v_N(w) ≤ v_M(w)` (`StepMonoSib1N`)
+      - 🟡 [pair-in-copies](std-has-inv/expand-t2-keeps-inv/sibling-v-le/pair-in-copies/README.md) — at a step of type `t = 1`, for a sibling pair of `M[n]` that reaches the copies, `v_N(w) ≤ v_N(u)` (`SibCopyU1`)
     - 🟡 [t2-copy-frames](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/README.md) — the frames of the copies in `M[n]` satisfy the component conditions
-      - 🚨 [fd-shift](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/README.md) — `FrameDom` is preserved by the shift at each real copy frame (`FDshAt`)
+      - 🟡 [fd-shift](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/README.md) — `FrameDom` is preserved by the shift at each real copy frame (`FDshAt`)
+        - 🚨 [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README.md) — at a rewriting copy frame the components of `V′` and of `V` are dominated in `f(a)` (`FDIn`, narrowed to `FDInLow2`)
       - 🚨 [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README.md) — case qn: the components of `s′ = v_N(q)` at the levels of `r` (`T2VRAQNDom`)
-      - 🚨 [vra-seed-c](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/README.md) — case C: the frames of `r` in `M[n]` satisfy the condition of `VSmallRAll` (`T2VRASeedC`)
-      - 🚨 [vra-copy-esc](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/README.md) — a component of a copy frame that escapes the three bounds lies at a level of the source column (`T2VRACopyEsc2`)
-      - 🚨 [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README.md) — the components of `V′` are dominated at each copy frame (`VDomU`)
-      - 🚨 [kag-prefix](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/README.md) — the components of `a` and of `s − V` are dominated at each copy frame (`KAG2P`)
+      - 🟡 [vra-seed-c](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/README.md) — case C: the frames of `r` in `M[n]` satisfy the condition of `VSmallRAll` (`T2VRASeedC`)
+        - 🚨 [c1-last-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/README.md) — case C1: the components of `s′ = qnS` at the levels of `r` in `M` are dominated (`T2VRACDomT`)
+        - 🚨 [c2-last-frame](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c2-last-frame/README.md) — case C2: the frame of `q` in `M[n]` satisfies the condition of `VSmallRAll` (`T2VRASeedCLast2`)
+      - 🟡 [vra-copy-esc](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/README.md) — a component of a copy frame that escapes the three bounds lies at a level of the source column (`T2VRACopyEsc2`)
+        - 🟡 [esc-with-vra](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/esc-with-vra/README.md) — the levels of the copy columns, with `VSmallRAll` of `M[n − 1]` as a hypothesis (`T2VRACopyEsc4`)
+          - 🚨 [copy-levels](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/esc-with-vra/copy-levels/README.md) — every level of a copy column is a level of the source column, the image of one above `V`, or `V′` (`T2VRACopyLev3`)
+          - 🟡 [copy-level-vp](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/esc-with-vra/copy-level-vp/README.md) — at the level `V′` of a guarded copy column the frame satisfies the condition of `VSmallRAll` (`T2VRACopyVp`)
+      - 🟡 [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README.md) — the components of `V′` are dominated at each copy frame (`VDomU`)
+        - 🚨 [absorbed-at-base](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/absorbed-at-base/README.md) — the components of the summands `≥ ε_0` of `V′` that are absorbed at the base of the descent are dominated (`VDomUR3`)
+      - 🟡 [kag-prefix](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/README.md) — the components of `a` and of `s − V` are dominated at each copy frame (`KAG2P`)
+        - 🚨 [root-edge](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge/README.md) — upgrade case: the components of the summands `≥ ε_0` of `v_M(r)` that are lost in `v_M(r) + ψ_w(Y)` and are not summands of `w` are dominated, when `w` is neither `0` nor `v_M(r)` (`RootEdgeWC`)
+        - ✅ [root-edge-n2](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge-n2/README.md) — at every copy frame `v_P(r) = v_M(r)`, so the root edge at the frames with `v_P(r) ≠ v_M(r)` holds (`KAEdgeOff`)
+        - 🚨 [moving-comps](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/moving-comps/README.md) — the components at the moving positions of `s − a` are dominated (`KG3`)
 - 🟡 [eval-order-preserving](eval-order-preserving/README.md) — `B < A` implies `eval(B) < eval(A)`
 - 🟡 [eval-surjective](eval-surjective/README.md) — every standard-form term below the limit is `eval(B)` for a standard `B`
   - 🟡 [right-path](eval-surjective/right-path/README.md) — the rightmost path of `eval(A)` follows a path of columns that reaches the last column
@@ -159,19 +211,30 @@ The whole tree (every other README lists only its direct children):
     - 🟡 [lb-t1](eval-surjective/fsd-lower-bound/lb-t1/README.md) — the lower bound for `t = 1` (`HEngPath`)
     - 🟡 [lb-t0](eval-surjective/fsd-lower-bound/lb-t0/README.md) — the lower bound for `t = 0` (`HCntAtG0`, `HCntStep0`)
     - 🚨 [lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README.md) — the lower bound for `t = 2` at the last root (`HCntRoot2`)
-      - 🚨 [engine-on-call-set](eval-surjective/fsd-lower-bound/lb-t2/engine-on-call-set/README.md) — the engine for an arbitrary set of calls, not tied to `DepX` and `glueQ`
-      - 🚨 [lb-t2-cnt](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-cnt/README.md) — `HCntRoot2` when `x` is a counted child of `q = P_0(x)`
-      - 🚨 [lb-t2-bump](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/README.md) — `HCntRoot2` when `x` is the bump child of `q = P_0(x)`
-      - 🚨 [lb-t2-upg](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-upg/README.md) — `HCntRoot2` when `x − 1` upgrades to `x`
+      - ✅ [engine-on-call-set](eval-surjective/fsd-lower-bound/lb-t2/engine-on-call-set/README.md) — the engine for an arbitrary set of calls, not tied to `DepX` and `glueQ`
+      - 🟡 [lb-t2-cnt](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-cnt/README.md) — `HCntRoot2` when `x` is a counted child of `q = P_0(x)`
+      - 🟡 [lb-t2-bump](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/README.md) — `HCntRoot2` when `x` is the bump child of `q = P_0(x)`
+        - 🟡 [bump-qn](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/bump-qn/README.md) — `HCntRoot2` on class bump when `q` is the last counted child of `r` (`HCntRoot2BumpQn`)
+        - 🟡 [bump-c](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/bump-c/README.md) — `HCntRoot2` on class bump when `q` is not the last counted child of `r` (`HCntRoot2BumpC`)
+          - 🚨 [c1-rules](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/bump-c/c1-rules/README.md) — case C1: the two frame rules of the flow, with the relation for every `k` (`C1RuleCA`, `C1RuleBA`)
+          - 🚨 [c2-base](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/bump-c/c2-base/README.md) — case C2: the relation at the base `(o, r)` (`BumpBase SubC2`)
+      - 🟡 [lb-t2-upg](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-upg/README.md) — `HCntRoot2` when `x − 1` upgrades to `x`
+        - 🟡 [fsd-below-shift](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-upg/fsd-below-shift/README.md) — `fsD(X, k) ≤ σ^k(X₁)` for the argument `X` of `o_A(r)` (`UpgARes`)
 
 ## Points
 
-- State on 2026-11-15. The top theorems are `translation_order_res30` (`V3KAG2Prefix.lean`) and
+- State on 2026-11-16. The top theorems are `translation_order_res30` (`V3KAG2Prefix.lean`) and
   `translation_surj_res39` (`V3LBT0B.lean`), in the namespace `Ytosk.V3Main.SeedPF`. The full build is green
-  (1455 jobs), there is no `sorry`, and the axioms are `propext`, `Classical.choice`, `Quot.sound`.
-- The open lemmas of this tree are exactly the hypotheses of these two theorems: 17 "order residuals" (the 🚨
-  leaves under `std-has-inv`; one of them, `SeedVFResV3R21`, is split into three directories) and `HCntRoot2`
-  (`eval-surjective/fsd-lower-bound/lb-t2`).
+  (1608 jobs), there is no `sorry`, and the axioms are `propext`, `Classical.choice`, `Quot.sound`.
+- **The hypotheses of the two top theorems cannot all hold**: `std-has-inv` is false (❌), and
+  `Ytosk.AQN.Cex.res30_hyps_false` derives `False` from the 17 order residuals. Both theorems are vacuous until
+  `Inv3V3` is repaired (`## Plan`, step 1).
+- The hypotheses of the two theorems are the 17 "order residuals" (under `std-has-inv`; `SeedVFResV3R21` is
+  split into three directories) and `HCntRoot2` (`eval-surjective/fsd-lower-bound/lb-t2`). The workflow of
+  2026-11-15 reduced most of them in Lean to the narrower leaves of the present tree (153 new files
+  `Ytosk/lean/Ytosk/V3A<Tag>*.lean`, namespaces `Ytosk.A<Tag>`). Several agents checked in drafts that their
+  theorems fit the top theorems in place of the old hypotheses. New top theorems built from these reductions are
+  not assembled yet.
 - Both halves depend on `std-has-inv`. Order preservation needs nothing else. Surjectivity needs, in addition,
   only `lb-t2`.
 - Where to work, and in which order: see `## Plan` above.
