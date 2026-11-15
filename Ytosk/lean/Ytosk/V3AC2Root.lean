@@ -23,8 +23,15 @@ Proved here:
   either (`T2C2Kids`);
 - the second field of `T2C2Kids6` follows from `C2LastShape` (`kids_field2_of_shape`);
 - under `ψ_V` the root relation holds also in the rewriting case, without `C2LastRw` (`t2C2Root_psi_of`, `node_lhdD`);
-- `C2LastShape` follows from the open lemma `T2BelowAtV3U2` and the narrower residual `C2LastV` (the subscript of `c₀`
-  alone): `c2LastShape_of_v`, by the frame shape of `c₀` given by the engine below `x`.
+- `C2LastShape` follows from the open lemma `T2BelowAtV3U2` and `C2LastV` (the subscript of `c₀` alone):
+  `c2LastShape_of_v`, by the frame shape of `c₀` given by the engine below `x`;
+- `C2LastV` holds from `T2BelowAtV3U2` (`c2LastV_holds`): `P₁(c₀) = r`, `BumpInfo` of `c₀` from the engine, and the
+  absorption `AbsAt` at `c₀` from `AbsWNxU`, whose two bad shapes are impossible at `c₀`.
+
+So `C2LastShape` is no longer a residual (`hSh_holds`).  Entry points with the open lemmas of the tree as hypotheses:
+`hC2R4_of_rw` (`C2Kids6`, `T2BelowAtV3U2`, residual `C2LastRw`), `hC2r_QPF_of_q`, `hC2r_QVF_of_q`, `hVF21_of_q`
+(`C2Kids6`, `T2BelowAtV3U2`, residual `C2QFrame`), `kids_field2_holds` (the second field of `C2Kids6` from
+`T2BelowAtV3U2`).
 -/
 import Ytosk.V3KAG2Prefix
 
@@ -553,6 +560,339 @@ theorem c2LastShape_of_v {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : 
 
 #print axioms c2LastShape_of_v
 
+/-! ## `C2LastV`: the subscript of `c₀` -/
+
+/-- **The bump terms of a column before `x` off the `v`-seed columns, and the absorption input**, from
+`T2BelowAtV3U2` (the engine below `x`) with `Good3` of `M[n]` given. -/
+theorem bumpInfo_below {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk)
+    (hz : col M (M.length - 1) ≠ (0, 0, 0)) (h2 : TRIO.srow M (M.length - 1) = 2)
+    (hB : T2BelowAtV3U2 M ρ)
+    {r L : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    {n : Nat} (hn : 2 ≤ n) {σ : Valn} (hCN : Cons (G2 M r L n) σ) (hGN : Good3 (G2 M r L n) σ) :
+    (∀ i, i < r + L → ¬ T2VSeedCol M r L i → entry M 1 i ≠ 0 → entry M 2 i ≠ 0 →
+      BumpInfo M (G2 M r L n) ρ σ i) ∧ AbsWNxU M (G2 M r L n) (r + L) ρ σ := by
+  have hM := C.std
+  have hS := C.ne
+  have I : Inv3W M ρ rk := coreW C.S C.I
+  have hBU := t2BelowAtV3U_of C hz h2 hB
+  have hD := C.drop (len2_of_t2 C hz h2)
+  have hGall := good3_expand_t2V3 hM hS I hD hz h2 (t2BelowXE_V3U hBU hM hS I hD hz h2)
+    (t2CopyResV3 hM hS I hz h2)
+  have hrx : r < r + L := par_lt M 2 _ _ hr
+  have hlen2 : 2 ≤ M.length := by omega
+  have hzT : ¬ (TRIO.entry M 0 (M.length - 1) = 0 ∧ TRIO.entry M 1 (M.length - 1) = 0 ∧
+      TRIO.entry M 2 (M.length - 1) = 0) := fun h => hz ((col_zero_iff M _).mpr h)
+  have hexp : ∀ m, expand M m = G2 M r L m := by
+    intro m
+    have h := expand_eq_gexp M m hlen2 hzT (by rw [h2, show M.length - 1 = r + L by omega]; exact hr)
+    rw [h2, show M.length - 1 = r + L by omega] at h
+    simp only [show (0 < 2) from by omega, show (1 < 2) from by omega, if_true,
+      Nat.add_sub_cancel_left] at h
+    exact h
+  have hlow : ∀ m, 1 ≤ m → m < n → ∀ τ, Cons (G2 M r L m) τ → Good3 (G2 M r L m) τ := by
+    intro m h1 _ τ hτ
+    have := hGall m h1 τ (by rw [hexp m]; exact hτ)
+    rwa [hexp m] at this
+  refine ⟨fun i hi hnv he1 he2 => ?_, ?_⟩
+  · exact (t2BelowXS_V3U hBU hM hS I hD hz h2 hlen hr n hn hlow σ hCN
+      (fun j _ hjN => ⟨hGN.ot_o j hjN, hGN.ot_v j hjN⟩) i hi).2.2.2.2.2 hnv he1 he2
+  · exact (hBU r L hlen hr n hn hlow σ hCN (fun b j _ hjN => by
+      cases b
+      · exact hGN.ot_v j hjN
+      · exact hGN.ot_o j hjN)).2.2.2.1
+
+/-- A later sibling is not larger than an earlier one. -/
+theorem sib_le_lt {M : Mat} (hSD : SibDec M) {p a b : Nat} (ha : a ∈ children M p) (hb : b ∈ children M p)
+    (hab : a < b) : colLe (col M b) (col M a) := by
+  obtain ⟨l₁, l₂, h⟩ := List.append_of_mem ha
+  have hs := children_sorted M p
+  rw [h] at hs hb
+  have hb' : b ∈ l₂ := by
+    rcases List.mem_append.mp hb with h1 | h1
+    · have := (List.pairwise_append.mp hs).2.2 b h1 a (by simp)
+      omega
+    · rcases List.mem_cons.mp h1 with h2 | h2
+      · omega
+      · exact h2
+  exact sib_le hSD l₂ l₁ a h b hb'
+
+/-- `ψ_{s'}(0) ◁ ψ_s(y)` with `s' < s` gives `s' ◁ s` (the converse of `lhd_psi_sub`). -/
+theorem lhd_sub_of_psi {s' s y : T} (hs' : isOT s' = true) (hl : Lhd z (psi s' z z) (psi s y z))
+    (hss : s' < s) : Lhd z s' s := by
+  refine ⟨hss, fun u c h1 h2 => ?_⟩
+  have hC1 : psi s' z z < psi c z z := psi_lt_psi_z_iff.mpr (Or.inl h1)
+  have hC2 : psi c z z ≤ psi s y z := psi_le_psi_z h2
+  intro g hg
+  by_cases hu : s' < u
+  · rw [comps_nil_of_lt hs' hu] at hg; simp at hg
+  · have hg' : g ∈ comps u (psi s' z z) := by rw [comps_psi_z_of_ge hu]; simp [hg]
+    obtain ⟨d, hd, hgd⟩ := hl.2 u (psi c z z) hC1 hC2 g hg'
+    have hcu : ¬ c < u := fun h => hu (lt_trans h1 h)
+    rw [comps_psi_z_of_ge hcu] at hd
+    rcases List.mem_append.mp hd with hd | hd
+    · rcases List.mem_cons.mp hd with hd | hd
+      · exact ⟨d, List.mem_append_right _ (by rw [hd]; simp [Gc]), hgd⟩
+      · rcases List.mem_append.mp hd with hd | hd
+        · simp [comps] at hd
+        · exact ⟨d, List.mem_append_left _ hd, hgd⟩
+    · exact ⟨d, List.mem_append_right _ hd, hgd⟩
+
+/-- **`C2LastV` holds** from `T2BelowAtV3U2`: `P₁(c₀) = r` (siblings do not increase, and row 1 of `q` is larger than
+row 1 of `r`), and `v(r)` is the same in `M[n]` (`C_root`).
+- Row 2 of `c₀` is `0`: `c₀` upgrades to nothing, and `v(c₀) = v(r) + 1` in `M` and `M[n]`.
+- Row 2 of `c₀` is `1`: by `BumpInfo` the bump terms are the same, or the last child of the last bump child goes down
+  by `◁`; then `v_bump_lhdW` applies, with the absorption `AbsAt` at `c₀` (the two bad shapes of `AbsWNxU` are
+  impossible at `c₀`: `CL N r` ends with `q`, and `r` counts `c₀`). -/
+theorem c2LastV_holds {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk)
+    (hz : col M (M.length - 1) ≠ (0, 0, 0)) (h2 : TRIO.srow M (M.length - 1) = 2)
+    (hB : T2BelowAtV3U2 M ρ)
+    {r L q : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r) (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q]) :
+    C2LastV M ρ r L q := by
+  have hM := C.std
+  have hS := C.ne
+  have I : Inv3W M ρ rk := coreW C.S C.I
+  obtain ⟨hX, hJ⟩ := sInvXJ_std hM hS
+  intro n hn σ hCN hGN Lc0 c0 hT
+  have hrx : r < r + L := par_lt M 2 _ _ hr
+  have hL0 : 0 < L := by omega
+  have hrM : r < M.length := by omega
+  have hpq := par0_q_t2 hM hS I hlen hr hq hqr
+  have hrq : r < q := par_lt M 0 _ _ hpq
+  have hqx : q < r + L := par_lt M 0 _ _ hq
+  have hc0CL : c0 ∈ CL M r := by rw [hT]; simp
+  have hc0c := cl_mem_children hc0CL
+  have hpc0 : par M 0 c0 = some r := (mem_children_iff.mp hc0c).2
+  have hrc0 : r < c0 := par_lt M 0 _ _ hpc0
+  have hc0M : c0 < M.length := (mem_children hc0c).2
+  have hc0q : c0 ≠ q := fun e => hncl ⟨Lc0, by rw [← e]; exact hT⟩
+  have hxr : r + L ∉ children M r := by
+    intro hc
+    have hp := (mem_children_iff.mp hc).2
+    rw [hq] at hp
+    exact hqr (Option.some.inj hp)
+  have hmax : ∀ d ∈ children M r, d ≤ q := by
+    intro d hd
+    by_contra hlt
+    have hdM := (mem_children hd).2
+    have hdx : d ≠ r + L := fun heq => hxr (heq ▸ hd)
+    have hpd := (mem_children_iff.mp hd).2
+    have h1 := ((par0_spec M).mp hpd).2.2 q (by omega) (by omega)
+    have h2' := ((par0_spec M).mp hq).2.1
+    have h3 := ((par0_spec M).mp hq).2.2 d (by omega) (by omega)
+    omega
+  have hc0ltq : c0 < q := lt_of_le_of_ne (hmax c0 hc0c) hc0q
+  have hc0x : c0 < r + L := by omega
+  have hlN : (G2 M r L n).length = r + n * L := TRIO.gexp_length hlen
+  have hnL : 2 * L ≤ n * L := Nat.mul_le_mul_right L hn
+  have hc0N : c0 < (G2 M r L n).length := by rw [hlN]; omega
+  have hm1 : 1 ≤ n := by omega
+  obtain ⟨hvr, hclN'⟩ := C_root hM hS I hz h2 hlen hr hq hqr hn hCN
+  have hclN := hclN' hncl
+  obtain ⟨he2r, h1lt⟩ := par2_facts I.z2 (show r + L < M.length by omega) hr
+  -- `x` is the bump child of `q`
+  have hq' : par M 0 (r + L) = some (r + (q - r)) := by rw [show r + (q - r) = q by omega]; exact hq
+  have hpq' : par M 0 (r + (q - r)) = some r := by rw [show r + (q - r) = q by omega]; exact hpq
+  obtain ⟨Txb, -, -, -, -⟩ := t2_qn_struct hX hJ hlen hr hq' (by omega) hpq'
+  have hxb : col M (r + L) = bump M q := by rwa [show r + (q - r) = q by omega] at Txb
+  -- `P₁(c₀) = r`
+  have hqc : q ∈ children M r := mem_children_iff.mpr ⟨by omega, hpq⟩
+  have hle := sib_le_lt I.sd hc0c hqc hc0ltq
+  have he0q := I.r0p q r hpq
+  have he0c := I.r0p c0 r hpc0
+  have he1x : entry M 1 (r + L) = entry M 1 q :=
+    e1_of_col (show col M (r + L) = (entry M 0 q + 1, entry M 1 q, 1) from hxb)
+  have he1c : entry M 1 r < entry M 1 c0 := by
+    have a0 : entry M 0 q = (col M q).1 := rfl
+    have a1 : entry M 1 q = (col M q).2.1 := rfl
+    have b0 : entry M 0 c0 = (col M c0).1 := rfl
+    have b1 : entry M 1 c0 = (col M c0).2.1 := rfl
+    unfold colLe at hle
+    omega
+  have hp1 : par M 1 c0 = some r := by
+    show climb (par M 0) (fun q => decide (entry M 1 q < entry M 1 c0)) (c0 + 1) (par M 0 c0) = some r
+    rw [hpc0]
+    simp [climb, he1c]
+  have hp1N : par (G2 M r L n) 1 c0 = some r := by
+    rw [par_gexp_pre hlen hm1 1 hc0x]; exact hp1
+  have hV : vOpt σ (par (G2 M r L n) 1 c0) = vOpt ρ (par M 1 c0) := by
+    rw [hp1N, hp1]; exact hvr
+  have he1N : entry (G2 M r L n) 1 c0 = entry M 1 c0 := entry_gexp_pre hlen hm1 1 hc0x
+  have he2N : entry (G2 M r L n) 2 c0 = entry M 2 c0 := entry_gexp_pre hlen hm1 2 hc0x
+  have h1 : entry M 1 c0 ≠ 0 := by omega
+  have hA : Anc0 M r (r + L) := anc0_of_par M 2 r (r + L) hr
+  have he0lt := anc0_e0_lt hA (by omega)
+  have hd0e : entry M 0 (r + L) = entry M 0 r + (entry M 0 (r + L) - entry M 0 r) := by omega
+  have hqp : q - r < L := by omega
+  have hchN : ∀ i, i < r + L → children (G2 M r L n) i = children M i :=
+    fun i hi => children_N2Q hlen hL0 hA hq' hqp hd0e hm1 hn hi
+  by_cases h2c : entry M 2 c0 = 0
+  · -- row 2 of `c₀` is `0`: no upgrade, `v(c₀) = v(r) + 1`
+    left
+    have hnu : upg M (r + L - 1) ≠ some (r + L) := fun h =>
+      upg_not_x hlen hA hq' Txb I.be h (le_refl _) (by omega)
+    have hupgN : upg (G2 M r L n) c0 = upg M c0 :=
+      upg_NQ hlen hL0 hA hq' hqp hd0e hn he2r hnu hc0x
+    have hnone : upg M c0 = none := by
+      cases hu : upg M c0 with
+      | none => rfl
+      | some k =>
+        exfalso
+        obtain ⟨m, hm1', hmk, hcol, hcase⟩ := upg_spec hu
+        rw [hp1] at hm1'
+        have hmr : m = r := (Option.some.inj hm1').symm
+        rw [hmr] at hmk hcol
+        have hrk : r < k := par_lt M 1 _ _ hmk
+        rcases hcase with hk | ⟨hAk, hkc⟩
+        · -- the next column would be a larger sibling
+          have hkM : k < M.length := by have := upg_lt_len hu; omega
+          have he0k := e0_of_col hcol
+          have he1k := e1_of_col hcol
+          have he2k := e2_of_col hcol
+          have hpk : par M 0 k = some r := by
+            rw [par0_spec]
+            refine ⟨hrk, by omega, fun j hj1 hj2 => ?_⟩
+            rcases Nat.lt_or_ge j c0 with hj | hj
+            · have := ((par0_spec M).mp hpc0).2.2 j hj1 hj
+              omega
+            · have : j = c0 := by omega
+              rw [this]; omega
+          have hkc : k ∈ children M r := mem_children_iff.mpr ⟨hkM, hpk⟩
+          have hle2 := sib_le_lt I.sd hc0c hkc (by omega)
+          have a0 : entry M 0 k = (col M k).1 := rfl
+          have a1 : entry M 1 k = (col M k).2.1 := rfl
+          have a2 : entry M 2 k = (col M k).2.2 := rfl
+          have b0 : entry M 0 c0 = (col M c0).1 := rfl
+          have b1 : entry M 1 c0 = (col M c0).2.1 := rfl
+          have b2 : entry M 2 c0 = (col M c0).2.2 := rfl
+          unfold colLe at hle2
+          omega
+        · -- a proper ancestor of `c₀` is at most `r`
+          have := (anc0_par hAk (by omega) hpc0).le
+          omega
+    rw [(hCN c0 hc0N).2, (I.cons c0 hc0M).2]
+    unfold vRhs
+    rw [if_neg (by rw [he1N]; exact h1), if_pos (by rw [he2N]; exact h2c), if_neg h1, if_pos h2c, hV,
+      hupgN, hnone]
+  · -- row 2 of `c₀` is `1`: bump type
+    obtain ⟨hbump, habs⟩ := bumpInfo_below C hz h2 hB hlen hr hn hCN hGN
+    have hnv : ¬ T2VSeedCol M r L c0 := by
+      rintro (⟨q', hq'', hq'r, hc⟩ | ⟨hc, -⟩)
+      · have hqq : q' = q := by rw [hq] at hq''; exact (Option.some.inj hq'').symm
+        exact hc0q (by rw [hc, hqq])
+      · omega
+    have hinfo := hbump c0 hc0x hnv h1 h2c
+    have hAbs : AbsAt M (G2 M r L n) ρ σ c0 := by
+      rcases habs c0 hc0x h1 h2c with h | ⟨m, Lc, hp0, -, -, -, hclMm, hclNm, -⟩ |
+          ⟨m, c, p, hp0, -, -, -, hnin, -⟩
+      · exact h
+      · exfalso
+        rw [hpc0] at hp0
+        have hmr : m = r := (Option.some.inj hp0).symm
+        rw [hmr] at hclMm hclNm
+        rw [hclN, hclMm] at hclNm
+        have := congrArg List.length hclNm
+        simp at this
+      · exfalso
+        rw [hpc0] at hp0
+        have hmr : m = r := (Option.some.inj hp0).symm
+        rw [hmr] at hnin
+        exact hnin hc0CL
+    have hkidx : ∀ j, j ∈ children M c0 → j < r + L := by
+      intro j hj
+      have hjM := (mem_children hj).2
+      have hpj := (mem_children_iff.mp hj).2
+      have : j ≠ r + L := by
+        intro e; rw [e, hq] at hpj; exact hc0q (Option.some.inj hpj).symm
+      omega
+    rcases hinfo with hsame | ⟨Lb, Kb, j, k, hch, hchN', hjb, hjbN, hchj, hchjN, hKb, hbL, -, hlk, hotk⟩
+    · -- the bump terms are the same
+      left
+      have hbt : ∀ j ∈ children M c0, bumpTerm (G2 M r L n) σ c0 j = bumpTerm M ρ c0 j := by
+        intro j hj
+        have hjx := hkidx j hj
+        have hbN : bump (G2 M r L n) c0 = bump M c0 := by
+          unfold bump; rw [entry_gexp_pre hlen hm1 0 hc0x, entry_gexp_pre hlen hm1 1 hc0x]
+        unfold bumpTerm
+        rw [col_gexp_pre hlen hm1 hjx, hbN]
+        by_cases hjb : col M j = bump M c0
+        · rw [if_pos hjb, if_pos hjb, hchN j hjx, List.map_congr_left (fun k hk => hsame j hj hjb k hk)]
+        · rw [if_neg hjb, if_neg hjb]
+      rw [(hCN c0 hc0N).2, (I.cons c0 hc0M).2]
+      unfold vRhs
+      rw [if_neg (by rw [he1N]; exact h1), if_neg (by rw [he2N]; exact h2c), if_neg h1, if_neg h2c, hV,
+        hchN c0 hc0x, List.map_congr_left hbt]
+    · -- the last child of the last bump child goes down by `◁`
+      right
+      have hj : j ∈ children M c0 := by rw [hch]; simp
+      have hk : k ∈ children M j := by rw [hchj]; simp
+      have hkM : k < M.length := (mem_children hk).2
+      have hkN : k < (G2 M r L n).length := by rw [hlN]; omega
+      have hkx : k < r + L := by
+        have hpk := (mem_children_iff.mp hk).2
+        have hpj := (mem_children_iff.mp hj).2
+        have : k ≠ r + L := by
+          intro e; rw [e, hq] at hpk
+          have hjq : q = j := Option.some.inj hpk
+          rw [← hjq, hpq] at hpj
+          have := Option.some.inj hpj
+          omega
+        omega
+      have hKv : Kb.map σ.o = Kb.map ρ.o := List.map_congr_left hKb
+      have hbjM : bumpTerm M ρ c0 j = omega (sumN (Kb.map ρ.o ++ [ρ.o k])) := by
+        unfold bumpTerm; rw [if_pos hjb, hchj, List.map_append, List.map_singleton]
+      have hbjN : bumpTerm (G2 M r L n) σ c0 j = omega (sumN (Kb.map ρ.o ++ [σ.o k])) := by
+        unfold bumpTerm; rw [if_pos hjbN, hchjN, List.map_append, List.map_singleton, hKv]
+      have hdec := I.kd c0 h1 h2c j hj hjb
+      rw [hchj, List.map_append, List.map_singleton] at hdec
+      have hsK : ∀ u ∈ Kb.map ρ.o, Single u := fun u hu => by
+        obtain ⟨d, hd, rfl⟩ := List.mem_map.mp hu
+        exact single_o I.cons I.good (mem_children (show d ∈ children M j by rw [hchj]; simp [hd])).2
+      have hk0S : Single (σ.o k) := ⟨hotk, o_psi_form hCN hkN⟩
+      have hform : (∃ s y y', ρ.o k = psi s y z ∧ σ.o k = psi s y' z) ∨
+          (∃ w' w Y, σ.o k = psi w' z z ∧ ρ.o k = psi w Y z ∧ LhdE w' w ∧ one ≤ w') := by
+        obtain ⟨y1, hy1⟩ := o_form I.cons I.good hkM
+        obtain ⟨y0, hy0⟩ := o_form hCN hGN hkN
+        by_cases hvk : σ.v k = ρ.v k
+        · exact Or.inl ⟨_, _, _, hy1, by rw [hy0, hvk]⟩
+        · right
+          have hl' := hlk
+          rw [hy0, hy1] at hl'
+          have hss : σ.v k < ρ.v k := by
+            rcases psi_lt_psi_z_iff.mp hl'.1 with h | ⟨h, -⟩
+            · exact h
+            · exact absurd h hvk
+          have hy0z : y0 = z := G.lhd_sub_drop hl' hss (hGN.ot_v k hkN)
+          rw [hy0z] at hy0 hl'
+          have hlv : Lhd z (σ.v k) (ρ.v k) := lhd_sub_of_psi (hGN.ot_v k hkN) hl' hss
+          have he1k : entry M 1 k ≠ 0 := by
+            intro he; apply hvk
+            rw [v_z_of_e1 I.cons hkM he,
+              v_z_of_e1 hCN hkN (by rw [entry_gexp_pre hlen hm1 1 hkx]; exact he)]
+          have hv0 : σ.v k ≠ z :=
+            v_ne_z_of_e1 hCN hkN (by rw [entry_gexp_pre hlen hm1 1 hkx]; exact he1k)
+          exact ⟨_, _, _, hy0, hy1, Or.inr hlv, one_le_of_ne_z hv0⟩
+      obtain ⟨hS', hlt, hG'ot⟩ := g_brel hsK hdec (single_o I.cons I.good hkM) hk0S hlk hform
+      have hGot : isOT (sumN (Kb.map ρ.o ++ [ρ.o k])) = true := isOT_sumN _ (fun u hu => by
+        rcases List.mem_append.mp hu with h | h
+        · exact (hsK u h).1
+        · simp at h; rw [h]; exact I.good.ot_o k hkM)
+      exact v_bump_lhdW I.cons I.good hCN hc0M hc0N h1 h2c he1N he2N hV hch hchN' hbL hbjM hbjN hGot hG'ot
+        hS' hlt I.td hAbs
+
+#print axioms c2LastV_holds
+
+/-- **`C2LastShape` holds** from `T2BelowAtV3U2`. -/
+theorem c2LastShape_holds {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk)
+    (hz : col M (M.length - 1) ≠ (0, 0, 0)) (h2 : TRIO.srow M (M.length - 1) = 2)
+    (hB : T2BelowAtV3U2 M ρ)
+    {r L q : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r) (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q]) :
+    C2LastShape M ρ r L q :=
+  c2LastShape_of_v C hz h2 hB hlen hr hq hqr hncl (c2LastV_holds C hz h2 hB hlen hr hq hqr hncl)
+
+#print axioms c2LastShape_holds
+
 /-! ## The hypotheses of the top theorems -/
 
 /-- **The hypothesis `hC2R4`** of `translation_order_res30` from `C2Kids6` and the residuals `C2LastShape`,
@@ -614,6 +954,65 @@ theorem hSh_of_v (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
       (hV M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu)
 
 #print axioms hSh_of_v
+/-- **`C2LastShape` at every C2 configuration** from the open lemma `T2BelowAtV3U2` alone. -/
+theorem hSh_holds (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ)) :
+    T2AtV3 (fun M ρ => C2At C2LastShape M ρ) :=
+  fun M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu =>
+    c2LastShape_holds C hz h2 (hBXU2 M ρ rk C hz h2) hlen hr hq hqr hncl
+
+/-- **The second field of `C2Kids6`** (in the stronger form of `T2C2Kids`: without the guards `¬ C2Len1 M q c₀` and
+`CL M c₀ ≠ []`) from the open lemma `T2BelowAtV3U2`. -/
+theorem kids_field2_holds (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ)) :
+    T2AtV3 (fun M ρ => ∀ r L q k,
+      r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
+      (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = some k →
+      ∀ n, 2 ≤ n → ∀ σ, Cons (G2 M r L n) σ → Good3 (G2 M r L n) σ →
+        ∀ Lc0 c0, CL M r = Lc0 ++ [c0] →
+          ∀ s y, σ.o c0 = psi s y z → y ≠ z → ∃ yM, ρ.o c0 = psi s yM z ∧ y ≤ yM) :=
+  fun M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu =>
+    kids_field2_of_shape (coreW C.S C.I) hlen hr (hSh_holds hBXU2 M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu)
+
+/-- **The hypothesis `hC2R4`** from the open lemmas `C2Kids6`, `T2BelowAtV3U2` and the residual `C2LastRw`. -/
+theorem hC2R4_of_rw (hK6 : T2AtV3 (fun M ρ => C2Kids6 M ρ))
+    (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ)) (hRw : T2AtV3 (fun M ρ => C2At C2LastRw M ρ)) :
+    T2AtV3 (fun M ρ => ∀ r L q k,
+      r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
+      (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = some k → T2C2RootRel4 M ρ r L q) :=
+  hC2R4_of hK6 (hSh_holds hBXU2) hRw
+
+/-- **The field `C2r` of `SeedPFResV3R19`** from `C2Kids6`, `T2BelowAtV3U2` and the residual `C2QFrame`. -/
+theorem hC2r_QPF_of_q (hK6 : T2AtV3 (fun M ρ => C2Kids6 M ρ))
+    (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ)) (hQf : T2AtV3 (fun M ρ => C2At C2QFrame M ρ)) :
+    T2AtV3 (fun M ρ => ∀ r L q k,
+      r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
+      (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = some k → SeedFr QPF M r L r) :=
+  hC2r_QPF_of hK6 (hSh_holds hBXU2) hQf
+
+/-- **The field `C2r` of `SeedVFResV3R21`** from `C2Kids6`, `T2BelowAtV3U2` and the residual `C2QFrame`. -/
+theorem hC2r_QVF_of_q (hK6 : T2AtV3 (fun M ρ => C2Kids6 M ρ))
+    (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ)) (hQf : T2AtV3 (fun M ρ => C2At C2QFrame M ρ)) :
+    T2AtV3 (fun M ρ => ∀ r L q k,
+      r + L + 1 = M.length → par M 2 (r + L) = some r → par M 0 (r + L) = some q → q ≠ r →
+      (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = some k → SeedFr QVF M r L r) :=
+  hC2r_QVF_of hK6 (hSh_holds hBXU2) hQf
+
+/-- **The hypothesis `hVF21`** from its two other fields, `C2Kids6`, `T2BelowAtV3U2` and the residual `C2QFrame`. -/
+theorem hVF21_of_q (hK6 : T2AtV3 (fun M ρ => C2Kids6 M ρ))
+    (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ)) (hQf : T2AtV3 (fun M ρ => C2At C2QFrame M ρ))
+    (hqr : T2AtV3 (fun M ρ => ∀ r L, r + L + 1 = M.length → par M 2 (r + L) = some r →
+      par M 0 (r + L) = some r → (∀ i, upg M i ≠ some (r + L)) → ∀ Lc, CL M r = Lc ++ [r + L] →
+      QRNoSwitchD M ρ r L Lc))
+    (hqn : T2AtV3 (fun M ρ => ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r →
+      par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2SeedQNDomF M ρ r L q Lc)) :
+    T2AtV3 (fun M ρ => SeedVFResV3R21 M ρ) :=
+  hVF21_of hK6 (hSh_holds hBXU2) hQf hqr hqn
+
+#print axioms hSh_holds
+#print axioms kids_field2_holds
+#print axioms hC2R4_of_rw
+#print axioms hC2r_QPF_of_q
+#print axioms hC2r_QVF_of_q
+#print axioms hVF21_of_q
 #print axioms hC2R4_of
 #print axioms hC2r_QPF_of
 #print axioms hC2r_QVF_of
