@@ -8,7 +8,8 @@ last counted child `c₀` of `r` goes down by `◁` or stays, `C2LastShape`; a `
 
 - `hK6_of_below`: `hK6` from `hBXU2`.
 - `hC2R4_of_below_hi`: `hC2R4` from `hBXU2` and the residual `C2LastRwHi` (`hC2R4_of_below`: with `C2LastRw`).
-- `hVF21_of_below_D`: `hVF21` from its two other fields, `hBXU2` and the two residuals `C2LastRwHi`, `C2QFrameD`.
+- `hVF21_of_below_M`: `hVF21` from its two other fields, `hBXU2` and the two residuals `C2LastRwHi`, `C2QFrameM`
+  (`hVF21_of_below_D`: with `C2QFrameD` in place of `C2QFrameM`).
 - `hC2r_QPF_of_below_D`, `hC2r_QVF_of_below_D`: the fields `C2r` from `hBXU2`, `hC2R4` and the residual `C2QFrameD`.
 - `hC2r_QPF_of_below_W`, `hC2r_QVF_of_below_W`, `hVF21_of_below_W`: the fields `C2r` from `hBXU2`, `hSC` and the
   residual `C2QFrameW` (`hC2r_QPF_of_below`, `hC2r_QVF_of_below`, `hVF21_of_below`: from `hBXU2` and `C2QFrame`).
@@ -141,6 +142,20 @@ theorem hVF21_of_below_D (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
     T2AtV3 (fun M ρ => SeedVFResV3R21 M ρ) :=
   hVF21_of_below hBXU2 (hQf_of_D hBXU2 (hC2R4_of_below_hi hBXU2 hHi) hD) hqr hqn
 
+/-- **The hypothesis `hVF21`** from its two other fields, `T2BelowAtV3U2` and the two residuals `C2LastRwHi`,
+`C2QFrameM` of the case C2. -/
+theorem hVF21_of_below_M (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
+    (hHi : T2AtV3 (fun M ρ => C2At C2LastRwHi M ρ))
+    (hQM : T2AtV3 (fun M ρ => C2At C2QFrameM M ρ))
+    (hqr : T2AtV3 (fun M ρ => ∀ r L, r + L + 1 = M.length → par M 2 (r + L) = some r →
+      par M 0 (r + L) = some r → (∀ i, upg M i ≠ some (r + L)) → ∀ Lc, CL M r = Lc ++ [r + L] →
+      QRNoSwitchD M ρ r L Lc))
+    (hqn : T2AtV3 (fun M ρ => ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r →
+      par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2SeedQNDomF M ρ r L q Lc)) :
+    T2AtV3 (fun M ρ => SeedVFResV3R21 M ρ) :=
+  hVF21_of_below hBXU2 (hQf_of_M hBXU2 (hC2R4_of_below_hi hBXU2 hHi) hQM) hqr hqn
+
+#print axioms hVF21_of_below_M
 #print axioms hC2r_QPF_of_below_D
 #print axioms hC2r_QVF_of_below_D
 #print axioms hVF21_of_below_D
