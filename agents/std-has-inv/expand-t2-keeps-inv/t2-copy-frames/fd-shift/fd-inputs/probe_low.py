@@ -3,6 +3,9 @@ P = M[n-1] with V < s), levels u < V among the subscripts of V, V', f(a) and 0.
   abs  : components g of the summands q of V' with AbsBase V V' u a* q (a* = the base of the descent from a: replace a by
          the subscript of the head of a - V while that subscript is above V; q < head(a* - V), u < lev(a* - V), not
          (lev(a* - V) = V and q a summand of V)).  abs.fail: g is neither <= Omega_{f a} nor below a component of f(a) at u.
+  abs2 : the same without the summands q that are summands of the subscript t of the head of a* - V (their
+         components are components of t, a subscript of f(a*)); 'kind': q is a summand of V or not (then it is the
+         new summand W of V'), and t = V or t < V.
   vnot : components d of V at u that are not components of V' at u.  vnot.fail: as above.
 'nz' counts the components that are not 0.
 Usage: CAP=600 NP=2 nice -n 15 python3 probe_low.py SET.pkl ..."""
@@ -85,6 +88,12 @@ def measure(matrix):
                         for g in comps(u, q):
                             cnt['abs.comps'] += 1; cnt['abs.nz'] += (g != Z)
                             if g != Z: keep(ex, 'abs.nz', M, dict(info, u=T(u), q=T(q), g=T(g)))
+                            # the summands of V' that are summands of the subscript t of the head of a* - V are harmless
+                            if q not in summands(lv):
+                                cnt['abs2.comps'] += 1; cnt['abs2.nz'] += (g != Z)
+                                kind = ('W' if q not in sV else 'V') + (' t=V' if lv == V else ' t<V')
+                                cnt['abs2 kind ' + kind] += 1
+                                if g != Z: keep(ex, 'abs2.nz ' + kind, M, dict(info, u=T(u), q=T(q), g=T(g), t=T(lv)))
                             if not ok(g): cnt['abs.fail'] += 1; keep(ex, 'abs.fail', M, dict(info, u=T(u), q=T(q), g=T(g)))
                 cv2 = comps(u, V2)
                 for d in comps(u, V):
