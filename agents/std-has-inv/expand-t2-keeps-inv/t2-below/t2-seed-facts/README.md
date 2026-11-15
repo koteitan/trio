@@ -2,24 +2,26 @@
 
 # t2-seed-facts
 
-at the seed `r` of every `M[n]`: the relation `SeedRel` between the arguments of `o_M(r)` and `o_N(r)` (in the case sv in the closed form `SVClosed`); in the case C also the decrease of the counted children of `r` (`T2BelowSeedAtF`)
+at the seed `r` of every `M[n]`: the relation `SeedRelN` between the arguments of `o_M(r)` and `o_N(r)` (in the case sv its core for the closed form, `SVCore`); in the case C also the decrease of the counted children of `r` (`T2BelowSeedAtG`)
 
 Status: 🚨 open
 
 ## Lemma
 
-At a step of type `t = 2` (`r = P_2(x)`, `V = v_M(r)`), for `n ≥ 2` (with `Good3` of `M[m]` for `1 ≤ m < n`), every valuation `σ` of `N = M[n]` whose values at the columns `≥ x` are in standard form and with `v_N(r) = V` (this is given; it is proved by `vr_N`):
+At a step of type `t = 2` (`r = P_2(x)`, `V = v_M(r)`), in three parts by the case of the seed.
 
-- `SeedRel ρ σ r`: there are `X`, `X′` with `o_M(r) = ψ_V(X)`, `o_N(r) = ψ_V(X′)` and
+Outside the case sv: for `n ≥ 2` (with `Good3` of `M[m]` for `1 ≤ m < n`), every valuation `σ` of `N = M[n]` whose values at the columns `≥ x` are in standard form and with `v_N(r) = V` (this is given; it is proved by `vr_N`):
+
+- `SeedRelN ρ σ r`: there are `X`, `X′` with `o_M(r) = ψ_V(X)`, `o_N(r) = ψ_V(X′)` and
   - `X′ < X`, and `X′` is in standard form,
-  - every summand of `X` and every summand of `X′` is at least `Ω_{V+1}`,
+  - every summand of `X′` is at least `Ω_{V+1}`,
   - `REr X X′`: `X = P + ψ_a(b)` and `X′ = P + T′` with `T′ ≠ 0`,
   - `RelR V X′ X`: for every level `u ≤ V`, every `c` with `X′ < c ≤ X` and every `g ∈ comps u X′`: `g < X′`, or `g ≤ d` for some `d` in `{0} ∪ comps u c ∪ comps u V`;
 - in the case C (`q = P_0(x) ≠ r` and `q` is not the last counted child of `r` in `M`): the values of the counted children of `r` in `N` do not increase from left to right.
 
-In the case sv (`q = r` and `x − 1` upgrades to `x`) the statement is asked in closed form instead, about `M` and `T = M.take x` only (`SVClosed M ρ r L`): with `o_M(r) = ψ_V(X)`, `X₁` the argument of `o_T(r)` and `X_k = σ^k(X₁)`, `σ = sh V (V+1)`, the five conditions of `SeedRel` hold for `X` and `X_k`, for every `k ≥ 1`.
+In the case sv (`q = r` and `x − 1` upgrades to `x`), about `M` and `T = M.take x` only (`SVCore M ρ r L`): with `o_M(r) = ψ_V(X)`, `X₁` the argument of `o_T(r)` and `X_k = σ^k(X₁)`, `σ = sh V (V+1)`: for every `k ≥ 1`, `X_k < X`, `REr X X_k` and `RelR V X_k X`.
 
-Lean: `SeedRel`, `seedFactsD_of_rel` (`V3ABlwRel.lean`), `SVClosed`, `seedRel_sv`, `T2BelowSeedAtF`, `t2Below_of_seedF_absW` (`V3ABlwSV.lean`); the earlier forms `T2BelowSeedAtE` (`V3ABlwRel.lean`), `T2BelowSeedAt` (`V3ABlwSplit.lean`), `T2BelowSeedAtC` (`V3ABlwDec.lean`), `T2BelowSeedAtD`, `RwAbove` (`V3ABlwRw.lean`)
+Lean: `SeedRelN`, `SVCore`, `hiAt_of_rer`, `svClosed_of_core`, `T2BelowSeedAtG`, `t2Below_of_seedG_absW` (`V3ABlwCore.lean`); `SeedRel`, `seedFactsD_of_rel` (`V3ABlwRel.lean`); `SVClosed`, `seedRel_sv` (`V3ABlwSV.lean`); the earlier forms `T2BelowSeedAtF` (`V3ABlwSV.lean`), `T2BelowSeedAtE` (`V3ABlwRel.lean`), `T2BelowSeedAt` (`V3ABlwSplit.lean`), `T2BelowSeedAtC` (`V3ABlwDec.lean`), `T2BelowSeedAtD`, `RwAbove` (`V3ABlwRw.lean`)
 
 ## Tree
 
@@ -27,9 +29,10 @@ No children. This lemma is a leaf.
 
 ## Points
 
+- `SeedRel` is `SeedRelN` together with "every summand of `X` is at least `Ω_{V+1}`"; this field follows from `X′ < X`, the high summands of `X′` and `REr` (`hiAt_of_rer`, `seedRel_of_N`). `SVClosed` is `SVCore` together with the standard form and the high summands of the iterates; these are proved (`svClosed_of_core`: `isOT_shIt`, and `T2SeedSVFix.hi` with `allGe_sh`).
 - What `SeedRel` gives (proved, `seedFactsD_of_rel`): `RClaimU U ρ σ r` for every `U`, `REr`, `o_N(r) ◁ o_M(r)`, and the standard form of `o_N(r)`. `H V X = X` and `H V X′ = X′` because the summands are high (`H_of_high`); `RelR` gives `RelRU`, where a component dominated by a component `d` of `V` is handled by the premise of `RClaimU`; `RelR V X′ X` gives `PRelA V X′ X`, hence `◁` (`lhdE_psi_of_prelA`); the standard form is Buchholz's Lemma 3.4 (`closed_of_relR`).
 - The case sv in closed form (proved, `seedRel_sv`): `o_N(r) = ψ_V(σ^{n−1}(X₁))` by `seed_r_value_svV3`, whose input `SVRel` is proved in the step context (`sv_rw_ofV3`, `t2SVStrict_holds`) and whose other input, the decrease of the counted children of `r` in `N`, is `seed_dec_notC`. So `SVClosed` gives `SeedRel` at every valuation of every `M[n]`. Measured directly (`../probe_sv.py`, `../sv_small_cap20000.log`; the 79 sets, 20000 matrices sampled from each): 20,826 steps of the case sv, `k = 1, …, 4`, 83,304 instances, 0 failures in every field; the closed form agrees with the evaluator in all 41,652 checks (`k = 1, 2`).
-- Three weaker forms are also proved to suffice, in case `SeedRel` turns out to be too strong somewhere: `T2BelowSeedAtE` (`SeedRel` in every case, without the closed form), `T2BelowSeedAtC` (the four fields of `t2-below` as they are, the decrease only in the case C), and `T2BelowSeedAtD` (in addition `RClaimU` only if `RwAbove M ρ r`: `r` is the last counted child of some `k` and the frame of `k` at `r` rewrites in `M`; otherwise `r` has no path level and `RClaimU` is vacuous, `rclaimU_vacuous`).
+- Weaker forms are also proved to suffice, in case `SeedRel` turns out to be too strong somewhere: `T2BelowSeedAtF` and `T2BelowSeedAtE` (`SeedRel` with all its fields; in `T2BelowSeedAtE` in every case, without the closed form), `T2BelowSeedAtC` (the four fields of `t2-below` as they are, the decrease only in the case C), and `T2BelowSeedAtD` (in addition `RClaimU` only if `RwAbove M ρ r`: `r` is the last counted child of some `k` and the frame of `k` at `r` rewrites in `M`; otherwise `r` has no path level and `RClaimU` is vacuous, `rclaimU_vacuous`).
 - Measurement of `SeedRel`, field by field (`../probe_rel.py`; `relR` is decided exactly with `tools/lhd_exact.py`; `n = 2, 3` unless stated):
   - all matrices of the 79 sets below 100 MB (5,142,121 matrices; `../rel_full_part0.log`, `../rel_full_A.log`, `../rel_full_B.log`): 2,116,124 instances, 0 failures in every field;
   - the 7 larger sets, 100,000 matrices sampled from each (`../rel_big_cap100000.log`): 344,746 instances, 0 failures in every field (an earlier sample of 20000 from each, `../rel_big_cap20000.log`: 68,942 instances, 0 failures). These sets were not measured in full;
