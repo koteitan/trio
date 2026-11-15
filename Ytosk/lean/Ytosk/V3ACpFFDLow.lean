@@ -3,7 +3,8 @@
 
 The descent of V3ACpVVDom (agent CpV: `desc`, `vdu_step`, `vdu_base`, `vdu_desc`, for the levels `u ≤ V`) is repeated
 here for every level `u ≤ V′` (`vdf_step`, `vdf_base`, `vdf_desc`; the proofs are those of V3ACpVVDom with the level
-hypothesis `u ≤ V′`, and `vdf_base` needs none).  At a level `u ≥ V` nothing is left: an absorbed summand that the
+hypothesis `u ≤ V′`, and `vdf_base` needs none; `AbsBase` here excludes every summand of the subscript `s` of the
+head of `a* − V`, not only the case `s = V`).  At a level `u ≥ V` nothing is left: an absorbed summand that the
 base does not cover needs `u < s ≤ V` (`AbsBase`), and above `V′` the term `V′` has no component (`vDomF_ge`).
 So `VDomF V V′ a` is a statement about the levels `u < V` and the summands with `AbsBase` only, and the second field of
 `FDIn` is empty at `u = V` (`comps V V = []`).  `FDInLow` is the remaining statement (`fdIn_of_low`,
@@ -88,9 +89,10 @@ theorem comps_add_split (u s y c : T) : ∀ W : T, isOT W = true → ∀ g ∈ c
           exact ⟨q, by simp only [summands, List.mem_cons]; exact Or.inr hq, hql, hgq⟩
 
 /-- **The absorbed summands at a base `a`** that the term lemmas do not cover: `q` is a summand of `V′` below the
-head `h = ψ_s(y)` of `a − V`, `u < s`, and not (`s = V` and `q` is a summand of `V`). -/
+head `h = ψ_s(y)` of `a − V`, `u < s`, and `q` is not a summand of `s` (the components of a summand of `s` are components
+of the subscript `s` of `h`; V3ACpVVDom excludes only the case `s = V`, `q` a summand of `V`). -/
 def AbsBase (V V' u a q : T) : Prop :=
-  q ∈ summands V' ∧ q < head (sub a V) ∧ u < lev (sub a V) ∧ ¬ (lev (sub a V) = V ∧ q ∈ summands V)
+  q ∈ summands V' ∧ q < head (sub a V) ∧ u < lev (sub a V) ∧ q ∉ summands (lev (sub a V))
 
 /-- **The base of the descent**: a component of `V′` is below a component of `f(a)`, or it belongs to an absorbed
 summand that the term lemmas do not cover. -/
@@ -117,9 +119,9 @@ theorem vdf_base {V V' u a : T} (hV' : isOT V' = true) (ha : isOT a = true)
     rcases comps_add_split u s y c V' hV' g hg with hk | ⟨q, hq, hql, hgq⟩
     · exact Or.inl ⟨g, by rw [hfa]; exact hk, le_refl _⟩
     · by_cases hu : u < s
-      · by_cases hv : s = V ∧ q ∈ summands V
+      · by_cases hv : q ∈ summands s
         · have hsu : ¬ s < u := not_lt.mpr (le_of_lt hu)
-          have hgV : g ∈ comps u s := by rw [hv.1]; exact comps_of_mem_summands hv.2 hgq
+          have hgV : g ∈ comps u s := comps_of_mem_summands hv hgq
           exact Or.inl ⟨g, htail (comps_psi_mem_of hsu (Or.inr (Or.inr (Or.inl hgV)))), le_refl _⟩
         · exact Or.inr ⟨q, ⟨hq, hql, hu, hv⟩, hgq⟩
       · left
@@ -216,7 +218,7 @@ theorem vDomF_ge {V V' a u : T} (hV : isOT V = true) (hV' : isOT V' = true) (hVV
     simp at hg
 
 /-- **`FDIn` at the levels below `V`**: the components of the summands of `V′` with `AbsBase` (absorbed at the base
-`a* = desc V (size a) a` of the descent, `u < s`, not (`s = V` and a summand of `V`)), and the components of `V`. -/
+`a* = desc V (size a) a` of the descent, `u < s`, not a summand of `s`), and the components of `V`. -/
 def FDInLow (V V' a : T) (Lv : List T) (cv : T) : Prop :=
   ∀ s y, cv = psi s y z → V < s →
     lt (spArg a z (sumN Lv)) y = true → lt (psi a z z) (psi s y z) = true →
