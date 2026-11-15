@@ -1,0 +1,12 @@
+# done graftA3.pkl 100000
+# done expPt2.pkl 100000
+# done ext2.pkl 100000
+# done ext2n2.pkl 100000
+# done std_b.pkl 100000
+# done t2ext.pkl 100000
+4657 C1
+4657 C1Form: X_M != 0, not succ=True
+22640 RuleB=True
+23300 RuleC (w = r: False)=True
+18628 RuleC (w = r: True)=True
+18628 source SVk q=True

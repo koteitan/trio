@@ -2,7 +2,7 @@
 
 # c1-rules
 
-case C1: the rule of the last bump child, and two statements about terms for the rule of the last counted child (`C1RuleB`, `TermTCo`, `TermTCarg`)
+case C1: the two frame rules of the flow (`C1RuleC`, `C1RuleB`)
 
 Status: 🚨 open
 
@@ -20,14 +20,7 @@ Two rules:
 
 "Changes" is the set `ChgX M x` of `V3Chg.lean`. `bumpC1Star_of_rules` proves `BumpC1Star` from the two rules and `C1Form` (`X_M ≠ 0`, `X_M` not a successor), which is proved (`c1Form_holds`).
 
-`C1RuleC` is proved from two statements about standard terms (`c1RuleC_of_terms`). With `V < V′`, `sh = sh V V′`, `a = ψ_s(y)`, `a₂ = ψ_{s₂}(y₂)`, `V < s₂`, `a₂ ≤ a` and `fsD(a, k) < sh^k(a₂)`:
-
-- `TermTCo`: for `V < v`, `fsD(ψ_v(step(v, pre, a)), k) < sh^k(ψ_v(step(v, pre, a₂)))`,
-- `TermTCarg`: `fsD(step(V, pre, a), k) < sh^k(step(V, pre, a₂))`.
-
-Open: `C1RuleB`, `TermTCo`, `TermTCarg`.
-
-Lean: `ALbB.SVk`, `ALbB.SAk`, `ALbB.C1RuleC`, `ALbB.C1RuleB`, `ALbB.C1Form`, `ALbB.bumpC1Star_of_rules` (`V3ALbBFlow.lean`); `ALbB.c1Form_holds`, `ALbB.hCntRoot2Bump_of_leaves3` (`V3ALbBForm.lean`); `ALbB.TermTCo`, `ALbB.TermTCarg`, `ALbB.sib_before_unchanged`, `ALbB.c1RuleC_of_terms` (`V3ALbBRuleC.lean`); `ALbB.hCntRoot2Bump_fin` (`V3ALbBFin.lean`)
+Lean: `ALbB.SVk`, `ALbB.SAk`, `ALbB.C1RuleC`, `ALbB.C1RuleB`, `ALbB.C1Form`, `ALbB.bumpC1Star_of_rules` (`V3ALbBFlow.lean`); `ALbB.c1Form_holds`, `ALbB.hCntRoot2Bump_of_leaves3` (`V3ALbBForm.lean`); `ALbB.FrameC`, `ALbB.sib_before_unchanged`, `ALbB.c1RuleC_frame` (`V3ALbBRuleC.lean`)
 
 ## Tree
 
@@ -44,12 +37,14 @@ No children. This lemma is a leaf.
 - What a proof of the two rules needs and what exists. The existing rules of the flow (`ruleC_G`, `ruleB_G` in `V3FlowRulesG.lean`) speak of `τ` alone (`τ` against `sh ∘ τ`). Here two valuations enter. Missing: at the frame of `w`, the inputs other than the chain child have the same value in `M` and in `T` (for `ChgX` there is `chg_off`: equal values outside `ChgX`, and `chg_struct`: a changed `v` sits on a topped column without counted child); the frame of `w` in `T` is the frame in `M` (`cnt_eqNG`).
 - Not verified, an idea for the frame step: with `a` the old value of the chain child and `a* = sh^k(new value)`: if `a ≤ a*`, use monotonicity of the frame (for `o` frames on the value `ψ_v(step v pre ·)`, where a larger subscript wins); if `a* < a`, the pair `(a, a*)` is a sandwich and the existing frame lemmas `step_lb`, `omega_lb` apply; then pass from the frame of `M` to the shifted frame by monotonicity in the other inputs. `step` alone is not monotone in the subscript `v` (a larger `v` can switch the trigger off).
 - `C1Form` is proved for the whole case C (`c1Form_holds`; it does not use `upg(x − 1) = none`): `CL M r ≠ []` (`t2_qn_struct`); every child of `r` has row 1 at least that of `q` (`sib_le`, and no child of `r` comes after `q`), so the last counted child `c₀` has `v(c₀) ≠ 0`, `o(c₀) ≠ 1`, and the state after it is not `0` and not a successor (`step_ne_z`, `step_not_succ`, `step_not_succ_succ`).
-- The rules as statements about terms (`test_rules.py`, random sampling of standard terms up to size 4; `a = ψ_s(y)` the old value of the chain child, `a₂ = ψ_{s₂}(y₂)` its value in the prefix, `V < s₂`, `a₂ ≤ a`, premise `fsD(a, k) < sh^k(a₂)`):
+- The rules as statements about terms hold on small terms only (`test_rules.py`, random sampling of standard terms up to size 4; `a = ψ_s(y)` the old value of the chain child, `a₂ = ψ_{s₂}(y₂)` its value in the prefix, `V < s₂`, `a₂ ≤ a`, premise `fsD(a, k) < sh^k(a₂)`):
   - TC-o (`V < v`): `fsD(ψ_v(step(v, pre, a)), k) < sh^k(ψ_v(step(v, pre, a₂)))`: 0 failures in 67,781 instances with `y` not a successor, and 0 in 64,705 without that condition.
   - TC-arg (`v = V`): `fsD(step(V, pre, a), k) < sh^k(step(V, pre, a₂))`: 0 failures in 74,450 and in 70,745 instances.
   - TB (`V ≤ A`): `fsD(A + ω^(S + ω^(K + a)), k) < shf^k(A + ω^(S + ω^(K + a₂)))`: 0 failures in 415,242 instances with `y` not a successor and `a ≠ 1`; without that condition it is false (11,441 of 396,600; smallest: `V = 0`, `V′ = 2`, `A = Ω_1`, `S = 1`, `K = 0`, `a = ψ_1(1)`, `a₂ = Ω_1`, `k = 0`).
   - With `≤` in the premise and in the conclusion TB is false at `k = 0` when the premise is an equality (37 of 69,828; `V = 0`, `V′ = ψ_{Ω_{Ω_1}}(0)`, `A = ω`, `S = 1 + 2`, `K = 0`, `a = ψ_1(Ω_1)`, `a₂ = Ω_1`). This is why `SVk`, `SAk` are strict.
-- `c1RuleC_of_terms` (proved): the matrix part of `C1RuleC`. `sib_before_unchanged`: if `j` is a child of `w` counted in `T`, no call below an earlier child of `w` changes (a change below such a child enters through an upgrade into the next column after its subtree, `ICC`; that column is a child of `w`, an upgrade target and topped in `T`, `TopC`, so it is not `j`; induction on the distance to `j`). The counted children of `w` are the same in `M` and `T` (`cnt_eqNG`; `q` is uncounted at `r` in both), `v(w)` is unchanged (`TopC`), the earlier counted children are unchanged (`chg_off`), `o_T(j) ≤ o_M(j)` (`PO.le`), `V < v_T(j)` (`high_v`).
+- `c1RuleC_frame` (proved): the matrix part of `C1RuleC`. Under the premises of the rule, `v_T(w) = v_M(w) = v`, the arguments of `o_M(w)` and `o_T(w)` are `step(v, pre, a)` and `step(v, pre, a₂)` with the same `pre`, where `a = o_M(j) = ψ_s(y)`, `a₂ = o_T(j) = ψ_{s₂}(y₂)`, and `FrameC` holds: `V < s₂`, `a₂ ≤ a`, `fsD(a, k) < sh^k(a₂)`, with the standard-form facts. Ingredients: `sib_before_unchanged` (if `j` is a child of `w` counted in `T`, no call below an earlier child of `w` changes: a change below such a child enters through an upgrade into the next column after its subtree, `ICC`; that column is a child of `w`, an upgrade target and topped in `T`, `TopC`, so it is not `j`; induction on the distance to `j`); the counted children of `w` are the same in `M` and `T` (`cnt_eqNG`; `q` is uncounted at `r` in both); `v(w)` is unchanged (`TopC`); the earlier counted children are unchanged (`chg_off`); `o_T(j) ≤ o_M(j)` (`PO.le`); `V < v_T(j)` (`high_v`).
+- **False form: the rule of the last counted child as a statement about terms.** `FrameC` does not imply the conclusion of the rule. Counterexamples in standard form (`cex_term.py`, `cex_term.log`; 152 in a small hand-made family): `V = 0`, `V′ = 1`, `pre = 0`, `a = ψ_1(Ω_{ω^2})`, `a₂ = Ω_1`, `k = 1`: `fsD(a, 1) < sh(a₂) = Ω_2`, but the old frame triggers, its argument is `Ω_{ω^2}` with `fsD(Ω_{ω^2}, 1) = Ω_ω`, and `sh(step(0, 0, Ω_1)) = Ω_2 < Ω_ω`. Here `a` has size 6; the random sampling up to size 5 (next point) found nothing. The side condition `y = y₂ = 0` or `s₂ = s` does not help (it holds in the counterexample). So a proof of `C1RuleC` needs more of the relation between `a` and `a₂` than `FrameC`: on the chain they are the same context around the changed leaf. An earlier Lean reduction of `C1RuleC` to these term statements was removed.
 - Not verified, what a proof of `C1RuleB` from the term statement TB needs: the row-1 parent of `w` is unchanged (`TopC`: a changed `v` has no `P_1`-child); the children of the other bump children of `w` and the children of `j` before `k′` are unchanged (`sib_before_unchanged` does not apply as it is: it needs the later child to be counted in `T`, and `j` is a bump child; the earlier children of `j` are covered when `k′` is counted at `j` in `T`); the frame of `w` is the same in `M` and `T` (`children_take`); the argument of `o_M(k′)` is not a successor (in the alternative `SAk k′`; TB is false without it), which `SAk` does not carry.
   - Size 5 (300,000 samples, `test_rules_5_300000_5.log`): the three strict statements with the condition on `y`: 0 failures in 51,469, 54,372 and 310,680 instances.
-- Probes: `p8_rules.py`, `test_rules.py`. Logs: `p8_rules_all_cap6000.log`, `test_rules_4_600000_3.log`, `test_rules_5_300000_5.log`, `test_rules_nosucc_4_500000_7.log` (without the condition on `y`).
+- Measured on the 6 sets above 100 MB, 100,000 sampled matrices each (`p8_rules_big_cap100000.log`): 4,657 instances of C1; `C1RuleC` 23,300 instances with `w ≠ r` and 18,628 with `w = r`; `C1RuleB` 22,640; the source 18,628; 0 failures.
+- Probes: `p8_rules.py`, `test_rules.py`, `cex_term.py`. Logs: `p8_rules_all_cap6000.log`, `test_rules_4_600000_3.log`, `test_rules_5_300000_5.log`, `test_rules_nosucc_4_500000_7.log` (without the condition on `y`).
