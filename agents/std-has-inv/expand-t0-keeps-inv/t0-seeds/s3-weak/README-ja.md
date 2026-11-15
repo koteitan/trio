@@ -17,7 +17,12 @@
 
 この 2 つの場合の外では S3 は証明済み（`t0SeedS3_of_R`）。
 
-Lean: `T0SeedS3R`, `t0SeedS3_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`)。`T0SeedS3R2`, `t0SeedS3R_of_R2`, `hSeeds_of_R2` (`V3AT0SeedR2.lean`)。細かい残り `T0S3Sum` (`V3AT0S23.lean`), `T0SeedAbsPW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`
+より狭い 2 つの主張を証明すれば足りる（`hSeeds_of_comp`・`hT0_of_comp`）:
+
+- `T0S3CompW`（1 つ目の場合）: `v_τ(r)` の成分（段 `u ≤ v_τ(r)`）は `0` か `v_M(r)` の成分以下
+- `T0SeedAbsPW`（2 つ目の場合）: `p` で落とす側の吸収が破れる所でも `AbsAt M N p`
+
+Lean: `T0SeedS3R`, `t0SeedS3_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`)。`T0SeedS3R2`, `t0SeedS3R_of_R2`, `hSeeds_of_R2` (`V3AT0SeedR2.lean`)。細かい残り `T0S3Sum` (`V3AT0S23.lean`), `T0SeedAbsPW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`。`T0S3CompW`, `t0S3Sum_of_comp`, `hT0_of_comp` (`V3AT0S3Comp.lean`)
 
 ## ツリー
 
@@ -31,7 +36,8 @@ Lean: `T0SeedS3R`, `t0SeedS3_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`)。`T0Se
 - Lean で証明した細かい道（`hSeeds_of_weak`）: S3 は 2 つのより狭い主張から出る。
   - `T0S3Sum`: `r` での落としが弱くても `omid + o_τ(r) ◁ o_M(r)`。測定: 914 配置すべてで成り立つ。`M` と `T` だけの主張。
   - `T0SeedAbsPW`: `p` で落とす側の吸収が破れる所でも `AbsAt M N p`。測定: 1 配置、`n = 2, 3` で成り立つ。
-- 弱い 914 配置すべてで、成分の形も成り立つ: `w′ = v_τ(r)` の段 `u ≤ w′` での成分はどれも `0` か、`v_M(r)` の成分以下。`lhd_sum_weak`（`V3T0BadS3.lean`）でこれから `T0S3Sum` が出る。
+- 弱い 914 配置すべてで、成分の形も成り立つ: `w′ = v_τ(r)` の段 `u ≤ w′` での成分はどれも `0` か、`v_M(r)` の成分以下。これが残り `T0S3CompW` で、ここから `T0S3Sum` が出る。Lean で証明済み（`t0S3Sum_of_comp`、`V3AT0S3Comp.lean`）: 落とす補題の結論から弱い葉 `o_τ(r) = ψ_{w′}(0)`、`w′ = v_τ(r) < v_M(r)`（`po_lhd_or_weak2`）、`o_M(r) = ψ_v(Y0 + 1)` と `omid = ψ_v(Y0)`（`o_r_omid`）、最後に `lhd_sum_weak`（`V3T0BadS3.lean`）。
+- 2 つの成分の形 `T0S2CompW`（[s2-weak](../s2-weak/README-ja.md)）と `T0S3CompW` は、上げを失った列（`k = x − 1`。S2 では `r` の子、S3 では `r` 自身）での同じ主張である: `v_τ(k)` の成分は `0` か `v_M(k)` の成分以下。どちらも `M` と `T` だけの主張。
 - `r = x − 1` での弱い落としは、失われた上げである: `x − 1` は `M` で祖先 `k` に上げを持ち、`T` では上げを持たない。だから `v_τ(r) = v(P_1 r) + 1`、`v_M(r) = v(P_1 r) + (v(k) の最後の加数)`。落とす補題の結論の弱い場合は `UpgBad` を持つ（`CntX`、`V3DropMain.lean`）: 上げでの強い吸収が破れている。つまり `v(P_1 r)` の加数でその最後の加数より小さいものが、`◁` でないまま `v_M(r)` に吸収されている。`r` の親 `g` が `p` の bump の子。これは接ぎ木の悪い形 `Bad2`（`V3InvW.lean`）で `r = x − 1` の場合。
 - 同じ主張を `Bad2` の行列について扱った以前の残りの鎖（`V3T0BadS3.lean`、`V3TopT2B.lean` の冒頭の記録）で失敗した道: 成分の形を `HUAC`（`n` が祖先に上げを持つとき `v(P_1 n)` の成分は `v(n)` の成分で抑えられる）から出そうとした。`HUAC` は 32 列の標準形で偽（`V3HUACFalse.lean`）、歩に制限した `B2Step` も 28 列の標準形の `Bad2` で偽（`WfB2SFalse.lean`）。32 列の行列で破れる列は S3 の配置にはない（`../graft2.py`: その行 0 の親は bump の子でない）。
 - 弱い配置の様子（`show_weak.py` を `lift1`・`graftB` で実行、146 配置と 36 配置。ログ `show_weak_lift1.log`・`show_weak_graftB.log`）: `r = x − 1` の上げの相手は `g` ではない。`V = v(P_1 r)` の加数が 1〜3 個、`v_M(r) = V + W` に吸収され、どの配置でも吸収される加数 `q` のどれかは `◁ W` でない。典型的な値: `V = ω`、`W = ψ_ω(…)`、`v_M(r) = W`、`v_τ(r) = ω + 1`。そこで成分の形が成り立つのは、`V` の成分が `W` の添字にもう一度現れるから。`HUAC` の反例では吸収する項が `Ω_{ω+ω}` で、その添字は吸収される成分 `ω²` を含まない。

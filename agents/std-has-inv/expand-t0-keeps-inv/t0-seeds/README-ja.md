@@ -14,9 +14,9 @@
 - S2: `r` が `g` の bump の子（`g` の行 1・2 が 0 でない）なら、`v_N(g) ◁ v_M(g)`
 - S3: `g` が `p = P_0(g)` の bump の子（`p` の行 1・2 が 0 でない）なら、`v_N(p) ◁ v_M(p)`
 
-`translation_order_res30` の仮定 `hSeeds` は、その型のまま、`hSeeds_of_R` で `HDropInputsV3` と未証明の 2 つの子から証明してある。S1 は証明済みで、S2・S3 は例外の場合だけが残る。
+`translation_order_res30` の仮定 `hSeeds` は、その型のまま、`hSeeds_of_R` で `HDropInputsV3` と未証明の 2 つの子から証明してある。S1 は証明済みで、S2・S3 は例外の場合だけが残る。細かい道（`hSeeds_of_comp`）では、未証明なのは、上げを失った列での成分の形（`T0S2CompW`・`T0S3CompW`）と、落とす側が破れる 2 つの種の列での吸収（`T0SeedAbsGW`・`T0SeedAbsPW`）である。
 
-Lean: `T0SeedsN` (`V3T0Bad.lean`), `RClaimU` (`V3RelRU.lean`), `T0SeedS2`, `T0SeedS3`, `hSeeds_of_S2_S3` (`V3AT0Seeds.lean`), `hSeeds_of_sums` (`V3AT0S23.lean`), `hSeeds_of_sumsW` (`V3AT0S2W.lean`), `hSeeds_of_R`, `hSeeds_of_weak` (`V3AT0SeedMono.lean`), `hSeeds_of_R2` (`V3AT0SeedR2.lean`)
+Lean: `T0SeedsN` (`V3T0Bad.lean`), `RClaimU` (`V3RelRU.lean`), `T0SeedS2`, `T0SeedS3`, `hSeeds_of_S2_S3` (`V3AT0Seeds.lean`), `hSeeds_of_sums` (`V3AT0S23.lean`), `hSeeds_of_sumsW` (`V3AT0S2W.lean`), `hSeeds_of_R`, `hSeeds_of_weak` (`V3AT0SeedMono.lean`), `hSeeds_of_R2` (`V3AT0SeedR2.lean`), `hSeeds_of_comp` (`V3AT0S2Comp.lean`), `hT0_of_comp` (`V3AT0S3Comp.lean`)
 
 ## ツリー
 
@@ -47,4 +47,6 @@ Lean: `T0SeedsN` (`V3T0Bad.lean`), `RClaimU` (`V3RelRU.lean`), `T0SeedS2`, `T0Se
 - 接ぎ木の試験（`graft1.py`・`graft2.py`）: `t = 0` で `AbsWN` が偽になる既知の 2 つの行列と、`HUAC` の 32 列の反例（`V3HUACFalse.lean`）を、各列で切って列 `(a,0,0)` で閉じた行列。S1・S2・S3 の失敗はない。
 - Lean のファイル `V3AT0S1.lean`・`V3AT0S23.lean`・`V3AT0SeedMono.lean` は `gen_s1.py`・`gen_s23.py`・`gen_mono.py` が既存のファイルの行範囲から生成する（`PV2`/`WCS2` にした写しと、吸収を 1 列にした写し）。元のファイルが変わったら、範囲を確かめて生成し直す。
 - `t = 0` の 2 つの仮定をまとめて（`hT0_of_R2`、`V3AT0AbsFin.lean`。`hT0_of_R3`、`V3AT0AbsDep.lean`）: `HDropInputsV3` と 3 つの残り、`T0SeedS2R2`・`T0SeedS3R2`・吸収の残り `T0AbsWeakRes2`（またはその狭い形 `T0AbsWeakRes3`。`../t0-absorb` を見よ）から `hSeeds` と `hAbsU` が出る。そこでは `hAbsU` を `hSeeds` から証明している（`hAbsU_of_seeds_weak`）ので、種の事実は 2 回使われる: 最上位の定理の仮定 `hSeeds` としてと、`hAbsU` の証明の中で。
-- 組み立てのための型の確認（`draft_check_forms.lean`、緑、ビルドには入れていない）: `translation_order_res30 hDI hF (hT0_of_R2 hDI h2 h3 hw).2 (hT0_of_R2 hDI h2 h3 hw).1 …` は型が合う。ここで `h2 : T0AtV3 T0SeedS2R2`、`h3 : T0AtV3 T0SeedS3R2`、`hw : T0AtV3 T0AbsWeakRes2`。この 3 つの主張で、最上位の定理の 2 つの仮定 `hAbsU`・`hSeeds` を置き換えられる。
+- いちばん狭い組み立て（`hT0_of_comp`、`V3AT0S3Comp.lean`）: `HDropInputsV3` と 5 つの残り、`T0S2CompW`・`T0SeedAbsGW`・`T0S3CompW`・`T0SeedAbsPW`（ここの子）と `T0AbsWeakRes4`（`../t0-absorb/abs-weak`）から `hSeeds` と `hAbsU`。そのうち 3 つは `M` と `M.take x` だけの主張である（`T0S2CompW`・`T0S3CompW`・`T0AbsWeakRes4` の 1 つ目の選択肢）。
+- 組み立てのための型の確認（`draft_check_forms.lean`、緑、ビルドには入れていない）: `translation_order_res30 hDI hF (hT0_of_R2 hDI h2 h3 hw).2 (hT0_of_R2 hDI h2 h3 hw).1 …` は型が合う。ここで `h2 : T0AtV3 T0SeedS2R2`、`h3 : T0AtV3 T0SeedS3R2`、`hw : T0AtV3 T0AbsWeakRes2`。`hT0_of_R3`（`hw : T0AtV3 T0AbsWeakRes3`）と `hT0_of_comp hDI h2c h2a h3c h3a hw`（5 つの残り）でも同じ。これらの主張で、最上位の定理の 2 つの仮定 `hAbsU`・`hSeeds` を置き換えられる。
+- 大きい集合（ロックのもとで `resid.py`、全行列。ログ `resid_big.log`、合計は `resid_sum.py`）: `graftQ3`・`graftA3`・`t2ext`・`ext2`・`ext2n2`（4,674,132 行列、型 `t = 0` の歩 1,090,658）には S2 の配置が 93,969、S3 の配置が 65,686 ある。`r` の子が弱く変わることはなく、`r` での落としはいつも強い。落とす側の窓は `g` で 220 配置が空でなく、`p` では 0、いつも `q ◁ W_M`。`AbsAt` の窓は `g` で 131 件が空でなく、すべて `q ◁ W_M`。だからこの 5 集合では残りの例外の場合は起きない。`std_b` と `expPt2` は終わっていない。

@@ -17,7 +17,12 @@ Then `v_N(p) ◁ v_M(p)`.
 
 Outside these two cases S3 is proved (`t0SeedS3_of_R`).
 
-Lean: `T0SeedS3R`, `t0SeedS3_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`); `T0SeedS3R2`, `t0SeedS3R_of_R2`, `hSeeds_of_R2` (`V3AT0SeedR2.lean`); finer residuals `T0S3Sum` (`V3AT0S23.lean`), `T0SeedAbsPW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`
+It is enough to prove two narrower statements (`hSeeds_of_comp`, `hT0_of_comp`):
+
+- `T0S3CompW` (first case): every component of `v_τ(r)` at a level `u ≤ v_τ(r)` is `0` or at most a component of `v_M(r)`,
+- `T0SeedAbsPW` (second case): where the drop-side absorption fails at `p`, still `AbsAt M N p`.
+
+Lean: `T0SeedS3R`, `t0SeedS3_of_R`, `hSeeds_of_R` (`V3AT0SeedMono.lean`); `T0SeedS3R2`, `t0SeedS3R_of_R2`, `hSeeds_of_R2` (`V3AT0SeedR2.lean`); finer residuals `T0S3Sum` (`V3AT0S23.lean`), `T0SeedAbsPW` (`V3AT0SeedMono.lean`), `hSeeds_of_weak`; `T0S3CompW`, `t0S3Sum_of_comp`, `hT0_of_comp` (`V3AT0S3Comp.lean`)
 
 ## Tree
 
@@ -31,7 +36,8 @@ No children. This lemma is a leaf.
 - A finer route, proved in Lean (`hSeeds_of_weak`): S3 follows from two narrower statements.
   - `T0S3Sum`: with a weak drop at `r`, still `omid + o_τ(r) ◁ o_M(r)`. Measured: holds in all 914 configurations. It speaks of `M` and `T` only.
   - `T0SeedAbsPW`: where the drop-side absorption fails at `p`, still `AbsAt M N p`. Measured: 1 configuration, holds for `n = 2, 3`.
-- In all 914 weak configurations the component form holds as well: every component of `w′ = v_τ(r)` at a level `u ≤ w′` is `0` or at most a component of `v_M(r)`. It gives `T0S3Sum` by `lhd_sum_weak` (`V3T0BadS3.lean`).
+- In all 914 weak configurations the component form holds as well: every component of `w′ = v_τ(r)` at a level `u ≤ w′` is `0` or at most a component of `v_M(r)`. This is the residual `T0S3CompW`, and it gives `T0S3Sum`, proved in Lean (`t0S3Sum_of_comp`, `V3AT0S3Comp.lean`): the drop conclusion gives the weak leaf `o_τ(r) = ψ_{w′}(0)` with `w′ = v_τ(r) < v_M(r)` (`po_lhd_or_weak2`), `o_M(r) = ψ_v(Y0 + 1)` and `omid = ψ_v(Y0)` (`o_r_omid`), and `lhd_sum_weak` (`V3T0BadS3.lean`) concludes.
+- The two component forms `T0S2CompW` ([s2-weak](../s2-weak/README.md)) and `T0S3CompW` are the same statement at the column that lost its upgrade (`k = x − 1`, a child of `r` in S2 and `r` itself in S3): the components of `v_τ(k)` are `0` or at most components of `v_M(k)`. Both speak of `M` and `T` only.
 - The weak drop at `r = x − 1` is the lost upgrade: `x − 1` upgrades to an ancestor `k` in `M` and has no upgrade in `T`, so `v_τ(r) = v(P_1 r) + 1` and `v_M(r) = v(P_1 r) + (the last summand of v(k))`. The weak case of the drop conclusion carries `UpgBad` (`CntX`, `V3DropMain.lean`): the strong absorption at the upgrade fails, that is, some summand of `v(P_1 r)` below that last summand is absorbed in `v_M(r)` without being `◁` it. The parent `g` of `r` is the bump child of `p`: this is the grafted bad shape `Bad2` (`V3InvW.lean`) with `r = x − 1`.
 - Routes that failed for the same statement on `Bad2` matrices, in the earlier chain of residuals (`V3T0BadS3.lean`, the notes at the top of `V3TopT2B.lean`): the component form was derived from `HUAC` (the components of `v(P_1 n)` are bounded by those of `v(n)` when `n` upgrades to an ancestor). `HUAC` is false on a standard 32-column matrix (`V3HUACFalse.lean`); its restriction to steps `B2Step` is false on a standard 28-column `Bad2` matrix (`WfB2SFalse.lean`). In the 32-column matrix the failing column is not in an S3 configuration (`../graft2.py`: its row-0 parent is not a bump child).
 - What the weak configurations look like (`show_weak.py` on `lift1` and `graftB`, 146 and 36 configurations; logs `show_weak_lift1.log`, `show_weak_graftB.log`): the upgrade target of `r = x − 1` is never `g`; one to three summands of `V = v(P_1 r)` are absorbed in `v_M(r) = V + W`, and in every configuration some absorbed summand `q` is not `◁ W`. Typical values: `V = ω`, `W = ψ_ω(…)`, `v_M(r) = W`, `v_τ(r) = ω + 1`. The component form holds there because the components of `V` appear again in the subscript of `W`. In the counterexample to `HUAC` the absorbing term is `Ω_{ω+ω}`, whose subscript does not contain the absorbed component `ω²`.

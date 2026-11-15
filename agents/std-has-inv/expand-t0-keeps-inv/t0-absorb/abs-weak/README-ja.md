@@ -2,7 +2,7 @@
 
 # abs-weak
 
-落とす側の吸収が破れる列で: `M[n]` での `AbsAt` か 2 つの形のどちらか（`T0AbsWeakRes`、`T0AbsWeakRes3`）
+落とす側の吸収が破れる列で: `M[n]` での `AbsAt` か 2 つの形のどちらか（`T0AbsWeakRes`、`T0AbsWeakRes4`）
 
 状態: 🚨 未証明
 
@@ -12,7 +12,9 @@
 
 これは `v` が `x` に依存する列 `i`（`DepX M x false i`）で、弱い道の事実 `WkVA (v_T(i)) (v_M(i))`・`WCSP2 M ρ i (v_T(i))`・`CL M i = []` を前件にして証明すれば足りる（`T0AbsWeakRes3`。`hT0_of_R3` が `HDropInputsV3`・この主張・種の 2 つの残りから `hSeeds` と `hAbsU` を出す）。
 
-Lean: `T0AbsWeakRes`, `AbsDropAt` (`V3AT0Abs.lean`), `T0AbsWeakRes2`, `weak_of_absDrop_fail` (`V3AT0AbsWeak.lean`), `T0AbsWeakRes3`, `bumpW_N_eq_nodep`, `absAt_of_bumpW_eq`, `t0AbsWeakRes2_of3`, `hT0_of_R3` (`V3AT0AbsDep.lean`), `hAbsU_of_seeds_weak`, `hAbsU_of_seeds_weak2` (`V3AT0AbsFin.lean`), `BadAbsShape` (`WfAbsWEta.lean`), `UpgAbsShape` (`V3AbsUpgShape.lean`)
+いちばん狭い形（`T0AbsWeakRes4`・`hT0_of_R4`）: 同じ前件のもとで、行列 `M` だけで `i` に悪い形がある（`BadShape1 M i`: `m = P_0(i) = P_1(i)`、`i` は数える子を持たない、`i` は `m` の最後の数える子、`i` に上げを持つ列はない）か、またはすべての `n`・`σ` で `AbsAt M N i` か `UpgAbsShape M N ρ σ i`。
+
+Lean: `T0AbsWeakRes`, `AbsDropAt` (`V3AT0Abs.lean`), `T0AbsWeakRes2`, `weak_of_absDrop_fail` (`V3AT0AbsWeak.lean`), `T0AbsWeakRes3`, `bumpW_N_eq_nodep`, `absAt_of_bumpW_eq`, `t0AbsWeakRes2_of3`, `hT0_of_R3` (`V3AT0AbsDep.lean`), `T0AbsWeakRes4`, `badAbsShape_of_shape1`, `t0AbsWeakRes3_of4`, `hT0_of_R4` (`V3AT0AbsShape.lean`), `BadShape1` (`WfQnE2.lean`), `hAbsU_of_seeds_weak`, `hAbsU_of_seeds_weak2` (`V3AT0AbsFin.lean`), `BadAbsShape` (`WfAbsWEta.lean`), `UpgAbsShape` (`V3AbsUpgShape.lean`)
 
 ## ツリー
 
@@ -27,5 +29,8 @@ Lean: `T0AbsWeakRes`, `AbsDropAt` (`V3AT0Abs.lean`), `T0AbsWeakRes2`, `weak_of_a
 - そういう列で落とす補題の入力が与えるもの。Lean で証明済み（`weak_of_absDrop_fail`）: `HDropInputsV3` の欄 `ab`（`BumpAbsCB2`。`t = 0` では `v(x) = 0` なのでその側条件は成り立つ）には 2 つの選択肢がある。落とす側の吸収か、`i` での `PV2` の弱い道。だから落とす側が破れる所では `WkVA (v_T(i)) (v_M(i))` と `WCSP2 M ρ i (v_T(i))` が成り立ち、`i` は `M` で数える子を持たない（`CL M i = []`: `CntX` のほかの選択肢は `i = x − 1` を要するか、数える子として `x` だけを許し、`x` は `r` の子である）。最後の事実は 2 つの形に共通の 1 欄。形のほかの欄は導けていない。`T0AbsWeakRes2` は `T0AbsWeakRes` にこの 3 つの事実を前件として足したもので、`hAbsU_of_seeds_weak2` は `HDropInputsV3`・`hSeeds`・`T0AbsWeakRes2` から `hAbsU` を証明する。
 - 効くのは `v` が `x` に依存する列だけ。Lean で証明済み（`bumpW_N_eq_nodep`・`t0AbsWeakRes2_of3`）: `v(i)` が `x` に依存しない（`¬ DepX M x false i`）なら、`i` の bump の子の下の `o` はどれも `x` に依存せず、`i = g` のときは列 `r` が `g` の bump の子でないので写しの根の項は `0`。だから `W_N(i) = W_M(i)` で、`AbsAt` の窓 `[W_N, W_M)` は空。bump 型で `DepX M x false i` の列では構造が分かっている（`dv_shape`、`V3StructT1.lean`）: `v(P_1 i)` は `x` に依存せず、`i` の最後の子 `j` が bump の子で、`j` の最後の子 `k` の `o` が `x` に依存し、bump の子の下のほかの列は依存しない。
 - 測定（`weak_dep.py`、100 MB 未満の 79 集合、各 10,000 行列まで、534,616 行列、112,654 歩、`n = 2, 3`。ログ `weak_dep_cap10000.log`）: 落とす側の吸収が破れる列を持つ歩は 23、事例は 46 件。46 件すべてで `W_N(i) ≠ W_M(i)` かつ `v_N(i) ≠ v_M(i)`（測定した破れる列はどれも `v` が `x` に依存する）で、`T0AbsWeakRes3` の結論が成り立つ: `AbsAt` かつ `BadAbsShape` が 44 件、`AbsAt` でなく `BadAbsShape` が 2 件（38 列の行列 `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,2,0)(12,2,0)(12,0,0)(13,1,1)(14,1,1)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,2,0)(15,0,0)`、`n = 2`、`i = 33`、`r = 36`）。
+- `BadAbsShape` のうち `N = M[n]` に触れる部分は、`M` に触れる部分から出る。Lean で証明済み（`badAbsShape_of_shape1`、`V3AT0AbsShape.lean`）: `i < r` について `BadShape1 M i` から `BadAbsShape M N ρ σ i`。`i` と `m` の数える子は `N` でも同じ（`cl_N_eq`。`r` が `i` か `m` の子なら bump の子である。そうでなければ `r` が `i` より後ろの数える子になる）。`m` の前の数える子は、後ろの子 `i` が数える子なので `o` が変わらない（`p1_dep`）。`m` は数える子 `i` を持つので `v(m)` は `x` に依存しない（`uncnt_of_depv`）。だから残りの 1 つ目の選択肢は `M` と `M.take x` だけの主張である。
+- 偽の形: 落とす側が破れても `M` の悪い形が出るとは限らない。集合 `graftU` の 44 列の標準形 `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,2,0)(12,0,0)(13,1,1)(14,1,1)(10,2,0)(11,3,1)(12,3,1)(13,2,0)(13,1,0)(14,2,1)(13,0,0)(12,3,0)(11,3,1)(12,3,1)(13,1,0)(14,2,0)(15,0,0)`（`r = 42`、`i = 39`）では、`i` で落とす側の吸収が破れ、列 38 が `i` に上げを持ち、`i` は `m = 31` の数える子でないので `BadShape1 M i` は偽。`n = 2, 3` では `AbsAt` の窓が空で、`UpgAbsShape` が成り立つ（直接確かめた。`../absorb_cap3000.log` で見つけた）。このため `T0AbsWeakRes4` は 2 つ目の選択肢を残している。
+- `t = 0` の測定すべてで、`AbsAt M N i` が破れるときは `BadAbsShape` が成り立つ（86 集合すべてで 2 件。親を見よ）。`UpgAbsShape` は `AbsAt` と一緒にしか見つかっていない。より強い主張「`BadShape1 M i`、またはすべての `n`・`σ` で `AbsAt M N i`」は測定と合う。これは使っていない。
 - 未証明のまま残した理由。前件は値についての主張: `v(P_1 i)` の加数 `q` で、`q ◁ W_M(i)` でないのに `W_M(i)` に吸収されるもの。2 つの形は 36 列の行列のまわりの族での測定で見つけたもの（`WfAbsWEta.lean`）で、落とす補題の入力にも構造の補題にも、そういう加数を `P_0(i) = P_1(i)` やその親の数える子と結びつけるものがない。落とす側の同じ主張は [drop-keeps-inv](../../../drop-keeps-inv/README-ja.md) の欄 `ab` で、そこでは入力である。
 - 調べていないこと: `AbsAt M N i` が破れるとき、これらの列で形のどちらかが成り立つ理由。測定した事例では、落とす側が破れる列のほとんどで `BadAbsShape` が成り立つ。`AbsAt M N i` が成り立つときもそうである。
