@@ -1,0 +1,129 @@
+# done /home/koteitan/proofs/trio/tmp/wf/WfInvA/graftA3.pkl
+# done /home/koteitan/proofs/trio/tmp/wf/WfQnA/graftQ3.pkl
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/expPt2.pkl
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2.pkl
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2n2.pkl
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/std_b.pkl
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/t2ext.pkl
+1870 C1 F1a RClaimU cert = arg_lhd_class
+1870 C1 F1b REr ok
+1870 C1 F2a Lhd ok
+1870 C1 F2b OT ok
+1870 C1 F2c dec ok
+1870 C1 F3a OT q ok
+1870 C1 F3b dec q ok
+30400 C1 F4.AbsWNxU.AbsAt
+30400 C1 F4.AbsWNxU.column_cases
+1870 C1 F4.AbsWNxU.pass
+1870 C1 F4.NotBumpKidXU.pass
+1870 C1 S.arg = lhd
+1870 C1 S.clN = +q
+1870 C1 S.clNq = x
+1870 C1 S.lastrel = new child
+1870 C1 S.pre same = False
+1870 C1 S.same o(r) = False
+1866 C1 S.trig (M,N) = (False, True)
+4 C1 S.trig (M,N) = (True, True)
+1870 C1 S.vr = True
+935 case C1
+5910 case qn
+26474 case qr
+1152 case sv
+140000 matrices read
+11820 qn F1a RClaimU cert = arg_lhd_class
+11820 qn F1b REr ok
+11820 qn F2a Lhd ok
+11820 qn F2b OT ok
+11820 qn F2c dec ok
+11820 qn F3a OT q ok
+11820 qn F3b dec q ok
+133896 qn F4.AbsWNxU.AbsAt
+133896 qn F4.AbsWNxU.column_cases
+11820 qn F4.AbsWNxU.pass
+11820 qn F4.NotBumpKidXU.pass
+11820 qn S.arg = lhd
+11820 qn S.clN = same
+11820 qn S.clNq = x
+11820 qn S.lastrel = lt
+11820 qn S.pre same = True
+11820 qn S.same o(r) = False
+11820 qn S.trig (M,N) = (False, True)
+11820 qn S.vr = True
+16210 qr F1a RClaimU cert = arg_lhd_class
+36738 qr F1a RClaimU cert = component_cover
+52948 qr F1b REr ok
+52948 qr F2a Lhd ok
+52948 qr F2b OT ok
+52948 qr F2c dec ok
+553206 qr F4.AbsWNxU.AbsAt
+553206 qr F4.AbsWNxU.column_cases
+52948 qr F4.AbsWNxU.pass
+52948 qr F4.NotBumpKidXU.pass
+16210 qr S.arg = lhd
+36738 qr S.arg = lt
+52948 qr S.clN = same
+8105 qr S.lastrel = lhd
+44843 qr S.lastrel = lt
+52948 qr S.pre same = True
+52948 qr S.same o(r) = False
+26474 qr S.trig (M,N) = (False, False)
+26474 qr S.trig (M,N) = (False, True)
+52948 qr S.vr = True
+2304 sv F1a RClaimU cert = arg_lhd_class
+2304 sv F1b REr ok
+2304 sv F2a Lhd ok
+2304 sv F2b OT ok
+2304 sv F2c dec ok
+21842 sv F4.AbsWNxU.AbsAt
+21842 sv F4.AbsWNxU.column_cases
+2304 sv F4.AbsWNxU.pass
+2304 sv F4.NotBumpKidXU.pass
+2304 sv S.arg = lhd
+2304 sv S.clN = +x
+2304 sv S.lastrel = new child
+2304 sv S.pre same = False
+2304 sv S.same o(r) = False
+648 sv S.trig (M,N) = (False, True)
+1656 sv S.trig (M,N) = (True, True)
+2304 sv S.vr = True
+EX C1 F1a RClaimU cert = arg_lhd_class (7, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,1)', '2')
+EX C1 S.arg = lhd (7, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,1)', '2')
+EX C1 S.clN = +q (7, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,1)', '(2, [1], [1, 4])')
+EX C1 S.clNq = x (7, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,1)', '(2, [], [6])')
+EX C1 S.lastrel = new child (7, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,1)', '(2, 4)')
+EX C1 S.pre same = False (7, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,1)', '2')
+EX C1 S.same o(r) = False (7, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,1)', '2')
+EX C1 S.trig (M,N) = (False, True) (7, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,1)', '2')
+EX C1 S.trig (M,N) = (True, True) (14, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(3,0,0)(0,0,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,1)', '2')
+EX C1 S.vr = True (7, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,1)', '2')
+EX qn F1a RClaimU cert = arg_lhd_class (6, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(2,1,1)', '2')
+EX qn S.arg = lhd (6, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(2,1,1)', '2')
+EX qn S.clN = same (6, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(2,1,1)', '(2, [1], [1])')
+EX qn S.clNq = x (6, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(2,1,1)', '(2, [], [5])')
+EX qn S.lastrel = lt (6, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(2,1,1)', '(2, 1)')
+EX qn S.pre same = True (6, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(2,1,1)', '2')
+EX qn S.same o(r) = False (6, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(2,1,1)', '2')
+EX qn S.trig (M,N) = (False, True) (6, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(2,1,1)', '2')
+EX qn S.vr = True (6, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(2,1,1)', '2')
+EX qr F1a RClaimU cert = arg_lhd_class (5, '(0,0,0)(1,1,1)(2,0,0)(1,1,0)(2,2,1)', '2')
+EX qr F1a RClaimU cert = component_cover (4, '(0,0,0)(1,1,1)(1,1,1)(1,1,1)', '2')
+EX qr S.arg = lhd (5, '(0,0,0)(1,1,1)(2,0,0)(1,1,0)(2,2,1)', '2')
+EX qr S.arg = lt (4, '(0,0,0)(1,1,1)(1,1,1)(1,1,1)', '2')
+EX qr S.clN = same (4, '(0,0,0)(1,1,1)(1,1,1)(1,1,1)', '(2, [1, 2, 3], [1, 2, 3])')
+EX qr S.lastrel = lhd (5, '(0,0,0)(1,1,1)(2,0,0)(1,1,0)(2,2,1)', '(2, 4)')
+EX qr S.lastrel = lt (4, '(0,0,0)(1,1,1)(1,1,1)(1,1,1)', '(2, 3)')
+EX qr S.pre same = True (4, '(0,0,0)(1,1,1)(1,1,1)(1,1,1)', '2')
+EX qr S.same o(r) = False (4, '(0,0,0)(1,1,1)(1,1,1)(1,1,1)', '2')
+EX qr S.trig (M,N) = (False, False) (4, '(0,0,0)(1,1,1)(1,1,1)(1,1,1)', '2')
+EX qr S.trig (M,N) = (False, True) (4, '(0,0,0)(1,1,1)(1,1,1)(1,1,1)', '3')
+EX qr S.vr = True (4, '(0,0,0)(1,1,1)(1,1,1)(1,1,1)', '2')
+EX sv F1a RClaimU cert = arg_lhd_class (8, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,0)(5,1,0)(1,1,1)', '2')
+EX sv S.arg = lhd (8, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,0)(5,1,0)(1,1,1)', '2')
+EX sv S.clN = +x (8, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,0)(5,1,0)(1,1,1)', '(2, [1], [1, 7])')
+EX sv S.lastrel = new child (8, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,0)(5,1,0)(1,1,1)', '(2, 7)')
+EX sv S.pre same = False (8, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,0)(5,1,0)(1,1,1)', '2')
+EX sv S.same o(r) = False (8, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,0)(5,1,0)(1,1,1)', '2')
+EX sv S.trig (M,N) = (False, True) (12, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,1,1)(2,1,0)(3,2,1)(4,1,0)(3,1,0)(1,1,1)', '2')
+EX sv S.trig (M,N) = (True, True) (8, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,0)(5,1,0)(1,1,1)', '2')
+EX sv S.vr = True (8, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,0)(5,1,0)(1,1,1)', '2')
+exit 0

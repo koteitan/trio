@@ -4,25 +4,32 @@
 
 the seed columns of `M[n]` before `x` (`T2BelowAtV3U2`)
 
-Status: 🚨 open
+Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 ## Lemma
 
 At a step of type `t = 2`, for `n ≥ 2` (with `Good3` of `M[m]` for `1 ≤ m < n`), every valuation `σ` of `N = M[n]` whose values at the columns `≥ x` are in standard form:
 
-- at the seed column `p`: `RClaimU U ρ σ p` for every set `U` of path levels of `p`, and `REr X X′` when the argument of `o(p)` changes from `X` to `X′`,
-- at the seed column `p`: `o_N(p) ◁ o_M(p)`, `o_N(p)` is in standard form, and the values of the counted children of `p` in `N` do not increase from left to right,
-- if `q = P_0(x) ≠ r`: `o_N(q)` is in standard form, and the values of the counted children of `q` in `N` do not increase from left to right,
-- `AbsWNxU M N x ρ σ` and `NotBumpKidXU M N x ρ σ` (as in `t0-absorb`).
+1. at the seed column `p`: `RClaimU U ρ σ p` for every set `U` of path levels of `p`, and `REr X X′` when the argument of `o(p)` changes from `X` to `X′`,
+2. at the seed column `p`: `o_N(p) ◁ o_M(p)`, `o_N(p)` is in standard form, and the values of the counted children of `p` in `N` do not increase from left to right,
+3. if `q = P_0(x) ≠ r`: `o_N(q)` is in standard form, and the values of the counted children of `q` in `N` do not increase from left to right,
+4. `AbsWNxU M N x ρ σ` and `NotBumpKidXU M N x ρ σ` (as in `t0-absorb`).
 
-Lean: `T2BelowAtV3U2`, `T2BelowResXU2` (`V3T2BelowNarrow.lean`), `T2Seed` (`V3ExpT2BA.lean`), `good_below_of` (`V3ExpT2BX.lean`)
+Proved from the two children below: `t2Below_of_seedC_abs` has exactly the type of the hypothesis `hBXU2` of `translation_order_res30`, and takes `T2AtV3 T2BelowSeedAtC` and `T2AtV3 T2BelowAbsAt`.
+
+Lean: `T2BelowAtV3U2`, `T2BelowResXU2` (`V3T2BelowNarrow.lean`), `T2Seed` (`V3ExpT2BA.lean`), `good_below_of` (`V3ExpT2BX.lean`); `q_group` (`V3ABlwQ.lean`), `t2Below_of_seed_abs` (`V3ABlwSplit.lean`), `seed_dec_notC`, `t2Below_of_seedC_abs` (`V3ABlwDec.lean`)
 
 ## Tree
 
-No children. This lemma is a leaf.
+- 🚨 [t2-seed-facts](t2-seed-facts/README.md) — at the seed `r` of every `M[n]`: `RClaimU`, `REr`, `o_N(r) ◁ o_M(r)`, standard form; in the case C also the decrease of the counted children (`T2BelowSeedAtC`)
+- 🚨 [t2-absorb](t2-absorb/README.md) — the absorption input of `t = 2` with `bnd = x` (`T2BelowAbsAt`)
 
 ## Points
 
-- Measured with 0 failures on the 86 sets. Not proved.
-- The columns before `x` that are not seeds are handled by `good_below_of`: outside the dependency set the values equal those of `M`, inside they are related by `◁`.
-- The seed facts are premises of that analysis. An earlier note (for the case C) records that separating "calls of lower rank than `o(r)`" from the rest would remove this dependence, at the cost of a large rewrite of the rank induction. It was not done.
+- The seed `p` is always `r` (`par0_q_t2`; `seed_eq_r` in `V3ABlwSplit.lean`). The four groups are independent conjuncts.
+- Users of the fields. The bundle is read in one place, `t2BelowXS_V3U` (`V3T2BelowV3U.lean`, a copy of `t2BelowXS_ofXU` of `WfT2X4U.lean`), which hands the fields to the three engines `t2_qr_belowXU`, `t2_sv_belowXU`, `t2_qn_belowXU` (`WfT2X3U.lean`): group 1 as `T2HardA` (`T2HardA.seed` gives the base of `RClaimU` for the engine `deps_lhd_otXU`, `T2HardA.re` uses `REr`), group 2 as the facts of the seed, group 3 only in `t2_qn_belowXU`, group 4 as `hAbs`, `hNB`. Every other consumer takes the whole bundle through `t2BelowAtV3U_of`.
+- Group 3 is proved with no open lemma (`q_group`): `CL_N(q) = [x]` (`C_qframe`), `v_N(x) = v_N(q) = qnS` (`vr_N`, `vq_eq_gexp`, `qnS_vxs`), so `o_N(q) = ψ_s(step s 0 s y)` with `o_N(x) = ψ_s(y)`, which is standard by `step_ot_of_le'`.
+- The decrease of the counted children of `r` (third field of group 2) is proved with no open lemma in the cases qr, qn, sv (`seed_dec_notC`): the last counted child of `r` in `N` is `x` or `q`, the earlier ones keep their values (`data_qr`, `data_qn`, `data_sv` of `V3SeedFO.lean`), and the subscript of the last one is below the others (`vx_eq`, `v_x_qr`, `qn_vqlt`, `sv_children_ctxV3`).
+- Measurement by field and by case (`probe_fields.py`; the 79 sets below 100 MB of the 86, 6000 matrices sampled from each, `n = 2, 3`; `fields_small_cap6000.log`): 103,638 steps of type `t = 2` (qr 56,941, qn 31,510, sv 9,186, C1 4,982, C2 1,019), 207,276 instances. Every field has 0 failures. `RClaimU` is checked by the sufficient certificate of `tmp/codex/inv3v3_inputs_audit_20261101.py`; no instance is unresolved.
+- A statement that names another directory's lemma: the same pair `AbsWNxU`, `NotBumpKidXU` is the lemma `expand-t0-keeps-inv/t0-absorb` with `bnd = r`; here `bnd = x`.
+- An earlier note (for the case C) records that separating "calls of lower rank than `o(r)`" from the rest would remove the dependence of the columns before `x` on the seed facts, at the cost of a large rewrite of the rank induction. It was not done.
