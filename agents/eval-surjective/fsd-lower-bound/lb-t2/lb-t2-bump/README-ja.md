@@ -14,12 +14,12 @@
 
 標準形の `A` では、この類は場合 `q ≠ r`（`r = P_2(x)` は bad root）で、このとき `P_0(q) = r`。基の呼び出しは `(o, r)`。主張は 2 つの子から証明される: `q` が `r` の最後の数える子である場合（bump-qn）と、そうでない場合（bump-c）。
 
-Lean: `ALbB.ClsBump`, `ALbB.HCntRoot2Bump`, `ALbB.hCntRoot2Bump_of_sub`, `ALbB.hCntRoot2Bump_of` (`V3ALbBMain.lean`); `ALbB.hCntRoot2Bump_of_base`, `ALbB.hCntRoot2Bump_of_baseC` (`V3ALbBC.lean`); `ALbB.hCntRoot2Bump_res` (`V3ALbBWire.lean`)
+Lean: `ALbB.ClsBump`, `ALbB.HCntRoot2Bump`, `ALbB.hCntRoot2Bump_of_sub`, `ALbB.hCntRoot2Bump_of` (`V3ALbBMain.lean`); `ALbB.hCntRoot2Bump_of_base`, `ALbB.hCntRoot2Bump_of_baseC` (`V3ALbBC.lean`); `ALbB.hCntRoot2Bump_res` (`V3ALbBWire.lean`); `ALbB.hCntRoot2Bump_of_leaves`, `ALbB.hCntRoot2Bump_leaves_res` (`V3ALbBAll.lean`)
 
 ## ツリー
 
 - 🟡 [bump-qn](bump-qn/README-ja.md) — `q` が `r` の最後の数える子のときの、類 bump の `HCntRoot2`（`HCntRoot2BumpQn`）
-- 🚨 [bump-c](bump-c/README-ja.md) — `q` が `r` の最後の数える子でないときの、類 bump の基 `(o, r)` での関係（`BumpBase SubC`）
+- 🟡 [bump-c](bump-c/README-ja.md) — `q` が `r` の最後の数える子でないときの、類 bump の `HCntRoot2`（`HCntRoot2BumpC`）
 
 ## ポイント
 
@@ -36,5 +36,6 @@ Lean: `ALbB.ClsBump`, `ALbB.HCntRoot2Bump`, `ALbB.hCntRoot2Bump_of_sub`, `ALbB.h
   - `hLeaf` は自明: 基の古い値の引数は 0 でない。
 - 基の上界: `T2BelowResXU2`（`V3T2BelowNarrow.lean`、`T2BelowAtV3U2` の中身、未証明の補題 `t2-below`）の第 2 群。種の列 `p`（`T2Seed`。`q ≠ r` では種は `P_0(q) = r`）について `Lhd z (σ.o p) (ρ.o p)`。
 - `hCntRoot2Bump_of_base`（`V3ALbBC.lean`）: 行列についての任意の述語 `Sub` に対し、`Sub` つきの類 bump の基での関係（`BumpBase Sub`: 狭義の下界と、`o_A(r) = ψ_{v(r)}(X)`、`X ≠ 0`、`X` は後続でない）から、`Sub` つきの類 bump の `HCntRoot2` が出る。仮定: `HDropV3`・`HFrameV3`・`T2BelowAtV3U2`・すべての標準形の `Inv3V3`。
-- どのファイルも緑で、公理は `propext`・`Classical.choice`・`Quot.sound`: `V3ALbBTerm.lean`・`V3ALbBBase.lean`・`V3ALbBShape.lean`・`V3ALbBMain.lean`・`V3ALbBWire.lean`・`V3ALbBC.lean`（`leanman check` で確かめ、ビルドした）。
+- `hCntRoot2Bump_of_leaves`（`V3ALbBAll.lean`）: 下のツリーの 4 つの未証明の主張（`C1Form`・`C1RuleC`・`C1RuleB`・`BumpBase SubC2`）と、順序保存の残り `HDropV3`・`HFrameV3`・`T2BelowAtV3U2`・`HSibColV2`・`SeedVFResV3R21`・`T2VRAQNDom`・`T2VRASeedC`・すべての標準形の `Inv3V3` から `HCntRoot2Bump`。`hCntRoot2Bump_leaves_res`: 同じことを最上位の定理の 17 個の順序保存の残りから。
+- どのファイルも緑で、公理は `propext`・`Classical.choice`・`Quot.sound`: `V3ALbBTerm.lean`・`V3ALbBBase.lean`・`V3ALbBShape.lean`・`V3ALbBMain.lean`・`V3ALbBWire.lean`・`V3ALbBC.lean`・`V3ALbBC1.lean`・`V3ALbBFlow.lean`・`V3ALbBAll.lean`（`leanman check` で確かめ、ビルドした）。
 - このディレクトリの測定: `p1_forms.py`（類、`q` での値）、`p2_chain.py`（`(v, q)` の閉包に沿った上下）、`p3_low.py`（下界の破れる集合と本当の基）、`p4_b1.py`（qn の `r` の枠）、`show.py`（1 つの行列とその展開の値）、`test_tq.py`（qn の項の補題）。ログ: `p3_low_4sets.log`・`p4_b1_4sets.log`・`test_tq_554.log`。
