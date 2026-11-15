@@ -13,6 +13,9 @@ last counted child `c₀` of `r` goes down by `◁` or stays, `C2LastShape`; a `
 - `hC2r_QPF_of_below_D`, `hC2r_QVF_of_below_D`: the fields `C2r` from `hBXU2`, `hC2R4` and the residual `C2QFrameD`.
 - `hC2r_QPF_of_below_W`, `hC2r_QVF_of_below_W`, `hVF21_of_below_W`: the fields `C2r` from `hBXU2`, `hSC` and the
   residual `C2QFrameW` (`hC2r_QPF_of_below`, `hC2r_QVF_of_below`, `hVF21_of_below`: from `hBXU2` and `C2QFrame`).
+
+**2026-11-16.**  The residuals `C2QFrameM` and `C2QFrameD` are false on grafted matrices (see `V3AC2Root.lean`).  The
+entry point with true residuals is `V3AC2QCut.hVF21_of_below_cut` (`hBXU2`, `C2LastRwHi`, `C2QCut`).
 -/
 import Ytosk.V3AC2Root
 import Ytosk.V3AQSC2KidsF1

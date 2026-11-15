@@ -1,0 +1,12 @@
+files ['graft_c2_a.json'] distinct matrices 9471 nmax 3
+9471 C2 matrices
+56826 C2NoCross, field 1: FrameShape at a column of subT(c0).True
+18942 FrameShape case 2
+37884 FrameShape case 3
+37884 changed v: CL_M(i) = CL_N(i) = [].True
+56826 columns of subT(c0) with a changed o
+18942 inner frame: no rewriting in M
+18942 pairs (M, n)
+18942 r frame: no rewriting in M
+18942 same v: ArgRel(i).True
+18942 same v: the last counted child goes down by Lhd z, the others are equal.True

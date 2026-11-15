@@ -1,0 +1,38 @@
+4885 C2 matrices
+9770 T2C2RootRel4.True
+7764 c0: QF3s antecedent M False, N False
+2006 c0: QF3s antecedent M True, N True
+2006 c0: QF3s.True
+2556 c0: QFC antecedent M False, N False
+7214 c0: QFC antecedent M True, N True
+7214 c0: QFC.True
+9770 c0: QPHs antecedent M False, N False
+9770 c0: QVSF.True
+9770 c0: arg M pos, arg N pos, CL_M(c0) nonempty
+9770 c0: isOT child.True
+9770 c0: o_N vs o_M: lhd
+2556 c0: trigger False
+2556 c0: trigger M False, N False
+7214 c0: trigger M True, N True
+7214 c0: trigger True
+9770 c0: v_N vs v_M: eq
+356 early: QF3s.True
+2338 early: QFC.True
+3052 early: QVSF.True
+3052 early: isOT child.True
+714 early: trigger False
+2338 early: trigger True
+9770 frames (M, n)
+9770 kids: o_N(d) = o_M(d) on Lc0.True
+4885 kids: o_N(d), d in CL_M(r), independent of n.True
+9770 q: B vs y: B < y
+9770 q: QFC.True
+9770 q: QPHs.True
+9770 q: QVSF.True
+9770 q: isOT child.True
+9770 q: kind cut, lo 0
+9770 q: state before is 0: False
+9770 q: trigger True
+9770 rootrel: X_N vs X_M: lhd
+9770 struct: CL_N(r) = CL_M(r) ++ [q].True
+9770 struct: v_N(r) = v_M(r).True

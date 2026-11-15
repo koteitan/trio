@@ -1,0 +1,7 @@
+files ['c2mats.json', 'gen_c2_s11.json', 'gen_c2_s12.json', 'gen_c2_s13.json', 'gen_up_1.json', 'gen_up_11.json', 'gen_up_12.json'] distinct matrices 6056 nmax 4
+6055 C2 matrices
+18165 QDom4 (all levels u <= V).True
+18165 QVS (level V).True
+18165 pairs (M, n)
+18165 pairs that use the alternative: <= Omega_s'
+12096 pairs that use the alternative: <= X'

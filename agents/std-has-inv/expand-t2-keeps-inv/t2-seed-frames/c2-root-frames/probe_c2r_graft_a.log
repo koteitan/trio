@@ -1,0 +1,26 @@
+9471 C2 matrices
+18942 T2C2RootRel4.True
+18942 c0: QF3s antecedent M False, N False
+18942 c0: QFC antecedent M False, N False
+18942 c0: QPHs antecedent M False, N False
+18942 c0: QVSF.True
+18942 c0: arg M 0, arg N 0, CL_M(c0) empty
+18942 c0: isOT child.True
+18942 c0: o_N vs o_M: lhd
+18942 c0: trigger False
+18942 c0: trigger M False, N False
+18942 c0: v_N vs v_M: lhd
+18942 frames (M, n)
+18942 kids: o_N(d) = o_M(d) on Lc0.True
+9471 kids: o_N(d), d in CL_M(r), independent of n.True
+18942 q: B vs y: B < y
+18942 q: QFC.True
+18942 q: QPHs.True
+18942 q: QVSF.True
+18942 q: isOT child.True
+18942 q: kind cut, lo 0
+18942 q: state before is 0: False
+18942 q: trigger True
+18942 rootrel: X_N vs X_M: lhd
+18942 struct: CL_N(r) = CL_M(r) ++ [q].True
+18942 struct: v_N(r) = v_M(r).True

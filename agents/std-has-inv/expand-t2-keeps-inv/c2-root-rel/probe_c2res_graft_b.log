@@ -1,0 +1,30 @@
+files ['graft_c2_hi.json', 'graft_c2_rw.json', 'graft_c2_lc.json'] distinct matrices 4885 nmax 3
+4885 C2 matrices
+7214 C2LastRw.True
+1600 C2LastRwHi, one level down: CL_N(c0) = CL_M(c0): True, same v(c0): True, same subscript of c: True, high parts of the arguments of o(c) equal: False
+1600 C2LastRwHi.True
+1600 C2LastRwHi: lo_M = 0: True, lo_N = 0: True, rewrites in N: True, the frame of the last child of c0 rewrites in M: True, LhdE(y_N, y_M): True
+9770 C2LastShape: LhdE(o_N c0, o_M c0).True
+9770 C2QFrame: QFC.True
+9770 C2QFrame: QPHs.True
+9770 C2QFrame: QVSF.True
+9770 C2QFrameW: instances of the QVSF field (the frame does not rewrite with a nonzero high part): 0
+9770 T2C2Kids: CL_N(r) = CL_M(r) ++ [q].True
+9770 T2C2Kids: field 2.True
+9770 T2C2Kids: o_N = o_M on Lc0.True
+9770 T2C2Kids: v_N(r) = v_M(r).True
+9770 T2C2RootRel4.True
+1600 c0 rewrites in M: hi_M = 0: False, hi_N = hi_M: False, lo_M = 0: True, lo_N = 0: True, s_N = s_M: True
+406 c0 rewrites in M: hi_M = 0: False, hi_N = hi_M: True, lo_M = 0: False, lo_N = 0: False, s_N = s_M: True
+5208 c0 rewrites in M: hi_M = 0: True, hi_N = hi_M: True, lo_M = 0: False, lo_N = 0: False, s_N = s_M: True
+9770 c0: o_N = o_M: False
+2556 c0: rewrites in M False, in N False
+7214 c0: rewrites in M True, in N True
+9770 pairs (M, n)
+9770 q: kind cut
+9770 q: rewrites True
+1278 shape: frame of c0 rewrites in M: False, B = 0: False
+3607 shape: frame of c0 rewrites in M: True, B = 0: True
+3607 shape: len(Lc0) = 0
+1030 shape: len(Lc0) = 1
+248 shape: len(Lc0) = 2

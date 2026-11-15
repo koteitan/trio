@@ -1,0 +1,9 @@
+files ['graft_c2_hi.json', 'graft_c2_rw.json', 'graft_c2_lc.json'] distinct matrices 4885 nmax 3
+4885 C2 matrices
+9770 C2QCut: hi != X' and X' in cutsNSG s' hi.True
+9770 KindM kind: cut, low part of X_M is 0: True
+9770 KindM: PH3cKindG X' (split X_M) s'.True
+9770 X' != 0.True
+9770 X' < X_M.True
+9770 Y_n <= X_M.True
+9770 pairs (M, n)

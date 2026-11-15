@@ -17,6 +17,13 @@ They are proved here from the open lemmas `C2Kids6`, `T2BelowAtV3U2`, `T2VRASeed
   kind of the frame of `q` itself; `C2QFrameW`: `QPHs`, `QFC`, and `QVSF` when that frame does not rewrite with a
   nonzero high part, which uses `T2VRASeedC`.)
 
+**2026-11-16.**  The domination field of `C2QFrameM` and `C2QFrameD` (every component of `s′` at a level `u ≤ v(r)`
+is `≤ Ω_{s′}`, `≤ X′`, or `≤` a component of `v(r)`) is false on grafted standard C2 matrices (measured; the smallest
+has 34 columns; `agents/std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame`).  The frame of `q`
+is proved from the residual `C2QCut` in `V3AC2QCut.lean` (through `C2QFrameX`, `V3AC2QX.lean`): use the entry points
+`hC2r_QPF_of_qCut`, `hC2r_QVF_of_qCut`, `hVF21_of_qCut`, `hVF21_of_below_cut` there.  The entry points with `M` and
+`D` in the name below are kept, but their hypothesis is false.
+
 Entry points (all with exactly the types of the hypotheses of the top theorem):
 - `hC2R4_of_rwHi` (`C2Kids6`, `T2BelowAtV3U2`, `C2LastRwHi`); `hC2R4_of_rw` (the same with `C2LastRw`);
 - `hC2r_QPF_of_qM`, `hC2r_QVF_of_qM`, `hVF21_of_qM` (`C2Kids6`, `T2BelowAtV3U2`, `hC2R4`, `C2QFrameM`);

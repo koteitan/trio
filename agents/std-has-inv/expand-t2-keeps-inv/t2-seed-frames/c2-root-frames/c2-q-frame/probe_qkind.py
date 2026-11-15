@@ -1,7 +1,8 @@
 """Case C2: an n-free form of the kind of the frame of q.  PH3cKindG is closed under lowering the argument of the
 child (ph3cKindG_squeeze), and the argument Y_n of o_N(q) is below the state X_M of r in M.  So it is enough that
   KindM:  PH3cKindG X' (hi, lo of X_M at Omega_{s'+1}) s'      (X' = the state before q in N, s' = v_N(q)).
-Measured here: KindM and its kind; X' < X_M; Y_n <= X_M; X' independent of n.
+Measured here: KindM and its kind; C2QCut (the Lean residual of V3AC2QCut.lean: hi != X' and X' in cutsNSG s' hi);
+X' < X_M; Y_n <= X_M.
 usage: nice -n 15 python3 probe_qkind.py nmax file.json [...]"""
 import sys, os, json, collections
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'c2-root-rel'))
@@ -28,6 +29,7 @@ def measure(M, nmax):
         note('X\' < X_M', lt(Xp, XM), n)
         note('Y_n <= X_M', le(yq, XM), n)
         ok = A.ph3cKindG(Xp, hi, lo, sq)
+        note('C2QCut: hi != X\' and X\' in cutsNSG s\' hi', hi != Xp and Xp in A.cutsNSG(sq, hi), n)
         note('KindM: PH3cKindG X\' (split X_M) s\'', ok, n)
         if ok:
             k = 'eq' if hi == Xp else ('pre' if (len(summ(Xp)) < len(summ(hi)) and summ(hi)[:len(summ(Xp))] == summ(Xp)) else 'cut')

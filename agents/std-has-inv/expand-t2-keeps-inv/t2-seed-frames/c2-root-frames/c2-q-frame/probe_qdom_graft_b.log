@@ -1,0 +1,13 @@
+files ['graft_c2_hi.json', 'graft_c2_rw.json', 'graft_c2_lc.json'] distinct matrices 4885 nmax 3
+4885 C2 matrices
+9770 H(s', Y) < X_M.True
+3220 QDom (all levels u <= V).False
+6550 QDom (all levels u <= V).True
+1090 number of levels u <= V tested: 2
+398 number of levels u <= V tested: 3
+406 number of levels u <= V tested: 4
+3626 number of levels u <= V tested: 5
+4250 number of levels u <= V tested: 6
+9770 o_N(r) = psi_V(H(s', Y)) when the frame rewrites.True
+9770 pairs (M, n)
+EX QDom (all levels u <= V) (34, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,1,0)(4,2,1)(4,2,0)(4,2,0)(3,2,1)(4,2,1)(5,1,0)(6,1,0)(4,2,1)(4,2,0)(4,2,0)(3,2,1)(4,2,1)(5,1,0)(6,0,0)(7,1,1)(8,1,1)(9,1,0)(7,1,1)(8,1,1)(5,1,0)(4,2,1)', 2)

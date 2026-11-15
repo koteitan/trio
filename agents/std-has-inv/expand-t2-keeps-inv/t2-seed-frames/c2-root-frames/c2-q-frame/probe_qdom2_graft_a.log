@@ -1,0 +1,8 @@
+files ['graft_c2_a.json'] distinct matrices 9471 nmax 3
+9471 C2 matrices
+18942 QDom4 (all levels u <= V).True
+18942 QVS (level V).True
+18942 pairs (M, n)
+18942 pairs that use the alternative: <= Omega_s'
+18788 pairs that use the alternative: <= X'
+1660 pairs that use the alternative: <= a component of X'

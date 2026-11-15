@@ -1,0 +1,20 @@
+files ['graft_c2_a.json'] distinct matrices 9471 nmax 3
+9471 C2 matrices
+18942 C2LastShape: LhdE(o_N c0, o_M c0).True
+18942 C2LastShape: v changed -> Lhd(v_N c0, v_M c0).True
+18942 C2LastShape: v changed -> o_M c0 = psi(v_M c0, 0).True
+18942 C2QFrame: QFC.True
+18942 C2QFrame: QPHs.True
+18942 C2QFrame: QVSF.True
+18942 C2QFrameW: instances of the QVSF field (the frame does not rewrite with a nonzero high part): 0
+18942 T2C2Kids: CL_N(r) = CL_M(r) ++ [q].True
+18942 T2C2Kids: o_N = o_M on Lc0.True
+18942 T2C2Kids: v_N(r) = v_M(r).True
+18942 T2C2RootRel4.True
+18942 c0: o_N = o_M: False
+18942 c0: rewrites in M False, in N False
+18942 pairs (M, n)
+18942 q: kind cut
+18942 q: rewrites True
+9471 shape: frame of c0 rewrites in M: False, B = 0: True
+9471 shape: len(Lc0) = 0
