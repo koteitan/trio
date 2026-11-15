@@ -9,6 +9,9 @@
   summand at the level `v(q)` would make `B + g′` larger in size than `ω^S`.
 So the residuals are needed only at the proper path levels of `r` (`PathLvAll`) and when every summand of `B` has its
 level above `v(q)`: `QNCornerV2`, `QNCornerF2`. `QNNoCorner` (no such component at a path level) gives both.
+
+These residuals are false in general: at the standard matrix `CexV.M` of `V3AQNCexQN.lean` a component `B + g′` exists at
+the path level `0` and escapes the bounds (measured, `agents/…/qn-dom-f/graft3.py`; `CexV.not_t2VRAQNDom`).
 -/
 import Ytosk.V3AQNPath
 

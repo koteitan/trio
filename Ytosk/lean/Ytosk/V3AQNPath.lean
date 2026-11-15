@@ -16,6 +16,10 @@ Results:
 - `t2VRAQNDom_of_corner`: `T2VRAQNDom` from the residual `QNCornerV` (the components `B + g′`, `B ≠ 0`).
 - `t2SeedQNDomF_of_res`: `T2SeedQNDomF` from the residuals `QNCornerF` (the components `B + g′` at the cuts at or above a
   level of `r`) and `QNLowF` (the cuts not at or above a level of `r`, components not below `Ω_{v(q)}`).
+
+The residuals are false in general, and so are `T2VRAQNDom` (for `Lc ≠ []`) and `T2SeedQNDomF`: they fail at the standard
+matrices of `V3AQNCexQN.lean` (`CexV.not_t2VRAQNDom`, `CexF.not_t2SeedQNDomF`; the residuals by measurement,
+`agents/…/qn-dom-f/graft3.py`). What holds for every `Lc` is the weak form of `V3AQNWeak.lean`.
 -/
 import Ytosk.V3SibMerge
 import Ytosk.V3AQNTerm

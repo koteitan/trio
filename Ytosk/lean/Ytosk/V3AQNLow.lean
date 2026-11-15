@@ -6,6 +6,9 @@ components `g` of `s′` with `g ≰ Ω_{v(q)}`. If such a `g` is also a compone
 (`u < u_0 ≤ V`), then `T2VRAQNDom` at `u_0` gives `g ≤ Ω_{s′}` (excluded: `Ω_{s′} < Ω_{v(q)}`), `g ≤ B`, or `g ≤ d` for a
 component `d` of `V` at `u_0`, which is a component of `V` at `u` as well. So only the components that are visible at
 no level of `r` remain: `QNLowF2`.
+
+`QNLowF2` is false in general: it fails at the standard matrix `CexF.M` of `V3AQNCexQN.lean` (measured,
+`agents/…/qn-dom-f/graft3.py`; `CexF.not_t2SeedQNDomF`).
 -/
 import Ytosk.V3AQNCorner
 
