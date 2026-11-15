@@ -32,5 +32,5 @@ Depends on (not a child): [c2-kids](../../c2-kids/README.md), [t2-below](../../t
   - before `c0`: 6 frames (only 2 matrices have `Lc0 ≠ []`);
   - at `c0`: `QVSF` 7,386 cases; the frame rewrites in 516 pairs (`QFC` 516 cases); `QPHs` and `QF3s` have no case (when the frame rewrites the state before is 0 and the high part is 0);
   - at `q`: the frame rewrites in all 7,386 pairs with a nonzero state; `QPHs`, `QFC`, `QVSF` 7,386 cases each.
-- Measured on the generated C2 matrices (`../../c2-root-rel/probe_c2res.py`): `C2LastShape` and the three fields of `C2QFrame` have 0 failures on 1,028 + 869 further matrices (`n = 2, 3`).
+- Measured on the generated C2 matrices (`../../c2-root-rel/probe_c2res.py`, log `../../c2-root-rel/probe_c2res_gen.log`): `C2LastShape` and the three fields of `C2QFrame` have 0 failures on 3,001 further matrices (`n = 2, 3`, 6,002 pairs).
 - Related: `../../c2-root-rel` uses the same `C2LastShape` for the state after `c0`.

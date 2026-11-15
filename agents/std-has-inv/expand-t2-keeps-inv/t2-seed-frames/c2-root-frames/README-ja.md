@@ -32,5 +32,5 @@ Lean: `SeedFr` (`V3PSeedAllG.lean`), `QPF` (`V3SeedPFAll.lean`), `QVF` (`V3SeedV
   - `c0` より前: 6 枠（`Lc0 ≠ []` の行列は 2 個だけ）。
   - `c0`: `QVSF` 7,386 件。枠が書き換えるのは 516 組（`QFC` 516 件）。`QPHs` と `QF3s` は該当なし（枠が書き換えるとき、前の状態は 0 で高い部分も 0）。
   - `q`: 7,386 組すべてで枠が書き換え、状態は 0 でない。`QPHs`・`QFC`・`QVSF` がそれぞれ 7,386 件。
-- 生成した C2 の行列での測定（`../../c2-root-rel/probe_c2res.py`）: `C2LastShape` と `C2QFrame` の 3 欄は、さらに 1,028 + 869 個の行列（`n = 2, 3`）で失敗 0。
+- 生成した C2 の行列での測定（`../../c2-root-rel/probe_c2res.py`、ログ `../../c2-root-rel/probe_c2res_gen.log`）: `C2LastShape` と `C2QFrame` の 3 欄は、さらに 3,001 個の行列（`n = 2, 3`、6,002 組）で失敗 0。
 - 関連: `../../c2-root-rel` は `c0` のあとの状態に同じ `C2LastShape` を使う。

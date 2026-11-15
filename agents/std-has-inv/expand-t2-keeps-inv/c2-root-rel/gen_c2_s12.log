@@ -1,0 +1,7 @@
+seed 12 tries 40000 inputs 3392 distinct new C2 matrices 1260
+406 C2 found by A cut+tail
+108 C2 found by B tail
+531 C2 found by D q-block
+215 C2 found by E both
+12182 cand not C2
+16791 cand not std

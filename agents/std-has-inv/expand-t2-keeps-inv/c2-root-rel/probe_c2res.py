@@ -1,6 +1,7 @@
 """Case C2: the residuals of V3AC2Root.lean in their Lean form, and the targets, for n = 2 .. nmax.
   C2LastShape  : LhdE (o_N c0) (o_M c0);  v_N c0 != v_M c0  ->  o_M c0 = psi (v_M c0) 0  and  Lhd z (v_N c0) (v_M c0)
   C2LastRw     : the frame of c0 rewrites in M  ->  LhdE (step V B s' y') (step V B s y)
+  C2LastRwHi   : the same, only when the high parts of y' and y at Omega_{s+1} differ
   C2QFrame     : QPHs, QVSF, QFC at the frame of q (state = state after CL_M(r) with the values of N)
   T2C2RootRel4 : LhdE (spArg V 0 (sum o_N over CL_M r)) (spArg V 0 (sum o_M over CL_M r))
   T2C2Kids     : CL_N r = CL_M r ++ [q], v_N r = v_M r, o_N = o_M on Lc0, field 2 at c0
@@ -70,7 +71,15 @@ def measure(M, nmax):
         cnt['c0: rewrites in M %s, in N %s' % (tM, tN)] += 1
         if tM: note('C2LastRw', lhdE(step(V, B, s2, y2), step(V, B, s, y)), n)
         if tM:
-            hM_, lM_ = split(y, (succ(s), Z, Z)); hN_, lN_ = split(y2, (succ(s2), Z, Z))
+            hM_, lM_ = split(y, (succ(s), Z, Z)); hN_, lN_ = split(y2, (succ(s), Z, Z))
+            if hN_ != hM_:
+                note('C2LastRwHi', lhdE(step(V, B, s2, y2), step(V, B, s, y)), n)
+                # the frame of the last counted child c of c0 in M (the argument of o(c0) is its state)
+                clc = C.CL(c0); c = clc[-1]; a0 = C.v(c0)
+                Bc = spa(a0, sumN([C.o(d) for d in clc[:-1]])); sc, yc, _ = C.o(c)
+                tc = lt(Bc, yc) and lt((a0, Z, Z), (sc, yc, Z))
+                cnt['C2LastRwHi: lo_M = 0: %s, lo_N = 0: %s, rewrites in N: %s, the frame of the last child of c0 rewrites in M: %s, LhdE(y_N, y_M): %s' % (
+                    lM_ == Z, lN_ == Z, tN, tc, lhdE(y2, y))] += 1
             cnt['c0 rewrites in M: hi_M = 0: %s, hi_N = hi_M: %s, lo_M = 0: %s, lo_N = 0: %s, s_N = s_M: %s' % (
                 hM_ == Z, hN_ == hM_, lM_ == Z, lN_ == Z, s2 == s)] += 1
         # T2C2RootRel4

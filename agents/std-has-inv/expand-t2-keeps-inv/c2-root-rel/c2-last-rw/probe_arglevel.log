@@ -1,0 +1,20 @@
+after graftD.pkl {'steps': 3000, 'changed': 20218}
+after graftE.pkl {'steps': 6000, 'changed': 50125}
+after graftQ2.pkl {'steps': 6000, 'changed': 50125}
+after deep2.pkl {'steps': 9000, 'changed': 98708}
+after ext1x.pkl {'steps': 12000, 'changed': 121992}
+after std_a.pkl {'steps': 15000, 'changed': 125188}
+94 ancestor of x, last frame rewrites M False N False: psi-level True, arg-level False
+52265 ancestor of x, last frame rewrites M False N False: psi-level True, arg-level True
+4005 ancestor of x, last frame rewrites M True N True: psi-level True, arg-level False
+59248 ancestor of x, last frame rewrites M True N True: psi-level True, arg-level True
+125188 changed columns (same v)
+9136 off the path to x, last frame rewrites M False N False: psi-level True, arg-level True
+440 off the path to x, last frame rewrites M True N True: psi-level True, arg-level True
+15000 steps
+EX arg-level false: ancestor of x, last frame rewrites M False N False (36, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,1)(11,2,0)(9,2,1)(10,2,1)(11,1,0)(12,2,0)(12,0,0)(13,1,1)(14,1,1)(10,2,0)(11,3,1)(12,3,1)(13,1,0)(14,2,1)', 31)
+EX arg-level false: ancestor of x, last frame rewrites M True N True (8, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(3,2,1)', 4)
+
+real	2m19.809s
+user	4m35.532s
+sys	0m0.605s
