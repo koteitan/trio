@@ -11,10 +11,10 @@ wcb_lo = g('wcb v1<E0 CS'); wcb_cs = g('wcb v1>=E0 CS'); wcb_w = g('wcb v1>=E0 W
 ab_lo = g('abR W<E0 strong') + g('abR W<E0 weak'); ab_s = g('abR W>=E0 strong'); ab_w = g('abR W>=E0 weak')
 out = {
  'upg-abs/README.md': ('- Numbers for `ε_0` (',
-   "- Numbers for `ε_0` (%d sets; %s instances of the original form; %d failures). `W < ε_0` (proved, strong): %s. `W` not below `ε_0` and `V < ε_0` (proved, `CS (V + 1)`): %s. The residual `UpgAbsE` has the other %s instances: no summand of `V` below `W` %s, all such summands `◁ W` %s, weak with `CS (V + 1)` %s, weak with `WCS2` only %s."
+   "- Numbers for `ε_0` (%d sets; %s instances of the original form; %d failures). `W < ε_0` (proved, strong): %s. `W` not below `ε_0` and `V < ε_0` (proved, `CS (V + 1)`): %s. The other %s instances: no summand of `V` below `W` %s, all such summands `◁ W` %s, weak with `CS (V + 1)` %s, weak with `WCS2` only %s (for the prefix case and the residual `UpgAbsE` see the classes above)."
    % (ns, f(ua_tot), fails, f(ua['w']), f(ua['v']), f(rest), f(ua['vac']), f(ua['st']), f(ua['cs']), f(ua['wc']))),
  'upg-abs/README-ja.md': ('- `ε_0` についての数（',
-   "- `ε_0` についての数（%d 集合。元の形の事例 %s 件。例外 %d）。`W < ε_0`（証明済み、強い場合）: %s 件。`W` が `ε_0` 未満でなく `V < ε_0`（証明済み、`CS (V + 1)`）: %s 件。残り `UpgAbsE` の事例はそのほかの %s 件: `V` に `W` より小さい加数がない %s 件、そのような加数がすべて `◁ W` %s 件、弱い場合で `CS (V + 1)` が成り立つ %s 件、弱い場合で `WCS2` だけ %s 件。"
+   "- `ε_0` についての数（%d 集合。元の形の事例 %s 件。例外 %d）。`W < ε_0`（証明済み、強い場合）: %s 件。`W` が `ε_0` 未満でなく `V < ε_0`（証明済み、`CS (V + 1)`）: %s 件。そのほかの %s 件: `V` に `W` より小さい加数がない %s 件、そのような加数がすべて `◁ W` %s 件、弱い場合で `CS (V + 1)` が成り立つ %s 件、弱い場合で `WCS2` だけ %s 件（接頭辞の場合と残り `UpgAbsE` については上の分類を見る）。"
    % (ns, f(ua_tot), fails, f(ua['w']), f(ua['v']), f(rest), f(ua['vac']), f(ua['st']), f(ua['cs']), f(ua['wc']))),
  'bump-weak-src/README.md': ('- Numbers for `ε_0` (',
    "- Numbers for `ε_0` (`probe_small.py`; %d sets; log `log_small_cap1000.txt`). Of the instances at a bump-type column, `v′(i) < ε_0` in %s (proved, `CS`). `WeakCSBump` has the other %s instances: `CS` holds in %s, only `WCS2` in %s."

@@ -30,6 +30,7 @@ No children. This lemma is a leaf.
   - If `V < ε_0`, the weak alternative holds: `V + 1 < ε_0`, and a standard term below `ε_0` has `CS` (`cs_of_lt_E0`).
   - If `V` is a prefix of `v(P_0(x − 1))`, the weak alternative holds: the components of `V + 1` are components of `V` or `0`, and the components of `V` are components of `v(P_0(x − 1))` (`wcs2_of_prefix`).
 - Classes with respect to `ε_0` (`probe_small.py`; random samples of at most 1,000 matrices of each of the 79 sets below 100 MB; log `log_small_cap1000.txt`): see the numbers at the end of this list.
+- Classes of the instances with `W` and `V` not below `ε_0` (`probe_uae.py`; at most 3,000 matrices of each of the 79 sets; log `log_uae_cap3000.txt`; 5,817 instances, of 106,944 instances of the original form): `V` is a prefix of `v(P_0(x − 1))` in 3,151 (proved). The residual `UpgAbsE` has the other 2,666 instances: all summands of `V` below `W` are `◁ W` in 1,184, no summand of `V` is below `W` in 72, weak with `CS (V + 1)` in 34, weak with `WCS2` only in 1,376. In 1,090 of the last ones `x − 1` upgrades to its own parent (`k = P_0(x − 1)`).
 - Measured classes of the original form (`probe_ua.py`; random samples of at most 3,000 matrices of each of the 79 sets below 100 MB; 106,944 instances, 0 failures; log `log_ua_cap3000.txt`):
   - no summand of `V` is below `W`: 69,616; all such summands are `◁ W`: 4,834; the absorption fails: 32,494.
   - where it fails: `CS (V + 1)` holds in 31,118, only `WCS2` in 1,376.
@@ -40,4 +41,4 @@ No children. This lemma is a leaf.
 - The second part of the original input `ws` (`WeakCS2`) at `i = x − 1` is the weak alternative here, under the premise that `V + 1` is not `⊴ v(x − 1)`. The induction does not use `WeakCS2` there (see `bump-weak-src`).
 - False form found earlier: the strong alternative alone (`UpgAbsX`).
 - Earlier probes: `tmp/wf/WfInvD/invd.py`, `tmp/wf/WfReM/hdropB.py` (an earlier form with one more conjunct).
-- Numbers for `ε_0` (79 sets; 38,491 instances of the original form; 0 failures). `W < ε_0` (proved, strong): 19,004. `W` not below `ε_0` and `V < ε_0` (proved, `CS (V + 1)`): 17,542. The residual `UpgAbsE` has the other 1,945 instances: no summand of `V` below `W` 1,064, all such summands `◁ W` 391, weak with `CS (V + 1)` 12, weak with `WCS2` only 478.
+- Numbers for `ε_0` (79 sets; 38,491 instances of the original form; 0 failures). `W < ε_0` (proved, strong): 19,004. `W` not below `ε_0` and `V < ε_0` (proved, `CS (V + 1)`): 17,542. The other 1,945 instances: no summand of `V` below `W` 1,064, all such summands `◁ W` 391, weak with `CS (V + 1)` 12, weak with `WCS2` only 478 (for the prefix case and the residual `UpgAbsE` see the classes above).
