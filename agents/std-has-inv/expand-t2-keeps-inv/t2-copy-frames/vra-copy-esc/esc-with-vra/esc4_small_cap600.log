@@ -1,0 +1,15 @@
+FINAL
+45548 concl1 guarded (frame, level)
+1001093 concl1 guarded comps
+12246 concl1 unguarded (frame, level)
+56835 concl1 unguarded comps
+8309 concl2 guarded (frame, level)
+37285 concl2 guarded comps
+0 esc
+2450 open guarded u = V' (frame, level)
+12008 open guarded u = V' comps
+EX open guarded u = V' {"matrix": [[0, 0, 0], [1, 1, 1], [2, 1, 1], [3, 1, 0], [1, 1, 1], [2, 1, 0], [3, 2, 1], [4, 2, 1], [5, 1, 0], [6, 2, 1], [7, 0, 0], [4, 2, 0], [5, 3, 1], [6, 3, 1], [7, 1, 0], [1, 1, 1]], "n": 2, "i": 5, "c": 21, "u": "1", "V": "0", "V2": "1", "a": "p(1)"}
+
+real	5m23.552s
+user	10m18.083s
+sys	0m0.898s

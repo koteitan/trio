@@ -12,11 +12,11 @@ Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 Then `u` is a level of `i` in `P` and `u ≤ v_P(r)`.
 
-Lean: `T2VRACopyEsc2` (`V3T2SmallV3U2.lean`), `t2VRACopyEsc2_of`. The reduction: `T2VRACopyEsc3`, `vsmallRAll_expand_t2V3U3`, `t2VRACopyEsc2_of_vra`, `hCopy_of_esc3` (`V3ACpFCopyEsc3.lean`), `hCopy_res`, `hCopy_res2` (`V3ACpFChain.lean`)
+Lean: `T2VRACopyEsc2` (`V3T2SmallV3U2.lean`), `t2VRACopyEsc2_of`. The reduction: `T2VRACopyEsc3`, `vsmallRAll_expand_t2V3U3`, `t2VRACopyEsc2_of_vra`, `hCopy_of_esc3` (`V3ACpFCopyEsc3.lean`), `hCopy_res`, `hCopy_res2` (`V3ACpFChain.lean`); the weaker forms `T2VRACopyEsc4`, `qVRAt_sh_high` (`V3ACpFEsc4.lean`, `V3ACpFHigh.lean`)
 
 ## Tree
 
-- 🚨 [esc-with-vra](esc-with-vra/README.md) — the same statement with `VSmallRAll` of `M[n − 1]` as a hypothesis, and `u ≤ V` only at guarded columns (`T2VRACopyEsc3`)
+- 🚨 [esc-with-vra](esc-with-vra/README.md) — the levels of the copy columns, with `VSmallRAll` of `M[n − 1]` as a hypothesis (`T2VRACopyEsc4`)
 
 Depends on (not a child): [vra-qn-dom](../vra-qn-dom/README.md), [vra-seed-c](../vra-seed-c/README.md), [v-dom](../v-dom/README.md), [kag-prefix](../kag-prefix/README.md), [t2-below](../../t2-below/README.md), [sibling-v-le](../../sibling-v-le/README.md), [t2-seed-frames](../../t2-seed-frames/README.md), [c2-kids](../../c2-kids/README.md)
 
@@ -31,6 +31,7 @@ Depends on (not a child): [vra-qn-dom](../vra-qn-dom/README.md), [vra-seed-c](..
 - The present form cannot be proved on its own. It gives `Good3` of `P` but not `VSmallRAll P`. At an unguarded copy column the frame of `N` is the frame of `P`; at a level `u > V` of `P` (4,488 components in the sample) the conclusion `u ≤ V` is false, so the premise has to be refuted, and that needs `VSmallRAll P`. A proof of the present form has to rebuild `VSmallRAll (M[n − 1])`, that is, the whole induction of `vsmallRAll_expand_t2V3U2` with its other residuals.
 - Reduction, proved in Lean (`hCopy_res`, axioms `propext`, `Classical.choice`, `Quot.sound`): the hypothesis `hCopy` of `translation_order_res30` follows from its hypotheses `hBXU2`, `hSib3`, `hVF21`, `hK6`, `hQNd`, `hSC`, `hVD`, `hAGP` and the weaker residual `T2VRACopyEsc3` (esc-with-vra). `vsmallRAll_expand_t2V3U3` is the user with the weaker residual (the induction on `n` has `VSmallRAll P` at hand); it gives `VSmallRAll (M[n])` for every `n`, which refutes the premise of `T2VRACopyEsc2`. `hCopy_res2` takes the new residuals of vra-seed-c in place of `hSC`.
 - The weaker residual can also be used directly: `hN_of_in3` (`V3ACpFCopyT.lean`) derives the input `hN` of the engines from `T2VRACopyEsc3`, `FDIn` and `KG2T`, without going back to `T2VRACopyEsc2` (see [fd-shift](../fd-shift/README.md)).
+- A still weaker residual suffices on that route: `T2VRACopyEsc4` (esc-with-vra) also accepts a level `f(u′)` with `u′ > V` a level of the source column at a guarded column, because `QVRAt` moves from `u′` to `f(u′)` with no frame condition (`qVRAt_sh_high`, proved). `hN_of_in4`, `hN_res6`, `inv3V3_resCpF4` (`V3ACpFEsc4.lean`). `T2VRACopyEsc2` itself is not derived from `T2VRACopyEsc4`; it follows from `VSmallRAll` of the expansions (`t2VRACopyEsc2_of_vra`), which `vsmallRAll_expand_t2V3U4` gives.
 - Classes of the (frame, level, component) triples in the sample (`probe_esc.py`). Level class: A = `u = f(u′)` for a level `u′ ≥ V` of `i` in `P`; B = `u` is a level of `i` in `P`.
 
   | level | column | components | origin of the component |
