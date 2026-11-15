@@ -16,6 +16,7 @@ fail below rb, hLeaf at the frame above rb, the relation at (o, Rt).
 import sys, json, collections, os, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from probe_set import *
+from depbranch import deps
 NMAX = 3
 def relpos(CA, x, q, i):
     if i == q: return 'q'
@@ -49,6 +50,8 @@ def measure(m):
     cls = 'bump' if xb else ('upg' if xu else 'cnt')
     Rt = x
     while M[Rt] != (0, 0, 0): Rt = CA.e.par(0, Rt)
+    calls = [(k, i) for i in range(x) for k in ('o', 'v')]
+    dp = {u: [w for w in deps(CA, M, u) if w[1] < x] for u in calls}
     for n in range(2, NMAX + 1):
         N = [tuple(c) for c in trio.expand([list(c) for c in M], n)]
         CN = Ctx(N)
@@ -91,6 +94,28 @@ def measure(m):
                  (n, chain[j][0]))
             # is the relation false at every call between rb and sb?
             note('%s every call below rb fails' % tag, all(c[3] for c in chain[j:]), (n,))
+        # E2 = the closure of rb under dependents (calls below x): every call of E2 other than rb must be a
+        # non-base call (in D, equation, shape w.r.t. D with the dependency in E2) and carry the relation
+        E2 = {rbu}; grow = True
+        while grow:
+            grow = False
+            for u2 in calls:
+                if u2 not in E2 and any(w in E2 for w in dp[u2]): E2.add(u2); grow = True
+        for (k, i) in E2:
+            if (k, i) == rbu: continue
+            if (k, i) not in D:
+                note('%s closure(rb) inside D' % tag, False, (n, (k, i), rbu)); continue
+            if k == 'o':
+                eq = oRhsM(CA, so, sv, i) == so(i); sh = oshape(CA, D, i); bad = ro_fields(eta, ro(i), so(i))
+            else:
+                eq = vRhsM(CA, M, so, sv, i) == sv(i); sh = vshape(CA, M, D, i); bad = rs_fields(eta, rv(i), sv(i))
+            dep_in = sh is not None and (('v', i) if sh[0] == 'osub' else (('v', sh[1]) if sh[0].startswith('vupg') else ('o', sh[1]))) in E2
+            note('%s closure(rb) call: equation' % tag, eq, (n, (k, i), rbu))
+            note('%s closure(rb) call: shape' % tag, dep_in, (n, (k, i), rbu))
+            note('%s closure(rb) call: relation' % tag, not bad, (n, (k, i), rbu, bad))
+        cnt['%s closure(rb) = walk=%s' % (tag, E2 == set(c[0] for c in chain[:j]))] += 1
+        junk = D - E2
+        cnt['%s junk calls (in D, not in closure(rb)): %s' % (tag, 'none' if not junk else 'some')] += 1
         # hSo, hSv on the chain down to rb
         for (k, i), _, _, _ in chain[:j]:
             if k == 'o': note('%s hSo' % tag, single(so(i)), (n, i))
@@ -128,10 +153,14 @@ if __name__ == '__main__':
             data = load(f)
             if CAP and len(data) > CAP:
                 random.seed(11); data = random.sample(list(data), CAP)
+            st = collections.Counter()
             for c, e in pool.imap_unordered(measure, data, chunksize=100):
-                tot.update(c)
+                tot.update(c); st.update(c)
                 for k, v in e.items():
                     if k not in exs or v[0] < exs[k][0]: exs[k] = v
             print('# done', f.split('/')[-1], len(data), flush=True)
+            for k, v in sorted(st.items()):
+                if '=False' in k or ' rb = ' in k or ' sb = ' in k or 'instances' in k or 'below rb fails' in k:
+                    print('   ', v, k, flush=True)
     for k, v in sorted(tot.items()): print(v, k)
     for k, v in sorted(exs.items()): print('EX', k, v)
