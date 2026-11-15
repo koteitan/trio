@@ -17,7 +17,7 @@
 
 `translation_order_res30` の仮定 `hAbsU` は、その型のまま、2 つの子から証明してある（`hAbsU_of`）。
 
-Lean: `T0AbsWU` (`V3T0AbsUpg.lean`), `AbsWNxU`, `NotBumpKidXU`, `UpgAbsShape`, `BdXU` (`V3AbsUpgShape.lean`), `AbsAt`, `BadAbsShape` (`WfAbsWEta.lean`), `AbsDropAt`, `absAt_of_drop_mono`, `t0AbsWU_of`, `hAbsU_of` (`V3AT0Abs.lean`), `hAbsU_of_oMono` (`V3AT0BumpMono.lean`)
+Lean: `T0AbsWU` (`V3T0AbsUpg.lean`), `AbsWNxU`, `NotBumpKidXU`, `UpgAbsShape`, `BdXU` (`V3AbsUpgShape.lean`), `AbsAt`, `BadAbsShape` (`WfAbsWEta.lean`), `AbsDropAt`, `absAt_of_drop_mono`, `t0AbsWU_of`, `hAbsU_of` (`V3AT0Abs.lean`), `hAbsU_of_oMono` (`V3AT0BumpMono.lean`), `hAbsU_of2` (`V3AT0AbsWeak.lean`)
 
 ## ツリー
 

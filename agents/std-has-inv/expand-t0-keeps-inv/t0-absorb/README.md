@@ -17,7 +17,7 @@ At a step of type `t = 0`, for every `n ≥ 2` and every valuation `σ` of `N = 
 
 The hypothesis `hAbsU` of `translation_order_res30`, in exactly its form, is proved from the two children (`hAbsU_of`).
 
-Lean: `T0AbsWU` (`V3T0AbsUpg.lean`), `AbsWNxU`, `NotBumpKidXU`, `UpgAbsShape`, `BdXU` (`V3AbsUpgShape.lean`), `AbsAt`, `BadAbsShape` (`WfAbsWEta.lean`), `AbsDropAt`, `absAt_of_drop_mono`, `t0AbsWU_of`, `hAbsU_of` (`V3AT0Abs.lean`), `hAbsU_of_oMono` (`V3AT0BumpMono.lean`)
+Lean: `T0AbsWU` (`V3T0AbsUpg.lean`), `AbsWNxU`, `NotBumpKidXU`, `UpgAbsShape`, `BdXU` (`V3AbsUpgShape.lean`), `AbsAt`, `BadAbsShape` (`WfAbsWEta.lean`), `AbsDropAt`, `absAt_of_drop_mono`, `t0AbsWU_of`, `hAbsU_of` (`V3AT0Abs.lean`), `hAbsU_of_oMono` (`V3AT0BumpMono.lean`), `hAbsU_of2` (`V3AT0AbsWeak.lean`)
 
 ## Tree
 
