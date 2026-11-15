@@ -1,0 +1,16 @@
+# done /home/koteitan/proofs/trio/tmp/wf/WfInvA/graftA3.pkl matrices 100000 cum sv steps 0 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfQnA/graftQ3.pkl matrices 100000 cum sv steps 0 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/expPt2.pkl matrices 100000 cum sv steps 3361 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2.pkl matrices 100000 cum sv steps 3863 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2n2.pkl matrices 100000 cum sv steps 4277 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/std_b.pkl matrices 100000 cum sv steps 5205 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/t2ext.pkl matrices 100000 cum sv steps 5948 cum FAIL 0
+11896 closed ok
+5948 hiX ok
+23792 hiXk ok
+23792 lt ok
+23792 otXk ok
+23792 relR ok
+23792 rer ok
+5948 vT ok
+exit 0

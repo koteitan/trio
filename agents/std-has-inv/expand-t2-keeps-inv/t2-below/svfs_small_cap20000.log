@@ -1,0 +1,93 @@
+# done /home/koteitan/proofs/trio/tmp/wf/WfReM/graftM36.pkl matrices 20000 cum sv steps 3932 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfReM/graftM36x.pkl matrices 18227 cum sv steps 5211 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfB2L/lift1.pkl matrices 15190 cum sv steps 5211 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfB2L/lift2.pkl matrices 7279 cum sv steps 5211 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfB2L/g36_1.pkl matrices 1102 cum sv steps 5239 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfB2L/g36_2.pkl matrices 5962 cum sv steps 5309 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfSib/hunt_found.pkl matrices 10 cum sv steps 5309 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfAbsW/graft36.pkl matrices 100 cum sv steps 5311 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfAbsW/graft36b.pkl matrices 3461 cum sv steps 5508 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfAbsW/graft36c.pkl matrices 11451 cum sv steps 6331 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfAbsW/cex36.pkl matrices 1 cum sv steps 6331 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfB2S/graft4.pkl matrices 17293 cum sv steps 6485 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfB2S/graft5.pkl matrices 12214 cum sv steps 6580 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfH7W2/graft2.pkl matrices 9680 cum sv steps 6688 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfH7W2/graft3.pkl matrices 6638 cum sv steps 6712 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfQnE/graftQ1.pkl matrices 4540 cum sv steps 6712 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfQrH/graftH.pkl matrices 20000 cum sv steps 6868 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfInvD/graftD.pkl matrices 20000 cum sv steps 7101 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfCof/graftF.pkl matrices 20000 cum sv steps 8321 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfCofL/graftG.pkl matrices 20000 cum sv steps 8764 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfDrE/graftE.pkl matrices 20000 cum sv steps 9346 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfInvC/graftw1.pkl matrices 9306 cum sv steps 9346 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfInvC/graftw2.pkl matrices 20000 cum sv steps 9346 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfQnE/graftQ2.pkl matrices 20000 cum sv steps 9346 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfInvA/graftA1.pkl matrices 20000 cum sv steps 9346 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfInvA/graftA2.pkl matrices 20000 cum sv steps 9346 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfExQ/graftU.pkl matrices 20000 cum sv steps 9583 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfCof/graftF_a.pkl matrices 20000 cum sv steps 10842 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfCof/graftF_b.pkl matrices 20000 cum sv steps 12026 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfCofC/graftC.pkl matrices 11486 cum sv steps 12220 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfH7W/graft_b2.pkl matrices 7977 cum sv steps 12220 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfH7W/graft_sib.pkl matrices 3474 cum sv steps 12220 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfSdP/graftR.pkl matrices 20000 cum sv steps 13008 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/wf/WfSrcA/grafts_ab.pkl matrices 0 cum sv steps 13008 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/Cprime.pkl matrices 20000 cum sv steps 13172 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/b2grow1.pkl matrices 6517 cum sv steps 13172 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/b2grow2.pkl matrices 10081 cum sv steps 13172 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/b2t0test.pkl matrices 135 cum sv steps 13172 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/cbadext.pkl matrices 3756 cum sv steps 13388 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/d3s.pkl matrices 15000 cum sv steps 13541 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/deep2.pkl matrices 20000 cum sv steps 13765 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/deep3.pkl matrices 20000 cum sv steps 13954 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/e3exp.pkl matrices 20000 cum sv steps 14047 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/expP.pkl matrices 20000 cum sv steps 14225 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext1.pkl matrices 20000 cum sv steps 14388 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext1x.pkl matrices 20000 cum sv steps 14428 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2b2.pkl matrices 4073 cum sv steps 15964 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2b2G.pkl matrices 1940 cum sv steps 17500 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2b2S.pkl matrices 2133 cum sv steps 17500 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2b2Sf.pkl matrices 0 cum sv steps 17500 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext2b2St.pkl matrices 2133 cum sv steps 17500 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/ext3s.pkl matrices 20000 cum sv steps 17740 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftA.pkl matrices 13876 cum sv steps 17793 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftAb.pkl matrices 0 cum sv steps 17793 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftAn.pkl matrices 13876 cum sv steps 17846 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftB.pkl matrices 20000 cum sv steps 18189 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb.pkl matrices 756 cum sv steps 18189 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2.pkl matrices 20000 cum sv steps 18890 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2G.pkl matrices 20000 cum sv steps 19986 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2S.pkl matrices 20000 cum sv steps 19986 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2Sf.pkl matrices 468 cum sv steps 19986 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St.pkl matrices 20000 cum sv steps 19986 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St_g0.pkl matrices 2738 cum sv steps 19986 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St_g1.pkl matrices 8292 cum sv steps 19986 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St_g2.pkl matrices 2711 cum sv steps 19986 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St_p0.pkl matrices 2711 cum sv steps 19986 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St_p1.pkl matrices 3064 cum sv steps 19986 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St_x0.pkl matrices 2708 cum sv steps 19986 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St_x1.pkl matrices 5772 cum sv steps 19986 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBb2St_x2.pkl matrices 2673 cum sv steps 19986 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBn.pkl matrices 20000 cum sv steps 20343 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/graftBn2.pkl matrices 20000 cum sv steps 20343 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/shapegrow.pkl matrices 2372 cum sv steps 20343 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/std_a.pkl matrices 20000 cum sv steps 20562 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/std_ab2.pkl matrices 67 cum sv steps 20585 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/std_ab2G.pkl matrices 41 cum sv steps 20608 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/std_ab2S.pkl matrices 26 cum sv steps 20608 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/std_an2.pkl matrices 20000 cum sv steps 20826 cum FAIL 0
+# done /home/koteitan/proofs/trio/tmp/ytosk-handoff/sets/t0ext.pkl matrices 20000 cum sv steps 20826 cum FAIL 0
+83304 cof X = omega
+79416 j-k = 1
+2680 j-k = 2
+984 j-k = 3
+216 j-k = 4
+8 j-k = 5
+83304 svfs ok
+20826 vT ok
+EX j-k = 1 (4, '(0,0,0)(1,1,1)(2,1,0)(1,1,1)', 1)
+EX j-k = 2 (10, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(1,1,0)(2,2,1)(3,2,0)(2,2,1)', 1)
+EX j-k = 3 (13, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,0)(3,3,1)(4,3,0)(3,3,1)', 1)
+EX j-k = 4 (26, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,1)(3,2,1)(4,2,0)(2,2,0)(3,3,1)(4,3,1)(5,3,0)(3,3,1)(4,3,1)(5,3,0)(3,3,0)(4,4,1)(5,4,1)(6,4,0)(4,4,1)', 1)
+EX j-k = 5 (36, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,1)(3,2,1)(4,2,0)(2,2,0)(3,3,1)(4,3,1)(5,3,0)(3,3,1)(4,3,1)(5,3,0)(3,3,0)(4,4,1)(5,4,1)(6,4,0)(4,4,1)(5,4,1)(6,4,0)(4,4,0)(5,5,1)(6,5,1)(7,5,0)(5,5,1)', 1)
+exit 0
