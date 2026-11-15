@@ -1,0 +1,13 @@
+ext2n2.pkl 1493913 {"frames.noLc": 35799, "S1.noLc.ok": 497467, "T2VRAQNDom.noLc.ok": 564100, "frames.Lc": 29, "frames with B != 0": 29, "S1.Lc.ok": 30, "T2VRAQNDom.Lc.ok": 41, "T2SeedQNDomF.ok": 122, "frames.Lc with every summand of B above vq": 7, "frames.Lc with a path level": 10, "frames.Lc with a cut below every level": 14}
+FINAL
+30 S1.Lc.ok
+497467 S1.noLc.ok
+122 T2SeedQNDomF.ok
+41 T2VRAQNDom.Lc.ok
+564100 T2VRAQNDom.noLc.ok
+29 frames with B != 0
+29 frames.Lc
+14 frames.Lc with a cut below every level
+10 frames.Lc with a path level
+7 frames.Lc with every summand of B above vq
+35799 frames.noLc
