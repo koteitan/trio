@@ -49,7 +49,7 @@ No children. This lemma is a leaf.
   | `loc` (e): single terms and `DQ` witness | 85,110 calls | 62,018 calls |
   | `vsf` | 85,110 instances | 62,018 instances |
 
-- In every measured frame the witness of `FStep` and of the bump term is found with the index `η′ = 0`. Reason: `DQ.mk` allows any re-exposed summands `Q` below the old last summand, and `fsD(Ω_{μ+1}, 0) = 0` at the leaf, so `DQ 0` only says that the new term follows the rightmost path of the old one, with the leaf `Ω_{μ+1}` replaced by smaller summands.
+- In every measured frame the witness of `FStep` and of the bump term is found with the index `η′ = 0`. Reading of the definitions (not checked in Lean): `DQ.mk` allows any re-exposed summands `Q` below the old last summand, and `fsD(Ω_{μ+1}, 0) = 0` at the leaf, so `DQ 0` only says that the new term follows the rightmost path of the old one, with the leaf `Ω_{μ+1}` replaced by smaller summands.
 - `ua`: in every measured case the target `k` of the upgrade of `x − 1` is a proper row-0 ancestor of `r` (never `r`, never `x`). The field is asked for every `L`, and the weak case occurs for `L ≥ 2` as well (1,116 in the capped sample), although the consumer reads only `L = 1`.
 - The field `loc` contains the comparison (`DQC`) that the lower bound of `t = 1` uses as its upper bound at the frame of the parent of the leaf (`hEngPath_of`, `V3LBT1.lean`).
 - Earlier forms of `loc` were false (`V3QRLocFalse.lean`: the form quantified over every decomposition of the new argument, at the 3-column matrix `(0,0,0)(1,1,0)(2,2,0)`); the present form asks `FStep` directly.
