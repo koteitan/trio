@@ -1,0 +1,14 @@
+graft4.pkl used 17293 of 17293 114 s {"(B) dropped (q < eps_0)": 24, "(B) dropped (q < eps_0), nonzero component": 12, "(other) dropped (q < eps_0)": 2009, "t2 matrices": 3147}
+graft5.pkl used 12214 of 12214 153 s {"(B) dropped (q < eps_0)": 24, "(B) dropped (q < eps_0), nonzero component": 12, "(other) dropped (q < eps_0)": 4656, "t2 matrices": 6640}
+graft2.pkl used 9680 of 9680 197 s {"(B) dropped (q < eps_0)": 24, "(B) dropped (q < eps_0), nonzero component": 12, "(other) dropped (q < eps_0)": 7638, "t2 matrices": 9438}
+graftD.pkl used 37749 of 37749 396 s {"(B) dropped (q < eps_0)": 51, "(B) dropped (q < eps_0), nonzero component": 24, "(other) dropped (q < eps_0)": 20788, "t2 matrices": 16508}
+graftE.pkl used 54990 of 54990 690 s {"(B) dropped (q < eps_0)": 135, "(B) dropped (q < eps_0), nonzero component": 57, "(B) instance of VDomUR3": 51, "(B) instance of VDomUR3, nonzero component": 51, "(other) dropped (q < eps_0)": 27987, "t2 matrices": 29924}
+135 (B) dropped (q < eps_0)
+57 (B) dropped (q < eps_0), nonzero component
+51 (B) instance of VDomUR3
+51 (B) instance of VDomUR3, nonzero component
+27987 (other) dropped (q < eps_0)
+29924 t2 matrices
+EX (B) dropped (q < eps_0), nonzero component (29, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,1)(7,2,1)(8,1,0)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(6,3,0)(6,1,0)(5,3,1)(6,3,1)', (2, 22, 25, 'u', '0', 'V', 'p_{p(1)}(p_{p_{p_{p(1)}(0)}(0)}(0))', 'V2', 'p_{p(1)}(p_{p_{p_{p(1)}(0)}(0)}(0))+p(1)', 'a', 'p_{p_{p(1)}(p_{p_{p_{p(1)}(0)}(0)}(0))}(0)', 'a*', 'p_{p_{p(1)}(p_{p_{p_{p(1)}(0)}(0)}(0))}(0)', 'q', 'p(1)'))
+EX (B) instance of VDomUR3, nonzero component (34, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,2,0)(6,2,0)(7,3,1)(8,3,1)(9,2,0)(10,3,1)(4,2,0)(5,3,1)(6,3,1)(7,2,0)(6,3,1)(7,2,0)(6,3,0)(5,3,1)(6,3,1)(7,2,0)(6,3,1)', (2, 24, 29, 'u', '0', 'V', 'p_{p(1)}(p_{p_{p(1)+1}(p_{p(1)+p(1)}(0))}(0))', 'V2', 'p_{p_{p(1)}(p_{p_{p(1)+1}(p_{p(1)+p(1)}(0))}(0))}(0)', 'a', 'p_{p_{p(1)}(p_{p_{p(1)+1}(p_{p(1)+p(1)}(0))}(0))}(p_{p_{p(1)}(p_{p_{p(1)+1}(p_{p(1)+p(1)}(0))}(0))}(0))', 'a*', 'p_{p_{p(1)}(p_{p_{p(1)+1}(p_{p(1)+p(1)}(0))}(0))}(p_{p_{p(1)}(p_{p_{p(1)+1}(p_{p(1)+p(1)}(0))}(0))}(0))', 'q', 'p_{p_{p(1)}(p_{p_{p(1)+1}(p_{p(1)+p(1)}(0))}(0))}(0)'))
+seconds 690

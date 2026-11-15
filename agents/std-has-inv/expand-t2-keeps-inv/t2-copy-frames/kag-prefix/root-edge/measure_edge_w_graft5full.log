@@ -1,0 +1,19 @@
+graft4.pkl used 17293 of 17293 28 s {"(step, level)": 3273, "(step, level) w<V 0<u<w": 8, "(step, level) w<V u=w": 8, "(step, level) w<V w<u": 54, "(step, level) w=0 u=0": 6, "(step, level) w=0 w<u": 82, "(step, level) w=V 0<u<w": 1260, "(step, level) w=V u=0": 631, "(step, level) w=V u=w": 1224, "antecedent": 8, "t2 steps with q != r": 677}
+graft5.pkl used 12214 of 12214 42 s {"(step, level)": 7879, "(step, level) w<V 0<u<w": 8, "(step, level) w<V u=w": 8, "(step, level) w<V w<u": 106, "(step, level) w=0 u=0": 6, "(step, level) w=0 w<u": 188, "(step, level) w=V 0<u<w": 3268, "(step, level) w=V u=0": 1551, "(step, level) w=V u=w": 2744, "antecedent": 8, "t2 steps with q != r": 1516}
+graft2.pkl used 9680 of 9680 56 s {"(step, level)": 10992, "(step, level) w<V 0<u<w": 12, "(step, level) w<V u=0": 2, "(step, level) w<V u=w": 12, "(step, level) w<V w<u": 226, "(step, level) w=0 u=0": 6, "(step, level) w=0 w<u": 428, "(step, level) w=V 0<u<w": 4504, "(step, level) w=V u=0": 1992, "(step, level) w=V u=w": 3810, "antecedent": 14, "t2 steps with q != r": 2228}
+graftD.pkl used 37749 of 37749 130 s {"(step, level)": 19051, "(step, level) w<V 0<u<w": 30, "(step, level) w<V u=0": 2, "(step, level) w<V u=w": 32, "(step, level) w<V w<u": 390, "(step, level) w=0 u=0": 714, "(step, level) w=0 w<u": 4876, "(step, level) w=V 0<u<w": 5229, "(step, level) w=V u=0": 2562, "(step, level) w=V u=w": 5216, "antecedent": 32, "t2 steps with q != r": 4036}
+graftE.pkl used 54990 of 54990 305 s {"(step, level)": 34888, "(step, level) w<V 0<u<w": 62, "(step, level) w<V u=0": 34, "(step, level) w<V u=w": 66, "(step, level) w<V w<u": 628, "(step, level) w=0 u=0": 1806, "(step, level) w=0 w<u": 11830, "(step, level) w=V 0<u<w": 7185, "(step, level) w=V u=0": 4517, "(step, level) w=V u=w": 8760, "antecedent": 96, "t2 steps with q != r": 9762, "u = w (proved case), a summand lost": 2}
+34888 (step, level)
+62 (step, level) w<V 0<u<w
+34 (step, level) w<V u=0
+66 (step, level) w<V u=w
+628 (step, level) w<V w<u
+1806 (step, level) w=0 u=0
+11830 (step, level) w=0 w<u
+7185 (step, level) w=V 0<u<w
+4517 (step, level) w=V u=0
+8760 (step, level) w=V u=w
+96 antecedent
+9762 t2 steps with q != r
+2 u = w (proved case), a summand lost
+seconds 305
