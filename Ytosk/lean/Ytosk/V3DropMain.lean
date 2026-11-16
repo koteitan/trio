@@ -26,12 +26,12 @@ level `v(i)` are at most `Ω_{v(c)}` or at most the state `B` before `c`.
 `v(c) = ψ_0(Ω_{Ω_1} + ψ_0(Ω_{Ω_1}))` の成分 Ω_{Ω_1}。書き換える枠の添字の成分は `FrameClosed` が受け持つ。) -/
 def VSmallF (M : Mat) (ρ : Valn) : Prop :=
   ∀ i, i < M.length → ∀ (L : List Nat) (c : Nat) (R : List Nat), CL M i = L ++ c :: R →
-    ∀ g ∈ comps (ρ.v i) (ρ.v c), g ≤ psi (ρ.v c) z z ∨ g ≤ spArg (ρ.v i) z (sumN (L.map ρ.o))
+    ∀ g ∈ comps (ρ.v i) (ρ.v c), g ≤ psi (ρ.v c) z z ∨ g ≤ app (spArg (ρ.v i) z (sumN (L.map ρ.o))) (psi (ρ.v c) z z)
 
 /-- **Hypothesis on the drop**: the same for a last counted child of `M.take x` whose `v` changes. -/
 def VSmallNew (M : Mat) (x : Nat) (ρ ρ' : Valn) : Prop :=
   ∀ i, i < x → ∀ (Lc : List Nat) (cs : Nat), CL (M.take x) i = Lc ++ [cs] → ρ'.v cs ≠ ρ.v cs →
-    ∀ g ∈ comps (ρ.v i) (ρ'.v cs), g ≤ psi (ρ'.v cs) z z ∨ g ≤ spArg (ρ.v i) z (sumN (Lc.map ρ.o))
+    ∀ g ∈ comps (ρ.v i) (ρ'.v cs), g ≤ psi (ρ'.v cs) z z ∨ g ≤ app (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) (psi (ρ'.v cs) z z)
 
 /-- **Value invariant**: every state of every frame gives a standard `ψ`. -/
 def FrameOT (M : Mat) (ρ : Valn) : Prop :=

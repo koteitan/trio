@@ -822,7 +822,10 @@ theorem expStep_vsmallFS {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (S : 
       simp at hg
     · have hcx : c < r + L := by omega
       by_cases hcv : DepX M (r + L) false c
-      · exact hR i h Lc c R hCL hcv hcx
+      · intro g hg
+        rcases hR i h Lc c R hCL hcv hcx g hg with h | h
+        · exact Or.inl h
+        · exact Or.inr (le_trans h (le_app_self _ _))
       · rw [hσ, glueZ_v_lt ρ (shiftV ρP L) Z hcx hcv]
         exact hVS i (by omega) Lc c R hCL
   · obtain ⟨a, rfl⟩ : ∃ a, i = r + L + a := ⟨i - (r + L), by omega⟩
