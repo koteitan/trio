@@ -37,7 +37,7 @@ def VSmallRP (M : Mat) (x r : Nat) (ρ : Valn) : Prop :=
     (lt (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) y = true ∧ lt (psi (ρ.v k) z z) (psi s y z) = true) →
     (split y (psi (succ s) z z)).1 ≠ z →
     ∀ u, (u = ρ.v k ∨ PathLv M x r ρ k u) → ¬ lt (ρ.v k) u = true → ∀ g ∈ comps u s,
-      g ≤ psi s z z ∨ g ≤ spArg (ρ.v k) z (sumN (Lc.map ρ.o)) ∨ ∃ d ∈ comps u (ρ.v k), g ≤ d
+      g ≤ psi s z z ∨ g ≤ app (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) (psi s z z) ∨ ∃ d ∈ comps u (ρ.v k), g ≤ d
 
 /-- **`RClaim` from the class of the argument pair** (A, B0 or C) and `X′ ◁ X`. -/
 theorem rclaim_of_clsU {U : T → Prop} {ρ σ : Valn} {i : Nat} {a X X' : T} (hX : ρ.o i = psi a X z) (hX' : σ.o i = psi a X' z)

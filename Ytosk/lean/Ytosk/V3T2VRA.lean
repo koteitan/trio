@@ -27,7 +27,7 @@ def QVRAt (a : T) (Lv : List T) (cv u : T) : Prop :=
   ∀ s y, cv = psi s y z →
     (lt (spArg a z (sumN Lv)) y = true ∧ lt (psi a z z) (psi s y z) = true) →
     (split y (psi (succ s) z z)).1 ≠ z → ¬ lt a u = true →
-    ∀ g ∈ comps u s, g ≤ psi s z z ∨ g ≤ spArg a z (sumN Lv) ∨ ∃ d ∈ comps u a, g ≤ d
+    ∀ g ∈ comps u s, g ≤ psi s z z ∨ g ≤ app (spArg a z (sumN Lv)) (psi s z z) ∨ ∃ d ∈ comps u a, g ≤ d
 
 /-- The levels at a column: its own `v` and the path levels. -/
 def LevAt (N : Mat) (σ : Valn) (k : Nat) (u : T) : Prop := u = σ.v k ∨ PathLvAll N σ k u

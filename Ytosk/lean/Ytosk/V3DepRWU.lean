@@ -42,7 +42,7 @@ def VSmallRS (M : Mat) (S : Bool → Nat → Prop) (bnd : Nat) (ρ : Valn) : Pro
     (lt (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) y = true ∧ lt (psi (ρ.v k) z z) (psi s y z) = true) →
     (split y (psi (succ s) z z)).1 ≠ z →
     ∀ u, (u = ρ.v k ∨ PathLvS M S bnd ρ k u) → ¬ lt (ρ.v k) u = true → ∀ g ∈ comps u s,
-      g ≤ psi s z z ∨ g ≤ spArg (ρ.v k) z (sumN (Lc.map ρ.o)) ∨ ∃ d ∈ comps u (ρ.v k), g ≤ d
+      g ≤ psi s z z ∨ g ≤ app (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) (psi s z z) ∨ ∃ d ∈ comps u (ρ.v k), g ≤ d
 
 /-- **`N`-side hypothesis: the cut in the last summand** (`t = 0`: `hCutN`): at a `D` frame whose old child
 rewrites with a zero low part, a state `P + κ` with `κ` a cut of the old last summand `ψ_a(x)` is below the new
@@ -587,7 +587,7 @@ def VSmallRA (M : Mat) (ρ : Valn) : Prop :=
     (lt (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) y = true ∧ lt (psi (ρ.v k) z z) (psi s y z) = true) →
     (split y (psi (succ s) z z)).1 ≠ z →
     ∀ u, (u = ρ.v k ∨ PathLvA M ρ k u) → ¬ lt (ρ.v k) u = true → ∀ g ∈ comps u s,
-      g ≤ psi s z z ∨ g ≤ spArg (ρ.v k) z (sumN (Lc.map ρ.o)) ∨ ∃ d ∈ comps u (ρ.v k), g ≤ d
+      g ≤ psi s z z ∨ g ≤ app (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) (psi s z z) ∨ ∃ d ∈ comps u (ρ.v k), g ≤ d
 
 theorem VSmallRA.toS {M : Mat} {ρ : Valn} (h : VSmallRA M ρ) (S : Bool → Nat → Prop) (bnd : Nat) :
     VSmallRS M S bnd ρ :=
