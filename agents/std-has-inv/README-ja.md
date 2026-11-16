@@ -31,6 +31,7 @@ Lean: `inv3V3_all`, `ExpOutV3`, `StepCtx3`, `ctx3` (`V3MainV3.lean`), `Inv3V3` (
   - 帰結: 17 個の順序の残りは同時には成り立たない（`Ytosk.AQN.Cex.res30_hyps_false`）。最上位の定理 `translation_order_res30` と `translation_surj_res39` の仮定は、すべて同時には満たせない。ツリーの 🟡 のうちこの補題に頼るものは、`Inv3V3` を直すまで、偽の主張からの含意である。
   - `N` は、場合 qn の標準形の 26 列の `M` の `M[2]` の接頭辞である。形は接ぎ木で、悪い根が `r` より上にある `t = 1` の展開が、`r` とその子の写しを `q` の bump の子の下に置く。86 集合にはこの形がない。接いだ行列の試験集合: `expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/graft3_matrices.txt`（標準形 4,793 個）。
   - 直す候補（エージェント QN の測定。接いだ行列の展開 32,000 個超で破れ 0。証明はしていない）: `VSmallRAll` の弱い形で `g ≤ pre` を `g ≤ pre + Ω_s` に替えたもの（`QVRAtW`、`V3AQNWeak.lean`）と、`C` を `pre + Ω_s ≤ C ≤ X` に制限した `FrameDom`。この上界を使う側（`V3RelRU.lean` の `relR_frameU`、`V3ShadowL.lean` の影の補題）が弱い形で足りるかは確かめていない。
+  - 2 つの欄を読む宣言（2026-11-16、`draft_deps_vra.lean`、出力 `deps_vra.log`。ビルドの全宣言、root 997 個）: 射影 `vra` を値で使う宣言は 30 個、`fc` は 35 個。`VSmallRAll` を型に含む宣言は 78 個、`FrameClosed` は 299 個、`QVRAt` は 19 個、`FrameDom` は 30 個。`fc` を読むものに `V3Main.coreW`・`coreC` があり、`AQS.hK6_holds`（`c2-kids` の証明）は `coreW` を通るので、直したあとで確かめ直す必要がある。
   - エージェント Sib が、兄弟の比較を `Inv3V3` なしで述べ直した: `ASib.KW.hSibColV3_of_good_mono : HGood → HVMono → HSibColV3`（`V3ASibGood.lean`）、任意の不変条件についての `ASib.KW.hSibColV3_of_inv`（`V3ASibKW2.lean`）。これらは破れる欄に頼らない。
 - 証明は `Std.exp` についての帰納法（`inv3V3_all`）。入力は `HDropV3`・`HFrameV3` と、`t = 0, 1, 2` の `ExpOutV3 t`。このディレクトリの子は、これらの入力と基底である。
 - `M[0]`・`M[1]` と、最後の列が `(0,0,0)` の場合は `M` の接頭辞になる。これは `prefix_inv`（最後の列を除く補題と枠の補題から）で扱っている。
