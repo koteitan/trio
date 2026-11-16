@@ -4,7 +4,7 @@
 
 the lower bound for `t = 2` at the last root (`HCntRoot2`)
 
-Status: 🚨 open
+Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 ## Lemma
 
@@ -12,7 +12,9 @@ Let `A` be standard (`≠ SRO`, `≠ []`) with last column `x` of type 2, `eval(
 
 `fsD(o_A(Rt), k) ≤ o_N(Rt)`.
 
-Lean: `WfCofC3.HCntRoot2` (`WfCofC3.lean`); design note `HCntV2` in the same file
+Lean: `WfCofC3.HCntRoot2` (`WfCofC3.lean`); design note `HCntV2` in the same file. Assembled in `V3LbT2Asm.lean`: `LbT2Asm.hCntRoot2_of_leaves` (from the three class theorems), `LbT2Asm.hCntRoot2_res` (from the 17 order residuals and the leaves `C1RuleCA`, `C1RuleBA`, `BumpBase SubC2`), and the top theorem `V3Main.SeedPF.translation_surj_res40` (surjectivity with these three leaves in place of `HCntRoot2`)
+
+Depends on (not a child): `std-has-inv` (through the order residuals)
 
 ## Tree
 
@@ -25,7 +27,7 @@ Lean: `WfCofC3.HCntRoot2` (`WfCofC3.lean`); design note `HCntV2` in the same fil
 
 - This is the only open hypothesis of the surjectivity side besides the order residuals.
 - Measured (`tmp/claude/t2base.py`, `t2chain.py`; 4 sets, at most 6,000 matrices each, `n = 2, 3`): `x` falls into three classes — **cnt** (4,311): `x` is a counted child of `q = P_0(x)`; **bump** (1,217): `x` is the bump child of `q`; **upg** (263): `x − 1` upgrades to `x`. The children `lb-t2-cnt`, `lb-t2-bump`, `lb-t2-upg` are these classes.
-- State on 2026-11-16 (workflow of 2026-11-15): each class is proved in Lean from the order residuals (`ALbC.hCntRoot2Cnt_of`, `ALbU.hCntRoot2Upg_holds`, `ALbB.hCntRoot2Bump_of_leavesA`; the class bump also needs its leaves `c1-rules`, `c2-base`). `ALbU.hCntRoot2_of_cls` combines three class statements into `HCntRoot2`, and `ALbU.cls_exhaustive` shows that the classes cover every case. The assembly of `HCntRoot2` from the three class theorems is not done yet; until then this lemma stays 🚨.
+- State on 2026-11-16 (workflow of 2026-11-15): each class is proved in Lean from the order residuals (`ALbC.hCntRoot2Cnt_of`, `ALbU.hCntRoot2Upg_holds`, `ALbB.hCntRoot2Bump_of_leavesA`; the class bump also needs its leaves `c1-rules`, `c2-base`). `ALbU.hCntRoot2_of_cls` combines three class statements into `HCntRoot2`, and `ALbU.cls_exhaustive` shows that the classes cover every case. The assembly is done (2026-11-16, `V3LbT2Asm.lean`, written by codex and checked here: `leanman check` exit 0, axioms `propext`, `Classical.choice`, `Quot.sound`).
 - The base is `(o, r)` with `r = P_2(x)` in every class (`q = r` in cnt and upg; `q ≠ r`, `P_0(q) = r` in bump). The bases measured earlier, `(v, q)` and `(o, q)` for bump and `(v, x − 1)` for upg, are false for `n ≥ 4`: the earlier measurement used only `n = 2, 3`. Smallest examples: bump `(0,0,0)(1,1,1)(2,1,1)`, upg `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)`, `n = 4`.
 - Above the base the dependent calls form one chain, carried by the engine `ALbE.lb_engine_chain'` / `ALbE.lb_chain_fsD` (cnt uses the older `lb_engine_gen`). The engine separates the changed calls `D` from the chain `E`, because some changed calls carry no lower bound for `n ≥ 4`.
 - The lower bound does not hold at `x` itself. Example `(0,0,0)(1,1,1)`: `o_A(x) = Ω_ω`, `o_N(x) = ψ_1(Ω_n)`. Only after the trigger at the frame of `q` extracts `Ω_n` is the value at least `fsD`. So the base is not at `x`.

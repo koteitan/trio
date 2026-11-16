@@ -56,11 +56,9 @@
    - そのあと、[qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README-ja.md) と
      [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README-ja.md) を述べ直す。今の形は、
      接いだ標準形で偽である。
-2. **[lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README-ja.md)（`HCntRoot2`）を、3 つの類の定理から組み立てる**:
-   `ALbU.hCntRoot2_of_cls` に、`ALbB.hCntRoot2Bump_of_leavesA`（bump）、
-   `ALbU.hCntRoot2Upg_on (ALbU.hCntRoot2Upg_holds …)`（upg）、`ALbU.cnt_cls_parts` と `ALbC.hCntRoot2Cnt_of`（cnt）を渡す。
-   - ステップ 1 を待たない。`lb-t0`・`lb-t1` と同じく、順序の残りを仮定として取る。組み立てると `lb-t2` は 🟡 になり、
-     未証明の葉は `c1-rules` と `c2-base` になる。
+2. **[lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README-ja.md)（`HCntRoot2`）を組み立てる。** 2026-11-16 に codex が
+   書き、取りまとめ役が確かめて済んだ: `V3LbT2Asm.lean`（`LbT2Asm.hCntRoot2_of_leaves`、`LbT2Asm.hCntRoot2_res`）と、
+   `HCntRoot2` の代わりに葉 `c1-rules`・`c2-base` を取る最上位の定理 `translation_surj_res40`。`lb-t2` は 🟡。
 3. **未証明の葉をすべて、直した不変条件のもとで、接いだ行列でも測り直す**: 86 集合に加えて、試験集合
    `qn-dom-f/graft3_matrices.txt`（標準形 4,793 個。`qn-dom-f/graft3.py` でさらに作れる）とその展開、および第 2 世代の
    `vra-copy-esc/gen2.py`。破れる葉は述べ直すか、分ける。
@@ -202,7 +200,7 @@
     - ✅ [lb-engine](eval-surjective/fsd-lower-bound/lb-engine/README-ja.md) — 1 つの枠についての項の補題と、上下の組を鎖に沿って運ぶエンジン
     - 🟡 [lb-t1](eval-surjective/fsd-lower-bound/lb-t1/README-ja.md) — `t = 1` の下界（`HEngPath`）
     - 🟡 [lb-t0](eval-surjective/fsd-lower-bound/lb-t0/README-ja.md) — `t = 0` の下界（`HCntAtG0`・`HCntStep0`）
-    - 🚨 [lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README-ja.md) — `t = 2` の、最後の根での下界（`HCntRoot2`）
+    - 🟡 [lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README-ja.md) — `t = 2` の、最後の根での下界（`HCntRoot2`）
       - ✅ [engine-on-call-set](eval-surjective/fsd-lower-bound/lb-t2/engine-on-call-set/README-ja.md) — `DepX`・`glueQ` に縛られない、任意の呼び出しの集合についてのエンジン
       - 🟡 [lb-t2-cnt](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-cnt/README-ja.md) — `x` が `q = P_0(x)` の数える子のときの `HCntRoot2`
       - 🟡 [lb-t2-bump](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/README-ja.md) — `x` が `q = P_0(x)` の bump の子のときの `HCntRoot2`
@@ -216,7 +214,7 @@
 ## ポイント
 
 - 2026-11-16 の状態。最上位の定理は `translation_order_res30`（`V3KAG2Prefix.lean`）と
-  `translation_surj_res39`（`V3LBT0B.lean`）。名前空間は `Ytosk.V3Main.SeedPF`。全体のビルドは通っていて
+  `translation_surj_res40`（`V3LbT2Asm.lean`。`V3LBT0B.lean` の `translation_surj_res39` を置き換える）。名前空間は `Ytosk.V3Main.SeedPF`。全体のビルドは通っていて
   （1608 jobs）、`sorry` はなく、公理は `propext`・`Classical.choice`・`Quot.sound`。
 - **2 つの最上位の定理の仮定は、すべて同時には成り立たない**: `std-has-inv` は偽（❌）で、
   `Ytosk.AQN.Cex.res30_hyps_false` が 17 個の順序の残りから `False` を導く。`Inv3V3` を直すまで、どちらの定理も

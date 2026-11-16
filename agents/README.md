@@ -61,11 +61,9 @@ How far an open lemma has been tried. This is separate from the status mark: eve
    - Then restate [qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README.md) and
      [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README.md), whose present forms are
      false at grafted standard matrices.
-2. **Assemble [lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README.md)** (`HCntRoot2`) from the three class
-   theorems: `ALbU.hCntRoot2_of_cls` with `ALbB.hCntRoot2Bump_of_leavesA` (bump),
-   `ALbU.hCntRoot2Upg_on (ALbU.hCntRoot2Upg_holds …)` (upg), `ALbU.cnt_cls_parts` and `ALbC.hCntRoot2Cnt_of` (cnt).
-   - It does not wait for step 1: like `lb-t0` and `lb-t1`, it takes the order residuals as hypotheses. Then
-     `lb-t2` is 🟡 with the open leaves `c1-rules` and `c2-base`.
+2. **Assemble [lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README.md)** (`HCntRoot2`). Done on 2026-11-16 by codex,
+   checked here: `V3LbT2Asm.lean` (`LbT2Asm.hCntRoot2_of_leaves`, `LbT2Asm.hCntRoot2_res`) and the top theorem
+   `translation_surj_res40`, which takes the leaves `c1-rules` and `c2-base` in place of `HCntRoot2`. `lb-t2` is 🟡.
 3. **Measure every open leaf again on grafted matrices**, under the repaired invariant: besides the 86 sets, the
    test set `qn-dom-f/graft3_matrices.txt` (4,793 standard matrices; more with `qn-dom-f/graft3.py`) with its
    expansions, and the second generation `vra-copy-esc/gen2.py`. Restate or split the leaves that fail.
@@ -210,7 +208,7 @@ The whole tree (every other README lists only its direct children):
     - ✅ [lb-engine](eval-surjective/fsd-lower-bound/lb-engine/README.md) — the term lemmas for one frame, and the engine that carries the bounds along the chain
     - 🟡 [lb-t1](eval-surjective/fsd-lower-bound/lb-t1/README.md) — the lower bound for `t = 1` (`HEngPath`)
     - 🟡 [lb-t0](eval-surjective/fsd-lower-bound/lb-t0/README.md) — the lower bound for `t = 0` (`HCntAtG0`, `HCntStep0`)
-    - 🚨 [lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README.md) — the lower bound for `t = 2` at the last root (`HCntRoot2`)
+    - 🟡 [lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README.md) — the lower bound for `t = 2` at the last root (`HCntRoot2`)
       - ✅ [engine-on-call-set](eval-surjective/fsd-lower-bound/lb-t2/engine-on-call-set/README.md) — the engine for an arbitrary set of calls, not tied to `DepX` and `glueQ`
       - 🟡 [lb-t2-cnt](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-cnt/README.md) — `HCntRoot2` when `x` is a counted child of `q = P_0(x)`
       - 🟡 [lb-t2-bump](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/README.md) — `HCntRoot2` when `x` is the bump child of `q = P_0(x)`
@@ -224,7 +222,7 @@ The whole tree (every other README lists only its direct children):
 ## Points
 
 - State on 2026-11-16. The top theorems are `translation_order_res30` (`V3KAG2Prefix.lean`) and
-  `translation_surj_res39` (`V3LBT0B.lean`), in the namespace `Ytosk.V3Main.SeedPF`. The full build is green
+  `translation_surj_res40` (`V3LbT2Asm.lean`; it replaces `translation_surj_res39` of `V3LBT0B.lean`), in the namespace `Ytosk.V3Main.SeedPF`. The full build is green
   (1608 jobs), there is no `sorry`, and the axioms are `propext`, `Classical.choice`, `Quot.sound`.
 - **The hypotheses of the two top theorems cannot all hold**: `std-has-inv` is false (❌), and
   `Ytosk.AQN.Cex.res30_hyps_false` derives `False` from the 17 order residuals. Both theorems are vacuous until

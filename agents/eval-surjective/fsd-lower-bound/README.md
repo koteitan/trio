@@ -21,7 +21,7 @@ Lean: `HEngPath`, `HCntAtG0`, `HCntStep0`, `HCntRoot2` (`WfCofC3.lean` and the f
 - ✅ [lb-engine](lb-engine/README.md) — the term lemmas for one frame, and the engine that carries the bounds along the chain
 - 🟡 [lb-t1](lb-t1/README.md) — the lower bound for `t = 1` (`HEngPath`)
 - 🟡 [lb-t0](lb-t0/README.md) — the lower bound for `t = 0` (`HCntAtG0`, `HCntStep0`)
-- 🚨 [lb-t2](lb-t2/README.md) — the lower bound for `t = 2` at the last root (`HCntRoot2`)
+- 🟡 [lb-t2](lb-t2/README.md) — the lower bound for `t = 2` at the last root (`HCntRoot2`)
 
 ## Points
 
