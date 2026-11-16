@@ -211,7 +211,7 @@ theorem t2VRASeed_ofV3U {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hB : 
         obtain ⟨rfl, -⟩ := hsy
         rcases hQN r L q hlen hr hq hqr' Lc0 hLc0 u hu' hu2 g hg with h | h | h
         · exact Or.inl h
-        · exact Or.inr (Or.inl (le_trans h (le_app_self _ _)))
+        · exact Or.inr (Or.inl (Or.inl h))
         · exact Or.inr (Or.inr h)
       · -- the frame of `q`: its only child has the subscript `v_N(q)`
         rw [hCLNq] at hCL

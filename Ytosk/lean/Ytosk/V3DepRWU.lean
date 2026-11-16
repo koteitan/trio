@@ -42,7 +42,7 @@ def VSmallRS (M : Mat) (S : Bool → Nat → Prop) (bnd : Nat) (ρ : Valn) : Pro
     (lt (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) y = true ∧ lt (psi (ρ.v k) z z) (psi s y z) = true) →
     (split y (psi (succ s) z z)).1 ≠ z →
     ∀ u, (u = ρ.v k ∨ PathLvS M S bnd ρ k u) → ¬ lt (ρ.v k) u = true → ∀ g ∈ comps u s,
-      g ≤ psi s z z ∨ g ≤ app (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) (psi s z z) ∨ ∃ d ∈ comps u (ρ.v k), g ≤ d
+      g ≤ psi s z z ∨ (g ≤ spArg (ρ.v k) z (sumN (Lc.map ρ.o)) ∨ (u ≠ ρ.v k ∧ g ≤ app (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) (psi s z z))) ∨ ∃ d ∈ comps u (ρ.v k), g ≤ d
 
 /-- **`N`-side hypothesis: the cut in the last summand** (`t = 0`: `hCutN`): at a `D` frame whose old child
 rewrites with a zero low part, a state `P + κ` with `κ` a cut of the old last summand `ψ_a(x)` is below the new
@@ -329,7 +329,7 @@ theorem deps_lhd_otW_RU {M N : Mat} {S W : Bool → Nat → Prop} {bnd : Nat} {�
             subst hu'
             rcases hVR i c Lc s y hi hcb hclM hD hdc hsy ht hhz _ (Or.inl rfl) hu g hg with h | h | h
             · exact Or.inl h
-            · exact Or.inr (Or.inl (lt_of_le_of_lt h (InvW.app_om_lt_H hc'1 ht'.1)))
+            · exact Or.inr (Or.inl (lt_of_le_of_lt (InvW.alt2_le_app h) (InvW.app_om_lt_H hc'1 ht'.1)))
             · exact Or.inr (Or.inr h)
           refine ⟨⟨hLi, by rw [hformN, hLm, hv']; exact hSi⟩, fun _ => ?_, fun _ => ?_⟩
           -- the claim at `i`
@@ -587,7 +587,7 @@ def VSmallRA (M : Mat) (ρ : Valn) : Prop :=
     (lt (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) y = true ∧ lt (psi (ρ.v k) z z) (psi s y z) = true) →
     (split y (psi (succ s) z z)).1 ≠ z →
     ∀ u, (u = ρ.v k ∨ PathLvA M ρ k u) → ¬ lt (ρ.v k) u = true → ∀ g ∈ comps u s,
-      g ≤ psi s z z ∨ g ≤ app (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) (psi s z z) ∨ ∃ d ∈ comps u (ρ.v k), g ≤ d
+      g ≤ psi s z z ∨ (g ≤ spArg (ρ.v k) z (sumN (Lc.map ρ.o)) ∨ (u ≠ ρ.v k ∧ g ≤ app (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) (psi s z z))) ∨ ∃ d ∈ comps u (ρ.v k), g ≤ d
 
 theorem VSmallRA.toS {M : Mat} {ρ : Valn} (h : VSmallRA M ρ) (S : Bool → Nat → Prop) (bnd : Nat) :
     VSmallRS M S bnd ρ :=

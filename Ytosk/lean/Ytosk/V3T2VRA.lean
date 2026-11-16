@@ -27,7 +27,7 @@ def QVRAt (a : T) (Lv : List T) (cv u : T) : Prop :=
   ∀ s y, cv = psi s y z →
     (lt (spArg a z (sumN Lv)) y = true ∧ lt (psi a z z) (psi s y z) = true) →
     (split y (psi (succ s) z z)).1 ≠ z → ¬ lt a u = true →
-    ∀ g ∈ comps u s, g ≤ psi s z z ∨ g ≤ app (spArg a z (sumN Lv)) (psi s z z) ∨ ∃ d ∈ comps u a, g ≤ d
+    ∀ g ∈ comps u s, g ≤ psi s z z ∨ (g ≤ spArg a z (sumN Lv) ∨ (u ≠ a ∧ g ≤ app (spArg a z (sumN Lv)) (psi s z z))) ∨ ∃ d ∈ comps u a, g ≤ d
 
 /-- The levels at a column: its own `v` and the path levels. -/
 def LevAt (N : Mat) (σ : Valn) (k : Nat) (u : T) : Prop := u = σ.v k ∨ PathLvAll N σ k u
@@ -314,7 +314,7 @@ theorem vsmallRAll_expand_t2 {K : T → T → T → List T → T → T → Prop}
           by_cases hOmega : g ≤ psi s z z
           · exact Or.inl hOmega
           by_cases hState : g ≤ spArg (σ.v (r + a + L)) z (sumN (Lc.map σ.o))
-          · exact Or.inr (Or.inl (le_trans hState (le_of_lt (lt_app_of (by simp)))))
+          · exact Or.inr (Or.inl (Or.inl hState))
           obtain ⟨hu1, huV⟩ := hCopy r L hlen hr (m + 1) hn2 σ _ hCN hGN hCP hGP (r + a) (by omega) hia
             Lc c Rr hCL s y hsy ht hhi u hu hku g hg (lt_of_not_ge hOmega) (lt_of_not_ge hState)
           exact copyFrame_VRA hsh hF hCP hGP hrP hV' hVV (i := r + a) (by omega) hia (fun _ => huV)

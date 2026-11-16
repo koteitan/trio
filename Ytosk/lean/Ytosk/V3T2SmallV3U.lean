@@ -363,7 +363,7 @@ theorem vsmallRAll_expand_t2V3U {K : T → T → T → List T → T → T → Pr
           by_cases hOmega : g ≤ psi s z z
           · exact Or.inl hOmega
           by_cases hState : g ≤ spArg (σ.v (r + a + L)) z (sumN (Lc.map σ.o))
-          · exact Or.inr (Or.inl (le_trans hState (le_app_self _ _)))
+          · exact Or.inr (Or.inl (Or.inl hState))
           obtain ⟨hu1, huV⟩ := hCopy r L hlen hr (m + 1) hn2 σ _ hCN hGN hCP hGP (r + a) (by omega) hia
             Lc c Rr hCL s y hsy ht hhi u hu hku g hg (lt_of_not_ge hOmega) (lt_of_not_ge hState)
           exact copyFrame_VRA hsh hF hCP hGP hrP hV' hVV (i := r + a) (by omega) hia (fun _ => huV)

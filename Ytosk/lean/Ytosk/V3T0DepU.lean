@@ -38,7 +38,7 @@ def VSmallRP (M : Mat) (x r : Nat) (ρ : Valn) : Prop :=
     (lt (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) y = true ∧ lt (psi (ρ.v k) z z) (psi s y z) = true) →
     (split y (psi (succ s) z z)).1 ≠ z →
     ∀ u, (u = ρ.v k ∨ PathLv M x r ρ k u) → ¬ lt (ρ.v k) u = true → ∀ g ∈ comps u s,
-      g ≤ psi s z z ∨ g ≤ app (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) (psi s z z) ∨ ∃ d ∈ comps u (ρ.v k), g ≤ d
+      g ≤ psi s z z ∨ (g ≤ spArg (ρ.v k) z (sumN (Lc.map ρ.o)) ∨ (u ≠ ρ.v k ∧ g ≤ app (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) (psi s z z))) ∨ ∃ d ∈ comps u (ρ.v k), g ≤ d
 
 /-- **`RClaim` from the class of the argument pair** (A, B0 or C) and `X′ ◁ X`. -/
 theorem rclaim_of_clsU {U : T → Prop} {ρ σ : Valn} {i : Nat} {a X X' : T} (hX : ρ.o i = psi a X z) (hX' : σ.o i = psi a X' z)
@@ -646,7 +646,7 @@ theorem t0_dep_otU {g : Nat} (hg : par M 0 r = some g) {rk : Bool → Nat → Na
                 subst hu'
                 rcases hVR i c Lc s' y hi hcr hclM hdi hdc hsy ht hhz _ (Or.inl rfl) hu g hg with h | h | h
                 · exact Or.inl h
-                · exact Or.inr (Or.inl (lt_of_le_of_lt h (InvW.app_om_lt_H hc0' ht'.1)))
+                · exact Or.inr (Or.inl (lt_of_le_of_lt (InvW.alt2_le_app h) (InvW.app_om_lt_H hc0' ht'.1)))
                 · exact Or.inr (Or.inr h)
               refine ⟨by rw [hformN]; exact hSi, hLi, ?_, ?_⟩
               · -- the claim at `i`

@@ -7,7 +7,6 @@
 - ⊴ の子では「難しい場合」の成分の上界だけを仮定
 にでき、`drop_all` の hArgT（s′ ≥ a のすべての枠）を狭い仮定 `HardArg` に替えられる（`drop_all_hard`）。
 -/
-import Ytosk.V3InvWTerm
 import Ytosk.V3DropMain
 import Ytosk.V3NodeOT
 import Ytosk.V3MainT1D
@@ -22,8 +21,8 @@ theorem node_ot_hard {a B s' y' s y : T}
     (hrel : LhdE (psi s' y' z) (psi s y z))
     (hBc : ∀ q ∈ summands B, psi s y z ≤ q)
     (hss : y' ≠ z → s' = s)
-    (hsub : ∀ g ∈ comps a s, g ≤ psi s z z ∨ g ≤ app B (psi s z z))
-    (hsub' : ∀ g ∈ comps a s', g ≤ psi s' z z ∨ g ≤ app B (psi s' z z))
+    (hsub : ∀ g ∈ comps a s, g ≤ psi s z z ∨ g ≤ B)
+    (hsub' : ∀ g ∈ comps a s', g ≤ psi s' z z ∨ g ≤ B)
     (hy : s' = s → lt a s = true → (lt B y' = true ∧ lt (psi a z z) (psi s' y' z) = true) →
       (lt B y = true ∧ lt (psi a z z) (psi s y z) = true) →
       (split y' (psi (succ s) z z)).1 < (split y (psi (succ s) z z)).1 → ∀ g ∈ comps a y', g ≤ H s y')
@@ -80,7 +79,8 @@ theorem node_ot_hard {a B s' y' s y : T}
                 · exact le_trans h hOm
                 · have hBc' : ∀ q ∈ summands B, psi s y' z ≤ q :=
                     fun q hq => le_trans (le_of_lt hl.1) (hBc q hq)
-                  exact le_trans h (le_of_lt (InvW.app_om_lt_H hc' ht'.1))
+                  refine le_trans h (le_trans (B_le_hi hc' ht'.1 hBc') ?_)
+                  rw [H_eq hc']; exact le_app_self _ _
         · -- same high part: argument-level `◁`
           have hlo0 : (split y (psi (succ s) z z)).2 ≠ z := by
             intro h; rw [h] at hlo; exact T.not_lt_z _ hlo
@@ -126,8 +126,7 @@ theorem node_ot_hard {a B s' y' s y : T}
         · exact le_trans hgw (le_trans (le_of_lt (comps_lt hBot w hw)) hBs)
         · rcases hsub w hw with h | h
           · exact le_trans hgw (le_trans h (om_le_step hc' hBc'))
-          · exact le_trans hgw (le_trans h (by
-              rw [hst']; exact app_le_app_left B (psi_le_psi_arg (z_le _))))
+          · exact le_trans hgw (le_trans h hBs)
         · exact le_trans hgw (z_le _)
       · exact le_trans (le_of_lt (comps_lt hBot g hg)) hBs
     · -- no rewrite
@@ -242,7 +241,7 @@ theorem po_of_hard {i : Nat} (hi : i < x) (hv : PV M ρ ρ' i)
         by_contra hvs
         rw [hchgv hvs] at h'; simp only [psi.injEq] at h'; exact hy' h'.2.1.symm
       have hsubA : ∀ s' y', ρ'.o cs = psi s' y' z → ∀ g ∈ comps (ρ.v i) s',
-          g ≤ psi s' z z ∨ g ≤ app (spArg (ρ.v i) z (sumN (Lc.map ρ.o))) (psi s' z z) := by
+          g ≤ psi s' z z ∨ g ≤ spArg (ρ.v i) z (sumN (Lc.map ρ.o)) := by
         intro s' y' h'
         rw [hvT s' y' h']
         by_cases hvs : ρ'.v cs = ρ.v cs

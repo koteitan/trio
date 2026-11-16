@@ -144,7 +144,7 @@ theorem vsmallRAll_expand_t2V3U2 {K : T → T → T → List T → T → T → P
           by_cases hOmega : g ≤ psi s z z
           · exact Or.inl hOmega
           by_cases hState : g ≤ spArg (σ.v (r + a + L)) z (sumN (Lc.map σ.o))
-          · exact Or.inr (Or.inl (le_trans hState (le_app_self _ _)))
+          · exact Or.inr (Or.inl (Or.inl hState))
           by_cases hOwn : ∃ d ∈ comps u (σ.v (r + a + L)), g ≤ d
           · exact Or.inr (Or.inr hOwn)
           obtain ⟨hu1, huV⟩ := hCopy r L hlen hr (m + 1) hn2 σ _ hCN hGN hCP hGP (r + a) (by omega) hia

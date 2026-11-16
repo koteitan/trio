@@ -171,6 +171,8 @@ theorem qVRAshK_KVRA : QVRAshK KVRA := by
   obtain ⟨hcvot, s, y, hcv⟩ := hs cv (by simp)
   subst hcv
   have hsot : isOT s = true := isOT_sub hcvot
+  have huf : u ≠ shf V V' a := ne_of_lt
+    (lt_of_le_of_lt huV (lt_of_lt_of_le hVV (le_shf hV hV' hVV' ha hVa)))
   have hyot : isOT y = true := isOT_arg hcvot
   have hfa : isOT (shf V V' a) = true := isOT_shf hV hV' hVV ha
   have hua : ¬ a < u := not_lt.mpr (le_trans huV hVa)
@@ -221,7 +223,8 @@ theorem qVRAshK_KVRA : QVRAshK KVRA := by
     have hshOm : sh V V' (psi s z z) = psi (shf V V' s) z z := by rw [sh_psi_gt hVs, sh_z]
     -- the components of `V′`
     have hVpart : g' ∈ comps u V' → g' ≤ psi (shf V V' s) z z ∨
-        g' ≤ app (sh V V' (spArg a z (sumN Lv))) (psi (shf V V' s) z z) ∨ ∃ d ∈ comps u (shf V V' a), g' ≤ d := by
+        (g' ≤ sh V V' (spArg a z (sumN Lv)) ∨
+          (u ≠ shf V V' a ∧ g' ≤ app (sh V V' (spArg a z (sumN Lv))) (psi (shf V V' s) z z))) ∨ ∃ d ∈ comps u (shf V V' a), g' ≤ d := by
       intro h
       rcases hVD u hufa g' h with h1 | h1
       · exact Or.inl (le_trans h1 hOmA)
@@ -242,12 +245,12 @@ theorem qVRAshK_KVRA : QVRAshK KVRA := by
           have := sh_le_sh hV hV' hVV' hgot (isOT_psi_zz hsot) h
           rwa [hshOm] at this
         · right; left
-          exact le_trans (sh_le_sh hV hV' hVV' hgot hBot h) (le_app_self _ _)
+          exact Or.inl (sh_le_sh hV hV' hVV' hgot hBot h)
       · rw [e]
         have hgs := comps_sub_sub u s V hgB
         rcases hQ' g hgs with h | h | ⟨d, hd, h⟩
         · exact Or.inl (le_trans h hOmS)
-        · exact Or.inr (Or.inl (le_trans h (app_le_sh_app hV hV' hVV hBot hOmS)))
+        · exact Or.inr (Or.inl (Or.inr ⟨huf, le_trans (InvW.alt2_le_app h) (app_le_sh_app hV hV' hVV hBot hOmS)⟩))
         · rcases hKA d hd with hdd | ⟨d', hd', hdd⟩
           · exact Or.inl (le_trans h (le_trans hdd hOmA))
           · exact Or.inr (Or.inr ⟨d', hd', le_trans h hdd⟩)

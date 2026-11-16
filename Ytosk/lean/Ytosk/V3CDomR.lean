@@ -16,7 +16,7 @@ set_option linter.unusedSectionVars false
 /-- The second field of `T2SeedCDom`. -/
 def T2SeedCDomR (M : Mat) (ρ : Valn) (r L q : Nat) : Prop :=
   ∀ τ, Cons (M.take (r + L)) τ →
-    ∀ g ∈ comps (ρ.v r) (qnS M ρ r L q), g ≤ psi (qnS M ρ r L q) z z ∨ g ≤ app (t2X1 M r L τ) (psi (qnS M ρ r L q) z z)
+    ∀ g ∈ comps (ρ.v r) (qnS M ρ r L q), g ≤ psi (qnS M ρ r L q) z z ∨ g ≤ t2X1 M r L τ
 
 theorem t2SeedCDom_ofR {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std M) (hS : M ≠ SRO) (I : Inv3W M ρ rk)
     {r L q : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)

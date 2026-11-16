@@ -128,12 +128,11 @@ theorem step_ot_of_le' {a B s y : T} (hBot : isOT (psi a B z) = true) (hc : isOT
 /-- **One frame keeps the parent standard**, the components of the subscript at the level `a` being at
 most `Ω_s` or at most the state `B` (`B ≤ B + c ≤ step`). -/
 theorem step_ot_of_leB {a B s y : T} (hBot : isOT (psi a B z) = true) (hc : isOT (psi s y z) = true)
-    (hBc : ∀ q ∈ summands B, psi s y z ≤ q) (hsub : ∀ g ∈ comps a s, g ≤ psi s z z ∨ g ≤ app B (psi s z z))
+    (hBc : ∀ q ∈ summands B, psi s y z ≤ q) (hsub : ∀ g ∈ comps a s, g ≤ psi s z z ∨ g ≤ B)
     (hy : ¬ lt s a = true → ∀ g ∈ comps a y, g ≤ step a B s y z) :
     isOT (psi a (step a B s y z) z) = true := by
   apply ot_parent_small (isOT_sub hBot) (isOT_step (isOT_arg hBot) hc)
-  have hBs : app B (psi s z z) ≤ step a B s y z :=
-    le_trans (app_le_app_left B (psi_le_psi_arg (z_le _))) (app_le_step hc hBc)
+  have hBs : B ≤ step a B s y z := le_trans (le_app_self _ _) (app_le_step hc hBc)
   have hcs : ∀ g ∈ comps a (psi s y z), g ≤ step a B s y z := by
     intro g hg
     by_cases hsa : lt s a = true

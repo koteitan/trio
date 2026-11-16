@@ -22,7 +22,7 @@ they are `0`, below `X₁` or components of `V`; at the level `V` they are below
 def T2SeedCDom (M : Mat) (ρ : Valn) (r L q : Nat) : Prop :=
   ∀ τ, Cons (M.take (r + L)) τ →
     (t2X1 M r L τ ≠ z → prefB (qnS M ρ r L q) (shf (ρ.v r) (qnS M ρ r L q) (qnS M ρ r L q)) = true) ∧
-    ∀ g ∈ comps (ρ.v r) (qnS M ρ r L q), g ≤ psi (qnS M ρ r L q) z z ∨ g ≤ app (t2X1 M r L τ) (psi (qnS M ρ r L q) z z)
+    ∀ g ∈ comps (ρ.v r) (qnS M ρ r L q), g ≤ psi (qnS M ρ r L q) z z ∨ g ≤ t2X1 M r L τ
 
 /-! ## sv -/
 

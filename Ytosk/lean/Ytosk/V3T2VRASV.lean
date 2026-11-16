@@ -425,7 +425,7 @@ theorem t2VRASeedC_of {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hB : T2
     rw [hX]
     rcases hdom _ hC0 u hu' hu2 g hg with h | h | h
     · exact Or.inl h
-    · exact Or.inr (Or.inl (le_trans h (le_app_self _ _)))
+    · exact Or.inr (Or.inl (Or.inl h))
     · exact Or.inr (Or.inr h)
   rcases List.eq_nil_or_concat (CL (M.take (r + L)) r) with hT | ⟨Lc0, c0, hT0⟩
   · have hl := hlastG

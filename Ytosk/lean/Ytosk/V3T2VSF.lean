@@ -19,7 +19,7 @@ set_option linter.unusedSectionVars false
 
 /-- **The frame property of `VSmallF`**: the components of the child's subscript at the parent level. -/
 def QVSF (a : T) (Lv : List T) (cv : T) : Prop :=
-  ∀ s y, cv = psi s y z → ∀ g ∈ comps a s, g ≤ psi s z z ∨ g ≤ app (spArg a z (sumN Lv)) (psi s z z)
+  ∀ s y, cv = psi s y z → ∀ g ∈ comps a s, g ≤ psi s z z ∨ g ≤ spArg a z (sumN Lv)
 
 theorem vsmallF_of_clField {N : Mat} {σ : Valn} (hC : Cons N σ) (hG : Good3 N σ)
     (h : CLField QVSF N σ) : VSmallF N σ := by

@@ -34,6 +34,14 @@ theorem app_om_lt_H {B s y : T} (hy : isOT (psi s y z) = true) (hb : B < y) :
     exact T.not_lt_z _ hb
   exact lt_of_lt_of_le (app_om_lt_add hy0) (add_le_H hy hb)
 
+/-- Both alternatives imply the enlarged bound. -/
+theorem alt2_le_app {g B u a s : T}
+    (h : g ≤ B ∨ (u ≠ a ∧ g ≤ app B (psi s z z))) :
+    g ≤ app B (psi s z z) := by
+  rcases h with h | ⟨_, h⟩
+  · exact le_trans h (le_app_self _ _)
+  · exact h
+
 end Ytosk.InvW
 
 #print axioms Ytosk.InvW.app_om_lt_add
