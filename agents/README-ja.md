@@ -56,6 +56,12 @@
    - そのあと、[qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README-ja.md) と
      [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README-ja.md) を述べ直す。今の形は、
      接いだ標準形で偽である。
+   - 2026-11-16 の trio の枠の終わりの状態（詳しくは [std-has-inv](std-has-inv/README-ja.md) のポイント）:
+     直した欄は、`vra` = 自分の段で強く、それより下で `g ≤ B + Ω_s`、`fc` = `FrameDomW`。接いだ行列の族（標準形
+     162,926 個）で、直した不変条件のすべての欄と、落とす補題のすべての入力が成り立つ。Lean: ブランチ `inv-repair`
+     （作業ツリー `tmp/inv/wt`）は新しい `vra` で全体がビルドできる。`fc` の分はそこに合わせたが、ビルドはまだ緑で
+     ない（残り: 写しのずらしで `FrameDomW` を運ぶこと）。新しい問題: 残り `hVD`（`VDomU`、葉 `v-dom`）は族の
+     成分 476 個で、弱い形でも破れる。使う側が要る条件に置き換える必要がある。
 2. **[lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README-ja.md)（`HCntRoot2`）を組み立てる。** 2026-11-16 に codex が
    書き、取りまとめ役が確かめて済んだ: `V3LbT2Asm.lean`（`LbT2Asm.hCntRoot2_of_leaves`、`LbT2Asm.hCntRoot2_res`）と、
    `HCntRoot2` の代わりに葉 `c1-rules`・`c2-base` を取る最上位の定理 `translation_surj_res40`。`lb-t2` は 🟡。
@@ -107,7 +113,7 @@
 | 3 → 4 | [t2-absorb](std-has-inv/expand-t2-keeps-inv/t2-below/t2-absorb/README-ja.md) | ❔ | bump の項が下がる bump 型の列でだけ要る。列の実例 4,799,784 個を測って失敗 0 |
 | 3 → 4 | [c2-q-frame](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/README-ja.md) | 🧭 | `C2QCutB`（G3 の切り口）。59,933 組と 652 組で失敗 0。鎖による証明の不変条件を、変わる呼び出しすべてで測った |
 | 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README-ja.md) | ❔ | `FDIn` は `FDInLow2` から出る（項について証明済み）。`hFD`、`hVD`、`hAGP` の第 1 欄の代わりになる。71,373 枠と 190,874 枠で失敗 0 |
-| 3 → 4 | [absorbed-at-base](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/absorbed-at-base/README-ja.md) | ⛔ | `VDomUR3`。実例が少ない（24 個と 51 個）。親の主張 `VDomU` は接いだ行列 59 個で破れる（測定） |
+| 3 → 4 | [absorbed-at-base](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/absorbed-at-base/README-ja.md) | ⛔ | `VDomUR3`。実例が少ない（24 個と 51 個）。親の主張 `VDomU` は接いだ行列の族の成分 476 個で、弱い形でも破れる（測定） |
 | 3 → 4 | [root-edge](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge/README-ja.md) | ⛔ | `RootEdgeWC`。測ったどの実例でも失う項がなく、その理由は分かっていない |
 | 3 → 4 | [moving-comps](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/moving-comps/README-ja.md) | ⛔ | `KG3`。`KG2` の制限（86 集合で失敗 0）。道は見つかっていない |
 | 3 → 4 | [c1-last-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/README-ja.md) | ❔ | 成分 47,942 個で失敗 0。1 歩を証明した第 2 の道がある: 残りは `C1Lit` と `C1LevT` の 2 つ |

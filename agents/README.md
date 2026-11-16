@@ -61,6 +61,13 @@ How far an open lemma has been tried. This is separate from the status mark: eve
    - Then restate [qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README.md) and
      [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README.md), whose present forms are
      false at grafted standard matrices.
+   - State at the end of the trio slot of 2026-11-16 (details in the points of [std-has-inv](std-has-inv/README.md)):
+     the repaired fields are `vra` = strong at the own level, `g ≤ B + Ω_s` below it, and `fc` = `FrameDomW`. On the
+     grafted family (162,926 standard matrices) every field of the repaired invariant and every input of the drop
+     lemma holds. In Lean: branch `inv-repair` (worktree `tmp/inv/wt`) builds in full with the new `vra`; the `fc`
+     part is merged into it and its build is not yet green (open: the transport of `FrameDomW` under the shift of a
+     copy). New problem: the residual `hVD` (`VDomU`, leaf `v-dom`) fails at 476 components of the family, also in
+     the weak form, so it has to be replaced by the condition its user needs.
 2. **Assemble [lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README.md)** (`HCntRoot2`). Done on 2026-11-16 by codex,
    checked here: `V3LbT2Asm.lean` (`LbT2Asm.hCntRoot2_of_leaves`, `LbT2Asm.hCntRoot2_res`) and the top theorem
    `translation_surj_res40`, which takes the leaves `c1-rules` and `c2-base` in place of `HCntRoot2`. `lb-t2` is 🟡.
@@ -113,7 +120,7 @@ step 4.
 | 3 → 4 | [t2-absorb](std-has-inv/expand-t2-keeps-inv/t2-below/t2-absorb/README.md) | ❔ | Needed only at bump-type columns whose bump term goes down; 4,799,784 column instances measured, 0 failures |
 | 3 → 4 | [c2-q-frame](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/README.md) | 🧭 | `C2QCutB` (a G3 cut); 59,933 pairs plus 652, 0 failures; the invariant of a chain proof is measured at every changed call |
 | 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README.md) | ❔ | `FDIn` from `FDInLow2` (proved for terms); it would replace `hFD`, `hVD` and the first field of `hAGP`; 0 failures on 71,373 + 190,874 frames |
-| 3 → 4 | [absorbed-at-base](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/absorbed-at-base/README.md) | ⛔ | `VDomUR3`; few instances (24 and 51). Its parent statement `VDomU` fails at 59 grafted matrices (measured) |
+| 3 → 4 | [absorbed-at-base](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/absorbed-at-base/README.md) | ⛔ | `VDomUR3`; few instances (24 and 51). Its parent statement `VDomU` fails at 476 components of the grafted family, also in the weak form (measured) |
 | 3 → 4 | [root-edge](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge/README.md) | ⛔ | `RootEdgeWC`; in every measured instance no summand is lost, and why is not understood |
 | 3 → 4 | [moving-comps](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/moving-comps/README.md) | ⛔ | `KG3`, a restriction of `KG2` (0 failures on the 86 sets); no route found |
 | 3 → 4 | [c1-last-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/README.md) | ❔ | 47,942 components, 0 failures. A second route with one step proved: two residuals `C1Lit`, `C1LevT` |
