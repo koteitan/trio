@@ -219,7 +219,7 @@ theorem seedFr_q_C2 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     intro s y hsy _
     simp only [psi.injEq] at hsy
     obtain ⟨rfl, -⟩ := hsy
-    exact frameDom_self (fun u _ => by rw [spArg_nil]; rfl)
+    exact (frameDom_self (fun u _ => by rw [spArg_nil]; rfl)).toW
 
 #print axioms seedFr_q_C2
 

@@ -655,7 +655,7 @@ theorem frameClosed_take2 (hF : FrameClosed M ρ) : FrameClosed (M.take x) ρ' :
     · simp only [psi.injEq] at h; rw [h.2.1]
   have hc1 : isOT (psi s' y' z) = true := by rw [← hc']; exact (hdrop c hcx).1.2.1
   have hc2 : isOT (psi s' y z) = true := by rw [← hsy]; exact hG.ot_o c (by omega)
-  exact FrameDom.mono hD (H_mono hc1 hc2 hyy)
+  exact FrameDomW.mono hD (H_mono hc1 hc2 hyy)
 end
 
 -- copied from V3DropPres.vsmallF_take

@@ -69,6 +69,21 @@ theorem frameDom_retained_root {V V' a B s y u g C : T}
         · exact ⟨C, List.mem_cons_self, le_trans hgd (z_le _)⟩
         · exact ⟨d, List.mem_cons_of_mem _ (List.mem_append_left _ hd), hgd⟩
 
+theorem frameDom_retained_rootW {V V' a B s y u g C : T}
+    (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V')
+    (ha : isOT a = true) (hVa : V ≤ a) (hB : isOT B = true)
+    (hc : isOT (psi s y z) = true) (hVs : V < s)
+    (ht : psi a z z < psi s y z) (hu : u ≤ V)
+    (hKA : ∀ d ∈ comps u a, d ≤ psi (shf V V' a) z z ∨ ∃ e ∈ comps u (shf V V' a), d ≤ e)
+    (hRoot : ∀ d ∈ comps u V, d ≤ psi (shf V V' a) z z ∨ ∃ e ∈ comps u (shf V V' a), d ≤ e)
+    (hFD : FrameDomW a B s (H s y))
+    (hg : g ∈ comps u B ∨ g ∈ comps u s)
+    (hBC : sh V V' B < C) (hSC : psi (shf V V' s) z z < C)
+    (hWC : app (sh V V' B) (psi (shf V V' s) z z) ≤ C)
+    (hCX : C ≤ H (shf V V' s) (sh V V' y)) :
+    ∃ d ∈ C :: (comps u C ++ comps u (shf V V' a)), g ≤ d :=
+  frameDom_retained_lowW hV hV' hVV ha hVa hB hc hVs ht hu hKA hRoot hFD hg hBC hSC hWC hCX
+
 theorem frameDom_sh_root {V V' a B s y : T} {Lv : List T}
     (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V')
     (ha : isOT a = true) (hVa : V ≤ a) (hc : isOT (psi s y z) = true)
@@ -79,8 +94,8 @@ theorem frameDom_sh_root {V V' a B s y : T} {Lv : List T}
       d ≤ psi (shf V V' a) z z ∨ ∃ e ∈ comps u (shf V V' a), d ≤ e)
     (hKG : a = V → ∀ n d, d ∈ compsAN V V n (sub s V) →
       d ≤ psi s z z ∨ d ≤ B)
-    (hFD : FrameDom a B s (H s y)) :
-    FrameDom (shf V V' a) (sh V V' B) (shf V V' s)
+    (hFD : FrameDomW a B s (H s y)) :
+    FrameDomW (shf V V' a) (sh V V' B) (shf V V' s)
       (H (shf V V' s) (sh V V' y)) := by
   have hs := isOT_sub hc
   have hB := isOT_arg hFO
@@ -90,7 +105,7 @@ theorem frameDom_sh_root {V V' a B s y : T} {Lv : List T}
     psi_le_psi_z (ClShLGuarded.shf_le_right hV hV' hVV ha hVa has)
   have hshOm : sh V V' (psi s z z) = psi (shf V V' s) z z := by
     rw [sh_psi_gt hVs, sh_z]
-  intro u hu C hBC hSC hCX g hg
+  intro u hu C hBC hSC hWC hCX g hg
   have hua : u ≤ shf V V' a := not_lt.mp hu
   have smallB : ∀ d, d ≤ sh V V' B →
       ∃ e ∈ C :: (comps u C ++ comps u (shf V V' a)), d ≤ e :=
@@ -108,7 +123,7 @@ theorem frameDom_sh_root {V V' a B s y : T} {Lv : List T}
       (d ∈ comps w B ∨ d ∈ comps w s) →
       ∃ e ∈ C :: (comps u C ++ comps u (shf V V' a)), sh V V' d ≤ e := by
     intro w d hw hVw hwa huw hd
-    exact frameDom_copy_high_component hV hV' hVV ha hB hc hVs hw hVw hwa huw hFD hd hBC hSC hCX
+    exact frameDom_copy_high_componentW hV hV' hVV ha hB hc hVs hw hVw hwa huw hFD hd hBC hSC hWC hCX
   have hKA : ∀ w, w ≤ V → ∀ d ∈ comps w a,
       d ≤ psi (shf V V' a) z z ∨ ∃ e ∈ comps w (shf V V' a), d ≤ e := by
     intro w hw d hd
@@ -178,8 +193,8 @@ theorem frameDom_sh_root {V V' a B s y : T} {Lv : List T}
     have retained : ∀ d, (d ∈ comps u B ∨ d ∈ comps u s) →
         ∃ e ∈ C :: (comps u C ++ comps u (shf V V' a)), d ≤ e := by
       intro d hd
-      exact frameDom_retained_root hV hV' hVV ha hVa hB hc hVs ht huV
-        (hKA u huV) (hRoot u huV) hFD hd hBC hSC hCX
+      exact frameDom_retained_rootW hV hV' hVV ha hVa hB hc hVs ht huV
+        (hKA u huV) (hRoot u huV) hFD hd hBC hSC hWC hCX
     rcases hg with hg | hg
     · rcases comps_sh_levA V V' huV (size B) B g (le_refl _) hg with
           ⟨d, hd, rfl⟩ | ⟨d, hd, rfl⟩ | ⟨q, hq, hgq⟩
@@ -283,7 +298,7 @@ theorem t2CopyK_FDshAt_of_path {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     (C : StepCtxT2 M ρ rk) (hB : T2BelowXResAt M ρ rk)
     (hz : col M (M.length - 1) ≠ (0, 0, 0)) (h2 : TRIO.srow M (M.length - 1) = 2)
     (hSeedFO : T2SeedFrames QFO M) (hU : T2VAncUse M)
-    (hAG : T2VRAK KAG M) : T2CopyK FDCopy.FDshAtStrong M := by
+    (hAG : T2VRAK KAG M) : T2CopyK FDshAt M := by
   have IW := Inv3W.ofV2 C.S C.I
   have RW : Res3W M ρ rk := C.toW
   have hCR := t2CopyResAll_holds M ρ rk C.std C.ne IW RW hz h2
@@ -351,7 +366,7 @@ theorem t2FDCopyRes_of_path (hB : T2BelowXResV2) (hFO : T2FOSeedV2)
     (hVS : ∀ M ρ rk, StepCtxT2 M ρ rk → col M (M.length - 1) ≠ (0, 0, 0) →
       TRIO.srow M (M.length - 1) = 2 → T2VAncUse M)
     (hAG : ∀ M ρ rk, StepCtxT2 M ρ rk → col M (M.length - 1) ≠ (0, 0, 0) →
-      TRIO.srow M (M.length - 1) = 2 → T2VRAK KAG M) : FDCopy.T2FDCopyResStrong := by
+      TRIO.srow M (M.length - 1) = 2 → T2VRAK KAG M) : T2FDCopyRes := by
   intro M ρ rk C hz h2
   exact t2CopyK_FDshAt_of_path C (hB M ρ rk C) hz h2
     (hFO M ρ rk C hz h2) (hVS M ρ rk C hz h2) (hAG M ρ rk C hz h2)

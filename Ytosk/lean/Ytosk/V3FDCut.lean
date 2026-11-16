@@ -123,6 +123,77 @@ theorem frameDom_sh_high_component {V V' a B s X w u g C : T}
     simpa [sh_psi_gt hVs, sh_z] using hSC
   · exact key B hB (le_refl _) (not_lt.mp h) hBC
 
+theorem frameDom_sh_high_componentW {V V' a B s X w u g C : T}
+    (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V')
+    (ha : isOT a = true) (hB : isOT B = true) (hs : isOT s = true)
+    (hX : isOT X = true) (hVs : V < s)
+    (hw : isOT w = true) (hVw : V < w) (hwa : w ≤ a)
+    (hu : u ≤ shf V V' w) (hFD : FrameDomW a B s X)
+    (hg : g ∈ comps w B ∨ g ∈ comps w s)
+    (hBC : sh V V' B < C) (hSC : psi (shf V V' s) z z < C)
+    (hWC : app (sh V V' B) (psi (shf V V' s) z z) ≤ C)
+    (hCX : C ≤ sh V V' X) :
+    ∃ d ∈ C :: (comps u C ++ comps u (shf V V' a)), sh V V' g ≤ d := by
+  have hgo : isOT g = true := hg.elim
+    (isOT_of_mem_comps w hB) (isOT_of_mem_comps w hs)
+  let E := app B (psi s z z)
+  let M := if E < psi s z z then psi s z z else E
+  have hE : ClShLGuarded.HeadsOT E := ClShLGuarded.headsOT_app
+    (ClShLGuarded.headsOT_of_ot hB) (ClShLGuarded.headsOT_of_ot (isOT_psi_zz hs))
+  have hM : ClShLGuarded.HeadsOT M := by
+    dsimp [M]; split
+    · exact ClShLGuarded.headsOT_of_ot (isOT_psi_zz hs)
+    · exact hE
+  have hEM : E ≤ M := by
+    dsimp [M]; split
+    · exact le_of_lt ‹E < psi s z z›
+    · exact le_refl _
+  have hSM : psi s z z ≤ M := by
+    dsimp [M]; split
+    · exact le_refl _
+    · exact not_lt.mp ‹¬ E < psi s z z›
+  have hBM : B < M := lt_of_lt_of_le (lt_app_of (by simp)) hEM
+  have hshOm : sh V V' (psi s z z) = psi (shf V V' s) z z := by rw [sh_psi_gt hVs, sh_z]
+  have hMC : sh V V' M ≤ C := by
+    dsimp [M]; split
+    · rw [hshOm]; exact le_of_lt hSC
+    · simpa only [E, sh_app, hshOm] using hWC
+  have belowX : ∀ r, sh V V' r ≤ C → r ≤ X := by
+    intro r hrc
+    by_contra hn
+    exact not_lt_of_ge (le_trans hrc hCX)
+      (ClShLGuarded.sh_lt_right hV hV' hVV hX (lt_of_not_ge hn))
+  obtain ⟨r, hBr, hSr, hEr, hrX, hrc, hdom⟩ :
+      ∃ r, B < r ∧ psi s z z < r ∧ E ≤ r ∧ r ≤ X ∧ sh V V' r ≤ C ∧
+        ClShLGuarded.ShiftDom V V' w u r C := by
+    rcases (le_iff _ _).mp hMC with hmC | hmC
+    · obtain ⟨r, hMr, hrc, hdom⟩ := ClShLGuarded.shift_interval_coinitial_heads
+        hV hV' hVV hw hVw hu hM C hmC
+      exact ⟨r, lt_trans hBM hMr, lt_of_le_of_lt hSM hMr,
+        le_trans hEM (le_of_lt hMr), belowX r hrc, hrc, hdom⟩
+    · have hSM' : psi s z z < M := by
+        by_contra hn
+        have hh := ClShLGuarded.sh_le_right_heads hV hV' hVV hM (not_lt.mp hn)
+        rw [hmC, hshOm] at hh
+        exact not_lt_of_ge hh hSC
+      refine ⟨M, hBM, hSM', hEM, belowX M hMC, hMC, ?_⟩
+      rw [← hmC]
+      exact ClShLGuarded.shiftDom_heads hV hV' hVV hw hVw hu hM
+  obtain ⟨d, hd, hgd⟩ := hFD w (not_lt.mpr hwa) r hBr hSr hEr hrX g hg
+  rcases List.mem_cons.mp hd with hd | hd
+  · subst d
+    exact ⟨C, List.mem_cons_self, le_trans (ClShLGuarded.sh_le_right hV hV' hVV hgo hgd) hrc⟩
+  · rcases List.mem_append.mp hd with hdr | hda
+    · obtain ⟨e, he, hde⟩ := hdom d (List.mem_cons_of_mem _ hdr)
+      have hge := le_trans (ClShLGuarded.sh_le_right hV hV' hVV hgo hgd) hde
+      rcases List.mem_cons.mp he with he | he
+      · subst e
+        exact ⟨C, List.mem_cons_self, le_trans hge (z_le _)⟩
+      · exact ⟨e, List.mem_cons_of_mem _ (List.mem_append_left _ he), hge⟩
+    · exact ⟨sh V V' d, List.mem_cons_of_mem _ (List.mem_append_right _
+        (ClShLGuarded.high_index_sh hV hV' hVV ha hw hVw hu hda)),
+        ClShLGuarded.sh_le_right hV hV' hVV hgo hgd⟩
+
 #print axioms frameDom_sh_high_component
 
 /-- A zero state needs no transport when the upper endpoint has the child's

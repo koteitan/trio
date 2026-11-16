@@ -1339,7 +1339,7 @@ theorem c2QFrame_of_D {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : Ste
     · exact Or.inr h
     · rw [comps_self_nil hVot] at hd; simp at hd
   · -- `QFC`
-    intro s y hsy ht u hu Cc hBC hOC hCX g hg
+    intro s y hsy ht u hu Cc hBC hOC hWC hCX g hg
     rcases hg with hg | hg
     · -- the components of the state `X′`
       obtain ⟨hvr, hclN'⟩ := C_root hM hS I hz h2 hlen hr hq hqr hn hCN
