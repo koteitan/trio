@@ -1,0 +1,31 @@
+frame-holds/probe_fields.py with LIVEONLY=1 on the grafted family (tmp/inv/graft_family.pkl, 162926 matrices, 52 s)
+ads.old.cases 88283
+ads.old.mats 40552
+adsx.cases 88283
+adsx.mats 40552
+aus.cases 11713
+aus.mats 6076
+holedom.cases 77824
+holedom.fail 22414
+holedom.mats 33105
+holedomB.cases 11146
+holedomB.mats 10662
+holedomU.cases 1056
+holedomU.mats 991
+input 162926
+leaf.cases 9366
+leaf.mats 9005
+leafS.cases 8665
+leafS.mats 8336
+leafw.lim.cases 8126
+leafw.lim.mats 7778
+measured 162926
+tp1D.cases 276429
+tp1D.mats 55565
+tp1S.cases 276429
+tp1S.mats 55565
+tplos.old.cases 318648
+tplos.old.mats 51811
+tplosx.cases 318648
+tplosx.mats 51811
+failures: {'holedom.fail': 22414}  (holedom is the form known to be false)
