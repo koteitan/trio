@@ -45,7 +45,7 @@ def T2VRACopyVp (M : Mat) : Prop :=
 
 /-- **`T2VRACopyEsc4`** from the levels and the level `V′`. -/
 theorem t2VRACopyEsc4_of_lev {M : Mat} (hL : T2VRACopyLev M) (hVp : T2VRACopyVp M) : T2VRACopyEsc4 M := by
-  intro r L hlen hr n hn σ ρP hCN hGN hCP hGP hVP i hri hi Lc c R hCL s y hsy ht hhi u hu hku g hg h1 h2 h3
+  intro r L hlen hr n hn σ ρP hCN hGN hCP hGP hVP i hri hi Lc c R hCL s y hsy ht hhi u hu hku g hg h1 h2 hE h3
   rcases hL r L hlen hr n hn σ ρP hCN hGN hCP hGP hVP i hri hi Lc c R hCL s y hsy ht hhi u hu hku with
     h | h | ⟨hgd, hueq⟩
   · exact Or.inl h
@@ -55,7 +55,11 @@ theorem t2VRACopyEsc4_of_lev {M : Mat} (hL : T2VRACopyLev M) (hVp : T2VRACopyVp 
     rcases hVp r L hlen hr n hn σ ρP hCN hGN hCP hGP hVP i hri hi hgd Lc c R hCL hu s y hsy ht hhi hku g hg with
       h | h | h
     · exact lt_irrefl' _ (lt_of_lt_of_le h1 h)
-    · exact lt_irrefl' _ (lt_of_lt_of_le h2 h)
+    · rcases h with h | ⟨hne, h⟩
+      · exact lt_irrefl' _ (lt_of_lt_of_le h2 h)
+      · rcases hE with he | he
+        · exact hne he
+        · exact lt_irrefl' _ (lt_of_lt_of_le he h)
     · exact h3 h
 
 /-- The residual `T2VRACopyEsc4` of `hN_res6`, `inv3V3_resCpF4` from the two statements. -/

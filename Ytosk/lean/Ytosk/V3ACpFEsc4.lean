@@ -108,14 +108,15 @@ def T2VRACopyEsc4 (M : Mat) : Prop :=
     ∀ u, LevAt (G2 M r L n) σ (i + L) u → ¬ lt (σ.v (i + L)) u = true →
     ∀ g ∈ comps u s, psi s z z < g →
       spArg (σ.v (i + L)) z (sumN (Lc.map σ.o)) < g →
+      (u = σ.v (i + L) ∨ app (spArg (σ.v (i + L)) z (sumN (Lc.map σ.o))) (psi s z z) < g) →
       (¬ ∃ d ∈ comps u (σ.v (i + L)), g ≤ d) →
       (LevAt (G2 M r L (n - 1)) ρP i u ∧ (TRIO.le1 (G2 M r L (n - 1)) r i → u ≤ ρP.v r)) ∨
       (TRIO.le1 (G2 M r L (n - 1)) r i ∧ ∃ u', LevAt (G2 M r L (n - 1)) ρP i u' ∧ ρP.v r < u' ∧
         u = shf (ρP.v r) (σ.v (r + L)) u')
 
 theorem t2VRACopyEsc4_of_3 {M : Mat} (h : T2VRACopyEsc3 M) : T2VRACopyEsc4 M :=
-  fun r L hlen hr n hn σ ρP hCN hGN hCP hGP hVP i hri hi Lc c R hCL s y hsy ht hhi u hu hku g hg h1 h2 h3 =>
-    Or.inl (h r L hlen hr n hn σ ρP hCN hGN hCP hGP hVP i hri hi Lc c R hCL s y hsy ht hhi u hu hku g hg h1 h2 h3)
+  fun r L hlen hr n hn σ ρP hCN hGN hCP hGP hVP i hri hi Lc c R hCL s y hsy ht hhi u hu hku g hg h1 h2 hE h3 =>
+    Or.inl (h r L hlen hr n hn σ ρP hCN hGN hCP hGP hVP i hri hi Lc c R hCL s y hsy ht hhi u hu hku g hg h1 h2 hE h3)
 
 /-- `vsmallRAll_expand_t2V3U3` with `T2VRACopyEsc4`. -/
 theorem vsmallRAll_expand_t2V3U4 {K : T → T → T → List T → T → T → Prop} (hsh : QVRAshK K) {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hB : T2BelowAtV3U M ρ)
@@ -228,11 +229,19 @@ theorem vsmallRAll_expand_t2V3U4 {K : T → T → T → List T → T → T → P
           by_cases hOmega : g ≤ psi s z z
           · exact Or.inl hOmega
           by_cases hState : g ≤ spArg (σ.v (r + a + L)) z (sumN (Lc.map σ.o))
-          · exact Or.inr (Or.inl hState)
+          · exact Or.inr (Or.inl (Or.inl hState))
+          by_cases hWeak : u ≠ σ.v (r + a + L) ∧
+              g ≤ app (spArg (σ.v (r + a + L)) z (sumN (Lc.map σ.o))) (psi s z z)
+          · exact Or.inr (Or.inl (Or.inr hWeak))
+          have hEscape : u = σ.v (r + a + L) ∨
+              app (spArg (σ.v (r + a + L)) z (sumN (Lc.map σ.o))) (psi s z z) < g := by
+            by_cases he : u = σ.v (r + a + L)
+            · exact Or.inl he
+            · exact Or.inr (lt_of_not_ge (fun h => hWeak ⟨he, h⟩))
           by_cases hOwn : ∃ d ∈ comps u (σ.v (r + a + L)), g ≤ d
           · exact Or.inr (Or.inr hOwn)
           rcases hCopy r L hlen hr (m + 1) hn2 σ _ hCN hGN hCP hGP hQP (r + a) (by omega) hia
-            Lc c Rr hCL s y hsy ht hhi u hu hku g hg (lt_of_not_ge hOmega) (lt_of_not_ge hState) hOwn with
+            Lc c Rr hCL s y hsy ht hhi u hu hku g hg (lt_of_not_ge hOmega) (lt_of_not_ge hState) hEscape hOwn with
             ⟨hu1, huV⟩ | ⟨hgd, u', hu1', hVu', hueq⟩
           · exact copyFrame_VRA hsh hF hCP hGP hrP hV' hVV (i := r + a) (by omega) hia huV
               (fun hg Lc0 c0 R0 h => hKM r L hlen hr (m + 1) hn2 σ _ hCN hCP hGP (r + a) (by omega) hia hg

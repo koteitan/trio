@@ -33,13 +33,14 @@ def T2VRACopyEsc3 (M : Mat) : Prop :=
     ∀ u, LevAt (G2 M r L n) σ (i + L) u → ¬ lt (σ.v (i + L)) u = true →
     ∀ g ∈ comps u s, psi s z z < g →
       spArg (σ.v (i + L)) z (sumN (Lc.map σ.o)) < g →
+      (u = σ.v (i + L) ∨ app (spArg (σ.v (i + L)) z (sumN (Lc.map σ.o))) (psi s z z) < g) →
       (¬ ∃ d ∈ comps u (σ.v (i + L)), g ≤ d) →
       LevAt (G2 M r L (n - 1)) ρP i u ∧ (TRIO.le1 (G2 M r L (n - 1)) r i → u ≤ ρP.v r)
 
 theorem t2VRACopyEsc3_of_2 {M : Mat} (h : T2VRACopyEsc2 M) : T2VRACopyEsc3 M :=
-  fun r L hlen hr n hn σ ρP hCN hGN hCP hGP _ i hri hi Lc c R hCL s y hsy ht hhi u hu hku g hg h1 h2 h3 =>
-    ⟨(h r L hlen hr n hn σ ρP hCN hGN hCP hGP i hri hi Lc c R hCL s y hsy ht hhi u hu hku g hg h1 h2 h3).1,
-      fun _ => (h r L hlen hr n hn σ ρP hCN hGN hCP hGP i hri hi Lc c R hCL s y hsy ht hhi u hu hku g hg h1 h2 h3).2⟩
+  fun r L hlen hr n hn σ ρP hCN hGN hCP hGP _ i hri hi Lc c R hCL s y hsy ht hhi u hu hku g hg h1 h2 hE h3 =>
+    ⟨(h r L hlen hr n hn σ ρP hCN hGN hCP hGP i hri hi Lc c R hCL s y hsy ht hhi u hu hku g hg h1 h2 hE h3).1,
+      fun _ => (h r L hlen hr n hn σ ρP hCN hGN hCP hGP i hri hi Lc c R hCL s y hsy ht hhi u hu hku g hg h1 h2 hE h3).2⟩
 
 /-- `vsmallRAll_expand_t2V3U2` with `T2VRACopyEsc3`. -/
 theorem vsmallRAll_expand_t2V3U3 {K : T → T → T → List T → T → T → Prop} (hsh : QVRAshK K) {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hB : T2BelowAtV3U M ρ)
@@ -152,11 +153,19 @@ theorem vsmallRAll_expand_t2V3U3 {K : T → T → T → List T → T → T → P
           by_cases hOmega : g ≤ psi s z z
           · exact Or.inl hOmega
           by_cases hState : g ≤ spArg (σ.v (r + a + L)) z (sumN (Lc.map σ.o))
-          · exact Or.inr (Or.inl hState)
+          · exact Or.inr (Or.inl (Or.inl hState))
+          by_cases hWeak : u ≠ σ.v (r + a + L) ∧
+              g ≤ app (spArg (σ.v (r + a + L)) z (sumN (Lc.map σ.o))) (psi s z z)
+          · exact Or.inr (Or.inl (Or.inr hWeak))
+          have hEscape : u = σ.v (r + a + L) ∨
+              app (spArg (σ.v (r + a + L)) z (sumN (Lc.map σ.o))) (psi s z z) < g := by
+            by_cases he : u = σ.v (r + a + L)
+            · exact Or.inl he
+            · exact Or.inr (lt_of_not_ge (fun h => hWeak ⟨he, h⟩))
           by_cases hOwn : ∃ d ∈ comps u (σ.v (r + a + L)), g ≤ d
           · exact Or.inr (Or.inr hOwn)
           obtain ⟨hu1, huV⟩ := hCopy r L hlen hr (m + 1) hn2 σ _ hCN hGN hCP hGP hQP (r + a) (by omega) hia
-            Lc c Rr hCL s y hsy ht hhi u hu hku g hg (lt_of_not_ge hOmega) (lt_of_not_ge hState) hOwn
+            Lc c Rr hCL s y hsy ht hhi u hu hku g hg (lt_of_not_ge hOmega) (lt_of_not_ge hState) hEscape hOwn
           exact copyFrame_VRA hsh hF hCP hGP hrP hV' hVV (i := r + a) (by omega) hia huV
             (fun hg Lc0 c0 R0 h => hKM r L hlen hr (m + 1) hn2 σ _ hCN hCP hGP (r + a) (by omega) hia hg
               Lc0 c0 R0 h u hu1 (huV hg))
@@ -170,12 +179,16 @@ theorem vsmallRAll_expand_t2V3U3 {K : T → T → T → List T → T → T → P
 theorem t2VRACopyEsc2_of_vra {M : Mat}
     (hV : ∀ r L, r + L + 1 = M.length → par M 2 (r + L) = some r → ∀ n, 2 ≤ n → ∀ σ,
       Cons (G2 M r L n) σ → VSmallRAll (G2 M r L n) σ) : T2VRACopyEsc2 M := by
-  intro r L hlen hr n hn σ ρP hCN hGN hCP hGP i hri hi Lc c R hCL s y hsy ht hhi u hu hku g hg h1 h2 h3
+  intro r L hlen hr n hn σ ρP hCN hGN hCP hGP i hri hi Lc c R hCL s y hsy ht hhi u hu hku g hg h1 h2 hE h3
   exfalso
   rcases (vsmallRAll_iff.mp (hV r L hlen hr n hn σ hCN)) (i + L) Lc c R hCL u hu s y hsy ht hhi hku g hg with
     h | h | h
   · exact lt_irrefl' _ (lt_of_lt_of_le h1 h)
-  · exact lt_irrefl' _ (lt_of_lt_of_le h2 h)
+  · rcases h with h | ⟨hne, h⟩
+    · exact lt_irrefl' _ (lt_of_lt_of_le h2 h)
+    · rcases hE with he | he
+      · exact hne he
+      · exact lt_irrefl' _ (lt_of_lt_of_le he h)
   · exact h3 h
 
 /-- **The residual `hCopy` of `translation_order_res30`** from the weaker `T2VRACopyEsc3`, the residuals `hQNd`,
