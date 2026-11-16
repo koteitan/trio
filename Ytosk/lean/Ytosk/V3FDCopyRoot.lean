@@ -283,7 +283,7 @@ theorem t2CopyK_FDshAt_of_path {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     (C : StepCtxT2 M ρ rk) (hB : T2BelowXResAt M ρ rk)
     (hz : col M (M.length - 1) ≠ (0, 0, 0)) (h2 : TRIO.srow M (M.length - 1) = 2)
     (hSeedFO : T2SeedFrames QFO M) (hU : T2VAncUse M)
-    (hAG : T2VRAK KAG M) : T2CopyK FDshAt M := by
+    (hAG : T2VRAK KAG M) : T2CopyK FDCopy.FDshAtStrong M := by
   have IW := Inv3W.ofV2 C.S C.I
   have RW : Res3W M ρ rk := C.toW
   have hCR := t2CopyResAll_holds M ρ rk C.std C.ne IW RW hz h2
@@ -351,7 +351,7 @@ theorem t2FDCopyRes_of_path (hB : T2BelowXResV2) (hFO : T2FOSeedV2)
     (hVS : ∀ M ρ rk, StepCtxT2 M ρ rk → col M (M.length - 1) ≠ (0, 0, 0) →
       TRIO.srow M (M.length - 1) = 2 → T2VAncUse M)
     (hAG : ∀ M ρ rk, StepCtxT2 M ρ rk → col M (M.length - 1) ≠ (0, 0, 0) →
-      TRIO.srow M (M.length - 1) = 2 → T2VRAK KAG M) : T2FDCopyRes := by
+      TRIO.srow M (M.length - 1) = 2 → T2VRAK KAG M) : FDCopy.T2FDCopyResStrong := by
   intro M ρ rk C hz h2
   exact t2CopyK_FDshAt_of_path C (hB M ρ rk C) hz h2
     (hFO M ρ rk C hz h2) (hVS M ρ rk C hz h2) (hAG M ρ rk C hz h2)

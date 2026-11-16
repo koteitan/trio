@@ -227,6 +227,7 @@ theorem seed_frames_qr3 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
         rw [H_eq hot, split_all_ge hall]; simp
       have hsz := G.sh_seqZ hVot hσB hBc hRes.ks (W1 := t2W1 (M.take (r + L)) (ρ.v r) τ0 r) (n - 3)
       rw [hH, hY, show t2B (ρ.v r) ρ Lc = spArg (ρ.v r) z (sumN (Lc.map ρ.o)) from rfl, hsz]
+      apply FrameDom.toW
       apply frameDom_prefix
       intro u hu g hg
       rcases comps_succ_sub u g hg with h | h
@@ -460,16 +461,17 @@ theorem seed_frames_qn3 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     by_cases hL0 : Lc = []
     · obtain ⟨X, _, hX⟩ := hfc hL0
       have hB : t2B (ρ.v r) ρ Lc = z := by rw [hL0]; rfl
+      apply FrameDom.toW
       show FrameDom (ρ.v r) (t2B (ρ.v r) ρ Lc) _ _
       rw [hB, app_z]
       exact frameDom_first (le_of_lt hVs') (by rw [lev_psi, hX])
-    · exact frameDom_prefixB (hDom.1 hL0)
+    · exact FrameDom.toW (frameDom_prefixB (hDom.1 hL0))
   · -- FrameClosed, the frame of `q`: the child's subscript is `v(q)`
     refine hfrq ⟨hGN.ot_o _ hxN, ?_⟩
     rw [hy0, hvq]
     intro s y hsy _
     simp only [psi.injEq] at hsy
     obtain ⟨rfl, -⟩ := hsy
-    exact frameDom_self (fun u _ => by rw [G.spArg_nil]; rfl)
+    exact FrameDom.toW (frameDom_self (fun u _ => by rw [G.spArg_nil]; rfl))
 
 end Ytosk

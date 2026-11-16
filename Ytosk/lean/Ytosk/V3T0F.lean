@@ -140,7 +140,7 @@ theorem s1_core {a B v Y0 X' : T} {m : Nat}
     (hX'O : 1 ≤ m → X' ≤ psi v Y0 z)
     (hy' : ∀ s' y', X' = psi s' y' z → s' ≠ v → y' = z)
     (hdom : lt B (app Y0 one) = true ∧ lt (psi a z z) (psi v (app Y0 one) z) = true →
-      FrameDom a B v (H v (app Y0 one))) :
+      FrameDomW a B v (H v (app Y0 one))) :
     Lhd z (psi a (spArg a (spArg a B (mulT (psi v Y0 z) m)) X') z)
       (psi a (spArg a B (psi v (app Y0 one) z)) z) := by
   obtain ⟨s', y', rfl⟩ := hX'.2
