@@ -1536,13 +1536,26 @@ theorem fdshCopyKV : FDshCopyKV := by
   intro V V' a B s y Lv hV hV' hVV ha hVa hsingle _hp _hlev hBeq hFO _hKind hVs ht hVD hK hOld hFD
   exact frameDom_sh_KAG hV hV' hVV ha hVa (hsingle _ (by simp)).1 hBeq hFO hVs ht.2 hVD hK hOld hFD
 
+/-- The strong form of `FDshAt` (with `FrameDom`; the residual before the repair of 2026-11-16, which uses
+`FrameDomW`). The bridges below prove this strong form; the weak `FDshAt` is open again. -/
+def FDshAtStrong (V V' a : T) (Lv : List T) (cv : T) : Prop :=
+  ∀ s y, cv = psi s y z → V < s →
+    lt (spArg a z (sumN Lv)) y = true → lt (psi a z z) (psi s y z) = true →
+    FrameDom a (spArg a z (sumN Lv)) s (H s y) →
+    FrameDom (shf V V' a) (sh V V' (spArg a z (sumN Lv))) (shf V V' s) (H (shf V V' s) (sh V V' y))
+
+/-- `T2FDCopyRes` with `FDshAtStrong`. -/
+def T2FDCopyResStrong : Prop :=
+  ∀ M ρ rk, StepCtxT2 M ρ rk → col M (M.length - 1) ≠ (0, 0, 0) → TRIO.srow M (M.length - 1) = 2 →
+    T2CopyK FDshAtStrong M
+
 /-- Matrix bridge at the actual copied source frames. Source FrameOT comes
 from frameOT_expand_t2 and prefix invariants; no PH-kind callback is needed. -/
 theorem t2CopyK_FDshAt_of_fd {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     (C : StepCtxT2 M ρ rk) (hB : T2BelowXResAt M ρ rk)
     (hz : col M (M.length - 1) ≠ (0, 0, 0)) (h2 : TRIO.srow M (M.length - 1) = 2)
     (hSeedFO : T2SeedFrames QFO M) (hVS : T2VAncStep M)
-    (hAGfd : T2VRAKFD KAG M) : T2CopyK FDshAt M := by
+    (hAGfd : T2VRAKFD KAG M) : T2CopyK FDshAtStrong M := by
   have IW := Inv3W.ofV2 C.S C.I
   have RW : Res3W M ρ rk := C.toW
   have hCR := t2CopyResAll_holds M ρ rk C.std C.ne IW RW hz h2
@@ -1592,7 +1605,7 @@ theorem t2CopyK_FDshAt_of_all {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     (C : StepCtxT2 M ρ rk) (hB : T2BelowXResAt M ρ rk)
     (hz : col M (M.length - 1) ≠ (0, 0, 0)) (h2 : TRIO.srow M (M.length - 1) = 2)
     (hSeedFO : T2SeedFrames QFO M) (hVS : T2VAncStep M)
-    (hAGall : T2VRAKAll KAG M) : T2CopyK FDshAt M :=
+    (hAGall : T2VRAKAll KAG M) : T2CopyK FDshAtStrong M :=
   t2CopyK_FDshAt_of_fd C hB hz h2 hSeedFO hVS (t2VRAKFD_of_all hAGall)
 
 /-- Triggered all-low KAG suffices for the FD residual. The existing path-level
@@ -1601,7 +1614,7 @@ theorem t2FDCopyRes_of_fd (hB : T2BelowXResV2) (hFO : T2FOSeedV2)
     (hVS : ∀ M ρ rk, StepCtxT2 M ρ rk → col M (M.length - 1) ≠ (0, 0, 0) →
       TRIO.srow M (M.length - 1) = 2 → T2VAncStep M)
     (hAGfd : ∀ M ρ rk, StepCtxT2 M ρ rk → col M (M.length - 1) ≠ (0, 0, 0) →
-      TRIO.srow M (M.length - 1) = 2 → T2VRAKFD KAG M) : T2FDCopyRes := by
+      TRIO.srow M (M.length - 1) = 2 → T2VRAKFD KAG M) : T2FDCopyResStrong := by
   intro M ρ rk C hz h2
   exact t2CopyK_FDshAt_of_fd C (hB M ρ rk C) hz h2
     (hFO M ρ rk C hz h2) (hVS M ρ rk C hz h2) (hAGfd M ρ rk C hz h2)
@@ -1612,7 +1625,7 @@ theorem t2FDCopyRes_of_all (hB : T2BelowXResV2) (hFO : T2FOSeedV2)
     (hVS : ∀ M ρ rk, StepCtxT2 M ρ rk → col M (M.length - 1) ≠ (0, 0, 0) →
       TRIO.srow M (M.length - 1) = 2 → T2VAncStep M)
     (hAGall : ∀ M ρ rk, StepCtxT2 M ρ rk → col M (M.length - 1) ≠ (0, 0, 0) →
-      TRIO.srow M (M.length - 1) = 2 → T2VRAKAll KAG M) : T2FDCopyRes := by
+      TRIO.srow M (M.length - 1) = 2 → T2VRAKAll KAG M) : T2FDCopyResStrong := by
   intro M ρ rk C hz h2
   exact t2CopyK_FDshAt_of_all C (hB M ρ rk C) hz h2
     (hFO M ρ rk C hz h2) (hVS M ρ rk C hz h2) (hAGall M ρ rk C hz h2)
@@ -1622,7 +1635,7 @@ theorem t2FDCopyRes_of (hB : T2BelowXResV2) (hFO : T2FOSeedV2)
     (hVS : ∀ M ρ rk, StepCtxT2 M ρ rk → col M (M.length - 1) ≠ (0, 0, 0) →
       TRIO.srow M (M.length - 1) = 2 → T2VAncStep M)
     (hAGall : ∀ M ρ rk, StepCtxT2 M ρ rk → col M (M.length - 1) ≠ (0, 0, 0) →
-      TRIO.srow M (M.length - 1) = 2 → T2VRAKAll KAG M) : T2FDCopyRes :=
+      TRIO.srow M (M.length - 1) = 2 → T2VRAKAll KAG M) : T2FDCopyResStrong :=
   t2FDCopyRes_of_all hB hFO hVS hAGall
 
 #print axioms t2VRAKFD_of_all

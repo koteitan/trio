@@ -17,6 +17,8 @@ c′ = ψ_ω(1) では ψ_a(B + c′) が標準形でない）。
 - c だけ書き換え: X′ = B + c′ の成分は B か c′ 以下（小さい道、`closed_tn`）。
 -/
 import Ytosk.V3DropV
+import Ytosk.V3InvWTerm2
+import Ytosk.V3InvWTerm
 
 namespace Ytosk
 
@@ -627,16 +629,17 @@ theorem lhdE_tt_sameS {a B s y' y : T} (hc' : isOT (psi s y' z) = true) (hc : is
     (hl : Lhd z (psi s y' z) (psi s y z))
     (ht' : lt B y' = true ∧ lt (psi a z z) (psi s y' z) = true)
     (ht : lt B y = true ∧ lt (psi a z z) (psi s y z) = true)
-    (hCsX : ∀ u, ¬ lt a u = true → ∀ C, B < C → psi s z z < C → C ≤ H s y →
+    (hCsX : ∀ u, ¬ lt a u = true → ∀ C, B < C → psi s z z < C → app B (psi s z z) ≤ C → C ≤ H s y →
       ∀ w ∈ comps u s, ∃ d ∈ C :: (comps u C ++ comps u a), w ≤ d)
     (hBc : ∀ q ∈ summands B, psi s y z ≤ q) :
     LhdE (psi a (step a B s y' z) z) (psi a (step a B s y z) z) := by
   have hOm := om_le_H hc' (ne_z_of_lt ht'.1)
+  have hWH : app B (psi s z z) < H s y' := InvW.app_om_lt_H hc' ht'.1
   have hBc' : ∀ q ∈ summands B, psi s y' z ≤ q := fun q hq => le_trans (le_of_lt hl.1) (hBc q hq)
   have hBhi' := B_le_hi hc' ht'.1 hBc'
   unfold step
   rw [if_pos ht', if_pos ht]
-  rw [H_eq hc'] at hOm
+  rw [H_eq hc'] at hOm hWH
   rw [H_eq hc', H_eq hc]
   have has := le_of_trig ht.2
   have hyy : y' < y := by
@@ -673,7 +676,8 @@ theorem lhdE_tt_sameS {a B s y' y : T} (hc' : isOT (psi s y' z) = true) (hc : is
     refine ⟨le_of_lt (lt_of_lt_of_le hX'hi (le_app_self _ _)), fun u hu C h1 h2 g hg => ?_⟩
     have hsu : ¬ s < u := not_lt_of_le_lev has hu
     have hCs : ∀ w ∈ comps u s, ∃ d ∈ C :: (comps u C ++ comps u a), w ≤ d :=
-      hCsX u hu C (lt_of_le_of_lt hBX' h1) (lt_of_le_of_lt hOm h1) (by rw [H_eq hc]; exact h2)
+      hCsX u hu C (lt_of_le_of_lt hBX' h1) (lt_of_le_of_lt hOm h1) (le_of_lt (lt_trans hWH h1))
+        (by rw [H_eq hc]; exact h2)
     have key : ∀ g ∈ comps u y', ∃ d ∈ C :: (comps u C ++ comps u a), g ≤ d := by
       intro g hg
       have hgc : g ∈ comps u (psi s y' z) := by rw [comps_psi_z_of_ge hsu]; simp [hg]
@@ -738,7 +742,7 @@ theorem lhdE_tt_sameA {a B s y' y : T} (hc' : isOT (psi s y' z) = true) (hc : is
     (ht : lt B y = true ∧ lt (psi a z z) (psi s y z) = true)
     (hsub : SubSmallA a B s) (hBc : ∀ q ∈ summands B, psi s y z ≤ q) :
     LhdE (psi a (step a B s y' z) z) (psi a (step a B s y z) z) :=
-  lhdE_tt_sameS hc' hc hl ht' ht (fun u hu C hBC hOC _ w hw => by
+  lhdE_tt_sameS hc' hc hl ht' ht (fun u hu C hBC hOC _ _ w hw => by
     rcases hsub u hu w hw with h | h | ⟨d, hd, hwd⟩
     · exact ⟨C, List.mem_cons_self .., le_trans h (le_of_lt hOC)⟩
     · exact ⟨C, List.mem_cons_self .., le_trans h (le_of_lt hBC)⟩
@@ -897,6 +901,18 @@ def FrameDom (a B s X : T) : Prop :=
   ∀ u, ¬ lt a u = true → ∀ C, B < C → psi s z z < C → C ≤ X →
     ∀ g, (g ∈ comps u B ∨ g ∈ comps u s) → ∃ d ∈ C :: (comps u C ++ comps u a), g ≤ d
 
+/-- **`FrameDom` above `B + Ω_s`.** -/
+def FrameDomW (a B s X : T) : Prop :=
+  ∀ u, ¬ lt a u = true → ∀ C, B < C → psi s z z < C → app B (psi s z z) ≤ C → C ≤ X →
+    ∀ g, (g ∈ comps u B ∨ g ∈ comps u s) → ∃ d ∈ C :: (comps u C ++ comps u a), g ≤ d
+
+theorem FrameDom.toW {a B s X : T} (h : FrameDom a B s X) : FrameDomW a B s X :=
+  fun u hu C hBC hOC _ hCX g hg => h u hu C hBC hOC hCX g hg
+
+theorem FrameDomW.mono {a B s X X' : T} (h : FrameDomW a B s X) (hle : X' ≤ X) : FrameDomW a B s X' :=
+  fun u hu C h1 h2 hW h3 => h u hu C h1 h2 hW (le_trans h3 hle)
+
+
 theorem frameDom_of_closed {a B s X : T} (hB : ClosedA a B) (hs : SubSmallA a B s) : FrameDom a B s X := by
   intro u hu C hBC hOC _ g hg
   rcases hg with hg | hg
@@ -917,7 +933,7 @@ theorem om_lt_B {B s y : T} (hBz : B ≠ z) (hy : y ≠ z) (hB : ∀ q ∈ summa
 /-- **Dropping the last appended child, with `FrameDom`.** -/
 theorem drop_child_lhdD {a B s y : T} (hc : isOT (psi s y z) = true)
     (hBc : ∀ q ∈ summands B, psi s y z ≤ q)
-    (hdom : (lt B y = true ∧ lt (psi a z z) (psi s y z) = true) → FrameDom a B s (H s y)) :
+    (hdom : (lt B y = true ∧ lt (psi a z z) (psi s y z) = true) → FrameDomW a B s (H s y)) :
     LhdE (psi a B z) (psi a (step a B s y z) z) := by
   unfold step
   split_ifs with ht
@@ -926,7 +942,13 @@ theorem drop_child_lhdD {a B s y : T} (hc : isOT (psi s y z) = true)
     apply lhdE_psi_of_prelA
     refine ⟨hle, fun u hu C h1 h2 g hg => ?_⟩
     have hBz : B ≠ z := by rintro rfl; simp [comps] at hg
-    exact hdom ht u hu C h1 (lt_trans (om_lt_B hBz (ne_z_of_lt ht.1) hBc) h1) h2 g (Or.inl hg)
+    by_cases hCw : app B (psi s z z) ≤ C
+    · exact hdom ht u hu C h1 (lt_trans (om_lt_B hBz (ne_z_of_lt ht.1) hBc) h1) hCw h2 g (Or.inl hg)
+    · -- the range below `B + Ω_s`: `C = app B γ`, and the components of `B` are components of `C`
+      obtain ⟨γ, _, _, hcomps⟩ := InvW.comps_of_between (B := B) (x := z) (w := psi s z z)
+        (by rw [app_z_right]; exact h1) (le_of_lt (lt_of_not_ge hCw)) u
+      exact ⟨g, List.mem_cons_of_mem _ (by rw [hcomps]; exact List.mem_append_left _ (List.mem_append_left _ hg)),
+        le_refl _⟩
   · have hadd : add B (psi s y z) = app B (psi s y z) := by
       have := add_app_drop (lo := z) (B := B) (s := s) (y := y)
         (fun q hq hlt => lt_irrefl' _ (lt_of_lt_of_le hlt (hBc q hq))) (Or.inl rfl)
@@ -934,12 +956,13 @@ theorem drop_child_lhdD {a B s y : T} (hc : isOT (psi s y z) = true)
     rw [hadd]
     exact lhdE_psi a (lhdE_prefix _ _)
 
-/-- **Only the old child rewrites, with `FrameDom`**: `B + c' ◁ H(s, y)` under `ψ_a`. -/
+/-- **Only the old child rewrites, with `FrameDomW`**: `B + c' ◁ H(s, y)` under `ψ_a`. The range `app B c' < C < app B Ω_s`
+needs no `FrameDom`: there `C = app B γ` with `c' < γ ≤ Ω_s` (`InvW.app_between`), 2026-11-16. -/
 theorem prel_tn_dom {a B s' y' s y : T} (hc : isOT (psi s y z) = true)
     (hl : Lhd z (psi s' y' z) (psi s y z))
     (hn' : ¬ (lt B y' = true ∧ lt (psi a z z) (psi s' y' z) = true))
     (ht : lt B y = true ∧ lt (psi a z z) (psi s y z) = true)
-    (hB : ∀ q ∈ summands B, psi s y z ≤ q) (hdom : FrameDom a B s (H s y))
+    (hB : ∀ q ∈ summands B, psi s y z ≤ q) (hdom : FrameDomW a B s (H s y))
     (hss : y' ≠ z → s' = s) :
     PRelA a (app B (psi s' y' z)) (H s y) := by
   have has := le_of_trig ht.2
@@ -948,12 +971,26 @@ theorem prel_tn_dom {a B s' y' s y : T} (hc : isOT (psi s y z) = true)
     le_app_psi (fun q hq => le_trans (le_of_lt hl.1) (hB q hq))
   have hOc : psi s z z ≤ psi s y z := psi_le_psi_arg (z_le _)
   refine ⟨le_tn hc hl.1 ht hB, fun u hu C h1 h2 g hg => ?_⟩
+  by_cases hCw : app B (psi s z z) ≤ C
+  swap
+  · -- the range below `B + Ω_s`: `C = app B γ` with `c′ < γ ≤ Ω_s`
+    have hz0 : g ≤ z → ∃ d ∈ C :: (comps u C ++ comps u a), g ≤ d :=
+      fun h => ⟨C, List.mem_cons_self .., le_trans h (z_le _)⟩
+    obtain ⟨γ, hxγ, hγw, hcomps⟩ := InvW.comps_of_between h1 (le_of_lt (lt_of_not_ge hCw)) u
+    rw [comps_app] at hg
+    rcases List.mem_append.mp hg with hg | hg
+    · exact ⟨g, List.mem_cons_of_mem _ (by rw [hcomps]; exact List.mem_append_left _ (List.mem_append_left _ hg)), le_refl _⟩
+    · obtain ⟨w, hw, hgw⟩ := hl.2 u γ hxγ (le_trans hγw hOc) g hg
+      rcases List.mem_append.mp hw with hw | hw
+      · exact ⟨w, List.mem_cons_of_mem _ (by rw [hcomps]; exact List.mem_append_left _ (List.mem_append_right _ hw)), hgw⟩
+      · simp only [Gc, comps, List.mem_cons, List.not_mem_nil, or_false] at hw
+        subst hw; exact hz0 hgw
   have hBC : B < C := lt_of_le_of_lt (le_app_self _ _) h1
   have hcC : psi s' y' z < C := lt_of_le_of_lt hcB h1
   have hd : ∀ w, (w ∈ comps u B ∨ w ∈ comps u s) → psi s z z < C → g ≤ w →
       ∃ d ∈ C :: (comps u C ++ comps u a), g ≤ d := by
     intro w hw hOC hgw
-    obtain ⟨d, hd, hwd⟩ := hdom u hu C hBC hOC h2 w hw
+    obtain ⟨d, hd, hwd⟩ := hdom u hu C hBC hOC hCw h2 w hw
     exact ⟨d, hd, le_trans hgw hwd⟩
   have hz : g ≤ z → ∃ d ∈ C :: (comps u C ++ comps u a), g ≤ d :=
     fun h => ⟨C, List.mem_cons_self .., le_trans h (z_le _)⟩
@@ -1025,7 +1062,7 @@ theorem node_lhdD {a B s' y' s y : T}
     (hrel : LhdE (psi s' y' z) (psi s y z))
     (hBc : ∀ q ∈ summands B, psi s y z ≤ q)
     (hss : y' ≠ z → s' = s)
-    (hdom : (lt B y = true ∧ lt (psi a z z) (psi s y z) = true) → FrameDom a B s (H s y)) :
+    (hdom : (lt B y = true ∧ lt (psi a z z) (psi s y z) = true) → FrameDomW a B s (H s y)) :
     LhdE (psi a (step a B s' y' z) z) (psi a (step a B s y z) z) := by
   rcases hrel with h | hl
   · simp only [psi.injEq] at h; obtain ⟨rfl, rfl, -⟩ := h; exact Or.inl rfl
@@ -1038,7 +1075,7 @@ theorem node_lhdD {a B s' y' s y : T}
     have ht : lt B y = true ∧ lt (psi a z z) (psi s' y z) = true :=
       ⟨lt_trans (show B < y' from ht'.1) hyy, lt_trans (show psi a z z < psi s' y' z from ht'.2) hl.1⟩
     exact lhdE_tt_sameS hc' hc hl ht' ht
-      (fun u hu C hBC hOC h2 w hw => hdom ht u hu C hBC hOC h2 w (Or.inr hw)) hBc
+      (fun u hu C hBC hOC hW h2 w hw => hdom ht u hu C hBC hOC hW h2 w (Or.inr hw)) hBc
   · by_cases ht : lt B y = true ∧ lt (psi a z z) (psi s y z) = true
     · unfold step
       rw [if_neg ht', if_pos ht]

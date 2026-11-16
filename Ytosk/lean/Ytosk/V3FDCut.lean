@@ -512,8 +512,16 @@ theorem not_FDshCopyVDKA : ¬ FDshCopyVDKA := by
 
 #print axioms not_FDshCopyVDKA
 
-/-- The pure residual currently assumed at top level is false. -/
-theorem not_FDsh : ¬ FDsh := by
+/-- The strong form of `FDsh` (with `FrameDom`; the residual before the repair of 2026-11-16, which uses `FrameDomW`). -/
+def FDshStrong : Prop :=
+  ∀ V V' a B s y : T, isOT V = true → isOT V' = true → V < V' → isOT a = true → V ≤ a →
+    isOT B = true → isOT (psi s y z) = true → V < s → (∀ q ∈ summands B, psi s y z ≤ q) →
+    lt B y = true → lt (psi a z z) (psi s y z) = true →
+    FrameDom a B s (H s y) →
+    FrameDom (shf V V' a) (sh V V' B) (shf V V' s) (H (shf V V' s) (sh V V' y))
+
+/-- The strong pure residual is false. -/
+theorem not_FDsh : ¬ FDshStrong := by
   intro h
   apply ZeroStateCounterexample.new_not_FrameDom
   apply h ZeroStateCounterexample.V ZeroStateCounterexample.V'
@@ -545,8 +553,8 @@ at actual guarded source frames of consecutive t2 expansions. -/
 def FDCopyAt (V V' a : T) (Lv : List T) (cv : T) : Prop :=
   ∀ s y, cv = psi s y z → V < s →
     (lt (spArg a z (sumN Lv)) y = true ∧ lt (psi a z z) (psi s y z) = true) →
-    FrameDom a (spArg a z (sumN Lv)) s (H s y) →
-    FrameDom (shf V V' a) (sh V V' (spArg a z (sumN Lv))) (shf V V' s)
+    FrameDomW a (spArg a z (sumN Lv)) s (H s y) →
+    FrameDomW (shf V V' a) (sh V V' (spArg a z (sumN Lv))) (shf V V' s)
       (H (shf V V' s) (sh V V' y))
 
 /-- Local, proved adapter for clField_copyK / clField_expand_t2SK with

@@ -20,8 +20,8 @@ set_option linter.unusedSectionVars false
 def FDshAt (V V' a : T) (Lv : List T) (cv : T) : Prop :=
   ∀ s y, cv = psi s y z → V < s →
     lt (spArg a z (sumN Lv)) y = true → lt (psi a z z) (psi s y z) = true →
-    FrameDom a (spArg a z (sumN Lv)) s (H s y) →
-    FrameDom (shf V V' a) (sh V V' (spArg a z (sumN Lv))) (shf V V' s) (H (shf V V' s) (sh V V' y))
+    FrameDomW a (spArg a z (sumN Lv)) s (H s y) →
+    FrameDomW (shf V V' a) (sh V V' (spArg a z (sumN Lv))) (shf V V' s) (H (shf V V' s) (sh V V' y))
 
 /-- **`QFCo` moves with `σ`** at one copy frame, given `FDshAt` at that frame (the frame-local form of `FDsh`). -/
 theorem qFCo_shK (V V' a : T) (Lv : List T) (cv : T) (hV : isOT V = true)
