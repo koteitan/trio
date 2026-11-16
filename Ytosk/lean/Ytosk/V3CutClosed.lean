@@ -305,7 +305,7 @@ theorem closed_at_of_shadow_cut {a B s y u : T}
     (hc : isOT (psi s y z) = true) (has : a ≤ s)
     (hcut : B ∈ cutsNSG s (split y (psi (succ s) z z)).1)
     (hseed : ∀ d ∈ comps u s,
-      d ≤ psi s z z ∨ d ≤ B ∨ ∃ e ∈ comps u a, d ≤ e) :
+      d ≤ psi s z z ∨ d ≤ app B (psi s z z) ∨ ∃ e ∈ comps u a, d ≤ e) :
     ∀ g ∈ comps u B, g ≤ B ∨ (∃ d ∈ comps u a, g ≤ d) ∨
       Persistent u g B (H a (H s y)) := by
   obtain ⟨R, hR⟩ := H_H_prefix ha hc has
@@ -315,7 +315,13 @@ theorem closed_at_of_shadow_cut {a B s y u : T}
   · exact Or.inl h
   · rcases hseed d hd with h | h | ⟨e, he, hde⟩
     · exact Or.inl (le_trans hgd (le_trans h hOm))
-    · exact Or.inl (le_trans hgd h)
+    · left
+      by_contra hn
+      have hBg : app B z < g := by simpa only [app_z_right] using lt_of_not_ge hn
+      obtain ⟨g0, he, _, _⟩ := between_app hBg (le_trans hgd h)
+      have hs := size_comps hg
+      rw [he, size_app] at hs
+      omega
     · exact Or.inr (Or.inl ⟨e, he, le_trans hgd hde⟩)
   · right; right
     rw [hR]
@@ -333,7 +339,7 @@ theorem shadow_hShL_on_levels {U : T → Prop} {a B s y y' A : T}
     (hB : ∀ u, U u → ¬ lt a u = true → ∀ g ∈ comps u B,
       g ≤ B ∨ (∃ d ∈ comps u a, g ≤ d) ∨ Persistent u g B A)
     (hVR : ∀ u, U u → ¬ lt a u = true → ∀ g ∈ comps u s,
-      g ≤ psi s z z ∨ g ≤ B ∨ ∃ d ∈ comps u a, g ≤ d) :
+      g ≤ psi s z z ∨ g ≤ app B (psi s z z) ∨ ∃ d ∈ comps u a, g ≤ d) :
     ∀ u, U u → ¬ lt a u = true → ∀ g ∈ comps u (app B (psi s y' z)),
       g < app B (psi s y' z) ∨ (∃ d ∈ comps u a, g ≤ d) ∨
         ∀ c, H a (app B (psi s y' z)) < c → c ≤ A → ∃ d ∈ Gc u c, g ≤ d := by
@@ -369,7 +375,8 @@ theorem shadow_hShL_on_levels {U : T → Prop} {a B s y y' A : T}
       rcases (le_iff _ _).mp (z_le y) with h' | h'
       · exact le_of_lt (psi_lt_psi_z_iff.mpr (Or.inr ⟨rfl, h'⟩))
       · rw [← h']
-    · exact Or.inl (lt_of_le_of_lt h hBX)
+    · exact Or.inl (lt_of_le_of_lt h (app_lt_app_left B
+        (psi_lt_psi_z_iff.mpr (Or.inr ⟨rfl, hy'pos⟩))))
     · exact Or.inr h
   -- the components of `B`
   rw [hX', comps_app] at hg
@@ -432,7 +439,7 @@ theorem closed_at_of_shadow_kind {a B s y u : T}
     (hhi : B < (split y (psi (succ s) z z)).1)
     (hnp : ¬ ∃ R, (split y (psi (succ s) z z)).1 = app B R)
     (hseed : ∀ d ∈ comps u s,
-      d ≤ psi s z z ∨ d ≤ B ∨ ∃ e ∈ comps u a, d ≤ e) :
+      d ≤ psi s z z ∨ d ≤ app B (psi s z z) ∨ ∃ e ∈ comps u a, d ≤ e) :
     ∀ g ∈ comps u B, g ≤ B ∨ (∃ d ∈ comps u a, g ≤ d) ∨
       Persistent u g B (H a (H s y)) := by
   by_cases hBz : B = z
@@ -458,7 +465,7 @@ theorem shadow_hShL_from_kind {U : T → Prop} {a B s y y' : T}
     (hy'z : y' ≠ z) (hl : Lhd z (psi s y' z) (psi s y z))
     (hX'ot : isOT (psi a (app B (psi s y' z)) z) = true)
     (hVR : ∀ u, U u → ¬ lt a u = true → ∀ g ∈ comps u s,
-      g ≤ psi s z z ∨ g ≤ B ∨ ∃ d ∈ comps u a, g ≤ d) :
+      g ≤ psi s z z ∨ g ≤ app B (psi s z z) ∨ ∃ d ∈ comps u a, g ≤ d) :
     ∀ u, U u → ¬ lt a u = true → ∀ g ∈ comps u (app B (psi s y' z)),
       g < app B (psi s y' z) ∨ (∃ d ∈ comps u a, g ≤ d) ∨
         Persistent u g (H a (app B (psi s y' z))) (H a (H s y)) := by

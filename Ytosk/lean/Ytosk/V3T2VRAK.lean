@@ -128,6 +128,28 @@ def KAG (V V' a : T) (Lv : List T) (cv u : T) : Prop :=
 
 def KVRA (V V' a : T) (Lv : List T) (cv u : T) : Prop := VDomF V V' a ∧ KAG V V' a Lv cv u
 
+/-- Shifting the prefix and enlarging the tail enlarges the concatenation. -/
+theorem app_le_sh_app {V V' B R R' : T}
+    (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V')
+    (hB : isOT B = true) (hR : R ≤ R') :
+    app B R ≤ app (sh V V' B) R' := by
+  induction B with
+  | z => simpa only [app, sh_z] using hR
+  | psi s y c _ _ ih =>
+    have hc := ih (isOT_rest hB)
+    by_cases hs : V < s
+    · rw [sh_psi_gt hs]
+      simp only [app]
+      apply psi_le_psi_of
+      rcases (le_iff _ _).mp (le_shf_self hV hV' (le_of_lt hVV) (isOT_sub hB) (le_of_lt hs)) with h | h
+      · exact Or.inl h
+      · refine Or.inr ⟨h, ?_⟩
+        rcases (le_iff _ _).mp (le_sh hV hV' (le_of_lt hVV) (isOT_arg hB)) with h | h
+        · exact Or.inl h
+        · exact Or.inr ⟨h, hc⟩
+    · rw [sh_psi_le hs]
+      exact psi_le_psi_of (Or.inr ⟨rfl, Or.inr ⟨rfl, hc⟩⟩)
+
 /-- **`QVRAt` moves with `σ` under `KVRA`.** -/
 theorem qVRAshK_KVRA : QVRAshK KVRA := by
   intro V V' a Lv cv u hV hV' hVV ha hVa hs hp hlev huV hK hQ
@@ -199,7 +221,7 @@ theorem qVRAshK_KVRA : QVRAshK KVRA := by
     have hshOm : sh V V' (psi s z z) = psi (shf V V' s) z z := by rw [sh_psi_gt hVs, sh_z]
     -- the components of `V′`
     have hVpart : g' ∈ comps u V' → g' ≤ psi (shf V V' s) z z ∨
-        g' ≤ sh V V' (spArg a z (sumN Lv)) ∨ ∃ d ∈ comps u (shf V V' a), g' ≤ d := by
+        g' ≤ app (sh V V' (spArg a z (sumN Lv))) (psi (shf V V' s) z z) ∨ ∃ d ∈ comps u (shf V V' a), g' ≤ d := by
       intro h
       rcases hVD u hufa g' h with h1 | h1
       · exact Or.inl (le_trans h1 hOmA)
@@ -220,12 +242,12 @@ theorem qVRAshK_KVRA : QVRAshK KVRA := by
           have := sh_le_sh hV hV' hVV' hgot (isOT_psi_zz hsot) h
           rwa [hshOm] at this
         · right; left
-          exact sh_le_sh hV hV' hVV' hgot hBot h
+          exact le_trans (sh_le_sh hV hV' hVV' hgot hBot h) (le_app_self _ _)
       · rw [e]
         have hgs := comps_sub_sub u s V hgB
         rcases hQ' g hgs with h | h | ⟨d, hd, h⟩
         · exact Or.inl (le_trans h hOmS)
-        · exact Or.inr (Or.inl (le_trans h (le_sh hV hV' hVV' hBot)))
+        · exact Or.inr (Or.inl (le_trans h (app_le_sh_app hV hV' hVV hBot hOmS)))
         · rcases hKA d hd with hdd | ⟨d', hd', hdd⟩
           · exact Or.inl (le_trans h (le_trans hdd hOmA))
           · exact Or.inr (Or.inr ⟨d', hd', le_trans h hdd⟩)

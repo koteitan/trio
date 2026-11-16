@@ -321,7 +321,7 @@ theorem vsmallRAll_expand_t2XR {K : T → T → T → List T → T → T → Pro
           by_cases hOmega : g ≤ psi s z z
           · exact Or.inl hOmega
           by_cases hState : g ≤ spArg (σ.v (r + a + L)) z (sumN (Lc.map σ.o))
-          · exact Or.inr (Or.inl hState)
+          · exact Or.inr (Or.inl (le_trans hState (le_app_self _ _)))
           obtain ⟨hu1, huV⟩ := hCopy r L hlen hr (m + 1) hn2 σ _ hCN hGN hCP hGP (r + a) (by omega) hia
             Lc c Rr hCL s y hsy ht hhi u hu hku g hg (lt_of_not_ge hOmega) (lt_of_not_ge hState)
           exact copyFrame_VRA hsh hF hCP hGP hrP hV' hVV (i := r + a) (by omega) hia (fun _ => huV)
@@ -474,7 +474,10 @@ theorem t2VRASeed_ofXR {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hB : W
         intro s y hsy _ _ hu2 g hg
         simp only [psi.injEq] at hsy
         obtain ⟨rfl, -⟩ := hsy
-        exact hQN r L q hlen hr hq hqr' Lc0 hLc0 u hu' hu2 g hg
+        rcases hQN r L q hlen hr hq hqr' Lc0 hLc0 u hu' hu2 g hg with h | h | h
+        · exact Or.inl h
+        · exact Or.inr (Or.inl (le_trans h (le_app_self _ _)))
+        · exact Or.inr (Or.inr h)
       · -- the frame of `q`: its only child has the subscript `v_N(q)`
         rw [hCLNq] at hCL
         have hc : c = r + L ∧ Lc = [] := by
@@ -809,7 +812,11 @@ theorem t2VRASeedC_ofXR {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hB : 
     obtain ⟨rfl, -⟩ := hsy
     have hX : spArg (ρ.v r) z (sumN ((CL (M.take (r + L)) r).map σ.o)) = t2X1 M r L τ0 := by
       unfold t2X1; rw [hv0, List.map_congr_left hσT]
-    rw [hX]; exact hdom _ hC0 u hu' hu2 g hg
+    rw [hX]
+    rcases hdom _ hC0 u hu' hu2 g hg with h | h | h
+    · exact Or.inl h
+    · exact Or.inr (Or.inl (le_trans h (le_app_self _ _)))
+    · exact Or.inr (Or.inr h)
   rcases List.eq_nil_or_concat (CL (M.take (r + L)) r) with hT | ⟨Lc0, c0, hT0⟩
   · have hl := hlastG
     rw [hT] at hCLN hl

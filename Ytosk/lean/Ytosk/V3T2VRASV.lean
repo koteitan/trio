@@ -422,7 +422,11 @@ theorem t2VRASeedC_of {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hB : T2
     obtain ⟨rfl, -⟩ := hsy
     have hX : spArg (ρ.v r) z (sumN ((CL (M.take (r + L)) r).map σ.o)) = t2X1 M r L τ0 := by
       unfold t2X1; rw [hv0, List.map_congr_left hσT]
-    rw [hX]; exact hdom _ hC0 u hu' hu2 g hg
+    rw [hX]
+    rcases hdom _ hC0 u hu' hu2 g hg with h | h | h
+    · exact Or.inl h
+    · exact Or.inr (Or.inl (le_trans h (le_app_self _ _)))
+    · exact Or.inr (Or.inr h)
   rcases List.eq_nil_or_concat (CL (M.take (r + L)) r) with hT | ⟨Lc0, c0, hT0⟩
   · have hl := hlastG
     rw [hT] at hCLN hl
