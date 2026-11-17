@@ -84,6 +84,13 @@ How far an open lemma has been tried. This is separate from the status mark: eve
    - Why: the counterexample came from a shape that the sets miss, and several leaves were measured only on the
      sets. Already known: `VDomU`, the statement of [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README.md),
      fails at 59 grafted matrices (measured by agent QN; not in Lean).
+   - State on 2026-11-17: the grafted family (`tmp/inv/graft_family.pkl`, 162,926 standard matrices: the 4,793 of
+     `graft3_matrices.txt`, their `M[2]`, `M[3]` and every prefix of `M[2]`) was run through the probes of the
+     top hypotheses and of most leaves (`std-has-inv/probe_others_graft.py` and the logs named in the points of
+     [std-has-inv](std-has-inv/README.md)). `VDomU` failed (restated as `VDomN`, 0 failures); every other present
+     statement measured has 0 failures. Not run on the family yet: the probes of `c1-rules`, `c2-base`, `hard-gap`,
+     `bump-weak-src`, `bump-abs`, `upg-abs` separately (their consumers, the drop inputs, hold there), `root-edge`,
+     `moving-comps`, `copy-levels`, `c1-last-dom`, `c2-last-frame`, `fd-inputs` in their own forms.
 4. **Prove the leaves**, in groups that share material:
    - surjectivity: `c1-rules`, `c2-base`;
    - `t = 0`: `abs-weak`, `s2-comp`, `s2-seed-abs`, `s3-comp`, `s3-seed-abs`;

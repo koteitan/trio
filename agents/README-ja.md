@@ -78,6 +78,13 @@
    - 理由: 反例は集合にない形から出た。集合だけで測った葉がいくつもある。分かっていること:
      [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README-ja.md) の主張 `VDomU` は、接いだ行列 59 個で
      破れる（エージェント QN の測定。Lean ではない）。
+   - 2026-11-17 の状態: 接いだ行列の族（`tmp/inv/graft_family.pkl`、標準形 162,926 個: `graft3_matrices.txt` の
+     4,793 個、その `M[2]`・`M[3]`、`M[2]` のすべての接頭辞）で、最上位の仮定と多くの葉の probe を走らせた
+     （`std-has-inv/probe_others_graft.py` と、[std-has-inv](std-has-inv/README-ja.md) のポイントにあるログ）。
+     破れたのは `VDomU` だけ（`VDomN` に言い直し、失敗 0）で、測った今の主張はほかに失敗 0。族でまだ走らせて
+     いないもの: `c1-rules`・`c2-base`・`hard-gap`・`bump-weak-src`・`bump-abs`・`upg-abs` のそれぞれの probe（使う側の
+     落とす補題の入力は族で成り立つ）、`root-edge`・`moving-comps`・`copy-levels`・`c1-last-dom`・`c2-last-frame`・
+     `fd-inputs` のそれぞれの形。
 4. **葉を証明する**。材料を共有する組ごとに:
    - 全射: `c1-rules`、`c2-base`
    - `t = 0`: `abs-weak`、`s2-comp`、`s2-seed-abs`、`s3-comp`、`s3-seed-abs`
