@@ -18,7 +18,7 @@ Lean: `VDomN`, `vDomN_of_vDomU`, `t2VRAK_vDomN_of_vDomU`, `KVRA3 = VDomN ∧ KAG
 
 ## Tree
 
-- 🚨 [shifted-tail](shifted-tail/README.md) — the components of `V′` that occur in `σ(s − V)` but not in the prefix of `V′` kept in `f(s)` are dominated (`VDomTailN`)
+- 🚨 [shifted-tail](shifted-tail/README.md) — the nested subscripts of `s − V` with a low head keep a prefix of `V′` inside the one kept by `f(a)` (`NestedKeepLow`)
 
 ## Points
 

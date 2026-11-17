@@ -18,7 +18,7 @@ Lean: `VDomN`, `vDomN_of_vDomU`, `t2VRAK_vDomN_of_vDomU`, `KVRA3 = VDomN ∧ KAG
 
 ## ツリー
 
-- 🚨 [shifted-tail](shifted-tail/README-ja.md) — `σ(s − V)` に現れ、`f(s)` に残る `V′` の先頭部分にはない `V′` の成分は押さえられる（`VDomTailN`）
+- 🚨 [shifted-tail](shifted-tail/README-ja.md) — 頭の低い `s − V` の入れ子の添字は、`f(a)` が残す先頭部分の中に収まる `V′` の先頭部分を残す（`NestedKeepLow`）
 
 ## ポイント
 

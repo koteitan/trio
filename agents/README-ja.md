@@ -124,7 +124,7 @@
 | 3 → 4 | [t2-absorb](std-has-inv/expand-t2-keeps-inv/t2-below/t2-absorb/README-ja.md) | ❔ | bump の項が下がる bump 型の列でだけ要る。列の実例 4,799,784 個を測って失敗 0 |
 | 3 → 4 | [c2-q-frame](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/README-ja.md) | 🧭 | `C2QCutB`（G3 の切り口）。59,933 組と 652 組で失敗 0。鎖による証明の不変条件を、変わる呼び出しすべてで測った |
 | 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README-ja.md) | ⛔ | **接いだ族で偽**（成分 480 個、2026-11-17）。親の `FDshAt` はそこで成り立つ。`FrameDomW` のもとで `hFD` の帰着を述べ直す。以前: | `FDIn` は `FDInLow2` から出る（項について証明済み）。`hFD`、`hVD`、`hAGP` の第 1 欄の代わりになる。71,373 枠と 190,874 枠で失敗 0 |
-| 3 → 4 | [shifted-tail](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/shifted-tail/README-ja.md) | 🧭 | `VDomTailN`。`VDomN` の残り（codex の作業 12）: `σ(s − V)` にあり、`f(s)` に残る先頭部分にない `V′` の成分。接いだ族に実例はない。入れ子の添字を通る道を測ってある |
+| 3 → 4 | [shifted-tail](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/shifted-tail/README-ja.md) | 🧭 | `NestedKeepLow`。`VDomN` の残り（codex の作業 12・13）: 頭が `V` 以下の `s − V` の入れ子の添字。接いだ族にそういう添字は現れない。現れないことを示せば `hVD` は閉じる（codex の作業 14） |
 | 3 → 4 | [root-edge](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge/README-ja.md) | ⛔ | `RootEdgeWC`。測ったどの実例でも失う項がなく、その理由は分かっていない |
 | 3 → 4 | [moving-comps](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/moving-comps/README-ja.md) | ⛔ | `KG3`。`KG2` の制限（86 集合で失敗 0）。道は見つかっていない |
 | 3 → 4 | [c1-last-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/README-ja.md) | ❔ | 成分 47,942 個で失敗 0。1 歩を証明した第 2 の道がある: 残りは `C1Lit` と `C1LevT` の 2 つ |
@@ -204,7 +204,7 @@
           - 🚨 [copy-levels](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/esc-with-vra/copy-levels/README-ja.md) — 写しの列の段はどれも、元の列の段か、`V` より上の段の像か、`V′` である（`T2VRACopyLev3`）
           - 🟡 [copy-level-vp](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/esc-with-vra/copy-level-vp/README-ja.md) — 守られた写しの列の段 `V′` で、枠は `VSmallRAll` の条件を満たす（`T2VRACopyVp`）
       - 🟡 [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README-ja.md) — 書き換わる写しの枠で、`f(s)` に現れる `V′` の成分は押さえられる（`VDomN`）
-        - 🚨 [shifted-tail](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/shifted-tail/README-ja.md) — `σ(s − V)` に現れ、`f(s)` に残る `V′` の先頭部分にはない `V′` の成分は押さえられる（`VDomTailN`）
+        - 🚨 [shifted-tail](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/shifted-tail/README-ja.md) — 頭の低い `s − V` の入れ子の添字は、`f(a)` が残す先頭部分の中に収まる `V′` の先頭部分を残す（`NestedKeepLow`）
       - 🟡 [kag-prefix](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/README-ja.md) — 写しの枠で `a` と `s − V` の成分は押さえられる（`KAG2P`）
         - 🚨 [root-edge](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge/README-ja.md) — 上げの場合: `v_M(r) + ψ_w(Y)` で失われる `v_M(r)` の加数のうち、`ε_0` 以上で `w` の加数でないものの成分は押さえられる。`w` が `0` でも `v_M(r)` でもないとき（`RootEdgeWC`）
         - ✅ [root-edge-n2](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge-n2/README-ja.md) — すべての写しの枠で `v_P(r) = v_M(r)`。だから `v_P(r) ≠ v_M(r)` の枠での根の辺の主張は成り立つ（`KAEdgeOff`）
@@ -229,7 +229,7 @@
 
 ## ポイント
 
-- 2026-11-17 の状態。最上位の定理は `translation_order_res34` と `translation_surj_res44`（`V3TopVDom.lean`。`V3TopQR.lean` の `res33`・`res43` の `hVD` を `VDomTailN` に狭めたもの）。
+- 2026-11-17 の状態。最上位の定理は `translation_order_res35` と `translation_surj_res45`（`V3TopNested.lean`。`V3TopQR.lean` の `res33`・`res43` の `hVD` を `VDomTailN` に（`res34`・`res44`）、さらに `VDomNested` に狭めたもの）。
   名前空間は `Ytosk.V3Main.SeedPF`。これらは `translation_order_res30`（`V3KAG2Prefix.lean`）と
   `translation_surj_res40`（`V3LbT2Asm.lean`。`V3LBT0B.lean` の `translation_surj_res39` を置き換えた）から、仮定
   `T2VRAQNDom` を除き（`res31`・`res41`、`V3TopQNN.lean`）、種の束 `SeedVFResV3R21` を `SeedVFResV3R22`（欄
