@@ -1,0 +1,91 @@
+"""What the user of hVD needs, on the grafted family (2026-11-17).
+The only user of VDomU is qVRAshK_KVRA3 (V3T2VRAK3.lean, hVpart). It reads VDomU only
+  - at a copy frame that rewrites in N: cv = o(c) = psi(s, y), V < s, the trigger
+    sh B < sh y and Omega_{f a} < psi(f s, sh y), and the high part of sh y is nonzero;
+  - for components g of V' at u that are components of f(s) = V' + sigma(s - V)
+    (the prefix of V' kept in f(s), and the summands of V' met inside sigma(s - V));
+and it needs only
+  NEED: g <= Omega_{f s}  or  g <= sh B  or  g <= app (sh B) Omega_{f s}  or  g <= a component of f(a) at u.
+Frames, levels and helpers as in probe_vdu_graft.py.  Counts:
+  components            every (frame, level, g in comps u V') as in probe_vdu_graft
+  WEAK fails            g fails NEED (the weak VDomU) at any frame
+  ... at a used frame   the frame rewrites with nonzero high part and V < s
+  NEED fails            ... and g is a component of f(s) at u: these are the instances the user reads
+usage: nice -n 15 python3 probe_vdu_need.py FAMILY.pkl [NPROC]"""
+import sys, pickle, collections
+for p in ['/home/koteitan/proofs/trio/tmp/claude', '/home/koteitan/proofs/trio/tools',
+          '/home/koteitan/proofs/trio/tmp/ytosk-handoff/probes/t2-1016b',
+          '/home/koteitan/proofs/trio/tmp/wf/WfDrE', '/home/koteitan/proofs/trio/tmp/wf/WfInvD']:
+    sys.path.insert(0, p)
+from probe_inv2 import SRO
+from probe_inv3_prefix import Ctx, Z, lt, le, comps, split, succ
+from vracopy import sh, shf, frames
+import probe_t2vra_esc as E
+import trio
+from multiprocessing import Pool
+def app(x, y): return y if not x else (x[0], x[1], app(x[2], y))
+def ms(M): return ''.join('(%d,%d,%d)' % tuple(c) for c in M)
+def measure(M):
+    M = [list(c) for c in M]; cnt = collections.Counter(); ex = None
+    x = len(M) - 1
+    if x < 1 or M[x][2] == 0 or not [tuple(c) for c in M] < [tuple(c) for c in SRO]: return cnt, ex
+    C = Ctx(M)
+    if not C.ok: return cnt, ex
+    r = C.e.par(2, x)
+    if r is None: return cnt, ex
+    L = x - r
+    for n in (2, 3):
+        N = trio.expand(M, n); P = trio.expand(M, n - 1)
+        CN, CP = Ctx(N), Ctx(P)
+        if not (CN.ok and CP.ok): continue
+        _, pP = frames(CP)
+        V = CP.v(r); V2 = CN.v(r + L)
+        for i in range(r, len(P)):
+            if not E.le1(CP, r, i): continue
+            cl = CP.CL(i); a = CP.v(i); fa = shf(V, V2, a)
+            for idx, c in enumerate(cl):
+                B = CP.pre(i, cl[:idx]); sB = sh(V, V2, B)
+                s = CP.o(c)[0]
+                used = False
+                if lt(V, s):
+                    fs = shf(V, V2, s)
+                    cy = sh(V, V2, CP.o(c)); s3, y3, _ = cy
+                    trig = lt(sB, y3) and lt((fa, Z, Z), (s3, y3, Z))
+                    hi = split(y3, (succ(s3), Z, Z))[0] != Z
+                    used = trig and hi
+                    wb = app(sB, (fs, Z, Z))
+                for u in pP[i] | {a}:
+                    if not le(u, V): continue
+                    cfa = comps(u, fa)
+                    cfs = comps(u, fs) if used else []
+                    for g in comps(u, V2):
+                        cnt['components'] += 1
+                        if used:
+                            cnt['components at a used frame'] += 1
+                            if g in cfs: cnt['components at a used frame that are components of f(s)'] += 1
+                        ok = le(g, (fa, Z, Z)) or any(le(g, d) for d in cfa) or le(g, sB)
+                        if not ok and used:
+                            ok = le(g, (fs, Z, Z)) or le(g, wb)
+                        if ok: continue
+                        cnt['WEAK fails (any frame)'] += 1
+                        if not used: continue
+                        cnt['WEAK fails at a used frame'] += 1
+                        if g in cfs:
+                            cnt['NEED fails'] += 1
+                            if ex is None: ex = (len(M), ms(M), n, i, c)
+    return cnt, ex
+def work(batch):
+    tot = collections.Counter(); exs = []
+    for M in batch:
+        c, e = measure(M); tot.update(c)
+        if e: exs.append(e)
+    return tot, exs
+if __name__ == '__main__':
+    data = pickle.load(open(sys.argv[1], 'rb'))
+    tot = collections.Counter(); best = []
+    with Pool(int(sys.argv[2]) if len(sys.argv) > 2 else 2) as pool:
+        for c, e in pool.imap_unordered(work, [data[i:i + 50] for i in range(0, len(data), 50)]):
+            tot.update(c); best = sorted(best + e)[:3]
+    print('matrices', len(data))
+    for k, v in sorted(tot.items()): print(v, k)
+    for b in best: print('EX', b)
