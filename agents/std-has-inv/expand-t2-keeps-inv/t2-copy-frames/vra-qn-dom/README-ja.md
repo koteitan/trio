@@ -2,22 +2,21 @@
 
 # vra-qn-dom
 
-qn の場合: `r` の段での `s′ = v_N(q)` の成分（`T2VRAQNDom`）
+qn の場合: `r` の段での `s′ = v_N(q)` の成分を、直した `vra` の形で（`T2VRAQNDomN`）
 
-状態: 🚨 未証明
+状態: ✅ 証明済み
 
 ## 補題
 
 qn の場合（`CL M r = Lc ++ [q]`、`q ≠ r`）。`V = v(r)`、`B = t2B V ρ Lc`、`s′ = qnS M ρ r L q` とする。`M` での `r` の段 `u`（`LevAt M ρ r u`）で `¬ V < u` となるものと、`s′` の段 `u` の成分 `g` について:
 
-`g ≤ Ω_{s′}`、または `g ≤ B`、または `V` の段 `u` の成分 `d` で `g ≤ d`。
+`g ≤ Ω_{s′}`、または `g ≤ B`、または（`u ≠ V` かつ `g ≤ B + Ω_{s′}`）、または `V` の段 `u` の成分 `d` で `g ≤ d`。
 
-**この形の主張は、`Lc ≠ []` のとき、26 列の標準形で偽である**（`Ytosk.AQN.CexV.not_t2VRAQNDom`）。そして最上位の定理の 17 個の順序の残りは、同時には成り立たない（`Ytosk.AQN.Cex.res30_hyps_false`）。最初の 2 つのポイントを見よ。
+これは `N = M[n]` の種の枠 `(r, Lc, q)` での、直した `QVRAt` の上界である: 自分の段 `V` では強く、その下では弱い。未証明の補題を使わずに証明されている（2026-11-17、codex。ここで確かめた）: `t2VRAQNDomN_holds`。`V` より下では弱い形 `t2VRAQNDomW_holds`。`V` では `t2VRAQNDom_of_corner` の証明で、角 `B + g′` の場合を `qn_no_corner_V` で除く。使う側はこれを取る（`t2VRASeed_ofV3UN`・`t2VRASeed_ofV3N`・`t2SeedQNDom_ofFN`・`seedVFResV3R7_ofN`）。最上位の定理 `translation_order_res31` と `translation_surj_res41` は、`res30` と `res40` から仮定 `T2VRAQNDom` を除いたもの（`V3TopQNN.lean`）。
 
-- `Lc = []` のときは、未証明の補題を使わずに証明されている: `t2VRAQNDom_nil`。
-- より弱い形は、どの `Lc` でも成り立ち、未証明の補題を使わずに証明されている（`T2VRAQNDomW`・`t2VRAQNDomW_holds`）: `g ≤ B + Ω_{s′}`、または `V` の段 `u` の成分 `d` で `g ≤ d`。
+前の主張 `T2VRAQNDom`（すべての段で強い上界 `g ≤ Ω_{s′}`、`g ≤ B`、または `V` の成分以下）は、`Lc ≠ []` のとき 26 列の標準形で偽（`Ytosk.AQN.CexV.not_t2VRAQNDom`）。最初のポイントを見よ。`Lc = []` のときは証明されている（`t2VRAQNDom_nil`）。
 
-Lean: `T2VRAQNDom` (`V3T2VRASeed.lean`), `LevAt` (`V3T2VRA.lean`); `V3AQNTerm.lean`, `V3AQNPath.lean`, `V3AQNCorner.lean`, `V3AQNLow.lean`, `V3AQNUntrig.lean`, `V3AQNWeak.lean`, `V3AQNCex.lean`, `V3AQNCexFC.lean`, `V3AQNCexQN.lean`（すべて名前空間 `Ytosk.AQN`）
+Lean: `T2VRAQNDomN`, `t2VRAQNDomN_holds`, `t2VRASeed_ofV3UN`, `t2VRASeed_ofV3N`, `t2SeedQNDom_ofFN`, `seedVFResV3R7_ofN` (`V3AQNSeedN.lean`)、`translation_order_res31`, `translation_surj_res41` (`V3TopQNN.lean`)、前の `T2VRAQNDom` (`V3T2VRASeed.lean`)、`T2VRAQNDomW` (`V3AQNWeak.lean`)、`LevAt` (`V3T2VRA.lean`)、`V3AQNTerm.lean`, `V3AQNPath.lean`, `V3AQNCorner.lean`, `V3AQNLow.lean`, `V3AQNUntrig.lean`, `V3AQNCex.lean`, `V3AQNCexFC.lean`, `V3AQNCexQN.lean`（名前空間 `Ytosk.AQN`）
 
 ## ツリー
 

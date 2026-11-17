@@ -53,15 +53,17 @@
      書き換える宣言は `frame-holds/refactor.md` にある）。種の束の欄 `pf.qr` も除く。その唯一の使い手には
      要らない（[qr-no-switch](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qr-no-switch/README-ja.md)。組み立ての
      下書きは `qr-no-switch/draft_assembly_noqr.lean`）。
-   - そのあと、[qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README-ja.md) と
-     [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README-ja.md) を述べ直す。今の形は、
-     接いだ標準形で偽である。
-   - 2026-11-16 の trio の枠の終わりの状態（詳しくは [std-has-inv](std-has-inv/README-ja.md) のポイント）:
-     直した欄は、`vra` = 自分の段で強く、それより下で `g ≤ B + Ω_s`、`fc` = `FrameDomW`。接いだ行列の族（標準形
-     162,926 個）で、直した不変条件のすべての欄と、落とす補題のすべての入力が成り立つ。Lean: ブランチ `inv-repair`
-     （作業ツリー `tmp/inv/wt`）は新しい `vra` で全体がビルドできる。`fc` の分はそこに合わせたが、ビルドはまだ緑で
-     ない（残り: 写しのずらしで `FrameDomW` を運ぶこと）。新しい問題: 残り `hVD`（`VDomU`、葉 `v-dom`）は族の
-     成分 476 個で、弱い形でも破れる。使う側が要る条件に置き換える必要がある。
+   - そのあと、[qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README-ja.md) を述べ直す。今の
+     形は、接いだ標準形で偽である（[vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README-ja.md)
+     は済んだ）。
+   - 2026-11-17 の状態（詳しくは [std-has-inv](std-has-inv/README-ja.md) のポイント）: 直した不変条件が main に
+     入った（合流 `9859baef`）。`vra` は自分の段で強く、その下では `g ≤ B + Ω_s`。`fc` は `FrameDomW`。全体の
+     ビルドは緑。接いだ行列の族（標準形 162,926 個）で、そのすべての欄と、落とす補題のすべての入力が成り立つ。
+     同じ段で済んだこと: `hVD` を、ただ 1 つの使う側が読む形 `VDomN` に言い直した（族で失敗 0。葉
+     [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README-ja.md)）。`vra-qn-dom` は直した形で証明
+     した。だから最上位の定理 `translation_order_res31` と `translation_surj_res41` には、もう仮定 `T2VRAQNDom`
+     がない。ステップ 1 の残り: `qn-dom-f`（`SeedVFResV3R21` の欄 `qnDomF`。今の形はまだ偽）、`frame-unused`、
+     `qr-no-switch`。
 2. **[lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README-ja.md)（`HCntRoot2`）を組み立てる。** 2026-11-16 に codex が
    書き、取りまとめ役が確かめて済んだ: `V3LbT2Asm.lean`（`LbT2Asm.hCntRoot2_of_leaves`、`LbT2Asm.hCntRoot2_res`）と、
    `HCntRoot2` の代わりに葉 `c1-rules`・`c2-base` を取る最上位の定理 `translation_surj_res40`。`lb-t2` は 🟡。
@@ -76,7 +78,7 @@
    - `t = 0`: `abs-weak`、`s2-comp`、`s2-seed-abs`、`s3-comp`、`s3-seed-abs`
    - `t = 1`: `t1-qr-inputs`、`keep-upg`、`qn-bad-calls`、`qn-closure-frames`、`qn-carry`
    - すべての標準形について: `frame-qn`、`frame-leaf`、`hard-gap`、`bump-weak-src`、`bump-abs`、`upg-abs`
-   - `t = 2`: `t2-seed-facts`、`t2-absorb`、`c2-q-frame`。`fd-inputs`、`absorbed-at-base`、`root-edge`、
+   - `t = 2`: `t2-seed-facts`、`t2-absorb`、`c2-q-frame`。`fd-inputs`、`v-dom`、`root-edge`、
      `moving-comps`。`c1-last-dom`、`c2-last-frame`、`copy-levels`
 5. **目的。** 🚨 と ❌ がなくなれば、2 つの最上位の定理は仮定を持たず、`eval` は順序同型である。
 
@@ -90,7 +92,6 @@
 | 1 | [frame-unused](std-has-inv/frame-holds/frame-unused/README-ja.md) | 🧭 | 証明しない: 6 つの欄を読む宣言はない（Lean で確認）。`Inv3V3` から除けば消える |
 | 1 | [qr-no-switch](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qr-no-switch/README-ja.md) | ⛔ | 要らない: 唯一の使い手 `qr_w1_of` はこれなしで成り立つ（`qr_w1_free`）。`pf.qr` なしで種の束を組み立てれば消える。反例は知られていない |
 | 1 | [qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README-ja.md) | ⛔ | 今の形は 25 列の標準形で偽（`AQN.CexF.not_t2SeedQNDomF`）。弱い形は証明済み（`t2SeedQNDomFW_holds`）。直した不変条件で述べ直す |
-| 1 | [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README-ja.md) | ⛔ | `Lc ≠ []` で 26 列の標準形で偽（`AQN.CexV.not_t2VRAQNDom`）。`Lc = []` の場合と弱い形 `T2VRAQNDomW` は証明済み |
 | 3 → 4 | [c1-rules](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/bump-c/c1-rules/README-ja.md) | 🧭 | `q` からの流れの枠の規則 2 つ（`C1RuleCA`、`C1RuleBA`）。`A` と `A.take x` についての主張。規則の実例 約 86,000 個で失敗 0。枠の補題を 1 つ証明済み（`c1RuleC_frame`） |
 | 3 → 4 | [c2-base](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/bump-c/c2-base/README-ja.md) | ❔ | 場合 C2 の基 `(o, r)` での関係。4,080 組で失敗 0。先に C2 の値の定理 `X_n = sh^(n−1)(X_1)` を示す |
 | 3 → 4 | [abs-weak](std-has-inv/expand-t0-keeps-inv/t0-absorb/abs-weak/README-ja.md) | ❔ | `T0AbsWeakRes4`。534,616 行列の標本で、吸収が破れる 23 列のすべてで悪い形 `BadShape1` が成り立つ |
@@ -113,7 +114,7 @@
 | 3 → 4 | [t2-absorb](std-has-inv/expand-t2-keeps-inv/t2-below/t2-absorb/README-ja.md) | ❔ | bump の項が下がる bump 型の列でだけ要る。列の実例 4,799,784 個を測って失敗 0 |
 | 3 → 4 | [c2-q-frame](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/README-ja.md) | 🧭 | `C2QCutB`（G3 の切り口）。59,933 組と 652 組で失敗 0。鎖による証明の不変条件を、変わる呼び出しすべてで測った |
 | 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README-ja.md) | ❔ | `FDIn` は `FDInLow2` から出る（項について証明済み）。`hFD`、`hVD`、`hAGP` の第 1 欄の代わりになる。71,373 枠と 190,874 枠で失敗 0 |
-| 3 → 4 | [absorbed-at-base](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/absorbed-at-base/README-ja.md) | ⛔ | `VDomUR3`。実例が少ない（24 個と 51 個）。親の主張 `VDomU` は接いだ行列の族の成分 476 個で、弱い形でも破れる（測定） |
+| 3 → 4 | [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README-ja.md) | ❔ | `VDomN`。2026-11-17 に、ただ 1 つの使う側が読む形に言い直した。接いだ族の成分 678,685 個で失敗 0。前の帰着は偽の `VDomU` を通る |
 | 3 → 4 | [root-edge](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge/README-ja.md) | ⛔ | `RootEdgeWC`。測ったどの実例でも失う項がなく、その理由は分かっていない |
 | 3 → 4 | [moving-comps](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/moving-comps/README-ja.md) | ⛔ | `KG3`。`KG2` の制限（86 集合で失敗 0）。道は見つかっていない |
 | 3 → 4 | [c1-last-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/README-ja.md) | ❔ | 成分 47,942 個で失敗 0。1 歩を証明した第 2 の道がある: 残りは `C1Lit` と `C1LevT` の 2 つ |
@@ -134,7 +135,7 @@
 ツリーの全体（ほかの README は直接の子だけを載せる）:
 
 - ✅ [eval-defined](eval-defined/README-ja.md) — 標準形 `M ≠ SRO` で `eval(M)` が定まる
-- ❌ [std-has-inv](std-has-inv/README-ja.md) — 標準形 `M`（`≠ SRO`、`≠ []`）は値の不変条件 `Inv3V3` を持ち、`eval(M[n]) < eval(M)`
+- 🟡 [std-has-inv](std-has-inv/README-ja.md) — 標準形 `M`（`≠ SRO`、`≠ []`）は値の不変条件 `Inv3V3` を持ち、`eval(M[n]) < eval(M)`
   - ✅ [base-has-inv](std-has-inv/base-has-inv/README-ja.md) — `SRO[n]` は不変条件を持つ
   - 🟡 [frame-holds](std-has-inv/frame-holds/README-ja.md) — 最後の列の枠の欄と葉の条件が、すべての標準形で成り立つ（`HFrameV3`）
     - 🚨 [frame-qn](std-has-inv/frame-holds/frame-qn/README-ja.md) — 枠 `t = 1`・`q ≠ r` の 3 欄が、すべての標準形で成り立つ（`HFrameQN`）
@@ -185,7 +186,7 @@
     - 🟡 [t2-copy-frames](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/README-ja.md) — `M[n]` の写しの枠が成分の条件を満たす
       - 🟡 [fd-shift](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/README-ja.md) — 本当の写しの枠で、`FrameDom` はシフトで保たれる（`FDshAt`）
         - 🚨 [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README-ja.md) — 書き換える写しの枠で、`V′` と `V` の成分は `f(a)` で押さえられる（`FDIn`。`FDInLow2` に狭めた）
-      - 🚨 [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README-ja.md) — qn の場合: `r` の段での `s′ = v_N(q)` の成分（`T2VRAQNDom`）
+      - ✅ [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README-ja.md) — qn の場合: `r` の段での `s′ = v_N(q)` の成分を、直した `vra` の形で（`T2VRAQNDomN`）
       - 🟡 [vra-seed-c](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/README-ja.md) — C の場合: `M[n]` での `r` の枠が `VSmallRAll` の条件を満たす（`T2VRASeedC`）
         - 🚨 [c1-last-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/README-ja.md) — C1 の場合: `M` での `r` の段で、`s′ = qnS` の成分は押さえられる（`T2VRACDomT`）
         - 🚨 [c2-last-frame](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c2-last-frame/README-ja.md) — C2 の場合: `M[n]` での `q` の枠が `VSmallRAll` の条件を満たす（`T2VRASeedCLast2`）
@@ -193,8 +194,7 @@
         - 🟡 [esc-with-vra](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/esc-with-vra/README-ja.md) — `M[n − 1]` の `VSmallRAll` を仮定に加えた、写しの列の段についての主張（`T2VRACopyEsc4`）
           - 🚨 [copy-levels](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/esc-with-vra/copy-levels/README-ja.md) — 写しの列の段はどれも、元の列の段か、`V` より上の段の像か、`V′` である（`T2VRACopyLev3`）
           - 🟡 [copy-level-vp](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/esc-with-vra/copy-level-vp/README-ja.md) — 守られた写しの列の段 `V′` で、枠は `VSmallRAll` の条件を満たす（`T2VRACopyVp`）
-      - 🟡 [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README-ja.md) — 写しの枠で `V′` の成分は押さえられる（`VDomU`）
-        - 🚨 [absorbed-at-base](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/absorbed-at-base/README-ja.md) — 下りの底で吸収される `V′` の加数のうち `ε_0` 以上のものの成分は押さえられる（`VDomUR3`）
+      - 🚨 [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README-ja.md) — 書き換わる写しの枠で、`f(s)` に現れる `V′` の成分は押さえられる（`VDomN`）
       - 🟡 [kag-prefix](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/README-ja.md) — 写しの枠で `a` と `s − V` の成分は押さえられる（`KAG2P`）
         - 🚨 [root-edge](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge/README-ja.md) — 上げの場合: `v_M(r) + ψ_w(Y)` で失われる `v_M(r)` の加数のうち、`ε_0` 以上で `w` の加数でないものの成分は押さえられる。`w` が `0` でも `v_M(r)` でもないとき（`RootEdgeWC`）
         - ✅ [root-edge-n2](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge-n2/README-ja.md) — すべての写しの枠で `v_P(r) = v_M(r)`。だから `v_P(r) ≠ v_M(r)` の枠での根の辺の主張は成り立つ（`KAEdgeOff`）
@@ -219,13 +219,16 @@
 
 ## ポイント
 
-- 2026-11-16 の状態。最上位の定理は `translation_order_res30`（`V3KAG2Prefix.lean`）と
-  `translation_surj_res40`（`V3LbT2Asm.lean`。`V3LBT0B.lean` の `translation_surj_res39` を置き換える）。名前空間は `Ytosk.V3Main.SeedPF`。全体のビルドは通っていて
-  （1608 jobs）、`sorry` はなく、公理は `propext`・`Classical.choice`・`Quot.sound`。
-- **2 つの最上位の定理の仮定は、すべて同時には成り立たない**: `std-has-inv` は偽（❌）で、
-  `Ytosk.AQN.Cex.res30_hyps_false` が 17 個の順序の残りから `False` を導く。`Inv3V3` を直すまで、どちらの定理も
-  空虚である（`## 計画` のステップ 1）。
-- 2 つの定理の仮定は、「順序保存の残り」17 個（`std-has-inv` の下。`SeedVFResV3R21` は 3 つのディレクトリに
+- 2026-11-17 の状態。最上位の定理は `translation_order_res31` と `translation_surj_res41`（`V3TopQNN.lean`）。
+  名前空間は `Ytosk.V3Main.SeedPF`。これらは `translation_order_res30`（`V3KAG2Prefix.lean`）と
+  `translation_surj_res40`（`V3LbT2Asm.lean`。`V3LBT0B.lean` の `translation_surj_res39` を置き換えた）から、仮定
+  `T2VRAQNDom` を除いたもの。全体のビルドは通っていて（1612 jobs）、`sorry` はなく、公理は `propext`・
+  `Classical.choice`・`Quot.sound`。`Inv3V3` は直した不変条件（`## 計画` のステップ 1）。
+- **最上位の定理はまだ空虚である**: 仮定 `SeedVFResV3R21` の欄 `qnDomF`（`T2SeedQNDomF`、葉 `qn-dom-f`）は、
+  接いだ標準形 `CexF.M` で偽（`AQN.CexF.not_t2SeedQNDomF`）。そして直した不変条件のすべての欄は、そういう行列を
+  含む接いだ族で成り立つ（測定）。前の、矛盾を示す証明 `res30_hyps_false` は前の `Inv3V3` についてのもので、
+  直したときに消した。
+- 2 つの定理の仮定は、「順序保存の残り」16 個（`std-has-inv` の下。`SeedVFResV3R21` は 3 つのディレクトリに
   分けてある）と、`HCntRoot2`（`eval-surjective/fsd-lower-bound/lb-t2`）である。2026-11-15 のワークフローが、
   その多くを Lean で今のツリーの狭い葉に帰着した（新しいファイル `Ytosk/lean/Ytosk/V3A<Tag>*.lean` 153 個、
   名前空間 `Ytosk.A<Tag>`）。いくつかのエージェントは、自分の定理が古い仮定の代わりに最上位の定理に入ることを

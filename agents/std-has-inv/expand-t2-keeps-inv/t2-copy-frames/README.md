@@ -15,10 +15,10 @@ Lean: `t2VRAV2_of`, `T2VRAK` (`V3T2VRA.lean`), `qVRAshK_KVRA` (`V3T2VRAK.lean`),
 ## Tree
 
 - 🟡 [fd-shift](fd-shift/README.md) — `FrameDom` is preserved by the shift at each real copy frame (`FDshAt`)
-- 🚨 [vra-qn-dom](vra-qn-dom/README.md) — case qn: the components of `s′ = v_N(q)` at the levels of `r` (`T2VRAQNDom`)
+- ✅ [vra-qn-dom](vra-qn-dom/README.md) — case qn: the components of `s′ = v_N(q)` at the levels of `r`, in the form of the repaired `vra` (`T2VRAQNDomN`)
 - 🟡 [vra-seed-c](vra-seed-c/README.md) — case C: the frames of `r` in `M[n]` satisfy the condition of `VSmallRAll` (`T2VRASeedC`)
 - 🟡 [vra-copy-esc](vra-copy-esc/README.md) — a component of a copy frame that escapes the three bounds lies at a level of the source column (`T2VRACopyEsc2`)
-- 🟡 [v-dom](v-dom/README.md) — the components of `V′` are dominated at each copy frame (`VDomU`)
+- 🚨 [v-dom](v-dom/README.md) — at each rewriting copy frame, the components of `V′` that occur in `f(s)` are dominated (`VDomN`)
 - 🟡 [kag-prefix](kag-prefix/README.md) — the components of `a` and of `s − V` are dominated at each copy frame (`KAG2P`)
 
 ## Points

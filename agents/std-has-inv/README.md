@@ -4,7 +4,7 @@
 
 every standard `M` (`≠ SRO`, `≠ []`) carries the value invariant `Inv3V3`, and `eval(M[n]) < eval(M)`
 
-Status: ❌ false (refuted in Lean)
+Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 ## Lemma
 
@@ -25,7 +25,8 @@ Lean: `inv3V3_all`, `ExpOutV3`, `StepCtx3`, `ctx3` (`V3MainV3.lean`), `Inv3V3` (
 
 ## Points
 
-- **The first sentence of the lemma is false** (2026-11-16, agent QN of the workflow of 2026-11-15; checked again by the orchestrator). `Ytosk.AQN.Cex.not_inv3V3` (`V3AQNCex.lean`): the standard matrix `N` =
+- **State on 2026-11-17: `Inv3V3` is repaired in main** (merge `9859baef`). The field `vra` is strong at the own level and `g ≤ B + Ω_s` below it; the field `fc` is `FrameDomW` (`FrameDom` only at `C ≥ B + Ω_s`). The full build is green and the top theorems keep their statements. The counterexample `N` below refutes only the former strong fields; `V3AQNCex.lean` and `V3AQNCexFC.lean` record it against `VSmallRAllStrong` and `FrameClosedStrong`. No counterexample to the repaired invariant is known: every field holds on the grafted family (points below). Two top hypotheses were changed in the same step: `hVD` is now `VDomN`, the form its only user reads (`expand-t2-keeps-inv/t2-copy-frames/v-dom`), and `T2VRAQNDom` is no longer a hypothesis (`vra-qn-dom` is proved in the repaired form; top theorems `translation_order_res31`, `translation_surj_res41`). The repaired `hFD` (`FDshAt` with `FrameDomW`) has 0 failures at the 89,089 rewriting copy frames of the grafted family (`probe_fdsh_graft.py`, `fdsh_graft.log`). A hypothesis known to be false in its present form is still in the top theorems: the field `qnDomF` (`T2SeedQNDomF`, `expand-t2-keeps-inv/t2-seed-frames/qn-dom-f`) of `SeedVFResV3R21`, so the top theorems are still vacuous.
+- **The first sentence was false for the former `Inv3V3`** (2026-11-16, agent QN of the workflow of 2026-11-15; checked again by the orchestrator). `Ytosk.AQN.Cex.not_inv3V3` (`V3AQNCex.lean`): the standard matrix `N` =
   `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,0)(7,3,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(7,1,0)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,2,1)(10,2,0)(11,3,0)(6,2,1)(3,2,0)(4,3,1)(5,3,1)(6,1,0)(7,2,1)(8,2,0)(9,3,0)(4,3,1)`
   (33 columns; `Std N` by 152 expansions from SRO, computed by `decide`; yaBMS: standard, below SRO) has no valuation with `Inv3V3`. The fields that fail are `vra` (`VSmallRAll`, `not_vsmallRAll`) and `fc` (`FrameClosed`, `V3AQNCexFC.lean`), at the frame `(4, 11)` and the path level `0`.
   - Consequence: the 17 order residuals are jointly inconsistent (`Ytosk.AQN.Cex.res30_hyps_false`). The top theorems `translation_order_res30` and `translation_surj_res39` have hypotheses that cannot all hold. Every 🟡 in the tree that depends on this lemma is an implication from a false statement until `Inv3V3` is repaired.

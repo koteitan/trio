@@ -2,22 +2,21 @@
 
 # vra-qn-dom
 
-case qn: the components of `s′ = v_N(q)` at the levels of `r` (`T2VRAQNDom`)
+case qn: the components of `s′ = v_N(q)` at the levels of `r`, in the form of the repaired `vra` (`T2VRAQNDomN`)
 
-Status: 🚨 open
+Status: ✅ proved
 
 ## Lemma
 
 Case qn (`CL M r = Lc ++ [q]`, `q ≠ r`). Let `V = v(r)`, `B = t2B V ρ Lc`, `s′ = qnS M ρ r L q`. For every level `u` of `r` in `M` (`LevAt M ρ r u`) with `¬ V < u` and every component `g` of `s′` at `u`:
 
-`g ≤ Ω_{s′}`, or `g ≤ B`, or `g ≤ d` for a component `d` of `V` at `u`.
+`g ≤ Ω_{s′}`, or `g ≤ B`, or (`u ≠ V` and `g ≤ B + Ω_{s′}`), or `g ≤ d` for a component `d` of `V` at `u`.
 
-**In this form the statement is false for `Lc ≠ []`** on a standard matrix of 26 columns (`Ytosk.AQN.CexV.not_t2VRAQNDom`), and the 17 order residuals of the top theorem cannot all hold (`Ytosk.AQN.Cex.res30_hyps_false`). See the first two points.
+This is the bound of the repaired `QVRAt` at the seed frame `(r, Lc, q)` of `N = M[n]`: strong at the own level `V`, weak below it. Proved with no open lemma (2026-11-17, codex; checked here): `t2VRAQNDomN_holds`. Below `V` it is the weak form `t2VRAQNDomW_holds`; at `V` it is the proof of `t2VRAQNDom_of_corner` with the corner case `B + g′` excluded by `qn_no_corner_V`. Its users take it (`t2VRASeed_ofV3UN`, `t2VRASeed_ofV3N`, `t2SeedQNDom_ofFN`, `seedVFResV3R7_ofN`), and the top theorems `translation_order_res31` and `translation_surj_res41` are `res30` and `res40` without the hypothesis `T2VRAQNDom` (`V3TopQNN.lean`).
 
-- For `Lc = []` the statement is proved with no open lemma: `t2VRAQNDom_nil`.
-- A weaker form holds for every `Lc` and is proved with no open lemma (`T2VRAQNDomW`, `t2VRAQNDomW_holds`): `g ≤ B + Ω_{s′}`, or `g ≤ d` for a component `d` of `V` at `u`.
+The former statement `T2VRAQNDom` (the strong bound `g ≤ Ω_{s′}`, `g ≤ B` or below a component of `V` at every level) is false for `Lc ≠ []` on a standard matrix of 26 columns (`Ytosk.AQN.CexV.not_t2VRAQNDom`); see the first points. For `Lc = []` it is proved (`t2VRAQNDom_nil`).
 
-Lean: `T2VRAQNDom` (`V3T2VRASeed.lean`), `LevAt` (`V3T2VRA.lean`); `V3AQNTerm.lean`, `V3AQNPath.lean`, `V3AQNCorner.lean`, `V3AQNLow.lean`, `V3AQNUntrig.lean`, `V3AQNWeak.lean`, `V3AQNCex.lean`, `V3AQNCexFC.lean`, `V3AQNCexQN.lean` (all in the namespace `Ytosk.AQN`)
+Lean: `T2VRAQNDomN`, `t2VRAQNDomN_holds`, `t2VRASeed_ofV3UN`, `t2VRASeed_ofV3N`, `t2SeedQNDom_ofFN`, `seedVFResV3R7_ofN` (`V3AQNSeedN.lean`); `translation_order_res31`, `translation_surj_res41` (`V3TopQNN.lean`); the former `T2VRAQNDom` (`V3T2VRASeed.lean`), `T2VRAQNDomW` (`V3AQNWeak.lean`), `LevAt` (`V3T2VRA.lean`); `V3AQNTerm.lean`, `V3AQNPath.lean`, `V3AQNCorner.lean`, `V3AQNLow.lean`, `V3AQNUntrig.lean`, `V3AQNCex.lean`, `V3AQNCexFC.lean`, `V3AQNCexQN.lean` (namespace `Ytosk.AQN`)
 
 ## Tree
 

@@ -58,16 +58,17 @@ How far an open lemma has been tried. This is separate from the status mark: eve
      the declarations to edit are in `frame-holds/refactor.md`), and drop the field `pf.qr` of the seed bundle,
      which its only consumer does not need ([qr-no-switch](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qr-no-switch/README.md);
      a draft of the assembly is `qr-no-switch/draft_assembly_noqr.lean`).
-   - Then restate [qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README.md) and
-     [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README.md), whose present forms are
-     false at grafted standard matrices.
-   - State at the end of the trio slot of 2026-11-16 (details in the points of [std-has-inv](std-has-inv/README.md)):
-     the repaired fields are `vra` = strong at the own level, `g ≤ B + Ω_s` below it, and `fc` = `FrameDomW`. On the
-     grafted family (162,926 standard matrices) every field of the repaired invariant and every input of the drop
-     lemma holds. In Lean: branch `inv-repair` (worktree `tmp/inv/wt`) builds in full with the new `vra`; the `fc`
-     part is merged into it and its build is not yet green (open: the transport of `FrameDomW` under the shift of a
-     copy). New problem: the residual `hVD` (`VDomU`, leaf `v-dom`) fails at 476 components of the family, also in
-     the weak form, so it has to be replaced by the condition its user needs.
+   - Then restate [qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README.md), whose present
+     form is false at grafted standard matrices ([vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README.md)
+     is done).
+   - State on 2026-11-17 (details in the points of [std-has-inv](std-has-inv/README.md)): the repaired invariant is
+     in main (merge `9859baef`): `vra` is strong at the own level and `g ≤ B + Ω_s` below it, `fc` is `FrameDomW`.
+     The full build is green. On the grafted family (162,926 standard matrices) every field of it and every input
+     of the drop lemma holds. Done in the same step: `hVD` is restated as `VDomN`, the form its only user reads
+     (0 failures on the family; leaf [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README.md)), and
+     `vra-qn-dom` is proved in the repaired form, so the top theorems `translation_order_res31` and
+     `translation_surj_res41` no longer have the hypothesis `T2VRAQNDom`. Left in step 1: `qn-dom-f` (the field
+     `qnDomF` of `SeedVFResV3R21`, still false in its present form), `frame-unused` and `qr-no-switch`.
 2. **Assemble [lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README.md)** (`HCntRoot2`). Done on 2026-11-16 by codex,
    checked here: `V3LbT2Asm.lean` (`LbT2Asm.hCntRoot2_of_leaves`, `LbT2Asm.hCntRoot2_res`) and the top theorem
    `translation_surj_res40`, which takes the leaves `c1-rules` and `c2-base` in place of `HCntRoot2`. `lb-t2` is 🟡.
@@ -82,7 +83,7 @@ How far an open lemma has been tried. This is separate from the status mark: eve
    - `t = 0`: `abs-weak`, `s2-comp`, `s2-seed-abs`, `s3-comp`, `s3-seed-abs`;
    - `t = 1`: `t1-qr-inputs`, `keep-upg`, `qn-bad-calls`, `qn-closure-frames`, `qn-carry`;
    - over all standard matrices: `frame-qn`, `frame-leaf`, `hard-gap`, `bump-weak-src`, `bump-abs`, `upg-abs`;
-   - `t = 2`: `t2-seed-facts`, `t2-absorb`, `c2-q-frame`; `fd-inputs`, `absorbed-at-base`, `root-edge`,
+   - `t = 2`: `t2-seed-facts`, `t2-absorb`, `c2-q-frame`; `fd-inputs`, `v-dom`, `root-edge`,
      `moving-comps`; `c1-last-dom`, `c2-last-frame`, `copy-levels`.
 5. **Goal.** When no 🚨 and no ❌ is left, the two top theorems have no hypothesis, and `eval` is an order
    isomorphism.
@@ -97,7 +98,6 @@ step 4.
 | 1 | [frame-unused](std-has-inv/frame-holds/frame-unused/README.md) | 🧭 | Not to be proved: no declaration reads the six fields (checked in Lean). It disappears when they are removed from `Inv3V3` |
 | 1 | [qr-no-switch](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qr-no-switch/README.md) | ⛔ | Not needed: its only consumer `qr_w1_of` holds without it (`qr_w1_free`). It disappears when the seed bundle is assembled without `pf.qr`. No counterexample known |
 | 1 | [qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README.md) | ⛔ | False in its present form at a standard 25-column matrix (`AQN.CexF.not_t2SeedQNDomF`). Weak form proved (`t2SeedQNDomFW_holds`). Restate it with the repaired invariant |
-| 1 | [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README.md) | ⛔ | False for `Lc ≠ []` at a standard 26-column matrix (`AQN.CexV.not_t2VRAQNDom`). Proved for `Lc = []` and in the weak form `T2VRAQNDomW` |
 | 3 → 4 | [c1-rules](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/bump-c/c1-rules/README.md) | 🧭 | Two frame rules of the flow from `q` (`C1RuleCA`, `C1RuleBA`), about `A` and `A.take x`; about 86,000 rule instances, 0 failures. One frame lemma proved (`c1RuleC_frame`) |
 | 3 → 4 | [c2-base](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/bump-c/c2-base/README.md) | ❔ | The relation at the base `(o, r)` in case C2; 4,080 pairs, 0 failures. First a value theorem `X_n = sh^(n−1)(X_1)` for C2 |
 | 3 → 4 | [abs-weak](std-has-inv/expand-t0-keeps-inv/t0-absorb/abs-weak/README.md) | ❔ | `T0AbsWeakRes4`; on a sample of 534,616 matrices the bad shape `BadShape1` holds at all 23 columns where the absorption fails |
@@ -120,7 +120,7 @@ step 4.
 | 3 → 4 | [t2-absorb](std-has-inv/expand-t2-keeps-inv/t2-below/t2-absorb/README.md) | ❔ | Needed only at bump-type columns whose bump term goes down; 4,799,784 column instances measured, 0 failures |
 | 3 → 4 | [c2-q-frame](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/README.md) | 🧭 | `C2QCutB` (a G3 cut); 59,933 pairs plus 652, 0 failures; the invariant of a chain proof is measured at every changed call |
 | 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README.md) | ❔ | `FDIn` from `FDInLow2` (proved for terms); it would replace `hFD`, `hVD` and the first field of `hAGP`; 0 failures on 71,373 + 190,874 frames |
-| 3 → 4 | [absorbed-at-base](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/absorbed-at-base/README.md) | ⛔ | `VDomUR3`; few instances (24 and 51). Its parent statement `VDomU` fails at 476 components of the grafted family, also in the weak form (measured) |
+| 3 → 4 | [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README.md) | ❔ | `VDomN`, restated on 2026-11-17 as what its only user reads; 0 failures at 678,685 components of the grafted family. The old reduction goes through the false `VDomU` |
 | 3 → 4 | [root-edge](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge/README.md) | ⛔ | `RootEdgeWC`; in every measured instance no summand is lost, and why is not understood |
 | 3 → 4 | [moving-comps](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/moving-comps/README.md) | ⛔ | `KG3`, a restriction of `KG2` (0 failures on the 86 sets); no route found |
 | 3 → 4 | [c1-last-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/README.md) | ❔ | 47,942 components, 0 failures. A second route with one step proved: two residuals `C1Lit`, `C1LevT` |
@@ -143,7 +143,7 @@ Marks:
 The whole tree (every other README lists only its direct children):
 
 - ✅ [eval-defined](eval-defined/README.md) — `eval(M)` is defined for every standard `M ≠ SRO`
-- ❌ [std-has-inv](std-has-inv/README.md) — every standard `M` (`≠ SRO`, `≠ []`) carries the value invariant `Inv3V3`, and `eval(M[n]) < eval(M)`
+- 🟡 [std-has-inv](std-has-inv/README.md) — every standard `M` (`≠ SRO`, `≠ []`) carries the value invariant `Inv3V3`, and `eval(M[n]) < eval(M)`
   - ✅ [base-has-inv](std-has-inv/base-has-inv/README.md) — `SRO[n]` has the invariant
   - 🟡 [frame-holds](std-has-inv/frame-holds/README.md) — the frame fields of the last column and the leaf conditions hold at every standard matrix (`HFrameV3`)
     - 🚨 [frame-qn](std-has-inv/frame-holds/frame-qn/README.md) — the three fields of the frame `t = 1`, `q ≠ r` hold at every standard matrix (`HFrameQN`)
@@ -194,7 +194,7 @@ The whole tree (every other README lists only its direct children):
     - 🟡 [t2-copy-frames](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/README.md) — the frames of the copies in `M[n]` satisfy the component conditions
       - 🟡 [fd-shift](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/README.md) — `FrameDom` is preserved by the shift at each real copy frame (`FDshAt`)
         - 🚨 [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README.md) — at a rewriting copy frame the components of `V′` and of `V` are dominated in `f(a)` (`FDIn`, narrowed to `FDInLow2`)
-      - 🚨 [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README.md) — case qn: the components of `s′ = v_N(q)` at the levels of `r` (`T2VRAQNDom`)
+      - ✅ [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README.md) — case qn: the components of `s′ = v_N(q)` at the levels of `r`, in the form of the repaired `vra` (`T2VRAQNDomN`)
       - 🟡 [vra-seed-c](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/README.md) — case C: the frames of `r` in `M[n]` satisfy the condition of `VSmallRAll` (`T2VRASeedC`)
         - 🚨 [c1-last-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/README.md) — case C1: the components of `s′ = qnS` at the levels of `r` in `M` are dominated (`T2VRACDomT`)
         - 🚨 [c2-last-frame](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c2-last-frame/README.md) — case C2: the frame of `q` in `M[n]` satisfies the condition of `VSmallRAll` (`T2VRASeedCLast2`)
@@ -202,8 +202,7 @@ The whole tree (every other README lists only its direct children):
         - 🟡 [esc-with-vra](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/esc-with-vra/README.md) — the levels of the copy columns, with `VSmallRAll` of `M[n − 1]` as a hypothesis (`T2VRACopyEsc4`)
           - 🚨 [copy-levels](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/esc-with-vra/copy-levels/README.md) — every level of a copy column is a level of the source column, the image of one above `V`, or `V′` (`T2VRACopyLev3`)
           - 🟡 [copy-level-vp](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/esc-with-vra/copy-level-vp/README.md) — at the level `V′` of a guarded copy column the frame satisfies the condition of `VSmallRAll` (`T2VRACopyVp`)
-      - 🟡 [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README.md) — the components of `V′` are dominated at each copy frame (`VDomU`)
-        - 🚨 [absorbed-at-base](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/absorbed-at-base/README.md) — the components of the summands `≥ ε_0` of `V′` that are absorbed at the base of the descent are dominated (`VDomUR3`)
+      - 🚨 [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README.md) — at each rewriting copy frame, the components of `V′` that occur in `f(s)` are dominated (`VDomN`)
       - 🟡 [kag-prefix](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/README.md) — the components of `a` and of `s − V` are dominated at each copy frame (`KAG2P`)
         - 🚨 [root-edge](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge/README.md) — upgrade case: the components of the summands `≥ ε_0` of `v_M(r)` that are lost in `v_M(r) + ψ_w(Y)` and are not summands of `w` are dominated, when `w` is neither `0` nor `v_M(r)` (`RootEdgeWC`)
         - ✅ [root-edge-n2](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge-n2/README.md) — at every copy frame `v_P(r) = v_M(r)`, so the root edge at the frames with `v_P(r) ≠ v_M(r)` holds (`KAEdgeOff`)
@@ -228,13 +227,17 @@ The whole tree (every other README lists only its direct children):
 
 ## Points
 
-- State on 2026-11-16. The top theorems are `translation_order_res30` (`V3KAG2Prefix.lean`) and
-  `translation_surj_res40` (`V3LbT2Asm.lean`; it replaces `translation_surj_res39` of `V3LBT0B.lean`), in the namespace `Ytosk.V3Main.SeedPF`. The full build is green
-  (1608 jobs), there is no `sorry`, and the axioms are `propext`, `Classical.choice`, `Quot.sound`.
-- **The hypotheses of the two top theorems cannot all hold**: `std-has-inv` is false (❌), and
-  `Ytosk.AQN.Cex.res30_hyps_false` derives `False` from the 17 order residuals. Both theorems are vacuous until
-  `Inv3V3` is repaired (`## Plan`, step 1).
-- The hypotheses of the two theorems are the 17 "order residuals" (under `std-has-inv`; `SeedVFResV3R21` is
+- State on 2026-11-17. The top theorems are `translation_order_res31` and `translation_surj_res41` (`V3TopQNN.lean`),
+  in the namespace `Ytosk.V3Main.SeedPF`. They are `translation_order_res30` (`V3KAG2Prefix.lean`) and
+  `translation_surj_res40` (`V3LbT2Asm.lean`; it replaced `translation_surj_res39` of `V3LBT0B.lean`) without the
+  hypothesis `T2VRAQNDom`. The full build is green (1612 jobs), there is no `sorry`, and the axioms are `propext`,
+  `Classical.choice`, `Quot.sound`. `Inv3V3` is the repaired invariant (`## Plan`, step 1).
+- **The top theorems are still vacuous**: the hypothesis `SeedVFResV3R21` contains the field `qnDomF`
+  (`T2SeedQNDomF`, leaf `qn-dom-f`), which is false at the grafted standard matrix `CexF.M`
+  (`AQN.CexF.not_t2SeedQNDomF`), and every field of the repaired invariant holds on the grafted family, which
+  contains such matrices (measured). The former proof of inconsistency `res30_hyps_false` was about the former
+  `Inv3V3` and was removed with the repair.
+- The hypotheses of the two theorems are the 16 "order residuals" (under `std-has-inv`; `SeedVFResV3R21` is
   split into three directories) and `HCntRoot2` (`eval-surjective/fsd-lower-bound/lb-t2`). The workflow of
   2026-11-15 reduced most of them in Lean to the narrower leaves of the present tree (153 new files
   `Ytosk/lean/Ytosk/V3A<Tag>*.lean`, namespaces `Ytosk.A<Tag>`). Several agents checked in drafts that their
