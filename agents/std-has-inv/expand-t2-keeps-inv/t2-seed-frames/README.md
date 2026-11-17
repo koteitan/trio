@@ -14,7 +14,7 @@ Lean: `SeedVFResV3R21`, `SeedPFResV3R19` (`V3SibMerge.lean`)
 
 ## Tree
 
-- 🚨 [qr-no-switch](qr-no-switch/README.md) — case qr: the trigger at the last child before `x` does not switch off in the drop (`QRNoSwitchD`)
+- ✅ [qr-no-switch](qr-no-switch/README.md) — case qr: the seed bundle needs no field `pf.qr` (the statement `QRNoSwitchD` is not needed)
 - 🟡 [c2-root-frames](c2-root-frames/README.md) — case C2: the frames of `r` in every `M[n]` satisfy the seed properties (`SeedFr QPF`, `SeedFr QVF`)
 - ✅ [qn-dom-f](qn-dom-f/README.md) — case qn: `FrameDomW` at the seed frame of `q` in `M[n]`, from the shape of `o_N(q)` (no bound on the components of `s′`)
 

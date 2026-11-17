@@ -2,19 +2,17 @@
 
 # qr-no-switch
 
-case qr: the trigger at the last child before `x` does not switch off in the drop (`QRNoSwitchD`)
+case qr: the seed bundle needs no field `pf.qr` (the statement `QRNoSwitchD` is not needed)
 
-Status: 🚨 open
+Status: ✅ proved
 
 ## Lemma
 
-Case qr: `P_0(x) = P_2(x) = r`, no column upgrades to `x`, `CL M r = L′ ++ [c] ++ [x]`, and `upg M (x − 1) ≠ none`. Let `T = M.take x`, `V = v(r)`, `B′ = spArg(V, 0, Σ_{d ∈ L′} o_M(d))`, `o_M(c) = ψ_s(y)`, `o_T(c) = ψ_s(y′)`.
+The seed bundle of the top theorems needs no field `pf.qr` (`QRNoSwitchD`, below): `SeedVFResV3R22Q`, with the fields `C2rP` and `C2r` only, is enough. Proved with no open lemma (2026-11-17, codex task 10; checked here): the only consumer of `QRNoSwitchD`, `qr_w1_of`, holds without it (`qr_w1_free`); the field `qr` of `SeedPFResV3R4` is `qrRelR_holds`; the other fields of the chain exclude the case qr (`seedPFResV3R4_of_C2r`). The top theorems `translation_order_res33` and `translation_surj_res43` (`V3TopQR.lean`) take `SeedVFResV3R22Q`; they also drop the hypothesis `hK6` (`C2Kids6`), which is the theorem `AQS.hK6_holds`.
 
-If `B′ ≠ 0`, `y′ ≠ 0`, `y′ ≤ y`, `B′ < y` and `Ω_V < ψ_s(y)` (the trigger holds in `M`), then `B′ < y′`.
+The statement that is no longer needed, `QRNoSwitchD`: case qr: `P_0(x) = P_2(x) = r`, no column upgrades to `x`, `CL M r = L′ ++ [c] ++ [x]`, and `upg M (x − 1) ≠ none`. Let `T = M.take x`, `V = v(r)`, `B′ = spArg(V, 0, Σ_{d ∈ L′} o_M(d))`, `o_M(c) = ψ_s(y)`, `o_T(c) = ψ_s(y′)`. If `B′ ≠ 0`, `y′ ≠ 0`, `y′ ≤ y`, `B′ < y` and `Ω_V < ψ_s(y)` (the trigger holds in `M`), then `B′ < y′`. It is not proved; no counterexample is known.
 
-**The statement is not proved, and it is not needed.** Its only consumer, `qr_w1_of`, holds without it (`qr_w1_free`). The seed bundle of the level of `translation_order_res10` follows from `SeedVFResV3R21` without the field `pf.qr`: `seedVFResV3R5_of_Q`, `hVF5_of_Q`.
-
-Lean: `QRNoSwitchD` (`V3QRNoSwitchD.lean`), `QRNoSwitchC` (`V3QRNoSwitchC.lean`), `qr_c_facts`, `qr_c_unchanged`; consumer: `qr_w1_of` (`V3QRW1.lean`); `qr_w1_free`, `qrRelR_holds`, `SeedVFResV3R21Q`, `seedVFResV3R5_of_R21`, `seedVFResV3R5_of_Q`, `hVF5_of_Q` (`V3AQSQRFree.lean`, namespace `Ytosk.AQS`); `seedPFResV3R4_of_R19`, `seedPFResV3R4_of_C2r`, `hPF4_of_C2r` (`V3AQSQRFreePF.lean`); `order_noqr`, `inv3V3_noqr`, `surj_noqr` (`draft_assembly_noqr.lean` in this directory, not part of the build)
+Lean: `SeedVFResV3R22Q`, `translation_order_res33`, `translation_surj_res43` (`V3TopQR.lean`); `QRNoSwitchD` (`V3QRNoSwitchD.lean`), `QRNoSwitchC` (`V3QRNoSwitchC.lean`), `qr_c_facts`, `qr_c_unchanged`; consumer: `qr_w1_of` (`V3QRW1.lean`); `qr_w1_free`, `qrRelR_holds`, `SeedVFResV3R21Q`, `seedVFResV3R5_of_R21`, `seedVFResV3R5_of_Q`, `hVF5_of_Q` (`V3AQSQRFree.lean`, namespace `Ytosk.AQS`); `seedPFResV3R4_of_R19`, `seedPFResV3R4_of_C2r`, `hPF4_of_C2r` (`V3AQSQRFreePF.lean`); `order_noqr`, `inv3V3_noqr`, `surj_noqr` (`draft_assembly_noqr.lean` in this directory, the earlier draft of the assembly)
 
 ## Tree
 

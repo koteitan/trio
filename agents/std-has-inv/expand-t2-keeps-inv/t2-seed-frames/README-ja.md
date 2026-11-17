@@ -14,7 +14,7 @@ Lean: `SeedVFResV3R21`, `SeedPFResV3R19` (`V3SibMerge.lean`)
 
 ## ツリー
 
-- 🚨 [qr-no-switch](qr-no-switch/README-ja.md) — qr の場合: `x` の前の最後の子での引き金は、最後の列を除いても消えない（`QRNoSwitchD`）
+- ✅ [qr-no-switch](qr-no-switch/README-ja.md) — qr の場合: 種の束に欄 `pf.qr` はいらない（主張 `QRNoSwitchD` は不要）
 - 🟡 [c2-root-frames](c2-root-frames/README-ja.md) — C2 の場合: すべての `M[n]` で `r` の枠が種の性質を満たす（`SeedFr QPF`・`SeedFr QVF`）
 - ✅ [qn-dom-f](qn-dom-f/README-ja.md) — qn の場合: `M[n]` の `q` の種の枠での `FrameDomW` を、`o_N(q)` の形から（`s′` の成分の上界なしで）
 

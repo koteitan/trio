@@ -2,19 +2,17 @@
 
 # qr-no-switch
 
-qr の場合: `x` の前の最後の子での引き金は、最後の列を除いても消えない（`QRNoSwitchD`）
+qr の場合: 種の束に欄 `pf.qr` はいらない（主張 `QRNoSwitchD` は不要）
 
-状態: 🚨 未証明
+状態: ✅ 証明済み
 
 ## 補題
 
-qr の場合: `P_0(x) = P_2(x) = r`、`x` へ上げる列がない、`CL M r = L′ ++ [c] ++ [x]`、`upg M (x − 1) ≠ none`。`T = M.take x`、`V = v(r)`、`B′ = spArg(V, 0, Σ_{d ∈ L′} o_M(d))`、`o_M(c) = ψ_s(y)`、`o_T(c) = ψ_s(y′)` とする。
+最上位の定理の種の束に、欄 `pf.qr`（下の `QRNoSwitchD`）はいらない: 欄 `C2rP` と `C2r` だけの `SeedVFResV3R22Q` で足りる。未証明の補題を使わずに証明されている（2026-11-17、codex の作業 10。ここで確かめた）: `QRNoSwitchD` のただ 1 つの使う側 `qr_w1_of` は、それなしで成り立つ（`qr_w1_free`）。`SeedPFResV3R4` の欄 `qr` は `qrRelR_holds`。鎖のほかの欄は qr の場合を除いている（`seedPFResV3R4_of_C2r`）。最上位の定理 `translation_order_res33` と `translation_surj_res43`（`V3TopQR.lean`）は `SeedVFResV3R22Q` を取る。仮定 `hK6`（`C2Kids6`）も除いた。これは定理 `AQS.hK6_holds` である。
 
-`B′ ≠ 0`、`y′ ≠ 0`、`y′ ≤ y`、`B′ < y`、`Ω_V < ψ_s(y)`（`M` で引き金が立つ）ならば、`B′ < y′`。
+もう要らない主張 `QRNoSwitchD`: qr の場合: `P_0(x) = P_2(x) = r`、`x` へ上げる列がない、`CL M r = L′ ++ [c] ++ [x]`、`upg M (x − 1) ≠ none`。`T = M.take x`、`V = v(r)`、`B′ = spArg(V, 0, Σ_{d ∈ L′} o_M(d))`、`o_M(c) = ψ_s(y)`、`o_T(c) = ψ_s(y′)` とする。`B′ ≠ 0`、`y′ ≠ 0`、`y′ ≤ y`、`B′ < y`、`Ω_V < ψ_s(y)`（`M` で引き金が立つ）ならば、`B′ < y′`。証明はなく、反例も知られていない。
 
-**この主張は未証明で、かつ不要である。** 使う側はただ 1 つ `qr_w1_of` で、これはこの主張なしで成り立つ（`qr_w1_free`）。`translation_order_res10` の段の種の束は、`SeedVFResV3R21` から欄 `pf.qr` を除いたものから出る: `seedVFResV3R5_of_Q`、`hVF5_of_Q`。
-
-Lean: `QRNoSwitchD` (`V3QRNoSwitchD.lean`), `QRNoSwitchC` (`V3QRNoSwitchC.lean`), `qr_c_facts`, `qr_c_unchanged`; consumer: `qr_w1_of` (`V3QRW1.lean`); `qr_w1_free`, `qrRelR_holds`, `SeedVFResV3R21Q`, `seedVFResV3R5_of_R21`, `seedVFResV3R5_of_Q`, `hVF5_of_Q` (`V3AQSQRFree.lean`、名前空間 `Ytosk.AQS`); `seedPFResV3R4_of_R19`, `seedPFResV3R4_of_C2r`, `hPF4_of_C2r` (`V3AQSQRFreePF.lean`); `order_noqr`, `inv3V3_noqr`, `surj_noqr`（このディレクトリの `draft_assembly_noqr.lean`、ビルドには含まれない）
+Lean: `SeedVFResV3R22Q`, `translation_order_res33`, `translation_surj_res43` (`V3TopQR.lean`)、`QRNoSwitchD` (`V3QRNoSwitchD.lean`), `QRNoSwitchC` (`V3QRNoSwitchC.lean`), `qr_c_facts`, `qr_c_unchanged`; consumer: `qr_w1_of` (`V3QRW1.lean`); `qr_w1_free`, `qrRelR_holds`, `SeedVFResV3R21Q`, `seedVFResV3R5_of_R21`, `seedVFResV3R5_of_Q`, `hVF5_of_Q` (`V3AQSQRFree.lean`、名前空間 `Ytosk.AQS`); `seedPFResV3R4_of_R19`, `seedPFResV3R4_of_C2r`, `hPF4_of_C2r` (`V3AQSQRFreePF.lean`); `order_noqr`, `inv3V3_noqr`, `surj_noqr`（このディレクトリの `draft_assembly_noqr.lean`。組み立ての前の下書き）
 
 ## ツリー
 
