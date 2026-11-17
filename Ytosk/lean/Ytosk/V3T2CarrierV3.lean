@@ -55,11 +55,9 @@ theorem t2_carrierV3 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hF : WfE
     rw [h2] at hr
     have := par_lt M 2 _ r hr
     omega
-  obtain ⟨F, hTP, hTPW⟩ := hF _ σ rkN (Std.exp n hM) (ne_SRO_of_rk hRN)
-    (expand_nonempty hl (by omega)) hCN hRN hGN
   have K : CarryV3 (expand M n) σ :=
     ⟨NR.1, NR.2.1, hfo, hbd.1, hbd.2, hph, hfc3, NR.2.2⟩
-  refine ⟨σ, rkN, inv3V3_of_parts hCN hGN hRN (rootS_of_good hCN hGN) hrp K F hTP hTPW, ?_⟩
+  refine ⟨σ, rkN, inv3V3_of_parts hCN hGN hRN (rootS_of_good hCN hGN) hrp K, ?_⟩
   -- the drop of the value
   have hGall := good3_expand_t2V3 hM hS IW D hz h2 (t2BelowXE_V3 hB hM hS IW D hz h2)
     (t2CopyResV3 hM hS IW hz h2)

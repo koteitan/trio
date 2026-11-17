@@ -112,7 +112,7 @@ theorem qn_setup {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3
 /-- **The value of `o(r)` along the chain**: every valuation of `M[n]` has `o(r) = ζ_{n-1}`
 (`ζ_k = gamS μ br seed k`).  From the engine `t1_main_vlocSX3` run with this statement as the carried property:
 `o(r)` is off the closure of the bad calls (`hrB_of`), so it is the glue value `fsD(o(r), ζ_{n-2}) = ζ_{n-1}`. -/
-theorem qn_chain_o_r {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) {r L d0 : Nat}
+theorem qn_chain_o_r (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) {r L d0 : Nat}
     (hlen : r + L + 1 = M.length) (hL : 0 < L) (hd0e : entry M 0 (r + L) = entry M 0 r + d0)
     (h1 : par M 1 (r + L) = some r) (hx2 : entry M 2 (r + L) = 0)
     (hqr : par M 0 (r + L) ≠ some r) {br : T} (hro : ρ.o r = psi (ρ.v r) br z)
@@ -130,6 +130,11 @@ theorem qn_chain_o_r {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : Step
       Good3 (TRIO.gexp M r L d0 0 n) ρP := by
   have S := C.S
   have I := C.I
+  have hQ := hF M ρ rk C.std C.ne C.nonempty C.I C.pre
+  have hlast : M.length - 1 = r + L := by omega
+  have hLS := hQ.1 r (ρ.v r) br (by rw [hlast]; exact h1) (by rw [hlast]; exact hqr)
+    (by rw [hlast]; exact hx2) hro
+  rw [hlast] at hLS
   have hA : Anc0 M r (r + L) := anc0_of_par M 1 r (r + L) h1
   have hrx : r < r + L := par_lt M 1 (r + L) r h1
   have I1 := C.pre (r + L) (by omega) (by omega)
@@ -183,9 +188,9 @@ theorem qn_chain_o_r {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : Step
     rw [(cons_unique hCP I1.cons I1.rank r hrT).1, (cons_unique hCP I1.cons I1.rank r hrT).2]
     exact ⟨rfl, hv1r, good3_congr I1.good (agree_of_cons I1.cons hCP I1.rank)⟩
   · obtain ⟨σ, rkN, hCN, hRN, hGσ, hPN, _⟩ :=
-      WfQnA18.t1_main_vlocSX3 hlen hL hd0e S.r0p S.z2 S.sibDec S.z1c S.uat S.uab
-        S.r12 S.bumpE2 S.r01 S.e00 h1 hx2 hqr I.cons I.good I.rank I.vs I.fc I.fo I.tp1
-        I.tplosx I.adsx I.aus I.kd I.td hdrop hne rfl hro I.rootS I.rootP I1.good
+      AFr.t1_main_vlocSX3L hlen hL hd0e S.r0p S.z2 S.sibDec S.z1c S.uat S.uab
+        S.r12 S.bumpE2 S.r01 S.e00 h1 hx2 hqr I.cons I.good I.rank I.vs I.fc I.fo I.ph hLS
+        hQ.2.1 hQ.2.2.1 hQ.2.2.2 I.kd I.td hdrop hne rfl hro I.rootS I.rootP I1.good
         hin hVlt hBr hKr hRwin hRest
         (fun N σ => ∀ k, 1 ≤ k → N = TRIO.gexp M r L d0 0 k →
           σ.o r = gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) (k - 1) ∧ σ.v r = ρ.v r) hP1 hPsB n (by omega)
@@ -304,7 +309,7 @@ theorem qn_glue {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 
 
 /-- **The frame map along the chain, without bad calls at the seed**: every valuation of `M[n]` has `FrameMapT1`.
 From the engine run with `FrameMapT1` as the carried property; the step is `expStep_frameMapT1` on the glue. -/
-theorem qn_chain_fm {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) {r L d0 : Nat}
+theorem qn_chain_fm (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) {r L d0 : Nat}
     (hlen : r + L + 1 = M.length) (hL : 0 < L) (hd0e : entry M 0 (r + L) = entry M 0 r + d0)
     (h1 : par M 1 (r + L) = some r) (hx2 : entry M 2 (r + L) = 0)
     (hqr : par M 0 (r + L) ≠ some r) {br : T} (hro : ρ.o r = psi (ρ.v r) br z)
@@ -322,6 +327,11 @@ theorem qn_chain_fm {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepC
       FrameMapT1 M ρ r L (TRIO.gexp M r L d0 0 n) ρP := by
   have S := C.S
   have I := C.I
+  have hQ := hF M ρ rk C.std C.ne C.nonempty C.I C.pre
+  have hlast : M.length - 1 = r + L := by omega
+  have hLS := hQ.1 r (ρ.v r) br (by rw [hlast]; exact h1) (by rw [hlast]; exact hqr)
+    (by rw [hlast]; exact hx2) hro
+  rw [hlast] at hLS
   have hA : Anc0 M r (r + L) := anc0_of_par M 1 r (r + L) h1
   have hrx : r < r + L := par_lt M 1 (r + L) r h1
   have I1 := C.pre (r + L) (by omega) (by omega)
@@ -331,7 +341,7 @@ theorem qn_chain_fm {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepC
   obtain ⟨_, _, hne, _, _⟩ := qn_setup C hlen h1 hx2 hqr hro
   have hBr : ∀ m i, BadSet M (r + L) ρ r (gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) m) i → i < r :=
     fun _ _ hB => bad_before C hlen h1 hx2 hqr hro hB
-  have hchain := qn_chain_o_r C hlen hL hd0e h1 hx2 hqr hro hin hVlt hKr hRwin hRest
+  have hchain := qn_chain_o_r hF C hlen hL hd0e h1 hx2 hqr hro hin hVlt hKr hRwin hRest
   have hlenN : ∀ k, (TRIO.gexp M r L d0 0 k).length = r + k * L := fun k => TRIO.gexp_length hlen
   -- `L ≠ 1`: otherwise the parent of `x` is `r`
   have hL2 : r + 1 ≠ r + L := by
@@ -365,9 +375,9 @@ theorem qn_chain_fm {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepC
     rw [gexp_one_eq hlen] at hCP ⊢
     exact frameMapT1_congr hP1 (agree_of_cons I1.cons hCP I1.rank)
   · obtain ⟨σ, rkN, hCN, hRN, _, hPN, _⟩ :=
-      WfQnA18.t1_main_vlocSX3 hlen hL hd0e S.r0p S.z2 S.sibDec S.z1c S.uat S.uab
-        S.r12 S.bumpE2 S.r01 S.e00 h1 hx2 hqr I.cons I.good I.rank I.vs I.fc I.fo I.tp1
-        I.tplosx I.adsx I.aus I.kd I.td hdrop hne rfl hro I.rootS I.rootP I1.good
+      AFr.t1_main_vlocSX3L hlen hL hd0e S.r0p S.z2 S.sibDec S.z1c S.uat S.uab
+        S.r12 S.bumpE2 S.r01 S.e00 h1 hx2 hqr I.cons I.good I.rank I.vs I.fc I.fo I.ph hLS
+        hQ.2.1 hQ.2.2.1 hQ.2.2.2 I.kd I.td hdrop hne rfl hro I.rootS I.rootP I1.good
         hin hVlt hBr hKr hRwin hRest
         (fun N σ => FrameMapT1 M ρ r L N σ) hP1 hPsB n (by omega)
     exact frameMapT1_congr hPN (agree_of_cons hCN hCP hRN)
@@ -458,7 +468,7 @@ def HQNRes2V3 : Prop :=
         QnRes2V3 M ρ rk r L (entry M 0 (r + L) - entry M 0 r) br
 
 /-- **`HQNResV3` from `HQNRes2V3`.** -/
-theorem hQNRes_of_res2 (h : HQNRes2V3) : HQNResV3 := by
+theorem hQNRes_of_res2 (hF : HFrameV3) (h : HQNRes2V3) : HQNResV3 := by
   intro M ρ rk C r L hlen hL h1 hx2 hqr br hro
   have F := h M ρ rk C r L hlen hL h1 hx2 hqr br hro
   refine ⟨F.wit, F.vlt, F.kids, F.window, F.rest, ?_⟩
@@ -472,15 +482,15 @@ theorem hQNRes_of_res2 (h : HQNRes2V3) : HQNResV3 := by
     have hBr : ∀ m i, BadSet M (r + L) ρ r (gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) m) i → i < r :=
       fun _ _ hB => bad_before C hlen h1 hx2 hqr hro hB
     have hin := fun m => tpLoSXIn_of_wit C.S hlen hx2 hq h1 (F.wit m) (hBr m) (F.kids m)
-    have hchain := qn_chain_o_r C hlen hL hd0e h1 hx2 hqr hro hin F.vlt F.kids F.window F.rest
-    have hfm := qn_chain_fm C hlen hL hd0e h1 hx2 hqr hro hin F.vlt F.kids F.window F.rest hclean
+    have hchain := qn_chain_o_r hF C hlen hL hd0e h1 hx2 hqr hro hin F.vlt F.kids F.window F.rest
+    have hfm := qn_chain_fm hF C hlen hL hd0e h1 hx2 hqr hro hin F.vlt F.kids F.window F.rest hclean
     intro n hn ρP σ hCP hGP hPP hCN hGN ho hv
     exact carry_clean C hlen hL hd0e h1 hx2 hqr hro hchain hfm hn hCP hGP hPP hCN hGN
       (fun i hB => hclean i (bad_seed C hlen h1 hx2 hqr hro hB)) ho hv
 
 /-- **`HQNInputsV3` from the frame lemma and `HQNRes2V3`.** -/
 theorem hQN_of_res2 (hF : HFrameV3) (h : HQNRes2V3) : HQNInputsV3 :=
-  hQN_of_res hF (hQNRes_of_res2 h)
+  hQN_of_res hF (hQNRes_of_res2 hF h)
 
 #print axioms qn_setup
 #print axioms hQNRes_of_res2

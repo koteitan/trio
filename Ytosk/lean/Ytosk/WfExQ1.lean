@@ -1,17 +1,6 @@
 /-
-**WfExQ1 (2026-11-01): the target bundle `Inv3V3` of the new `t = 1` engines.**
-
-`Inv3V2` (V3Inv2) failed below SRO only in five fields, all through the bad bump call (WfBad.BadCall):
-`adn`, `tplow`, `adw` (q = r) and `ads`, `tplos` (q ≠ r).  `Inv3V3` is `Inv3V2` with
-- `adn   : AbsDN`  → `adn0  : AbsDN0`  (WfInvA1, the seed use only),
-- `tplow : TPLoWs` → `tploq : TPLoQ`   (below: the old conclusion, or the re-exposed form `P + W[g]` at every
-  source `v` call of the hole `a`; WfQrE notes §3 (L')),
-- `adw   : AbsDWs` dropped (the DQ engine does not use absorption),
-- `auwl  : AbsUWL` dropped (absorption at upgrade calls; false on a standard 39-column matrix, WfExQ12; the first
-  version of this file, commit aad2270f, still had it),
-- `ads   : AbsDS`  → `adsx  : AbsDSX`  (WfQnE2),
-- `tplos : TPLoS`  → `tplosx : TPLoSX` (WfQnE2).
-Every other field is unchanged.  Bridges: `Inv3V2A.toV3`, `Inv3V2.toV3` (each new form is weaker).
+Inv3V3 carries the value and root invariants. The frame conditions read by the
+qn engine are supplied at that step by HFrameV3, rather than carried as fields.
 -/
 import Ytosk.WfInvA1
 import Ytosk.WfQnE2
@@ -64,24 +53,12 @@ structure Inv3V3 (M : Mat) (ρ : Valn) (rk : Bool → Nat → Nat) : Prop where
   ph : PH3cG M ρ
   fc3 : FC3 M ρ
   vra : VSmallRAll M ρ
-  adsx : AbsDSX M ρ rk
-  aus : AbsUS M ρ rk
-  tp1 : TP1C M ρ
-  tplosx : TPLoSX M ρ rk
-  tp1w : TP1WC M ρ
-  tploq : TPLoQ M ρ rk
-  auw0 : AbsUW0 M ρ rk
-  trigs : TrigS0 M ρ rk
-  tplon : TPLoN M ρ
-  adn0 : AbsDN0 M ρ rk
   rootS : ∀ i ∈ roots M, Single (ρ.o i)
   rootP : ((roots M).map ρ.o).Pairwise (fun a b => b ≤ a)
 
 /-- `Inv3V2A` gives `Inv3V3`. -/
 theorem Inv3V2A.toV3 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (I : Inv3V2A M ρ rk) : Inv3V3 M ρ rk :=
-  ⟨I.cons, I.good, I.rank, I.vs, I.fc, I.fo, I.kd, I.td, I.ph, I.fc3, I.vra, absDSX_of_absDS I.ads, I.aus,
-    I.tp1, tpLoSX_of_tpLoS I.tplos, I.tp1w, tpLoQ_of_tpLoWs I.tplow, I.auw0, I.trigs, I.tplon,
-    I.adn0, I.rootS, I.rootP⟩
+  ⟨I.cons, I.good, I.rank, I.vs, I.fc, I.fo, I.kd, I.td, I.ph, I.fc3, I.vra, I.rootS, I.rootP⟩
 
 /-- `Inv3V2` gives `Inv3V3`. -/
 theorem Inv3V2.toV3 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (I : Inv3V2 M ρ rk) : Inv3V3 M ρ rk :=

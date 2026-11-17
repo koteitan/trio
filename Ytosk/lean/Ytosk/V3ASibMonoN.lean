@@ -541,7 +541,14 @@ theorem t1_main_vlocSX3m {M : Mat} {r L d0 : Nat} (hlen : r + L + 1 = M.length) 
     (h1 : par M 1 (r + L) = some r) (hx2 : entry M 2 (r + L) = 0) (hqr : par M 0 (r + L) ≠ some r)
     {ρ : Valn} {rkM : Bool → Nat → Nat}
     (hC : Cons M ρ) (hG : Good3 M ρ) (hRM : Rk M rkM)
-    (hVS : VSmallF M ρ) (hF : FrameClosed M ρ) (hFO : FrameOT M ρ) (hTP : TP1C M ρ) (hTPLX : TPLoSX M ρ rkM) (hADX : AbsDSX M ρ rkM) (hAUS : AbsUS M ρ rkM)
+    (hVS : VSmallF M ρ) (hF : FrameClosed M ρ) (hFO : FrameOT M ρ) (hPH : PH3cG M ρ)
+    (hLeafS : ∀ i (Lc : List Nat) (c : Nat) (R : List Nat), i < r + L → DepX M (r + L) true i →
+      CL M i = Lc ++ c :: R → DepX M (r + L) true c → ∀ s y, ρ.o c = psi s y z → stB ρ i Lc ≠ z →
+      lt (stB ρ i Lc) y = true → lt (psi (ρ.v i) z z) (psi s y z) = true →
+      (split y (psi (succ s) z z)).2 = z → OHole y →
+      ∀ k, CPairG s (stB ρ i Lc) y s k → isSucc k = false → OHole k → s < k →
+        s < fsD k ((drop1 M (r + L) rkM).o r))
+(hTPLX : TPLoSX M ρ rkM) (hADX : AbsDSX M ρ rkM) (hAUS : AbsUS M ρ rkM)
     (hKD : BumpKidsDec M ρ) (hTD : BumpTermDec M ρ) (hdrop : ∀ i, i < r + L → PO ρ (drop1 M (r + L) rkM) i ∧ PV2 M ρ (drop1 M (r + L) rkM) i)
     (hne : (drop1 M (r + L) rkM).o r ≠ ρ.o r)
     {μ br vr : T} (hμr : μ = vr) (hro : ρ.o r = psi vr br z)
@@ -674,8 +681,49 @@ theorem t1_main_vlocSX3m {M : Mat} {r L d0 : Nat} (hlen : r + L + 1 = M.length) 
   -- (W) from TP1 (no `VLocal`)
   have hseed1 := seed_ge_one hlen hR0 hZ2 hSD hZ1 hUAB h1 hqr hC1 hv1
     (by rw [hμr, ← hvr]; exact hG.ot_v r hrM)
-  have hW := WfQnH3.hW_of_TP1_0 hlen hR0 hZ2 hSD hZ1 hUAT hUAB hx2 hq hC hG hKD hTD hrx hA hro hcb hμr hbr hox
-    hF1 hOS hS2 hS3 hTP hseed1
+  have hH0 := WfQnH3.hole0 hlen hR0 hZ2 hSD hZ1 hUAT hUAB hx2 hq hC hG hKD hTD hrx hA hro hcb hμr hbr hox
+    hF1 hOS hS2 hS3
+  have hW : ∀ m i L' c R, i < r + L → DepX M (r + L) true i → children M i = L' ++ c :: R → Counted M i c →
+      DepX M (r + L) true c → ∀ s y, ρ.o c = psi s y z → lt (preState M ρ i L') y = true →
+      lt (psi (ρ.v i) z z) (psi s y z) = true →
+      lt (preState M ρ i L') (fsD y (gamS μ br ((drop1 M (r + L) rkM).o r) m)) = true := by
+    intro m i L' c R hi hdi hch hcnt hdc s y hcv hlt1 hlt2
+    have hcM : c ∈ children M i := by rw [hch]; simp
+    have hcl := (mem_children hcM).2
+    obtain ⟨hHc, _⟩ := hH0 true c hdc (by
+      rcases Nat.lt_or_ge c (r + L) with h | h
+      · exact Or.inl h
+      · exact Or.inr ⟨by omega, rfl⟩)
+    simp only [valB, cond_true] at hHc
+    rw [hcv] at hHc
+    have hy : y ≠ z := by
+      intro h; rw [h] at hlt1; exact T.not_lt_z _ hlt1
+    have hHy := holeT_arg hy hHc hcb
+    have hOy := ohole_of_holeT hHy
+    have hlev : holeLev y = μ := holeLev_holeT hHy
+    have hseedne : (drop1 M (r + L) rkM).o r ≠ z := by
+      intro h0; rw [h0] at hseed1
+      exact T.not_lt_z _ (lt_of_lt_of_le (T.z_lt_psi _ _ _) hseed1)
+    refine persist_of_tp1 hOy (hseedle m) ?_
+    classical
+    have hiM : i < M.length := by omega
+    have hLd : ∀ d ∈ L', d < M.length := fun d hd => (mem_children (show d ∈ children M i by
+      rw [hch]; simp [hd])).2
+    rw [preState_eq hC hG.toOT hLd] at hlt1 ⊢
+    have hCL : CL M i = L'.filter (fun d => decide (Counted M i d)) ++ c ::
+        R.filter (fun d => decide (Counted M i d)) := by
+      unfold CL; rw [hch, List.filter_append, List.filter_cons, if_pos (by simpa using hcnt)]
+    by_cases hB : spArg (ρ.v i) z (sumN ((L'.filter (fun d => decide (Counted M i d))).map ρ.o)) = z
+    · rw [hB]
+      exact lt_of_le_of_ne (z_le _) (Ne.symm (fsD_ne_z_oh hOy hseedne))
+    · refine lt_fsD_of_kindG hseedne hlt1 hOy (hPH i hiM _ c _ hCL s y hcv hB ⟨hlt1, hlt2⟩) ?_
+      intro hlo hc
+      refine cutNSG_ltG hseedne hc hlt1 hOy ?_ (hLeafS i _ c _ hi hdi hCL hdc s y hcv hB hlt1 hlt2 hlo hOy)
+      intro t' k hp hk htk
+      refine lt_of_lt_of_le (om_lt_eta ?_) hseed1
+      rw [← hlev, cpairG_holeLev hp hk, ← lt_succ_iff, show succ (init k) = app (init k) one from rfl,
+        init_app_one hk]
+      exact htk
   have hnest : ∀ m i, BadSet M (r + L) ρ r (gamS μ br ((drop1 M (r + L) rkM).o r) m) i →
       ∀ j ∈ children M i, col M j = bump M i → ∀ k ∈ children M j,
         ¬ DepXB M (BadSet M (r + L) ρ r (gamS μ br ((drop1 M (r + L) rkM).o r) m)) true k := fun m =>
@@ -725,7 +773,7 @@ end
 section
 open T WfExQ1 WfExQ2 WfQnE3 WfBad Ytosk.V3Main Ytosk.V3Main.SeedPF WfQrL8
 
-theorem stepMono_t1_qn {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
+theorem stepMono_t1_qn (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     (C : StepCtx3 M ρ rk) {r L d0 : Nat} (hlen : r + L + 1 = M.length) (hL : 0 < L)
     (hd0e : entry M 0 (r + L) = entry M 0 r + d0)
     (h1 : par M 1 (r + L) = some r) (hx2 : entry M 2 (r + L) = 0)
@@ -746,6 +794,11 @@ theorem stepMono_t1_qn {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
       ∀ i, i < r + L → σ'.v i ≤ ρ.v i := by
   have S := C.S
   have I := C.I
+  have hQ := hF M ρ rk C.std C.ne C.nonempty C.I C.pre
+  have hlast : M.length - 1 = r + L := by omega
+  have hLS := hQ.1 r (ρ.v r) br (by rw [hlast]; exact h1) (by rw [hlast]; exact hqr)
+    (by rw [hlast]; exact hx2) hro
+  rw [hlast] at hLS
   have I1 := C.pre (r + L) (by omega) (by omega)
   have hdrop : ∀ i, i < r + L → PO ρ (drop1 M (r + L) rk) i ∧ PV2 M ρ (drop1 M (r + L) rk) i := by
     have h := (C.drop (show 2 ≤ M.length from by omega)).1
@@ -765,8 +818,8 @@ theorem stepMono_t1_qn {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
   intro n hn σ' rkN' hCσ hRσ i hi
   obtain ⟨σ, rkN, hCN, hRN, hGN, hPN, hmono, hot, hltN⟩ :=
     t1_main_vlocSX3m hlen hL hd0e S.r0p S.z2 S.sibDec S.z1c S.uat S.uab
-      S.r12 S.bumpE2 S.r01 S.e00 h1 hx2 hqr I.cons I.good I.rank I.vs I.fc I.fo I.tp1
-      I.tplosx I.adsx I.aus I.kd I.td hdrop (ne_of_lt hlt) rfl hro I.rootS I.rootP I1.good
+      S.r12 S.bumpE2 S.r01 S.e00 h1 hx2 hqr I.cons I.good I.rank I.vs I.fc I.fo I.ph hLS
+      hQ.2.1 hQ.2.2.1 hQ.2.2.2 I.kd I.td hdrop (ne_of_lt hlt) rfl hro I.rootS I.rootP I1.good
       hin hVlt hBr hKr hRwin hRest PnV3 ⟨rk, I1⟩ hPsB n hn
   have hAg := agree_of_cons hCN hCσ hRN
   have hlN := len_N (d0 := d0) hlen hn
@@ -780,7 +833,7 @@ open T Classical WfExQ1 WfExQ2 WfQnE3 WfBad WfExQ10
 open Ytosk.V3Main Ytosk.V3Main.SeedPF
 
 /-- **Step monotonicity of `v` at a step of type `t = 1` with `q ≠ r`**, from the residual `HQNInputsV3`. -/
-theorem stepMonoV3_t1_qn (hQN : Ytosk.V3Main.HQNInputsV3) :
+theorem stepMonoV3_t1_qn (hF : HFrameV3) (hQN : Ytosk.V3Main.HQNInputsV3) :
     ∀ M ρ rk, StepCtx3 M ρ rk → col M (M.length - 1) ≠ (0, 0, 0) → TRIO.srow M (M.length - 1) = 1 →
       par M 0 (M.length - 1) ≠ par M 1 (M.length - 1) →
       ∀ n, 2 ≤ n → ∀ σ rkN, Inv3V3 (expand M n) σ rkN → ∀ i, i < M.length - 1 → σ.v i ≤ ρ.v i := by
@@ -813,13 +866,13 @@ theorem stepMonoV3_t1_qn (hQN : Ytosk.V3Main.HQNInputsV3) :
   have hCN := IN.cons
   have hRN := IN.rank
   rw [hexp] at hCN hRN
-  exact stepMono_t1_qn C hlen hL0 hd0e hr hx2 hqr hro F.inn F.vlt F.before F.kids F.window F.rest F.step
+  exact stepMono_t1_qn hF C hlen hL0 hd0e hr hx2 hqr hro F.inn F.vlt F.before F.kids F.window F.rest F.step
     n hn σ rkN hCN hRN i (by omega)
 
 /-- **The residual `StepMonoSib1N` holds**, from `HQNInputsV3`. -/
-theorem stepMonoSib1N_of_qn (hQN : Ytosk.V3Main.HQNInputsV3) : StepMonoSib1N := by
+theorem stepMonoSib1N_of_qn (hF : HFrameV3) (hQN : Ytosk.V3Main.HQNInputsV3) : StepMonoSib1N := by
   intro M ρ rk C hz hs hq n hn σ rkN IN p u w _ _ _ _ _ _ _ _ _ hwx
-  exact stepMonoV3_t1_qn hQN M ρ rk C hz hs hq n hn σ rkN IN w hwx
+  exact stepMonoV3_t1_qn hF hQN M ρ rk C hz hs hq n hn σ rkN IN w hwx
 
 /-- **Step monotonicity of `v` at every step of type `t = 1`.** -/
 theorem stepMonoV3_t1 (hF : HFrameV3) (hQR : Ytosk.V3Main.HQRInputsStepV3) (hQN : Ytosk.V3Main.HQNInputsV3) :
@@ -828,7 +881,7 @@ theorem stepMonoV3_t1 (hF : HFrameV3) (hQR : Ytosk.V3Main.HQRInputsStepV3) (hQN 
   intro M ρ rk C hz hs n hn σ rkN IN i hi
   by_cases hq : par M 0 (M.length - 1) = par M 1 (M.length - 1)
   · exact stepMonoV3_t1_qr hF hQR M ρ rk C hz hs hq n hn σ rkN IN i hi
-  · exact stepMonoV3_t1_qn hQN M ρ rk C hz hs hq n hn σ rkN IN i hi
+  · exact stepMonoV3_t1_qn hF hQN M ρ rk C hz hs hq n hn σ rkN IN i hi
 
 section
 variable (hDI : HDropInputsV3) (hF : HFrameV3)
@@ -854,7 +907,7 @@ include hDI hF hAbsU hSeeds hQR hQN hBXU2 hVF21 hK6 hC2R4 hFD hQNd hSC hCopy hVD
 /-- **`HSibColV3` from the other order residuals.** -/
 theorem hSibColV3_of_others : HSibColV3 :=
   hSibColV3_of_route7 hDI hF hAbsU hSeeds hQR hQN hBXU2 hVF21 hK6 hC2R4 hFD hQNd hSC hCopy hVD hAGP
-    (stepMonoSib1N_of_qn hQN)
+    (stepMonoSib1N_of_qn hF hQN)
 
 end
 

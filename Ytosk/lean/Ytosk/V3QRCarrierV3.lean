@@ -103,8 +103,6 @@ theorem qr_carrierV3 (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → Nat �
   have hOS := hOS_t1 hlen S.r0p S.z2 S.sibDec S.z1c S.uat S.uab hx2 hq
   have hVS : ∀ i, i < r + L → DepX M (r + L) false i → VShape M (r + L) i :=
     fun i hi hd => dv_shape hlen S.r0p S.z2 S.sibDec S.z1c S.uat S.uab hx2 hq hi hd
-  have hFr := WfExQ3.frameAtN_of_glob hF C.std hlen hL h1 hx2
-  rw [show entry M 0 (r + L) - entry M 0 r = d0 from by omega] at hFr
   intro n hn
   obtain ⟨σ, rkN, hCN, hRN, hGN, hPN, htail⟩ :=
     WfExQ11.qr_chainV3f hlen hL hA hd0e hpath hx2
@@ -125,7 +123,7 @@ theorem qr_carrierV3 (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → Nat �
       (fun g hg a ha h => by
         rw [gexp_one_eq hlen] at h
         exact base_v_read hlen S.r0p S.z2 S.sibDec S.z1c S.uat S.uab I.cons I.good I1.cons I1.rank hg ha h)
-      S I hq hVSF hFr (by rw [gexp_one_eq hlen]; exact ⟨rk, I1⟩) hs1
+      S I hq hVSF  (by rw [gexp_one_eq hlen]; exact ⟨rk, I1⟩) hs1
       (by rw [gexp_one_eq hlen]; exact hFM) n hn
   obtain ⟨rkV3, J⟩ := hPN.1
   exact ⟨σ, rkV3, J, htail.2.2.2.2.2⟩

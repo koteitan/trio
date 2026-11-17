@@ -4,7 +4,7 @@
 At a bad call `i` (`P₀(i) = P₁(i) = m`, `i` the last counted child of `m`, no counted child of `i`, `W_i = A = o(r)`,
 a summand `q` of `V_i = v(m)` in the window `A[seed] ≤ q < A`), `V_i < A`.
 
-`bad_vlt_seed`: the invariant field `tplosx` is applied at the column `m`. `o(i) = Ω_{v(i)}` and `i` is the last
+`bad_vlt_seed`: the step frame fact `TPLoSX` is applied at the column `m`. `o(i) = Ω_{v(i)}` and `i` is the last
 counted child of `m`, so `o(m) = ψ_{v(m)}(B + Ω_{v(i)})`: the argument has no part below `Ω_{v(m)+1}` (`v(m) < v(i)`)
 and ends with `Ω_a`, `a = v(i) = V_i + A`. The first alternative of `tplosx` says `a[seed] > v(m)`. With
 `v(m) = P + X`, `X < A`, `v(i) = P + A`: `a[seed] = P + A[seed]`, and the window summand `q` lies in `X`, so
@@ -29,7 +29,7 @@ theorem holeLev_arg' {a X : T} (hX : X ≠ z) : holeLev (psi a X z) = holeLev X 
   | omega => simp [holeLev, hX, hc]
 
 /-- **At a bad call at the seed, `V_i < A`.** -/
-theorem bad_vlt_seed {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) {r L : Nat}
+theorem bad_vlt_seed (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) {r L : Nat}
     (hlen : r + L + 1 = M.length) (h1 : par M 1 (r + L) = some r) (hx2 : entry M 2 (r + L) = 0)
     (hqr : par M 0 (r + L) ≠ some r) {br : T} (hro : ρ.o r = psi (ρ.v r) br z) {i : Nat}
     (hB : BadSet M (r + L) ρ r ((drop1 M (r + L) rk).o r) i) :
@@ -108,7 +108,7 @@ theorem bad_vlt_seed {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : Step
     have h : holeLev (ρ.o m) = ρ.v r := holeLev_holeT (hHD.hole true m hDm (by omega))
     rw [hom, holeLev_arg' hyz] at h
     exact h
-  have hT := I.tplosx r (ρ.v r) br (by rw [hlast]; exact h1) (by rw [hlast]; exact hqr)
+  have hT := (hF M ρ rk C.std C.ne C.nonempty C.I C.pre).2.1 r (ρ.v r) br (by rw [hlast]; exact h1) (by rw [hlast]; exact hqr)
     (by rw [hlast]; exact hx2) hro m (by omega) (by rw [hlast]; exact hDm) (ρ.v m) _ hom hylo (ρ.v i) hla hns
     hO hl
   rcases hT with hfirst | ⟨i', m', _, _, _, _, _, ha, hW', _⟩
@@ -147,12 +147,12 @@ theorem bad_vlt_seed {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : Step
     exact lt_of_add_absorb hvA
 
 /-- **The field `vlt`**, at every level. -/
-theorem bad_vlt {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) {r L : Nat}
+theorem bad_vlt (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) {r L : Nat}
     (hlen : r + L + 1 = M.length) (h1 : par M 1 (r + L) = some r) (hx2 : entry M 2 (r + L) = 0)
     (hqr : par M 0 (r + L) ≠ some r) {br : T} (hro : ρ.o r = psi (ρ.v r) br z) :
     ∀ m i, BadSet M (r + L) ρ r (gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) m) i →
       vOpt ρ (par M 1 i) < ρ.o r :=
-  fun _ _ hB => bad_vlt_seed C hlen h1 hx2 hqr hro (bad_seed C hlen h1 hx2 hqr hro hB)
+  fun _ _ hB => bad_vlt_seed hF C hlen h1 hx2 hqr hro (bad_seed C hlen h1 hx2 hqr hro hB)
 
 /-- The fields that are still asked when there is a bad call at the seed. -/
 structure QnBadRes7 (M : Mat) (ρ : Valn) (rk : Bool → Nat → Nat) (r L d0 : Nat) (br : T) : Prop where
@@ -173,10 +173,10 @@ def HQNBad7V3 : Prop :=
           QnBadRes7 M ρ rk r L (entry M 0 (r + L) - entry M 0 r) br
 
 /-- **`HQNBadV3` from `HQNBad7V3`**: the field `vlt` is proved. -/
-theorem hQNBad_of_bad7 (h : HQNBad7V3) : HQNBadV3 :=
+theorem hQNBad_of_bad7 (hF : HFrameV3) (h : HQNBad7V3) : HQNBadV3 :=
   fun M ρ rk C r L hlen hL h1 hx2 hqr br hro hex =>
     have F := h M ρ rk C r L hlen hL h1 hx2 hqr br hro hex
-    ⟨bad_vlt C hlen h1 hx2 hqr hro, F.window, F.rest, F.carry⟩
+    ⟨bad_vlt hF C hlen h1 hx2 hqr hro, F.window, F.rest, F.carry⟩
 
 /-- The residual bundle without `vlt`. -/
 structure QnRes7V3 (M : Mat) (ρ : Valn) (rk : Bool → Nat → Nat) (r L d0 : Nat) (br : T) : Prop where
@@ -196,15 +196,15 @@ theorem hQN_of_res7 (hF : HFrameV3) (h : HQNRes7V3) : HQNInputsV3 :=
     have F := h M ρ rk C r L hlen hL h1 hx2 hqr br hro
     ⟨F.upgR, fun hex =>
       have Bd := F.bad hex
-      ⟨bad_vlt C hlen h1 hx2 hqr hro, Bd.window, Bd.rest, Bd.carry⟩⟩
+      ⟨bad_vlt hF C hlen h1 hx2 hqr hro, Bd.window, Bd.rest, Bd.carry⟩⟩
 
 /-- **`HQNInputsV3` from the frame lemma, `HKeepUpg` and `HQNBad7V3`.** -/
 theorem hQN_of_keep7 (hF : HFrameV3) (hK : HKeepUpg) (hB : HQNBad7V3) : HQNInputsV3 :=
-  hQN_of_keep hF hK (hQNBad_of_bad7 hB)
+  hQN_of_keep hF hK (hQNBad_of_bad7 hF hB)
 
 /-- **`HQNInputsV3` from the frame lemma, `HEqUpg` and `HQNBad7V3`.** -/
 theorem hQN_of_eq7 (hF : HFrameV3) (hE : HEqUpg) (hB : HQNBad7V3) : HQNInputsV3 :=
-  hQN_of_eq hF hE (hQNBad_of_bad7 hB)
+  hQN_of_eq hF hE (hQNBad_of_bad7 hF hB)
 
 #print axioms bad_vlt_seed
 #print axioms bad_vlt

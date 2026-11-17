@@ -9,9 +9,6 @@
     leaf `Ω_{t+1}` with `v(i) ≤ t`, at the new value; for `glueZ` these were `frameQROmN_t1S` / `frameClosedOmN_t1S`),
   * `hVSF : ExpStepQR PnV3 VSmallF …`, `hVRA : ExpStepQR PnV3 VSmallRAll …` (component conditions of the new `v`
     values; for `glueZ` these were `VSFRes2`/`PassRootRes` and `T1VSRAllStep`),
-  * `hFr : FrameAtN M r L d0` (the nine last-column frame fields of `M[n]` and the two leaf conditions;
-    WfExQ3: from the global `HFrameV3`).
-`exDQX_of_loc`: the extra facts `ExDQX` follow from the C_strip conjuncts of `hLocH` and its premise `ρP.o r < o(x)`.
 -/
 import Ytosk.WfExQ6
 import Ytosk.WfExQ3
@@ -37,8 +34,7 @@ theorem expStepQ_V3X {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (S : SInv
     (h1 : par M 1 (r + L) = some r) (hx2 : entry M 2 (r + L) = 0)
     (hOmPH : OmQRes PH' M r L d0 ρ) (hOmF3 : OmQRes F3' M r L d0 ρ) (hOmFC : FCOmRes M r L d0 ρ)
     (hVSF : ExpStepQR PnV3 (fun N σ => VSmallF N σ) (ExDQX M r L ρ) M r L d0 ρ)
-    (hVRA : ExpStepQR PnV3 (fun N σ => VSmallRAll N σ) (ExDQX M r L ρ) M r L d0 ρ)
-    (hFr : FrameAtN M r L d0) :
+    (hVRA : ExpStepQR PnV3 (fun N σ => VSmallRAll N σ) (ExDQX M r L ρ) M r L d0 ρ) :
     ExpStepQ PnV3 (ExDQX M r L ρ) M r L d0 ρ := by
   intro n hn ρP oq vq hCP hGP hPP hCN hGN hEx
   obtain ⟨_, _, ⟨rkN, hR⟩, hS, hP⟩ :=
@@ -51,7 +47,6 @@ theorem expStepQ_V3X {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (S : SInv
   obtain ⟨hkd, htd⟩ := expStepQR_bumpDec S I hlen hL hd0e h1 hx2 n hn ρP oq vq hCP hGP hPP hCN hGN hEx
   have hvs := hVSF n hn ρP oq vq hCP hGP hPP hCN hGN hEx
   have hvra := hVRA n hn ρP oq vq hCP hGP hPP hCN hGN hEx
-  obtain ⟨F, hTP, hTPW⟩ := hFr n hn _ rkN hCN hR hGN
-  exact ⟨rkN, inv3V3_of_parts hCN hGN hR hS hP ⟨hvs, hfc, hfo, hkd, htd, hph, hf3, hvra⟩ F hTP hTPW⟩
+  exact ⟨rkN, inv3V3_of_parts hCN hGN hR hS hP ⟨hvs, hfc, hfo, hkd, htd, hph, hf3, hvra⟩⟩
 
 end Ytosk.WfExQ7

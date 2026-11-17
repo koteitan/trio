@@ -27,7 +27,6 @@ theorem qnInputs_of_res6 (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → Na
   obtain ⟨q, hq⟩ := par0_of_anc hA (by omega)
   have hd0e : entry M 0 (r + L) = entry M 0 r + (entry M 0 (r + L) - entry M 0 r) := by
     have := anc0_e0_lt hA (by omega); omega
-  have hFr := WfExQ3.frameAtN_of_glob hF C.std hlen hL h1 hx2
   have hBr : ∀ m i, BadSet M (r + L) ρ r (gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) m) i → i < r :=
     fun _ _ hB => bad_before C hlen h1 hx2 hqr hro hB
   -- the witness residual and `kids` from `QnUpgR`
@@ -45,7 +44,7 @@ theorem qnInputs_of_res6 (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → Na
   by_cases hc : ∃ i, BadSet M (r + L) ρ r ((drop1 M (r + L) rk).o r) i
   · have Bd := F.bad hc
     exact ⟨hin, Bd.vlt, hBr, hkids, Bd.window, Bd.rest,
-      stepT1B_of_carry hlen hL hd0e C.S h1 hx2 C.I.rank hFr Bd.carry⟩
+      stepT1B_of_carry hlen hL hd0e C.S h1 hx2 C.I.rank  Bd.carry⟩
   · have hclean : ∀ i, ¬ BadSet M (r + L) ρ r ((drop1 M (r + L) rk).o r) i := fun i hi => hc ⟨i, hi⟩
     have hvlt : ∀ m i, BadSet M (r + L) ρ r (gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) m) i →
         vOpt ρ (par M 1 i) < ρ.o r :=
@@ -55,14 +54,14 @@ theorem qnInputs_of_res6 (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → Na
           ¬ q < fsD (ρ.o r) (gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) m) → q < ρ.o r → Lhd z q (ρ.o r) :=
       fun _ i hB => absurd (bad_seed C hlen h1 hx2 hqr hro hB) (hclean i)
     have hrest := rest_clean (d0 := entry M 0 (r + L) - entry M 0 r) C hlen h1 hx2 hqr hro hclean
-    have hchain := qn_chain_o_r C hlen hL hd0e h1 hx2 hqr hro hin hvlt hkids hwin hrest
-    have hfm := qn_chain_fm C hlen hL hd0e h1 hx2 hqr hro hin hvlt hkids hwin hrest hclean
+    have hchain := qn_chain_o_r hF C hlen hL hd0e h1 hx2 hqr hro hin hvlt hkids hwin hrest
+    have hfm := qn_chain_fm hF C hlen hL hd0e h1 hx2 hqr hro hin hvlt hkids hwin hrest hclean
     have hcarry : StepT1Carry M r L (entry M 0 (r + L) - entry M 0 r) ρ (ρ.v r) br ((drop1 M (r + L) rk).o r)
         (fun n => BadSet M (r + L) ρ r (gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) (n - 2))) := by
       intro n hn ρP σ hCP hGP hPP hCN hGN ho hv
       exact carry_clean C hlen hL hd0e h1 hx2 hqr hro hchain hfm hn hCP hGP hPP hCN hGN
         (fun i hB => hclean i (bad_seed C hlen h1 hx2 hqr hro hB)) ho hv
-    exact ⟨hin, hvlt, hBr, hkids, hwin, hrest, stepT1B_of_carry hlen hL hd0e C.S h1 hx2 C.I.rank hFr hcarry⟩
+    exact ⟨hin, hvlt, hBr, hkids, hwin, hrest, stepT1B_of_carry hlen hL hd0e C.S h1 hx2 C.I.rank  hcarry⟩
 
 /-- **A source without bad calls at the seed**: `QnInputsV3` from the frame lemma and `QnUpgR`. -/
 theorem qnInputs_of_clean (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}

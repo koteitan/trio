@@ -186,14 +186,13 @@ theorem exDQY_of_loc {M : Mat} {r L : Nat} {ρ σ : Valn} (n : Nat) (ρP : Valn)
   ⟨⟨exDQ_of_strip n ρP ho hv, le_of_lt hlt⟩, hltr⟩
 
 /-- **`ExpStepQ` of `Inv3V3` in the q = r frame**: every field is proved except `VSmallF`, `VSmallRAll` (carried
-component conditions) and the last-column frame fields of `M[n]` (`FrameAtN`). -/
+component conditions). -/
 theorem expStepQ_V3Y {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (S : SInv M) (I : Inv3V3 M ρ rk)
     {r L d0 : Nat} (hlen : r + L + 1 = M.length) (hL : 0 < L)
     (hd0e : entry M 0 (r + L) = entry M 0 r + d0)
     (h1 : par M 1 (r + L) = some r) (hx2 : entry M 2 (r + L) = 0) (hq : par M 0 (r + L) = some r)
     (hVSF : ExpStepQR PnV3 (fun N σ => VSmallF N σ) (ExDQY M r L ρ) M r L d0 ρ)
-    (hVRA : ExpStepQR PnV3 (fun N σ => VSmallRAll N σ) (ExDQY M r L ρ) M r L d0 ρ)
-    (hFr : FrameAtN M r L d0) :
+    (hVRA : ExpStepQR PnV3 (fun N σ => VSmallRAll N σ) (ExDQY M r L ρ) M r L d0 ρ) :
     ExpStepQ PnV3 (ExDQY M r L ρ) M r L d0 ρ := by
   have hA : Anc0 M r (r + L) := anc0_of_par M 1 r (r + L) h1
   have hpath := hpath_of_par1 h1 hA (by omega)
@@ -231,7 +230,6 @@ theorem expStepQ_V3Y {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (S : SInv
   obtain ⟨hkd, htd⟩ := expStepQR_bumpDec S I hlen hL hd0e h1 hx2 n hn ρP oq vq hCP hGP ⟨_, J⟩ hCN hGN hEX
   have hvs := hVSF n hn ρP oq vq hCP hGP ⟨_, J⟩ hCN hGN hEx
   have hvra := hVRA n hn ρP oq vq hCP hGP ⟨_, J⟩ hCN hGN hEx
-  obtain ⟨F, hTP, hTPW⟩ := hFr n hn _ rkN hCN hR hGN
-  exact ⟨rkN, inv3V3_of_parts hCN hGN hR hS hP ⟨hvs, hfc, hfo, hkd, htd, hph, hf3, hvra⟩ F hTP hTPW⟩
+  exact ⟨rkN, inv3V3_of_parts hCN hGN hR hS hP ⟨hvs, hfc, hfo, hkd, htd, hph, hf3, hvra⟩⟩
 
 end Ytosk.WfExQ8

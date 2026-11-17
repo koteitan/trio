@@ -19,13 +19,12 @@ theorem expStepQ_V3r {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (S : SInv
     (hd0e : entry M 0 (r + L) = entry M 0 r + d0)
     (h1 : par M 1 (r + L) = some r) (hx2 : entry M 2 (r + L) = 0) (hq : par M 0 (r + L) = some r)
     (hVSF : ExpStepQR PnV3 (fun N σ => VSmallF N σ) (ExDQY M r L ρ) M r L d0 ρ)
-    (hVRA : ExpStepQR PnV3 (fun N σ => VSmallRAll N σ) (ExDQY M r L ρ) M r L d0 ρ)
-    (hFr : FrameAtN M r L d0) :
+    (hVRA : ExpStepQR PnV3 (fun N σ => VSmallRAll N σ) (ExDQY M r L ρ) M r L d0 ρ) :
     ExpStepQ (PnV3r ρ r) (ExDQX M r L ρ) M r L d0 ρ := by
   have hA : Anc0 M r (r + L) := anc0_of_par M 1 r (r + L) h1
   have hrD : DepX M (r + L) true r := dep_anc_x S.uat S.z2 S.r12 S.bumpE2 hlen hx2 hA
   have hrx : r < r + L := by omega
-  have hY := expStepQ_V3Y S I hlen hL hd0e h1 hx2 hq hVSF hVRA hFr
+  have hY := expStepQ_V3Y S I hlen hL hd0e h1 hx2 hq hVSF hVRA 
   intro n hn ρP oq vq hCP hGP hPP hCN hGN hEx
   refine ⟨hY n hn ρP oq vq hCP hGP hPP.1 hCN hGN ⟨hEx, hPP.2⟩, ?_⟩
   rw [glueQ_o_dep hrx hrD]
@@ -40,7 +39,7 @@ include hlen hL hA hd0e
 open Ytosk.WfQrL5 Ytosk.WfQrL6 Ytosk.WfQrL8 Ytosk.WfQrL9 Ytosk.WfQrL10 Ytosk.WfQrL16 Ytosk.WfQrL18 Ytosk.WfQrH5
   Ytosk.WfQrH6 Ytosk.WfQrH3 Ytosk.WfQrH2 in
 /-- **The q = r chain carrying `Inv3V3`** (`qr_chainH3` with `Pn = PnV3r ρ r`, `Ex = ExDQX`; the `Ex` conjunct of
-`hLocH` is gone: it follows from the C_strip conjuncts).  Remaining value residuals: `hVSF`, `hVRA`, `hFr`. -/
+`hLocH` is gone: it follows from the C_strip conjuncts).  Remaining value residuals: `hVSF`, `hVRA`. -/
 theorem qr_chainV3 (hpath : ∀ s, Anc0 M r s → Anc0 M s (r + L) → s ≠ r → s ≠ r + L →
       entry M 1 r < entry M 1 s) (hx2 : entry M 2 (r + L) = 0)
     (hxnb : ∀ n, 2 ≤ n → ∀ c, par M 0 (r + L) = some c →
@@ -90,7 +89,6 @@ theorem qr_chainV3 (hpath : ∀ s, Anc0 M r s → Anc0 M s (r + L) → s ≠ r �
     (S : SInv M) (I : Inv3V3 M ρ rkM) (hq : par M 0 (r + L) = some r)
     (hVSF : ExpStepQR PnV3 (fun N σ => VSmallF N σ) (ExDQY M r L ρ) M r L d0 ρ)
     (hVRA : ExpStepQR PnV3 (fun N σ => VSmallRAll N σ) (ExDQY M r L ρ) M r L d0 ρ)
-    (hFr : FrameAtN M r L d0)
     (hP1 : PnV3 (TRIO.gexp M r L d0 0 1) ρ1) (hs1 : ρ1.o r < ρ.o r) :
     ∀ n, 2 ≤ n → ∃ ρN rkN, Cons (TRIO.gexp M r L d0 0 n) ρN ∧ Rk (TRIO.gexp M r L d0 0 n) rkN ∧
       Good3 (TRIO.gexp M r L d0 0 n) ρN ∧ PnV3r ρ r (TRIO.gexp M r L d0 0 n) ρN ∧
@@ -103,7 +101,7 @@ theorem qr_chainV3 (hpath : ∀ s, Anc0 M r s → Anc0 M s (r + L) → s ≠ r �
       obtain ⟨ho, hv, hOF, hU, hB⟩ := hLocH n hn ρP σ hCP hlt hne hCN
       exact ⟨ho, hv, WfExQ7.exDQX_of_loc n ρP hlt ho hv, hOF, hU, hB⟩)
     hC1 hR1 hG1 hv1 hPv1 (PnV3r ρ r) ⟨hP1, hs1⟩
-    (expStepQ_V3r S I hlen hL hd0e hp1 hx2 hq hVSF hVRA hFr)
+    (expStepQ_V3r S I hlen hL hd0e hp1 hx2 hq hVSF hVRA )
 
 end
 

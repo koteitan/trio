@@ -45,20 +45,11 @@ def ExpCoreV3 (t : Nat) : Prop :=
       ∃ σ rkN, Cons (expand M n) σ ∧ Rk (expand M n) rkN ∧ Good3 (expand M n) σ ∧
         CarryV3 (expand M n) σ ∧ RootP (expand M n) σ ∧ root (expand M n) σ < root M ρ
 
-/-- A carrier engine and the repaired global frame fields give the full output.
-The ranking gives ne-SRO; nonemptiness is structural, not an extra residual. -/
+/-- The carried fields give the full output; the frame parameter is kept for callers. -/
 theorem expOutV3_of_core (hF : HFrameV3) {t : Nat} (h : ExpCoreV3 t) : ExpOutV3 t := by
   intro M ρ rk C hz hs n hn
   obtain ⟨σ, rkN, hC, hR, hG, K, hP, hlt⟩ := h M ρ rk C hz hs n hn
-  have hl : 2 ≤ M.length := by
-    have hpos := List.length_pos_of_ne_nil C.nonempty
-    by_contra he
-    have hx : M.length - 1 = 0 := by omega
-    have h0 : entry M 0 (M.length - 1) = 0 := by simpa only [hx] using C.S.e00
-    exact hz ((col_zero_iff M _).mpr ⟨h0, C.S.r01 _ h0, C.S.r12 _ (C.S.r01 _ h0)⟩)
-  obtain ⟨F, hTP, hTPW⟩ := hF _ σ rkN (Std.exp n C.std) (ne_SRO_of_rk hR)
-    (expand_nonempty hl (by omega)) hC hR hG
-  exact ⟨σ, rkN, inv3V3_of_parts hC hG hR (rootS_of_good hC hG) hP K F hTP hTPW, hlt⟩
+  exact ⟨σ, rkN, inv3V3_of_parts hC hG hR (rootS_of_good hC hG) hP K, hlt⟩
 
 /-- Repaired invariant induction from the still-open carrier engine outputs. -/
 theorem inv3V3_all_of_cores (hD : HDropInputsV3) (hF : HFrameV3)

@@ -5,7 +5,7 @@ terms.**
 If the absorbing term is `W = ψ_a(b)` with `b ≠ 0` and the summand `q` is below `Ω_a`, then `q < fsD(W, η)` for
 every `η`: `fsD` keeps the subscript `a` (`lt_fsD_of_lt_om`). `AbsUSH`, `AbsDSXH` ask the fields only at the other
 instances (`W = Ω_a`, or `q` at least `Ω_a`); `absUS_of_H`, `absDSX_of_H` give the fields back.
-`hFrameQN_of_H`, `hFrameV3_of_resH`: the residuals of `frame-qn` in this narrower form.
+`hFrameQN_of_H`: the frame-qn facts in this narrower form.
 `lt_seed_of_dom`, `lt_fsD_hole_of_dom`: the last step of a comparison with the seed `ψ_μ(σ)` (in standard form): a
 term whose argument is at most a component of `σ` at the level `μ` is below the seed.
 -/
@@ -75,10 +75,6 @@ theorem hFrameQN_of_H (h : HFrameQNH) : HFrameQN := by
   obtain ⟨h1, h2, h3⟩ := h N σ rk hN hS hE hC hR hG
   exact ⟨absDSX_of_H h1, absUS_of_H h2, h3⟩
 
-/-- **`HFrameV3`** from the narrower residuals of the three children. -/
-theorem hFrameV3_of_resH (hQ : HFrameQNH) (hL : HFrameLeafPfx) (hU : HFrameUnusedS) : HFrameV3 :=
-  hFrameV3_of_res (hFrameQN_of_H hQ) hL hU
-
 /-! ## The last step of the comparison with the seed -/
 
 /-- **Below the seed by a component**: a single term `ψ_a(c)` below `Ω_{μ+1}` is below `ψ_μ(σ)` (in standard form)
@@ -102,6 +98,5 @@ theorem lt_fsD_hole_of_dom {μ σ a c : T} (hot : isOT (psi μ σ z) = true) (hq
 #print axioms lt_fsD_of_lt_om
 #print axioms lt_fsD_hole_of_dom
 #print axioms hFrameQN_of_H
-#print axioms hFrameV3_of_resH
 
 end Ytosk.AFr
