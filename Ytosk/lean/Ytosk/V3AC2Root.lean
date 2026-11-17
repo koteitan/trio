@@ -1279,7 +1279,7 @@ theorem c2QFrame_of_W {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : Ste
     rw [← hsy2.1] at hg ⊢
     rcases hQ s y hsy ht hhi (fun hlt => lt_irrefl' _ hlt) g hg with h1 | h1 | ⟨d, hd, -⟩
     · exact Or.inl h1
-    · exact Or.inr h1
+    · exact Or.inr (h1.resolve_right (fun h => h.1 rfl))
     · rw [comps_self_nil hVot] at hd; simp at hd
   · exact hV h
 
@@ -1339,7 +1339,7 @@ theorem c2QFrame_of_D {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : Ste
     · exact Or.inr h
     · rw [comps_self_nil hVot] at hd; simp at hd
   · -- `QFC`
-    intro s y hsy ht u hu Cc hBC hOC hCX g hg
+    intro s y hsy ht u hu Cc hBC hOC hWC hCX g hg
     rcases hg with hg | hg
     · -- the components of the state `X′`
       obtain ⟨hvr, hclN'⟩ := C_root hM hS I hz h2 hlen hr hq hqr hn hCN

@@ -26,7 +26,7 @@ def VSmallRAll (M : Mat) (ρ : Valn) : Prop :=
     (lt (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) y = true ∧ lt (psi (ρ.v k) z z) (psi s y z) = true) →
     (split y (psi (succ s) z z)).1 ≠ z →
     ∀ u, (u = ρ.v k ∨ PathLvAll M ρ k u) → ¬ lt (ρ.v k) u = true → ∀ g ∈ comps u s,
-      g ≤ psi s z z ∨ g ≤ spArg (ρ.v k) z (sumN (Lc.map ρ.o)) ∨ ∃ d ∈ comps u (ρ.v k), g ≤ d
+      g ≤ psi s z z ∨ (g ≤ spArg (ρ.v k) z (sumN (Lc.map ρ.o)) ∨ (u ≠ ρ.v k ∧ g ≤ app (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) (psi s z z))) ∨ ∃ d ∈ comps u (ρ.v k), g ≤ d
 
 theorem PathLvA.toAll {M : Mat} {ρ : Valn} {i : Nat} {u : T} (h : PathLvA M ρ i u) : PathLvAll M ρ i u := by
   induction h with

@@ -271,7 +271,7 @@ theorem t2VRASeedCLast_of_lit {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} 
       · exact hLev r L hlen hr q hq hqr hncl hu' n hn σ hCN hGN τ0 hC0 u hu hu2
     rcases hLit r L hlen hr q hq hqr hncl hu' τ0 hC0 u huT hu2 g hg with h | h
     · exact Or.inr (Or.inr ⟨g, h, le_refl _⟩)
-    · exact Or.inr (Or.inl (le_of_lt (x1_closed I Ctx hlen hr hCR.decP hv0 τ0 hC0 u huT g h)))
+    · exact Or.inr (Or.inl (Or.inl (le_of_lt (x1_closed I Ctx hlen hr hCR.decP hv0 τ0 hC0 u huT g h))))
 
 /-- **The residual `hSC` of `translation_order_res30`** from `C1Lit`, `C1LevT` (C1) and the last frame at the C2
 configurations, with the chain facts of `hSC_of_last`. -/

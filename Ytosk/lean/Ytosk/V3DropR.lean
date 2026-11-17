@@ -118,7 +118,7 @@ frame has `FrameDom`): the new state `B + ψ_{w′}(0)` is below the old one, an
 at most itself or a component of `a`. -/
 theorem lhdE_frame_leaf {a B s y w' : T} (hc : isOT (psi s y z) = true)
     (hBc : ∀ q ∈ summands B, psi s y z ≤ q)
-    (hdom : (lt B y = true ∧ lt (psi a z z) (psi s y z) = true) → FrameDom a B s (H s y))
+    (hdom : (lt B y = true ∧ lt (psi a z z) (psi s y z) = true) → FrameDomW a B s (H s y))
     (hlt : psi w' z z < psi s y z) (h1 : one ≤ w') (hwc : WCS a w') :
     LhdE (psi a (step a B w' z z) z) (psi a (step a B s y z) z) := by
   have hBc' : ∀ r ∈ summands B, psi w' z z ≤ r := fun r hr => le_trans (le_of_lt hlt) (hBc r hr)

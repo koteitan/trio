@@ -673,7 +673,7 @@ theorem t0_dep_otSU0K {g : Nat} (hg : par M 0 r = some g) {rk : Bool → Nat →
                   subst hu'
                   rcases hVR i c Lc s' y hi hcr hclM hdi hdc hsy ht hhz _ (Or.inl rfl) hu g hg with h | h | h
                   · exact Or.inl h
-                  · exact Or.inr (Or.inl (lt_of_le_of_lt h (lt_of_lt_of_le ht'.1 (le_H hc0'))))
+                  · exact Or.inr (Or.inl (lt_of_le_of_lt (h.resolve_right (fun h => h.1 rfl)) (lt_of_lt_of_le ht'.1 (le_H hc0'))))
                   · exact Or.inr (Or.inr h)
                 have hPXi : PX M Bd ρ σ true i := by
                   refine ⟨Or.inl hLi, ?_⟩

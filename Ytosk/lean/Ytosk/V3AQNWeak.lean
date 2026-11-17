@@ -132,9 +132,7 @@ theorem QVRAt.toW {a : T} {Lv : List T} {cv u : T} (h : QVRAt a Lv cv u) : QVRAt
   rcases h s y hsy ht hhz hu g hg with h1 | h1 | h1
   · exact Or.inl h1
   · right; left
-    by_cases hB : spArg a z (sumN Lv) = z
-    · rw [hB] at h1 ⊢; exact le_trans h1 (z_le _)
-    · exact le_trans h1 (le_of_lt (lt_app_left hB (by simp)))
+    exact InvW.alt2_le_app h1
   · exact Or.inr (Or.inr h1)
 
 /-- **The weak condition at the seed frame `(r, Lc, q)` of `N = M[n]`** (qn): if `o_N(q)` has the subscript

@@ -102,7 +102,10 @@ theorem t2VRASeedCLast_of_dom {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} 
     simp only [psi.injEq] at hsy
     obtain ⟨rfl, -⟩ := hsy
     rw [hstate]
-    exact hDom r L hlen hr q hq hqr hncl hu' τ0 hC0 u huM hu2 g hg
+    rcases hDom r L hlen hr q hq hqr hncl hu' τ0 hC0 u huM hu2 g hg with h | h | h
+    · exact Or.inl h
+    · exact Or.inr (Or.inl (Or.inl h))
+    · exact Or.inr (Or.inr h)
 
 /-- **The residual `hSC` of `translation_order_res30`** from `T2VRACDomT` (C1, about `M` and `M.take x` only) and the
 last frame at the C2 configurations, with the chain facts of `hSC_of_last`. -/

@@ -261,7 +261,10 @@ theorem t2VRASeed_of {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hB : T2B
         intro s y hsy _ _ hu2 g hg
         simp only [psi.injEq] at hsy
         obtain ⟨rfl, -⟩ := hsy
-        exact hQN r L q hlen hr hq hqr' Lc0 hLc0 u hu' hu2 g hg
+        rcases hQN r L q hlen hr hq hqr' Lc0 hLc0 u hu' hu2 g hg with h | h | h
+        · exact Or.inl h
+        · exact Or.inr (Or.inl (Or.inl h))
+        · exact Or.inr (Or.inr h)
       · -- the frame of `q`: its only child has the subscript `v_N(q)`
         rw [hCLNq] at hCL
         have hc : c = r + L ∧ Lc = [] := by

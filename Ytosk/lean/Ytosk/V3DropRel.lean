@@ -271,7 +271,7 @@ theorem o_frame_vchg {M : Mat} {x : Nat} {ρ ρ' : Valn} {i : Nat} (hC : Cons M 
 def TailCl (a : T) : T → List T → Prop
   | _, [] => True
   | X, t :: Tl => (∀ s y, t = psi s y z → lt X y = true ∧ lt (psi a z z) (psi s y z) = true →
-      FrameDom a X s (H s y)) ∧ TailCl a (spArg a X t) Tl
+      FrameDomW a X s (H s y)) ∧ TailCl a (spArg a X t) Tl
 
 theorem sumN_cons_dec {t : T} {l : List T} (hs : ∀ u ∈ t :: l, Single u)
     (hp : (t :: l).Pairwise (fun a b => b ≤ a)) : sumN (t :: l) = app t (sumN l) := by
@@ -314,7 +314,7 @@ def FrameClosed (M : Mat) (ρ : Valn) : Prop :=
   ∀ i, i < M.length → ∀ (L : List Nat) (c : Nat) (R : List Nat), CL M i = L ++ c :: R → ∀ s y,
     ρ.o c = psi s y z →
     lt (spArg (ρ.v i) z (sumN (L.map ρ.o))) y = true ∧ lt (psi (ρ.v i) z z) (psi s y z) = true →
-    FrameDom (ρ.v i) (spArg (ρ.v i) z (sumN (L.map ρ.o))) s (H s y)
+    FrameDomW (ρ.v i) (spArg (ρ.v i) z (sumN (L.map ρ.o))) s (H s y)
 
 theorem cl_mem_children {M : Mat} {i c : Nat} (h : c ∈ CL M i) : c ∈ children M i := by
   unfold CL at h; exact (List.mem_filter.mp h).1

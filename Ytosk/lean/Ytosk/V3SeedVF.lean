@@ -127,6 +127,7 @@ theorem seed_frames_qr3V3 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
         rw [H_eq hot, split_all_ge hall]; simp
       have hsz := G.sh_seqZ hVot hσB hBc hRes.ks (W1 := t2W1 (M.take (r + L)) (ρ.v r) τ0 r) (n - 3)
       rw [hH, hY, show t2B (ρ.v r) ρ Lc = spArg (ρ.v r) z (sumN (Lc.map ρ.o)) from rfl, hsz]
+      apply FrameDom.toW
       apply frameDom_prefix
       intro u hu g hg
       rcases comps_succ_sub u g hg with h | h
@@ -332,6 +333,7 @@ theorem seed_frames_qn3V3 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     simp only [psi.injEq] at hsy
     obtain ⟨rfl, rfl, -⟩ := hsy
     rw [H_of_high hs'ot hhigh]
+    apply FrameDom.toW
     by_cases hL0 : Lc = []
     · obtain ⟨X, _, hX⟩ := hfc hL0
       have hB : t2B (ρ.v r) ρ Lc = z := by rw [hL0]; rfl
@@ -345,7 +347,7 @@ theorem seed_frames_qn3V3 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     intro s y hsy _
     simp only [psi.injEq] at hsy
     obtain ⟨rfl, -⟩ := hsy
-    exact frameDom_self (fun u _ => by rw [G.spArg_nil]; rfl)
+    exact (frameDom_self (fun u _ => by rw [G.spArg_nil]; rfl)).toW
 
 theorem seed_frames_sv3V3 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     (hM : Std M) (hS : M ≠ SRO) (I : Inv3W M ρ rk) (Ctx : StepCtx3 M ρ rk)
@@ -497,6 +499,7 @@ theorem seed_frames_sv3V3 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     have hst : spArg (τ0.v r) z (sumN ((CL (M.take (r + L)) r).map τ0.o)) = X1 := rfl
     rw [hst] at ht ⊢
     rw [hvP] at ht ⊢
+    apply FrameDom.toW
     refine frameDom_of_kind hot
       (seed_kind hVot hV' hVV hX1ot (isOT_shIt hVot hV' hVV hX1ot (n - 2)) hBhi hFx hEn ht.1) ?_
     intro u hu g hg
@@ -785,7 +788,7 @@ theorem seed_frames_C3V3 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
       have hH : H s' (psi s' z z) = psi s' (psi s' z z) z := by
         rw [H_eq hot, hsp]; simp [hs'def]
       rw [hH]
-      exact frameDom_first (le_of_lt hVs') (X := z) (by rw [lev_psi, app_z_right])
+      exact (frameDom_first (le_of_lt hVs') (X := z) (by rw [lev_psi, app_z_right])).toW
     · obtain ⟨hin, hEn⟩ := hX1n hX0
       rw [hin] at hot ⊢
       rw [hin] at ht
@@ -807,6 +810,7 @@ theorem seed_frames_C3V3 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
       have hhi1 : AllGeT (psi (succ s') z z) (sh V s' X1) :=
         allGe_sh hVot hs'ot hVs' hX1ot (allGe_mono (om_le_succ hVot hs'ot hVs' s') hBhi)
       have hcutP := G.cutsPNS_of_fix hVot hs'ot hVs' hs'ot hVs' ((hDom τ0 hC0).1 hX0) hcut
+      apply FrameDom.toW
       refine frameDom_of_cutP hot (fun u hu h' => hu (T.lt_trans' hVs' h')) ?_ ?_
       · rw [hsp]; exact (G.cutP_all hVot hs'ot hVs' hX1ot hhi1 hcutP (n - 2)).1
       · rw [hsp]; exact allGe_mono (om_le_succ hVot hs'ot hVs' s') hshall
@@ -816,6 +820,6 @@ theorem seed_frames_C3V3 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     intro s y hsy _
     simp only [psi.injEq] at hsy
     obtain ⟨rfl, -⟩ := hsy
-    exact frameDom_self (fun u _ => by rw [spArg_nil]; rfl)
+    exact (frameDom_self (fun u _ => by rw [spArg_nil]; rfl)).toW
 
 end Ytosk.V3Main.SeedPF

@@ -87,7 +87,7 @@ theorem t2SeedCDomR_of {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hB : T
   rw [hstate, hvr] at hres
   rcases hres with h | h | ⟨d, hd, _⟩
   · exact Or.inl h
-  · exact Or.inr h
+  · exact Or.inr (h.resolve_right (fun h => h.1 rfl))
   · rw [comps_self_nil hVot] at hd; simp at hd
 
 #print axioms t2SeedCDomR_of

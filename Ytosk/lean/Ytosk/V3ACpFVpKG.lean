@@ -164,7 +164,7 @@ theorem qVRAt_sh_Vp {V V' a : T} {Lv : List T} {cv : T} (hV : isOT V = true) (hV
         have := sh_le_sh hV hV' hVV' hgot (isOT_psi_zz hsot) h
         rwa [hshOm] at this
       · right; left
-        exact sh_le_sh hV hV' hVV' hgot hBot h
+        exact Or.inl (sh_le_sh hV hV' hVV' hgot hBot h)
       · right; right
         have hdot : isOT d = true := isOT_of_mem_comps V (isOT_sub_sfx ha V) (compsAN_sub V V m hd)
         have hfwd := compsAN_sh_fwdVp hV hV' hVV m (isOT_sub_sfx ha V) hd
@@ -272,7 +272,7 @@ theorem t2VRACopyLev_of_3 {M : Mat} (h : T2VRACopyLev3 M) : T2VRACopyLev M :=
 theorem t2VRACopyEsc4_of_lev3 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk)
     (hz : col M (M.length - 1) ≠ (0, 0, 0)) (h2 : TRIO.srow M (M.length - 1) = 2)
     (hL : T2VRACopyLev3 M) (hKG : T2VRAK KG2T M) : T2VRACopyEsc4 M := by
-  intro r L hlen hr n hn σ ρP hCN hGN hCP hGP hVP i hri hi Lc c R hCL s y hsy ht hhi u hu hku g hg h1 h2' h3
+  intro r L hlen hr n hn σ ρP hCN hGN hCP hGP hVP i hri hi Lc c R hCL s y hsy ht hhi u hu hku g hg h1 h2' hE h3
   rcases hL r L hlen hr n hn σ ρP hCN hGN hCP hGP hVP i hri hi Lc c R hCL s y hsy ht hhi u hu hku with
     h | h | ⟨hgd, hueq, hVlev⟩
   · exact Or.inl h
@@ -286,7 +286,11 @@ theorem t2VRACopyEsc4_of_lev3 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} 
         (le_refl _)) Lc c R hCL
     rcases hQ s y hsy ht hhi hku g hg with h | h | h
     · exact lt_irrefl' _ (lt_of_lt_of_le h1 h)
-    · exact lt_irrefl' _ (lt_of_lt_of_le h2' h)
+    · rcases h with h | ⟨hne, h⟩
+      · exact lt_irrefl' _ (lt_of_lt_of_le h2' h)
+      · rcases hE with he | he
+        · exact hne he
+        · exact lt_irrefl' _ (lt_of_lt_of_le he h)
     · exact h3 h
 
 /-- **`T2VRACopyVp`** (V3ACpFEscLev) at a step of type `t = 2` from the levels and `T2VRAK KG2T`: the level `V′` can

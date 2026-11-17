@@ -84,7 +84,22 @@ theorem qVRAt_sh_ge {V V' a : T} {Lv : List T} {cv u : T} (hV : isOT V = true) (
         have := sh_le_sh hV hV' hVV' hgot (isOT_psi_zz hsot) h
         rwa [hshOm] at this
       · right; left
-        exact sh_le_sh hV hV' hVV' hgot hBot h
+        rcases h with h | ⟨hne, h⟩
+        · exact Or.inl (sh_le_sh hV hV' hVV' hgot hBot h)
+        · right
+          have huaLt : u < a := lt_of_le_of_ne (not_lt.mp hua) hne
+          refine ⟨ne_of_lt (shf_lt_shf hV hV' hVV' hu ha hVu huaLt), ?_⟩
+          have hBc : ∀ q ∈ summands (spArg a z (sumN Lv)), psi s y z ≤ q := by
+            apply spArg_summands_ge ⟨s, y, rfl⟩ (sumN Lv) z hSot
+            · rw [hSsum]
+              intro q hq
+              exact (List.pairwise_append.mp hp).2.2 q hq _ (by simp)
+            · simp [summands]
+          have hExt : isOT (app (spArg a z (sumN Lv)) (psi s z z)) = true :=
+            isOT_app_of hBot (isOT_psi_zz hsot)
+              (fun q hq => le_trans (psi_le_psi_arg (z_le _)) (hBc q hq))
+          have hh := sh_le_sh hV hV' hVV' hgot hExt h
+          rwa [sh_app, sh_psi_gt hVs, sh_z] at hh
       · rcases hcase with hlt | haV
         swap
         · exfalso

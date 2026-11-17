@@ -89,7 +89,7 @@ theorem shadow_hShL {U : T → Prop} {a B s y y' A : T}
     (hX'ot : isOT (psi a (app B (psi s y' z)) z) = true)
     (hB : ClosedL a B A)
     (hVR : ∀ u, U u → ¬ lt a u = true → ∀ g ∈ comps u s,
-      g ≤ psi s z z ∨ g ≤ B ∨ ∃ d ∈ comps u a, g ≤ d) :
+      g ≤ psi s z z ∨ (g ≤ B ∨ (u ≠ a ∧ g ≤ app B (psi s z z))) ∨ ∃ d ∈ comps u a, g ≤ d) :
     ∀ u, U u → ¬ lt a u = true → ∀ g ∈ comps u (app B (psi s y' z)),
       g < app B (psi s y' z) ∨ (∃ d ∈ comps u a, g ≤ d) ∨
         ∀ c, H a (app B (psi s y' z)) < c → c ≤ A → ∃ d ∈ Gc u c, g ≤ d := by
@@ -125,7 +125,8 @@ theorem shadow_hShL {U : T → Prop} {a B s y y' A : T}
       rcases (le_iff _ _).mp (z_le y) with h' | h'
       · exact le_of_lt (psi_lt_psi_z_iff.mpr (Or.inr ⟨rfl, h'⟩))
       · rw [← h']
-    · exact Or.inl (lt_of_le_of_lt h hBX)
+    · exact Or.inl (lt_of_le_of_lt (InvW.alt2_le_app h) (app_lt_app_left B
+        (psi_lt_psi_z_iff.mpr (Or.inr ⟨rfl, hy'pos⟩))))
     · exact Or.inr h
   -- the components of `B`
   rw [hX', comps_app] at hg
@@ -191,10 +192,10 @@ theorem relR_frameUL {U : T → Prop} {q a B s y s' y' : T}
       (∀ u, U u → ¬ lt q' u = true → ∀ g ∈ comps u s, g ≤ psi s z z ∨ g < H s y' ∨ ∃ d ∈ comps u q', g ≤ d) →
       RelRU U q' (H s y') (H s y))
     (hVR : (lt B y = true ∧ lt (psi a z z) (psi s y z) = true) → (split y (psi (succ s) z z)).1 ≠ z →
-      ∀ u, U u → ¬ lt a u = true → ∀ g ∈ comps u s, g ≤ psi s z z ∨ g ≤ B ∨ ∃ d ∈ comps u a, g ≤ d)
+      ∀ u, U u → ¬ lt a u = true → ∀ g ∈ comps u s, g ≤ psi s z z ∨ (g ≤ B ∨ (u ≠ a ∧ g ≤ app B (psi s z z))) ∨ ∃ d ∈ comps u a, g ≤ d)
     (hVNR : (lt B y = true ∧ lt (psi a z z) (psi s y z) = true) → s' ≠ s →
       ¬ ((split y (psi (succ s) z z)).1 = B ∧ a < s') → ∀ u, U u → ¬ lt a u = true →
-      ∀ g ∈ comps u s', g ≤ psi s' z z ∨ g ≤ B ∨ ∃ d ∈ comps u a, g ≤ d)
+      ∀ g ∈ comps u s', g ≤ psi s' z z ∨ (g ≤ B ∨ (u ≠ a ∧ g ≤ app B (psi s' z z))) ∨ ∃ d ∈ comps u a, g ≤ d)
     (hShL : (lt B y = true ∧ lt (psi a z z) (psi s y z) = true) →
       ¬ (lt B y' = true ∧ lt (psi a z z) (psi s' y' z) = true) →
       (¬ ∃ R, (split y (psi (succ s) z z)).1 = app B R) →

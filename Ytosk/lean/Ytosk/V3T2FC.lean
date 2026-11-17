@@ -43,8 +43,8 @@ def FDsh : Prop :=
   ∀ V V' a B s y : T, isOT V = true → isOT V' = true → V < V' → isOT a = true → V ≤ a →
     isOT B = true → isOT (psi s y z) = true → V < s → (∀ q ∈ summands B, psi s y z ≤ q) →
     lt B y = true → lt (psi a z z) (psi s y z) = true →
-    FrameDom a B s (H s y) →
-    FrameDom (shf V V' a) (sh V V' B) (shf V V' s) (H (shf V V' s) (sh V V' y))
+    FrameDomW a B s (H s y) →
+    FrameDomW (shf V V' a) (sh V V' B) (shf V V' s) (H (shf V V' s) (sh V V' y))
 
 /-- **`QFCo` survives lowering the child** (`frameDom_drop`). -/
 theorem qFCo_low : ∀ a Lv cv cv', QFCo a Lv cv → Lhd z cv' cv → isOT cv' = true → (∃ s y, cv = psi s y z) →

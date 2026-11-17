@@ -2,6 +2,7 @@
 **RelR を段の集合 U に制限した版（2026-10-12、t0-exp）。** V3RelR の RelR に関わる補題を、段 u を U u のものに限って写したもの。
 Buchholz の補題 3.4（closed_of_relRU）は段 q だけを使うので、U = {q} でよい。
 -/
+import Ytosk.V3InvWTerm
 import Ytosk.V3RelR
 import Ytosk.V3DropR
 
@@ -847,10 +848,10 @@ theorem relR_frameU {q a B s y s' y' : T}
       (∀ u, U u → ¬ lt q' u = true → ∀ g ∈ comps u s, g ≤ psi s z z ∨ g < H s y' ∨ ∃ d ∈ comps u q', g ≤ d) →
       RelRU U q' (H s y') (H s y))
     (hVR : (lt B y = true ∧ lt (psi a z z) (psi s y z) = true) → (split y (psi (succ s) z z)).1 ≠ z →
-      ∀ u, U u → ¬ lt a u = true → ∀ g ∈ comps u s, g ≤ psi s z z ∨ g ≤ B ∨ ∃ d ∈ comps u a, g ≤ d)
+      ∀ u, U u → ¬ lt a u = true → ∀ g ∈ comps u s, g ≤ psi s z z ∨ (g ≤ B ∨ (u ≠ a ∧ g ≤ app B (psi s z z))) ∨ ∃ d ∈ comps u a, g ≤ d)
     (hVNR : (lt B y = true ∧ lt (psi a z z) (psi s y z) = true) → s' ≠ s →
       ¬ ((split y (psi (succ s) z z)).1 = B ∧ a < s') → ∀ u, U u → ¬ lt a u = true →
-      ∀ g ∈ comps u s', g ≤ psi s' z z ∨ g ≤ B ∨ ∃ d ∈ comps u a, g ≤ d)
+      ∀ g ∈ comps u s', g ≤ psi s' z z ∨ (g ≤ B ∨ (u ≠ a ∧ g ≤ app B (psi s' z z))) ∨ ∃ d ∈ comps u a, g ≤ d)
     (hSh : (lt B y = true ∧ lt (psi a z z) (psi s y z) = true) →
       ¬ (lt B y' = true ∧ lt (psi a z z) (psi s' y' z) = true) →
       (¬ ∃ R, (split y (psi (succ s) z z)).1 = app B R) →
@@ -908,7 +909,7 @@ theorem relR_frameU {q a B s y s' y' : T}
           intro u hU hu g hg
           rcases hVR ht hhz u hU hu g hg with h | h | h
           · exact Or.inl h
-          · exact Or.inr (Or.inl (lt_of_le_of_lt h (lt_of_lt_of_le ht'.1 (le_H hc'))))
+          · exact Or.inr (Or.inl (lt_of_le_of_lt (InvW.alt2_le_app h) (InvW.app_om_lt_H hc' ht'.1)))
           · exact Or.inr (Or.inr h)
         · exact relR_H_samehiU hc' hc (Or.inr hl) hhi hlo
       · have hR := hRC ht rfl a (lt_irrefl' _) (fun u _ _ g hg => Or.inr (Or.inr ⟨g, hg, le_refl _⟩))
@@ -936,7 +937,15 @@ theorem relR_frameU {q a B s y s' y' : T}
           · left
             refine lt_of_lt_of_le (lt_of_le_of_ne h (size_ne_om hg)) (le_trans ?_ hH)
             exact le_trans (psi_le_psi_arg (z_le _)) (le_app_psi hBc')
-          · exact Or.inl (lt_of_le_of_lt h (lt_of_lt_of_le (lt_app_of hc'z) hH))
+          · have hne : g ≠ app B (psi s' z z) := by
+              intro he
+              have hz := size_comps hg
+              rw [he, size_app] at hz
+              simp only [size] at hz
+              omega
+            exact Or.inl (lt_of_lt_of_le
+              (lt_of_lt_of_le (lt_of_le_of_ne (InvW.alt2_le_app h) hne)
+                (app_le_app_left B (psi_le_psi_arg (z_le _)))) hH)
           · rcases hyp' u hU hu d hd with h' | h'
             · exact Or.inl (lt_of_le_of_lt hgd h')
             · obtain ⟨d', hd', hdd'⟩ := h'
@@ -959,7 +968,13 @@ theorem relR_frameU {q a B s y s' y' : T}
               · left
                 refine lt_of_lt_of_le (lt_of_le_of_ne h (size_ne_om hg)) (le_trans ?_ hH)
                 exact le_app_psi hBc'
-              · exact Or.inl (lt_of_le_of_lt h (lt_of_lt_of_le (lt_app_of hc'z) hH))
+              · have hne : g ≠ app B (psi s' z z) := by
+                  intro he
+                  have hz := size_comps hg
+                  rw [he, size_app] at hz
+                  simp only [size] at hz
+                  omega
+                exact Or.inl (lt_of_lt_of_le (lt_of_le_of_ne (InvW.alt2_le_app h) hne) hH)
               · rcases hyp' u hU hu d hd with h' | h'
                 · exact Or.inl (lt_of_le_of_lt hgd h')
                 · obtain ⟨d', hd', hdd'⟩ := h'

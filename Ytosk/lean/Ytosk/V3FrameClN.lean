@@ -319,7 +319,7 @@ theorem frameClosed_N_t1 (hpath : ∀ s, Anc0 M r s → Anc0 M s (r + L) → s �
         rw [← this]; exact hc
       obtain ⟨t, hto⟩ := hox
       have hnt := trig_back_succ (by rw [← hto]; exact hlex) hc' ht
-      exact hOmN i h Lc (r + L) R hCLM t hto hnt s y hc0 ht
+      exact FrameDom.toW (hOmN i h Lc (r + L) R hCLM t hto hnt s y hc0 ht)
     · have hcx' : c < r + L := by omega
       by_cases hd : DepX M (r + L) true c
       · rw [glueZ_o_dep ρ (shiftV ρP L) Z hcx' hd, h0] at hc
@@ -341,8 +341,8 @@ theorem frameClosed_N_t1 (hpath : ∀ s, Anc0 M r s → Anc0 M s (r + L) → s �
           have hc1 : isOT (psi s y z) = true := by
             rw [← hc]; have := hGN c hcx' hd; rwa [h0] at this
           have hc2 : isOT (psi s y0 z) = true := by rw [← h0]; exact hG.ot_o c hcM.2
-          exact FrameDom.mono hD (H_mono hc1 hc2 hyy)
-        · exact hOmN i h Lc c R hCLM t (by rw [h0, hst, hy0]) hnt s y hc0 ht
+          exact FrameDomW.mono hD (H_mono hc1 hc2 hyy)
+        · exact FrameDom.toW (hOmN i h Lc c R hCLM t (by rw [h0, hst, hy0]) hnt s y hc0 ht)
       · rw [glueZ_o_lt ρ (shiftV ρP L) Z hcx' hd] at hc
         exact hFC i hiM Lc c R hCLM s y hc ht
   · obtain ⟨a, rfl⟩ : ∃ a, i = r + L + a := ⟨i - (r + L), by omega⟩

@@ -114,7 +114,7 @@ theorem c2QFrame_of_X_seed {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C 
     rw [hsub s y hsy] at hg ⊢
     exact hVS g hg
   · -- `QFC`
-    intro s y hsy ht u hu Cc hBC hOC hCX g hg
+    intro s y hsy ht u hu Cc hBC hOC hWC hCX g hg
     have hHXs := hHX s y hsy ht
     -- the components of the state `X′` are dominated in `Cc`
     have hXh : ∀ g ∈ comps u (spArg (ρ.v r) z (sumN ((CL M r).map σ.o))),

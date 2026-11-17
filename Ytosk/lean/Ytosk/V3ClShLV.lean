@@ -1026,6 +1026,206 @@ theorem shift_interval_coinitial {V V' w u : T}
       · apply shiftDom_of_nil
         rw [comps_succ_high hzw, hB0]
 
+/-- Each summand is standard; their order need not be decreasing. -/
+def HeadsOT : T → Prop
+  | z => True
+  | psi p x r => isOT (psi p x z) = true ∧ HeadsOT r
+
+theorem headsOT_of_ot : ∀ {B : T}, isOT B = true → HeadsOT B
+  | z, _ => True.intro
+  | psi p x r, h => ⟨isOT_head h, headsOT_of_ot (isOT_rest h)⟩
+
+theorem headsOT_app : ∀ {B R : T}, HeadsOT B → HeadsOT R → HeadsOT (app B R)
+  | z, R, _, hR => hR
+  | psi p x r, R, hB, hR => ⟨hB.1, headsOT_app hB.2 hR⟩
+
+theorem sh_lt_right_heads_aux {V V' : T}
+    (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V') :
+    ∀ n (a b : T), size a + size b < n → HeadsOT a → a < b →
+      sh V V' a < sh V V' b
+  | 0, _, _, h, _, _ => absurd h (Nat.not_lt_zero _)
+  | n + 1, a, b, hn, ha, hab => by
+    cases b with
+    | z => exact False.elim (T.not_lt_z _ hab)
+    | psi d e f =>
+      cases a with
+      | z => rw [sh_z]; exact lt_of_le_of_ne (z_le _) (Ne.symm (sh_ne_z (by simp)))
+      | psi s y c =>
+        have hsz : ∀ x, size x ≤ size s → size x + size (sub d V) < n := by
+          intro x hx; have := size_sub_le d V; simp [size] at hn; omega
+        have hf : V ≤ s → s < d → shf V V' s < shf V V' d := by
+          intro hVs hsd
+          unfold shf
+          apply add_lt_add_left
+          exact sh_lt_right_heads_aux hV hV' hVV n _ _ (hsz _ (size_sub_le s V))
+            (headsOT_of_ot (isOT_sub_sfx (isOT_sub ha.1) V)) (sub_lt_sub_right hV (isOT_sub ha.1) hVs hsd)
+        have hVf : ∀ {w : T}, V < w → V < shf V V' w := by
+          intro w hVw
+          refine lt_trans hVV ?_
+          unfold shf
+          have h1 := add_lt_add_left V' (show z < sh V V' (sub w V) from
+            lt_of_le_of_ne (z_le _) (Ne.symm (sh_ne_z (sub_ne_z_gen hVw))))
+          simpa using h1
+        have ihy : y < e → sh V V' y < sh V V' e := fun h =>
+          sh_lt_right_heads_aux hV hV' hVV n y e (by simp [size] at hn; omega) (headsOT_of_ot (isOT_arg ha.1)) h
+        have ihc : c < f → sh V V' c < sh V V' f := fun h =>
+          sh_lt_right_heads_aux hV hV' hVV n c f (by simp [size] at hn; omega) ha.2 h
+        rw [T.psi_lt_psi] at hab
+        by_cases hs : V < s <;> by_cases hd : V < d
+        · rw [sh_psi_gt hs, sh_psi_gt hd, T.psi_lt_psi]
+          rcases hab with h | ⟨rfl, h⟩ | ⟨rfl, rfl, h⟩
+          · exact Or.inl (hf (le_of_lt hs) h)
+          · exact Or.inr (Or.inl ⟨rfl, ihy h⟩)
+          · exact Or.inr (Or.inr ⟨rfl, rfl, ihc h⟩)
+        · exfalso
+          rcases hab with h | ⟨rfl, _⟩ | ⟨rfl, _, _⟩
+          · exact hd (lt_trans hs h)
+          · exact hd hs
+          · exact hd hs
+        · rw [sh_psi_le hs, sh_psi_gt hd, T.psi_lt_psi]
+          exact Or.inl (lt_of_le_of_lt (not_lt.mp hs) (hVf hd))
+        · rw [sh_psi_le hs, sh_psi_le hd, T.psi_lt_psi]
+          rcases hab with h | ⟨rfl, h⟩ | ⟨rfl, rfl, h⟩
+          · exact Or.inl h
+          · exact Or.inr (Or.inl ⟨rfl, h⟩)
+          · exact Or.inr (Or.inr ⟨rfl, rfl, ihc h⟩)
+
+theorem sh_lt_right_heads {V V' a b : T}
+    (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V')
+    (ha : HeadsOT a) (hab : a < b) : sh V V' a < sh V V' b :=
+  sh_lt_right_heads_aux hV hV' hVV _ a b (Nat.lt_succ_self _) ha hab
+
+theorem sh_le_right_heads {V V' a b : T}
+    (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V')
+    (ha : HeadsOT a) (hab : a ≤ b) : sh V V' a ≤ sh V V' b := by
+  rcases (le_iff _ _).mp hab with h | rfl
+  · exact le_of_lt (sh_lt_right_heads hV hV' hVV ha h)
+  · exact le_refl _
+
+theorem shiftDom_heads {V V' w u : T}
+    (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V')
+    (hw : isOT w = true) (hVw : V < w) (hu : u ≤ shf V V' w) :
+    ∀ {B : T}, HeadsOT B → ShiftDom V V' w u B (sh V V' B)
+  | z, _ => by simpa only [sh_z] using shiftDom_zero V V' w u z
+  | psi p x r, hB => by
+    intro d hd
+    rcases List.mem_cons.mp hd with rfl | hd
+    · exact ⟨z, List.mem_cons_self, by simp⟩
+    have he : psi p x r = app (psi p x z) r := rfl
+    rw [he, comps_app] at hd
+    rcases List.mem_append.mp hd with hd | hd
+    · obtain ⟨e, he', hde⟩ := shiftDom_fixed hV hV' hVV hw hVw hu hB.1 d (List.mem_cons_of_mem _ hd)
+      refine ⟨e, ?_, hde⟩
+      rcases List.mem_cons.mp he' with rfl | he'
+      · exact List.mem_cons_self
+      · rw [he, sh_app]
+        exact List.mem_cons_of_mem _ (by rw [comps_app]; exact List.mem_append_left _ he')
+    · obtain ⟨e, he', hde⟩ := shiftDom_heads hV hV' hVV hw hVw hu hB.2 d (List.mem_cons_of_mem _ hd)
+      refine ⟨e, ?_, hde⟩
+      rcases List.mem_cons.mp he' with rfl | he'
+      · exact List.mem_cons_self
+      · rw [he, sh_app]
+        exact List.mem_cons_of_mem _ (by rw [comps_app]; exact List.mem_append_right _ he')
+
+theorem shift_interval_coinitial_heads {V V' w u : T}
+    (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V')
+    (hw : isOT w = true) (hVw : V < w) (hu : u ≤ shf V V' w) :
+    ∀ {B : T}, HeadsOT B → ∀ c, sh V V' B < c →
+      ∃ r, B < r ∧ sh V V' r ≤ c ∧ ShiftDom V V' w u r c := by
+  intro B
+  induction B with
+  | z =>
+    intro _ c hc
+    refine ⟨one, T.z_lt_psi _ _ _, ?_, ?_⟩
+    · simpa [succ, sh_one] using succ_le_of_lt hc
+    · apply shiftDom_of_nil
+      exact comps_above_standard isOT_one (lt_of_le_of_lt (z_le V) hVw)
+  | psi p x t ihp ihx iht =>
+    intro hB c hc
+    have hp := isOT_sub hB.1
+    have hx := isOT_arg hB.1
+    have ht := hB.2
+    have hzw : z < w := lt_of_le_of_lt (z_le V) hVw
+    by_cases hVp : V < p
+    · rw [sh_psi_gt hVp] at hc
+      cases c with
+      | z => exact False.elim (T.not_lt_z _ hc)
+      | psi q y s =>
+        have hseen : ¬ p < w → ¬ shf V V' p < u := by
+          intro hpw
+          exact not_lt.mpr (le_trans hu
+            (shf_le_right hV hV' hVV hw (le_of_lt hVw) (not_lt.mp hpw)))
+        rcases T.psi_lt_psi.mp hc with hpq | ⟨rfl, hxy⟩ | ⟨rfl, rfl, hts⟩
+        · by_cases hVl : V < lev p
+          · have hfp : shf V V' p = sh V V' p := shf_eq_sh hV hV' hVV hVl
+            rw [hfp] at hpq
+            obtain ⟨v, hpv, hvq, hvd⟩ := ihp (headsOT_of_ot hp) q hpq
+            have hVlv : V < lev v := lt_of_lt_of_le hVl (lev_le_of_le (le_of_lt hpv))
+            have hVv : V < v := lt_trans hVp hpv
+            have hfv : shf V V' v = sh V V' v := shf_eq_sh hV hV' hVV hVlv
+            refine ⟨psi v z z, T.psi_lt_psi.mpr (Or.inl hpv), ?_, ?_⟩
+            · rw [sh_psi_gt hVv, hfv, sh_z]
+              exact psi_mono_coords hvq (z_le _) (z_le _)
+            · apply shiftDom_psi ?_ (by simp [z_le]) hvd
+                (shiftDom_zero V V' w u y) (shiftDom_zero V V' w u s)
+              intro hvw
+              exact not_lt.mpr (le_trans hu (le_trans
+                (by rw [← hfv]; exact shf_le_right hV hV' hVV hw (le_of_lt hVw) (not_lt.mp hvw)) hvq))
+          · have hp0 : comps w p = [] := comps_above_standard hp
+              (lt_of_le_of_lt (not_lt.mp hVl) hVw)
+            have hsv0 : comps w (succ p) = [] := by rw [comps_succ_high hzw, hp0]
+            have hVsp : V < succ p := lt_trans hVp (lt_succ_self p)
+            have hq : shf V V' (succ p) ≤ q := by
+              rw [shf_succ hV hV' hVV hp (le_of_lt hVp)]
+              exact succ_le_of_lt hpq
+            refine ⟨psi (succ p) z z, T.psi_lt_psi.mpr (Or.inl (lt_succ_self p)), ?_, ?_⟩
+            · rw [sh_psi_gt hVsp, sh_z]
+              exact psi_mono_coords hq (z_le _) (z_le _)
+            · apply shiftDom_psi ?_ (by simp [z_le]) (shiftDom_of_nil hsv0)
+                (shiftDom_zero V V' w u y) (shiftDom_zero V V' w u s)
+              intro hsvw
+              exact not_lt.mpr (le_trans hu (le_trans
+                (shf_le_right hV hV' hVV hw (le_of_lt hVw) (not_lt.mp hsvw)) hq))
+        · obtain ⟨e, hxe, hey, hed⟩ := ihx (headsOT_of_ot hx) y hxy
+          refine ⟨psi p e z, T.psi_lt_psi.mpr (Or.inr (Or.inl ⟨rfl, hxe⟩)), ?_, ?_⟩
+          · rw [sh_psi_gt hVp, sh_z]
+            exact psi_mono_coords (le_refl _) hey (z_le _)
+          · exact shiftDom_psi hseen hey (shiftDom_index hV hV' hVV hw hVw hu hp)
+              hed (shiftDom_zero V V' w u s)
+        · obtain ⟨r, htr, hrs, hrd⟩ := iht ht s hts
+          refine ⟨psi p x r, T.psi_lt_psi.mpr (Or.inr (Or.inr ⟨rfl, rfl, htr⟩)), ?_, ?_⟩
+          · rw [sh_psi_gt hVp]
+            exact psi_mono_coords (le_refl _) (le_refl _) hrs
+          · exact shiftDom_psi hseen (le_refl _) (shiftDom_index hV hV' hVV hw hVw hu hp)
+              (shiftDom_fixed hV hV' hVV hw hVw hu hx) hrd
+    · rw [sh_psi_le hVp] at hc
+      cases c with
+      | z => exact False.elim (T.not_lt_z _ hc)
+      | psi q y v =>
+        have hpw : lt p w = true := lt_of_le_of_lt (not_lt.mp hVp) hVw
+        rcases T.psi_lt_psi.mp hc with hpq | ⟨rfl, hxy⟩ | ⟨rfl, rfl, htv⟩
+        · refine ⟨psi p (succ x) z, T.psi_lt_psi.mpr (Or.inr (Or.inl ⟨rfl, lt_succ_self x⟩)), ?_, ?_⟩
+          · rw [sh_psi_le hVp, sh_z]
+            exact le_of_lt (T.psi_lt_psi.mpr (Or.inl hpq))
+          · apply shiftDom_of_nil
+            simp [comps, hpw]
+        · refine ⟨psi p (succ x) z, T.psi_lt_psi.mpr (Or.inr (Or.inl ⟨rfl, lt_succ_self x⟩)), ?_, ?_⟩
+          · rw [sh_psi_le hVp, sh_z]
+            exact psi_mono_coords (le_refl _) (succ_le_of_lt hxy) (z_le _)
+          · apply shiftDom_of_nil
+            simp [comps, hpw]
+        · obtain ⟨r, htr, hrv, hrd⟩ := iht ht v htv
+          refine ⟨psi p x r, T.psi_lt_psi.mpr (Or.inr (Or.inr ⟨rfl, rfl, htr⟩)), ?_, ?_⟩
+          · rw [sh_psi_le hVp]
+            exact psi_mono_coords (le_refl _) (le_refl _) hrv
+          · intro d hd
+            have hd' : d ∈ Gc w r := by simpa [Gc, comps, hpw] using hd
+            obtain ⟨e, he, hde⟩ := hrd d hd'
+            refine ⟨e, ?_, hde⟩
+            rcases List.mem_cons.mp he with rfl | he
+            · exact List.mem_cons_self
+            · exact List.mem_cons_of_mem _ (mem_comps_tail he)
+
 /-- Interval persistence for moving components, without any frame hypotheses. -/
 theorem persistent_sh_high {V V' w u g B A : T}
     (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V')

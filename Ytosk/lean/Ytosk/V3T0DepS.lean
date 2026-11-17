@@ -645,7 +645,7 @@ theorem t0_dep_otS {g : Nat} (hg : par M 0 r = some g) {rk : Bool → Nat → Na
                 subst hu'
                 rcases hVR i c Lc s' y hi hcr hclM hdi hdc hsy ht hhz _ (Or.inl rfl) hu g hg with h | h | h
                 · exact Or.inl h
-                · exact Or.inr (Or.inl (lt_of_le_of_lt h (lt_of_lt_of_le ht'.1 (le_H hc0'))))
+                · exact Or.inr (Or.inl (lt_of_le_of_lt (InvW.alt2_le_app h) (InvW.app_om_lt_H hc0' ht'.1)))
                 · exact Or.inr (Or.inr h)
               refine ⟨by rw [hformN]; exact hSi, hLi, ?_, ?_⟩
               · -- the claim at `i`

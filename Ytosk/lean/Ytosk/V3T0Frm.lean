@@ -30,8 +30,8 @@ theorem append_split_cons {α : Type} : ∀ (A D P Q : List α) (c : α), A ++ D
 of the old one, and `H` is monotone. -/
 theorem frameDom_drop {a B s s' y y' : T} (hc : isOT (psi s y z) = true) (hc' : isOT (psi s' y' z) = true)
     (hle : psi s' y' z ≤ psi s y z) (hss : y' ≠ z → s' = s)
-    (hM : lt B y = true ∧ lt (psi a z z) (psi s y z) = true → FrameDom a B s (H s y)) :
-    lt B y' = true ∧ lt (psi a z z) (psi s' y' z) = true → FrameDom a B s' (H s' y') := by
+    (hM : lt B y = true ∧ lt (psi a z z) (psi s y z) = true → FrameDomW a B s (H s y)) :
+    lt B y' = true ∧ lt (psi a z z) (psi s' y' z) = true → FrameDomW a B s' (H s' y') := by
   intro ht
   have hy0 : y' ≠ z := fun h => by rw [h] at ht; exact T.not_lt_z _ ht.1
   obtain rfl := hss hy0
@@ -43,7 +43,7 @@ theorem frameDom_drop {a B s s' y y' : T} (hc : isOT (psi s y z) = true) (hc' : 
     · simp only [psi.injEq] at h; rw [h.2.1]
   have hMt : lt B y = true ∧ lt (psi a z z) (psi s' y z) = true :=
     ⟨lt_of_lt_of_le (show B < y' from ht.1) hyy, lt_of_lt_of_le (show psi a z z < psi s' y' z from ht.2) hle⟩
-  exact (hM hMt).mono (H_mono hc' hc hyy)
+  exact FrameDomW.mono (hM hMt) (H_mono hc' hc hyy)
 
 section
 variable {M : Mat} {r L n : Nat} (hlen : r + L + 1 = M.length) (hL : 0 < L)
@@ -315,7 +315,7 @@ theorem g_frames_t0 (Q : T → List T → T → Prop) {g : Nat} (hg : par M 0 r 
 /-- The frame property of `FrameClosed`. -/
 abbrev QFC (a : T) (Lv : List T) (cv : T) : Prop :=
   ∀ s y, cv = psi s y z → lt (spArg a z (sumN Lv)) y = true ∧ lt (psi a z z) (psi s y z) = true →
-    FrameDom a (spArg a z (sumN Lv)) s (H s y)
+    FrameDomW a (spArg a z (sumN Lv)) s (H s y)
 
 /-- **`FrameClosed` of `N = M[n]`** (`t = 0`): the frames of the copies are those of `M` and `M.take x`;
 a frame before `r` whose child is in `D` keeps `FrameDom` because the child drops (`frameDom_drop`); at `g`

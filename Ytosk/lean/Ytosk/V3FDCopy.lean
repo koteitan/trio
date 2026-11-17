@@ -622,6 +622,21 @@ theorem frameDom_copy_high_component {V V' a B s y w u g C : T}
     (isOT_arg (ClShLGuarded.isOT_H_self hc)) hVs hw hVw hwa hu hFD hg hBC hSC
   rwa [sh_H hV hV' hVV hc hVs]
 
+theorem frameDom_copy_high_componentW {V V' a B s y w u g C : T}
+    (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V')
+    (ha : isOT a = true) (hB : isOT B = true)
+    (hc : isOT (psi s y z) = true) (hVs : V < s)
+    (hw : isOT w = true) (hVw : V < w) (hwa : w ≤ a)
+    (hu : u ≤ shf V V' w) (hFD : FrameDomW a B s (H s y))
+    (hg : g ∈ comps w B ∨ g ∈ comps w s)
+    (hBC : sh V V' B < C) (hSC : psi (shf V V' s) z z < C)
+    (hWC : app (sh V V' B) (psi (shf V V' s) z z) ≤ C)
+    (hCX : C ≤ H (shf V V' s) (sh V V' y)) :
+    ∃ d ∈ C :: (comps u C ++ comps u (shf V V' a)), sh V V' g ≤ d := by
+  apply FDCut.frameDom_sh_high_componentW hV hV' hVV ha hB (isOT_sub hc)
+    (isOT_arg (ClShLGuarded.isOT_H_self hc)) hVs hw hVw hwa hu hFD hg hBC hSC hWC
+  rwa [sh_H hV hV' hVV hc hVs]
+
 /-- At an unchanged level every old component has a dominating new component,
 unless it belongs to the removed V prefix. This holds at all levels. -/
 theorem component_forward_or_old_root {V V' u : T}
@@ -1181,6 +1196,77 @@ theorem persistent_sh_index_step {V V' u g p x r q y t : T}
                 rw [heq, comps_app]
                 exact List.mem_append_left _ hd'
 
+theorem persistent_sh_index_step_head {V V' u g p x r q y t : T}
+    (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V')
+    (hB : isOT (psi p x z) = true) (hVp : V < p) (hpq : p < q)
+    (hu : u ≤ shf V V' p)
+    (hOld : ClShLGuarded.Persistent u g (psi p x r) (psi q y t))
+    (hIdx : ClShLGuarded.Persistent u g (shf V V' p) (shf V V' q)) :
+    (∃ d ∈ comps u V, g ≤ d) ∨
+      ClShLGuarded.Persistent u g (sh V V' (psi p x r)) (sh V V' (psi q y t)) := by
+  have hp := isOT_sub hB
+  have hx := isOT_arg hB
+  have hVq := lt_trans hVp hpq
+  by_cases hRoot : ∃ d ∈ comps u V, g ≤ d
+  · exact Or.inl hRoot
+  · right
+    rw [sh_psi_gt hVp, sh_psi_gt hVq]
+    intro C hBC hCA
+    cases C with
+    | z => exact False.elim (T.not_lt_z _ hBC)
+    | psi v e f =>
+      have hfv : shf V V' p ≤ v := by simpa only [lev] using lev_le_of_le (le_of_lt hBC)
+      have hvf : v ≤ shf V V' q := by simpa only [lev] using lev_le_of_le hCA
+      have huv : ¬ v < u := not_lt.mpr (le_trans hu hfv)
+      rcases (le_iff _ _).mp hfv with hfv | rfl
+      · obtain ⟨d, hd, hgd⟩ := hIdx v hfv hvf
+        rcases List.mem_cons.mp hd with rfl | hd
+        · exact ⟨z, List.mem_cons_self, hgd⟩
+        · exact ⟨d, List.mem_cons_of_mem _ (comps_psi_mem_of huv
+            (Or.inr (Or.inr (Or.inl hd)))), hgd⟩
+      · have hxe : sh V V' x ≤ e := by
+          rcases T.psi_lt_psi.mp hBC with h | ⟨_, h⟩ | ⟨_, h, _⟩
+          · exact False.elim (lt_irrefl' _ h)
+          · exact le_of_lt h
+          · exact le_of_eq h
+        have hOldxe := le_trans (le_sh hV hV' (le_of_lt hVV) hx) hxe
+        have lift : ∀ d ∈ e :: Gc u e, d ∈ Gc u (psi (shf V V' p) e f) := by
+          intro d hd
+          rcases List.mem_cons.mp hd with rfl | hd
+          · exact List.mem_cons_of_mem _ (comps_psi_mem_of huv (Or.inl rfl))
+          · rcases List.mem_cons.mp hd with rfl | hd
+            · exact List.mem_cons_self
+            · exact List.mem_cons_of_mem _ (comps_psi_mem_of huv (Or.inr (Or.inl hd)))
+        by_cases hIndex : ∃ d ∈ comps u p, g ≤ d
+        · obtain ⟨d, hd, hgd⟩ := hIndex
+          rcases index_component_forward_or_old_root hV hV' hVV hp (le_of_lt hVp) hd with
+              ⟨d', hd', hdd'⟩ | ⟨d', hd', hdd'⟩
+          · exact False.elim (hRoot ⟨d', hd', le_trans hgd hdd'⟩)
+          · exact ⟨d', List.mem_cons_of_mem _ (comps_psi_mem_of huv
+              (Or.inr (Or.inr (Or.inl hd')))), le_trans hgd hdd'⟩
+        · rcases (le_iff _ _).mp hOldxe with hOldxe | rfl
+          · obtain ⟨d, hd, hgd⟩ := persistent_argument_global_of_index_lt hpq hOld
+              (fun d hd hgd => hIndex ⟨d, hd, hgd⟩) e e hOldxe (le_refl _)
+            exact ⟨d, lift d hd, hgd⟩
+          · have hxs : sh V V' x = x := le_antisymm hxe
+              (le_sh hV hV' (le_of_lt hVV) hx)
+            have hOldArg : ClShLGuarded.Persistent u g (psi p x r) (psi p (succ x) z) :=
+              fun c hBc hcA => hOld c hBc (le_trans hcA
+                (le_of_lt (T.psi_lt_psi.mpr (Or.inl hpq))))
+            rcases persistent_head_bound_of_argument_lt (lt_succ_self x) hOldArg with
+                rfl | ⟨d, hd, hgd⟩
+            · exact ⟨z, List.mem_cons_self, le_refl _⟩
+            · have hHead : isOT (psi p x z) = true := isOT_head hB
+              rcases component_forward_or_old_root hV hV' hVV (size (psi p x z))
+                  (psi p x z) (le_refl _) hHead d hd with
+                    ⟨d', hd', hdd'⟩ | ⟨d', hd', hdd'⟩
+              · exact False.elim (hRoot ⟨d', hd', le_trans hgd hdd'⟩)
+              · rw [sh_psi_gt hVp, sh_z, hxs] at hd'
+                have heq : psi (shf V V' p) x f = app (psi (shf V V' p) x z) f := rfl
+                refine ⟨d', List.mem_cons_of_mem _ ?_, le_trans hgd hdd'⟩
+                rw [heq, comps_app]
+                exact List.mem_append_left _ hd'
+
 /-- The complete frozen-index change branch: no component witness is needed
 as an input; old persistence supplies it at Omega_(p+1). -/
 theorem persistent_sh_frozen_index_change {V V' u g p x r q y t Y R : T}
@@ -1278,6 +1364,228 @@ theorem persistentArg_sh_low {V V' B A u g : T}
   persistentArg_sh_of_component_transport hV hV' hVV hB
     (persistent_sh_low hV hV' hVV hu hB hA) hOld
 
+/-- Shifting increases a sum of standard summands, even if it is not normalized. -/
+theorem heads_le_sh {V V' : T} (hV : isOT V = true) (hV' : isOT V' = true)
+    (hVV : V < V') : ∀ {B : T}, ClShLGuarded.HeadsOT B → B ≤ sh V V' B
+  | z, _ => by simp
+  | psi p x r, hB => by
+    have hp := isOT_sub hB.1
+    have hx := isOT_arg hB.1
+    have hr := heads_le_sh hV hV' hVV hB.2
+    by_cases hVp : V < p
+    · rw [sh_psi_gt hVp]
+      apply psi_le_psi_of
+      rcases (le_iff _ _).mp (le_shf_self hV hV' (le_of_lt hVV) hp (le_of_lt hVp)) with h | h
+      · exact Or.inl h
+      · refine Or.inr ⟨h, ?_⟩
+        rcases (le_iff _ _).mp (le_sh hV hV' (le_of_lt hVV) hx) with h | h
+        · exact Or.inl h
+        · exact Or.inr ⟨h, hr⟩
+    · rw [sh_psi_le hVp]
+      exact psi_le_psi_of (Or.inr ⟨rfl, Or.inr ⟨rfl, hr⟩⟩)
+
+theorem persistent_sh_frozen_heads {V V' B A u g : T}
+    (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V')
+    (hB : ClShLGuarded.HeadsOT B) (hA : isOT A = true) (hlB : ¬ V < lev B)
+    (hP : ClShLGuarded.Persistent u g B A) :
+    (∃ d ∈ comps u V, g ≤ d) ∨
+      ClShLGuarded.Persistent u g (sh V V' B) (sh V V' A) := by
+  by_cases hlA : V < lev A
+  · rcases ClShLGuarded.persistent_frozen_to_high_bound hlB hlA hP with rfl | h
+    · exact Or.inr (fun c _ _ => ⟨z, List.mem_cons_self, le_refl _⟩)
+    · exact Or.inl h
+  · right
+    intro c hBc hcA
+    apply hP c (lt_of_le_of_lt (heads_le_sh hV hV' hVV hB) hBc)
+    rwa [sh_fix hA hlA] at hcA
+
+theorem persistent_sh_heads {V V' u g : T}
+    (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V') (hu : u ≤ V) :
+    ∀ {B A : T}, ClShLGuarded.HeadsOT B → isOT A = true →
+      ClShLGuarded.Persistent u g B A →
+      (∃ d ∈ comps u V, g ≤ d) ∨
+        ClShLGuarded.Persistent u g (sh V V' B) (sh V V' A) := by
+  intro B
+  induction B with
+  | z =>
+    intro A hB hA hOld
+    exact persistent_sh_frozen_heads hV hV' hVV hB hA (by exact T.not_lt_z _) hOld
+  | psi p x r ihp ihx ihr =>
+    intro A hB hA hOld
+    by_cases hVp : V < p
+    · have hp := isOT_sub hB.1
+      have hx := isOT_arg hB.1
+      have hr := hB.2
+      have huFP : u ≤ shf V V' p := le_trans hu
+        (le_trans (le_of_lt hVp) (le_shf_self hV hV' (le_of_lt hVV) hp (le_of_lt hVp)))
+      by_cases hBA : psi p x r < A
+      · cases A with
+        | z => exact False.elim (T.not_lt_z _ hBA)
+        | psi q y t =>
+          have hq := isOT_sub hA
+          have hy := isOT_arg hA
+          have ht := isOT_rest hA
+          rcases T.psi_lt_psi.mp hBA with hpq | ⟨rfl, hxy⟩ | ⟨rfl, rfl, hrt⟩
+          · have hIdxOld := persistent_index_of_psi_interval hOld
+            rcases persistent_shf_index_of_transport hV hV' hVV hp hq hVp hpq hIdxOld
+                (persistent_sh_low hV hV' hVV hu hp hq) with h | hIdx
+            · exact Or.inl h
+            · exact persistent_sh_index_step_head hV hV' hVV hB.1 hVp hpq huFP hOld hIdx
+          · exact persistent_sh_argument_step hV hV' hVV hp hx hVp huFP hxy hOld
+              (persistentArg_sh_of_component_transport hV hV' hVV hx (persistent_sh_low hV hV' hVV hu hx hy))
+          · exact persistent_sh_common_prefix hV hV' hVV hB.1 hOld (ihr hr ht)
+      · right
+        intro c hBc hcA
+        have hAB := ClShLGuarded.sh_le_right hV hV' hVV hA (not_lt.mp hBA)
+        exact False.elim (not_lt_of_ge (le_trans hcA hAB) hBc)
+    · exact persistent_sh_frozen_heads hV hV' hVV hB hA (by simpa only [lev] using hVp) hOld
+
+theorem persistentArg_sh_of_component_transport_le {V V' u g B A : T}
+    (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V')
+    (hB : B ≤ sh V V' B)
+    (hComp : ClShLGuarded.Persistent u g B A →
+      (∃ d ∈ comps u V, g ≤ d) ∨
+        ClShLGuarded.Persistent u g (sh V V' B) (sh V V' A))
+    (hArg : PersistentArg u g B A) :
+    (∃ d ∈ comps u V, g ≤ d) ∨
+      PersistentArg u g (sh V V' B) (sh V V' A) := by
+  by_cases hgA : g ≤ A
+  · right
+    intro c hBc _hcA
+    have hBcOld := lt_of_le_of_lt hB hBc
+    by_cases hcA : c ≤ A
+    · exact hArg c hBcOld hcA
+    · exact ⟨c, List.mem_cons_self, le_trans hgA (le_of_lt (lt_of_not_ge hcA))⟩
+  · have hGc : ClShLGuarded.Persistent u g B A := by
+      intro c hBc hcA
+      obtain ⟨d, hd, hgd⟩ := hArg c hBc hcA
+      rcases List.mem_cons.mp hd with rfl | hd
+      · exact False.elim (hgA (le_trans hgd hcA))
+      · exact ⟨d, hd, hgd⟩
+    rcases hComp hGc with h | h
+    · exact Or.inl h
+    · exact Or.inr (fun c hBc hcA => by
+        obtain ⟨d, hd, hgd⟩ := h c hBc hcA
+        exact ⟨d, List.mem_cons_of_mem _ hd, hgd⟩)
+
+theorem persistentArg_sh_heads {V V' B A u g : T}
+    (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V') (hu : u ≤ V)
+    (hB : ClShLGuarded.HeadsOT B) (hA : isOT A = true) (hOld : PersistentArg u g B A) :
+    (∃ d ∈ comps u V, g ≤ d) ∨ PersistentArg u g (sh V V' B) (sh V V' A) :=
+  persistentArg_sh_of_component_transport_le hV hV' hVV (heads_le_sh hV hV' hVV hB)
+    (persistent_sh_heads hV hV' hVV hu hB hA) hOld
+
+theorem component_forward_heads {V V' u : T}
+    (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V') :
+    ∀ {B : T}, ClShLGuarded.HeadsOT B → ∀ g ∈ comps u B,
+      (∃ e ∈ comps u V, g ≤ e) ∨ ∃ d ∈ comps u (sh V V' B), g ≤ d
+  | z, _, g, hg => by simp [comps] at hg
+  | psi p x r, hB, g, hg => by
+    have he : psi p x r = app (psi p x z) r := rfl
+    rw [he, comps_app] at hg
+    rcases List.mem_append.mp hg with hg | hg
+    · rcases component_forward_or_old_root hV hV' hVV _ _ (le_refl _) hB.1 g hg with h | ⟨d, hd, hgd⟩
+      · exact Or.inl h
+      · right
+        refine ⟨d, ?_, hgd⟩
+        rw [he, sh_app, comps_app]
+        exact List.mem_append_left _ hd
+    · rcases component_forward_heads hV hV' hVV hB.2 g hg with h | ⟨d, hd, hgd⟩
+      · exact Or.inl h
+      · right
+        refine ⟨d, ?_, hgd⟩
+        rw [he, sh_app, comps_app]
+        exact List.mem_append_right _ hd
+
+/-- Retained components across the weak frame boundary, including its endpoint. -/
+theorem frameDom_retained_lowW {V V' a B s y u g C : T}
+    (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V')
+    (ha : isOT a = true) (hVa : V ≤ a) (hB : isOT B = true)
+    (hc : isOT (psi s y z) = true) (hVs : V < s)
+    (ht : psi a z z < psi s y z) (hu : u ≤ V)
+    (hKA : ∀ d ∈ comps u a, d ≤ psi (shf V V' a) z z ∨ ∃ e ∈ comps u (shf V V' a), d ≤ e)
+    (hRoot : ∀ d ∈ comps u V, d ≤ psi (shf V V' a) z z ∨ ∃ e ∈ comps u (shf V V' a), d ≤ e)
+    (hFD : FrameDomW a B s (H s y))
+    (hg : g ∈ comps u B ∨ g ∈ comps u s)
+    (hBC : sh V V' B < C) (hSC : psi (shf V V' s) z z < C)
+    (hWC : app (sh V V' B) (psi (shf V V' s) z z) ≤ C)
+    (hCX : C ≤ H (shf V V' s) (sh V V' y)) :
+    ∃ d ∈ C :: (comps u C ++ comps u (shf V V' a)), g ≤ d := by
+  have hs := isOT_sub hc
+  have has : a ≤ s := by simpa only [lev] using lev_le_of_le (le_of_lt ht)
+  have hOm : psi (shf V V' a) z z ≤ psi (shf V V' s) z z :=
+    psi_le_psi_z (ClShLGuarded.shf_le_right hV hV' hVV ha hVa has)
+  have cap : ∀ d, (d ≤ psi (shf V V' a) z z ∨ ∃ e ∈ comps u (shf V V' a), d ≤ e) → g ≤ d →
+      ∃ e ∈ C :: (comps u C ++ comps u (shf V V' a)), g ≤ e := by
+    intro d hd hgd
+    rcases hd with hd | ⟨e, he, hde⟩
+    · exact ⟨C, List.mem_cons_self, le_trans hgd (le_trans hd (le_trans hOm (le_of_lt hSC)))⟩
+    · exact ⟨e, List.mem_cons_of_mem _ (List.mem_append_right _ he), le_trans hgd hde⟩
+  by_cases hParent : ∃ d ∈ comps u a, g ≤ d
+  · obtain ⟨d, hd, hgd⟩ := hParent
+    exact cap d (hKA d hd) hgd
+  let E := app B (psi s z z)
+  let M := if E < psi s z z then psi s z z else E
+  have hE : ClShLGuarded.HeadsOT E := ClShLGuarded.headsOT_app
+    (ClShLGuarded.headsOT_of_ot hB) (ClShLGuarded.headsOT_of_ot (isOT_psi_zz hs))
+  have hM : ClShLGuarded.HeadsOT M := by
+    dsimp [M]; split
+    · exact ClShLGuarded.headsOT_of_ot (isOT_psi_zz hs)
+    · exact hE
+  have hEM : E ≤ M := by
+    dsimp [M]; split
+    · exact le_of_lt ‹E < psi s z z›
+    · exact le_refl _
+  have hSM : psi s z z ≤ M := by
+    dsimp [M]; split
+    · exact le_refl _
+    · exact not_lt.mp ‹¬ E < psi s z z›
+  have hBM : B < M := lt_of_lt_of_le (lt_app_of (by simp)) hEM
+  have hshOm : sh V V' (psi s z z) = psi (shf V V' s) z z := by rw [sh_psi_gt hVs, sh_z]
+  have hMC : sh V V' M ≤ C := by
+    dsimp [M]; split
+    · rw [hshOm]; exact le_of_lt hSC
+    · simpa only [E, sh_app, hshOm] using hWC
+  have hCX' : C ≤ sh V V' (H s y) := by rwa [sh_H hV hV' hVV hc hVs]
+  rcases (le_iff _ _).mp hMC with hMC | hMC
+  · have hP : PersistentArg u g M (H s y) := by
+      intro c hMc hcX
+      obtain ⟨d, hd, hgd⟩ := hFD u (not_lt.mpr (le_trans hu hVa)) c
+        (lt_trans hBM hMc) (lt_of_le_of_lt hSM hMc) (le_trans hEM (le_of_lt hMc)) hcX g hg
+      rcases List.mem_cons.mp hd with rfl | hd
+      · exact ⟨d, List.mem_cons_self, hgd⟩
+      · rcases List.mem_append.mp hd with hd | hd
+        · exact ⟨d, List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hd), hgd⟩
+        · exact False.elim (hParent ⟨d, hd, hgd⟩)
+    rcases persistentArg_sh_heads hV hV' hVV hu hM (isOT_arg (ClShLGuarded.isOT_H_self hc)) hP with
+        ⟨e, he, hge⟩ | hP'
+    · exact cap e (hRoot e he) hge
+    · obtain ⟨d, hd, hgd⟩ := hP' C hMC hCX'
+      rcases List.mem_cons.mp hd with rfl | hd
+      · exact ⟨d, List.mem_cons_self, hgd⟩
+      · rcases List.mem_cons.mp hd with rfl | hd
+        · exact ⟨C, List.mem_cons_self, le_trans hgd (z_le _)⟩
+        · exact ⟨d, List.mem_cons_of_mem _ (List.mem_append_left _ hd), hgd⟩
+  · have hMX : M ≤ H s y := by
+      by_contra hn
+      exact not_lt_of_ge (by rw [hMC]; exact hCX')
+        (ClShLGuarded.sh_lt_right hV hV' hVV
+          (isOT_arg (ClShLGuarded.isOT_H_self hc)) (lt_of_not_ge hn))
+    have hSM' : psi s z z < M := by
+      by_contra hn
+      have hh := ClShLGuarded.sh_le_right_heads hV hV' hVV hM (not_lt.mp hn)
+      rw [hMC, hshOm] at hh
+      exact not_lt_of_ge hh hSC
+    obtain ⟨d, hd, hgd⟩ := hFD u (not_lt.mpr (le_trans hu hVa)) M hBM hSM' hEM hMX g hg
+    rcases List.mem_cons.mp hd with rfl | hd
+    · exact ⟨C, List.mem_cons_self, le_trans hgd (by rw [← hMC]; exact heads_le_sh hV hV' hVV hM)⟩
+    · rcases List.mem_append.mp hd with hd | hd
+      · rcases component_forward_heads hV hV' hVV hM d hd with ⟨e, he, hde⟩ | ⟨e, he, hde⟩
+        · exact cap e (hRoot e he) (le_trans hgd hde)
+        · rw [hMC] at he
+          exact ⟨e, List.mem_cons_of_mem _ (List.mem_append_left _ he), le_trans hgd hde⟩
+      · exact False.elim (hParent ⟨d, hd, hgd⟩)
+
 /-- The formerly unresolved retained-low FrameDom branch. Old parent
 witnesses use KA; the remaining interval uses persistentArg_sh_low. -/
 theorem frameDom_copy_retained_low {V V' a B s y u g C : T} {Lv : List T}
@@ -1342,6 +1650,30 @@ theorem frameDom_copy_retained_low {V V' a B s y u g C : T} {Lv : List T}
         · exact ⟨C, List.mem_cons_self, le_trans hgd (z_le _)⟩
         · exact ⟨d, List.mem_cons_of_mem _ (List.mem_append_left _ hd), hgd⟩
 
+theorem frameDom_copy_retained_lowW {V V' a B s y u g C : T} {Lv : List T}
+    (hV : isOT V = true) (hV' : isOT V' = true) (hVV : V < V')
+    (ha : isOT a = true) (hVa : V ≤ a) (hB : isOT B = true)
+    (hc : isOT (psi s y z) = true) (hVs : V < s)
+    (ht : psi a z z < psi s y z) (hu : u ≤ V)
+    (hK : KAG V V' a Lv (psi s y z) u)
+    (hOld : ∀ u g, g ∈ comps u V → g ≤ psi a z z ∨ ∃ d ∈ comps u a, g ≤ d)
+    (hFD : FrameDomW a B s (H s y))
+    (hg : g ∈ comps u B ∨ g ∈ comps u s)
+    (hBC : sh V V' B < C) (hSC : psi (shf V V' s) z z < C)
+    (hWC : app (sh V V' B) (psi (shf V V' s) z z) ≤ C)
+    (hCX : C ≤ H (shf V V' s) (sh V V' y)) :
+    ∃ d ∈ C :: (comps u C ++ comps u (shf V V' a)), g ≤ d := by
+  have hOmA : psi a z z ≤ psi (shf V V' a) z z :=
+    psi_le_psi_z (le_shf_self hV hV' (le_of_lt hVV) ha hVa)
+  have hRoot : ∀ d ∈ comps u V, d ≤ psi (shf V V' a) z z ∨ ∃ e ∈ comps u (shf V V' a), d ≤ e := by
+    intro d hd
+    rcases hOld u d hd with h | ⟨e, he, hde⟩
+    · exact Or.inl (le_trans h hOmA)
+    · rcases hK.1 e he with h | ⟨f, hf, hef⟩
+      · exact Or.inl (le_trans hde h)
+      · exact Or.inr ⟨f, hf, le_trans hde hef⟩
+  exact frameDom_retained_lowW hV hV' hVV ha hVa hB hc hVs ht hu hK.1 hRoot hFD hg hBC hSC hWC hCX
+
 /-- Above V all old visible components occur at moving positions. Removing
 V from a subscript loses no components at level V+1. -/
 theorem comps_above_mem_AN {V : T} (hV : isOT V = true) :
@@ -1401,8 +1733,8 @@ def FDshCopyKV : Prop := ∀ {V V' a B s y : T} {Lv : List T}
     (hK : ∀ u, u ≤ V → KAG V V' a Lv (psi s y z) u)
     (hOld : ∀ u g, g ∈ comps u V →
       g ≤ psi a z z ∨ ∃ d ∈ comps u a, g ≤ d)
-    (hFD : FrameDom a B s (H s y)),
-    FrameDom (shf V V' a) (sh V V' B) (shf V V' s)
+    (hFD : FrameDomW a B s (H s y)),
+    FrameDomW (shf V V' a) (sh V V' B) (shf V V' s)
       (H (shf V V' s) (sh V V' y))
 
 /-- The FrameDom core needs FrameOT but no PH-kind or list-order callback.
@@ -1414,8 +1746,8 @@ theorem frameDom_sh_KAG {V V' a B s y : T} {Lv : List T}
     (hVs : V < s) (ht : psi a z z < psi s y z)
     (hVD : VDomF V V' a) (hK : ∀ u, u ≤ V → KAG V V' a Lv (psi s y z) u)
     (hOld : ∀ u g, g ∈ comps u V → g ≤ psi a z z ∨ ∃ d ∈ comps u a, g ≤ d)
-    (hFD : FrameDom a B s (H s y)) :
-    FrameDom (shf V V' a) (sh V V' B) (shf V V' s)
+    (hFD : FrameDomW a B s (H s y)) :
+    FrameDomW (shf V V' a) (sh V V' B) (shf V V' s)
       (H (shf V V' s) (sh V V' y)) := by
   have hs := isOT_sub hc
   have hB := isOT_arg hFO
@@ -1425,7 +1757,7 @@ theorem frameDom_sh_KAG {V V' a B s y : T} {Lv : List T}
     psi_le_psi_z (ClShLGuarded.shf_le_right hV hV' hVV ha hVa has)
   have hshOm : sh V V' (psi s z z) = psi (shf V V' s) z z := by
     rw [sh_psi_gt hVs, sh_z]
-  intro u hu C hBC hSC hCX g hg
+  intro u hu C hBC hSC hWC hCX g hg
   have hua : u ≤ shf V V' a := not_lt.mp hu
   have smallB : ∀ d, d ≤ sh V V' B →
       ∃ e ∈ C :: (comps u C ++ comps u (shf V V' a)), d ≤ e :=
@@ -1443,7 +1775,7 @@ theorem frameDom_sh_KAG {V V' a B s y : T} {Lv : List T}
       (d ∈ comps w B ∨ d ∈ comps w s) →
       ∃ e ∈ C :: (comps u C ++ comps u (shf V V' a)), sh V V' d ≤ e := by
     intro w d hw hVw hwa huw hd
-    exact frameDom_copy_high_component hV hV' hVV ha hB hc hVs hw hVw hwa huw hFD hd hBC hSC hCX
+    exact frameDom_copy_high_componentW hV hV' hVV ha hB hc hVs hw hVw hwa huw hFD hd hBC hSC hWC hCX
   have kgImage : ∀ w, w ≤ V → ∀ n d, d ∈ compsAN V w n (sub s V) →
       ∃ e ∈ C :: (comps u C ++ comps u (shf V V' a)), sh V V' d ≤ e := by
     intro w hw n d hd
@@ -1489,8 +1821,8 @@ theorem frameDom_sh_KAG {V V' a B s y : T} {Lv : List T}
     have retained : ∀ d, (d ∈ comps u B ∨ d ∈ comps u s) →
         ∃ e ∈ C :: (comps u C ++ comps u (shf V V' a)), d ≤ e := by
       intro d hd
-      exact frameDom_copy_retained_low hV hV' hVV ha hVa hB hc hVs ht huV
-        (hK u huV) hOld hFD hd hBC hSC hCX
+      exact frameDom_copy_retained_lowW hV hV' hVV ha hVa hB hc hVs ht huV
+        (hK u huV) hOld hFD hd hBC hSC hWC hCX
     rcases hg with hg | hg
     · rcases comps_sh_levA V V' huV (size B) B g (le_refl _) hg with
           ⟨d, hd, rfl⟩ | ⟨d, hd, rfl⟩ | ⟨q, hq, hgq⟩
@@ -1526,8 +1858,8 @@ theorem fdshCopyKV' {V V' a B s y : T} {Lv : List T}
     (hVs : V < s) (ht : psi a z z < psi s y z)
     (hVD : VDomF V V' a) (hK : ∀ u, u ≤ V → KAG V V' a Lv (psi s y z) u)
     (hOld : ∀ u g, g ∈ comps u V → g ≤ psi a z z ∨ ∃ d ∈ comps u a, g ≤ d)
-    (hFD : FrameDom a B s (H s y)) :
-    FrameDom (shf V V' a) (sh V V' B) (shf V V' s)
+    (hFD : FrameDomW a B s (H s y)) :
+    FrameDomW (shf V V' a) (sh V V' B) (shf V V' s)
       (H (shf V V' s) (sh V V' y)) :=
   frameDom_sh_KAG hV hV' hVV ha hVa hc hBeq hFO hVs ht hVD hK hOld hFD
 
