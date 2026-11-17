@@ -3,10 +3,11 @@ Calls MODULE.measure(M) (or MODULE.one(M)) for every matrix M of FAMILY.pkl (eve
 the probes of tmp/claude and tools (as in qn-dom-f/graft_other.py and graft_other2.py); their docstrings define the
 counters. Many of them count an older form of a residual, so a nonzero counter has to be read against the present
 statement (agents/README.md, the table of open leaves). A module that raises is counted, not stopped.
-usage: nice -n 15 python3 probe_others_graft.py FAMILY.pkl STRIDE NPROC MODULE..."""
+usage: [EXTRA_PATHS=dir:dir] nice -n 15 python3 probe_others_graft.py FAMILY.pkl STRIDE NPROC MODULE..."""
 import sys, os, pickle, collections, importlib
 for p in ['/home/koteitan/proofs/trio/tmp/claude', '/home/koteitan/proofs/trio/tools',
-          '/home/koteitan/proofs/trio/agents/std-has-inv/expand-t2-keeps-inv/t2-below']:
+          '/home/koteitan/proofs/trio/agents/std-has-inv/expand-t2-keeps-inv/t2-below'] + \
+        [q for q in os.environ.get('EXTRA_PATHS', '').split(':') if q]:
     sys.path.insert(0, p)
 from multiprocessing import Pool
 MODS = sys.argv[4:]
