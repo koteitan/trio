@@ -19,7 +19,42 @@ def VDomU (V V' a : T) (Lv : List T) (u : T) : Prop :=
   ∀ g ∈ comps u V', g ≤ psi (shf V V' a) z z ∨ g ≤ sh V V' (spArg a z (sumN Lv)) ∨
     ∃ d ∈ comps u (shf V V' a), g ≤ d
 
-def KVRA3 (V V' a : T) (Lv : List T) (cv u : T) : Prop := VDomU V V' a Lv u ∧ KAG2 V V' a Lv cv u
+/-- **What `qVRAshK_KVRA3` reads of the components of `V′`** (2026-11-17, replaces `VDomU` in `KVRA3`). Only at a copy
+frame whose child `cv = ψ_s(y)` rewrites in `N` (`V < s`, the trigger after the shift, a nonzero high part), and only for
+the components of `V′` at `u` that are components of `f(s)`: below `Ω_{f(s)}`, below the shifted state `σ B`, below
+`σ B + Ω_{f(s)}` (with `u ≠ f(a)`), or below a component of `f(a)`. `VDomU` (asked at every frame) is false at grafted
+standard matrices, at frames that do not rewrite (`agents/std-has-inv`, `probe_vdu_graft.py`). -/
+def VDomN (V V' a : T) (Lv : List T) (cv u : T) : Prop :=
+  ∀ s y, cv = psi s y z → V < s →
+    lt (sh V V' (spArg a z (sumN Lv))) (sh V V' y) = true →
+    lt (psi (shf V V' a) z z) (psi (shf V V' s) (sh V V' y) z) = true →
+    (split (sh V V' y) (psi (succ (shf V V' s)) z z)).1 ≠ z →
+    ∀ g ∈ comps u V', g ∈ comps u (shf V V' s) →
+      g ≤ psi (shf V V' s) z z ∨
+        (g ≤ sh V V' (spArg a z (sumN Lv)) ∨
+          (u ≠ shf V V' a ∧ g ≤ app (sh V V' (spArg a z (sumN Lv))) (psi (shf V V' s) z z))) ∨
+        ∃ d ∈ comps u (shf V V' a), g ≤ d
+
+/-- `VDomN` is weaker than `VDomU`. -/
+theorem vDomN_of_vDomU {V V' a : T} {Lv : List T} {cv u : T} (h : VDomU V V' a Lv u) : VDomN V V' a Lv cv u := by
+  intro s y _ _ _ ht2 _ g hg _
+  have has : shf V V' a ≤ shf V V' s := by
+    have h2 : psi (shf V V' a) z z < psi (shf V V' s) (sh V V' y) z := ht2
+    rw [T.psi_lt_psi] at h2
+    rcases h2 with h | ⟨h, _⟩ | ⟨h, _⟩
+    · exact le_of_lt h
+    · rw [h]
+    · rw [h]
+  have hOm : psi (shf V V' a) z z ≤ psi (shf V V' s) z z := by
+    rcases (le_iff _ _).mp has with h | h
+    · exact psi_le_psi_of (Or.inl h)
+    · rw [h]
+  rcases h g hg with h1 | h1 | h1
+  · exact Or.inl (le_trans h1 hOm)
+  · exact Or.inr (Or.inl (Or.inl h1))
+  · exact Or.inr (Or.inr h1)
+
+def KVRA3 (V V' a : T) (Lv : List T) (cv u : T) : Prop := VDomN V V' a Lv cv u ∧ KAG2 V V' a Lv cv u
 
 theorem vDomU_of_VDomF {V V' a : T} {Lv : List T} {u : T} (h : VDomF V V' a) (hu : ¬ shf V V' a < u) :
     VDomU V V' a Lv u := fun g hg => (h u hu g hg).elim Or.inl (fun h => Or.inr (Or.inr h))
@@ -97,10 +132,7 @@ theorem qVRAshK_KVRA3 : QVRAshK KVRA3 := by
         (g' ≤ sh V V' (spArg a z (sumN Lv)) ∨
           (u ≠ shf V V' a ∧ g' ≤ app (sh V V' (spArg a z (sumN Lv))) (psi (shf V V' s) z z))) ∨ ∃ d ∈ comps u (shf V V' a), g' ≤ d := by
       intro h
-      rcases hVD g' h with h1 | h1 | h1
-      · exact Or.inl (le_trans h1 hOmA)
-      · exact Or.inr (Or.inl (Or.inl h1))
-      · exact Or.inr (Or.inr h1)
+      exact hVD s y rfl hVs ht'.1 ht'.2 hhi' g' h hg'
     unfold shf at hg'
     obtain ⟨P, hP, hPs⟩ := add_eq_app_prefix V' (sh V V' (sub s V))
     rw [hP, comps_app] at hg'
@@ -145,8 +177,13 @@ theorem qVRAshK_KVRA3 : QVRAshK KVRA3 := by
     have : V' ≤ V := le_trans (le_shf hV hV' hVV' ha hVa) (le_trans hfs (le_of_not_gt hVs))
     exact absurd hVV (not_lt.mpr this)
 
+/-- `T2VRAK VDomN` from `T2VRAK VDomU`. -/
+theorem t2VRAK_vDomN_of_vDomU {M : Mat} (h : T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M) : T2VRAK VDomN M :=
+  fun r L hlen hr n hn σ ρP hCN hCP hGP i hri hi hg Lc c R hCL u hu huV =>
+    vDomN_of_vDomU (h r L hlen hr n hn σ ρP hCN hCP hGP i hri hi hg Lc c R hCL u hu huV)
+
 /-- `T2VRAK KVRA3` from the residuals of `KVRA3`. -/
-theorem t2VRAK_KVRA3_of {M : Mat} (hVD : T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M) (hAG : T2VRAK KAG2 M) :
+theorem t2VRAK_KVRA3_of {M : Mat} (hVD : T2VRAK VDomN M) (hAG : T2VRAK KAG2 M) :
     T2VRAK KVRA3 M :=
   fun r L hlen hr n hn σ ρP hCN hCP hGP i hri hi hg Lc c R hCL u hu huV =>
     ⟨hVD r L hlen hr n hn σ ρP hCN hCP hGP i hri hi hg Lc c R hCL u hu huV,

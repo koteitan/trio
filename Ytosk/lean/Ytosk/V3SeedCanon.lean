@@ -232,7 +232,7 @@ theorem hN_of8 (hCan : HCanon) (hBXU : T2AtV3 T2BelowAtV3U) (hVF : T2AtV3 (fun M
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M)) :
     T2SmallV3 :=
   hN_of7 hBXU (fun M ρ rk C hz h2 => seedVFResV3R2_of C.std C.ne (coreW C.S C.I) C hCan (hVF M ρ rk C hz h2))

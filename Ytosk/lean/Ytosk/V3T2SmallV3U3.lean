@@ -20,7 +20,7 @@ theorem t2_small_of_framesV3U4 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     (hVS : T2SeedFrames QVSF M) (hFC : T2SeedFrames QFC M)
     (hFD : T2CopyK FDshAt M)
     (hSeed : T2VRASeed M) (hPre : T2VRAPre M ρ) (hCopy : T2VRACopyEsc2 M)
-    (hVD : T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M) (hAG : T2VRAK KAG2 M) :
+    (hVD : T2VRAK VDomN M) (hAG : T2VRAK KAG2 M) :
     ∀ n, 2 ≤ n → ∀ σ rkN, Cons (expand M n) σ → Rk (expand M n) rkN →
     Good3 (expand M n) σ → PH3cG (expand M n) σ →
       VSmallF (expand M n) σ ∧ FrameClosed (expand M n) σ ∧ VSmallRAll (expand M n) σ := by
@@ -53,7 +53,7 @@ open Classical G
 theorem hN_of4 (hBXU : T2AtV3 T2BelowAtV3U) (hVF : T2AtV3 (fun M ρ => SeedVFResV3 M ρ))
     (hFD : T2AtV3 (fun M _ => T2CopyK FDshAt M)) (hSeed : T2AtV3 (fun M _ => T2VRASeed M))
     (hPre : T2AtV3 (fun M ρ => T2VRAPre M ρ)) (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M)) (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M)) :
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M)) (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M)) :
     T2SmallV3 := by
   intro M ρ rk C hz h2
   have hS := seed_frames_VFV3 C hz h2 (hVF M ρ rk C hz h2)

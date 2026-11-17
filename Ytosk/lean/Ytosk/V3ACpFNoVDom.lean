@@ -23,9 +23,6 @@ def KVRA4 (V V' a : T) (Lv : List T) (cv u : T) : Prop :=
   (∀ s y, cv = psi s y z → V < s → lt (spArg a z (sumN Lv)) y = true →
     lt (psi a z z) (psi s y z) = true → VDomU V V' a Lv u) ∧ KAG2 V V' a Lv cv u
 
-theorem kVRA4_of_3 {V V' a : T} {Lv : List T} {cv u : T} (h : KVRA3 V V' a Lv cv u) : KVRA4 V V' a Lv cv u :=
-  ⟨fun _ _ _ _ _ _ => h.1, h.2⟩
-
 /-- **`QVRAt` moves with `σ` under `KVRA4`** (the proof of `qVRAshK_KVRA3`). -/
 theorem qVRAshK_KVRA4 : QVRAshK KVRA4 := by
   intro V V' a Lv cv u hV hV' hVV ha hVa hs hp hlev huV hK hQ

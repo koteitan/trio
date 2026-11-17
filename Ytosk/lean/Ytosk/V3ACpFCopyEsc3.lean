@@ -201,7 +201,7 @@ theorem hCopy_of_esc3 (hBXU : T2AtV3 T2BelowAtV3U) (hPF : T2AtV3 (fun M ρ => Se
     (hQN : T2AtV3 (fun M ρ => ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r →
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hC : T2AtV3 (fun M _ => T2VRASeedC M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAGP : T2AtV3 (fun M _ => T2VRAK KAG2P M))
     (hE3 : T2AtV3 (fun M _ => T2VRACopyEsc3 M)) :
     T2AtV3 (fun M _ => T2VRACopyEsc2 M) := by

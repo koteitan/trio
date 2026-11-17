@@ -45,7 +45,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU hCan hVF hK hC2R hFD hQNd hSC hCopy hVD hAG
@@ -78,7 +78,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU hCan hVF hK3 hC2R3 hFD hQNd hSC hCopy hVD hAG
@@ -111,7 +111,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCan hVF hK3 hC2R3 hFD hQNd hSC hCopy hVD hAG
@@ -141,7 +141,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH hVF hK3 hC2R3 hFD hQNd hSC hCopy hVD hAG
@@ -171,7 +171,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH hVF hK4 hC2R3 hFD hQNd hSC hCopy hVD hAG
@@ -202,7 +202,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH2 hVF hK4 hC2R3 hFD hQNd hSC hCopy hVD hAG
@@ -232,7 +232,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH2 hVF hK4 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -264,7 +264,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH2 hVF hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -295,7 +295,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH2 hVF4 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -326,7 +326,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH2 hVF5 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -357,7 +357,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH2 hVF6 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -388,7 +388,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH2 hVF7 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -419,7 +419,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH2 hVF8 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -450,7 +450,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH2 hVF9 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -482,7 +482,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH2 hVF10 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -513,7 +513,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH2 hVF11 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -544,7 +544,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH2 hVF12 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -575,7 +575,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH2 hVF13 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -606,7 +606,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH2 hVF14 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -637,7 +637,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH2 hVF15 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -668,7 +668,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH2 hVF16 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -699,7 +699,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH2 hVF17 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -730,7 +730,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH3 hVF17 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -761,7 +761,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH3 hVF18 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -792,7 +792,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH3 hVF19 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -823,7 +823,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hCanH3 hVF20 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -854,7 +854,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib hVF21 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -885,7 +885,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hVF21 hK5 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -916,7 +916,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hVF21 hK6 hC2R4 hFD hQNd hSC hCopy hVD hAG
@@ -948,7 +948,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAGP : T2AtV3 (fun M _ => T2VRAK KAG2P M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hVF21 hK6 hC2R4 hFD hQNd hSC hCopy hVD hAGP
@@ -981,7 +981,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAGP : T2AtV3 (fun M _ => T2VRAK KAG2P M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hVF21 hK6 hC2R4 hFD hQNd hSC hCopy hVD hAGP

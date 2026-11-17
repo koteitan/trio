@@ -70,7 +70,7 @@ theorem copyEsc2_at {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepC
     (aQN : ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r →
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc)
     (aC : T2VRASeedC M)
-    (aVD : T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M) (aAGP : T2VRAK KAG2P M)
+    (aVD : T2VRAK VDomN M) (aAGP : T2VRAK KAG2P M)
     (aE3 : T2VRACopyEsc3 M) : T2VRACopyEsc2 M := by
   have I : Inv3W M ρ rk := coreW C.S C.I
   have hl : 2 ≤ M.length := len2_of_t2 C hz h2
@@ -118,7 +118,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
     (hFD : T2AtV3 (fun M _ => T2CopyK FDshAt M))
     (hQNd : T2AtV3 (fun M ρ => ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r →
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAGP : T2AtV3 (fun M _ => T2VRAK KAG2P M))
     (hDom : T2AtV3 (fun M ρ => T2VRACDomT M ρ))
     (hLast2 : T2AtV3 (fun M ρ => T2VRASeedCLast2 M ρ))

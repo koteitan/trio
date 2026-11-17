@@ -62,7 +62,7 @@ theorem expOut2_at (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → Nat → 
     (aQNd : ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r →
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc)
     (aSC : T2VRASeedC M) (aCopy : T2VRACopyEsc2 M)
-    (aVD : T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M) (aAGP : T2VRAK KAG2P M) :
+    (aVD : T2VRAK VDomN M) (aAGP : T2VRAK KAG2P M) :
     ∀ n, 2 ≤ n → ∃ σ rkN, Inv3V3 (expand M n) σ rkN ∧ root (expand M n) σ < root M ρ := by
   intro n hn
   have I : Inv3W M ρ rk := coreW C.S C.I
@@ -212,7 +212,7 @@ theorem expOutV3S_2L (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3S (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3S (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3S (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3S (fun M _ => T2VRAK VDomN M))
     (hAGP : T2AtV3S (fun M _ => T2VRAK KAG2P M)) : ExpOutV3S 2 :=
   fun M ρ rk C hW hpW hz h2 => expOut2_at hF C hW hpW hz h2
     (hBXU2 M ρ rk C hW hpW hz h2) (hVF21 M ρ rk C hW hpW hz h2) (hK6 M ρ rk C hW hpW hz h2)
@@ -253,7 +253,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3S (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3S (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3S (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3S (fun M _ => T2VRAK VDomN M))
     (hAGP : T2AtV3S (fun M _ => T2VRAK KAG2P M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU2 hVF21 hK6 hC2R4 hFD hQNd hSC hCopy hVD hAGP in

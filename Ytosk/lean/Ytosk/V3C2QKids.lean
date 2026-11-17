@@ -330,7 +330,7 @@ theorem hN_of5 (hBXU : T2AtV3 T2BelowAtV3U) (hVF : T2AtV3 (fun M ρ => SeedVFRes
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M)) :
     T2SmallV3 := by
   have hPre : T2AtV3 (fun M ρ => T2VRAPre M ρ) := hPre_of hBXU (fun M ρ rk C hz h2 => (hVF M ρ rk C hz h2).pf) hK
@@ -354,7 +354,7 @@ theorem hN_of6 (hBXU : T2AtV3 T2BelowAtV3U) (hVF : T2AtV3 (fun M ρ => SeedVFRes
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M)) :
     T2SmallV3 :=
   hN_of5 hBXU (fun M ρ rk C hz h2 => seedVFResV3_of C.std C.ne (coreW C.S C.I) hz h2 (hVF M ρ rk C hz h2)
