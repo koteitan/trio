@@ -2,21 +2,19 @@
 
 # qn-dom-f
 
-case qn: the components of `s′ = v_N(q)` are dominated (`T2SeedQNDomF`)
+case qn: `FrameDomW` at the seed frame of `q` in `M[n]`, from the shape of `o_N(q)` (no bound on the components of `s′`)
 
-Status: 🚨 open
+Status: ✅ proved
 
 ## Lemma
 
-Case qn: `P_0(x) = q ≠ r`, `CL M r = Lc ++ [q]`, `Lc ≠ []`. Let `V = v(r)`, `B = t2B V ρ Lc` (the state before `q`) and `s′ = qnS M ρ r L q` (the new `v` of `q`). For every level `u` with `¬ V < u` and every component `g` of `s′` at `u`:
+Case qn: `P_0(x) = q ≠ r`, `CL M r = Lc ++ [q]`. Let `V = v(r)`, `B = t2B V ρ Lc` (the state before `q`), `s′ = qnS M ρ r L q` and `N = M[n]`, `n ≥ 2`. Then `o_N(q) = ψ_{s′}(B + Ω_{ft})` with every summand of the argument `≥ Ω_{s′+1}` and `ft = s′ + X`, and the repaired field `fc` holds at the frame `(r, Lc, q)` of `N`: `FrameDomW V B s′ (H s′ y)` for `y = B + Ω_{ft}`.
 
-`g = 0`, or `g ≤ B`, or `g ≤ Ω_{s′}`, or `g ≤ d` for a component `d` of `B` at `u`, or `g ≤ d` for a component `d` of `V` at `u`.
+Proved with no open lemma (2026-11-17, codex; checked here). The shape: `seed_last_qnAll`, `seed_last_qnV3All`, with the prefix `ft = s′ + X` for every `Lc` (`T2SeedQNFCAll`, `t2SeedQNFCAll_holds`; the case `Lc = []` was `t2SeedQNFC_holds`). The term lemma: `frameDomW_seed_prefix` (axiom `propext` only): if `a ≤ s` and `t = s + X`, then `FrameDomW a B s (B + Ω_t)`, because every `C` with `B + Ω_s ≤ C ≤ B + Ω_t` is `B + γ` where the head subscript of `γ` starts with `s`, so every component of `s` and of `B` at `u ≤ a` is a component of `C`. The users `seed_frames_qn3W`, `seed_frames_qn3V3W` take it and read only the own-level field `T2SeedQNDomV` (proved, `t2SeedQNDomV_holds`). The seed bundle `SeedVFResV3R22` has no field `qnDomF`; the top theorems `translation_order_res32`, `translation_surj_res42` (`V3TopQNF.lean`).
 
-**In this form the statement is false** on standard matrices of 25 and 26 columns (`Ytosk.AQN.CexF.not_t2SeedQNDomF`; the 26-column matrix of `../../t2-copy-frames/vra-qn-dom`), and the 17 order residuals of the top theorem cannot all hold (`Ytosk.AQN.Cex.res30_hyps_false`). See the first points.
+The former statement, the bound `T2SeedQNDomF` on the components of `s′` (`g = 0`, `g ≤ B`, `g ≤ Ω_{s′}`, or below a component of `B` or of `V`, at every cut `u ≤ V`), is false on standard matrices of 25 and 26 columns (`Ytosk.AQN.CexF.not_t2SeedQNDomF`; see the first points). It was needed only for the strong `FrameDom` at this frame.
 
-A part that holds is proved with no open lemma (`t2SeedQNDomFW_holds`): at a cut `u ≤ V` that is at or above a level of `r`, `g ≤ B + Ω_{s′}`, or `g ≤ d` for a component `d` of `V` at `u`.
-
-Lean: `T2SeedQNDomF` (`V3QNDomF.lean`), `t2SeedQNDom_ofF`; `V3AQNTerm.lean`, `V3AQNPath.lean`, `V3AQNCorner.lean`, `V3AQNLow.lean`, `V3AQNUntrigF.lean`, `V3AQNWeak.lean`, `V3AQNCex.lean`, `V3AQNCexFC.lean`, `V3AQNCexQN.lean` (all in the namespace `Ytosk.AQN`)
+Lean: `frameDomW_seed_prefix`, `T2SeedQNFCAll`, `G.t2SeedQNFCAll_holds`, `seed_last_qnAll` (`V3QNSeedW.lean`); `T2SeedQNDomV`, `t2SeedQNDomV_holds`, `seed_frames_qn3W`, `seed_frames_qn3V3W` (`V3QNSeedFramesW.lean`); `SeedVFResV3R22`, `translation_order_res32`, `translation_surj_res42` (`V3TopQNF.lean`); the former `T2SeedQNDomF`, `t2SeedQNDom_ofF` (`V3QNDomF.lean`), `t2SeedQNDomFW_holds` (`V3AQNWeak.lean`), `V3AQNCexQN.lean`
 
 ## Tree
 
@@ -24,6 +22,7 @@ No children. This lemma is a leaf.
 
 ## Points
 
+- Measured before the proof (`../../../probe_seed_qn_prefix.py`, `seed_qn_prefix_graft.log` in `agents/std-has-inv`): at all 66,360 seed frames of the grafted family (21,262 with `Lc ≠ []`) the shape holds (every summand of `y` at least `Ω_{s′+1}`, `y = B + R`, the head subscript of `R` starting with `s′`), also at `CexV.M`, where the former bound fails.
 - **False** (`V3AQNCexQN.lean`, `CexF`). The matrix (25 columns):
   `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,1,0)(8,2,1)(5,0,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)(6,1,1)(7,1,1)(4,2,1)`.
   It is standard (`CexF.standard`), its valuation satisfies the evaluation equations (`CexF.cons`), and it is in the configuration qn (`CexF.config`): `x` = column 24, `r` = column 8 = `(2,1,0)`, `q` = column 16 = `(3,2,1)`, `Lc = [9]`. Here `V = ω`, the only level of `r` is `V`, and the cut is `u = 0`. `s′ = ψ_0(Ω_{Ω_{ω²}})`, and its component `g = Ω_{Ω_{ω²}}` at the cut `0` escapes the five bounds (`CexF.not_t2SeedQNDomF`). The step context `StepCtx3` is not proved for this matrix in Lean; by measurement the field `FrameClosed` (with the exact `FrameDom` of `tools/fdom_exact.py`) fails at the frame `(8, 16)` of the expansion `M[2]`, already at its standard prefix of length 33 (`cex_inv.py`).

@@ -2,21 +2,19 @@
 
 # qn-dom-f
 
-qn の場合: `s′ = v_N(q)` の成分は押さえられる（`T2SeedQNDomF`）
+qn の場合: `M[n]` の `q` の種の枠での `FrameDomW` を、`o_N(q)` の形から（`s′` の成分の上界なしで）
 
-状態: 🚨 未証明
+状態: ✅ 証明済み
 
 ## 補題
 
-qn の場合: `P_0(x) = q ≠ r`、`CL M r = Lc ++ [q]`、`Lc ≠ []`。`V = v(r)`、`B = t2B V ρ Lc`（`q` の前の状態）、`s′ = qnS M ρ r L q`（`q` の新しい `v`）とする。`¬ V < u` となる段 `u` と、`s′` の段 `u` の成分 `g` について:
+qn の場合: `P_0(x) = q ≠ r`、`CL M r = Lc ++ [q]`。`V = v(r)`、`B = t2B V ρ Lc`（`q` の前の状態）、`s′ = qnS M ρ r L q`、`N = M[n]`（`n ≥ 2`）とする。このとき `o_N(q) = ψ_{s′}(B + Ω_{ft})` で、引数の加数はすべて `Ω_{s′+1}` 以上、`ft = s′ + X`。そして `N` の枠 `(r, Lc, q)` で、直した欄 `fc` が成り立つ: `y = B + Ω_{ft}` として `FrameDomW V B s′ (H s′ y)`。
 
-`g = 0`、または `g ≤ B`、または `g ≤ Ω_{s′}`、または `B` の段 `u` の成分 `d` で `g ≤ d`、または `V` の段 `u` の成分 `d` で `g ≤ d`。
+未証明の補題を使わずに証明されている（2026-11-17、codex。ここで確かめた）。形: `seed_last_qnAll`、`seed_last_qnV3All`。接頭辞 `ft = s′ + X` はどの `Lc` でも成り立つ（`T2SeedQNFCAll`、`t2SeedQNFCAll_holds`。`Lc = []` の場合は `t2SeedQNFC_holds` だった）。項の補題: `frameDomW_seed_prefix`（公理は `propext` だけ）: `a ≤ s` かつ `t = s + X` なら `FrameDomW a B s (B + Ω_t)`。`B + Ω_s ≤ C ≤ B + Ω_t` の `C` はどれも `B + γ` の形で、`γ` の先頭の添字は `s` で始まるので、`u ≤ a` での `s` と `B` の成分はすべて `C` の成分になるから。使う側 `seed_frames_qn3W`・`seed_frames_qn3V3W` はこれを取り、自分の段の欄 `T2SeedQNDomV`（証明済み、`t2SeedQNDomV_holds`）だけを読む。種の束 `SeedVFResV3R22` には欄 `qnDomF` がない。最上位の定理は `translation_order_res32`・`translation_surj_res42`（`V3TopQNF.lean`）。
 
-**この形の主張は偽である**。25 列と 26 列の標準形で破れる（`Ytosk.AQN.CexF.not_t2SeedQNDomF`。26 列の行列は `../../t2-copy-frames/vra-qn-dom` のもの）。そして最上位の定理の 17 個の順序の残りは、同時には成り立たない（`Ytosk.AQN.Cex.res30_hyps_false`）。最初のポイントを見よ。
+前の主張、`s′` の成分の上界 `T2SeedQNDomF`（すべての切れ目 `u ≤ V` で `g = 0`、`g ≤ B`、`g ≤ Ω_{s′}`、または `B` か `V` の成分以下）は、25 列と 26 列の標準形で偽（`Ytosk.AQN.CexF.not_t2SeedQNDomF`。最初のポイントを見よ）。これは、この枠での強い `FrameDom` のためだけに要っていた。
 
-成り立つ部分は、未証明の補題を使わずに証明されている（`t2SeedQNDomFW_holds`）: `r` の段以上の切り口 `u ≤ V` では、`g ≤ B + Ω_{s′}`、または `V` の `u` での成分 `d` で `g ≤ d`。
-
-Lean: `T2SeedQNDomF` (`V3QNDomF.lean`), `t2SeedQNDom_ofF`; `V3AQNTerm.lean`, `V3AQNPath.lean`, `V3AQNCorner.lean`, `V3AQNLow.lean`, `V3AQNUntrigF.lean`, `V3AQNWeak.lean`, `V3AQNCex.lean`, `V3AQNCexFC.lean`, `V3AQNCexQN.lean`（すべて名前空間 `Ytosk.AQN`）
+Lean: `frameDomW_seed_prefix`, `T2SeedQNFCAll`, `G.t2SeedQNFCAll_holds`, `seed_last_qnAll` (`V3QNSeedW.lean`)、`T2SeedQNDomV`, `t2SeedQNDomV_holds`, `seed_frames_qn3W`, `seed_frames_qn3V3W` (`V3QNSeedFramesW.lean`)、`SeedVFResV3R22`, `translation_order_res32`, `translation_surj_res42` (`V3TopQNF.lean`)、前の `T2SeedQNDomF`, `t2SeedQNDom_ofF` (`V3QNDomF.lean`)、`t2SeedQNDomFW_holds` (`V3AQNWeak.lean`)、`V3AQNCexQN.lean`
 
 ## ツリー
 
@@ -24,6 +22,7 @@ Lean: `T2SeedQNDomF` (`V3QNDomF.lean`), `t2SeedQNDom_ofF`; `V3AQNTerm.lean`, `V3
 
 ## ポイント
 
+- 証明の前に測った（`agents/std-has-inv` の `../../../probe_seed_qn_prefix.py`、`seed_qn_prefix_graft.log`）: 接いだ族の種の枠 66,360 個すべて（`Lc ≠ []` が 21,262 個）で形が成り立つ（`y` の加数はすべて `Ω_{s′+1}` 以上、`y = B + R`、`R` の先頭の添字は `s′` で始まる）。前の上界が破れる `CexV.M` でも成り立つ。
 - **偽**（`V3AQNCexQN.lean`、`CexF`）。行列（25 列）:
   `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,1,0)(8,2,1)(5,0,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)(6,1,1)(7,1,1)(4,2,1)`。
   標準形で（`CexF.standard`）、その値は評価の等式を満たし（`CexF.cons`）、配置は qn である（`CexF.config`）: `x` は列 24、`r` は列 8 = `(2,1,0)`、`q` は列 16 = `(3,2,1)`、`Lc = [9]`。`V = ω`、`r` の段は `V` だけで、切り口は `u = 0`。`s′ = ψ_0(Ω_{Ω_{ω²}})` で、切り口 `0` でのその成分 `g = Ω_{Ω_{ω²}}` が 5 つの上界のどれにも入らない（`CexF.not_t2SeedQNDomF`）。この行列について、歩の文脈 `StepCtx3` は Lean で証明していない。測定では、展開 `M[2]` の枠 `(8, 16)` で欄 `FrameClosed`（`tools/fdom_exact.py` の正確な `FrameDom`）が破れ、長さ 33 の標準形の接頭辞ですでに破れる（`cex_inv.py`）。

@@ -53,17 +53,19 @@
      書き換える宣言は `frame-holds/refactor.md` にある）。種の束の欄 `pf.qr` も除く。その唯一の使い手には
      要らない（[qr-no-switch](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qr-no-switch/README-ja.md)。組み立ての
      下書きは `qr-no-switch/draft_assembly_noqr.lean`）。
-   - そのあと、[qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README-ja.md) を述べ直す。今の
-     形は、接いだ標準形で偽である（[vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README-ja.md)
-     は済んだ）。
+   - そのあと、[qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README-ja.md) と
+     [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README-ja.md) を述べ直す。前の形は接いだ
+     標準形で偽だった（どちらも 2026-11-17 に、直した形で証明した）。
    - 2026-11-17 の状態（詳しくは [std-has-inv](std-has-inv/README-ja.md) のポイント）: 直した不変条件が main に
      入った（合流 `9859baef`）。`vra` は自分の段で強く、その下では `g ≤ B + Ω_s`。`fc` は `FrameDomW`。全体の
      ビルドは緑。接いだ行列の族（標準形 162,926 個）で、そのすべての欄と、落とす補題のすべての入力が成り立つ。
      同じ段で済んだこと: `hVD` を、ただ 1 つの使う側が読む形 `VDomN` に言い直した（族で失敗 0。葉
      [v-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/README-ja.md)）。`vra-qn-dom` は直した形で証明
      した。だから最上位の定理 `translation_order_res31` と `translation_surj_res41` には、もう仮定 `T2VRAQNDom`
-     がない。ステップ 1 の残り: `qn-dom-f`（`SeedVFResV3R21` の欄 `qnDomF`。今の形はまだ偽）、`frame-unused`、
-     `qr-no-switch`。
+     がない。続けて `qn-dom-f` を直した形で証明した（種の枠の `FrameDomW` には `s′` の成分の上界がいらない）。
+     そこで種の束から欄 `qnDomF` を除いた: 最上位の定理は `translation_order_res32`・`translation_surj_res42`
+     （`V3TopQNF.lean`）。ステップ 1 の残り: `frame-unused` と `qr-no-switch`（codex の作業 10: `pf.qr` と、証明済み
+     の `hK6` を外す）。
 2. **[lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README-ja.md)（`HCntRoot2`）を組み立てる。** 2026-11-16 に codex が
    書き、取りまとめ役が確かめて済んだ: `V3LbT2Asm.lean`（`LbT2Asm.hCntRoot2_of_leaves`、`LbT2Asm.hCntRoot2_res`）と、
    `HCntRoot2` の代わりに葉 `c1-rules`・`c2-base` を取る最上位の定理 `translation_surj_res40`。`lb-t2` は 🟡。
@@ -91,7 +93,6 @@
 |---|---|---|---|
 | 1 | [frame-unused](std-has-inv/frame-holds/frame-unused/README-ja.md) | 🧭 | 証明しない: 6 つの欄を読む宣言はない（Lean で確認）。`Inv3V3` から除けば消える |
 | 1 | [qr-no-switch](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qr-no-switch/README-ja.md) | ⛔ | 要らない: 唯一の使い手 `qr_w1_of` はこれなしで成り立つ（`qr_w1_free`）。`pf.qr` なしで種の束を組み立てれば消える。反例は知られていない |
-| 1 | [qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README-ja.md) | ⛔ | 今の形は 25 列の標準形で偽（`AQN.CexF.not_t2SeedQNDomF`）。弱い形は証明済み（`t2SeedQNDomFW_holds`）。直した不変条件で述べ直す |
 | 3 → 4 | [c1-rules](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/bump-c/c1-rules/README-ja.md) | 🧭 | `q` からの流れの枠の規則 2 つ（`C1RuleCA`、`C1RuleBA`）。`A` と `A.take x` についての主張。規則の実例 約 86,000 個で失敗 0。枠の補題を 1 つ証明済み（`c1RuleC_frame`） |
 | 3 → 4 | [c2-base](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/bump-c/c2-base/README-ja.md) | ❔ | 場合 C2 の基 `(o, r)` での関係。4,080 組で失敗 0。先に C2 の値の定理 `X_n = sh^(n−1)(X_1)` を示す |
 | 3 → 4 | [abs-weak](std-has-inv/expand-t0-keeps-inv/t0-absorb/abs-weak/README-ja.md) | ❔ | `T0AbsWeakRes4`。534,616 行列の標本で、吸収が破れる 23 列のすべてで悪い形 `BadShape1` が成り立つ |
@@ -176,7 +177,7 @@
       - 🚨 [qr-no-switch](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qr-no-switch/README-ja.md) — qr の場合: `x` の前の最後の子での引き金は、最後の列を除いても消えない（`QRNoSwitchD`）
       - 🟡 [c2-root-frames](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/README-ja.md) — C2 の場合: すべての `M[n]` で `r` の枠が種の性質を満たす（`SeedFr QPF`・`SeedFr QVF`）
         - 🚨 [c2-q-frame](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/README-ja.md) — C2 の場合: `M[n]` での `q` の前の状態は、`M` での `r` の状態の部分項 1 つを置き換えたものである（`C2QCutB`）
-      - 🚨 [qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README-ja.md) — qn の場合: `s′ = v_N(q)` の成分は押さえられる（`T2SeedQNDomF`）
+      - ✅ [qn-dom-f](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qn-dom-f/README-ja.md) — qn の場合: `M[n]` の `q` の種の枠での `FrameDomW` を、`o_N(q)` の形から（`s′` の成分の上界なしで）
     - ✅ [c2-kids](std-has-inv/expand-t2-keeps-inv/c2-kids/README-ja.md) — C2 の場合: `M[n]` での `r` の数える子の値（`C2Kids6`）
     - 🟡 [c2-root-rel](std-has-inv/expand-t2-keeps-inv/c2-root-rel/README-ja.md) — C2 の場合: すべての数える子から作る `o(r)` の引数は増えない（`T2C2RootRel4`）
     - 🟡 [sibling-v-le](std-has-inv/expand-t2-keeps-inv/sibling-v-le/README-ja.md) — 隣り合う同じ列の兄弟 `u < w` で `v(w) ≤ v(u)`（`HSibColV3`）
@@ -219,15 +220,16 @@
 
 ## ポイント
 
-- 2026-11-17 の状態。最上位の定理は `translation_order_res31` と `translation_surj_res41`（`V3TopQNN.lean`）。
+- 2026-11-17 の状態。最上位の定理は `translation_order_res32` と `translation_surj_res42`（`V3TopQNF.lean`）。
   名前空間は `Ytosk.V3Main.SeedPF`。これらは `translation_order_res30`（`V3KAG2Prefix.lean`）と
   `translation_surj_res40`（`V3LbT2Asm.lean`。`V3LBT0B.lean` の `translation_surj_res39` を置き換えた）から、仮定
-  `T2VRAQNDom` を除いたもの。全体のビルドは通っていて（1612 jobs）、`sorry` はなく、公理は `propext`・
+  `T2VRAQNDom` を除き（`res31`・`res41`、`V3TopQNN.lean`）、種の束 `SeedVFResV3R21` を `SeedVFResV3R22`（欄
+  `qnDomF` なし）に替えたもの。全体のビルドは通っていて（1615 jobs）、`sorry` はなく、公理は `propext`・
   `Classical.choice`・`Quot.sound`。`Inv3V3` は直した不変条件（`## 計画` のステップ 1）。
-- **最上位の定理はまだ空虚である**: 仮定 `SeedVFResV3R21` の欄 `qnDomF`（`T2SeedQNDomF`、葉 `qn-dom-f`）は、
-  接いだ標準形 `CexF.M` で偽（`AQN.CexF.not_t2SeedQNDomF`）。そして直した不変条件のすべての欄は、そういう行列を
-  含む接いだ族で成り立つ（測定）。前の、矛盾を示す証明 `res30_hyps_false` は前の `Inv3V3` についてのもので、
-  直したときに消した。
+- **最上位の定理の仮定で、偽と分かっているものはない**（2026-11-17 から）。接いだ標準形で偽だった 3 つはなくなった:
+  `T2VRAQNDom` と欄 `qnDomF` は直した形で証明し、`hVD` は `VDomN` に言い直した。前の、矛盾を示す証明
+  `res30_hyps_false` は前の `Inv3V3` についてのもので、直したときに消した。残りは計画のステップ 3 で接いだ族で
+  測る。
 - 2 つの定理の仮定は、「順序保存の残り」16 個（`std-has-inv` の下。`SeedVFResV3R21` は 3 つのディレクトリに
   分けてある）と、`HCntRoot2`（`eval-surjective/fsd-lower-bound/lb-t2`）である。2026-11-15 のワークフローが、
   その多くを Lean で今のツリーの狭い葉に帰着した（新しいファイル `Ytosk/lean/Ytosk/V3A<Tag>*.lean` 153 個、
