@@ -22,6 +22,7 @@ Lean: `FDshAt` (`V3T2VSFC.lean`), `T2CopyK` (`V3RwClCopy.lean`), `qFCo_shK`, `FD
 
 ## ポイント
 
+- **子の `fd-inputs` は接いだ族で偽**（2026-11-17。`FDInLow2` の第 2 欄の成分 480 個が破れ、第 1 欄は `VDomF` でこれも破れる）。一方、`FDshAt` そのもの（`FrameDomW` で直した形）は、族の書き換わる写しの枠 89,089 個で失敗 0（`agents/std-has-inv/probe_fdsh_graft.py`）。だから下の帰着は、置き換えるまで役に立たない。道の候補: `FrameDomW`（`C ≥ σB + Ω_{f(s)}` だけ）のもとで `frameDom_sh_root` が本当に読むものを見る。`f(s)` に残る `V′` の先頭部分の成分は、`a ≤ s` なら `f(a)` の成分である（`VDomP.retained_comps`、`V3VDomTail.lean`）。`v-dom` と同じ。
 - 欄と使う側。結論は 1 つである。使う側は `qFCo_shK`（`V3T2VSFC.lean`）だけで、`frameClosed_expand_t2KV3U`（`V3T2SmallV3U.lean`）が守られた写しの枠で呼ぶ。結果は `Inv3V3 (M[n])` の欄 `fc`（`FrameClosed`）である（`t2_small_of_framesV3U4`・`hN_of4`）。
 - 帰着（Lean で証明済み、`hFD_res`、公理は `propext`・`Classical.choice`・`Quot.sound`）: `translation_order_res30` の仮定 `hFD` は、その仮定 `hBXU2`（t2-below）・`hK6`（c2-kids）・`hC2R4`（c2-root-rel）・`hAGP`（kag-prefix）と、新しい残り `T2CopyK FDIn`（fd-inputs）から出る。
   - 項の補題は `FDCopyRoot.frameDom_sh_root`（`V3FDCopyRoot.lean`、2026-10-20。V3 の鎖では使われていなかった）: 1 つの枠での `FDshAt` を、`VDomF V V′ a`、段 `u ≤ V` での `V` の成分の支配、`a = V` のときの段 `V` での条件 `KG`、`ψ_a(pre)` の標準形から出す。

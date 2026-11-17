@@ -87,10 +87,11 @@ How far an open lemma has been tried. This is separate from the status mark: eve
    - State on 2026-11-17: the grafted family (`tmp/inv/graft_family.pkl`, 162,926 standard matrices: the 4,793 of
      `graft3_matrices.txt`, their `M[2]`, `M[3]` and every prefix of `M[2]`) was run through the probes of the
      top hypotheses and of most leaves (`std-has-inv/probe_others_graft.py` and the logs named in the points of
-     [std-has-inv](std-has-inv/README.md)). `VDomU` failed (restated as `VDomN`, 0 failures); every other present
-     statement measured has 0 failures. Not run on the family yet: the probes of `c1-rules`, `c2-base`, `hard-gap`,
-     `bump-weak-src`, `bump-abs`, `upg-abs` separately (their consumers, the drop inputs, hold there), `root-edge`,
-     `moving-comps`, `copy-levels`, `c1-last-dom`, `c2-last-frame`, `fd-inputs` in their own forms.
+     [std-has-inv](std-has-inv/README.md)). Two present statements fail: `VDomU` (restated as `VDomN`, 0 failures) and
+     the leaf `fd-inputs` (`FDIn`, 480 components, while its parent `FDshAt` holds; `copyleaves_graft.log`). Every
+     other statement measured has 0 failures, including the leaves `root-edge`, `moving-comps`, `copy-levels`,
+     `c1-last-dom`. Not run on the family yet: the probes of `c1-rules`, `c2-base`, `hard-gap`, `bump-weak-src`,
+     `bump-abs`, `upg-abs` separately (their consumers, the drop inputs, hold there), `c2-last-frame`.
 4. **Prove the leaves**, in groups that share material:
    - surjectivity: `c1-rules`, `c2-base`;
    - `t = 0`: `abs-weak`, `s2-comp`, `s2-seed-abs`, `s3-comp`, `s3-seed-abs`;
@@ -129,7 +130,7 @@ step 4.
 | 3 → 4 | [t2-seed-facts](std-has-inv/expand-t2-keeps-inv/t2-below/t2-seed-facts/README.md) | 🧭 | The four seed fields follow from one relation `SeedRelN` (proved); in case sv reduced to `SVFs2` about `M` and `M.take x`; 0 failures |
 | 3 → 4 | [t2-absorb](std-has-inv/expand-t2-keeps-inv/t2-below/t2-absorb/README.md) | ❔ | Needed only at bump-type columns whose bump term goes down; 4,799,784 column instances measured, 0 failures |
 | 3 → 4 | [c2-q-frame](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/README.md) | 🧭 | `C2QCutB` (a G3 cut); 59,933 pairs plus 652, 0 failures; the invariant of a chain proof is measured at every changed call |
-| 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README.md) | ❔ | `FDIn` from `FDInLow2` (proved for terms); it would replace `hFD`, `hVD` and the first field of `hAGP`; 0 failures on 71,373 + 190,874 frames |
+| 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README.md) | ⛔ | **False on the grafted family** (480 components, 2026-11-17), while its parent `FDshAt` holds there; restate the reduction of `hFD` under `FrameDomW`. Before: | `FDIn` from `FDInLow2` (proved for terms); it would replace `hFD`, `hVD` and the first field of `hAGP`; 0 failures on 71,373 + 190,874 frames |
 | 3 → 4 | [shifted-tail](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/shifted-tail/README.md) | 🧭 | `VDomTailN`, what is left of `VDomN` (codex task 12): components of `V′` in `σ(s − V)` outside the prefix kept in `f(s)`. No instance on the grafted family; a route through the nested subscripts is measured |
 | 3 → 4 | [root-edge](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge/README.md) | ⛔ | `RootEdgeWC`; in every measured instance no summand is lost, and why is not understood |
 | 3 → 4 | [moving-comps](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/moving-comps/README.md) | ⛔ | `KG3`, a restriction of `KG2` (0 failures on the 86 sets); no route found |

@@ -81,10 +81,11 @@
    - 2026-11-17 の状態: 接いだ行列の族（`tmp/inv/graft_family.pkl`、標準形 162,926 個: `graft3_matrices.txt` の
      4,793 個、その `M[2]`・`M[3]`、`M[2]` のすべての接頭辞）で、最上位の仮定と多くの葉の probe を走らせた
      （`std-has-inv/probe_others_graft.py` と、[std-has-inv](std-has-inv/README-ja.md) のポイントにあるログ）。
-     破れたのは `VDomU` だけ（`VDomN` に言い直し、失敗 0）で、測った今の主張はほかに失敗 0。族でまだ走らせて
-     いないもの: `c1-rules`・`c2-base`・`hard-gap`・`bump-weak-src`・`bump-abs`・`upg-abs` のそれぞれの probe（使う側の
-     落とす補題の入力は族で成り立つ）、`root-edge`・`moving-comps`・`copy-levels`・`c1-last-dom`・`c2-last-frame`・
-     `fd-inputs` のそれぞれの形。
+     破れた今の主張は 2 つ: `VDomU`（`VDomN` に言い直し、失敗 0）と、葉 `fd-inputs`（`FDIn`、成分 480 個。親の
+     `FDshAt` は成り立つ。`copyleaves_graft.log`）。測ったほかの主張は失敗 0 で、葉 `root-edge`・`moving-comps`・
+     `copy-levels`・`c1-last-dom` も含む。族でまだ走らせていないもの: `c1-rules`・`c2-base`・`hard-gap`・
+     `bump-weak-src`・`bump-abs`・`upg-abs` のそれぞれの probe（使う側の落とす補題の入力は族で成り立つ）、
+     `c2-last-frame`。
 4. **葉を証明する**。材料を共有する組ごとに:
    - 全射: `c1-rules`、`c2-base`
    - `t = 0`: `abs-weak`、`s2-comp`、`s2-seed-abs`、`s3-comp`、`s3-seed-abs`
@@ -122,7 +123,7 @@
 | 3 → 4 | [t2-seed-facts](std-has-inv/expand-t2-keeps-inv/t2-below/t2-seed-facts/README-ja.md) | 🧭 | 種の欄 4 つは 1 つの関係 `SeedRelN` から出る（証明済み）。場合 sv では `M` と `M.take x` についての `SVFs2` に帰着した。失敗 0 |
 | 3 → 4 | [t2-absorb](std-has-inv/expand-t2-keeps-inv/t2-below/t2-absorb/README-ja.md) | ❔ | bump の項が下がる bump 型の列でだけ要る。列の実例 4,799,784 個を測って失敗 0 |
 | 3 → 4 | [c2-q-frame](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/README-ja.md) | 🧭 | `C2QCutB`（G3 の切り口）。59,933 組と 652 組で失敗 0。鎖による証明の不変条件を、変わる呼び出しすべてで測った |
-| 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README-ja.md) | ❔ | `FDIn` は `FDInLow2` から出る（項について証明済み）。`hFD`、`hVD`、`hAGP` の第 1 欄の代わりになる。71,373 枠と 190,874 枠で失敗 0 |
+| 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README-ja.md) | ⛔ | **接いだ族で偽**（成分 480 個、2026-11-17）。親の `FDshAt` はそこで成り立つ。`FrameDomW` のもとで `hFD` の帰着を述べ直す。以前: | `FDIn` は `FDInLow2` から出る（項について証明済み）。`hFD`、`hVD`、`hAGP` の第 1 欄の代わりになる。71,373 枠と 190,874 枠で失敗 0 |
 | 3 → 4 | [shifted-tail](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/shifted-tail/README-ja.md) | 🧭 | `VDomTailN`。`VDomN` の残り（codex の作業 12）: `σ(s − V)` にあり、`f(s)` に残る先頭部分にない `V′` の成分。接いだ族に実例はない。入れ子の添字を通る道を測ってある |
 | 3 → 4 | [root-edge](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge/README-ja.md) | ⛔ | `RootEdgeWC`。測ったどの実例でも失う項がなく、その理由は分かっていない |
 | 3 → 4 | [moving-comps](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/moving-comps/README-ja.md) | ⛔ | `KG3`。`KG2` の制限（86 集合で失敗 0）。道は見つかっていない |
