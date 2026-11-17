@@ -17,7 +17,7 @@ Of the seven fields of `QnInputsV3`, one is proved and two are reduced.
      `i` only through `o(i) → o(P₀ i)`, and `o(i)` is reached only from `v(i)` because `i` has no counted child.
 2. `step` (`StepT1B PnV3`, all 23 fields of `Inv3V3` at `M[n]`): reduced to `StepT1Carry` (the 8 fields of
    `CarryV3` and `RootP`).  `cons`, `good` are hypotheses of the step, `rank` is `rk_gexp_t1`, `rootS` is
-   `rootS_of_good`, and the 8 frame fields with `tp1`, `tp1w` come from `HFrameV3` (`frameAtN_of_glob`), because
+   `rootS_of_good`; the carried invariant requires no last-column frame fields, because
    `M[n]` is standard.
 
 `hQN_of_res`: `HQNInputsV3` from `HFrameV3` and `HQNResV3`.
@@ -197,15 +197,14 @@ def StepT1Carry (M : Mat) (r L d0 : Nat) (ρ : Valn) (μ br seed : T) (B : Nat �
 theorem stepT1B_of_carry {M : Mat} {r L d0 : Nat} (hlen : r + L + 1 = M.length) (hL : 0 < L)
     (hd0e : entry M 0 (r + L) = entry M 0 r + d0) (S : SInv M)
     (h1 : par M 1 (r + L) = some r) (hx2 : entry M 2 (r + L) = 0)
-    {ρ : Valn} {rkM : Bool → Nat → Nat} (hRM : Rk M rkM) (hFr : FrameAtN M r L d0)
+    {ρ : Valn} {rkM : Bool → Nat → Nat} (hRM : Rk M rkM)
     {μ br seed : T} {B : Nat → Nat → Prop} (h : StepT1Carry M r L d0 ρ μ br seed B) :
     WfQnA8.StepT1B PnV3 M r L d0 ρ μ br seed B := by
   have hA : Anc0 M r (r + L) := anc0_of_par M 1 r (r + L) h1
   intro n hn ρP σ hCP hGP hPP hCN hGN ho hv
   obtain ⟨K, hP⟩ := h n hn ρP σ hCP hGP hPP hCN hGN ho hv
   obtain ⟨rk, hR⟩ := rk_gexp_t1 hlen hL hA hd0e S.r0p S.z2 S.sibDec S.z1c S.uat S.uab h1 hx2 hRM n (by omega)
-  obtain ⟨F, hTP, hTPW⟩ := hFr n hn σ rk hCN hR hGN
-  exact ⟨rk, inv3V3_of_parts hCN hGN hR (rootS_of_good hCN hGN) hP K F hTP hTPW⟩
+  exact ⟨rk, inv3V3_of_parts hCN hGN hR (rootS_of_good hCN hGN) hP K⟩
 
 /-- `QnInputsV3` without `before`, with the closure claim `inn` replaced by `QnWit` and the step `step` by its
 carried part. -/
@@ -237,12 +236,11 @@ theorem hQN_of_res (hF : HFrameV3) (h : HQNResV3) : HQNInputsV3 := by
   obtain ⟨q, hq⟩ := par0_of_anc hA (by omega)
   have hd0e : entry M 0 (r + L) = entry M 0 r + (entry M 0 (r + L) - entry M 0 r) := by
     have := anc0_e0_lt hA (by omega); omega
-  have hFr := WfExQ3.frameAtN_of_glob hF C.std hlen hL h1 hx2
   have hBr : ∀ m i, BadSet M (r + L) ρ r (gamS (ρ.v r) br ((drop1 M (r + L) rk).o r) m) i → i < r :=
     fun _ _ hB => bad_before C hlen h1 hx2 hqr hro hB
   exact ⟨fun m => tpLoSXIn_of_wit C.S hlen hx2 hq h1 (F.wit m) (hBr m) (F.kids m),
     F.vlt, hBr, F.kids, F.window, F.rest,
-    stepT1B_of_carry hlen hL hd0e C.S h1 hx2 C.I.rank hFr F.carry⟩
+    stepT1B_of_carry hlen hL hd0e C.S h1 hx2 C.I.rank  F.carry⟩
 
 #print axioms bad_before
 #print axioms climb

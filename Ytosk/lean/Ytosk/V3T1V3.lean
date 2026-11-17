@@ -74,6 +74,6 @@ theorem expOut1_of_inputs (hF : HFrameV3) (hQR : HQRInputsV3) (hQN : HQNInputsV3
   · obtain ⟨br, hro⟩ := o_psi_sub C.I.cons (show r < M.length from by omega)
     rw [sf_ot (C.I.good.ot_v r (by omega))] at hro
     have F := hQN M ρ rk C r L hlen hL0 hr hx2 hq br hro
-    exact qn_carrierV3 C hlen hL0 hd0e hr hx2 hq hro F.inn F.vlt F.before F.kids F.window F.rest F.step n hn
+    exact qn_carrierV3 hF C hlen hL0 hd0e hr hx2 hq hro F.inn F.vlt F.before F.kids F.window F.rest F.step n hn
 
 end Ytosk.V3Main

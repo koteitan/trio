@@ -6,13 +6,13 @@ expansion step `t = 1`, `q ≠ r`): it reads `tp1`, `tplosx`, `adsx`, `aus` of t
 - `QNFrameInputs`: these four facts as an input of that step (with `StepCtx3 M ρ rk` at hand).
 - `qn_carrierV3_of_inputs`: `qn_carrierV3` with the four facts as explicit hypotheses; no frame field of
   `C.I` is read.
-- `qnFrameInputs_of_inv`: the invariant gives the input (so the input form is not stronger than `HFrameV3`).
 - `SeedGeE`, `seedGeE_of_ctx`: at such a step the seed `o_{M.take x}(r)` is at least `ψ_μ(Ω_{μ+1})`
   (from `seed_arg_ge`).
 - `tp1WLeafG_of_pfx`: the limit part of `TP1WLeafG` follows from the shape form `TP1LeafPfx`.
 -/
 import Ytosk.V3AFrSplit
-import Ytosk.V3QNCarrierV3
+import Ytosk.V3EngineV3
+import Ytosk.WfQnA18
 
 namespace Ytosk.AFr
 open T Ytosk Ytosk.WfExQ1 Ytosk.WfExQ2 Ytosk.WfQnE2 Ytosk.WfQnE3 Ytosk.WfBad Ytosk.V3Main
@@ -20,11 +20,6 @@ open T Ytosk Ytosk.WfExQ1 Ytosk.WfExQ2 Ytosk.WfQnE2 Ytosk.WfQnE3 Ytosk.WfBad Yto
 /-- **The frame facts read by the step `t = 1`, `q ≠ r`**, at the matrix that is expanded. -/
 def QNFrameInputs (M : Mat) (ρ : Valn) (rk : Bool → Nat → Nat) : Prop :=
   TP1C M ρ ∧ TPLoSX M ρ rk ∧ AbsDSX M ρ rk ∧ AbsUS M ρ rk
-
-/-- The invariant contains the input. -/
-theorem qnFrameInputs_of_inv {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (I : Inv3V3 M ρ rk) :
-    QNFrameInputs M ρ rk :=
-  ⟨I.tp1, I.tplosx, I.adsx, I.aus⟩
 
 /-- **`qn_carrierV3` with the frame facts as explicit hypotheses.** The proof is that of
 `V3Main.qn_carrierV3`; the four facts replace `I.tp1`, `I.tplosx`, `I.adsx`, `I.aus`. -/

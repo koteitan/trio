@@ -216,13 +216,12 @@ def PnV3f (M : Mat) (ρ : Valn) (r L : Nat) (N : Mat) (σ : Valn) : Prop :=
   PnV3 N σ ∧ σ.o r < ρ.o r ∧ σ.v r ≤ ρ.v r ∧ (FrameMapT1 M ρ r L N σ ∧ VrDomQ M ρ r L N σ)
 
 open Ytosk.G Ytosk.WfExQ5 Ytosk.WfExQ6 Ytosk.WfExQ9 Ytosk.WfExQ10 Ytosk.WfQrH6 in
-/-- **`ExpStepQ` of `PnV3f` with `ExDQX`**: remaining only `VSFResQ` and `FrameAtN`. -/
+/-- **`ExpStepQ` of `PnV3f` with `ExDQX`**: remaining only `VSFResQ`. -/
 theorem expStepQ_V3f {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (S : SInv M) (I : Inv3V3 M ρ rk)
     {r L d0 : Nat} (hlen : r + L + 1 = M.length) (hL : 0 < L)
     (hd0e : entry M 0 (r + L) = entry M 0 r + d0)
     (h1 : par M 1 (r + L) = some r) (hx2 : entry M 2 (r + L) = 0) (hq : par M 0 (r + L) = some r)
-    (hVSF : VSFResQ M r L d0 ρ)
-    (hFr : FrameAtN M r L d0) :
+    (hVSF : VSFResQ M r L d0 ρ) :
     ExpStepQ (PnV3f M ρ r L) (ExDQX M r L ρ) M r L d0 ρ := by
   have hA : Anc0 M r (r + L) := anc0_of_par M 1 r (r + L) h1
   have hpath := hpath_of_par1 h1 hA (by omega)
@@ -267,8 +266,7 @@ theorem expStepQ_V3f {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (S : SInv
     ⟨hPPs.2.2.1, J.vs⟩ hCN hGN hEx
   have hvs := hVV.2
   have hvra := vsmallRAll_of_mapT1 hFM.1 I.vra
-  obtain ⟨F, hTP, hTPW⟩ := hFr n hn _ rkN hCN hR hGN
-  refine ⟨⟨rkN, inv3V3_of_parts hCN hGN hR hS hP ⟨hvs, hfc, hfo, hkd, htd, hph, hf3, hvra⟩ F hTP hTPW⟩, ?_, hVV.1, hFM⟩
+  refine ⟨⟨rkN, inv3V3_of_parts hCN hGN hR hS hP ⟨hvs, hfc, hfo, hkd, htd, hph, hf3, hvra⟩⟩, ?_, hVV.1, hFM⟩
   rw [glueQ_o_dep hrx hrD]
   obtain ⟨η, hD⟩ := hEX.1.1 r hrx hrD
   exact hD.lt
@@ -282,7 +280,7 @@ include hlen hL hA hd0e
 open Ytosk.WfQrL5 Ytosk.WfQrL6 Ytosk.WfQrL8 Ytosk.WfQrL9 Ytosk.WfQrL10 Ytosk.WfQrL16 Ytosk.WfQrL18 Ytosk.WfQrH5
   Ytosk.WfQrH6 Ytosk.WfQrH3 Ytosk.WfQrH2 in
 /-- **The q = r chain carrying `Inv3V3`** (`qr_chainH3` with `Pn = PnV3f M ρ r L`, `Ex = ExDQX`; the `Ex` conjunct of
-`hLocH` is gone: it follows from the C_strip conjuncts).  Remaining value residuals: `hVSF` (VSFResQ), `hFr`. -/
+`hLocH` is gone: it follows from the C_strip conjuncts).  Remaining value residuals: `hVSF` (VSFResQ). -/
 theorem qr_chainV3f (hpath : ∀ s, Anc0 M r s → Anc0 M s (r + L) → s ≠ r → s ≠ r + L →
       entry M 1 r < entry M 1 s) (hx2 : entry M 2 (r + L) = 0)
     (hxnb : ∀ n, 2 ≤ n → ∀ c, par M 0 (r + L) = some c →
@@ -331,7 +329,6 @@ theorem qr_chainV3f (hpath : ∀ s, Anc0 M r s → Anc0 M s (r + L) → s ≠ r 
         upg (TRIO.gexp M r L d0 0 1) (r + a) = some g) → ρ.v g = ρ1.v g)
     (S : SInv M) (I : Inv3V3 M ρ rkM) (hq : par M 0 (r + L) = some r)
     (hVSF : VSFResQ M r L d0 ρ)
-    (hFr : FrameAtN M r L d0)
     (hP1 : PnV3 (TRIO.gexp M r L d0 0 1) ρ1) (hs1 : ρ1.o r < ρ.o r)
     (hF1 : FrameMapT1 M ρ r L (TRIO.gexp M r L d0 0 1) ρ1 ∧ VrDomQ M ρ r L (TRIO.gexp M r L d0 0 1) ρ1) :
     ∀ n, 2 ≤ n → ∃ ρN rkN, Cons (TRIO.gexp M r L d0 0 n) ρN ∧ Rk (TRIO.gexp M r L d0 0 n) rkN ∧
@@ -345,7 +342,7 @@ theorem qr_chainV3f (hpath : ∀ s, Anc0 M r s → Anc0 M s (r + L) → s ≠ r 
       obtain ⟨ho, hv, hOF, hU, hB⟩ := hLocH n hn ρP σ hCP hlt hne hCN
       exact ⟨ho, hv, WfExQ7.exDQX_of_loc n ρP hlt ho hv, hOF, hU, hB⟩)
     hC1 hR1 hG1 hv1 hPv1 (PnV3f M ρ r L) ⟨hP1, hs1, hv1, hF1⟩
-    (expStepQ_V3f S I hlen hL hd0e hp1 hx2 hq hVSF hFr)
+    (expStepQ_V3f S I hlen hL hd0e hp1 hx2 hq hVSF )
 
 end
 

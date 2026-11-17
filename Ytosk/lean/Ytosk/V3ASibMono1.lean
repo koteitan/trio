@@ -47,8 +47,6 @@ theorem stepMono_t1_qr (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → Nat 
   have hOS := hOS_t1 hlen S.r0p S.z2 S.sibDec S.z1c S.uat S.uab hx2 hq
   have hVS : ∀ i, i < r + L → DepX M (r + L) false i → VShape M (r + L) i :=
     fun i hi hd => dv_shape hlen S.r0p S.z2 S.sibDec S.z1c S.uat S.uab hx2 hq hi hd
-  have hFr := WfExQ3.frameAtN_of_glob hF C.std hlen hL h1 hx2
-  rw [show entry M 0 (r + L) - entry M 0 r = d0 from by omega] at hFr
   have hchain :=
     QRStepChain.qr_chainV3f_step hlen hL hA hd0e hpath hx2
       (hxnb_t1 hlen hL hA hd0e S.z2 S.z1c h1) (S.z2 r)
@@ -68,7 +66,7 @@ theorem stepMono_t1_qr (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → Nat 
       (fun g hg a ha h => by
         rw [gexp_one_eq hlen] at h
         exact base_v_read hlen S.r0p S.z2 S.sibDec S.z1c S.uat S.uab I.cons I.good I1.cons I1.rank hg ha h)
-      S I hq hVSF hFr (by rw [gexp_one_eq hlen]; exact ⟨rk, I1⟩) hs1
+      S I hq hVSF  (by rw [gexp_one_eq hlen]; exact ⟨rk, I1⟩) hs1
       (by rw [gexp_one_eq hlen]; exact hFM)
   intro n hn σ rkN hCσ hRσ i hi
   obtain ⟨σ0, rk0, hC0, hR0, hG0, hP0, h_or, h_orx, h_ne, hoffv, _, _⟩ := hchain n hn

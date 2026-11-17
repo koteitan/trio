@@ -1,17 +1,6 @@
 /-
-**WfExQ2 (2026-11-01): the `ExpStepQ` side of `Inv3V3` for the q = r chain (WfQrH7.qr_chainH3).**
-
-The carried property is `PnV3 N σ := ∃ rk, Inv3V3 N σ rk` with the extra facts `ExDQ` (every `D` value of `M[n]`
-is a `DQ` of the old value; this follows from the C_strip conjuncts of `hLocH`, `exDQ_of_strip`).
-The 24 fields of `Inv3V3` on `M[n] = gexp M r L d0 0 n` split into three groups:
-- **proved here** (structure, `Cons`, `Good3`, off-`D` values, and `DQ.lt` at the root `Rt`):
-  `cons`, `good`, `rank` (`rk_gexp_t1`), `rootS` (`rootS_of_good`), `rootP` (`rootP_N_t1Q`);
-- **carried through the DQ copy, need a new argument** (`CarryV3`): `vs`, `fc`, `fo`, `kd`, `td`, `ph`, `fc3`, `vra`
-  (the old proofs are for `glueZ`, i.e. `D` values `fsD(old, Z)`; with `DQ` values the inserted summands `Q` enter);
-- **frame fields of the last column of `M[n]`** (`FrameV3`, the analogue of the global residual `HFrameV2`) and the two
-  leaf conditions (`HLeafV2`): `adsx`, `aus`, `tplosx`, `tploq`, `auw0`, `trigs`, `tplon`, `adn0`;
-  `tp1`, `tp1w` follow from `ph` and the leaf conditions (`tp1C_of_ph3cG`, `tp1WC_of_ph3cG`).
-`expStepQ_V3` assembles `ExpStepQ PnV3 (ExDQ M r L ρ)` from the two residual groups.
+The q=r engine carries only the value and root fields of Inv3V3.
+HFrameV3 supplies the four qn frame facts at the step where they are read.
 -/
 import Ytosk.WfExQ1
 import Ytosk.WfQrH7
@@ -136,37 +125,41 @@ structure CarryV3 (N : Mat) (σ : Valn) : Prop where
   fc3 : FC3 N σ
   vra : VSmallRAll N σ
 
-/-- **The last-column frame fields** (as `TakeFrameV2`, with the new forms). -/
-structure FrameV3 (N : Mat) (σ : Valn) (rk : Bool → Nat → Nat) : Prop where
-  adsx : WfQnE2.AbsDSX N σ rk
-  aus : AbsUS N σ rk
-  tplosx : WfQnE2.TPLoSX N σ rk
-  tploq : TPLoQ N σ rk
-  auw0 : AbsUW0 N σ rk
-  trigs : TrigS0 N σ rk
-  tplon : TPLoN N σ
-  adn0 : AbsDN0 N σ rk
-
-/-- `Inv3V3` from its three groups and the two leaf conditions. -/
+/-- Build the carried invariant without frame or leaf conditions. -/
 theorem inv3V3_of_parts {N : Mat} {σ : Valn} {rk : Bool → Nat → Nat}
     (hC : Cons N σ) (hG : Good3 N σ) (hR : Rk N rk) (hS : ∀ i ∈ roots N, Single (σ.o i)) (hP : RootP N σ)
-    (K : CarryV3 N σ) (F : FrameV3 N σ rk) (hTP : TP1LeafG N σ) (hTPW : TP1WLeafG N σ) : Inv3V3 N σ rk :=
-  ⟨hC, hG, hR, K.vs, K.fc, K.fo, K.kd, K.td, K.ph, K.fc3, K.vra, F.adsx, F.aus,
-    tp1C_of_ph3cG hC ⟨hG.ot_o, hG.ot_v⟩ K.ph hTP, F.tplosx,
-    tp1WC_of_ph3cG hC ⟨hG.ot_o, hG.ot_v⟩ K.ph hTPW, F.tploq, F.auw0, F.trigs, F.tplon, F.adn0, hS, hP⟩
+    (K : CarryV3 N σ) : Inv3V3 N σ rk :=
+  ⟨hC, hG, hR, K.vs, K.fc, K.fo, K.kd, K.td, K.ph, K.fc3, K.vra, hS, hP⟩
 
-/-- **The frame residual at the expansions**: every valuation of `M[n]` with `Cons`, `Rk`, `Good3` has the frame
-fields and the leaf conditions (the analogue of `HFrameV2` ∧ `HLeafV2`, restricted to `M[n]`). -/
-def FrameAtN (M : Mat) (r L d0 : Nat) : Prop :=
-  ∀ n, 2 ≤ n → ∀ σ rk, Cons (TRIO.gexp M r L d0 0 n) σ → Rk (TRIO.gexp M r L d0 0 n) rk →
-    Good3 (TRIO.gexp M r L d0 0 n) σ →
-    FrameV3 (TRIO.gexp M r L d0 0 n) σ rk ∧ TP1LeafG (TRIO.gexp M r L d0 0 n) σ ∧
-      TP1WLeafG (TRIO.gexp M r L d0 0 n) σ
+end Ytosk.WfExQ2
 
-/-- **The global frame residual** (for every standard matrix; `HFrameV2` ∧ `HLeafV2` with the new forms). -/
+namespace Ytosk.AFr
+open T WfQnE2
+
+/-- The limit leaves needed at the qn seed. -/
+def TP1LeafS (M : Mat) (ρ : Valn) (rk : Bool → Nat → Nat) : Prop :=
+  ∀ r μ b, par M 1 (M.length - 1) = some r → par M 0 (M.length - 1) ≠ some r →
+    entry M 2 (M.length - 1) = 0 → ρ.o r = psi μ b z →
+    ∀ i (L : List Nat) (c : Nat) (R : List Nat), i < M.length - 1 → DepX M (M.length - 1) true i →
+      CL M i = L ++ c :: R → DepX M (M.length - 1) true c → ∀ s y, ρ.o c = psi s y z → stB ρ i L ≠ z →
+      lt (stB ρ i L) y = true → lt (psi (ρ.v i) z z) (psi s y z) = true →
+      (split y (psi (succ s) z z)).2 = z → OHole y →
+      ∀ k, CPairG s (stB ρ i L) y s k → isSucc k = false → OHole k → s < k →
+        s < fsD k ((drop1 M (M.length - 1) rk).o r)
+
+/-- The four frame facts read by the qn engine. -/
+def QNFrameInputsL (M : Mat) (ρ : Valn) (rk : Bool → Nat → Nat) : Prop :=
+  TP1LeafS M ρ rk ∧ TPLoSX M ρ rk ∧ AbsDSX M ρ rk ∧ AbsUS M ρ rk
+
+end Ytosk.AFr
+
+namespace Ytosk.WfExQ2
+open T Ytosk WfExQ1 WfQrL1 WfQrL7 WfQrH6
+
+/-- Frame facts at the induction step, with the invariant and its prefixes available. -/
 def HFrameV3 : Prop :=
-  ∀ N σ rk, Std N → N ≠ SRO → N ≠ [] → Cons N σ → Rk N rk → Good3 N σ →
-    FrameV3 N σ rk ∧ TP1LeafG N σ ∧ TP1WLeafG N σ
+  ∀ M ρ rk, Std M → M ≠ SRO → M ≠ [] → Inv3V3 M ρ rk →
+    (∀ j, 1 ≤ j → j < M.length → Inv3V3 (M.take j) (drop1 M j rk) rk) → AFr.QNFrameInputsL M ρ rk
 
 /-- **`ExpStepQ` of `Inv3V3` (q = r chain)** from the carried residual `CarryV3` and the frame residual. -/
 theorem expStepQ_V3 {M : Mat} {r L d0 : Nat} (hlen : r + L + 1 = M.length) (hL : 0 < L)
@@ -175,15 +168,13 @@ theorem expStepQ_V3 {M : Mat} {r L d0 : Nat} (hlen : r + L + 1 = M.length) (hL :
     (hR12 : R12 M) (hBE : BumpE2 M) (hR01 : R01 M) (h00 : entry M 0 0 = 0)
     (h1 : par M 1 (r + L) = some r) (hx2 : entry M 2 (r + L) = 0)
     {ρ : Valn} {rkM : Bool → Nat → Nat} (hRM : Rk M rkM) (hpM : RootP M ρ)
-    (hCarry : ExpStepQR PnV3 CarryV3 (ExDQ M r L ρ) M r L d0 ρ)
-    (hFr : FrameAtN M r L d0) :
+    (hCarry : ExpStepQR PnV3 CarryV3 (ExDQ M r L ρ) M r L d0 ρ) :
     ExpStepQ PnV3 (ExDQ M r L ρ) M r L d0 ρ := by
   intro n hn ρP oq vq hCP hGP hPP hCN hGN hEx
   obtain ⟨_, _, ⟨rk, hR⟩, hS, hP⟩ :=
     expStepQ_easy hlen hL hd0e hR0 hZ2 hSD hZ1 hUAT hUAB hR12 hBE hR01 h00 h1 hx2 hRM hpM PnV3
       n hn ρP oq vq hCP hGP hPP hCN hGN hEx
   have K := hCarry n hn ρP oq vq hCP hGP hPP hCN hGN hEx
-  obtain ⟨F, hTP, hTPW⟩ := hFr n hn _ rk hCN hR hGN
-  exact ⟨rk, inv3V3_of_parts hCN hGN hR hS hP K F hTP hTPW⟩
+  exact ⟨rk, inv3V3_of_parts hCN hGN hR hS hP K⟩
 
 end Ytosk.WfExQ2

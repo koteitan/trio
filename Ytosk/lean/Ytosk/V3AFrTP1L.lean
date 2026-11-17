@@ -253,17 +253,6 @@ theorem t1_main_vlocSX3L {M : Mat} {r L d0 : Nat} (hlen : r + L + 1 = M.length) 
 
 end
 
-/-- **The limit leaves of a cut at the seed, on the frames of `D`** (frame `t = 1`, `q ≠ r`). -/
-def TP1LeafS (M : Mat) (ρ : Valn) (rk : Bool → Nat → Nat) : Prop :=
-  ∀ r μ b, par M 1 (M.length - 1) = some r → par M 0 (M.length - 1) ≠ some r →
-    entry M 2 (M.length - 1) = 0 → ρ.o r = psi μ b z →
-    ∀ i (L : List Nat) (c : Nat) (R : List Nat), i < M.length - 1 → DepX M (M.length - 1) true i →
-      CL M i = L ++ c :: R → DepX M (M.length - 1) true c → ∀ s y, ρ.o c = psi s y z → stB ρ i L ≠ z →
-      lt (stB ρ i L) y = true → lt (psi (ρ.v i) z z) (psi s y z) = true →
-      (split y (psi (succ s) z z)).2 = z → OHole y →
-      ∀ k, CPairG s (stB ρ i L) y s k → isSucc k = false → OHole k → s < k →
-        s < fsD k ((drop1 M (M.length - 1) rk).o r)
-
 /-- The shape form gives the leaves at the seed (the seed is not `0`). -/
 theorem tp1LeafS_of_pfx {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (h : TP1LeafPfx M ρ)
     (hseed : ∀ r μ b, par M 1 (M.length - 1) = some r → par M 0 (M.length - 1) ≠ some r →
@@ -276,10 +265,6 @@ theorem tp1LeafS_of_pfx {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (h : T
     rw [app_z_right] at hsk
     exact lt_irrefl' _ hsk
   exact lt_fsD_app ht hOk (hseed r μ b h1 h0 h2 hro)
-
-/-- **The frame facts read by the step `t = 1`, `q ≠ r`**, with the leaves at the seed in place of `TP1`. -/
-def QNFrameInputsL (M : Mat) (ρ : Valn) (rk : Bool → Nat → Nat) : Prop :=
-  TP1LeafS M ρ rk ∧ TPLoSX M ρ rk ∧ AbsDSX M ρ rk ∧ AbsUS M ρ rk
 
 /-- **`qn_carrierV3` from `QNFrameInputsL`** (`PH3cG` is read from the invariant). -/
 theorem qn_carrierV3_of_inputsL {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}

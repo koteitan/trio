@@ -2,7 +2,7 @@
 The one-column drop on the repaired invariant Inv3V3.
 No existence or preservation theorem for the refuted Inv3V2 is used.
 The remaining drop hypothesis is the measured PO/PV2 conclusion and VSmallNew;
-the frame/leaf hypothesis is WfExQ2.HFrameV3.
+the last drop needs no frame conditions.
 -/
 import Ytosk.WfExQ2
 import Ytosk.WfDrL4
@@ -23,10 +23,7 @@ def HDropV3 : Prop :=
 /-- All carried take fields use only the unchanged part of Inv3V3. -/
 theorem take_inv {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     (S : SInv M) (I : Inv3V3 M ρ rk) (hl : 2 ≤ M.length)
-    (D : DropV3 M ρ rk)
-    (F : FrameV3 (M.take (M.length - 1)) (drop1 M (M.length - 1) rk) rk)
-    (hTP : TP1LeafG (M.take (M.length - 1)) (drop1 M (M.length - 1) rk))
-    (hTPW : TP1WLeafG (M.take (M.length - 1)) (drop1 M (M.length - 1) rk)) :
+    (D : DropV3 M ρ rk) :
     Inv3V3 (M.take (M.length - 1)) (drop1 M (M.length - 1) rk) rk := by
   have hx : M.length - 1 + 1 = M.length := by omega
   have hcnt := counted_take_last (M := M) (by omega) S.r0p S.z2 S.sibDec S.z1c S.uat
@@ -49,7 +46,7 @@ theorem take_inv {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     · exact rootP_take hx S.r0p S.z2 S.sibDec S.z1c S.uat S.uab S.r01 S.r12 S.e00 h0
         I.cons I.good hC hR (fun i hi => (D.1 i hi).1.le) I.rootP
   exact inv3V3_of_parts hC V.g hR (rootS_of_good hC V.g) hRP
-    ⟨V.vs, V.fc, V.fo, V.kd, V.td, hPH, hFC, hVA⟩ F hTP hTPW
+    ⟨V.vs, V.fc, V.fo, V.kd, V.td, hPH, hFC, hVA⟩
 
 /-- Strict root decrease on every nontrivial last drop, using PO/PV2 only. -/
 theorem take_root_lt {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
@@ -75,14 +72,7 @@ theorem last_inv (hD : HDropV3) (hF : HFrameV3) {M : Mat} {ρ : Valn}
     Inv3V3 (M.take (M.length - 1)) (drop1 M (M.length - 1) rk) rk := by
   have S := sInv_std hM hS
   have D := hD M ρ rk hM hS hl I
-  have hx : M.length - 1 + 1 = M.length := by omega
-  have hcnt := counted_take_last (M := M) (by omega) S.r0p S.z2 S.sibDec S.z1c S.uat
-  have hR : Rk (M.take (M.length - 1)) rk := rk_take (by omega) I.rank hcnt
-  have hC := cons_of_rk hR
-  have hG := good3_take2 hx S.r0p S.z2 S.sibDec S.z1c S.uat S.uab I.cons I.good hC hR D.1
-  obtain ⟨F, hTP, hTPW⟩ := hF _ _ rk (std_take hM _ (by omega)) (ne_SRO_of_rk hR)
-    (take_ne_nil_of (by omega) (by omega)) hC hR hG
-  exact take_inv S I hl D F hTP hTPW
+  exact take_inv S I hl D
 
 /-- Every nonempty proper prefix carries Inv3V3 with the same ranking. -/
 theorem prefix_inv (hD : HDropV3) (hF : HFrameV3) {M : Mat} {ρ : Valn}

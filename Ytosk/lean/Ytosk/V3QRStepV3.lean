@@ -139,7 +139,6 @@ theorem qr_chainV3f_step (hpath : ∀ s, Anc0 M r s → Anc0 M s (r + L) → s �
         upg (TRIO.gexp M r L d0 0 1) (r + a) = some g) → ρ.v g = ρ1.v g)
     (S : SInv M) (I : Inv3V3 M ρ rkM) (hq : par M 0 (r + L) = some r)
     (hVSF : VSFResQ M r L d0 ρ)
-    (hFr : FrameAtN M r L d0)
     (hP1 : PnV3 (TRIO.gexp M r L d0 0 1) ρ1) (hs1 : ρ1.o r < ρ.o r)
     (hF1 : FrameMapT1 M ρ r L (TRIO.gexp M r L d0 0 1) ρ1 ∧ VrDomQ M ρ r L (TRIO.gexp M r L d0 0 1) ρ1) :
     ∀ n, 2 ≤ n → ∃ ρN rkN, Cons (TRIO.gexp M r L d0 0 n) ρN ∧ Rk (TRIO.gexp M r L d0 0 n) rkN ∧
@@ -153,7 +152,7 @@ theorem qr_chainV3f_step (hpath : ∀ s, Anc0 M r s → Anc0 M s (r + L) → s �
       obtain ⟨ho, hv, hOF, hU, hB⟩ := hLocH n hn ρP σ hCP hlt hne hCN
       exact ⟨ho, hv, WfExQ7.exDQX_of_loc n ρP hlt ho hv, hOF, hU, hB⟩)
     hC1 hR1 hG1 hv1 hPv1 (PnV3f M ρ r L) ⟨hP1, hs1, hv1, hF1⟩
-    (expStepQ_V3f S I hlen hL hd0e hp1 hx2 hq hVSF hFr)
+    (expStepQ_V3f S I hlen hL hd0e hp1 hx2 hq hVSF)
 
 end
 end Ytosk.QRStepChain
@@ -210,8 +209,6 @@ theorem qr_carrier_stepV3 (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → N
   have hOS := hOS_t1 hlen S.r0p S.z2 S.sibDec S.z1c S.uat S.uab hx2 hq
   have hVS : ∀ i, i < r + L → DepX M (r + L) false i → VShape M (r + L) i :=
     fun i hi hd => dv_shape hlen S.r0p S.z2 S.sibDec S.z1c S.uat S.uab hx2 hq hi hd
-  have hFr := WfExQ3.frameAtN_of_glob hF C.std hlen hL h1 hx2
-  rw [show entry M 0 (r + L) - entry M 0 r = d0 from by omega] at hFr
   intro n hn
   obtain ⟨σ, rkN, hCN, hRN, hGN, hPN, htail⟩ :=
     QRStepChain.qr_chainV3f_step hlen hL hA hd0e hpath hx2
@@ -232,7 +229,7 @@ theorem qr_carrier_stepV3 (hF : HFrameV3) {M : Mat} {ρ : Valn} {rk : Bool → N
       (fun g hg a ha h => by
         rw [gexp_one_eq hlen] at h
         exact base_v_read hlen S.r0p S.z2 S.sibDec S.z1c S.uat S.uab I.cons I.good I1.cons I1.rank hg ha h)
-      S I hq hVSF hFr (by rw [gexp_one_eq hlen]; exact ⟨rk, I1⟩) hs1
+      S I hq hVSF (by rw [gexp_one_eq hlen]; exact ⟨rk, I1⟩) hs1
       (by rw [gexp_one_eq hlen]; exact hFM) n hn
   obtain ⟨rkV3, J⟩ := hPN.1
   exact ⟨σ, rkV3, J, htail.2.2.2.2.2⟩
@@ -278,7 +275,7 @@ theorem expOut1_of_step_inputs (hF : HFrameV3) (hQR : HQRInputsStepV3) (hQN : HQ
   · obtain ⟨br, hro⟩ := o_psi_sub C.I.cons (show r < M.length from by omega)
     rw [sf_ot (C.I.good.ot_v r (by omega))] at hro
     have F := hQN M ρ rk C r L hlen hL0 hr hx2 hq br hro
-    exact qn_carrierV3 C hlen hL0 hd0e hr hx2 hq hro F.inn F.vlt F.before F.kids F.window F.rest F.step n hn
+    exact qn_carrierV3 hF C hlen hL0 hd0e hr hx2 hq hro F.inn F.vlt F.before F.kids F.window F.rest F.step n hn
 
 /-- The optional canonical-tail witness is sufficient for the actual step
 interface. The step interface does not require that additional witness. -/
