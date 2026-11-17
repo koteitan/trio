@@ -8,6 +8,8 @@ Status: 🚨 open
 
 ## Lemma
 
+Since 2026-11-17 the statement in the top theorems is `TP1LeafS M ρ rk` (`WfExQ2.lean`, namespace `Ytosk.AFr`), at a matrix `M` with `Inv3V3` of `M` and of its prefixes (the new `HFrameV3`, `../README.md`): the same leaf condition, asked only at the frames `(i, c)` with `i` and `c` depending on the last column `x` in the step `t = 1`, `q ≠ r`, with the seed `o_{M.take x}(r)` in place of `ψ_{holeLev y}(1)`. It follows from the sum-prefix shape too (`tp1LeafS_of_pfx`). The former statement `TP1LeafG` (at every frame of every standard matrix) follows.
+
 For every standard `N` (`≠ SRO`, `≠ []`) and every `σ`, `rk` with `Cons N σ`, `Rk N rk`, `Good3 N σ`: `TP1LeafG N σ`.
 
 `TP1LeafG N σ`: take a frame `(i, c)` of `N` (`c` a counted child of `i`, `B` the state before `c`,

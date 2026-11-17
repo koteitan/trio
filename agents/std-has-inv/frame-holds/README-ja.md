@@ -2,39 +2,26 @@
 
 # frame-holds
 
-最後の列の枠の欄と葉の条件が、すべての標準形で成り立つ（`HFrameV3`）
+段 `t = 1`、`q ≠ r` の枠の事実は、不変条件を持つすべての標準形で成り立つ（`HFrameV3`）
 
 状態: 🟡 帰着済み（まだ未証明の補題から Lean で証明済み）
 
 ## 補題
 
-標準形 `N`（`≠ SRO`、`≠ []`）と、`Cons N σ`・`Rk N rk`・`Good3 N σ` を満たす `σ`・`rk` について:
+2026-11-17 から（codex の作業 11。`refactor.md`）: すべての標準形 `M`（`≠ SRO`、`≠ []`）と、`Inv3V3 M ρ rk` を満たし、すべての接頭辞 `M.take j` がその落とした付値で `Inv3V3` を満たす `ρ`、`rk` について: `QNFrameInputsL M ρ rk`。つまり `M` の最後の列 `x`（行 1 が 0 でなく行 2 が 0、`r = P_1(x)`、`P_0(x) ≠ r`）での `TP1LeafS`、`TPLoSX`、`AbsDSX`、`AbsUS`。使う側はただ 1 つ `qn_carrierV3`（段 `t = 1`、`q ≠ r`）で、`qn_carrierV3_of_inputsL` を通る。
 
-- `FrameV3 N σ rk`: `N` の最後の列 `x` の枠の 8 欄。どれも型 `t = 1`（`x` の行 1 が 0 でなく行 2 が 0、
-  `r = P_1(x)`、`q = P_0(x)`）の枠についての欄である:
-  - `q ≠ r`: `adsx`（`AbsDSX`）、`aus`（`AbsUS`）、`tplosx`（`TPLoSX`）
-  - `q = r`: `tploq`（`TPLoQ`）、`auw0`（`AbsUW0`）、`trigs`（`TrigS0`）、`tplon`（`TPLoN`）、`adn0`（`AbsDN0`）
-- `TP1LeafG N σ`: 切り口の極限の葉の条件（`s < fsD(k, η)`）。`N` のすべての枠について
-- `TP1WLeafG N σ`: 後続の葉がないことと、`η = 1` での極限の葉の条件
+その日より前の `HFrameV3` は、すべての標準形で最後の列の枠の 8 欄（`FrameV3`）と葉の条件 `TP1LeafG`・`TP1WLeafG` を求め、`Inv3V3` は枠の欄を 10 個運んでいた: `adsx`・`aus`・`tp1`・`tplosx`（`qn_carrierV3` だけが読む）と、`tp1w`・`tploq`・`auw0`・`trigs`・`tplon`・`adn0`（どの宣言も読まない）。これらを外した。`Inv3V3` の欄は 13 個。
 
-`hFrameV3_iff_parts`（`V3AFrSplit.lean`）: `HFrameV3 ↔ HFrameQN ∧ HFrameLeaf ∧ HFrameUnused`。右辺が 3 つの子である。
-`hFrameV3_of_res`（`V3AFrMain.lean`）: `HFrameQN`、葉の条件の形の主張 `HFrameLeafPfx`、`HFrameUnusedS`（読まれない欄。
-`TP1WLeafG` は後続の部分だけに減らしてある）から `HFrameV3`。
-`hFrameV3_of_resH`（`V3AFrTerm.lean`）: `HFrameQN` を `HFrameQNH` に替えた同じ定理（`AbsDSX`・`AbsUS` の実例のうち、
-項だけの事実であるものを除いた形）。
-
-Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG.lean`),
-`hFrameV3_of_parts`, `hFrameV3_iff_parts` (`V3AFrSplit.lean`), `hFrameV3_of_res` (`V3AFrMain.lean`),
-`hFrameV3_of_resH` (`V3AFrTerm.lean`)
+Lean: `HFrameV3`（`WfExQ2.lean`、名前空間 `Ytosk.WfExQ2`）、`QNFrameInputsL`、`TP1LeafS`（`WfExQ2.lean`、名前空間 `Ytosk.AFr`）、`qn_carrierV3`（`V3QNCarrierV3.lean`）、`qn_carrierV3_of_inputsL`（`V3AFrTP1L.lean`）
 
 ## ツリー
 
 - 🚨 [frame-qn](frame-qn/README-ja.md) — 枠 `t = 1`・`q ≠ r` の 3 欄が、すべての標準形で成り立つ（`HFrameQN`）
 - 🚨 [frame-leaf](frame-leaf/README-ja.md) — 切り口の極限の葉が、すべての標準形で `s < fsD(k, η)` を満たす（`HFrameLeaf`）
-- 🚨 [frame-unused](frame-unused/README-ja.md) — どの定理も読まない 6 欄（`HFrameUnused`）。証明するのでなく `Inv3V3` から外す
 
 ## ポイント
 
+- 2026-11-17: 前の子 `frame-unused`（どの宣言も読まない 6 欄）は、欄そのものと一緒に消した。README は git の履歴にある。子は `QNFrameInputsL` の部分になった: `frame-qn`（`TPLoSX`・`AbsDSX`・`AbsUS`）と `frame-leaf`（`TP1LeafS`）。下のポイントは前の `HFrameV3` についてのもの。
 - **どの欄が読まれているか。** 最上位の 2 定理について Lean で測った（このディレクトリの `draft_deps.lean`・
   `draft_deps2.lean`、どちらも緑。`translation_order_res30` と `translation_surj_res39` から 13,841 個の定数に届く）:
   - `Inv3V3.adsx`・`Inv3V3.aus`・`Inv3V3.tplosx`・`Inv3V3.tp1` を読む定理は 1 つだけで、

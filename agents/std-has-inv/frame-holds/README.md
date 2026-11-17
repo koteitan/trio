@@ -2,39 +2,26 @@
 
 # frame-holds
 
-the frame fields of the last column and the leaf conditions hold at every standard matrix (`HFrameV3`)
+the frame facts of the step `t = 1`, `q ≠ r` hold at every standard matrix with the invariant (`HFrameV3`)
 
 Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 ## Lemma
 
-For every standard `N` (`≠ SRO`, `≠ []`) and every `σ`, `rk` with `Cons N σ`, `Rk N rk`, `Good3 N σ`:
+Since 2026-11-17 (codex task 11; `refactor.md`): for every standard `M` (`≠ SRO`, `≠ []`) and every `ρ`, `rk` with `Inv3V3 M ρ rk` and `Inv3V3` of every prefix `M.take j` with its drop valuation: `QNFrameInputsL M ρ rk`, that is `TP1LeafS`, `TPLoSX`, `AbsDSX` and `AbsUS` at the last column `x` of `M` (row 1 of `x` nonzero, row 2 zero, `r = P_1(x)`, `P_0(x) ≠ r`). Its only user is `qn_carrierV3` (the step `t = 1`, `q ≠ r`), through `qn_carrierV3_of_inputsL`.
 
-- `FrameV3 N σ rk`: the eight frame fields of the last column `x` of `N`, all for the type `t = 1`
-  (row 1 of `x` nonzero, row 2 zero, `r = P_1(x)`, `q = P_0(x)`):
-  - `q ≠ r`: `adsx` (`AbsDSX`), `aus` (`AbsUS`), `tplosx` (`TPLoSX`),
-  - `q = r`: `tploq` (`TPLoQ`), `auw0` (`AbsUW0`), `trigs` (`TrigS0`), `tplon` (`TPLoN`), `adn0` (`AbsDN0`),
-- `TP1LeafG N σ`: the condition on the limit leaves of a cut (`s < fsD(k, η)`), at every frame of `N`,
-- `TP1WLeafG N σ`: there is no successor leaf, and the condition on the limit leaves at `η = 1`.
+Before that date `HFrameV3` asked the eight frame fields of the last column (`FrameV3`) and the leaf conditions `TP1LeafG`, `TP1WLeafG` at every standard matrix, and `Inv3V3` carried ten frame fields: `adsx`, `aus`, `tp1`, `tplosx` (read only by `qn_carrierV3`) and `tp1w`, `tploq`, `auw0`, `trigs`, `tplon`, `adn0` (read by no declaration). They were removed; `Inv3V3` has 13 fields.
 
-`hFrameV3_iff_parts` (`V3AFrSplit.lean`): `HFrameV3 ↔ HFrameQN ∧ HFrameLeaf ∧ HFrameUnused`, the three children.
-`hFrameV3_of_res` (`V3AFrMain.lean`): `HFrameV3` from `HFrameQN`, the shape form `HFrameLeafPfx` of the leaf
-condition, and `HFrameUnusedS` (the unread fields, `TP1WLeafG` reduced to its successor part).
-`hFrameV3_of_resH` (`V3AFrTerm.lean`): the same with `HFrameQNH` in place of `HFrameQN` (the instances of `AbsDSX`,
-`AbsUS` that are facts about terms removed).
-
-Lean: `HFrameV3`, `FrameV3` (`WfExQ2.lean`), `TP1LeafG`, `TP1WLeafG` (`V3TP1CutG.lean`),
-`hFrameV3_of_parts`, `hFrameV3_iff_parts` (`V3AFrSplit.lean`), `hFrameV3_of_res` (`V3AFrMain.lean`),
-`hFrameV3_of_resH` (`V3AFrTerm.lean`)
+Lean: `HFrameV3` (`WfExQ2.lean`, namespace `Ytosk.WfExQ2`), `QNFrameInputsL`, `TP1LeafS` (`WfExQ2.lean`, namespace `Ytosk.AFr`), `qn_carrierV3` (`V3QNCarrierV3.lean`), `qn_carrierV3_of_inputsL` (`V3AFrTP1L.lean`)
 
 ## Tree
 
 - 🚨 [frame-qn](frame-qn/README.md) — the three fields of the frame `t = 1`, `q ≠ r` hold at every standard matrix (`HFrameQN`)
 - 🚨 [frame-leaf](frame-leaf/README.md) — the limit leaves of a cut satisfy `s < fsD(k, η)` at every standard matrix (`HFrameLeaf`)
-- 🚨 [frame-unused](frame-unused/README.md) — the six fields that no theorem reads (`HFrameUnused`): to be removed from `Inv3V3`, not proved
 
 ## Points
 
+- 2026-11-17: the former child `frame-unused` (the six fields that no declaration read) was removed with the fields themselves; its README is in the git history. The children are now the parts of `QNFrameInputsL`: `frame-qn` (`TPLoSX`, `AbsDSX`, `AbsUS`) and `frame-leaf` (`TP1LeafS`). The points below speak of the former `HFrameV3`.
 - **Which fields are read.** Measured in Lean on the two top theorems (`draft_deps.lean`, `draft_deps2.lean` in this
   directory, both green; 13,841 constants are reachable from `translation_order_res30` and
   `translation_surj_res39`):

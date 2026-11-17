@@ -54,7 +54,7 @@ How far an open lemma has been tried. This is separate from the status mark: eve
      that read the bound are in the points of [std-has-inv](std-has-inv/README.md).
    - Before editing, list the declarations that read `vra` and `fc` (reachability, as in
      `frame-holds/draft_deps3.lean`). Proofs that do not read them carry over.
-   - In the same change: remove the six fields that nothing reads ([frame-unused](std-has-inv/frame-holds/frame-unused/README.md);
+   - In the same change: remove the six fields that nothing reads (`frame-unused`, removed with them;
      the declarations to edit are in `frame-holds/refactor.md`), and drop the field `pf.qr` of the seed bundle,
      which its only consumer does not need ([qr-no-switch](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qr-no-switch/README.md);
      a draft of the assembly is `qr-no-switch/draft_assembly_noqr.lean`).
@@ -71,8 +71,10 @@ How far an open lemma has been tried. This is separate from the status mark: eve
      repaired form (`FrameDomW` at the seed frame needs no bound on the components of `s′`), so the seed bundle loses
      the field `qnDomF`: top theorems `translation_order_res32`, `translation_surj_res42` (`V3TopQNF.lean`). Then
      `qr-no-switch`: the field `pf.qr` is not needed, and the hypothesis `hK6` (`C2Kids6`) is a theorem: top theorems
-     `translation_order_res33`, `translation_surj_res43` (`V3TopQR.lean`). Left in step 1: `frame-unused` (codex task
-     11: remove the ten frame fields of `Inv3V3` that only the old `HFrameV3` supplies, `frame-holds/refactor.md`).
+     `translation_order_res33`, `translation_surj_res43` (`V3TopQR.lean`). Last, `frame-unused`
+     (codex task 11, `frame-holds/refactor.md`): `Inv3V3` lost the ten frame fields that only the old `HFrameV3`
+     supplied (13 fields left), and `HFrameV3` is now the step statement `QNFrameInputsL` (`TP1LeafS`, `TPLoSX`,
+     `AbsDSX`, `AbsUS` at a matrix with the invariant). **Step 1 is done**; the full build is green (1616 jobs).
 2. **Assemble [lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README.md)** (`HCntRoot2`). Done on 2026-11-16 by codex,
    checked here: `V3LbT2Asm.lean` (`LbT2Asm.hCntRoot2_of_leaves`, `LbT2Asm.hCntRoot2_res`) and the top theorem
    `translation_surj_res40`, which takes the leaves `c1-rules` and `c2-base` in place of `HCntRoot2`. `lb-t2` is 🟡.
@@ -99,7 +101,6 @@ step 4.
 
 | Step | Lemma | Tried | What is known |
 |---|---|---|---|
-| 1 | [frame-unused](std-has-inv/frame-holds/frame-unused/README.md) | 🧭 | Not to be proved: no declaration reads the six fields (checked in Lean). It disappears when they are removed from `Inv3V3` |
 | 3 → 4 | [c1-rules](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/bump-c/c1-rules/README.md) | 🧭 | Two frame rules of the flow from `q` (`C1RuleCA`, `C1RuleBA`), about `A` and `A.take x`; about 86,000 rule instances, 0 failures. One frame lemma proved (`c1RuleC_frame`) |
 | 3 → 4 | [c2-base](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/bump-c/c2-base/README.md) | ❔ | The relation at the base `(o, r)` in case C2; 4,080 pairs, 0 failures. First a value theorem `X_n = sh^(n−1)(X_1)` for C2 |
 | 3 → 4 | [abs-weak](std-has-inv/expand-t0-keeps-inv/t0-absorb/abs-weak/README.md) | ❔ | `T0AbsWeakRes4`; on a sample of 534,616 matrices the bad shape `BadShape1` holds at all 23 columns where the absorption fails |
@@ -147,10 +148,9 @@ The whole tree (every other README lists only its direct children):
 - ✅ [eval-defined](eval-defined/README.md) — `eval(M)` is defined for every standard `M ≠ SRO`
 - 🟡 [std-has-inv](std-has-inv/README.md) — every standard `M` (`≠ SRO`, `≠ []`) carries the value invariant `Inv3V3`, and `eval(M[n]) < eval(M)`
   - ✅ [base-has-inv](std-has-inv/base-has-inv/README.md) — `SRO[n]` has the invariant
-  - 🟡 [frame-holds](std-has-inv/frame-holds/README.md) — the frame fields of the last column and the leaf conditions hold at every standard matrix (`HFrameV3`)
+  - 🟡 [frame-holds](std-has-inv/frame-holds/README.md) — the frame facts of the step `t = 1`, `q ≠ r` hold at every standard matrix with the invariant (`HFrameV3`)
     - 🚨 [frame-qn](std-has-inv/frame-holds/frame-qn/README.md) — the three fields of the frame `t = 1`, `q ≠ r` hold at every standard matrix (`HFrameQN`)
     - 🚨 [frame-leaf](std-has-inv/frame-holds/frame-leaf/README.md) — the limit leaves of a cut satisfy `s < fsD(k, η)` at every standard matrix (`HFrameLeaf`)
-    - 🚨 [frame-unused](std-has-inv/frame-holds/frame-unused/README.md) — the six fields that no theorem reads (`HFrameUnused`): to be removed from `Inv3V3`, not proved
   - 🟡 [drop-keeps-inv](std-has-inv/drop-keeps-inv/README.md) — the inputs of the drop lemma hold at the last column of every standard matrix (`HDropInputsV3`)
     - ✅ [vst-from-drop](std-has-inv/drop-keeps-inv/vst-from-drop/README.md) — the input `vst` (`VSmallNew`) follows from the drop conclusion at the child and `VSmallF` of `M`
     - 🚨 [hard-gap](std-has-inv/drop-keeps-inv/hard-gap/README.md) — in a rewriting frame whose child lowers its high part, the components of the new argument above the old child are at most the new state (`HHardGap`)

@@ -49,7 +49,7 @@
      [std-has-inv](std-has-inv/README-ja.md) のポイントにある。
    - 書き換える前に、`vra` と `fc` を読む宣言を列挙する（`frame-holds/draft_deps3.lean` と同じく到達可能性で）。
      それらを読まない証明はそのまま使える。
-   - 同じ変更で: 何も読まない 6 つの欄を除く（[frame-unused](std-has-inv/frame-holds/frame-unused/README-ja.md)。
+   - 同じ変更で: 何も読まない 6 つの欄を除く（`frame-unused`。欄と一緒に消した。
      書き換える宣言は `frame-holds/refactor.md` にある）。種の束の欄 `pf.qr` も除く。その唯一の使い手には
      要らない（[qr-no-switch](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/qr-no-switch/README-ja.md)。組み立ての
      下書きは `qr-no-switch/draft_assembly_noqr.lean`）。
@@ -65,9 +65,10 @@
      がない。続けて `qn-dom-f` を直した形で証明した（種の枠の `FrameDomW` には `s′` の成分の上界がいらない）。
      そこで種の束から欄 `qnDomF` を除いた: 最上位の定理は `translation_order_res32`・`translation_surj_res42`
      （`V3TopQNF.lean`）。続けて `qr-no-switch`: 欄 `pf.qr` はいらず、仮定 `hK6`（`C2Kids6`）は定理である。
-     最上位の定理は `translation_order_res33`・`translation_surj_res43`（`V3TopQR.lean`）。ステップ 1 の残り:
-     `frame-unused`（codex の作業 11: 前の `HFrameV3` だけが与える `Inv3V3` の枠の欄 10 個を外す。
-     `frame-holds/refactor.md`）。
+     最上位の定理は `translation_order_res33`・`translation_surj_res43`（`V3TopQR.lean`）。最後に `frame-unused`
+     （codex の作業 11、`frame-holds/refactor.md`）: `Inv3V3` から、前の `HFrameV3` だけが与えていた枠の欄 10 個を
+     外した（欄は 13 個）。`HFrameV3` は段での主張 `QNFrameInputsL`（不変条件を持つ行列での `TP1LeafS`・`TPLoSX`・
+     `AbsDSX`・`AbsUS`）になった。**ステップ 1 は済んだ。** 全体のビルドは緑（1616 jobs）。
 2. **[lb-t2](eval-surjective/fsd-lower-bound/lb-t2/README-ja.md)（`HCntRoot2`）を組み立てる。** 2026-11-16 に codex が
    書き、取りまとめ役が確かめて済んだ: `V3LbT2Asm.lean`（`LbT2Asm.hCntRoot2_of_leaves`、`LbT2Asm.hCntRoot2_res`）と、
    `HCntRoot2` の代わりに葉 `c1-rules`・`c2-base` を取る最上位の定理 `translation_surj_res40`。`lb-t2` は 🟡。
@@ -93,7 +94,6 @@
 
 | ステップ | 補題 | 試した度合い | 分かっていること |
 |---|---|---|---|
-| 1 | [frame-unused](std-has-inv/frame-holds/frame-unused/README-ja.md) | 🧭 | 証明しない: 6 つの欄を読む宣言はない（Lean で確認）。`Inv3V3` から除けば消える |
 | 3 → 4 | [c1-rules](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/bump-c/c1-rules/README-ja.md) | 🧭 | `q` からの流れの枠の規則 2 つ（`C1RuleCA`、`C1RuleBA`）。`A` と `A.take x` についての主張。規則の実例 約 86,000 個で失敗 0。枠の補題を 1 つ証明済み（`c1RuleC_frame`） |
 | 3 → 4 | [c2-base](eval-surjective/fsd-lower-bound/lb-t2/lb-t2-bump/bump-c/c2-base/README-ja.md) | ❔ | 場合 C2 の基 `(o, r)` での関係。4,080 組で失敗 0。先に C2 の値の定理 `X_n = sh^(n−1)(X_1)` を示す |
 | 3 → 4 | [abs-weak](std-has-inv/expand-t0-keeps-inv/t0-absorb/abs-weak/README-ja.md) | ❔ | `T0AbsWeakRes4`。534,616 行列の標本で、吸収が破れる 23 列のすべてで悪い形 `BadShape1` が成り立つ |
@@ -139,10 +139,9 @@
 - ✅ [eval-defined](eval-defined/README-ja.md) — 標準形 `M ≠ SRO` で `eval(M)` が定まる
 - 🟡 [std-has-inv](std-has-inv/README-ja.md) — 標準形 `M`（`≠ SRO`、`≠ []`）は値の不変条件 `Inv3V3` を持ち、`eval(M[n]) < eval(M)`
   - ✅ [base-has-inv](std-has-inv/base-has-inv/README-ja.md) — `SRO[n]` は不変条件を持つ
-  - 🟡 [frame-holds](std-has-inv/frame-holds/README-ja.md) — 最後の列の枠の欄と葉の条件が、すべての標準形で成り立つ（`HFrameV3`）
+  - 🟡 [frame-holds](std-has-inv/frame-holds/README-ja.md) — 段 `t = 1`、`q ≠ r` の枠の事実は、不変条件を持つすべての標準形で成り立つ（`HFrameV3`）
     - 🚨 [frame-qn](std-has-inv/frame-holds/frame-qn/README-ja.md) — 枠 `t = 1`・`q ≠ r` の 3 欄が、すべての標準形で成り立つ（`HFrameQN`）
     - 🚨 [frame-leaf](std-has-inv/frame-holds/frame-leaf/README-ja.md) — 切り口の極限の葉が、すべての標準形で `s < fsD(k, η)` を満たす（`HFrameLeaf`）
-    - 🚨 [frame-unused](std-has-inv/frame-holds/frame-unused/README-ja.md) — どの定理も読まない 6 欄（`HFrameUnused`）。証明するのでなく `Inv3V3` から外す
   - 🟡 [drop-keeps-inv](std-has-inv/drop-keeps-inv/README-ja.md) — 最後の列を除く補題の入力が、すべての標準形の最後の列で成り立つ（`HDropInputsV3`）
     - ✅ [vst-from-drop](std-has-inv/drop-keeps-inv/vst-from-drop/README-ja.md) — 入力 `vst`（`VSmallNew`）は、子での最後の列を除く補題の結論と `M` の `VSmallF` から出る
     - 🚨 [hard-gap](std-has-inv/drop-keeps-inv/hard-gap/README-ja.md) — 子の高い部分が下がる書き換えの枠で、新しい引数の成分のうち古い子より大きいものは、新しい状態以下（`HHardGap`）

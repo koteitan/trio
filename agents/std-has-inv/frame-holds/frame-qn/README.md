@@ -8,6 +8,8 @@ Status: 🚨 open
 
 ## Lemma
 
+Since 2026-11-17 these three facts are asked only at a matrix `M` with `Inv3V3` of `M` and of its prefixes (the new `HFrameV3`, `../README.md`), not at every standard matrix with `Cons`, `Rk`, `Good3`; the former statement follows.
+
 For every standard `N` (`≠ SRO`, `≠ []`) and every `σ`, `rk` with `Cons N σ`, `Rk N rk`, `Good3 N σ`: `AbsDSX N σ rk`,
 `AbsUS N σ rk`, `TPLoSX N σ rk`.
 

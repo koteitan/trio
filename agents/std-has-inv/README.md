@@ -17,7 +17,7 @@ Lean: `inv3V3_all`, `ExpOutV3`, `StepCtx3`, `ctx3` (`V3MainV3.lean`), `Inv3V3` (
 ## Tree
 
 - ✅ [base-has-inv](base-has-inv/README.md) — `SRO[n]` has the invariant
-- 🟡 [frame-holds](frame-holds/README.md) — the frame fields of the last column and the leaf conditions hold at every standard matrix (`HFrameV3`)
+- 🟡 [frame-holds](frame-holds/README.md) — the frame facts of the step `t = 1`, `q ≠ r` hold at every standard matrix with the invariant (`HFrameV3`)
 - 🟡 [drop-keeps-inv](drop-keeps-inv/README.md) — the inputs of the drop lemma hold at the last column of every standard matrix (`HDropInputsV3`)
 - 🟡 [expand-t0-keeps-inv](expand-t0-keeps-inv/README.md) — the expansion of type `t = 0` keeps the invariant and lowers the value
 - 🟡 [expand-t1-keeps-inv](expand-t1-keeps-inv/README.md) — the expansion of type `t = 1` keeps the invariant and lowers the value

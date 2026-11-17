@@ -8,6 +8,8 @@
 
 ## 補題
 
+2026-11-17 から、この 3 つの事実は、`M` とその接頭辞が `Inv3V3` を満たす行列でだけ求める（新しい `HFrameV3`、`../README-ja.md`）。`Cons`・`Rk`・`Good3` だけを持つすべての標準形では求めない。前の主張はそのまま以下に残す。
+
 標準形 `N`（`≠ SRO`、`≠ []`）と、`Cons N σ`・`Rk N rk`・`Good3 N σ` を満たす `σ`・`rk` について: `AbsDSX N σ rk`・
 `AbsUS N σ rk`・`TPLoSX N σ rk`。
 
