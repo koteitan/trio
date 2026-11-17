@@ -99,7 +99,7 @@ theorem hCopy_res (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
     (hQNd : T2AtV3 (fun M ρ => ∀ r L q, r + L + 1 = M.length → par M 2 (r + L) = some r →
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAGP : T2AtV3 (fun M _ => T2VRAK KAG2P M))
     (hE3 : T2AtV3 (fun M _ => T2VRACopyEsc3 M)) :
     T2AtV3 (fun M _ => T2VRACopyEsc2 M) :=
@@ -114,7 +114,7 @@ theorem hCopy_res2 (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hDom : T2AtV3 (fun M ρ => T2VRACDomT M ρ))
     (hLast2 : T2AtV3 (fun M ρ => T2VRASeedCLast2 M ρ))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAGP : T2AtV3 (fun M _ => T2VRAK KAG2P M))
     (hE3 : T2AtV3 (fun M _ => T2VRACopyEsc3 M)) :
     T2AtV3 (fun M _ => T2VRACopyEsc2 M) :=

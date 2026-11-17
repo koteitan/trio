@@ -437,7 +437,7 @@ variable (hDI : HDropInputsV3) (hF : HFrameV3)
       par M 0 (r + L) = some q → q ≠ r → ∀ Lc, CL M r = Lc ++ [q] → T2VRAQNDom M ρ r L q Lc))
     (hSC : T2AtV3 (fun M _ => T2VRASeedC M))
     (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
-    (hVD : T2AtV3 (fun M _ => T2VRAK (fun V V' a Lv _ u => VDomU V V' a Lv u) M))
+    (hVD : T2AtV3 (fun M _ => T2VRAK VDomN M))
     (hAG : T2AtV3 (fun M _ => T2VRAK KAG2 M))
 
 include hDI hF hAbsU hSeeds hQR hQN hBXU hCan hVF hK3 hC2R3 hFD hQNd hSC hCopy hVD hAG
