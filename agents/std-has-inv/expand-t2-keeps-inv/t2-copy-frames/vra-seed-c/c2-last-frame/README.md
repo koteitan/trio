@@ -22,6 +22,7 @@ No children. This lemma is a leaf.
 
 ## Points
 
+- On the grafted family (2026-11-17, plan step 3; `agents/std-has-inv/probe_others_graft.py` with `../probe_seedc.py`, `surj_graft.log`): the lemma holds (C2: 24 frames of `q`, 12 live; C1 `LastM`: 16,094 cases, 7,910 live; 0 failures). The observation B0 below (every component at the level `0` is at most `B`) is false there: 6 components in C2 and 2,874 in C1; the field BL (the levels of `r` in `N`), which is what the lemma reads, has no failure.
 - It is the last frame of `T2VRASeedC` at the C2 configurations (`CL_N(r) = CL_M(r) ++ [q]` and `v_N(r) = v_M(r)` by `T2C2Kids`).
 - Measured with `../probe_seedc.py` on capped samples of the 79 sets below 100 MB (291 matrices in C2, `n = 2, 3`): 922 pairs (frame, level), the premise holds at 882, 0 failures. The subscript of `o_N(q)` is `qnS` in every case.
 - At the frames with a trigger every component of the subscript is at most the state `B`: 49,466 components at the levels of `r` in `N` (field BL) and 53,842 components at the level `0` (field B0), 0 failures in both.

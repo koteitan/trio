@@ -1,0 +1,64 @@
+matrices 162926
+5814 p5_cbase: C P0(q) = r=True
+23256 p5_cbase: C base UB: o_N(r) < o_A(r)=True
+5814 p5_cbase: C form: o_A(r) = psi_V(X), X != 0, X not succ=True
+5814 p5_cbase: C n=2 base: fsD(o_A(r), k) < o_N(r)=True
+5814 p5_cbase: C n=3 base: fsD(o_A(r), k) < o_N(r)=True
+5814 p5_cbase: C n=4 base: fsD(o_A(r), k) < o_N(r)=True
+5814 p5_cbase: C n=5 base: fsD(o_A(r), k) < o_N(r)=True
+5806 p5_cbase: C1
+23224 p5_cbase: C1 X_n = sh^(n-1)(X_1)=True
+23224 p5_cbase: C1 X_n >= sh^(n-1)(X_1)=True
+23224 p5_cbase: C1 fsD(X_M, k) < sh^(k+1)(X_1)=True
+23224 p5_cbase: C1 fsD(X_M, k) < sh^k(X_1)=True
+23224 p5_cbase: C1 fsD(X_M, k) <= sh^k(X_1)=True
+8 p5_cbase: C2
+32 p5_cbase: C2 X_n = sh^(n-1)(X_1)=True
+32 p5_cbase: C2 X_n >= sh^(n-1)(X_1)=True
+32 p5_cbase: C2 fsD(X_M, k) < sh^(k+1)(X_1)=True
+32 p5_cbase: C2 fsD(X_M, k) < sh^k(X_1)=True
+32 p5_cbase: C2 fsD(X_M, k) <= sh^k(X_1)=True
+5814 p5_cbase: C: o_A(q-1) = Om(v_A(q))=True
+5814 p5_cbase: C: q in upgs, topped=True
+5814 p5_cbase: C: upg(q-1) = q=True
+5814 p5_cbase: bump sub-class C
+33180 p5_cbase: bump sub-class qn
+5806 p8_rules: C1
+5806 p8_rules: C1Form: X_M != 0, not succ=True
+23584 p8_rules: RuleB=True
+24460 p8_rules: RuleC (w = r: False)=True
+23224 p8_rules: RuleC (w = r: True)=True
+23224 p8_rules: source SVk q=True
+126918 probe_seedc: C1 B0.comps
+2874 probe_seedc: C1 B0.fail
+81848 probe_seedc: C1 BL.comps
+40924 probe_seedc: C1 DomT.comps
+16094 probe_seedc: C1 LastM.cases
+7910 probe_seedc: C1 LastM.live
+16094 probe_seedc: C1 c0 QVRAt.cases
+0 probe_seedc: C1 c0 QVRAt.live
+16094 probe_seedc: C1 last QVRAt.cases
+7910 probe_seedc: C1 last QVRAt.live
+16984 probe_seedc: C1 last comp alt 12
+57588 probe_seedc: C1 last comp alt 123
+3636 probe_seedc: C1 last comp alt 2
+3640 probe_seedc: C1 last comp alt 23
+5806 probe_seedc: C1 matrices
+11612 probe_seedc: C1 shape.cases
+188 probe_seedc: C2 B0.comps
+6 probe_seedc: C2 B0.fail
+88 probe_seedc: C2 BL.comps
+24 probe_seedc: C2 LastM.cases
+12 probe_seedc: C2 LastM.live
+24 probe_seedc: C2 c0 QVRAt.cases
+0 probe_seedc: C2 c0 QVRAt.live
+24 probe_seedc: C2 last QVRAt.cases
+12 probe_seedc: C2 last QVRAt.live
+34 probe_seedc: C2 last comp alt 12
+50 probe_seedc: C2 last comp alt 123
+4 probe_seedc: C2 last comp alt 2
+8 probe_seedc: C2 matrices
+16 probe_seedc: C2 shape.cases
+EX probe_seedc: C1 B0.fail (21, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(7,1,0)(5,1,1)(6,1,1)(7,1,0)(3,2,1)')
+EX probe_seedc: C2 B0.fail (36, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,2,0)(3,2,0)(4,3,1)(5,3,1)(6,3,0)(4,3,1)(5,3,1)(6,1,0)(7,2,1)(8,2,1)(9,2,0)(7,2,1)(8,2,1)(9,2,0)(7,2,0)(8,3,1)(9,3,1)(10,3,0)(8,3,1)(9,3,1)(10,1,0)(5,3,1)')
+exit=0

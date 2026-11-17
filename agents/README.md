@@ -90,8 +90,9 @@ How far an open lemma has been tried. This is separate from the status mark: eve
      [std-has-inv](std-has-inv/README.md)). Two present statements fail: `VDomU` (restated as `VDomN`, 0 failures) and
      the leaf `fd-inputs` (`FDIn`, 480 components, while its parent `FDshAt` holds; `copyleaves_graft.log`). Every
      other statement measured has 0 failures, including the leaves `root-edge`, `moving-comps`, `copy-levels`,
-     `c1-last-dom`. Not run on the family yet: the probes of `c1-rules`, `c2-base`, `hard-gap`, `bump-weak-src`,
-     `bump-abs`, `upg-abs` separately (their consumers, the drop inputs, hold there), `c2-last-frame`.
+     `c1-last-dom`, `c2-last-frame` and the surjectivity leaves `c1-rules`, `c2-base` (`surj_graft.log`). Not run on
+     the family yet: the probes of `hard-gap`, `bump-weak-src`, `bump-abs`, `upg-abs` separately (their consumers,
+     the drop inputs, hold there).
 4. **Prove the leaves**, in groups that share material:
    - surjectivity: `c1-rules`, `c2-base`;
    - `t = 0`: `abs-weak`, `s2-comp`, `s2-seed-abs`, `s3-comp`, `s3-seed-abs`;

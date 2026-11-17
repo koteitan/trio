@@ -30,6 +30,7 @@ Lean: `ALbB.SVk`, `ALbB.SAk`, `ALbB.C1RuleC`, `ALbB.C1RuleB`, `ALbB.C1Form`, `AL
 
 ## ポイント
 
+- 接いだ族で（2026-11-17、計画のステップ 3。`agents/std-has-inv` の `probe_others_graft.py` と `p8_rules.py`、`surj_graft.log`）: `RuleB` 23,584 件、`RuleC` 47,684 件、失敗 0。
 - 狭義の述語での測定（`p8_rules.py`、`k = 0 … 3`、集合 `ChgX` は Lean の定義の閉包として計算）、100 MB より小さい 80 集合の 6,000 個まで（`p8_rules_all_cap6000.log`）: C1 は 4,982 件。`C1RuleC` は `w ≠ r` が 21,004 件、`w = r` が 19,928 件で、例外 0。`C1RuleB` は 19,444 件で、例外 0。源 `SVk q` は 19,928 件中 19,928 件。
 - 下の測定は 1 つの `k` についての規則（`C1RuleC`・`C1RuleB`）のもので、そこからすべての `k` についての規則が出る。証明するのはすべての `k` についての規則のほうである: 前提が強い。1 つの `k` での項の形の反例は、`k = 0` での前提を破っている。前提を `k = 0 … 4` で置くと、最後の数える子の規則の項の形は、`cex_term.py` の族（12 件）でも、大きさ 5 までの無作為抽出（13,229 件・12,510 件。`test_allk.py`・`test_allk_5_300000_9.log`）でも反例がない。それより大きい項は試していない。
 - 帰着の仕組み: 順序保存の側の流れの帰納法（`V3FlowG2.lean` の `flow_sib2`・`flow_top2`）は、列についての任意の述語 `SV`・`SA` で述べてある。源 `q`（`v` が変わり、`CL T q = []` である列）から `r` まで歩き、`SA r` を返す。`bumpC1Star_of_rules` は `c1_strict_of_rules`（`V3C1Src.lean`）を `SV = SVk`・`SA = SAk` でたどる。

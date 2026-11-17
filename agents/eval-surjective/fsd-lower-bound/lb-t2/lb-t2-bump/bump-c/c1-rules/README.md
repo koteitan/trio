@@ -30,6 +30,7 @@ No children. This lemma is a leaf.
 
 ## Points
 
+- On the grafted family (2026-11-17, plan step 3; `agents/std-has-inv/probe_others_graft.py` with `p8_rules.py`, `surj_graft.log` in `agents/std-has-inv`): `RuleB` 23,584 instances, `RuleC` 47,684, 0 failures.
 - Measured with the strict predicates (`p8_rules.py`, `k = 0 … 3`, the set `ChgX` computed as the closure of its Lean definition), the 80 sets below 100 MB capped at 6,000 each (`p8_rules_all_cap6000.log`): 4,982 instances of C1; `C1RuleC` 21,004 instances with `w ≠ r` and 19,928 with `w = r`, 0 failures; `C1RuleB` 19,444 instances, 0 failures; the source `SVk q` 19,928 of 19,928.
 - The measurements below are for the rules with one `k` (`C1RuleC`, `C1RuleB`); they imply the rules for every `k`. The rules for every `k` are the ones to prove: their premise is stronger. The counterexamples to the term form with one `k` violate the premise at `k = 0`; with the premise for `k = 0 … 4` the term form of the rule of the last counted child has no counterexample in the family of `cex_term.py` (12 instances) and in random sampling up to size 5 (13,229 and 12,510 instances; `test_allk.py`, `test_allk_5_300000_9.log`). Larger terms were not tested.
 - How the reduction works: the flow induction of the order side (`flow_sib2`, `flow_top2` in `V3FlowG2.lean`) is stated for arbitrary predicates `SV`, `SA` on the columns; it walks from the source `q` (a changed `v` with `CL T q = []`) to `r` and returns `SA r`. `bumpC1Star_of_rules` follows `c1_strict_of_rules` (`V3C1Src.lean`) with `SV = SVk`, `SA = SAk`.
