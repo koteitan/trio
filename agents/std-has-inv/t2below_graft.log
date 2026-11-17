@@ -1,0 +1,75 @@
+matrices 162926
+18570 probe_abs: C1 W.lt pos=anc use=vacuous
+29136 probe_abs: C1 W.lt pos=other use=vacuous
+11612 probe_abs: C1 W.lt pos=q use=vacuous
+380612 probe_abs: C1 W.rel eq
+59318 probe_abs: C1 W.rel lt
+16 probe_abs: C2 W.lt pos=other use=vacuous
+16 probe_abs: C2 W.lt pos=q use=vacuous
+272 probe_abs: C2 W.rel eq
+32 probe_abs: C2 W.rel lt
+85758 probe_abs: qn W.lt pos=anc use=vacuous
+20236 probe_abs: qn W.lt pos=other use=vacuous
+66360 probe_abs: qn W.lt pos=q use=vacuous
+1834432 probe_abs: qn W.rel eq
+172354 probe_abs: qn W.rel lt
+128400 probe_abs: qr W.lt pos=anc use=vacuous
+22852 probe_abs: qr W.lt pos=other use=vacuous
+2378998 probe_abs: qr W.rel eq
+151252 probe_abs: qr W.rel lt
+28522 probe_abs: sv W.lt pos=anc use=vacuous
+37804 probe_abs: sv W.lt pos=other use=vacuous
+528870 probe_abs: sv W.rel eq
+66326 probe_abs: sv W.rel lt
+11612 probe_rel: C1 form ok
+11612 probe_rel: C1 hiX ok
+11612 probe_rel: C1 hiX' ok
+11612 probe_rel: C1 lt ok
+11612 probe_rel: C1 otX' ok
+11612 probe_rel: C1 relR ok
+1934 probe_rel: C1 relR.how=cover
+9678 probe_rel: C1 relR.how=self
+11612 probe_rel: C1 rer ok
+16 probe_rel: C2 form ok
+16 probe_rel: C2 hiX ok
+16 probe_rel: C2 hiX' ok
+16 probe_rel: C2 lt ok
+16 probe_rel: C2 otX' ok
+16 probe_rel: C2 relR ok
+6 probe_rel: C2 relR.how=cover
+10 probe_rel: C2 relR.how=self
+16 probe_rel: C2 rer ok
+66360 probe_rel: qn form ok
+66360 probe_rel: qn hiX ok
+66360 probe_rel: qn hiX' ok
+66360 probe_rel: qn lt ok
+66360 probe_rel: qn otX' ok
+66360 probe_rel: qn relR ok
+10166 probe_rel: qn relR.how=cover
+56194 probe_rel: qn relR.how=self
+66360 probe_rel: qn rer ok
+81238 probe_rel: qr form ok
+81238 probe_rel: qr hiX ok
+81238 probe_rel: qr hiX' ok
+81238 probe_rel: qr lt ok
+81238 probe_rel: qr otX' ok
+81238 probe_rel: qr relR ok
+9110 probe_rel: qr relR.how=cover
+72128 probe_rel: qr relR.how=self
+81238 probe_rel: qr rer ok
+15476 probe_rel: sv form ok
+15476 probe_rel: sv hiX ok
+15476 probe_rel: sv hiX' ok
+15476 probe_rel: sv lt ok
+15476 probe_rel: sv otX' ok
+15476 probe_rel: sv relR ok
+1036 probe_rel: sv relR.how=cover
+14440 probe_rel: sv relR.how=self
+15476 probe_rel: sv rer ok
+30952 probe_svfs: cof X = omega
+26192 probe_svfs: j-k = 1
+4276 probe_svfs: j-k = 2
+484 probe_svfs: j-k = 3
+30952 probe_svfs: svfs ok
+7738 probe_svfs: vT ok
+exit=0
