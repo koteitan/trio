@@ -24,6 +24,7 @@ No children. This lemma is a leaf.
 
 ## Points
 
+- On the grafted family (2026-11-17; `../probe_wcu2.py` through `agents/std-has-inv/probe_others_graft.py`, `dropleaves_graft.log`): 168 pairs of `WeakCSUpg`, each below a component of `v(P_0 k)` that is a component of `v(P_0 i)` (76 with `v(P_0 k)` a proper prefix of `v(P_0 i)`); no other class. The input `vst`/`ws` of the drop lemma has 0 failures there.
 - The original input has two parts. Shape (`BumpWeakShapeSrcB`): a weak source `k` under a bump child `j` of `i` (either `k < x` with `o′(k) ≠ o(k)` and `v′(k)` not `⊴ v(k)`, or `k = x` the only child of `j` with `v′(i)` not `⊴ v(i)`), with `x` a counted child of `i`, implies `UpgBad M ρ (x − 1) ∧ BadPos M`. Component condition (`WeakCS2`): for every `i < x` with `v′(i)` not `⊴ v(i)`, `WCSP2 M ρ i (v′(i))`.
 - Where they are used: the shape in `bump_relBI` (weak case of the `v` step at a bump-type `i`, when `x` is a counted child of `i`; it gives the third alternative of `CntX M ρ i`). The component condition in `bump_relBI` (weak case: it is the component `WCSP2 M ρ i (v′(i))` of the conclusion `PV2`), and in `pv_of_hardWI` at an upgrade source.
 - Proved for the component condition (`V3ADrDrop.lean`):

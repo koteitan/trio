@@ -46,6 +46,7 @@ Lean: `HHardGap`, `HardGapI`, `HardArgI`, `hard_descent`, `hard_descent2`, `hard
 
 ## ポイント
 
+- 接いだ族で（2026-11-17。`agents/std-has-inv/probe_others_graft.py` を通した `../probe_gap7.py`、`dropleaves_graft.log`）: `HardArg` の実例 346,358 件を枠の鎖で分類した（この probe は失敗の数を持たない）。落とす補題の入力 `hard` はそこで失敗 0（`drop_inputs_graft.log`）。
 - 使う場所: 1 か所。最後の列を除く補題の `i` での `o` の段（`po_of_hardI`）で、`node_ot_hard` を通して使う。新しい値 `o′(i) = ψ_a(H s y′)` が標準形であることを与える。その段のほかの場合（高い部分が同じ、`a = s`、片方が書き換えない）は、子の `⊴` の関係で足りる。
 - 証明済みのこと（`V3ADrDrop.lean`）。入力 `HardArg` は、`y′` の段 `a` のすべての成分 `g` について `g ≤ H s y′` を求める。
   - 帰納的な形 `HardArgI`: 最後の列を除く補題の帰納法が、`v′(i) = v(i)` と、順位の小さいすべての呼び出しでの結論を与える。帰納法のあとで `HardArg` を取り戻す（`hardArg_of_I`）。

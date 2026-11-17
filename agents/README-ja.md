@@ -83,9 +83,10 @@
      （`std-has-inv/probe_others_graft.py` と、[std-has-inv](std-has-inv/README-ja.md) のポイントにあるログ）。
      破れた今の主張は 2 つ: `VDomU`（`VDomN` に言い直し、失敗 0）と、葉 `fd-inputs`（`FDIn`、成分 480 個。親の
      `FDshAt` は成り立つ。`copyleaves_graft.log`）。測ったほかの主張は失敗 0 で、葉 `root-edge`・`moving-comps`・
-     `copy-levels`・`c1-last-dom`・`c2-last-frame` と、全射の葉 `c1-rules`・`c2-base` も含む（`surj_graft.log`）。族で
-     まだ走らせていないもの: `hard-gap`・`bump-weak-src`・`bump-abs`・`upg-abs` のそれぞれの probe（使う側の落とす
-     補題の入力は族で成り立つ）。
+     `copy-levels`・`c1-last-dom`・`c2-last-frame` と、全射の葉 `c1-rules`・`c2-base` も含む（`surj_graft.log`）。落とす
+     補題の葉 `hard-gap`・`bump-weak-src`・`bump-abs`・`upg-abs`（`dropleaves_graft.log`）: probe は分類して失敗を
+     見つけない。ただし `upg-abs` の道 `UpgSide` は、補題としては空虚な 59 件で破れる。これで開いた葉はすべて族で
+     走らせた。
 4. **葉を証明する**。材料を共有する組ごとに:
    - 全射: `c1-rules`、`c2-base`
    - `t = 0`: `abs-weak`、`s2-comp`、`s2-seed-abs`、`s3-comp`、`s3-seed-abs`

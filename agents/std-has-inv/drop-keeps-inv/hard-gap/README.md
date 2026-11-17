@@ -46,6 +46,7 @@ No children. This lemma is a leaf.
 
 ## Points
 
+- On the grafted family (2026-11-17; `../probe_gap7.py` through `agents/std-has-inv/probe_others_graft.py`, `dropleaves_graft.log`): 346,358 instances of `HardArg`, classified by the chain of frames (the probe has no failure counter); the input `hard` of the drop lemma has 0 failures there (`drop_inputs_graft.log`).
 - Where it is used: once, in the `o` step of the drop lemma at `i` (`po_of_hardI`), through `node_ot_hard`. It gives that the new value `o′(i) = ψ_a(H s y′)` is standard. In the other cases of that step (the high parts are equal, or `a = s`, or one side does not rewrite) the `⊴` relation of the child suffices.
 - What is proved (`V3ADrDrop.lean`). The input `HardArg` asks `g ≤ H s y′` for every component `g` of `y′` at the level `a`.
   - The inductive form `HardArgI`: the induction of the drop lemma supplies `v′(i) = v(i)` and the drop conclusion at every call of smaller rank; after the induction `HardArg` is recovered (`hardArg_of_I`).

@@ -23,6 +23,7 @@ Lean: `HUpgAbsC`, `UpgAbsE`, `upgAbsC_of_E`, `UpgAbsC`, `ua_of_upgAbsC`, `cs_of_
 
 ## ポイント
 
+- 接いだ族で（2026-11-17、計画のステップ 3。`agents/std-has-inv` の `../../probe_others_graft.py` と `../probe_ua.py`、`dropleaves_graft.log`）: 33,234 件（強い形 7,183、`weakCS` 1,432、空虚 24,619）。**単一の形 `UpgSide` はそのうち 59 件で破れる。** どれも `k = x` の類で、補題としては空虚な場合。だから `UpgSide` を道に使うなら、空虚な場合を除く前件が要る。補題そのものはそこで破れない。
 - 使う場所: 1 か所。最後の列を除く補題の、行 2 が 0 の `i = x − 1` での `v` の段（`pv_of_hardWI`）。`M.take x` では列 `x − 1` は最後の列で上げを持たないので、`v′(x − 1) = V + 1`。強い場合からは `V + 1 ⊴ V + W` が出る（`v_frame_xm1`）。そうでないとき、`x − 1` での `PV2` の弱い場合に `WCSP2 M ρ (x − 1) (V + 1)` が要る。
 - 証明済み（`V3ADrDrop.lean`）:
   - 分解についての量化は要らない。`v(k) = V + W` となる `W` は `W = bumpW M ρ k` だけである（`upg_target_val`・`add_right_injective`）。実測でも、106,944 件のすべてで分解は 1 つ。

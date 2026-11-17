@@ -24,6 +24,7 @@ Lean: `HBumpWeakSrc`, `BumpWeakShapeD`, `BumpWeakShapeI`, `WeakCSBump`, `WeakCSU
 
 ## ポイント
 
+- 接いだ族で（2026-11-17。`agents/std-has-inv/probe_others_graft.py` を通した `../probe_wcu2.py`、`dropleaves_graft.log`）: `WeakCSUpg` の組 168 個は、どれも `v(P_0 i)` の成分でもある `v(P_0 k)` の成分以下（76 個は `v(P_0 k)` が `v(P_0 i)` の真の先頭部分）。ほかの類はない。落とす補題の入力 `vst`・`ws` はそこで失敗 0。
 - 元の入力は 2 つの部分からなる。形（`BumpWeakShapeSrcB`）: `i` の bump の子 `j` の下の弱い源 `k`（`k < x` で `o′(k) ≠ o(k)`、`v′(k)` が `⊴ v(k)` でない。または `k = x` が `j` のただ 1 つの子で、`v′(i)` が `⊴ v(i)` でない）があり、`x` が `i` の数える子なら、`UpgBad M ρ (x − 1) ∧ BadPos M`。成分の条件（`WeakCS2`）: `v′(i)` が `⊴ v(i)` でないすべての `i < x` について `WCSP2 M ρ i (v′(i))`。
 - 使う場所: 形は `bump_relBI`（bump 型の `i` での `v` の段の弱い場合で、`x` が `i` の数える子のとき。`CntX M ρ i` の 3 番目の場合を与える）。成分の条件は `bump_relBI`（弱い場合。結論 `PV2` の成分 `WCSP2 M ρ i (v′(i))` そのもの）と、`pv_of_hardWI` の上げの元。
 - 成分の条件について証明済みのこと（`V3ADrDrop.lean`）:

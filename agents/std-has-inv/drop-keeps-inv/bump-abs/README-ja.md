@@ -30,6 +30,7 @@ Lean: `HBumpAbs`, `BumpAbsR`, `bumpAbsCB2_of_R`, `bumpAbs_lost` (`V3ADrDrop.lean
 
 ## ポイント
 
+- 接いだ族で（2026-11-17。`agents/std-has-inv/probe_others_graft.py` を通した `../probe_ab.py`、`dropleaves_graft.log`）: 8,421 件、そのうち 2,082 件が弱い道（`v′(i)` が `⊴ v(i)` でない。`x` は bump 子の下か子）、残りは強い形。この probe は分類するだけで失敗の数を持たない。この補題が与える落とす補題の入力 `ab` は、そこで失敗 0（`drop_inputs_graft.log`）。
 - 使う場所: 1 か所。`bump_relBI`（`WfSdP2.lean` の `bump_relB2` の写し）で、`v` が変わる bump 型の列 `i < x` での `v` の段の強い場合、bump の項が `ε_0` 未満でないとき。`σ′ = ρ′`、ガードは `StrongG` で呼ぶ。`ε_0` 未満では吸収は自動的に成り立つ（`lhd_lt_small`）。
 - 証明済み: `W < ε_0` の場合。より小さい標準形の項はすべて `◁ W`（`lhd_lt_small`）。
 - 証明済み（`bumpAbs_lost`）: `x` が `i` の bump の子で、`i` のそれより前の bump の項が変わらない場合。`x` は子を持たないので、その bump の項は `1`。`i` の bump の項は `M` で `W = ω^(S+1)`、`M.take x` で `W′ = ω^S`。`ω^S ≤ r < ω^(S+1)` の加数 `r` は `ω^S` であり（`single_between`）、`ω^S ◁ ω^(S+1)`（`lhd_omega_succ`）。

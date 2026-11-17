@@ -23,6 +23,7 @@ No children. This lemma is a leaf.
 
 ## Points
 
+- On the grafted family (2026-11-17, plan step 3; `../../probe_others_graft.py` with `../probe_ua.py`, `dropleaves_graft.log` in `agents/std-has-inv`): 33,234 instances (7,183 strong, 1,432 by `weakCS`, 24,619 vacuous). **The single form `UpgSide` fails at 59 of them**, all in the class `k = x`, vacuous for the lemma; so `UpgSide` can serve as the route only with the premise that excludes the vacuous case. The lemma itself has no failure there.
 - Where it is used: once, in the `v` step of the drop lemma at `i = x − 1` with row 2 zero (`pv_of_hardWI`). In `M.take x` the column `x − 1` is last and has no upgrade, so `v′(x − 1) = V + 1`. The strong alternative gives `V + 1 ⊴ V + W` (`v_frame_xm1`). Otherwise the weak alternative of `PV2` at `x − 1` needs `WCSP2 M ρ (x − 1) (V + 1)`.
 - Proved (`V3ADrDrop.lean`):
   - The quantifier over the decompositions is not needed. `W = bumpW M ρ k` is the only `W` with `v(k) = V + W` (`upg_target_val`, `add_right_injective`). Measured as well: 1 decomposition in each of 106,944 instances.

@@ -30,6 +30,7 @@ No children. This lemma is a leaf.
 
 ## Points
 
+- On the grafted family (2026-11-17; `../probe_ab.py` through `agents/std-has-inv/probe_others_graft.py`, `dropleaves_graft.log`): 8,421 instances, 2,082 by the weak route (`v′(i)` not `⊴ v(i)`, `x` below or a child of a bump child), the rest strong. The probe classifies and has no failure counter; the input `ab` of the drop lemma, which this lemma gives, has 0 failures there (`drop_inputs_graft.log`).
 - Where it is used: once, in `bump_relBI` (the copy of `bump_relB2` of `WfSdP2.lean`), in the strong case of the `v` step at a bump-type column `i < x` whose `v` changes, when the bump term is not below `ε_0`. It is called with `σ′ = ρ′` and with the guard `StrongG`. Below `ε_0` the absorption is automatic (`lhd_lt_small`).
 - Proved: the case `W < ε_0`, where every smaller standard term is `◁ W` (`lhd_lt_small`).
 - Proved (`bumpAbs_lost`): the case where `x` is a bump child of `i` and the earlier bump terms of `i` do not change. `x` has no children, so its bump term is `1`; the bump term of `i` is `W = ω^(S+1)` in `M` and `W′ = ω^S` in `M.take x`. A summand `r` with `ω^S ≤ r < ω^(S+1)` is `ω^S` (`single_between`), and `ω^S ◁ ω^(S+1)` (`lhd_omega_succ`).
