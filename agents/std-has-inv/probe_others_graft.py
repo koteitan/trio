@@ -1,11 +1,12 @@
 """Plan step 3: existing probes of the residuals, run on the grafted family (2026-11-17).
-Calls MODULE.measure(M) for every matrix M of FAMILY.pkl (every STRIDE-th one) and sums the counters. The modules are
+Calls MODULE.measure(M) (or MODULE.one(M)) for every matrix M of FAMILY.pkl (every STRIDE-th one) and sums the counters. The modules are
 the probes of tmp/claude and tools (as in qn-dom-f/graft_other.py and graft_other2.py); their docstrings define the
 counters. Many of them count an older form of a residual, so a nonzero counter has to be read against the present
 statement (agents/README.md, the table of open leaves). A module that raises is counted, not stopped.
 usage: nice -n 15 python3 probe_others_graft.py FAMILY.pkl STRIDE NPROC MODULE..."""
 import sys, os, pickle, collections, importlib
-for p in ['/home/koteitan/proofs/trio/tmp/claude', '/home/koteitan/proofs/trio/tools']:
+for p in ['/home/koteitan/proofs/trio/tmp/claude', '/home/koteitan/proofs/trio/tools',
+          '/home/koteitan/proofs/trio/agents/std-has-inv/expand-t2-keeps-inv/t2-below']:
     sys.path.insert(0, p)
 from multiprocessing import Pool
 MODS = sys.argv[4:]
@@ -20,8 +21,9 @@ def work(batch):
         M = [list(c) for c in M]
         for name, mod in mods.items():
             try:
-                try: res = mod.measure([tuple(c) for c in M])
-                except TypeError: res = mod.measure([list(c) for c in M])
+                fn = getattr(mod, 'measure', None) or getattr(mod, 'one')
+                try: res = fn([tuple(c) for c in M])
+                except TypeError: res = fn([list(c) for c in M])
                 c = res[0] if isinstance(res, tuple) else res
             except Exception as ex_:
                 tot['%s: exception %s' % (name, type(ex_).__name__)] += 1; continue
