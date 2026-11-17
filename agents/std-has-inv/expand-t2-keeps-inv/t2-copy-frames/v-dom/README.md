@@ -4,7 +4,7 @@
 
 at each rewriting copy frame, the components of `V′` that occur in `f(s)` are dominated (`VDomN`)
 
-Status: 🚨 open
+Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 ## Lemma
 
@@ -18,7 +18,7 @@ Lean: `VDomN`, `vDomN_of_vDomU`, `t2VRAK_vDomN_of_vDomU`, `KVRA3 = VDomN ∧ KAG
 
 ## Tree
 
-No children. This lemma is a leaf.
+- 🚨 [shifted-tail](shifted-tail/README.md) — the components of `V′` that occur in `σ(s − V)` but not in the prefix of `V′` kept in `f(s)` are dominated (`VDomTailN`)
 
 ## Points
 
@@ -26,7 +26,8 @@ No children. This lemma is a leaf.
 - `VDomN` is exactly what the only user reads. `qVRAshK_KVRA3` (`V3T2VRAK3.lean`) moves `QVRAt` of a frame of `P` to the copied frame of `N`. It reads the bound only in the branch `V < s` (the other branch is a contradiction), after it has the trigger and the high part of the shifted child, and only for the components of `f(s) = V′ + σ(s − V)` that come from `V′` (the prefix of `V′` kept by `add`, and the summands of `V′` met inside `σ(s − V)`, `comps_sh_levA`). Its conclusion is the repaired `QVRAt` at `f(s)`, so the first alternative is `Ω_{f(s)}` and the weak alternative `σB + Ω_{f(s)}` is allowed below the own level. `VDomU` implies `VDomN` (`vDomN_of_vDomU`, because `Ω_{f(a)} ≤ Ω_{f(s)}`).
 - Measured on the grafted family (`../../../probe_vdu_need.py`, `vdu_need_graft.log`; 162,926 standard matrices, `n = 2, 3`): 678,685 components at the frames the user reads, all of them components of `f(s)`; 0 failures of `VDomN`.
 - Which alternative holds (`../../../probe_vdu_alt.py`, `vdu_alt_graft.log`): at all 678,685 components the fourth one, with `d = g`. Either `a = V` (350,882 components; then `f(a) = V′`, so every component of `V′` is a component of `f(a)`), or `g` is itself a component of `f(a)` at `u` (327,803). A route for the proof: for `V < a ≤ s` (the trigger gives `a ≤ s`), `f(a) = V′ + σ(a − V)` keeps at least the summands of `V′` that `f(s) = V′ + σ(s − V)` keeps, because the head of `σ(a − V)` is at most the head of `σ(s − V)`. The components of `V′` that occur inside `σ(s − V)` (the third case of `comps_sh_levA`) need a separate argument. Measured (`../../../probe_vdu_src.py`, `vdu_src_graft.log`): all 327,803 components with `a ≠ V` are components of the prefix `P_s` of `V′` kept in `f(s)`, and of the prefix `P_a` kept in `f(a)`; no component of `V′` occurs only inside `σ(s − V)`.
-- Not proved. The reduction below, which was proved for `VDomU`, goes through a false statement: `VDomUR3` (the former child `absorbed-at-base`) implies `VDomU` in Lean (`t2VRAK_VDomU_of_R3`), so it is false at the same grafted matrices. A proof of `VDomN` has to use that the frame rewrites.
+- **Reduced (2026-11-17, codex task 12; checked here)**: `VDomN` follows from `VDomTailN` (`vDomN_of_tail`, `t2VRAK_vDomN_of_tail`, `V3VDomTail.lean`): the case `a = V` and the components of the prefix of `V′` kept in `f(s)` are proved; the child `shifted-tail` is the rest. Top theorems `translation_order_res34`, `translation_surj_res44` (`V3TopVDom.lean`).
+- Not proved in full. The reduction below, which was proved for `VDomU`, goes through a false statement: `VDomUR3` (the former child `absorbed-at-base`) implies `VDomU` in Lean (`t2VRAK_VDomU_of_R3`), so it is false at the same grafted matrices. A proof of `VDomN` has to use that the frame rewrites.
 - The old statement and its reduction, kept as a record (all about `VDomU`):
   
   - **Proved (`t2VRAK_VDomU_of_R3`, green, axioms `propext`, `Classical.choice`, `Quot.sound`)**: the hypothesis `hVD` of `translation_order_res30`, in its exact type, follows from the residual `VDomUR3` at the copy frames. The steps: `VDomUR` (`t2VRAK_VDomU_of_R`), `VDomUR2` = `VDomUR` split by the shape of `V′` (`t2VRAK_VDomUR_of_2`), `VDomUR3` = `VDomUR2` without the summands below `ε_0` (`t2VRAK_VDomUR2_of_3`). The reduction is a statement about terms (`vDomU_of_R`: standard `V < V′`, standard `a`, `u ≤ V`); the matrix gives only the standard forms and `V < V′` (`t2CopyResV3`).

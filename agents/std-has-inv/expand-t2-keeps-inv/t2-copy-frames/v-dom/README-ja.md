@@ -4,7 +4,7 @@
 
 書き換わる写しの枠で、`f(s)` に現れる `V′` の成分は押さえられる（`VDomN`）
 
-状態: 🚨 未証明
+状態: 🟡 帰着済み（まだ未証明の補題から Lean で証明済み）
 
 ## 補題
 
@@ -18,7 +18,7 @@ Lean: `VDomN`, `vDomN_of_vDomU`, `t2VRAK_vDomN_of_vDomU`, `KVRA3 = VDomN ∧ KAG
 
 ## ツリー
 
-子はない。この補題は葉である。
+- 🚨 [shifted-tail](shifted-tail/README-ja.md) — `σ(s − V)` に現れ、`f(s)` に残る `V′` の先頭部分にはない `V′` の成分は押さえられる（`VDomTailN`）
 
 ## ポイント
 
@@ -26,7 +26,8 @@ Lean: `VDomN`, `vDomN_of_vDomU`, `t2VRAK_vDomN_of_vDomU`, `KVRA3 = VDomN ∧ KAG
 - `VDomN` は、ただ 1 つの使う側が読むものそのものである。`qVRAshK_KVRA3`（`V3T2VRAK3.lean`）は、`P` の枠の `QVRAt` を `N` の写した枠へ運ぶ。上界を読むのは `V < s` の場合だけで（もう一方は矛盾）、ずらした子の書き換えの条件と高い部分を得たあと、`f(s) = V′ + σ(s − V)` の成分のうち `V′` から来るもの（`add` で残る `V′` の先頭部分と、`σ(s − V)` の中に出てくる `V′` の加数。`comps_sh_levA`）だけに対してである。結論は `f(s)` での直した `QVRAt` なので、第 1 の選択肢は `Ω_{f(s)}` で、自分の段より下では弱い選択肢 `σB + Ω_{f(s)}` が許される。`VDomU` から `VDomN` が出る（`vDomN_of_vDomU`。`Ω_{f(a)} ≤ Ω_{f(s)}` による）。
 - 接いだ行列の族で測った（`../../../probe_vdu_need.py`、`vdu_need_graft.log`。標準形 162,926 個、`n = 2, 3`）: 使う側が読む枠の成分は 678,685 個で、どれも `f(s)` の成分。`VDomN` の失敗は 0。
 - どの選択肢で成り立つか（`../../../probe_vdu_alt.py`、`vdu_alt_graft.log`）: 678,685 個すべてで第 4 の選択肢が `d = g` で成り立つ。`a = V`（350,882 個。このとき `f(a) = V′` なので、`V′` の成分はすべて `f(a)` の成分）か、`g` そのものが `f(a)` の段 `u` の成分（327,803 個）。証明の筋の候補: `V < a ≤ s`（引き金から `a ≤ s`）では、`σ(a − V)` の先頭は `σ(s − V)` の先頭以下なので、`f(a) = V′ + σ(a − V)` は、`f(s) = V′ + σ(s − V)` が残す `V′` の加数を少なくともすべて残す。`σ(s − V)` の中に出てくる `V′` の成分（`comps_sh_levA` の第 3 の場合）には、別の議論が要る。測定（`../../../probe_vdu_src.py`、`vdu_src_graft.log`）: `a ≠ V` の 327,803 個はすべて、`f(s)` に残る `V′` の先頭部分 `P_s` の成分で、`f(a)` に残る先頭部分 `P_a` の成分でもある。`σ(s − V)` の中にだけ現れる `V′` の成分はない。
-- 証明はまだない。下の帰着（`VDomU` について証明したもの）は偽の主張を通る: Lean で `VDomUR3`（前の子 `absorbed-at-base`）から `VDomU` が出る（`t2VRAK_VDomU_of_R3`）ので、`VDomUR3` も同じ接いだ行列で偽である。`VDomN` の証明は、枠が書き換わることを使う必要がある。
+- **帰着済み（2026-11-17、codex の作業 12。ここで確かめた）**: `VDomN` は `VDomTailN` から出る（`vDomN_of_tail`・`t2VRAK_vDomN_of_tail`、`V3VDomTail.lean`）: `a = V` の場合と、`f(s)` に残る `V′` の先頭部分の成分は証明済み。残りが子 `shifted-tail`。最上位の定理は `translation_order_res34`・`translation_surj_res44`（`V3TopVDom.lean`）。
+- 全体の証明はまだない。下の帰着（`VDomU` について証明したもの）は偽の主張を通る: Lean で `VDomUR3`（前の子 `absorbed-at-base`）から `VDomU` が出る（`t2VRAK_VDomU_of_R3`）ので、`VDomUR3` も同じ接いだ行列で偽である。`VDomN` の証明は、枠が書き換わることを使う必要がある。
 - 前の主張とその帰着（記録として残す。すべて `VDomU` について）:
   
   - **証明済み（`t2VRAK_VDomU_of_R3`、緑、公理は `propext`・`Classical.choice`・`Quot.sound`）**: `translation_order_res30` の仮定 `hVD` は、その型のまま、写しの枠での残り `VDomUR3` から出る。段: `VDomUR`（`t2VRAK_VDomU_of_R`）、`VDomUR2` = `VDomUR` を `V′` の形で分けたもの（`t2VRAK_VDomUR_of_2`）、`VDomUR3` = `VDomUR2` から `ε_0` より小さい加数を除いたもの（`t2VRAK_VDomUR2_of_3`）。帰着は項についての主張である（`vDomU_of_R`: 標準形の `V < V′`、標準形の `a`、`u ≤ V`）。行列から使うのは標準形と `V < V′` だけ（`t2CopyResV3`）。
