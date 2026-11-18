@@ -2,9 +2,9 @@
 
 # c1-last-dom
 
-case C1: the components of `s′ = qnS` at the levels of `r` in `M` are dominated (`T2VRACDomT`)
+case C1: the frame of `q` in `M[n]` satisfies the condition of `VSmallRAll`, from the components of `qnS` in `X₁` and the levels of `r` in `M.take x` (`C1Lit`, `C1LevT`)
 
-Status: 🚨 open
+Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
 ## Lemma
 
@@ -16,10 +16,13 @@ Lean: `T2VRACDomT`, `t2VRASeedCLast_of_dom` (`V3ACpFSeedCDom.lean`), `qnS`, `t2X
 
 ## Tree
 
-No children. This lemma is a leaf.
+- 🚨 [c1-top-nokid](c1-top-nokid/README.md) — case C1: a topped last counted child `c₀` of `r` in `M.take x` has no counted child (`C1TopNoKid`)
+- 🚨 [c1-lit-untop](c1-lit-untop/README.md) — case C1 with `c₀` not topped: the components of `qnS` at the levels of `r` in `M.take x` are components of `V` or of `X₁` (`C1LitU`)
+- 🚨 [c1-lev-t](c1-lev-t/README.md) — case C1: the path levels `u ≤ V` of `r` in `M[n]` are levels of `r` in `M.take x` (`C1LevT`)
 
 ## Points
 
+- **Restated and reduced (2026-11-19, codex tasks 18, 19; checked here).** The C1 part of `hSC` is now taken along the second route: `t2VRASeedCLast_of_lit` needs `C1Lit` and `C1LevT`, and `C1Lit` follows from `C1TopNoKid` and `C1LitU` (`c1Lit_of`, `V3C1Lit.lean`). The top theorems `translation_order_res39`, `translation_surj_res49` (`V3TopC1.lean`) take `C1TopNoKid`, `C1LitU`, `C1LevT` and the C2 leaf `T2VRASeedCLast2` in place of `hSC` (`hSC_res_c1`; the seed facts `SeedPFResV3` come from the C2 field of the narrow seed bundle, without `hSC`: `hPF_of_Q22`). The former statement of this directory, `T2VRACDomT` (route 1), is no longer used; the points below about it are kept as a record.
 - **Why `C1Lit` holds (2026-11-19; `probe_c1src.py`, `probe_c1path.py`, `probe_x1tail.py`; logs `c1src_*.log`, `c1path_*.log`, `x1tail_*.log` for `ext1x_t2`, `expP_t2_C` and the grafted family, all 99,670 matrices of C1 there).** Write `qnS = V + W`, `W = ω^(1 + bump terms of q before x)`, `T = M.take x`. In every case `qnS = v_T(q)`, `P_1(q) = r`, the only column that upgrades to `q` in `T` is `q − 1`, and `v_T(q − 1) = v_T(P_1(q − 1)) + W`. The components of `W` reach `X₁` literally along the row-0 path from `q − 1`, in one of three shapes: (A) `q − 1` is the last child of a bump child `b` of `c₀`, `b` is the last child of `c₀`, `c₀` is topped (78,940 matrices); (B) the same below a later sibling `c′` of `c₀`, which is not counted, and then along the sibling chain of decP (`DecPShape2`: `w′ − 1` upgrades to `w′` and lies under the last bump child of `w`; 20,469); (C) `q − 1` is the last counted child of `c₀`, `c₀` is not topped (261). `X₁` always ends with the summand `o_T(c₀)`: if `c₀` is topped it has no counted child, so its argument is `0` and the frame of `r` at `c₀` does not rewrite; if not, the last counted child `d` of `c₀` has `P_1(d) ≠ c₀` and `v_T(d) ≤ v_T(c₀)`, so the cut of the rewrite drops `o_T(d)` and keeps `o_T(c₀)`. So in the cases A and B `C1Lit` follows from the chain of decP with literal components in place of the inequality, from the shape fact "a topped `c₀` has no counted child in `T`" (`C1TopNoKid`); the case C is left as `C1LitU`.
   - **Proved (codex task 18; checked here; `V3C1Lit.lean`, axioms `propext`, `Classical.choice`, `Quot.sound`)**: `c1Lit_top` (the cases A and B, by the induction of `decP_of_split2` with `DecPShape2` from `decPShape2_of_colEq` and `decPColEq_holds`; the last-child facts from the subtree intervals) and `c1Lit_of : C1TopNoKid M → C1LitU M ρ → C1Lit M ρ`.
   - `C1TopNoKid` measured (`probe_c0kids.py`, `c0kids_*.log`): at every topped `c₀` of the three sets (99,409) every child of `c₀` in `T` is a bump child, `col c₀ = col q`, and the children of `q` before `x` are bump children or there are none.

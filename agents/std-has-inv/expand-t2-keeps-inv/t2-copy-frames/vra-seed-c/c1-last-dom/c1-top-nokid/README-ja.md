@@ -1,0 +1,23 @@
+[← Back](../README.md) | [English](README.md) | [Japanese](README-ja.md)
+
+# c1-top-nokid
+
+C1 の場合: `M.take x` での `r` の最後の数える子 `c₀` がトップなら、`c₀` は数える子を持たない（`C1TopNoKid`）
+
+状態: 🚨 未証明
+
+## 補題
+
+C1 の場合（`q = P_0(x) ≠ r`、`q` は `r` の最後の数える子でない、`upg M (x − 1) = none`）、`T = M.take x`。`CL_T(r) = Lc ++ [c₀]` で `c₀` が `T` でトップ（最後の子が bump の子）なら、`CL_T(c₀) = []`。
+
+Lean: `C1TopNoKid`。`c1Lit_top`・`c1Lit_of`（`V3C1Lit.lean`）が使う。
+
+## ツリー
+
+子はない。この補題は葉である。
+
+## ポイント
+
+- 測定（`../probe_c0kids.py`、`../c0kids_ext1x_t2.log`、`../c0kids_expP_t2_C.log`、`../c0kids_graft_family.log`）: `tmp/claude/ext1x_t2.pkl`、`tmp/claude/expP_t2_C.pkl`、接いだ族の C1 の行列のトップの `c₀`（99,409 個）のすべてで、`T` での `c₀` の子はすべて bump の子（なので数える子はない）、`col c₀ = col q`、`x` より前の `q` の子は bump の子か、子がない。証明は、より強い形「トップの `c₀` の子はすべて bump の子」を通すかもしれない。
+- なぜ要るか: 数える子がなければ `o_T(c₀) = Ω_{v_T(c₀)}` で、`r` の `c₀` での枠は書き換わらないので、`X₁` は加数 `o_T(c₀)` で終わり、その成分を保つ（`../probe_x1tail.py`）。
+- 証明は試していない。

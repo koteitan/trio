@@ -14,7 +14,7 @@ Lean: `T2VRASeedC`, `T2SVc0`, `t2VRASeedSVC_of` (`V3T2VRASV.lean`)。帰着: `t2
 
 ## ツリー
 
-- 🚨 [c1-last-dom](c1-last-dom/README-ja.md) — C1 の場合: `M` での `r` の段で、`s′ = qnS` の成分は押さえられる（`T2VRACDomT`）
+- 🟡 [c1-last-dom](c1-last-dom/README-ja.md) — C1 の場合: `M[n]` での `q` の枠は `VSmallRAll` の条件を満たす。`X₁` に現れる `qnS` の成分と、`M.take x` での `r` の段から（`C1Lit`、`C1LevT`）
 - 🚨 [c2-last-frame](c2-last-frame/README-ja.md) — C2 の場合: `M[n]` での `q` の枠が `VSmallRAll` の条件を満たす（`T2VRASeedCLast2`）
 
 依存（子ではない）: [t2-below](../../t2-below/README-ja.md)、[sibling-v-le](../../sibling-v-le/README-ja.md)、[t2-seed-frames](../../t2-seed-frames/README-ja.md)、[c2-kids](../../c2-kids/README-ja.md)

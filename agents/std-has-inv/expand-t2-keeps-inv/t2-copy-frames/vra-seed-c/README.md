@@ -14,7 +14,7 @@ Lean: `T2VRASeedC`, `T2SVc0`, `t2VRASeedSVC_of` (`V3T2VRASV.lean`). The reductio
 
 ## Tree
 
-- 🚨 [c1-last-dom](c1-last-dom/README.md) — case C1: the components of `s′ = qnS` at the levels of `r` in `M` are dominated (`T2VRACDomT`)
+- 🟡 [c1-last-dom](c1-last-dom/README.md) — case C1: the frame of `q` in `M[n]` satisfies the condition of `VSmallRAll`, from the components of `qnS` in `X₁` and the levels of `r` in `M.take x` (`C1Lit`, `C1LevT`)
 - 🚨 [c2-last-frame](c2-last-frame/README.md) — case C2: the frame of `q` in `M[n]` satisfies the condition of `VSmallRAll` (`T2VRASeedCLast2`)
 
 Depends on (not a child): [t2-below](../../t2-below/README.md), [sibling-v-le](../../sibling-v-le/README.md), [t2-seed-frames](../../t2-seed-frames/README.md), [c2-kids](../../c2-kids/README.md)
