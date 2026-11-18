@@ -23,6 +23,7 @@ No children. This lemma is a leaf.
 
 ## Points
 
+- **A hypothesis of the top theorems since 2026-11-19** (`translation_order_res38`, `translation_surj_res48`, `V3TopKA.lean`: `T2VRAK KG3` in place of `T2VRAK KAG2P`; see [kag-prefix](../README.md)). Measured on the `t = 2` extension sets (`run_kg3_pkl.py`, which runs `probe_kg3.py` on one pickle): 0 failures on `tmp/claude/ext1x_t2.pkl` (225,514 matrices; 34,979 moving components of `s − a`; `kg3_ext1x_t2.log`) and on `tmp/claude/expP_t2_C.pkl` (92,388; 388,002; `kg3_expP_t2_C.log`). There every one is `≤ Ω_s` or literally a moving component of `a − V`; the alternative `≤` the state is never needed.
 - It gives the second field `KG2` of `KAG2P` (`kG2_of_kG3`, green), and `KG2` gives it (`kG3_of_kG2`): it is the second field restricted, for `a ≤ s`, to the moving components of `s − a`. It is not proved.
 - The reduction is a statement about terms: for standard `V ≤ a ≤ s`, `s − V = (a − V) + (s − a)` (`add_sub_cancel'`, `sub_add_dist`), and a moving component of a sum is a moving component of one of the two terms (`compsAN_add`). A moving component of `a − V` is the third alternative with `d = g`.
 - Since `KG3` is a restriction of `KG2`, the old measurement of `KAG2` covers it: 0 failures on the 86 sets (`tmp/claude/kag2_20261106.log`, `tmp/claude/t2vrak86_20261106.log`, 2026-11-06).
