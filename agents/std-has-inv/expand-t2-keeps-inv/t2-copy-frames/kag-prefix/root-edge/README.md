@@ -2,9 +2,9 @@
 
 # root-edge
 
-upgrade case: the components of the summands `≥ ε_0` of `v_M(r)` that are lost in `v_M(r) + ψ_w(Y)` and are not summands of `w` are dominated, when `w` is neither `0` nor `v_M(r)` (`RootEdgeWC`)
+the statement `RootEdgeWC` is not needed (2026-11-19; see kag-prefix)
 
-Status: 🚨 open
+Status: ✅ proved
 
 ## Lemma
 
@@ -26,6 +26,7 @@ No children. This lemma is a leaf.
 
 ## Points
 
+- **Not needed (2026-11-19, codex task 17; `V3TopKA.lean`; see [kag-prefix](../README.md)).** This statement was used only to give the first field `KA` of `KAG2P` through `KAEdge`, and `KA` is no longer a hypothesis of the top theorems. The statement below and the measurements are kept as a record.
 - It gives `KAEdge V V′ u` at every copy frame (`rootEdgeWB_of_C`, `rootEdgeW_of_B`, `t2VRAK_KAEdge_of_W`, green), and that gives the first field of `KAG2P` (`../README.md`). It is not proved.
 - The values in it are values of `M` under the valuation `ρ` of the step (`M` carries `Inv3V3`); `M[n]` and `M[n − 1]` enter only through the level `u`.
 - Proved on the way (all green):

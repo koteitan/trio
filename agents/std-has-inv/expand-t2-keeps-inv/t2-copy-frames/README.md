@@ -19,7 +19,7 @@ Lean: `t2VRAV2_of`, `T2VRAK` (`V3T2VRA.lean`), `qVRAshK_KVRA` (`V3T2VRAK.lean`),
 - 🟡 [vra-seed-c](vra-seed-c/README.md) — case C: the frames of `r` in `M[n]` satisfy the condition of `VSmallRAll` (`T2VRASeedC`)
 - 🟡 [vra-copy-esc](vra-copy-esc/README.md) — a component of a copy frame that escapes the three bounds lies at a level of the source column (`T2VRACopyEsc2`)
 - ✅ [v-dom](v-dom/README.md) — the hypothesis `hVD` is not needed: the components of `V′` that occur in `f(s)` are bounded by `VDomF`, the first field of `FDInW` (2026-11-19)
-- 🟡 [kag-prefix](kag-prefix/README.md) — the components of `a` and of `s − V` are dominated at each copy frame (`KAG2P`)
+- 🟡 [kag-prefix](kag-prefix/README.md) — the components of `s − V` at the moving positions are dominated at each copy frame (`KG2`, from `KG3`); the first field of `KAG2P` is not needed (2026-11-19)
 
 ## Points
 

@@ -2,9 +2,9 @@
 
 # root-edge
 
-上げの場合: `v_M(r) + ψ_w(Y)` で失われる `v_M(r)` の加数のうち、`ε_0` 以上で `w` の加数でないものの成分は押さえられる。`w` が `0` でも `v_M(r)` でもないとき（`RootEdgeWC`）
+主張 `RootEdgeWC` は要らない（2026-11-19。kag-prefix を見よ）
 
-状態: 🚨 未証明
+状態: ✅ 証明済み
 
 ## 補題
 
@@ -26,6 +26,7 @@ Lean: `RootEdgeWC`, `KAEdgeC`, `t2VRAK_KAG2P_of_WC3` (`V3ACpVEdgeC.lean`)、`Roo
 
 ## ポイント
 
+- **要らない（2026-11-19、codex の作業 17。`V3TopKA.lean`。[kag-prefix](../README-ja.md) を見よ）。** この主張は、`KAEdge` を通して `KAG2P` の第 1 欄 `KA` を与えるためだけに使われていた。`KA` はもう最上位の定理の仮定ではない。下の主張と測定は記録として残す。
 - これから、すべての写しの枠で `KAEdge V V′ u` が出る（`rootEdgeWB_of_C`・`rootEdgeW_of_B`・`t2VRAK_KAEdge_of_W`、緑）。そこから `KAG2P` の第 1 欄が出る（`../README-ja.md`）。未証明。
 - 出てくる値は、その歩の評価 `ρ` での `M` の値である（`M` は `Inv3V3` を持つ）。`M[n]` と `M[n − 1]` は段 `u` を通してだけ入る。
 - 途中で証明したこと（すべて緑）:

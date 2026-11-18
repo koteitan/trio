@@ -19,7 +19,7 @@ Lean: `t2VRAV2_of`, `T2VRAK` (`V3T2VRA.lean`), `qVRAshK_KVRA` (`V3T2VRAK.lean`),
 - 🟡 [vra-seed-c](vra-seed-c/README-ja.md) — C の場合: `M[n]` での `r` の枠が `VSmallRAll` の条件を満たす（`T2VRASeedC`）
 - 🟡 [vra-copy-esc](vra-copy-esc/README-ja.md) — 写しの枠で 3 つの上界を外れる成分は、元の列の段にある（`T2VRACopyEsc2`）
 - ✅ [v-dom](v-dom/README-ja.md) — 仮定 `hVD` は要らない: `f(s)` に現れる `V′` の成分は、`FDInW` の第 1 欄 `VDomF` で押さえられる（2026-11-19）
-- 🟡 [kag-prefix](kag-prefix/README-ja.md) — 写しの枠で `a` と `s − V` の成分は押さえられる（`KAG2P`）
+- 🟡 [kag-prefix](kag-prefix/README-ja.md) — 写しの枠で `s − V` の動く位置の成分は押さえられる（`KG2`。`KG3` から）。`KAG2P` の第 1 欄は要らない（2026-11-19）
 
 ## ポイント
 

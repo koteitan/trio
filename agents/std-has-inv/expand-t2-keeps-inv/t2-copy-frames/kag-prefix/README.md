@@ -2,7 +2,7 @@
 
 # kag-prefix
 
-the components of `a` and of `s − V` are dominated at each copy frame (`KAG2P`)
+the components of `s − V` at the moving positions are dominated at each copy frame (`KG2`, from `KG3`); the first field of `KAG2P` is not needed (2026-11-19)
 
 Status: 🟡 reduced (proved in Lean from lemmas that are still open)
 
@@ -13,16 +13,17 @@ At a copy frame `(a, Lv, cv)` and a level `u` (as supplied by `T2VRAK`), with `f
 1. outside the initial-part case (the case where `V`, `V′`, `a`, `u`, `f(a)` are in standard form, `u ≤ V ≤ a`, `V < V′` and `V′ = V + W`): every component `d` of `a` at `u` satisfies `d ≤ Ω_{f(a)}` or `d ≤ d′` for a component `d′` of `f(a)` at `u`,
 2. if `cv = ψ_s(y)` and `V < s`: every `g ∈ compsAN V u n (s − V)` satisfies `g ≤ Ω_s`, or `g ≤ spArg(a, 0, ΣLv)`, or `g ≤ d` for some `d ∈ compsAN V u m (a − V)`.
 
-Lean: `KAG2P`, `kag2_first_of_prefix`, `kAG2_of_P` (`V3KAG2Prefix.lean`). The reduction: `t2VRAK_KAG2P_of_WC3`, `RootEdgeWC` (`V3ACpVEdgeC.lean`); `t2VRAK_KAG2P_of_WB3`, `RootEdgeWB` (`V3ACpVSmall.lean`); `t2VRAK_KAG2P_of_W3`, `t2VRAK_KAEdge_of_W`, `RootEdgeW` (`V3ACpVEdgeW.lean`); `t2VRAK_KAG2P_of_M3`, `t2VRAK_KAEdgeOff`, `vP_eq_ctx` (`V3ACpVEdgeOff.lean`); `t2VRAK_KAG2P_of_M`, `t2VRAK_KAEdge_of_M`, `vx_shape_ctx`, `RootEdgeM`, `KAEdgeOff` (`V3ACpVEdgeM.lean`); `t2VRAK_KAG2P_of_edge3`, `kG2_of_kG3`, `KG3` (`V3ACpVKG.lean`); `t2VRAK_KAG2P_of_edge`, `ka_of_edge`, `ka_aux`, `KAEdge`, `KG2` (`V3ACpVKA.lean`). Namespace `Ytosk.ACpV`.
+Lean (since 2026-11-19): `KVW`, `qVRAshK_KVW`, `ka_split`, `t2_small_of_framesW`, `hFD_resWG`, `translation_order_res38`, `translation_surj_res48` (`V3TopKA.lean`); `KG3`, `kG2_of_kG3` (`V3ACpVKG.lean`). The former statement: `KAG2P`, `kag2_first_of_prefix`, `kAG2_of_P` (`V3KAG2Prefix.lean`). The reduction: `t2VRAK_KAG2P_of_WC3`, `RootEdgeWC` (`V3ACpVEdgeC.lean`); `t2VRAK_KAG2P_of_WB3`, `RootEdgeWB` (`V3ACpVSmall.lean`); `t2VRAK_KAG2P_of_W3`, `t2VRAK_KAEdge_of_W`, `RootEdgeW` (`V3ACpVEdgeW.lean`); `t2VRAK_KAG2P_of_M3`, `t2VRAK_KAEdgeOff`, `vP_eq_ctx` (`V3ACpVEdgeOff.lean`); `t2VRAK_KAG2P_of_M`, `t2VRAK_KAEdge_of_M`, `vx_shape_ctx`, `RootEdgeM`, `KAEdgeOff` (`V3ACpVEdgeM.lean`); `t2VRAK_KAG2P_of_edge3`, `kG2_of_kG3`, `KG3` (`V3ACpVKG.lean`); `t2VRAK_KAG2P_of_edge`, `ka_of_edge`, `ka_aux`, `KAEdge`, `KG2` (`V3ACpVKA.lean`). Namespace `Ytosk.ACpV`.
 
 ## Tree
 
-- 🚨 [root-edge](root-edge/README.md) — upgrade case: the components of the summands `≥ ε_0` of `v_M(r)` that are lost in `v_M(r) + ψ_w(Y)` and are not summands of `w` are dominated, when `w` is neither `0` nor `v_M(r)` (`RootEdgeWC`)
+- ✅ [root-edge](root-edge/README.md) — the statement `RootEdgeWC` is not needed (2026-11-19; see kag-prefix)
 - ✅ [root-edge-n2](root-edge-n2/README.md) — at every copy frame `v_P(r) = v_M(r)`, so the root edge at the frames with `v_P(r) ≠ v_M(r)` holds (`KAEdgeOff`)
 - 🚨 [moving-comps](moving-comps/README.md) — the components at the moving positions of `s − a` are dominated (`KG3`)
 
 ## Points
 
+- **The first field is not needed (2026-11-19, codex task 17; checked here; `V3TopKA.lean`, axioms `propext`, `Classical.choice`, `Quot.sound`).** `KA` was read in one place, case B of the copy transport (a component `g` of `s − V` at a position that does not move, with `g ≤ d` for a component `d` of `a` from `QVRAt` of `P`). There `FDRootW` (the second field of `FDInW`, [fd-inputs](../fd-shift/fd-inputs/README.md)) closes it: if `g ≤ B + Ω_s`, the weak alternative holds; otherwise either a component of `a` above `g` is dominated in `f(a)`, or every component of `V` above `g` is; and `ka_split` (no hypothesis) says that `d` is a component of `V` or is dominated in `f(a)` (`ka_aux` without `KAEdge`). The transport `qVRAshK_KVW` takes `KVW = FDInW ∧ KG2`; `hFD_resWG` needs only `KG2` (as before, `hFD` read only the second field). The top theorems `translation_order_res38`, `translation_surj_res48` take `T2VRAK KG3` ([moving-comps](moving-comps/README.md)) in place of `T2VRAK KAG2P`, so the child `root-edge` is not needed. The statement `KAG2P` and the reduction below are kept as a record.
 - **Proved (`t2VRAK_KAG2P_of_WC3`, green, axioms `propext`, `Classical.choice`, `Quot.sound`)**: the hypothesis `hAGP` of `translation_order_res30`, in its exact type, follows from the two residuals `RootEdgeWC` and `KG3` (the open children). `KAEdgeOff` is proved (`t2VRAK_KAEdgeOff`). Intermediate forms: `t2VRAK_KAG2P_of_WB3` (from `RootEdgeWB` and `KG3`), `t2VRAK_KAG2P_of_W3` (from `RootEdgeW` and `KG3`), `t2VRAK_KAG2P_of_M3` (from `RootEdgeM` and `KG3`), `t2VRAK_KAG2P_of_M` (from `RootEdgeM`, `KAEdgeOff`, `KG3`), `t2VRAK_KAG2P_of_edge3` (from `KAEdge` and `KG3` at the copy frames), `t2VRAK_KAG2P_of_edge` (from `KAEdge` and the unchanged second field `KG2`).
 - `KAEdge V V′ u` (the root edge): for every summand `q` of `V` that is not a summand of `V′`, every component `g` of `q` at `u` is `≤ Ω_{V′}`; or the last summand of `V′` is `ψ_V(y)`; or `q` is below the last summand of `V′` and `g` is below a component of `V′` at `u`. It follows at every copy frame from `RootEdgeWC` (`rootEdgeWB_of_C`, `rootEdgeW_of_B`, `t2VRAK_KAEdge_of_W`): the cases where the added summand `ψ_w(Y)` has `w = 0`, `w = V`, `w < u` or `u = w`, the lost summands below `ε_0` and the lost summands that are summands of `w` are proved.
 - The relation from the matrix, in Lean: at every copy frame `V = v_P(r) = v_M(r)` (`vP_eq_ctx`), and `V′ = v_N(r + L)` is `V + 1` or, for `q = P_0(x) ≠ r`, `qnS M ρ r L q = V + ω^(1 + Σ bump terms of q in M before x)` (`vx_shape_ctx`). Field 1 is derived for every copy frame, also in the initial-part case; `KAEdge` holds trivially there (`kAEdge_of_prefix`).
