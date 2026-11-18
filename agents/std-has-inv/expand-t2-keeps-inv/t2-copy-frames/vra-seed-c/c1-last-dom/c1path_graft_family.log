@@ -1,0 +1,20 @@
+matrices 162926
+5806 C1 matrices
+5806 W comps in X1: True
+5806 X1 = arg of o(c0): False
+5806 X1 ends with o(c0): True
+5278 sig cnt-last bump-last cnt-notlast
+309 sig cnt-last bump-last unc-notlast
+219 sig cnt-last cnt-notlast
+5806 start o(k) carries W: True
+5587 step bump-last, p not r: carry ok
+5806 step cnt-last, p not r: carry ok
+5497 step cnt-notlast, p r: carry ok
+309 step unc-notlast, p r: carry ok
+EX W comps in X1: True (6, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)', 0, 4)
+EX X1 ends with o(c0): True (6, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)', 0, 4)
+EX step bump-last, p not r: carry ok (6, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)', 0, 4, 2, 1)
+EX step cnt-last, p not r: carry ok (6, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)', 0, 4, 3, 2)
+EX step cnt-notlast, p r: carry ok (6, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)', 0, 4, 1, 0)
+EX step unc-notlast, p r: carry ok (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)', 0, 7, 4, 0)
+exit=0

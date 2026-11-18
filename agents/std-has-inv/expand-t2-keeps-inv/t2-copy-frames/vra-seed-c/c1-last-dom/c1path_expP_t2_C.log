@@ -1,0 +1,20 @@
+matrices 92388
+92388 C1 matrices
+92388 W comps in X1: True
+92388 X1 = arg of o(c0): False
+92388 X1 ends with o(c0): True
+72232 sig cnt-last bump-last cnt-notlast
+20114 sig cnt-last bump-last unc-notlast
+42 sig cnt-last cnt-notlast
+92388 start o(k) carries W: True
+92346 step bump-last, p not r: carry ok
+92388 step cnt-last, p not r: carry ok
+72274 step cnt-notlast, p r: carry ok
+20114 step unc-notlast, p r: carry ok
+EX W comps in X1: True (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(2,1,1)', 0, 4)
+EX X1 ends with o(c0): True (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(2,1,1)', 0, 4)
+EX step bump-last, p not r: carry ok (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(2,1,1)', 0, 4, 2, 1)
+EX step cnt-last, p not r: carry ok (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(2,1,1)', 0, 4, 3, 2)
+EX step cnt-notlast, p r: carry ok (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(2,1,1)', 0, 4, 1, 0)
+EX step unc-notlast, p r: carry ok (12, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(2,1,1)', 0, 7, 4, 0)
+exit=0

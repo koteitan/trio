@@ -1,0 +1,6 @@
+matrices 162926
+219 top False, trig True, y = 0: False, cut(s+1,y) = y: False; last cnt child of c0: P1 = other, v <= s: True
+5587 top True, trig False, y = 0: True, cut(s+1,y) = y: True; c0 has no counted child
+EX top False, trig True, y = 0: False, cut(s+1,y) = y: False; last cnt child of c0: P1 = other, v <= s: True (18, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(11,2,1)(6,2,0)(5,2,1)(6,2,1)', 7, 16, 8)
+EX top True, trig False, y = 0: True, cut(s+1,y) = y: True; c0 has no counted child (6, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)', 0, 4, 1)
+exit=0
