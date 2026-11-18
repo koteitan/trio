@@ -1,0 +1,32 @@
+matrices 162926
+79327 (a) guarded: all <= V, some nonzero, V NOT prefix
+82850 (a) guarded: all at level 0, V NOT prefix
+261378 (a) guarded: all at level 0, V prefix
+24702 (a) guarded: some summand above V, V NOT prefix
+22665 (a) guarded: some summand above V, V prefix
+57111 (a) unguarded: all <= V, some nonzero, V NOT prefix
+95772 (a) unguarded: all at level 0, V NOT prefix
+97278 (a) unguarded: all at level 0, V prefix
+10563 (a) unguarded: some summand above V, V NOT prefix
+1559895 (b) all <= V, some nonzero, V NOT prefix
+114026 (b) all <= V, some nonzero, V prefix
+1783611 (b) all at level 0, V NOT prefix
+9314966 (b) all at level 0, V prefix
+439171 (b) some summand above V, V NOT prefix
+2374946 (b) some summand above V, V prefix
+EX (a) guarded: all <= V, some nonzero, V NOT prefix (11, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,1,0)(6,1,0)(2,2,1)', 2, 'j=5', 'V=1', 'v(j)=p_{1}(p_{1}(p_{1}(p_{1}(p_{1}(0)))))')
+EX (a) guarded: all at level 0, V NOT prefix (7, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)', 2, 'j=5', 'V=1', 'v(j)=p(1)')
+EX (a) guarded: all at level 0, V prefix (2, '(0,0,0)(1,1,1)', 3, 'j=1', 'V=0', 'v(j)=1')
+EX (a) guarded: some summand above V, V NOT prefix (12, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,1)', 2, 'j=8', 'V=1', 'v(j)=p_{1+1}(0)')
+EX (a) guarded: some summand above V, V prefix (5, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)', 2, 'j=1', 'V=0', 'v(j)=p_{1}(0)')
+EX (a) unguarded: all <= V, some nonzero, V NOT prefix (14, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(8,2,0)(9,1,0)(2,2,1)', 2, 'j=8', 'V=1', 'v(j)=p_{1}(p_{1+1}(p_{1}(0)))')
+EX (a) unguarded: all at level 0, V NOT prefix (12, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,0)(7,3,0)(2,2,1)', 2, 'j=8', 'V=1', 'v(j)=p(1)')
+EX (a) unguarded: all at level 0, V prefix (13, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,1,0)(5,0,0)(3,2,1)', 2, 'j=9', 'V=p(1)', 'v(j)=p(1)+p(1)')
+EX (a) unguarded: some summand above V, V NOT prefix (19, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,1)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(7,1,0)(5,1,1)(3,2,1)', 2, 'j=14', 'V=1', 'v(j)=p_{p(1)}(0)')
+EX (b) all <= V, some nonzero, V NOT prefix (8, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)', 'j=5 p=4', 'v(p)=1', 'v(j)=p_{1}(0)')
+EX (b) all <= V, some nonzero, V prefix (18, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,1,0)(6,1,0)(2,2,1)(3,2,1)(4,1,0)(5,1,0)(3,2,0)(4,3,1)(5,3,1)(6,1,0)', 'j=15 p=14', 'v(p)=p_{1}(p_{1}(p_{1}(p_{1}(0))))', 'v(j)=p_{1}(p_{1}(p_{1}(p_{1}(0))))+p_{1}(0)')
+EX (b) all at level 0, V NOT prefix (6, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)', 'j=5 p=4', 'v(p)=1', 'v(j)=p(1)')
+EX (b) all at level 0, V prefix (2, '(0,0,0)(1,1,1)', 'j=1 p=0', 'v(p)=0', 'v(j)=p(1)')
+EX (b) some summand above V, V NOT prefix (8, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)', 'j=5 p=4', 'v(p)=1', 'v(j)=p_{1+1}(0)')
+EX (b) some summand above V, V prefix (4, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)', 'j=1 p=0', 'v(p)=0', 'v(j)=p_{1}(0)')
+exit=0
