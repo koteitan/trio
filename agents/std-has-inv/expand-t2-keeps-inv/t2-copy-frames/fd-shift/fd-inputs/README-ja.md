@@ -2,7 +2,7 @@
 
 # fd-inputs
 
-書き換える写しの枠で、`V′` の成分と、状態か `s` の `B + Ω_s` より上の成分を押さえる `V` の成分は、`f(a)` で押さえられる（`FDInW`）
+書き換える写しの枠で、`V` より下の段の、降下の底で吸収される `V′` の加数の成分と、状態か `s` の `B + Ω_s` より上の成分を押さえる `V′` で失われた `V` の成分は、`f(a)` で押さえられる（`FDInWLow`）
 
 状態: 🚨 未証明
 
@@ -10,7 +10,12 @@
 
 `N = M[n]`、`P = M[n − 1]`（`n ≥ 2`、`P` は `Good3`）、`V = v_P(r)`、`V′ = v_N(r + L)`、`f = shf V V′` とする。`i ≥ r` を `P` の守られた列（行 1 で `r` の子孫）とし、枠 `CL P i = Lc ++ c :: R`、`a = v_P(i)`、`pre = spArg(a, 0, Σ_{d ∈ Lc} o_P(d))`、`o_P(c) = ψ_s(y)` で、`V < s` かつ引き金が立つ（`pre < y` かつ `Ω_a < ψ_s(y)`）とする。項 `g` が段 `u` で押さえられるとは、`g ≤ Ω_{f(a)}` か、`g` が `f(a)` の段 `u` の成分以下であることをいう。
 
-`FDInW`（2026-11-18 からの未証明の主張。`B = pre`）:
+`FDInWLow`（2026-11-19 からの未証明の主張。`B = pre`。`a*` と `t` は下の `FDInLow2` のとおり）。段 `u < V` のすべてで:
+
+1. `AbsBase V V′ u a* q` の `V′` の加数 `q` の段 `u` の成分はすべて押さえられる。
+2. （`FDRootWLow`）`B` か `s` の段 `u` の成分 `g` で `g ≤ B + Ω_s` でないものは: 押さえられる `a` の段 `u` の成分 `d` で `g ≤ d`、または、`g ≤ e` となる `V` の段 `u` の成分 `e` のうち `V′` の段 `u` の成分でないものはすべて押さえられる。
+
+これは `FDInW` を与える（`fdInW_of_low`。項の補題 `vDomF_ge`・`vdf_desc` と `comps V V = []` による）。`FDInW`（2026-11-18 から 2026-11-19 までの主張）:
 
 1. （`VDomF V V′ a`）すべての段 `u ≤ f(a)` で、`V′` の段 `u` の成分は押さえられる。
 2. （`FDRootW V V′ a B s`）すべての段 `u ≤ V` と、`g ≤ B + Ω_s` でない `B` か `s` の段 `u` の成分 `g` について: 押さえられる `a` の段 `u` の成分 `d` で `g ≤ d` となるものがある。または、`g ≤ e` となる `V` の段 `u` の成分 `e` はすべて押さえられる。
@@ -25,7 +30,7 @@
 1. `V′` の加数 `q` で、`q < h`、`u < t`、かつ `q` が `t` の加数でないもの（`AbsBase V V′ u a* q`）の、段 `u` の成分は押さえられる。
 2. `V` の段 `u` の成分で、`V′` の段 `u` の成分でないものは押さえられる。
 
-Lean: `FDInW`, `FDRootW`, `T2CopyK FDInW`, `frameDom_retained_lowW2`, `frameDom_sh_rootW`, `fdInW_of_in`, `t2CopyK_FDshAt_of_inW`, `hFD_resW` (`V3TopFDW.lean`); `FDIn`, `T2CopyK FDIn` (`V3ACpFFDIn.lean`); `FDInLow2`, `FDInLow`, `AbsBase`, `desc`, `vdf_desc`, `vDomF_ge`, `fdIn_of_low`, `fdInLow_of_low2`, `hIn_of_low2` (`V3ACpFFDLow.lean`); `VDomF` (`V3RwClSh.lean`), `FDCopyRoot.frameDom_sh_root`, `FDCopyRoot.rootDom_of_seed` (`V3FDCopyRoot.lean`), `KVRA6`, `KG2T`, `t2VRAK_KVRA6_of_in` (`V3ACpFCopyT.lean`)
+Lean: `FDInWLow`, `FDRootWLow`, `fdInW_of_low`, `t2CopyK_FDInW_of_low`, `hInW_of_low`, `translation_order_res40`, `translation_surj_res50`（`V3TopFDLow.lean`）。`FDInW`, `FDRootW`, `T2CopyK FDInW`, `frameDom_retained_lowW2`, `frameDom_sh_rootW`, `fdInW_of_in`, `t2CopyK_FDshAt_of_inW`, `hFD_resW` (`V3TopFDW.lean`); `FDIn`, `T2CopyK FDIn` (`V3ACpFFDIn.lean`); `FDInLow2`, `FDInLow`, `AbsBase`, `desc`, `vdf_desc`, `vDomF_ge`, `fdIn_of_low`, `fdInLow_of_low2`, `hIn_of_low2` (`V3ACpFFDLow.lean`); `VDomF` (`V3RwClSh.lean`), `FDCopyRoot.frameDom_sh_root`, `FDCopyRoot.rootDom_of_seed` (`V3FDCopyRoot.lean`), `KVRA6`, `KG2T`, `t2VRAK_KVRA6_of_in` (`V3ACpFCopyT.lean`)
 
 ## ツリー
 
@@ -33,6 +38,7 @@ Lean: `FDInW`, `FDRootW`, `T2CopyK FDInW`, `frameDom_retained_lowW2`, `frameDom_
 
 ## ポイント
 
+- **2026-11-19 に `FDInWLow` に狭めた**（codex の作業 20。ここで確かめた。`V3TopFDLow.lean`、公理 `propext`、`Classical.choice`、`Quot.sound`）。最上位の定理 `translation_order_res40`・`translation_surj_res50` は `T2CopyK FDInWLow` を取る。残る中身の測定（`../probe_fdinw_low.py`、ログ `../fdinw_low_ext1x_t2.log`、`../fdinw_low_expP_t2_C.log`、`../fdinw_low_graft_family.log`）: 第 1 欄の成分は `ext1x_t2`（書き換える枠 1,954,963 個）で 105 個、`expP_t2_C`（184,890 個）と接いだ族（89,089 個）では 0 個。第 2 欄が要る（第 1 の選択肢が成り立たない）成分は 167・56・2,232 個で、そのどれでも `g` より上の `V` の成分は `V′` で失われていないので、第 2 の選択肢は確かめるものなしに成り立つ。失敗 0。
 - **使う側が 2 つ増えた（2026-11-19、codex の作業 16・17。`V3TopVF.lean`、`V3TopKA.lean`）。** `VSmallRAll` の写しの運びは、同じ枠で `FDInW` を読むようになった: 第 1 欄（`VDomF`）が `σ(s − V)` の中で出会う `V′` の成分を押さえるので、仮定 `hVD`（[v-dom](../../v-dom/README-ja.md)）がなくなった。第 2 欄（`FDRootW`）と `ka_split` が `s − V` の動かない位置の成分を押さえるので、[kag-prefix](../../kag-prefix/README-ja.md) の第 1 欄 `KA`（とその葉 `root-edge`）がなくなった。この葉の主張は変わらない。
 - **2026-11-18 に `FDInW` に言い直した**（codex の作業 15。ここで確かめた。`V3TopFDW.lean`、公理は `propext`・`Classical.choice`・`Quot.sound`）。`frameDom_sh_root` は第 2 欄（`hRoot`）を `frameDom_retained_lowW` の中でだけ読み、そこでも `B` か `s` の成分 `g` について `g ≤ e` となる `V` の成分 `e` についてだけ読む。`g ≤ B + Ω_s` なら何も要らない。`FrameDomW` の `C` はすべて `σB + Ω_{f(s)}` 以上だから。`frameDom_sh_rootW` は `hRoot` の代わりに `FDRootW` をとる `frameDom_sh_root`。`fdInW_of_in`: 前の形から新しい形が出る。`hFD_resW` は `FDInW` と最上位の定理のほかの仮定から `hFD` を出す。最上位の定理 `translation_order_res36`・`translation_surj_res46` は `hFD` の代わりに `T2CopyK FDInW` をとる。
   - 測定（`../probe_fdin_rootw.py`。段は `0`・`V` と、`V`・`V′`・`f(a)`・`a`・`B`・`s` のすべての添字）: 接いだ族で失敗 0（書き換える写しの枠 89,089 個。第 1 欄の成分 1,374,326 個。第 2 欄の成分 `g` 1,905,099 個、そのうち 1,862,703 個は `≤ B + Ω_s`。`../fdin_rootw_graft.log`）。`tmp/claude/ext1x_t2.pkl`（枠 1,954,963 個。`../fdin_rootw_ext1x_t2.log`）・`tmp/claude/expP_t2_C.pkl`（枠 184,890 個。`../fdin_rootw_expP_t2_C.log`）と、`tmp/claude/expP_t2.pkl` の全体（2,460,115 個、枠 12,663,741 個。第 1 欄の成分 63,373,054 個。第 2 欄の成分 `g` 122,631,368 個、そのうち 122,425,781 個は `≤ B + Ω_s`。`../fdin_rootw_expP_t2.log`）でも失敗 0。第 2 欄の第 1 の選択肢だけが成り立つ場合はない。

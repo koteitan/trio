@@ -135,7 +135,7 @@
 | 3 → 4 | [t2-seed-facts](std-has-inv/expand-t2-keeps-inv/t2-below/t2-seed-facts/README-ja.md) | 🧭 | 種の欄 4 つは 1 つの関係 `SeedRelN` から出る（証明済み）。場合 sv では `M` と `M.take x` についての `SVFs2` に帰着した。失敗 0 |
 | 3 → 4 | [t2-absorb](std-has-inv/expand-t2-keeps-inv/t2-below/t2-absorb/README-ja.md) | ❔ | bump の項が下がる bump 型の列でだけ要る。列の実例 4,799,784 個を測って失敗 0 |
 | 3 → 4 | [c2-q-frame](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/README-ja.md) | 🧭 | `C2QCutB`（G3 の切り口）。59,933 組と 652 組で失敗 0。鎖による証明の不変条件を、変わる呼び出しすべてで測った |
-| 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README-ja.md) | ❔ | `FDInW`（2026-11-18 に言い直した。codex の作業 15）: `VDomF` と、`B` か `s` の `B + Ω_s` より上の成分を押さえるところだけで求める `V` の成分。`hFD` はこれに Lean で帰着した（`hFD_resW`。最上位の定理 `res36`・`res46`）。接いだ族（書き換える枠 89,089 個）・`ext1x_t2`（1,954,963 個）・`expP_t2_C`（184,890 個）・`expP_t2` の全体（12,663,741 個）で失敗 0。前の形 `FDIn` は偽だった（成分 480 個） |
+| 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README-ja.md) | ❔ | `FDInWLow`（2026-11-19 に狭めた。codex の作業 20。作業 15 の `FDInW` から）: `V` より下で、吸収される `V′` の加数と、失われた `V` の成分。`hFD`・`hVD`・`KAG2P` の第 1 欄を置き換える（最上位の定理 `res40`・`res50`）。3 つの集合に残るのは第 1 欄の成分 105 個（`ext1x_t2`）だけで、第 2 欄は失われた成分に届かない。`FDInW` そのものは `expP_t2` の全体でも失敗 0 |
 | 3 → 4 | [moving-comps](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/moving-comps/README-ja.md) | ⛔ | `KG3`。`KG2` の制限（86 集合で失敗 0）。道は見つかっていない |
 | 3 → 4 | [c1-top-nokid](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-top-nokid/README-ja.md) | ❔ | `C1TopNoKid`（2026-11-19）: トップの `c₀` は `M.take x` で数える子を持たない。3 つの集合のトップの `c₀` 99,409 個のすべてで、子はすべて bump の子。試していない |
 | 3 → 4 | [c1-lit-untop](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/README-ja.md) | ❔ | `C1LitU`、`C1Lit` の未トップの場合（トップの場合は証明済み、codex の作業 18）。261 個、失敗 0。形（`q − 1` が `c₀` の最後の数える子、切り取りが `o(c₀)` を残す）は測った。試していない |
@@ -206,7 +206,7 @@
       - 🟡 [pair-in-copies](std-has-inv/expand-t2-keeps-inv/sibling-v-le/pair-in-copies/README-ja.md) — 型 `t = 1` の歩で、`M[n]` の写しに届く兄弟の組について `v_N(w) ≤ v_N(u)`（`SibCopyU1`）
     - 🟡 [t2-copy-frames](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/README-ja.md) — `M[n]` の写しの枠が成分の条件を満たす
       - 🟡 [fd-shift](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/README-ja.md) — 本当の写しの枠で、`FrameDom` はシフトで保たれる（`FDshAt`）
-        - 🚨 [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README-ja.md) — 書き換える写しの枠で、`V′` の成分と、状態か `s` の `B + Ω_s` より上の成分を押さえる `V` の成分は、`f(a)` で押さえられる（`FDInW`）
+        - 🚨 [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README-ja.md) — 書き換える写しの枠で、`V` より下の段の、降下の底で吸収される `V′` の加数の成分と、状態か `s` の `B + Ω_s` より上の成分を押さえる `V′` で失われた `V` の成分は、`f(a)` で押さえられる（`FDInWLow`）
       - ✅ [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README-ja.md) — qn の場合: `r` の段での `s′ = v_N(q)` の成分を、直した `vra` の形で（`T2VRAQNDomN`）
       - 🟡 [vra-seed-c](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/README-ja.md) — C の場合: `M[n]` での `r` の枠が `VSmallRAll` の条件を満たす（`T2VRASeedC`）
         - 🟡 [c1-last-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/README-ja.md) — C1 の場合: `M[n]` での `q` の枠は `VSmallRAll` の条件を満たす。`X₁` に現れる `qnS` の成分と、`M.take x` での `r` の段から（`C1Lit`、`C1LevT`）

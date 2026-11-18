@@ -2,7 +2,7 @@
 
 # fd-inputs
 
-at a rewriting copy frame the components of `V′`, and the components of `V` that bound a component of the state or of `s` above `B + Ω_s`, are dominated in `f(a)` (`FDInW`)
+at a rewriting copy frame, below `V`, the components of the summands of `V′` absorbed at the base of the descent, and the components of `V` lost in `V′` that bound a component of the state or of `s` above `B + Ω_s`, are dominated in `f(a)` (`FDInWLow`)
 
 Status: 🚨 open
 
@@ -10,7 +10,12 @@ Status: 🚨 open
 
 `N = M[n]`, `P = M[n − 1]` (`n ≥ 2`, `P` with `Good3`), `V = v_P(r)`, `V′ = v_N(r + L)`, `f = shf V V′`. Let `i ≥ r` be a guarded column of `P` (a descendant of `r` in row 1) with a frame `CL P i = Lc ++ c :: R`, `a = v_P(i)`, `pre = spArg(a, 0, Σ_{d ∈ Lc} o_P(d))`, `o_P(c) = ψ_s(y)`, such that `V < s` and the trigger holds (`pre < y` and `Ω_a < ψ_s(y)`). Say that a term `g` is dominated at the level `u` if `g ≤ Ω_{f(a)}` or `g` is below a component of `f(a)` at `u`.
 
-`FDInW` (the open statement since 2026-11-18; with `B = pre`):
+`FDInWLow` (the open statement since 2026-11-19; with `B = pre`, `a*` and `t` as in `FDInLow2` below). For every level `u < V`:
+
+1. every component at `u` of a summand `q` of `V′` with `AbsBase V V′ u a* q` is dominated;
+2. (`FDRootWLow`) every component `g` of `B` or of `s` at `u` with `g ≤ B + Ω_s` false satisfies: `g ≤ d` for a component `d` of `a` at `u` that is dominated, or every component `e` of `V` at `u` with `g ≤ e` that is not a component of `V′` at `u` is dominated.
+
+It gives `FDInW` (`fdInW_of_low`, by the term lemmas `vDomF_ge`, `vdf_desc` and `comps V V = []`). `FDInW` (the statement from 2026-11-18 to 2026-11-19):
 
 1. (`VDomF V V′ a`) for every level `u ≤ f(a)`, every component of `V′` at `u` is dominated;
 2. (`FDRootW V V′ a B s`) for every level `u ≤ V` and every component `g` of `B` or of `s` at `u` with `g ≤ B + Ω_s` false: `g ≤ d` for a component `d` of `a` at `u` that is dominated, or every component `e` of `V` at `u` with `g ≤ e` is dominated.
@@ -25,7 +30,7 @@ The former form `FDIn` (false on grafted standard matrices, see the points):
 1. every component at `u` of a summand `q` of `V′` with `q < h`, `u < t` and `q` not a summand of `t` is dominated (`AbsBase V V′ u a* q`);
 2. every component of `V` at `u` that is not a component of `V′` at `u` is dominated.
 
-Lean: `FDInW`, `FDRootW`, `T2CopyK FDInW`, `frameDom_retained_lowW2`, `frameDom_sh_rootW`, `fdInW_of_in`, `t2CopyK_FDshAt_of_inW`, `hFD_resW` (`V3TopFDW.lean`); `FDIn`, `T2CopyK FDIn` (`V3ACpFFDIn.lean`); `FDInLow2`, `FDInLow`, `AbsBase`, `desc`, `vdf_desc`, `vDomF_ge`, `fdIn_of_low`, `fdInLow_of_low2`, `hIn_of_low2` (`V3ACpFFDLow.lean`); `VDomF` (`V3RwClSh.lean`), `FDCopyRoot.frameDom_sh_root`, `FDCopyRoot.rootDom_of_seed` (`V3FDCopyRoot.lean`), `KVRA6`, `KG2T`, `t2VRAK_KVRA6_of_in` (`V3ACpFCopyT.lean`)
+Lean: `FDInWLow`, `FDRootWLow`, `fdInW_of_low`, `t2CopyK_FDInW_of_low`, `hInW_of_low`, `translation_order_res40`, `translation_surj_res50` (`V3TopFDLow.lean`); `FDInW`, `FDRootW`, `T2CopyK FDInW`, `frameDom_retained_lowW2`, `frameDom_sh_rootW`, `fdInW_of_in`, `t2CopyK_FDshAt_of_inW`, `hFD_resW` (`V3TopFDW.lean`); `FDIn`, `T2CopyK FDIn` (`V3ACpFFDIn.lean`); `FDInLow2`, `FDInLow`, `AbsBase`, `desc`, `vdf_desc`, `vDomF_ge`, `fdIn_of_low`, `fdInLow_of_low2`, `hIn_of_low2` (`V3ACpFFDLow.lean`); `VDomF` (`V3RwClSh.lean`), `FDCopyRoot.frameDom_sh_root`, `FDCopyRoot.rootDom_of_seed` (`V3FDCopyRoot.lean`), `KVRA6`, `KG2T`, `t2VRAK_KVRA6_of_in` (`V3ACpFCopyT.lean`)
 
 ## Tree
 
@@ -33,6 +38,7 @@ No children. This lemma is a leaf.
 
 ## Points
 
+- **Narrowed on 2026-11-19 to `FDInWLow`** (codex task 20; checked here; `V3TopFDLow.lean`, axioms `propext`, `Classical.choice`, `Quot.sound`). The top theorems `translation_order_res40`, `translation_surj_res50` take `T2CopyK FDInWLow`. What is left, measured (`../probe_fdinw_low.py`, logs `../fdinw_low_ext1x_t2.log`, `../fdinw_low_expP_t2_C.log`, `../fdinw_low_graft_family.log`): field 1 has 105 components on `ext1x_t2` (1,954,963 rewriting frames) and none on `expP_t2_C` (184,890) and on the grafted family (89,089); field 2 is needed (the first alternative fails) at 167, 56 and 2,232 components, and at none of them is a component `e` of `V` above `g` lost in `V′`, so its second alternative holds with nothing to check. 0 failures.
 - **Two more users (2026-11-19, codex tasks 16, 17; `V3TopVF.lean`, `V3TopKA.lean`).** The copy transport of `VSmallRAll` now reads `FDInW` at the same frames: field 1 (`VDomF`) bounds the components of `V′` met inside `σ(s − V)`, so the hypothesis `hVD` ([v-dom](../../v-dom/README.md)) is gone; field 2 (`FDRootW`) with `ka_split` bounds the components of `s − V` at positions that do not move, so the first field `KA` of [kag-prefix](../../kag-prefix/README.md) (and its leaf `root-edge`) is gone. The statement of this leaf is unchanged.
 - **Restated on 2026-11-18 as `FDInW`** (codex task 15; checked here; `V3TopFDW.lean`, axioms `propext`, `Classical.choice`, `Quot.sound`). In `frameDom_sh_root` the second field (`hRoot`) is read only through `frameDom_retained_lowW`, and there only for a component `e` of `V` with `g ≤ e` for a component `g` of `B` or `s`; and `g ≤ B + Ω_s` needs nothing, because every `C` of `FrameDomW` is at least `σB + Ω_{f(s)}`. `frameDom_sh_rootW` is `frameDom_sh_root` with `FDRootW` in place of `hRoot`; `fdInW_of_in`: the old form implies the new one. `hFD_resW` gives `hFD` from `FDInW` and other hypotheses of the top theorems; the top theorems `translation_order_res36`, `translation_surj_res46` take `T2CopyK FDInW` in place of `hFD`.
   - Measured (`../probe_fdin_rootw.py`, levels `0`, `V` and every subscript of `V`, `V′`, `f(a)`, `a`, `B`, `s`): 0 failures on the grafted family (89,089 rewriting copy frames; field 1 1,374,326 components; field 2 1,905,099 components `g`, of which 1,862,703 are `≤ B + Ω_s`; `../fdin_rootw_graft.log`), on `tmp/claude/ext1x_t2.pkl` (1,954,963 frames; `../fdin_rootw_ext1x_t2.log`) on `tmp/claude/expP_t2_C.pkl` (184,890 frames; `../fdin_rootw_expP_t2_C.log`) and on the whole `tmp/claude/expP_t2.pkl` (2,460,115 matrices, 12,663,741 frames; field 1 63,373,054 components; field 2 122,631,368 components `g`, of which 122,425,781 are `≤ B + Ω_s`; `../fdin_rootw_expP_t2.log`). The first alternative of field 2 is never the only one that holds.

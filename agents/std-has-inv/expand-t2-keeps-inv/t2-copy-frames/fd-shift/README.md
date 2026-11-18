@@ -16,7 +16,7 @@ Lean: `FDshAt` (`V3T2VSFC.lean`), `T2CopyK` (`V3RwClCopy.lean`), `qFCo_shK`, `FD
 
 ## Tree
 
-- 🚨 [fd-inputs](fd-inputs/README.md) — at a rewriting copy frame the components of `V′`, and the components of `V` that bound a component of the state or of `s` above `B + Ω_s`, are dominated in `f(a)` (`FDInW`)
+- 🚨 [fd-inputs](fd-inputs/README.md) — at a rewriting copy frame, below `V`, the components of the summands of `V′` absorbed at the base of the descent, and the components of `V` lost in `V′` that bound a component of the state or of `s` above `B + Ω_s`, are dominated in `f(a)` (`FDInWLow`)
 
 Depends on (not a child): [kag-prefix](../kag-prefix/README.md), [t2-below](../../t2-below/README.md), [c2-kids](../../c2-kids/README.md), [c2-root-rel](../../c2-root-rel/README.md)
 

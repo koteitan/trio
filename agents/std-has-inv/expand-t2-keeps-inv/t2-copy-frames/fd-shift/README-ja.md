@@ -16,7 +16,7 @@ Lean: `FDshAt` (`V3T2VSFC.lean`), `T2CopyK` (`V3RwClCopy.lean`), `qFCo_shK`, `FD
 
 ## ツリー
 
-- 🚨 [fd-inputs](fd-inputs/README-ja.md) — 書き換える写しの枠で、`V′` の成分と、状態か `s` の `B + Ω_s` より上の成分を押さえる `V` の成分は、`f(a)` で押さえられる（`FDInW`）
+- 🚨 [fd-inputs](fd-inputs/README-ja.md) — 書き換える写しの枠で、`V` より下の段の、降下の底で吸収される `V′` の加数の成分と、状態か `s` の `B + Ω_s` より上の成分を押さえる `V′` で失われた `V` の成分は、`f(a)` で押さえられる（`FDInWLow`）
 
 依存（子ではない）: [kag-prefix](../kag-prefix/README-ja.md)、[t2-below](../../t2-below/README-ja.md)、[c2-kids](../../c2-kids/README-ja.md)、[c2-root-rel](../../c2-root-rel/README-ja.md)
 
