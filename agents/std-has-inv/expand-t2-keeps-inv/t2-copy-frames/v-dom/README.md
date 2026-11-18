@@ -2,9 +2,9 @@
 
 # v-dom
 
-at each rewriting copy frame, the components of `V′` that occur in `f(s)` are dominated (`VDomN`)
+the hypothesis `hVD` is not needed: the components of `V′` that occur in `f(s)` are bounded by `VDomF`, the first field of `FDInW` (2026-11-19)
 
-Status: 🟡 reduced (proved in Lean from lemmas that are still open)
+Status: ✅ proved
 
 ## Lemma
 
@@ -14,14 +14,15 @@ At a copy frame `(a, Lv, cv)` and a level `u ≤ V` (as supplied by `T2VRAK`), w
 
 Here `V = v_P(r)`, `V′ = v_N(r + L)`, `a = v_P(i)`, `P = M[n − 1]`, `N = M[n]`, `f(x) = V′ + σ(x − V)`, `σ = sh V V′`.
 
-Lean: `VDomN`, `vDomN_of_vDomU`, `t2VRAK_vDomN_of_vDomU`, `KVRA3 = VDomN ∧ KAG2`, `qVRAshK_KVRA3` (`V3T2VRAK3.lean`). In the top theorems: `T2AtV3 (fun M _ => T2VRAK VDomN M)` (the hypothesis `hVD`).
+Lean (since 2026-11-19): `KVF`, `qVRAshK_KVF`, `t2VRAK_KVF_of`, `t2_small_of_framesVF`, `translation_order_res37`, `translation_surj_res47` (`V3TopVF.lean`). The former statement: `VDomN`, `vDomN_of_vDomU`, `t2VRAK_vDomN_of_vDomU`, `KVRA3 = VDomN ∧ KAG2`, `qVRAshK_KVRA3` (`V3T2VRAK3.lean`). In the top theorems: `T2AtV3 (fun M _ => T2VRAK VDomN M)` (the hypothesis `hVD`).
 
 ## Tree
 
-- 🚨 [shifted-tail](shifted-tail/README.md) — the nested subscripts of `s − V` with a low head keep a prefix of `V′` inside the one kept by `f(a)` (`NestedKeepLow`)
+- ✅ [shifted-tail](shifted-tail/README.md) — the statement `NestedKeepLow` is not needed (2026-11-19; see v-dom)
 
 ## Points
 
+- **Not needed (2026-11-19, codex task 16; checked here; `V3TopVF.lean`, axioms `propext`, `Classical.choice`, `Quot.sound`).** The copy transport reads this bound only for a component `g` of `f(s)` at `u ≤ V` that comes from `V′`: either `g` is in the prefix of `V′` kept in `f(s)`, which `f(a)` keeps too (`VDomP.retained_comps`, no hypothesis), or `g` is met inside `σ(s − V)` and is a component of a prefix of `V′` (`VDomP.keep_prefix`). In the second case `VDomF V V′ a` gives `g ≤ Ω_{f(a)} ≤ Ω_{f(s)}` or `g ≤ d` for a component `d` of `f(a)` at `u`. `VDomF` is the first field of `FDInW` ([fd-inputs](../fd-shift/fd-inputs/README.md)), asked under the premises that this branch has (`cv = ψ_s(y)`, `V < s`, the trigger in `P`). So the transport `qVRAshK_KVF` takes `KVF = (VDomF at the rewriting frames) ∧ KAG2` (`t2VRAK_KVF_of`, `t2_small_of_framesVF`), and the top theorems `translation_order_res37`, `translation_surj_res47` are `res36`, `res46` without `hVD`. The statement `VDomN` and the child `shifted-tail` are kept below as a record.
 - **Restated on 2026-11-17.** The old statement `VDomU` (`g ≤ Ω_{f(a)}`, `g ≤ σB` or below a component of `f(a)`, for every component of `V′` at every copy frame) is false on the grafted family: 476 failing components among 2,645,323 (`../../../probe_vdu_graft.py`, `vdu_graft.log`, `vdu_graft2.log` in `agents/std-has-inv`). All 476 are at copy frames that do not rewrite (`V < s` fails, so the child is not moved by the copy); its only user never reads them there.
 - `VDomN` is exactly what the only user reads. `qVRAshK_KVRA3` (`V3T2VRAK3.lean`) moves `QVRAt` of a frame of `P` to the copied frame of `N`. It reads the bound only in the branch `V < s` (the other branch is a contradiction), after it has the trigger and the high part of the shifted child, and only for the components of `f(s) = V′ + σ(s − V)` that come from `V′` (the prefix of `V′` kept by `add`, and the summands of `V′` met inside `σ(s − V)`, `comps_sh_levA`). Its conclusion is the repaired `QVRAt` at `f(s)`, so the first alternative is `Ω_{f(s)}` and the weak alternative `σB + Ω_{f(s)}` is allowed below the own level. `VDomU` implies `VDomN` (`vDomN_of_vDomU`, because `Ω_{f(a)} ≤ Ω_{f(s)}`).
 - Measured on the grafted family (`../../../probe_vdu_need.py`, `vdu_need_graft.log`; 162,926 standard matrices, `n = 2, 3`): 678,685 components at the frames the user reads, all of them components of `f(s)`; 0 failures of `VDomN`.

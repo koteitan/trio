@@ -2,9 +2,9 @@
 
 # shifted-tail
 
-頭の低い `s − V` の入れ子の添字は、`f(a)` が残す先頭部分の中に収まる `V′` の先頭部分を残す（`NestedKeepLow`）
+主張 `NestedKeepLow` は要らない（2026-11-19。v-dom を見よ）
 
-状態: 🚨 未証明
+状態: ✅ 証明済み
 
 ## 補題
 
@@ -22,6 +22,7 @@ Lean: `NestedKeepLow`, `VDomNested`, `nestedSubs`, `nestedKeep_of_low`, `keep_sh
 
 ## ポイント
 
+- **要らない（2026-11-19）。** 親の仮定 `hVD` を最上位の定理から除いた（codex の作業 16、`V3TopVF.lean`。[v-dom](../README-ja.md) を見よ）: 入れ子の添字で注入される成分は `V′` の成分で、`VDomF`（`FDInW` の第 1 欄）がそれを押さえる。下の主張（`NestedKeepLow`、このディレクトリの前の補題）と測定は記録として残す。測ったすべての場合で成り立っていた。
 - **2026-11-17 に言い直した（codex の作業 13。ここで確かめた）。** `comps_sh_levA` の第 3 の場合の成分を、それを持ち込んだ入れ子の添字 `t` と、`keep(V′, σ(t − V))` の加数まで追う（`comps_sh_levA_keep`・`comps_sh_levA_nested_summand`）。ほかの成分は、使う側で `QVRAt` と `KG` が押さえる。`t − V` の頭が `V` より上なら `keep(V′, σ(t − V)) = 0`（`keep_sh_eq_z_of_moving_head`）なので、残るのは頭の低い入れ子の添字だけ。写しの機構 `qVRAshK_KVNested` は、`f(s)` に残る先頭部分と同じく `d = g` で閉じる。
 - **前件は起きる**（2026-11-18）。接いだ族には実例がない（`agents/std-has-inv` の `../../../../probe_nestedkeep.py`、`nestedkeep_graft.log`: `V < a` の枠 39,246 個で、頭が `V` 以下の入れ子の添字は現れない）。しかし `tmp/claude/ext1x_t2.pkl`（1 列伸ばした段 `t = 2` の行列 225,514 個）にはある: 枠 126 個、頭の低い入れ子の添字 528 個で、そのすべてで `NestedKeepLow` は成り立つ（`nestedkeep_ext1x_t2.log`）。`tmp/claude/expP_t2_C.pkl`（92,388 個）にはない（`nestedkeep_expP_t2_C.log`）。最小の枠: `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(5,1,0)(4,2,0)(5,3,1)(6,3,1)(7,1,0)(7,1,0)(1,1,1)`、`n = 2`、列 `i = 5`、子 `c = 6`: `V = 0`、`a = ω`、`s = ψ_ω(ψ_ω(ψ_ω(0)))`。入れ子の添字 `t = ω` は `t − V = ω` で段 `0`、`t − V = a − V` なので `keep(V′, σ(t − V)) = keep(V′, σ(a − V))`。なので前件が起きないことは示せない。先頭部分の関係を示さなければならない。
   - そこでなぜ成り立つか（`probe_nested_head.py`・`probe_nested_keepz.py`。`nested_head_ext1x_t2.log`・`nested_keepz_ext1x_t2.log`）: 頭の低い入れ子の添字 528 個はすべて `V = 0` で、そのすべてで `keep(V′, σ(t − V)) = 0`（`KeepZ`: `σ(t − V)` の頭が `V′` の先頭の加数より上。例では `V′ = 1`、`t = ω`）。頭の比較では出ない: `head(t − V) ≥ head(a − V)` は 396 個で偽。そこでは `a − V` の頭が `V` より上なので、`keep(V′, σ(a − V)) = 0` でもある。`t − V = a − V` が 84 個、`a − V` が `t − V` の真の先頭部分が 48 個、どちらでもないものが 396 個。`V = 0`、`V′ = 1` なら、`KeepZ` は「`t` の頭が `1` でない」と同じ。下の項だけの反例はちょうど `t − V = 1` である。

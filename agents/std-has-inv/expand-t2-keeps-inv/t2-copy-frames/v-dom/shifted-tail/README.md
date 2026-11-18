@@ -2,9 +2,9 @@
 
 # shifted-tail
 
-the nested subscripts of `s − V` with a low head keep a prefix of `V′` inside the one kept by `f(a)` (`NestedKeepLow`)
+the statement `NestedKeepLow` is not needed (2026-11-19; see v-dom)
 
-Status: 🚨 open
+Status: ✅ proved
 
 ## Lemma
 
@@ -22,6 +22,7 @@ No children. This lemma is a leaf.
 
 ## Points
 
+- **Not needed (2026-11-19).** The parent hypothesis `hVD` is dropped from the top theorems (codex task 16, `V3TopVF.lean`; see [v-dom](../README.md)): at the nested subscripts the injected components are components of `V′`, and `VDomF` (the first field of `FDInW`) bounds them. The statement below (`NestedKeepLow`, the old lemma of this directory) and the measurements are kept as a record; it held at every measured instance.
 - **Restated on 2026-11-17 (codex task 13; checked here).** The components of the third case of `comps_sh_levA` are traced to the nested subscript `t` that introduced them and to a summand of `keep(V′, σ(t − V))` (`comps_sh_levA_keep`, `comps_sh_levA_nested_summand`); the other components are bounded by `QVRAt` and `KG` in the user. If the head of `t − V` is above `V`, `keep(V′, σ(t − V)) = 0` (`keep_sh_eq_z_of_moving_head`), so only the low nested subscripts are left. The copy engine `qVRAshK_KVNested` then closes with `d = g`, as for the kept prefix of `f(s)`.
 - **The premise occurs** (2026-11-18). On the grafted family it has no instance (`../../../../probe_nestedkeep.py`, `nestedkeep_graft.log` in `agents/std-has-inv`: at the 39,246 frames with `V < a`, no nested subscript has its head at or below `V`), but on `tmp/claude/ext1x_t2.pkl` (225,514 matrices of type `t = 2` with one column more) it has: 126 frames, 528 low nested subscripts, and `NestedKeepLow` holds at all of them (`nestedkeep_ext1x_t2.log`); on `tmp/claude/expP_t2_C.pkl` (92,388 matrices) none (`nestedkeep_expP_t2_C.log`). Smallest frame: `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(5,1,0)(4,2,0)(5,3,1)(6,3,1)(7,1,0)(7,1,0)(1,1,1)`, `n = 2`, column `i = 5`, child `c = 6`: `V = 0`, `a = ω`, `s = ψ_ω(ψ_ω(ψ_ω(0)))`; the nested subscript `t = ω` has `t − V = ω` at level `0`, and `keep(V′, σ(t − V)) = keep(V′, σ(a − V))` because `t − V = a − V`. So a proof that the premise does not occur is not possible; the prefix relation has to be proved.
   - How it holds there (`probe_nested_head.py`, `probe_nested_keepz.py`; `nested_head_ext1x_t2.log`, `nested_keepz_ext1x_t2.log`): all 528 low nested subscripts have `V = 0`, and at all of them `keep(V′, σ(t − V)) = 0` (`KeepZ`: the head of `σ(t − V)` is above the first summand of `V′`; in the example `V′ = 1` and `t = ω`). Comparing heads does not work: `head(t − V) ≥ head(a − V)` fails at 396 of them, where `a − V` has a head above `V` and so `keep(V′, σ(a − V)) = 0` too. `t − V = a − V` at 84, `a − V` a proper prefix of `t − V` at 48, neither at 396. With `V = 0` and `V′ = 1`, `KeepZ` says that the head of `t` is not `1`; the term counterexample below is exactly `t − V = 1`.

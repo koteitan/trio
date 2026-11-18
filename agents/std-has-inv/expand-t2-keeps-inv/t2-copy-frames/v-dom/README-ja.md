@@ -2,9 +2,9 @@
 
 # v-dom
 
-書き換わる写しの枠で、`f(s)` に現れる `V′` の成分は押さえられる（`VDomN`）
+仮定 `hVD` は要らない: `f(s)` に現れる `V′` の成分は、`FDInW` の第 1 欄 `VDomF` で押さえられる（2026-11-19）
 
-状態: 🟡 帰着済み（まだ未証明の補題から Lean で証明済み）
+状態: ✅ 証明済み
 
 ## 補題
 
@@ -14,14 +14,15 @@
 
 ここで `V = v_P(r)`、`V′ = v_N(r + L)`、`a = v_P(i)`、`P = M[n − 1]`、`N = M[n]`、`f(x) = V′ + σ(x − V)`、`σ = sh V V′`。
 
-Lean: `VDomN`, `vDomN_of_vDomU`, `t2VRAK_vDomN_of_vDomU`, `KVRA3 = VDomN ∧ KAG2`, `qVRAshK_KVRA3` (`V3T2VRAK3.lean`)。最上位の定理では `T2AtV3 (fun M _ => T2VRAK VDomN M)`（仮定 `hVD`）。
+Lean（2026-11-19 から）: `KVF`, `qVRAshK_KVF`, `t2VRAK_KVF_of`, `t2_small_of_framesVF`, `translation_order_res37`, `translation_surj_res47`（`V3TopVF.lean`）。前の主張: `VDomN`, `vDomN_of_vDomU`, `t2VRAK_vDomN_of_vDomU`, `KVRA3 = VDomN ∧ KAG2`, `qVRAshK_KVRA3` (`V3T2VRAK3.lean`)。最上位の定理では `T2AtV3 (fun M _ => T2VRAK VDomN M)`（仮定 `hVD`）。
 
 ## ツリー
 
-- 🚨 [shifted-tail](shifted-tail/README-ja.md) — 頭の低い `s − V` の入れ子の添字は、`f(a)` が残す先頭部分の中に収まる `V′` の先頭部分を残す（`NestedKeepLow`）
+- ✅ [shifted-tail](shifted-tail/README-ja.md) — 主張 `NestedKeepLow` は要らない（2026-11-19。v-dom を見よ）
 
 ## ポイント
 
+- **要らない（2026-11-19、codex の作業 16。ここで確かめた。`V3TopVF.lean`、公理 `propext`、`Classical.choice`、`Quot.sound`）。** 写しの運びがこの上界を読むのは、`f(s)` の段 `u ≤ V` の成分 `g` で `V′` から来るものだけ。`g` は、`f(s)` が残す `V′` の先頭部分にあって `f(a)` もそれを残す（`VDomP.retained_comps`、仮定なし）か、`σ(s − V)` の中で出会う `V′` の先頭部分の成分（`VDomP.keep_prefix`）。後者では `VDomF V V′ a` が `g ≤ Ω_{f(a)} ≤ Ω_{f(s)}` か、`f(a)` の段 `u` の成分 `d` で `g ≤ d` を与える。`VDomF` は `FDInW`（[fd-inputs](../fd-shift/fd-inputs/README-ja.md)）の第 1 欄で、この場合分けの持つ前提（`cv = ψ_s(y)`、`V < s`、`P` での引き金）のもとで求められている。なので運び `qVRAshK_KVF` は `KVF =（書き換える枠での VDomF）∧ KAG2` を取り（`t2VRAK_KVF_of`、`t2_small_of_framesVF`）、最上位の定理 `translation_order_res37`・`translation_surj_res47` は `res36`・`res46` から `hVD` を除いたもの。主張 `VDomN` と子 `shifted-tail` は記録として下に残す。
 - **2026-11-17 に言い直した。** 前の主張 `VDomU`（すべての写しの枠で、`V′` のすべての成分が `g ≤ Ω_{f(a)}`、`g ≤ σB`、または `f(a)` の成分以下）は、接いだ行列の族で偽: 成分 2,645,323 個のうち 476 個で破れる（`agents/std-has-inv` の `../../../probe_vdu_graft.py`、`vdu_graft.log`、`vdu_graft2.log`）。476 個はすべて書き換わらない写しの枠（`V < s` でなく、子は写しで動かない）にあり、使う側はそこを読まない。
 - `VDomN` は、ただ 1 つの使う側が読むものそのものである。`qVRAshK_KVRA3`（`V3T2VRAK3.lean`）は、`P` の枠の `QVRAt` を `N` の写した枠へ運ぶ。上界を読むのは `V < s` の場合だけで（もう一方は矛盾）、ずらした子の書き換えの条件と高い部分を得たあと、`f(s) = V′ + σ(s − V)` の成分のうち `V′` から来るもの（`add` で残る `V′` の先頭部分と、`σ(s − V)` の中に出てくる `V′` の加数。`comps_sh_levA`）だけに対してである。結論は `f(s)` での直した `QVRAt` なので、第 1 の選択肢は `Ω_{f(s)}` で、自分の段より下では弱い選択肢 `σB + Ω_{f(s)}` が許される。`VDomU` から `VDomN` が出る（`vDomN_of_vDomU`。`Ω_{f(a)} ≤ Ω_{f(s)}` による）。
 - 接いだ行列の族で測った（`../../../probe_vdu_need.py`、`vdu_need_graft.log`。標準形 162,926 個、`n = 2, 3`）: 使う側が読む枠の成分は 678,685 個で、どれも `f(s)` の成分。`VDomN` の失敗は 0。
