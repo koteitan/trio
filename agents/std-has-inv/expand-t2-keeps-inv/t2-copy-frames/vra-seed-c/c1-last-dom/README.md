@@ -17,7 +17,7 @@ Lean: `T2VRACDomT`, `t2VRASeedCLast_of_dom` (`V3ACpFSeedCDom.lean`), `qnS`, `t2X
 ## Tree
 
 - 🚨 [c1-top-nokid](c1-top-nokid/README.md) — case C1: a topped last counted child `c₀` of `r` in `M.take x` has no counted child (`C1TopNoKid`)
-- 🚨 [c1-lit-untop](c1-lit-untop/README.md) — case C1 with `c₀` not topped: the components of `qnS` at the levels of `r` in `M.take x` are components of `V` or of `X₁` (`C1LitU`)
+- 🟡 [c1-lit-untop](c1-lit-untop/README.md) — case C1 with `c₀` not topped: the components of `qnS` at the levels of `r` in `M.take x` are components of `V` or of `X₁` (`C1LitU`)
 - 🚨 [c1-lev-t](c1-lev-t/README.md) — case C1: the path levels `u ≤ V` of `r` in `M[n]` are levels of `r` in `M.take x` (`C1LevT`)
 
 ## Points

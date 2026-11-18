@@ -106,14 +106,16 @@ How far an open lemma has been tried. This is separate from the status mark: eve
      replaced by `C1TopNoKid`, `C1LitU`, `C1LevT` and `T2VRASeedCLast2` (codex task 19): top theorems
      `translation_order_res39`, `translation_surj_res49` (`V3TopC1.lean`); the leaf `c1-last-dom` became a node with three
      narrower leaves. Finally `fd-inputs` is narrowed to `FDInWLow` by the term lemmas of `V3ACpFFDLow.lean` (codex task 20):
-     top theorems `translation_order_res40`, `translation_surj_res50` (`V3TopFDLow.lean`).
+     top theorems `translation_order_res40`, `translation_surj_res50` (`V3TopFDLow.lean`). And `C1LitU` is proved from the shape
+     fact `C1UntopShape` and decP (codex task 21): top theorems `translation_order_res41`, `translation_surj_res51`
+     (`V3TopC1U.lean`).
 4. **Prove the leaves**, in groups that share material:
    - surjectivity: `c1-rules`, `c2-base`;
    - `t = 0`: `abs-weak`, `s2-comp`, `s2-seed-abs`, `s3-comp`, `s3-seed-abs`;
    - `t = 1`: `t1-qr-inputs`, `keep-upg`, `qn-bad-calls`, `qn-closure-frames`, `qn-carry`;
    - over all standard matrices: `frame-qn`, `frame-leaf`, `hard-gap`, `bump-weak-src`, `bump-abs`, `upg-abs`;
    - `t = 2`: `t2-seed-facts`, `t2-absorb`, `c2-q-frame`; `fd-inputs`,
-     `moving-comps`; `c1-top-nokid`, `c1-lit-untop`, `c1-lev-t`, `c2-last-frame`, `copy-levels`.
+     `moving-comps`; `c1-top-nokid`, `c1-untop-shape`, `c1-lev-t`, `c2-last-frame`, `copy-levels`.
 5. **Goal.** When no 🚨 and no ❌ is left, the two top theorems have no hypothesis, and `eval` is an order
    isomorphism.
 
@@ -148,7 +150,7 @@ step 4.
 | 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README.md) | ❔ | `FDInWLow` (narrowed 2026-11-19, codex task 20, from `FDInW` of task 15): below `V`, the absorbed summands of `V′` and the lost components of `V`. It replaces `hFD`, `hVD` and the first field of `KAG2P` (top theorems `res40`, `res50`). Left on three sets: 105 components of field 1 (`ext1x_t2`), field 2 never reaches a lost component; `FDInW` itself had 0 failures also on the whole `expP_t2` |
 | 3 → 4 | [moving-comps](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/moving-comps/README.md) | ⛔ | `KG3`, a restriction of `KG2` (0 failures on the 86 sets); no route found |
 | 3 → 4 | [c1-top-nokid](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-top-nokid/README.md) | ❔ | `C1TopNoKid` (2026-11-19): a topped `c₀` has no counted child in `M.take x`; at all 99,409 topped `c₀` of three sets every child is a bump child. Not tried |
-| 3 → 4 | [c1-lit-untop](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/README.md) | ❔ | `C1LitU`, the untopped case of `C1Lit` (the topped case is proved, codex task 18); 261 matrices, 0 failures; the shape (`q − 1` the last counted child of `c₀`, a cut that keeps `o(c₀)`) is measured. Not tried |
+| 3 → 4 | [c1-untop-shape](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/c1-untop-shape/README.md) | ❔ | `C1UntopShape` (2026-11-19, codex task 21): for an untopped `c₀`, `q − 1` is its last child, counted, and upgrades to `q`; with decP it gives `C1LitU`. Holds at all 261 instances. Not tried |
 | 3 → 4 | [c1-lev-t](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lev-t/README.md) | ❔ | `C1LevT`: the path levels `u ≤ V` of `r` in `M[n]` are levels of `r` in `M.take x`; 0 failures (also 184,776 cases on `expP_t2_C`). Not tried |
 | 3 → 4 | [c2-last-frame](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c2-last-frame/README.md) | ❔ | 922 pairs, 0 failures; not reducible to `M` alone in the way of `c1-last-dom`. No proof attempted |
 | 3 → 4 | [copy-levels](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/esc-with-vra/copy-levels/README.md) | ❔ | Which frames rewrite along the path; 184,452 + 190,795 pairs, 0 exceptions. Reduced in Lean to two narrower residuals: the path levels of the copy root (`T2VRACopyLevRt2`) and an unguarded column below a guarded one (`T2VRACopyLevU`) |
@@ -223,7 +225,8 @@ The whole tree (every other README lists only its direct children):
       - 🟡 [vra-seed-c](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/README.md) — case C: the frames of `r` in `M[n]` satisfy the condition of `VSmallRAll` (`T2VRASeedC`)
         - 🟡 [c1-last-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/README.md) — case C1: the frame of `q` in `M[n]` satisfies the condition of `VSmallRAll`, from the components of `qnS` in `X₁` and the levels of `r` in `M.take x` (`C1Lit`, `C1LevT`)
           - 🚨 [c1-top-nokid](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-top-nokid/README.md) — case C1: a topped last counted child `c₀` of `r` in `M.take x` has no counted child (`C1TopNoKid`)
-          - 🚨 [c1-lit-untop](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/README.md) — case C1 with `c₀` not topped: the components of `qnS` at the levels of `r` in `M.take x` are components of `V` or of `X₁` (`C1LitU`)
+          - 🟡 [c1-lit-untop](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/README.md) — case C1 with `c₀` not topped: the components of `qnS` at the levels of `r` in `M.take x` are components of `V` or of `X₁` (`C1LitU`)
+            - 🚨 [c1-untop-shape](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/c1-untop-shape/README.md) — case C1 with `c₀` not topped: `q − 1` is the last child of `c₀` in `M.take x`, it is counted, and it upgrades to `q` (`C1UntopShape`)
           - 🚨 [c1-lev-t](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lev-t/README.md) — case C1: the path levels `u ≤ V` of `r` in `M[n]` are levels of `r` in `M.take x` (`C1LevT`)
         - 🚨 [c2-last-frame](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c2-last-frame/README.md) — case C2: the frame of `q` in `M[n]` satisfies the condition of `VSmallRAll` (`T2VRASeedCLast2`)
       - 🟡 [vra-copy-esc](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/README.md) — a component of a copy frame that escapes the three bounds lies at a level of the source column (`T2VRACopyEsc2`)
@@ -256,7 +259,7 @@ The whole tree (every other README lists only its direct children):
 
 ## Points
 
-- State on 2026-11-19. The top theorems are `translation_order_res40` and `translation_surj_res50` (`V3TopFDLow.lean`): `res39`, `res49` with `T2CopyK FDInWLow` in place of `T2CopyK FDInW` (`hInW_of_low`). Full build green (1627 jobs). Before that: `translation_order_res39` and `translation_surj_res49` (`V3TopC1.lean`): `res38`, `res48` with `hSC` replaced by `C1TopNoKid`, `C1LitU`, `C1LevT`, `T2VRASeedCLast2` (`hSC_res_c1`). Before that: `translation_order_res38` and `translation_surj_res48` (`V3TopKA.lean`): `res37`, `res47` with `T2VRAK KG3` in place of `T2VRAK KAG2P` (the copy transport `qVRAshK_KVW` reads `FDInW` and `KG2` only). Before that: `translation_order_res37` and `translation_surj_res47` (`V3TopVF.lean`): `res36`, `res46` without `hVD` (the copy transport `qVRAshK_KVF` reads `VDomF` from `FDInW`). Before that: `translation_order_res36` and `translation_surj_res46` (`V3TopFDW.lean`): `res35`, `res45` with `hFD` replaced by `T2CopyK FDInW` (`hFD_resW`). Before that: `translation_order_res35` and `translation_surj_res45` (`V3TopNested.lean`; `res33`, `res43` of `V3TopQR.lean` with `hVD` narrowed to `VDomTailN` (`res34`, `res44`) and then to `VDomNested`),
+- State on 2026-11-19. The top theorems are `translation_order_res41` and `translation_surj_res51` (`V3TopC1U.lean`): `res40`, `res50` with `C1UntopShape` in place of `C1LitU` (`c1LitU_of`). Full build green (1628 jobs). Before that: `translation_order_res40` and `translation_surj_res50` (`V3TopFDLow.lean`): `res39`, `res49` with `T2CopyK FDInWLow` in place of `T2CopyK FDInW` (`hInW_of_low`). Before that: `translation_order_res39` and `translation_surj_res49` (`V3TopC1.lean`): `res38`, `res48` with `hSC` replaced by `C1TopNoKid`, `C1LitU`, `C1LevT`, `T2VRASeedCLast2` (`hSC_res_c1`). Before that: `translation_order_res38` and `translation_surj_res48` (`V3TopKA.lean`): `res37`, `res47` with `T2VRAK KG3` in place of `T2VRAK KAG2P` (the copy transport `qVRAshK_KVW` reads `FDInW` and `KG2` only). Before that: `translation_order_res37` and `translation_surj_res47` (`V3TopVF.lean`): `res36`, `res46` without `hVD` (the copy transport `qVRAshK_KVF` reads `VDomF` from `FDInW`). Before that: `translation_order_res36` and `translation_surj_res46` (`V3TopFDW.lean`): `res35`, `res45` with `hFD` replaced by `T2CopyK FDInW` (`hFD_resW`). Before that: `translation_order_res35` and `translation_surj_res45` (`V3TopNested.lean`; `res33`, `res43` of `V3TopQR.lean` with `hVD` narrowed to `VDomTailN` (`res34`, `res44`) and then to `VDomNested`),
   in the namespace `Ytosk.V3Main.SeedPF`. They are `translation_order_res30` (`V3KAG2Prefix.lean`) and
   `translation_surj_res40` (`V3LbT2Asm.lean`; it replaced `translation_surj_res39` of `V3LBT0B.lean`) without the
   hypothesis `T2VRAQNDom` (`res31`, `res41`, `V3TopQNN.lean`) and with the seed bundle `SeedVFResV3R22` (no field

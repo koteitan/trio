@@ -17,7 +17,7 @@ Lean: `T2VRACDomT`, `t2VRASeedCLast_of_dom` (`V3ACpFSeedCDom.lean`), `qnS`, `t2X
 ## ツリー
 
 - 🚨 [c1-top-nokid](c1-top-nokid/README-ja.md) — C1 の場合: `M.take x` での `r` の最後の数える子 `c₀` がトップなら、`c₀` は数える子を持たない（`C1TopNoKid`）
-- 🚨 [c1-lit-untop](c1-lit-untop/README-ja.md) — `c₀` がトップでない C1 の場合: `M.take x` での `r` の段の `qnS` の成分は、`V` か `X₁` の成分（`C1LitU`）
+- 🟡 [c1-lit-untop](c1-lit-untop/README-ja.md) — `c₀` がトップでない C1 の場合: `M.take x` での `r` の段の `qnS` の成分は、`V` か `X₁` の成分（`C1LitU`）
 - 🚨 [c1-lev-t](c1-lev-t/README-ja.md) — C1 の場合: `M[n]` での `r` の道の段 `u ≤ V` は、`M.take x` での `r` の段（`C1LevT`）
 
 ## ポイント
