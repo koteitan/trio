@@ -2,7 +2,8 @@
 (2026-11-19; the C1 analogue is C1Lit.)  C2 matrices (q = P_0(x) != r, q not the last counted child of r,
 upg M (x - 1) != none), n = 2, 3.  B_N = the state of r before q in N (CL_N(r) = CL_M(r) ++ [q]).  Per level u <= V
 of r in N and component g of W at u: 'lit B' (g is a component of B_N at u), 'lit V', 'le B' (only g <= B_N),
-'NONE'; and whether the frame of q in N rewrites.  Also: which column upgrades to q in N, and whether v_N(q) = qnS.
+'NONE'; and whether the frame of q in N rewrites.  Also per level: 'closed' (every component of B_N at u is <= B_N),
+and per pair: whether W is a subterm of v_N(c0) (c0 the last counted child of r in M) and whether c0 is topped in M.  Also: which column upgrades to q in N, and whether v_N(q) = qnS.
 usage: nice -n 15 python3 probe_c2lit.py FAMILY.pkl [NPROC]"""
 import sys, pickle, collections
 for p in ['/home/koteitan/proofs/trio/tmp/claude', '/home/koteitan/proofs/trio/tools',
@@ -47,8 +48,17 @@ def measure(M):
         cnt['upgrade sources of q in N: %s' % ('none' if not srcs else ('q-1' if srcs == [q - 1] else 'other'))] += 1
         trig = lt(B, y) and lt((V, Z, Z), (s, y, Z))
         UN = [u for u in pN[r] | {CN.v(r)} if not lt(V, u)]
+        c0 = clM[-1] if clM else None
+        if c0 is not None:
+            st = set(); stack = [CN.v(c0)]
+            while stack:
+                t = stack.pop()
+                while t:
+                    st.add((t[0], t[1], Z)); st.add(t); stack.append(t[0]); stack.append(t[1]); t = t[2]
+            cnt['W in v_N(c0): %s, c0 topped in M: %s' % (W in st, C.e.topped(c0))] += 1
         for u in UN:
             cB, cV = comps(u, B), comps(u, V)
+            key = 'B_N closed at u: %s' % all(le(g, B) for g in cB); cnt[key] += 1; keep(ex, key, (len(M), ms(M), n, 'u', Y.tstr(u)))
             for g in comps(u, W):
                 k = 'lit B' if g in cB else ('lit V' if g in cV else ('le B' if le(g, B) else 'NONE'))
                 key = 'trig %s: %s' % (trig, k); cnt[key] += 1; keep(ex, key, (len(M), ms(M), n, 'u', Y.tstr(u), 'g', Y.tstr(g)))
