@@ -94,6 +94,8 @@ How far an open lemma has been tried. This is separate from the status mark: eve
      leaves `hard-gap`, `bump-weak-src`, `bump-abs`, `upg-abs` (`dropleaves_graft.log`): their probes classify and
      find no failure, except that the route `UpgSide` of `upg-abs` fails at 59 instances that are vacuous for the
      lemma. Every open leaf has now been run on the family.
+   - 2026-11-18: `fd-inputs` is restated as `FDInW` (0 failures on the family and on `ext1x_t2`, `expP_t2_C`), and
+     `hFD` is reduced to it in Lean: top theorems `translation_order_res36`, `translation_surj_res46` (`V3TopFDW.lean`).
 4. **Prove the leaves**, in groups that share material:
    - surjectivity: `c1-rules`, `c2-base`;
    - `t = 0`: `abs-weak`, `s2-comp`, `s2-seed-abs`, `s3-comp`, `s3-seed-abs`;
@@ -132,8 +134,8 @@ step 4.
 | 3 → 4 | [t2-seed-facts](std-has-inv/expand-t2-keeps-inv/t2-below/t2-seed-facts/README.md) | 🧭 | The four seed fields follow from one relation `SeedRelN` (proved); in case sv reduced to `SVFs2` about `M` and `M.take x`; 0 failures |
 | 3 → 4 | [t2-absorb](std-has-inv/expand-t2-keeps-inv/t2-below/t2-absorb/README.md) | ❔ | Needed only at bump-type columns whose bump term goes down; 4,799,784 column instances measured, 0 failures |
 | 3 → 4 | [c2-q-frame](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/README.md) | 🧭 | `C2QCutB` (a G3 cut); 59,933 pairs plus 652, 0 failures; the invariant of a chain proof is measured at every changed call |
-| 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README.md) | ⛔ | **False on the grafted family** (480 components, 2026-11-17), while its parent `FDshAt` holds there; restate the reduction of `hFD` under `FrameDomW`. Before: | `FDIn` from `FDInLow2` (proved for terms); it would replace `hFD`, `hVD` and the first field of `hAGP`; 0 failures on 71,373 + 190,874 frames |
-| 3 → 4 | [shifted-tail](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/shifted-tail/README.md) | 🧭 | `NestedKeepLow`, what is left of `VDomN` (codex tasks 12, 13): the nested subscripts of `s − V` whose head is at or below `V`. No such subscript occurs on the grafted family; a proof that none occurs closes `hVD` (codex task 14) |
+| 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README.md) | ❔ | `FDInW` (restated 2026-11-18, codex task 15): `VDomF`, and the components of `V` asked only where they bound a component of `B` or `s` above `B + Ω_s`. `hFD` is reduced to it in Lean (`hFD_resW`; top theorems `res36`, `res46`). 0 failures on the grafted family (89,089 rewriting frames), `ext1x_t2` (1,954,963) and `expP_t2_C` (184,890). The former form `FDIn` was false (480 components) |
+| 3 → 4 | [shifted-tail](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/shifted-tail/README.md) | 🧭 | `NestedKeepLow`, what is left of `VDomN` (codex tasks 12, 13): the nested subscripts of `s − V` whose head is at or below `V`. None on the grafted family, but 528 at 126 frames of `ext1x_t2`, where it holds; so the prefix relation itself has to be proved (2026-11-18). False for terms alone (codex task 14) |
 | 3 → 4 | [root-edge](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge/README.md) | ⛔ | `RootEdgeWC`; in every measured instance no summand is lost, and why is not understood |
 | 3 → 4 | [moving-comps](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/moving-comps/README.md) | ⛔ | `KG3`, a restriction of `KG2` (0 failures on the 86 sets); no route found |
 | 3 → 4 | [c1-last-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/README.md) | ❔ | 47,942 components, 0 failures. A second route with one step proved: two residuals `C1Lit`, `C1LevT` |
@@ -205,7 +207,7 @@ The whole tree (every other README lists only its direct children):
       - 🟡 [pair-in-copies](std-has-inv/expand-t2-keeps-inv/sibling-v-le/pair-in-copies/README.md) — at a step of type `t = 1`, for a sibling pair of `M[n]` that reaches the copies, `v_N(w) ≤ v_N(u)` (`SibCopyU1`)
     - 🟡 [t2-copy-frames](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/README.md) — the frames of the copies in `M[n]` satisfy the component conditions
       - 🟡 [fd-shift](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/README.md) — `FrameDom` is preserved by the shift at each real copy frame (`FDshAt`)
-        - 🚨 [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README.md) — at a rewriting copy frame the components of `V′` and of `V` are dominated in `f(a)` (`FDIn`, narrowed to `FDInLow2`)
+        - 🚨 [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README.md) — at a rewriting copy frame the components of `V′`, and the components of `V` that bound a component of the state or of `s` above `B + Ω_s`, are dominated in `f(a)` (`FDInW`)
       - ✅ [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README.md) — case qn: the components of `s′ = v_N(q)` at the levels of `r`, in the form of the repaired `vra` (`T2VRAQNDomN`)
       - 🟡 [vra-seed-c](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/README.md) — case C: the frames of `r` in `M[n]` satisfy the condition of `VSmallRAll` (`T2VRASeedC`)
         - 🚨 [c1-last-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/README.md) — case C1: the components of `s′ = qnS` at the levels of `r` in `M` are dominated (`T2VRACDomT`)
@@ -240,7 +242,7 @@ The whole tree (every other README lists only its direct children):
 
 ## Points
 
-- State on 2026-11-17. The top theorems are `translation_order_res35` and `translation_surj_res45` (`V3TopNested.lean`; `res33`, `res43` of `V3TopQR.lean` with `hVD` narrowed to `VDomTailN` (`res34`, `res44`) and then to `VDomNested`),
+- State on 2026-11-18. The top theorems are `translation_order_res36` and `translation_surj_res46` (`V3TopFDW.lean`): `res35`, `res45` with `hFD` replaced by `T2CopyK FDInW` (`hFD_resW`). Full build green (1622 jobs). Before that: `translation_order_res35` and `translation_surj_res45` (`V3TopNested.lean`; `res33`, `res43` of `V3TopQR.lean` with `hVD` narrowed to `VDomTailN` (`res34`, `res44`) and then to `VDomNested`),
   in the namespace `Ytosk.V3Main.SeedPF`. They are `translation_order_res30` (`V3KAG2Prefix.lean`) and
   `translation_surj_res40` (`V3LbT2Asm.lean`; it replaced `translation_surj_res39` of `V3LBT0B.lean`) without the
   hypothesis `T2VRAQNDom` (`res31`, `res41`, `V3TopQNN.lean`) and with the seed bundle `SeedVFResV3R22` (no field

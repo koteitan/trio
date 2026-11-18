@@ -1,0 +1,17 @@
+matrices 225514
+0 NestedKeepLow: failures
+126 NestedKeepLow: frames with a low nested subscript
+528 NestedKeepLow: low nested subscripts
+1201408 alt 1 a = V
+1366576 alt 2 g in comps u (f a)
+6463386 components
+2567984 components at a used frame
+2567984 components at a used frame that are components of f(s)
+95854 shape: s does NOT start with a
+611865 shape: s starts with a
+1121865 src from P_s, in P_a, in comps u (f a)
+244711 src not from P_s, in comps u (f a)
+EX (9, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(3,1,0)(4,0,0)(5,0,0)(5,0,0)(1,1,1)', 2, 1, 2)
+EX (9, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(3,1,0)(4,0,0)(5,1,1)(5,1,1)(1,1,1)', 2, 1, 2)
+EX (9, '(0,0,0)(1,1,1)(2,1,0)(3,2,0)(3,1,0)(4,1,0)(5,1,0)(5,1,0)(1,1,1)', 2, 1, 2)
+exit=0

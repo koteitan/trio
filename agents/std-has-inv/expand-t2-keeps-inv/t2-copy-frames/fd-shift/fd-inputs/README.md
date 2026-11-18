@@ -2,7 +2,7 @@
 
 # fd-inputs
 
-at a rewriting copy frame the components of `V′` and of `V` are dominated in `f(a)` (`FDIn`, narrowed to `FDInLow2`)
+at a rewriting copy frame the components of `V′`, and the components of `V` that bound a component of the state or of `s` above `B + Ω_s`, are dominated in `f(a)` (`FDInW`)
 
 Status: 🚨 open
 
@@ -10,17 +10,22 @@ Status: 🚨 open
 
 `N = M[n]`, `P = M[n − 1]` (`n ≥ 2`, `P` with `Good3`), `V = v_P(r)`, `V′ = v_N(r + L)`, `f = shf V V′`. Let `i ≥ r` be a guarded column of `P` (a descendant of `r` in row 1) with a frame `CL P i = Lc ++ c :: R`, `a = v_P(i)`, `pre = spArg(a, 0, Σ_{d ∈ Lc} o_P(d))`, `o_P(c) = ψ_s(y)`, such that `V < s` and the trigger holds (`pre < y` and `Ω_a < ψ_s(y)`). Say that a term `g` is dominated at the level `u` if `g ≤ Ω_{f(a)}` or `g` is below a component of `f(a)` at `u`.
 
-`FDIn` (the form that the users read):
+`FDInW` (the open statement since 2026-11-18; with `B = pre`):
+
+1. (`VDomF V V′ a`) for every level `u ≤ f(a)`, every component of `V′` at `u` is dominated;
+2. (`FDRootW V V′ a B s`) for every level `u ≤ V` and every component `g` of `B` or of `s` at `u` with `g ≤ B + Ω_s` false: `g ≤ d` for a component `d` of `a` at `u` that is dominated, or every component `e` of `V` at `u` with `g ≤ e` is dominated.
+
+The former form `FDIn` (false on grafted standard matrices, see the points):
 
 1. (`VDomF V V′ a`) for every level `u ≤ f(a)`, every component of `V′` at `u` is dominated;
 2. for every level `u ≤ V`, every component of `V` at `u` is dominated.
 
-`FDInLow2` (the open statement; it gives `FDIn`). Let `a*` be the base of the descent from `a`: while the head of `a − V` has a subscript `s₀ > V`, replace `a` by `s₀`. Let `h` be the head of `a* − V` and `t` its subscript (`t ≤ V`). For every level `u < V`:
+`FDInLow2` (the former open statement; it gives `FDIn`). Let `a*` be the base of the descent from `a`: while the head of `a − V` has a subscript `s₀ > V`, replace `a` by `s₀`. Let `h` be the head of `a* − V` and `t` its subscript (`t ≤ V`). For every level `u < V`:
 
 1. every component at `u` of a summand `q` of `V′` with `q < h`, `u < t` and `q` not a summand of `t` is dominated (`AbsBase V V′ u a* q`);
 2. every component of `V` at `u` that is not a component of `V′` at `u` is dominated.
 
-Lean: `FDIn`, `T2CopyK FDIn` (`V3ACpFFDIn.lean`); `FDInLow2`, `FDInLow`, `AbsBase`, `desc`, `vdf_desc`, `vDomF_ge`, `fdIn_of_low`, `fdInLow_of_low2`, `hIn_of_low2` (`V3ACpFFDLow.lean`); `VDomF` (`V3RwClSh.lean`), `FDCopyRoot.frameDom_sh_root`, `FDCopyRoot.rootDom_of_seed` (`V3FDCopyRoot.lean`), `KVRA6`, `KG2T`, `t2VRAK_KVRA6_of_in` (`V3ACpFCopyT.lean`)
+Lean: `FDInW`, `FDRootW`, `T2CopyK FDInW`, `frameDom_retained_lowW2`, `frameDom_sh_rootW`, `fdInW_of_in`, `t2CopyK_FDshAt_of_inW`, `hFD_resW` (`V3TopFDW.lean`); `FDIn`, `T2CopyK FDIn` (`V3ACpFFDIn.lean`); `FDInLow2`, `FDInLow`, `AbsBase`, `desc`, `vdf_desc`, `vDomF_ge`, `fdIn_of_low`, `fdInLow_of_low2`, `hIn_of_low2` (`V3ACpFFDLow.lean`); `VDomF` (`V3RwClSh.lean`), `FDCopyRoot.frameDom_sh_root`, `FDCopyRoot.rootDom_of_seed` (`V3FDCopyRoot.lean`), `KVRA6`, `KG2T`, `t2VRAK_KVRA6_of_in` (`V3ACpFCopyT.lean`)
 
 ## Tree
 
@@ -28,7 +33,10 @@ No children. This lemma is a leaf.
 
 ## Points
 
-- **False on the grafted family** (2026-11-17, plan step 3; `../../../../probe_others_graft.py` with `probe_low.py`, `copyleaves_graft.log` in `agents/std-has-inv`): at the rewriting guarded copy frames of the 162,926 matrices, 480 components of `V` at a level `u < V` that are not components of `V′` are not dominated (field 2 of `FDInLow2`, hence of `FDIn`). Smallest matrix (34 columns): `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,1,0)(10,1,0)(7,2,1)(6,2,1)(7,2,1)(8,0,0)(9,1,1)(10,1,1)(11,1,0)(9,1,1)(10,1,0)(11,2,1)(12,2,1)(13,1,0)(14,2,1)(7,2,0)(8,3,1)(9,3,1)(10,1,0)(11,1,0)(12,1,0)(9,3,1)`. Field 1 of `FDIn` is `VDomF`, which fails at 25,338 components of the copy frames of the family (`probe_t2vrak`, `others_graft.log`). The parent `FDshAt` itself (with `FrameDomW`) has 0 failures there (89,089 rewriting copy frames, `probe_fdsh_graft.py`), so the reduction `hFD_res` goes through a false statement and has to be replaced.
+- **Restated on 2026-11-18 as `FDInW`** (codex task 15; checked here; `V3TopFDW.lean`, axioms `propext`, `Classical.choice`, `Quot.sound`). In `frameDom_sh_root` the second field (`hRoot`) is read only through `frameDom_retained_lowW`, and there only for a component `e` of `V` with `g ≤ e` for a component `g` of `B` or `s`; and `g ≤ B + Ω_s` needs nothing, because every `C` of `FrameDomW` is at least `σB + Ω_{f(s)}`. `frameDom_sh_rootW` is `frameDom_sh_root` with `FDRootW` in place of `hRoot`; `fdInW_of_in`: the old form implies the new one. `hFD_resW` gives `hFD` from `FDInW` and other hypotheses of the top theorems; the top theorems `translation_order_res36`, `translation_surj_res46` take `T2CopyK FDInW` in place of `hFD`.
+  - Measured (`../probe_fdin_rootw.py`, levels `0`, `V` and every subscript of `V`, `V′`, `f(a)`, `a`, `B`, `s`): 0 failures on the grafted family (89,089 rewriting copy frames; field 1 1,374,326 components; field 2 1,905,099 components `g`, of which 1,862,703 are `≤ B + Ω_s`; `../fdin_rootw_graft.log`), on `tmp/claude/ext1x_t2.pkl` (1,954,963 frames; `../fdin_rootw_ext1x_t2.log`) and on `tmp/claude/expP_t2_C.pkl` (184,890 frames; `../fdin_rootw_expP_t2_C.log`). The first alternative of field 2 is never the only one that holds.
+  - Not attacked yet. The points below about `FDIn` and `FDInLow2` are about the former form; their measurements of field 1 still apply.
+- **The former form is false on the grafted family** (2026-11-17, plan step 3; `../../../../probe_others_graft.py` with `probe_low.py`, `copyleaves_graft.log` in `agents/std-has-inv`): at the rewriting guarded copy frames of the 162,926 matrices, 480 components of `V` at a level `u < V` that are not components of `V′` are not dominated (field 2 of `FDInLow2`, hence of `FDIn`). Smallest matrix (34 columns): `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(9,1,0)(10,1,0)(7,2,1)(6,2,1)(7,2,1)(8,0,0)(9,1,1)(10,1,1)(11,1,0)(9,1,1)(10,1,0)(11,2,1)(12,2,1)(13,1,0)(14,2,1)(7,2,0)(8,3,1)(9,3,1)(10,1,0)(11,1,0)(12,1,0)(9,3,1)`. Field 1 of `FDIn` is `VDomF`, which fails at 25,338 components of the copy frames of the family (`probe_t2vrak`, `others_graft.log`). The parent `FDshAt` itself (with `FrameDomW`) has 0 failures there (89,089 rewriting copy frames, `probe_fdsh_graft.py`), so the reduction `hFD_res` goes through a false statement and has to be replaced.
   - Per rewriting copy frame (`../../../../probe_fdin_w.py`, `fdin_w_graft.log`; 89,089 frames): field 1 (`VDomF` at the levels `u ≤ f(a)`) has 0 failures at 1,374,226 components; `VDomF` fails only at frames that do not rewrite. Field 2 fails at 480 of the 3,558 components of `V` that are not components of `V′`, also when `g ≤ σB + Ω_{f(s)}` (the alternative that `FrameDomW` gives) is allowed. So a replacement of the reduction can keep field 1 at rewriting frames and has to avoid field 2: the transport `frameDom_sh_root` asks it (`hRoot`) for every component of `V`, more than `FDshAt` needs.
 - Users of the fields of `FDIn`, both inside `FDCopyRoot.frameDom_sh_root`. Field 1 bounds the components of `V′` that enter `sh pre` and `f(s)` (the step `introduced`). Field 2 bounds a component of `pre` or `s` that survives the shift under a component of the old `V` (`frameDom_retained_root`), and the components of `a` at the levels `≤ V` (`index_component_forward_or_old_root`).
 - A second user: `t2VRAK_KVRA6_of_in` (`V3ACpFCopyT.lean`). At a level `u ≤ V` of the column, field 1 gives `VDomU` and field 2 gives the first field `KA` of `KAG2` (every component of `a` is at most `Ω_{f(a)}` or below a component of `f(a)`), which is all that the transport of `QVRAt` (`qVRAshK_KVRA6`) reads besides `KG2T`. So this lemma replaces `hFD`, `hVD` and the first field of `hAGP` (see the parent).

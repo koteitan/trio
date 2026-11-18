@@ -12,17 +12,18 @@
 
 `FrameDom (shf a) (sh pre) (shf s) (H (shf s) (sh y))`。ここで `sh = sh V V′`、`shf = shf V V′`。
 
-Lean: `FDshAt` (`V3T2VSFC.lean`), `T2CopyK` (`V3RwClCopy.lean`), `qFCo_shK`, `FDCut.not_FDsh`。帰着: `t2CopyK_FDshAt_of_in`, `hFD_of_in` (`V3ACpFFDIn.lean`), `hFD_res` (`V3ACpFChain.lean`)。`hVD` を使わない形: `qVRAshK_KVRA6`, `t2VRAK_KVRA6_of_in`, `hN_of_in3`, `hN_res4`, `hN_res5` (`V3ACpFCopyT.lean`。途中の段は `V3ACpFNoVDom.lean`, `V3ACpFNoKA.lean`, `V3ACpFChain2.lean`), `inv3V3_resCpF`, `inv3V3_resCpF2`, `inv3V3_resCpF3` (`V3ACpFInv.lean`), `inv3V3_resCpF5`, `inv3V3_resCpF6` (`V3ACpFInv2.lean`)
+Lean: `FDshAt` (`V3T2VSFC.lean`), `T2CopyK` (`V3RwClCopy.lean`), `qFCo_shK`, `FDCut.not_FDsh`。帰着（2026-11-18 から）: `frameDom_sh_rootW`, `t2CopyK_FDshAt_of_inW`, `hFD_of_inW`, `hFD_resW` (`V3TopFDW.lean`)。前の帰着: `t2CopyK_FDshAt_of_in`, `hFD_of_in` (`V3ACpFFDIn.lean`), `hFD_res` (`V3ACpFChain.lean`)。`hVD` を使わない形: `qVRAshK_KVRA6`, `t2VRAK_KVRA6_of_in`, `hN_of_in3`, `hN_res4`, `hN_res5` (`V3ACpFCopyT.lean`。途中の段は `V3ACpFNoVDom.lean`, `V3ACpFNoKA.lean`, `V3ACpFChain2.lean`), `inv3V3_resCpF`, `inv3V3_resCpF2`, `inv3V3_resCpF3` (`V3ACpFInv.lean`), `inv3V3_resCpF5`, `inv3V3_resCpF6` (`V3ACpFInv2.lean`)
 
 ## ツリー
 
-- 🚨 [fd-inputs](fd-inputs/README-ja.md) — 書き換える写しの枠で、`V′` と `V` の成分は `f(a)` で押さえられる（`FDIn`。`FDInLow2` に狭めた）
+- 🚨 [fd-inputs](fd-inputs/README-ja.md) — 書き換える写しの枠で、`V′` の成分と、状態か `s` の `B + Ω_s` より上の成分を押さえる `V` の成分は、`f(a)` で押さえられる（`FDInW`）
 
 依存（子ではない）: [kag-prefix](../kag-prefix/README-ja.md)、[t2-below](../../t2-below/README-ja.md)、[c2-kids](../../c2-kids/README-ja.md)、[c2-root-rel](../../c2-root-rel/README-ja.md)
 
 ## ポイント
 
-- **子の `fd-inputs` は接いだ族で偽**（2026-11-17。`FDInLow2` の第 2 欄の成分 480 個が破れ、第 1 欄は `VDomF` でこれも破れる）。一方、`FDshAt` そのもの（`FrameDomW` で直した形）は、族の書き換わる写しの枠 89,089 個で失敗 0（`agents/std-has-inv/probe_fdsh_graft.py`）。だから下の帰着は、置き換えるまで役に立たない。道の候補: `FrameDomW`（`C ≥ σB + Ω_{f(s)}` だけ）のもとで `frameDom_sh_root` が本当に読むものを見る。`f(s)` に残る `V′` の先頭部分の成分は、`a ≤ s` なら `f(a)` の成分である（`VDomP.retained_comps`、`V3VDomTail.lean`）。`v-dom` と同じ。
+- **`FrameDomW` のもとでの帰着を 2026-11-18 に証明した**（codex の作業 15。ここで確かめた。`V3TopFDW.lean`）: `hFD_resW` は、`T2CopyK FDInW`（言い直した子）と最上位の定理の仮定 `hBXU2`・`hC2R4`・`hAGP`（と定理 `hK6`）から `hFD` を出す。最上位の定理 `translation_order_res36`・`translation_surj_res46` は `hFD` の代わりに `T2CopyK FDInW` をとる。項の補題で変わったのは 1 点だけ: `frameDom_sh_rootW` は、`V` の成分 `e` の押さえを、`e` が `g ≤ B + Ω_s` でない `B` か `s` の成分 `g` を押さえるときだけ求める（`FDRootW`）。`FDInW` は接いだ族・`ext1x_t2`・`expP_t2_C` で失敗 0（子を見よ）。
+- **前の子 `FDIn` は接いだ族で偽**（2026-11-17。`FDInLow2` の第 2 欄の成分 480 個が破れ、第 1 欄は `VDomF` でこれも破れる）。一方、`FDshAt` そのもの（`FrameDomW` で直した形）は、族の書き換わる写しの枠 89,089 個で失敗 0（`agents/std-has-inv/probe_fdsh_graft.py`）。だから下の帰着は、置き換えるまで役に立たない。道の候補: `FrameDomW`（`C ≥ σB + Ω_{f(s)}` だけ）のもとで `frameDom_sh_root` が本当に読むものを見る。`f(s)` に残る `V′` の先頭部分の成分は、`a ≤ s` なら `f(a)` の成分である（`VDomP.retained_comps`、`V3VDomTail.lean`）。`v-dom` と同じ。
   - 測定（`agents/std-has-inv/probe_fdin_need.py`、`fdin_need_graft.log`）: `V′` で失われる `V` の成分が `f(a)` で押さえられない（書き換わる写しの枠, 段 `u ≤ V`）の組 254 個すべてで、失われる成分は `P` で要らない: それ以下の `B` か `s` の段 `u` の成分 `g` は、どれも `B + Ω_s` 以下（`P` の `FrameDomW` のどの `C` よりも下）か、`a` のほかの段 `u` の成分以下。だから `hRoot` は要る失われた成分にだけ求めればよく、そうすると族に実例はない。
 - 欄と使う側。結論は 1 つである。使う側は `qFCo_shK`（`V3T2VSFC.lean`）だけで、`frameClosed_expand_t2KV3U`（`V3T2SmallV3U.lean`）が守られた写しの枠で呼ぶ。結果は `Inv3V3 (M[n])` の欄 `fc`（`FrameClosed`）である（`t2_small_of_framesV3U4`・`hN_of4`）。
 - 帰着（Lean で証明済み、`hFD_res`、公理は `propext`・`Classical.choice`・`Quot.sound`）: `translation_order_res30` の仮定 `hFD` は、その仮定 `hBXU2`（t2-below）・`hK6`（c2-kids）・`hC2R4`（c2-root-rel）・`hAGP`（kag-prefix）と、新しい残り `T2CopyK FDIn`（fd-inputs）から出る。

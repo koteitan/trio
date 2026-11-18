@@ -1,0 +1,12 @@
+matrices 92388
+0 NestedKeepLow: failures
+0 NestedKeepLow: frames with a low nested subscript
+0 NestedKeepLow: low nested subscripts
+2738844 alt 1 a = V
+2738844 alt 2 g in comps u (f a)
+13694244 components
+5477688 components at a used frame
+5477688 components at a used frame that are components of f(s)
+92388 shape: s starts with a
+2738844 src from P_s, in P_a, in comps u (f a)
+exit=0

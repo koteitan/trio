@@ -87,6 +87,8 @@
      補題の葉 `hard-gap`・`bump-weak-src`・`bump-abs`・`upg-abs`（`dropleaves_graft.log`）: probe は分類して失敗を
      見つけない。ただし `upg-abs` の道 `UpgSide` は、補題としては空虚な 59 件で破れる。これで開いた葉はすべて族で
      走らせた。
+   - 2026-11-18: `fd-inputs` を `FDInW` に言い直し（族と `ext1x_t2`・`expP_t2_C` で失敗 0）、`hFD` をそれに Lean で
+     帰着した: 最上位の定理 `translation_order_res36`・`translation_surj_res46`（`V3TopFDW.lean`）。
 4. **葉を証明する**。材料を共有する組ごとに:
    - 全射: `c1-rules`、`c2-base`
    - `t = 0`: `abs-weak`、`s2-comp`、`s2-seed-abs`、`s3-comp`、`s3-seed-abs`
@@ -124,8 +126,8 @@
 | 3 → 4 | [t2-seed-facts](std-has-inv/expand-t2-keeps-inv/t2-below/t2-seed-facts/README-ja.md) | 🧭 | 種の欄 4 つは 1 つの関係 `SeedRelN` から出る（証明済み）。場合 sv では `M` と `M.take x` についての `SVFs2` に帰着した。失敗 0 |
 | 3 → 4 | [t2-absorb](std-has-inv/expand-t2-keeps-inv/t2-below/t2-absorb/README-ja.md) | ❔ | bump の項が下がる bump 型の列でだけ要る。列の実例 4,799,784 個を測って失敗 0 |
 | 3 → 4 | [c2-q-frame](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/README-ja.md) | 🧭 | `C2QCutB`（G3 の切り口）。59,933 組と 652 組で失敗 0。鎖による証明の不変条件を、変わる呼び出しすべてで測った |
-| 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README-ja.md) | ⛔ | **接いだ族で偽**（成分 480 個、2026-11-17）。親の `FDshAt` はそこで成り立つ。`FrameDomW` のもとで `hFD` の帰着を述べ直す。以前: | `FDIn` は `FDInLow2` から出る（項について証明済み）。`hFD`、`hVD`、`hAGP` の第 1 欄の代わりになる。71,373 枠と 190,874 枠で失敗 0 |
-| 3 → 4 | [shifted-tail](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/shifted-tail/README-ja.md) | 🧭 | `NestedKeepLow`。`VDomN` の残り（codex の作業 12・13）: 頭が `V` 以下の `s − V` の入れ子の添字。接いだ族にそういう添字は現れない。現れないことを示せば `hVD` は閉じる（codex の作業 14） |
+| 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README-ja.md) | ❔ | `FDInW`（2026-11-18 に言い直した。codex の作業 15）: `VDomF` と、`B` か `s` の `B + Ω_s` より上の成分を押さえるところだけで求める `V` の成分。`hFD` はこれに Lean で帰着した（`hFD_resW`。最上位の定理 `res36`・`res46`）。接いだ族（書き換える枠 89,089 個）・`ext1x_t2`（1,954,963 個）・`expP_t2_C`（184,890 個）で失敗 0。前の形 `FDIn` は偽だった（成分 480 個） |
+| 3 → 4 | [shifted-tail](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/v-dom/shifted-tail/README-ja.md) | 🧭 | `NestedKeepLow`。`VDomN` の残り（codex の作業 12・13）: 頭が `V` 以下の `s − V` の入れ子の添字。接いだ族にはないが、`ext1x_t2` の枠 126 個に 528 個あり、そこで成り立つ。なので先頭部分の関係そのものを示す必要がある（2026-11-18）。項だけでは偽（codex の作業 14） |
 | 3 → 4 | [root-edge](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/root-edge/README-ja.md) | ⛔ | `RootEdgeWC`。測ったどの実例でも失う項がなく、その理由は分かっていない |
 | 3 → 4 | [moving-comps](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/moving-comps/README-ja.md) | ⛔ | `KG3`。`KG2` の制限（86 集合で失敗 0）。道は見つかっていない |
 | 3 → 4 | [c1-last-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/README-ja.md) | ❔ | 成分 47,942 個で失敗 0。1 歩を証明した第 2 の道がある: 残りは `C1Lit` と `C1LevT` の 2 つ |
@@ -195,7 +197,7 @@
       - 🟡 [pair-in-copies](std-has-inv/expand-t2-keeps-inv/sibling-v-le/pair-in-copies/README-ja.md) — 型 `t = 1` の歩で、`M[n]` の写しに届く兄弟の組について `v_N(w) ≤ v_N(u)`（`SibCopyU1`）
     - 🟡 [t2-copy-frames](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/README-ja.md) — `M[n]` の写しの枠が成分の条件を満たす
       - 🟡 [fd-shift](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/README-ja.md) — 本当の写しの枠で、`FrameDom` はシフトで保たれる（`FDshAt`）
-        - 🚨 [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README-ja.md) — 書き換える写しの枠で、`V′` と `V` の成分は `f(a)` で押さえられる（`FDIn`。`FDInLow2` に狭めた）
+        - 🚨 [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README-ja.md) — 書き換える写しの枠で、`V′` の成分と、状態か `s` の `B + Ω_s` より上の成分を押さえる `V` の成分は、`f(a)` で押さえられる（`FDInW`）
       - ✅ [vra-qn-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-qn-dom/README-ja.md) — qn の場合: `r` の段での `s′ = v_N(q)` の成分を、直した `vra` の形で（`T2VRAQNDomN`）
       - 🟡 [vra-seed-c](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/README-ja.md) — C の場合: `M[n]` での `r` の枠が `VSmallRAll` の条件を満たす（`T2VRASeedC`）
         - 🚨 [c1-last-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/README-ja.md) — C1 の場合: `M` での `r` の段で、`s′ = qnS` の成分は押さえられる（`T2VRACDomT`）
@@ -230,7 +232,7 @@
 
 ## ポイント
 
-- 2026-11-17 の状態。最上位の定理は `translation_order_res35` と `translation_surj_res45`（`V3TopNested.lean`。`V3TopQR.lean` の `res33`・`res43` の `hVD` を `VDomTailN` に（`res34`・`res44`）、さらに `VDomNested` に狭めたもの）。
+- 2026-11-18 の状態。最上位の定理は `translation_order_res36` と `translation_surj_res46`（`V3TopFDW.lean`）: `res35`・`res45` の `hFD` を `T2CopyK FDInW` に替えたもの（`hFD_resW`）。全体ビルドは緑（1622 jobs）。その前: `translation_order_res35` と `translation_surj_res45`（`V3TopNested.lean`。`V3TopQR.lean` の `res33`・`res43` の `hVD` を `VDomTailN` に（`res34`・`res44`）、さらに `VDomNested` に狭めたもの）。
   名前空間は `Ytosk.V3Main.SeedPF`。これらは `translation_order_res30`（`V3KAG2Prefix.lean`）と
   `translation_surj_res40`（`V3LbT2Asm.lean`。`V3LBT0B.lean` の `translation_surj_res39` を置き換えた）から、仮定
   `T2VRAQNDom` を除き（`res31`・`res41`、`V3TopQNN.lean`）、種の束 `SeedVFResV3R21` を `SeedVFResV3R22`（欄
