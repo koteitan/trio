@@ -97,7 +97,8 @@
      （`V3TopKA.lean`）は `T2VRAK KAG2P` の代わりに `T2VRAK KG3`（`moving-comps`）を取る。続けて、トップの `c₀` での `C1Lit` を
      decP の兄弟の鎖に沿って証明し（codex の作業 18）、`hSC` を `C1TopNoKid`・`C1LitU`・`C1LevT`・`T2VRASeedCLast2` に替えた
      （codex の作業 19）: 最上位の定理 `translation_order_res39`・`translation_surj_res49`（`V3TopC1.lean`）。葉 `c1-last-dom` は
-     より狭い 3 つの葉を持つ節になった。
+     より狭い 3 つの葉を持つ節になった。最後に `fd-inputs` を `V3ACpFFDLow.lean` の項の補題で `FDInWLow` に狭めた（codex の作業 20）:
+     最上位の定理 `translation_order_res40`・`translation_surj_res50`（`V3TopFDLow.lean`）。
 4. **葉を証明する**。材料を共有する組ごとに:
    - 全射: `c1-rules`、`c2-base`
    - `t = 0`: `abs-weak`、`s2-comp`、`s2-seed-abs`、`s3-comp`、`s3-seed-abs`
@@ -244,7 +245,7 @@
 
 ## ポイント
 
-- 2026-11-19 の状態。最上位の定理は `translation_order_res39` と `translation_surj_res49`（`V3TopC1.lean`）: `res38`・`res48` の `hSC` を `C1TopNoKid`・`C1LitU`・`C1LevT`・`T2VRASeedCLast2` に替えたもの（`hSC_res_c1`）。全体ビルドは緑（1626 jobs）。その前: `translation_order_res38` と `translation_surj_res48`（`V3TopKA.lean`）: `res37`・`res47` の `T2VRAK KAG2P` を `T2VRAK KG3` に替えたもの（写しの運び `qVRAshK_KVW` は `FDInW` と `KG2` だけを読む）。その前: `translation_order_res37` と `translation_surj_res47`（`V3TopVF.lean`）: `res36`・`res46` から `hVD` を除いたもの（写しの運び `qVRAshK_KVF` が `FDInW` の `VDomF` を読む）。その前: `translation_order_res36` と `translation_surj_res46`（`V3TopFDW.lean`）: `res35`・`res45` の `hFD` を `T2CopyK FDInW` に替えたもの（`hFD_resW`）。その前: `translation_order_res35` と `translation_surj_res45`（`V3TopNested.lean`。`V3TopQR.lean` の `res33`・`res43` の `hVD` を `VDomTailN` に（`res34`・`res44`）、さらに `VDomNested` に狭めたもの）。
+- 2026-11-19 の状態。最上位の定理は `translation_order_res40` と `translation_surj_res50`（`V3TopFDLow.lean`）: `res39`・`res49` の `T2CopyK FDInW` を `T2CopyK FDInWLow` に替えたもの（`hInW_of_low`）。全体ビルドは緑（1627 jobs）。その前: `translation_order_res39` と `translation_surj_res49`（`V3TopC1.lean`）: `res38`・`res48` の `hSC` を `C1TopNoKid`・`C1LitU`・`C1LevT`・`T2VRASeedCLast2` に替えたもの（`hSC_res_c1`）。その前: `translation_order_res38` と `translation_surj_res48`（`V3TopKA.lean`）: `res37`・`res47` の `T2VRAK KAG2P` を `T2VRAK KG3` に替えたもの（写しの運び `qVRAshK_KVW` は `FDInW` と `KG2` だけを読む）。その前: `translation_order_res37` と `translation_surj_res47`（`V3TopVF.lean`）: `res36`・`res46` から `hVD` を除いたもの（写しの運び `qVRAshK_KVF` が `FDInW` の `VDomF` を読む）。その前: `translation_order_res36` と `translation_surj_res46`（`V3TopFDW.lean`）: `res35`・`res45` の `hFD` を `T2CopyK FDInW` に替えたもの（`hFD_resW`）。その前: `translation_order_res35` と `translation_surj_res45`（`V3TopNested.lean`。`V3TopQR.lean` の `res33`・`res43` の `hVD` を `VDomTailN` に（`res34`・`res44`）、さらに `VDomNested` に狭めたもの）。
   名前空間は `Ytosk.V3Main.SeedPF`。これらは `translation_order_res30`（`V3KAG2Prefix.lean`）と
   `translation_surj_res40`（`V3LbT2Asm.lean`。`V3LBT0B.lean` の `translation_surj_res39` を置き換えた）から、仮定
   `T2VRAQNDom` を除き（`res31`・`res41`、`V3TopQNN.lean`）、種の束 `SeedVFResV3R21` を `SeedVFResV3R22`（欄
