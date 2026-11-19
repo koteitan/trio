@@ -1,0 +1,40 @@
+matrices 3227924
+109 X1 has the summand o_T(c0): False
+740 X1 has the summand o_T(c0): True
+849 bottom: v_T(q-1) = qnS True, qnS < v_T(p) (p = parent of q-1 on the chain)
+109 c0 step: every component of o_T(l1) (all levels <= v_T(c0)) in the argument of o_T(c0) False
+740 c0 step: every component of o_T(l1) (all levels <= v_T(c0)) in the argument of o_T(c0) True
+109 c0 step: o_T(l1) a summand of the argument of o_T(c0) False; trigger True, low part of y_l1 = 0 True
+29 c0 step: o_T(l1) a summand of the argument of o_T(c0) True; trigger False, low part of y_l1 = 0 False
+504 c0 step: o_T(l1) a summand of the argument of o_T(c0) True; trigger False, low part of y_l1 = 0 True
+207 c0 step: o_T(l1) a summand of the argument of o_T(c0) True; trigger True, low part of y_l1 = 0 False
+2836 inv: g in the argument of o_T(a) for a chain column a above q-1 True
+849 keep: o_T(a) a summand of the argument of o_T(p) at a counted link p -> a with a = q-1: True
+869 link: counted, last counted True, v(next) < v(prev)
+387 link: counted, last counted True, v(next) = v(prev)
+117 link: counted, last counted True, v(next) > v(prev)
+22 lit: component of V
+1766 lit: in o_T of every chain column True, in the argument of every chain column above q-1 True, in X1 True
+1766 lit: in the argument of o_T(c0) True
+388 pathcol: P_1 = r, row 2 = 0, upg -> c0 True, v_T(a) = v_T(c0) True
+136 pathcol: P_1 on the path True, v_T(c0) < v_T(a) True
+503 reach: q-1 at depth 1 of a chain of length 1 (end)
+214 reach: q-1 at depth 2 of a chain of length 2 (end)
+94 reach: q-1 at depth 3 of a chain of length 3 (end)
+30 reach: q-1 at depth 4 of a chain of length 4 (end)
+8 reach: q-1 at depth 5 of a chain of length 5 (end)
+849 untopped c0
+849 upg_M(q-1) = q: True
+EX bottom: v_T(q-1) = qnS True, qnS < v_T(p) (p = parent of q-1 on the chain) (6, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,1)', 0, 4, 1, [1, 3])
+EX keep: o_T(a) a summand of the argument of o_T(p) at a counted link p -> a with a = q-1: True (6, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,1)', 0, 4, 1, [1, 3])
+EX link: counted, last counted True, v(next) < v(prev) (6, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,1)', 0, 4, 1, [1, 3])
+EX link: counted, last counted True, v(next) = v(prev) (7, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,1,0)(1,1,1)(2,1,1)', 0, 5, 1, [1, 3, 4])
+EX link: counted, last counted True, v(next) > v(prev) (8, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,1,0)(1,1,1)(2,1,1)', 0, 6, 1, [1, 3, 4, 5])
+EX pathcol: P_1 = r, row 2 = 0, upg -> c0 True, v_T(a) = v_T(c0) True (7, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,1,0)(1,1,1)(2,1,1)', 0, 5, 1, [1, 3, 4], 3)
+EX pathcol: P_1 on the path True, v_T(c0) < v_T(a) True (8, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,1,0)(1,1,1)(2,1,1)', 0, 6, 1, [1, 3, 4, 5], 4)
+EX reach: q-1 at depth 1 of a chain of length 1 (end) (6, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,1)', 0, 4, 1, [1, 3])
+EX reach: q-1 at depth 2 of a chain of length 2 (end) (7, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,1,0)(1,1,1)(2,1,1)', 0, 5, 1, [1, 3, 4])
+EX reach: q-1 at depth 3 of a chain of length 3 (end) (8, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,1,0)(1,1,1)(2,1,1)', 0, 6, 1, [1, 3, 4, 5])
+EX reach: q-1 at depth 4 of a chain of length 4 (end) (9, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,1,0)(5,1,0)(1,1,1)(2,1,1)', 0, 7, 1, [1, 3, 4, 5, 6])
+EX reach: q-1 at depth 5 of a chain of length 5 (end) (10, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,1,0)(5,2,0)(6,1,0)(1,1,1)(2,1,1)', 0, 8, 1, [1, 3, 4, 5, 6, 7])
+exit=0
