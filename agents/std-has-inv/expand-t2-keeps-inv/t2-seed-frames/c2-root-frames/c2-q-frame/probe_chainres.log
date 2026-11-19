@@ -1,0 +1,24 @@
+files ['c2mats.json', 'gen_c2_s11.json', 'gen_c2_s12.json', 'gen_c2_s13.json', 'gen_up_1.json', 'gen_up_11.json', 'gen_up_12.json', 'graft_c2_hi.json', 'graft_c2_lc.json'] distinct matrices 8134 nmax 2
+4192 BumpSide.baseSame: True
+4192 BumpSide.bumpOmega: True
+4192 BumpSide.bumpSum: True
+4192 BumpSide.grandOmega: True
+4192 BumpSide.grandSum: True
+4192 BumpSide.parentAdd: True
+8133 C2 matrices
+6161 CountSide.earlier: True
+6161 CountSide.level: True
+823 CountSide.step: ok (low 0, cut)
+1233 CountSide.step: ok (low nonzero, same high)
+4105 CountSide.step: ok (no trigger)
+6161 CountSide.vSame: True
+8133 RootSide.earlier: True
+8133 RootSide.ordered: True
+818 RootSide.step: ok (low 0, cut)
+765 RootSide.step: ok (low nonzero, same high)
+6550 RootSide.step: ok (no trigger)
+4192 Shape.link: bump
+6161 Shape.link: counted
+8133 Shape: ok
+8133 pairs (M, n)
+exit=0

@@ -16,7 +16,7 @@ Lean: `SeedFr` (`V3PSeedAllG.lean`), `QPF` (`V3SeedPFAll.lean`), `QVF` (`V3SeedV
 
 ## ツリー
 
-- 🚨 [c2-q-frame](c2-q-frame/README-ja.md) — C2 の場合: `M[n]` での `q` の前の状態は、`M` での `r` の状態の部分項 1 つを置き換えたものである（`C2QCutB`）
+- 🟡 [c2-q-frame](c2-q-frame/README-ja.md) — C2 の場合: `M[n]` での `q` の前の状態は、`M` での `r` の状態の部分項 1 つを置き換えたものである（`C2QCutB`）
 
 依存（子ではない）: [t2-below](../../t2-below/README-ja.md), [sibling-v-le](../../sibling-v-le/README-ja.md)
 

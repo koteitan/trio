@@ -4,7 +4,7 @@
 
 C2 の場合: `M[n]` での `q` の前の状態は、`M` での `r` の状態の部分項 1 つを置き換えたものである（`C2QCutB`）
 
-状態: 🚨 未証明
+状態: 🟡 帰着済み（まだ未証明の補題から Lean で証明済み）
 
 ## 補題
 
@@ -22,10 +22,12 @@ Lean: `C2QCutB`, `colLe_antisymm`, `sibColW_far`, `c2_lo_zero`, `c2QCutA_of_B`, 
 
 ## ツリー
 
-子はない。この補題は葉である。
+- 🚨 [c2-chain-shape](c2-chain-shape/README-ja.md) — C2 の場合: `c₀` から `q − 1` への行 0 の道は、`M` でも `M[n]` でも、数える段と bump の段だけでできている（`C2ChainShape`）
+- 🚨 [c2-chain-sides](c2-chain-sides/README-ja.md) — C2 の場合: `c₀` から `q − 1` への鎖の各段と、`c₀` に対する `r` の一歩で、一歩のふるまいは `M` と `M[n]` で同じ（`C2ChainSides`）
 
 ## ポイント
 
+- **帰着した（2026-11-20、codex の作業 34。ここで確かめた。`V3C2ChainAsm.lean`、公理 `propext`、`Classical.choice`、`Quot.sound`）**: `c2QCutB_of_chain` は `C2ChainShape` と `C2ChainSides` から、`q − 1` から `c₀` までの鎖に沿った帰納法で `C2QCutB` を示す（`chain_base`、`counted_link_cut`・`bump_link_cut` による `ChainPath.cut`、そして `root_cut`）。`N` の標準性、その最初のブロックの上げ、`v_N(q) = qnS` は既存の補題から証明。和の部分の大小は加数の並びから（`acc_ge_last`）。bump の段のあとの `CL_N(a) = []` は `cl_nil_of_topped` から。使う側は `hC2R4_of_cutB` なので、最上位の定理 `translation_order_res48`・`translation_surj_res58`（`V3C2ChainAsm.lean`）は `hC2R4` の代わりに `hC2Path`・`hC2Side` を取る。`hVF21` の C2 の欄（`hVF21_of_below_cutB`）は変えていない。
 - **鎖の証明のための局所的な切り取りの補題（2026-11-20、codex の作業 33。ここで確かめた。`V3C2Chain.lean`、公理 `propext`、`Classical.choice`、`Quot.sound`）。** `q − 1` での基点（`chain_base`: `o_M(q − 1) = Ω_{v_M(q)}`、`o_N(q − 1) = Ω_{s′}`）。変わった子が最後の数える子で、前の数える子の値が変わらない数える段: M と N で引き金が引かれない場合（`counted_nontrigger`）、両方で引かれ、低い部分が 0 でなく高い部分が同じ場合（`counted_trigger_low`）、両方で引かれ、低い部分が 0 で引数どうしが切り取りの場合（`counted_trigger_high`）。切り取りが添字・後ろ・同じ分岐の引数にあるときの `omega` と `add`（`cutA_omega_sub`、`_rest`、`_here`、`_arg_high`、`_arg_low`、`cutA_sum_last`、`cutA_add_retained`）。数える子のない列で、`v` の切り取りから `o` の切り取り（`cutA_o_of_v`）。`omega` を通す一般の運びは偽（`omega_cut_switch_example`: `G = ψ_1(Ω_2)` と `G′ = ψ_1(Ω_1)` は切り取りで、`omega G = G`、`omega G′ = ψ_1(G′)` は切り取りでない。頭の引数の低い部分が `0` から 0 でないものに切り替わる）。
 - **これらの補題の付帯条件を測った（2026-11-20。`probe_chainside.py`、`probe_chainside.log`。手元の C2 の 9 集合: `../c2mats.json`、`../../../c2-root-rel` の `gen_c2_s11`・`s12`・`s13`・`graft_c2_hi`・`graft_c2_lc`、`../../../c2-kids` の `gen_up_1`・`11`・`12`。C2 の行列 8,133 個、`n = 2`）。例外 0。** 変わる呼び出しの鎖の数える段 10,353 と、`CL_M(r)` の上での `c₀` に対する `r` の一歩 8,133 で: 変わった子は最後の数える子。前の数える子は `o` が変わらない。親の `v` は同じ。引き金の判断は M と N で同じ（引かれない 8,297 + 6,550、引かれる 2,056 + 1,583）。引かれるとき、低い部分は両方 `0`（823 + 818。このとき引数どうしは切り取り）か両方 0 でない（1,233 + 765。このとき高い部分は一致）。bump の段 4,192 では、`G`（bump の子の子の `o` の和）の頭は添字だけで変わるので、`omega_cut_switch_example` の切り替わりは起きない。`G_N`、`omega(G_N)` は `G_M`、`omega(G_M)` の切り取り。（前の測定の第 2 世代の接ぎ木の集合と接頭辞の集合は、リポジトリにない。）
 - 測定で失敗 0（`probe_qcutl.py` の `C2QCutA` の行: この主張と「`X_M` の `Ω_{s'+1}` での低い部分は 0」を合わせたもの。Lean の残り `C2QCutA` にあたる）: 4 回の実行で 59,933 組 `(M, n)`（4 つの集合は 28 個の行列を共有する）。C2 の行列 6,055 個の 18,165 組（86 集合の 2,462 個と、生成した 3,593 個（`../../../c2-root-rel` の `gen_c2_s11`・`s12`・`s13` と `../../../c2-kids/probes` の `gen_up_*`）。`n = 2, 3, 4`。ログ `probe_qcutl.log`）、接ぎ木で作った C2 の行列 9,471 個の 18,942 組（`n = 2, 3`。`probe_qcutl_graft_a.log`）、さらに接ぎ木の 4,885 個の 9,770 組（`probe_qcutl_graft_b.log`）、接ぎ木の第 2 世代 6,528 個の 13,056 組（`probe_qcutl_graft_g2.log`）。5 回目の実行: C2 の行列 2,999 個の展開 `M[2]`・`M[3]` の接頭辞の中から見つけた C2 の行列 326 個の 652 組（`../../../c2-root-rel/prefix_c2.py`、ログはそこの `prefix_c2.log`。`probe_qcutl_prefix.log`）で失敗 0。すべての組で、位置は 1 つだけ、置き換えられる部分項はちょうど `Ω_{v_M(q)}` でその後ろには何もなく、`X' ≠ 0`、`X' < X_M`。

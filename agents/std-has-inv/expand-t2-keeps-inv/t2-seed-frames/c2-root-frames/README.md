@@ -16,7 +16,7 @@ Lean: `SeedFr` (`V3PSeedAllG.lean`), `QPF` (`V3SeedPFAll.lean`), `QVF` (`V3SeedV
 
 ## Tree
 
-- 🚨 [c2-q-frame](c2-q-frame/README.md) — case C2: the state before `q` in `M[n]` is the state of `r` in `M` with one subterm replaced (`C2QCutB`)
+- 🟡 [c2-q-frame](c2-q-frame/README.md) — case C2: the state before `q` in `M[n]` is the state of `r` in `M` with one subterm replaced (`C2QCutB`)
 
 Depends on (not a child): [t2-below](../../t2-below/README.md), [sibling-v-le](../../sibling-v-le/README.md)
 
