@@ -19,5 +19,6 @@ Lean: `C1TopNoKid`。`c1Lit_top`・`c1Lit_of`（`V3C1Lit.lean`）が使う。
 ## ポイント
 
 - 測定（`../probe_c0kids.py`、`../c0kids_ext1x_t2.log`、`../c0kids_expP_t2_C.log`、`../c0kids_graft_family.log`）: `tmp/claude/ext1x_t2.pkl`、`tmp/claude/expP_t2_C.pkl`、接いだ族の C1 の行列のトップの `c₀`（99,409 個）のすべてで、`T` での `c₀` の子はすべて bump の子（なので数える子はない）、`col c₀ = col q`、`x` より前の `q` の子は bump の子か、子がない。証明は、より強い形「トップの `c₀` の子はすべて bump の子」を通すかもしれない。
+- `tmp/claude/expP_t2.pkl` の全体（`../untop_shape_expP_t2.log`、`../probe_untop_shape.py`）でも、C1 の行列は `expP_t2_C` と同じ 92,388 個で、トップの `c₀` 92,346 個のすべてで `C1TopNoKid` が成り立つ。
 - なぜ要るか: 数える子がなければ `o_T(c₀) = Ω_{v_T(c₀)}` で、`r` の `c₀` での枠は書き換わらないので、`X₁` は加数 `o_T(c₀)` で終わり、その成分を保つ（`../probe_x1tail.py`）。
 - 証明は試していない。

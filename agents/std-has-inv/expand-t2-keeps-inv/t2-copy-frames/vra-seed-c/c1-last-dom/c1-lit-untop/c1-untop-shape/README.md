@@ -18,5 +18,5 @@ No children. This lemma is a leaf.
 
 ## Points
 
-- Measured as stated (`../../probe_untop_shape.py`, `../../untop_shape_*.log`): it holds at all 261 untopped `c₀` of the C1 matrices of `tmp/claude/expP_t2_C.pkl` (42) and the grafted family (219); `ext1x_t2` has none. In the topped case the column that upgrades to `q` is also `q − 1` (`../../probe_c1src.py`), and there `upg M (q − 1) = some q` is proved (`V3DecPSplit.lean`, from `no_anc_upg` with the topped `c₀`).
+- Measured as stated (`../../probe_untop_shape.py`, `../../untop_shape_*.log`): it holds at all 261 untopped `c₀` of the C1 matrices of `tmp/claude/expP_t2_C.pkl` (42) and the grafted family (219); `ext1x_t2` has none. On the whole `tmp/claude/expP_t2.pkl` the same 42 (`../../untop_shape_expP_t2.log`). In the topped case the column that upgrades to `q` is also `q − 1` (`../../probe_c1src.py`), and there `upg M (q − 1) = some q` is proved (`V3DecPSplit.lean`, from `no_anc_upg` with the topped `c₀`).
 - No proof was attempted.

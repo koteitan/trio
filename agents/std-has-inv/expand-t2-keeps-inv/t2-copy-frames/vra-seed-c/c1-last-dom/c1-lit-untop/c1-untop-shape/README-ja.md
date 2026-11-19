@@ -18,5 +18,5 @@ Lean: `C1UntopShape`。`c1LitU_of`・`c1Lit_of2` と最上位の定理 `translat
 
 ## ポイント
 
-- 書いたとおりの形で測った（`../../probe_untop_shape.py`、`../../untop_shape_*.log`）: `tmp/claude/expP_t2_C.pkl`（42 個）と接いだ族（219 個）の C1 の行列のトップでない `c₀` 261 個のすべてで成り立つ。`ext1x_t2` にはない。トップの場合も `q` へ上がる列は `q − 1` で（`../../probe_c1src.py`）、そこでは `upg M (q − 1) = some q` は証明済み（`V3DecPSplit.lean`。トップの `c₀` と `no_anc_upg` から）。
+- 書いたとおりの形で測った（`../../probe_untop_shape.py`、`../../untop_shape_*.log`）: `tmp/claude/expP_t2_C.pkl`（42 個）と接いだ族（219 個）の C1 の行列のトップでない `c₀` 261 個のすべてで成り立つ。`ext1x_t2` にはない。`tmp/claude/expP_t2.pkl` の全体でも同じ 42 個（`../../untop_shape_expP_t2.log`）。トップの場合も `q` へ上がる列は `q − 1` で（`../../probe_c1src.py`）、そこでは `upg M (q − 1) = some q` は証明済み（`V3DecPSplit.lean`。トップの `c₀` と `no_anc_upg` から）。
 - 証明は試していない。
