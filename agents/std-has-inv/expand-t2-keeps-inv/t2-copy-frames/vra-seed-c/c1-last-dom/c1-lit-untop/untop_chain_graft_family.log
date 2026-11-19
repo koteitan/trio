@@ -1,0 +1,19 @@
+matrices 162926
+219 X1 has the summand o_T(c0): True
+219 bottom: v_T(q-1) = qnS True, qnS < v_T(p) (p = parent of q-1 on the chain)
+219 c0 step: every component of o_T(l1) (all levels <= v_T(c0)) in the argument of o_T(c0) True
+219 c0 step: o_T(l1) a summand of the argument of o_T(c0) True; trigger False, low part of y_l1 = 0 True
+86 inv: g in the argument of o_T(a) for a chain column a above q-1 True
+219 keep: o_T(a) a summand of the argument of o_T(p) at a counted link p -> a with a = q-1: True
+219 link: counted, last counted True, v(next) < v(prev)
+86 lit: component of V
+86 lit: in o_T of every chain column True, in the argument of every chain column above q-1 True, in X1 True
+86 lit: in the argument of o_T(c0) True
+219 reach: q-1 at depth 1 of a chain of length 1 (end)
+219 untopped c0
+219 upg_M(q-1) = q: True
+EX bottom: v_T(q-1) = qnS True, qnS < v_T(p) (p = parent of q-1 on the chain) (18, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(11,2,1)(6,2,0)(5,2,1)(6,2,1)', 7, 16, 8, [8, 15])
+EX keep: o_T(a) a summand of the argument of o_T(p) at a counted link p -> a with a = q-1: True (18, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(11,2,1)(6,2,0)(5,2,1)(6,2,1)', 7, 16, 8, [8, 15])
+EX link: counted, last counted True, v(next) < v(prev) (18, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(11,2,1)(6,2,0)(5,2,1)(6,2,1)', 7, 16, 8, [8, 15])
+EX reach: q-1 at depth 1 of a chain of length 1 (end) (18, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(8,2,1)(9,2,1)(10,1,0)(11,2,1)(6,2,0)(5,2,1)(6,2,1)', 7, 16, 8, [8, 15])
+exit=0

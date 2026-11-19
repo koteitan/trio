@@ -1,0 +1,11 @@
+11163371 last child bump: FAILS, into the argument of o(a): False
+136109 last child bump: inherits, into the argument of o(a): False
+1535047 last child counted: inherits, into the argument of o(a): False
+44559640 last child counted: inherits, into the argument of o(a): True
+353305 last child upg-topped: inherits, into the argument of o(a): True
+EX last child bump: FAILS, into the argument of o(a): False (7, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,1,0)', 1, 2)
+EX last child bump: inherits, into the argument of o(a): False (8, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(2,1,1)', 4, 7)
+EX last child counted: inherits, into the argument of o(a): False (8, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)', 4, 6)
+EX last child counted: inherits, into the argument of o(a): True (7, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,1,0)', 0, 6)
+EX last child upg-topped: inherits, into the argument of o(a): True (7, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,1)', 0, 4)
+exit=0

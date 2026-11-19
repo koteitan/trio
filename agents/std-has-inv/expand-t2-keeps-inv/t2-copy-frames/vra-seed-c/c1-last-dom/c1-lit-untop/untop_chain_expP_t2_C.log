@@ -1,0 +1,18 @@
+matrices 92388
+42 X1 has the summand o_T(c0): True
+42 bottom: v_T(q-1) = qnS True, qnS < v_T(p) (p = parent of q-1 on the chain)
+42 c0 step: every component of o_T(l1) (all levels <= v_T(c0)) in the argument of o_T(c0) True
+42 c0 step: o_T(l1) a summand of the argument of o_T(c0) True; trigger False, low part of y_l1 = 0 True
+8 inv: g in the argument of o_T(a) for a chain column a above q-1 True
+42 keep: o_T(a) a summand of the argument of o_T(p) at a counted link p -> a with a = q-1: True
+42 link: counted, last counted True, v(next) < v(prev)
+8 lit: in o_T of every chain column True, in the argument of every chain column above q-1 True, in X1 True
+8 lit: in the argument of o_T(c0) True
+42 reach: q-1 at depth 1 of a chain of length 1 (end)
+42 untopped c0
+42 upg_M(q-1) = q: True
+EX bottom: v_T(q-1) = qnS True, qnS < v_T(p) (p = parent of q-1 on the chain) (14, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(4,2,0)(3,2,1)(4,2,1)', 8, 12, 9, [9, 11])
+EX keep: o_T(a) a summand of the argument of o_T(p) at a counted link p -> a with a = q-1: True (14, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(4,2,0)(3,2,1)(4,2,1)', 8, 12, 9, [9, 11])
+EX link: counted, last counted True, v(next) < v(prev) (14, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(4,2,0)(3,2,1)(4,2,1)', 8, 12, 9, [9, 11])
+EX reach: q-1 at depth 1 of a chain of length 1 (end) (14, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(4,2,0)(3,2,1)(4,2,1)', 8, 12, 9, [9, 11])
+exit=0
