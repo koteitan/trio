@@ -18,6 +18,7 @@ No children. This lemma is a leaf.
 
 ## Points
 
+- No instance of the premise on the generated sets either (2026-11-20; `agents/std-has-inv/t01_std_b.log`, `t01_std_low10.log`, `resid`): of the 31,273 S2 configurations of `std_b` the drop-side window is nonempty in 60, and in 2 of the 3,750 of the standard matrices above `(0,0,0)(1,1,1)` up to length 10, always with `q ◁ W_M(g)`. The window of the conclusion is nonempty in 7 on `std_b`, always with `q ◁ W_M(g)`.
 - Where the drop-side absorption holds at `g`, `AbsAt M N g` is proved: `W_T(g) ≤ W_N(g)` (`t0_mono_seedG`), so the window of `AbsAt` lies inside the drop-side window (`absAt_of_drop_mono`). Only the failing case is left.
 - No instance of the premise in the measurements (`../../resid.py`, exact `◁`): on all matrices of the 79 sets below 100 MB (139,963 S2 configurations) the drop-side window at `g` is nonempty in 202 configurations, always with `q ◁ W_M(g)`; in the seven big sets (125,242 S2 configurations, `../../resid_big.log`) it is nonempty in 280, always with `q ◁ W_M(g)`. So the statement is not tested by any instance.
 - The conclusion itself, without the premise: the window of `AbsAt M N g` (`n = 2, 3`) is nonempty in 90 instances on the 79 sets and in 138 on the seven big sets, always with `q ◁ W_M(g)`.

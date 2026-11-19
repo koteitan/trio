@@ -1,0 +1,88 @@
+matrices 3227924
+2 absorb: T-window nonempty (S2 seed)
+3467810 absorb: T0BumpMono W_T <= W_N=True
+3467810 absorb: W_N <= W_M=True
+1733905 absorb: W_T <= W_M=True
+3750 absorb: column: W_T != W_M (S2 seed)
+2473 absorb: column: W_T != W_M (S3 seed)
+3345 absorb: column: W_T != W_M (other)
+1724337 absorb: column: W_T = W_M
+1248491 absorb: t0 steps
+1093 probe_bad: cand
+396681 probe_bad: qn.sources
+34720 probe_bad: qn.sources v(r)!=0
+1093 probe_bad: qn.sources with candidates
+25958756 probe_fcu2: frames
+3227924 probe_fcu2: matrices
+902613 probe_fcu2: upg(c)=i: keep
+1074913 probe_fcu2: upg(c)=i: not keep (y!=0, B<y, lo!=0, first counted)
+116933 probe_fcu2: upg(c)=i: not keep (y!=0, B>=y, lo!=0, later counted)
+54470 probe_fcu2: upg(c)=i: not keep (y!=0, B>=y, lo=0, later counted)
+262759 probe_fcu2: upg(c)=i: not keep (y=0, B>=y, lo=0, first counted)
+109689 probe_fcu2: upg(c)=i: not keep (y=0, B>=y, lo=0, later counted)
+1074913 probe_fcu2: v(c)=v(i): y!=0, B<y, lo!=0, first counted, upg(c) = i
+84953 probe_fcu2: v(c)=v(i): y!=0, B<y, lo!=0, first counted, upg(c) another column
+234780 probe_fcu2: v(c)=v(i): y!=0, B<y, lo!=0, first counted, upg(c) none
+5471 probe_fcu2: v(c)=v(i): y!=0, B<y, lo!=0, later counted, upg(c) another column
+13673 probe_fcu2: v(c)=v(i): y!=0, B<y, lo!=0, later counted, upg(c) none
+902613 probe_fcu2: v(c)=v(i): y!=0, B<y, lo=0, first counted, upg(c) = i
+116933 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo!=0, later counted, upg(c) = i
+99871 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo!=0, later counted, upg(c) another column
+322121 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo!=0, later counted, upg(c) none
+54470 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo=0, later counted, upg(c) = i
+57540 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo=0, later counted, upg(c) another column
+466851 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo=0, later counted, upg(c) none
+262759 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, first counted, upg(c) = i
+294059 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, first counted, upg(c) another column
+1224764 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, first counted, upg(c) none
+109689 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, later counted, upg(c) = i
+216800 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, later counted, upg(c) another column
+1265393 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, later counted, upg(c) none
+2794490 probe_qr: loc.FStep.cases
+2794490 probe_qr: loc.FStep.eta_zero
+2794490 probe_qr: loc.FStep.witness_found
+2794490 probe_qr: loc.TailFields.base_eta.checked
+0 probe_qr: loc.TailFields.eta_pool_truncations
+504020 probe_qr: loc.TailFields.tail_DQ.witness_found
+4188826 probe_qr: loc.a strict o.cases
+6492 probe_qr: loc.b strict v.cases
+6448 probe_qr: loc.bump.DQ.cases
+6448 probe_qr: loc.bump.DQ.eta_zero
+6448 probe_qr: loc.bump.DQ.witness_found
+6448 probe_qr: loc.bump.single.cases
+0 probe_qr: loc.eta_pool_truncations
+164 probe_qr: loc.upgrade.antecedent.cases
+589 probe_qr: loc.upgrade.eta.cases
+44 probe_qr: loc.upgrade.single.cases
+697168 probe_qr: qr.sources
+281738 probe_qr: qr.sources L=1
+415430 probe_qr: qr.sources L>=2
+17101 probe_qr: ua.cases L=1,k<r
+4014 probe_qr: ua.cases L>=2,k<r
+17101 probe_qr: ua.strong L=1,k<r
+4014 probe_qr: ua.strong L>=2,k<r
+6448 probe_qr: vsf.cases
+11156 probe_upgr: hyp without W-candidate
+11156 probe_upgr: hyp: P1(p) = P0(p).cases
+11156 probe_upgr: hyp: r is the first counted child of p.cases
+11156 probe_upgr: hyp: row 2 of p is 1.cases
+11156 probe_upgr: hyp: v(p) = v(r).cases
+1102 probe_upgr: qn.sources with W-candidate
+395579 probe_upgr: qn.sources without W-candidate
+11156 probe_upgr: upgR without W-candidate.cases
+3750 resid: S2 configurations
+3750 resid: S2: no weakly changed child of r
+3750 resid: S2: old strong form omega^G0' <|= omega^G0 = True
+2473 resid: S3 configurations
+2473 resid: S3: drop at r strong
+3750 resid: T0S2Sum=True
+3748 resid: T0SeedAbsDropG: T-window empty
+2 resid: T0SeedAbsDropG: every T-window summand q <| W_M=True
+2 resid: T0SeedAbsDropG: nonempty T-window
+2473 resid: T0SeedAbsDropP: T-window empty
+2 resid: T0SeedAbsG: a summand of v(P_1) in [omega^2, W_M)
+3748 resid: T0SeedAbsG: no summand of v(P_1) in [omega^2, W_M)
+2 resid: T0SeedAbsG: window empty (n=2)
+2 resid: T0SeedAbsG: window empty (n=3)
+2473 resid: T0SeedAbsP: no summand of v(P_1) in [omega^2, W_M)
+1248491 resid: t0 steps

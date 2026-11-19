@@ -1,0 +1,39 @@
+matrices 7410825
+60 probe_ab: ab guards=S-Z strong v1(i) lhdE v(i):1 x child of a bump child
+34 probe_ab: ab guards=SP- strong v1(i) lhdE v(i):1 x below a bump child
+1024 probe_ab: ab guards=SP- strong v1(i) lhdE v(i):1 x leaf bump child of i, earlier bump terms unchanged
+12 probe_ab: ab guards=SPZ strong v1(i) lhdE v(i):1 x below a bump child
+1130 probe_ab: ab.cases
+80691 probe_gap7: both rewrite, same subscript: hi equal:0
+239 probe_gap7: both rewrite, same subscript: hi equal:1
+80930 probe_gap7: both rewrite, x not a child: subscripts of o1 equal:1, lhdE(o1n, o1o):1
+109120 probe_gap7: hard.cases
+20256 probe_gap7: place X1/low: x child of cs:0, o1 same:0, rewrites new:0 old:1, X1=o1n:1 X0=o1o:0
+705 probe_gap7: place X1/other: x child of cs:0, o1 same:0, rewrites new:1 old:1, X1=o1n:0 X0=o1o:0
+6 probe_gap7: place after: x child of cs:0, o1 same:0, rewrites new:1 old:1, X1=o1n:0 X0=o1o:0
+3329 probe_gap7: x child of cs:0, o1 same:0, rewrites new:0 old:0, X1=o1n:1 X0=o1o:1
+20256 probe_gap7: x child of cs:0, o1 same:0, rewrites new:0 old:1, X1=o1n:1 X0=o1o:0
+80691 probe_gap7: x child of cs:0, o1 same:0, rewrites new:1 old:1, X1=o1n:0 X0=o1o:0
+239 probe_gap7: x child of cs:0, o1 same:0, rewrites new:1 old:1, X1=o1n:1 X0=o1o:1
+48 probe_gap7: x child of cs:1, o1 same:0, rewrites new:0 old:0, X1=o1n:1 X0=o1o:1
+3864 probe_gap7: x child of cs:1, o1 same:0, rewrites new:1 old:1, X1=o1n:0 X0=o1o:0
+10 probe_gap7: x child of cs:1, o1 same:0, rewrites new:1 old:1, X1=o1n:1 X0=o1o:1
+283 probe_gap7: x child of cs:1, o1 same:1, rewrites new:0 old:0, X1=o1n:0 X0=o1o:0
+301 probe_gap7: x child of cs:1, o1 same:1, rewrites new:0 old:0, X1=o1n:0 X0=o1o:1
+99 probe_gap7: x child of cs:1, o1 same:1, rewrites new:1 old:1, X1=o1n:0 X0=o1o:0
+31789 probe_ua: ua k=anc P0=P1:0 strong   side=1
+401328 probe_ua: ua k=anc P0=P1:0 vacuous  side=1
+883 probe_ua: ua k=anc P0=P1:0 weakCS   side=1
+16 probe_ua: ua k=anc P0=P1:0 weakWCS2 side=1
+4193 probe_ua: ua k=x P0=P1:0 strong   side=1
+64143 probe_ua: ua k=x P0=P1:0 vacuous  side=1
+502352 probe_ua: ua.cases
+502352 probe_ua: ua.decomps=1
+502352 probe_ua: ua.side_holds
+35982 probe_ua: ua.strong
+163563 probe_ua: ua.t0
+229545 probe_ua: ua.t1
+109244 probe_ua: ua.t2
+465471 probe_ua: ua.vacuous
+883 probe_ua: ua.weakCS
+16 probe_ua: ua.weakWCS2

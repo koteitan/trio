@@ -1,0 +1,107 @@
+matrices 7410825
+7 absorb: AbsAt at a nonempty N-window (S2 seed)=True
+2 absorb: AbsAt at a nonempty N-window (S3 seed)=True
+7 absorb: N-window nonempty (S2 seed)
+2 absorb: N-window nonempty (S3 seed)
+60 absorb: T-window nonempty (S2 seed)
+9 absorb: T-window nonempty (S3 seed)
+3 absorb: T-window nonempty (other)
+19986662 absorb: T0BumpMono W_T <= W_N=True
+19986662 absorb: W_N <= W_M=True
+9993331 absorb: W_T <= W_M=True
+31273 absorb: column: W_T != W_M (S2 seed)
+17929 absorb: column: W_T != W_M (S3 seed)
+73628 absorb: column: W_T != W_M (other)
+9870501 absorb: column: W_T = W_M
+2786722 absorb: t0 steps
+1013 probe_bad: cand
+984843 probe_bad: qn.sources
+106956 probe_bad: qn.sources v(r)!=0
+1013 probe_bad: qn.sources with candidates
+72016988 probe_fcu2: frames
+7410825 probe_fcu2: matrices
+1966950 probe_fcu2: upg(c)=i: keep
+2166817 probe_fcu2: upg(c)=i: not keep (y!=0, B<y, lo!=0, first counted)
+185521 probe_fcu2: upg(c)=i: not keep (y!=0, B>=y, lo!=0, later counted)
+89143 probe_fcu2: upg(c)=i: not keep (y!=0, B>=y, lo=0, later counted)
+641043 probe_fcu2: upg(c)=i: not keep (y=0, B>=y, lo=0, first counted)
+200193 probe_fcu2: upg(c)=i: not keep (y=0, B>=y, lo=0, later counted)
+2166817 probe_fcu2: v(c)=v(i): y!=0, B<y, lo!=0, first counted, upg(c) = i
+153118 probe_fcu2: v(c)=v(i): y!=0, B<y, lo!=0, first counted, upg(c) another column
+392304 probe_fcu2: v(c)=v(i): y!=0, B<y, lo!=0, first counted, upg(c) none
+7781 probe_fcu2: v(c)=v(i): y!=0, B<y, lo!=0, later counted, upg(c) another column
+16606 probe_fcu2: v(c)=v(i): y!=0, B<y, lo!=0, later counted, upg(c) none
+1966950 probe_fcu2: v(c)=v(i): y!=0, B<y, lo=0, first counted, upg(c) = i
+185521 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo!=0, later counted, upg(c) = i
+154343 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo!=0, later counted, upg(c) another column
+672408 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo!=0, later counted, upg(c) none
+89143 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo=0, later counted, upg(c) = i
+93037 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo=0, later counted, upg(c) another column
+1151269 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo=0, later counted, upg(c) none
+641043 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, first counted, upg(c) = i
+579449 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, first counted, upg(c) another column
+2508169 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, first counted, upg(c) none
+200193 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, later counted, upg(c) = i
+297416 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, later counted, upg(c) another column
+2737572 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, later counted, upg(c) none
+6597922 probe_qr: loc.FStep.cases
+6597922 probe_qr: loc.FStep.eta_zero
+6597922 probe_qr: loc.FStep.witness_found
+6597910 probe_qr: loc.TailFields.base_eta.checked
+0 probe_qr: loc.TailFields.eta_pool_truncations
+743158 probe_qr: loc.TailFields.tail_DQ.witness_found
+9727812 probe_qr: loc.a strict o.cases
+122136 probe_qr: loc.b strict v.cases
+84200 probe_qr: loc.bump.DQ.cases
+84200 probe_qr: loc.bump.DQ.eta_zero
+84200 probe_qr: loc.bump.DQ.witness_found
+84200 probe_qr: loc.bump.single.cases
+0 probe_qr: loc.eta_pool_truncations
+183233 probe_qr: loc.upgrade.antecedent.cases
+799019 probe_qr: loc.upgrade.eta.cases
+37936 probe_qr: loc.upgrade.single.cases
+1564945 probe_qr: qr.sources
+612478 probe_qr: qr.sources L=1
+952467 probe_qr: qr.sources L>=2
+44936 probe_qr: ua.cases L=1,k<r
+8993 probe_qr: ua.cases L>=2,k<r
+44845 probe_qr: ua.strong L=1,k<r
+8991 probe_qr: ua.strong L>=2,k<r
+91 probe_qr: ua.weak L=1,k<r
+2 probe_qr: ua.weak L>=2,k<r
+91 probe_qr: ua.weak UAwRA L=1,k<r.cases
+2 probe_qr: ua.weak UAwRA L>=2,k<r.cases
+84200 probe_qr: vsf.cases
+32835 probe_upgr: hyp without W-candidate
+32835 probe_upgr: hyp: P1(p) = P0(p).cases
+32835 probe_upgr: hyp: r is the first counted child of p.cases
+32835 probe_upgr: hyp: row 2 of p is 1.cases
+32835 probe_upgr: hyp: v(p) = v(r).cases
+7727 probe_upgr: qn.sources with W-candidate
+977116 probe_upgr: qn.sources without W-candidate
+32835 probe_upgr: upgR without W-candidate.cases
+31273 resid: S2 configurations
+31273 resid: S2: no weakly changed child of r
+31273 resid: S2: old strong form omega^G0' <|= omega^G0 = True
+17929 resid: S3 configurations
+17929 resid: S3: drop at r strong
+31273 resid: T0S2Sum=True
+31213 resid: T0SeedAbsDropG: T-window empty
+60 resid: T0SeedAbsDropG: every T-window summand q <| W_M=True
+60 resid: T0SeedAbsDropG: nonempty T-window
+17920 resid: T0SeedAbsDropP: T-window empty
+9 resid: T0SeedAbsDropP: every T-window summand q <| W_M=True
+9 resid: T0SeedAbsDropP: nonempty T-window
+712 resid: T0SeedAbsG: a summand of v(P_1) in [omega^2, W_M)
+30561 resid: T0SeedAbsG: no summand of v(P_1) in [omega^2, W_M)
+7 resid: T0SeedAbsG: nonempty window
+705 resid: T0SeedAbsG: window empty (n=2)
+712 resid: T0SeedAbsG: window empty (n=3)
+7 resid: T0SeedAbsG: window summand q <| W_M=True
+531 resid: T0SeedAbsP: a summand of v(P_1) in [omega^2, W_M)
+17398 resid: T0SeedAbsP: no summand of v(P_1) in [omega^2, W_M)
+2 resid: T0SeedAbsP: nonempty window
+529 resid: T0SeedAbsP: window empty (n=2)
+531 resid: T0SeedAbsP: window empty (n=3)
+2 resid: T0SeedAbsP: window summand q <| W_M=True
+2786722 resid: t0 steps

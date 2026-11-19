@@ -1,0 +1,39 @@
+matrices 3227924
+2 probe_ab: ab guards=S-Z strong v1(i) lhdE v(i):1 x child of a bump child
+143 probe_ab: ab guards=SP- strong v1(i) lhdE v(i):1 x leaf bump child of i, earlier bump terms unchanged
+145 probe_ab: ab.cases
+141909 probe_gap7: both rewrite, same subscript: hi equal:0
+1587 probe_gap7: both rewrite, same subscript: hi equal:1
+143496 probe_gap7: both rewrite, x not a child: subscripts of o1 equal:1, lhdE(o1n, o1o):1
+168414 probe_gap7: hard.cases
+5404 probe_gap7: place X1/low: x child of cs:0, o1 same:0, rewrites new:0 old:1, X1=o1n:1 X0=o1o:0
+3 probe_gap7: place X1/other: x child of cs:0, o1 same:0, rewrites new:0 old:1, X1=o1n:1 X0=o1o:0
+191 probe_gap7: place X1/other: x child of cs:0, o1 same:0, rewrites new:1 old:1, X1=o1n:0 X0=o1o:0
+2 probe_gap7: place X1/other: x child of cs:0, o1 same:0, rewrites new:1 old:1, X1=o1n:1 X0=o1o:0
+9 probe_gap7: place after: x child of cs:0, o1 same:0, rewrites new:0 old:1, X1=o1n:0 X0=o1o:0
+22 probe_gap7: place after: x child of cs:0, o1 same:0, rewrites new:1 old:1, X1=o1n:0 X0=o1o:0
+10374 probe_gap7: x child of cs:0, o1 same:0, rewrites new:0 old:0, X1=o1n:1 X0=o1o:1
+9 probe_gap7: x child of cs:0, o1 same:0, rewrites new:0 old:1, X1=o1n:0 X0=o1o:0
+5407 probe_gap7: x child of cs:0, o1 same:0, rewrites new:0 old:1, X1=o1n:1 X0=o1o:0
+27 probe_gap7: x child of cs:0, o1 same:0, rewrites new:0 old:1, X1=o1n:1 X0=o1o:1
+141907 probe_gap7: x child of cs:0, o1 same:0, rewrites new:1 old:1, X1=o1n:0 X0=o1o:0
+2 probe_gap7: x child of cs:0, o1 same:0, rewrites new:1 old:1, X1=o1n:1 X0=o1o:0
+1587 probe_gap7: x child of cs:0, o1 same:0, rewrites new:1 old:1, X1=o1n:1 X0=o1o:1
+40 probe_gap7: x child of cs:1, o1 same:0, rewrites new:0 old:0, X1=o1n:1 X0=o1o:1
+6574 probe_gap7: x child of cs:1, o1 same:0, rewrites new:1 old:1, X1=o1n:0 X0=o1o:0
+10 probe_gap7: x child of cs:1, o1 same:0, rewrites new:1 old:1, X1=o1n:1 X0=o1o:1
+1457 probe_gap7: x child of cs:1, o1 same:1, rewrites new:0 old:0, X1=o1n:0 X0=o1o:0
+503 probe_gap7: x child of cs:1, o1 same:1, rewrites new:0 old:0, X1=o1n:0 X0=o1o:1
+517 probe_gap7: x child of cs:1, o1 same:1, rewrites new:1 old:1, X1=o1n:0 X0=o1o:0
+5652 probe_ua: ua k=anc P0=P1:0 strong   side=1
+167482 probe_ua: ua k=anc P0=P1:0 vacuous  side=1
+849 probe_ua: ua k=x P0=P1:0 strong   side=1
+26868 probe_ua: ua k=x P0=P1:0 vacuous  side=1
+200851 probe_ua: ua.cases
+200851 probe_ua: ua.decomps=1
+200851 probe_ua: ua.side_holds
+6501 probe_ua: ua.strong
+68543 probe_ua: ua.t0
+91089 probe_ua: ua.t1
+41219 probe_ua: ua.t2
+194350 probe_ua: ua.vacuous
