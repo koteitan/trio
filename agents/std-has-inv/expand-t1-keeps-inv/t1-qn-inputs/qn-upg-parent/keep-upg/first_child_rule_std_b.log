@@ -1,0 +1,12 @@
+matrices 7410825
+545422 first child c of p (row 2 of p 0, row 1 equal): children row1 <= row1 c
+3088679 first child c of p (row 2 of p 0, row 1 equal): no child
+1530434 later child c of p (row 2 of p 0, row 1 equal): child row1 > row1 c
+565010 later child c of p (row 2 of p 0, row 1 equal): children row1 <= row1 c
+3231930 later child c of p (row 2 of p 0, row 1 equal): no child
+EX first child c of p (row 2 of p 0, row 1 equal): children row1 <= row1 c (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,0,0)(2,0,0)(3,0,0)
+EX first child c of p (row 2 of p 0, row 1 equal): no child (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,0,0)(2,0,0)
+EX later child c of p (row 2 of p 0, row 1 equal): child row1 > row1 c (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,0,0)(2,1,0)
+EX later child c of p (row 2 of p 0, row 1 equal): children row1 <= row1 c (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,0,0)(2,0,0)
+EX later child c of p (row 2 of p 0, row 1 equal): no child (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,0,0)(0,0,0)
+exit=0
