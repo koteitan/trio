@@ -14,7 +14,7 @@ Status: 🚨 未証明
 
 Lean: `KeepUpg`、`HKeepUpg`、`qnUpgR_of_keep`、`hQNRes6_of_keep`、`hQN_of_keep`、`qnInputs_of_clean_keep`、`expOut1_of_keep`、`EqUpg`、`HEqUpg`、`qnUpgR_of_eq`、`hQN_of_eq`、`keep_of_eq`、`eq_of_keep`、`eqUpg_last_of_keep`（`V3AT1QnKeep.lean`）。狭めた形は `KeepShapeR`、`HKeepShapeR`、`upg_of_shape`、`keepUpg_of_shape`、`keepShape_of_R`、`keepUpg_of_shapeR`、`hKeepUpg_of_shapeR`（`V3KeepUpgS.lean`、名前空間 `Ytosk.AT1`）
 
-狭めた（2026-11-20）: keep の枠が `e1(i) ≤ e1(c)` を満たし、`i` の行 2 が `1` であれば足りる（`KeepShapeR`）。`HKeepShapeR` から `HKeepUpg` が出る（`hKeepUpg_of_shapeR`）。
+狭めた（2026-11-20）: keep の枠で `i` の行 2 が `0` でなければ足りる（`KeepRow2`、`HKeepRow2`、`V3KeepRow2.lean`）。`HKeepRow2` から `HKeepUpg` が出る（`hKeepUpg_of_row2`。`KeepShapeR` と `hKeepUpg_of_shapeR` を通る）。
 
 ## Tree
 
@@ -22,7 +22,8 @@ Lean: `KeepUpg`、`HKeepUpg`、`qnUpgR_of_keep`、`hQNRes6_of_keep`、`hQN_of_ke
 
 ## Points
 
-- **帰着した（2026-11-20、codex の作業 30。ここで確かめた。`V3KeepUpgS.lean`、公理 `propext`、`Classical.choice`、`Quot.sound`）。** 構造の部分は証明済み: `upg_of_shape` — `i` の子 `c` で `e1(c) = e1(i)`、`c` の行 2 が 0、`i` の行 2 が 1、`c + 1` の行 0 が `i` の行 0 より大きいものは、`i` へ上がる（`SInvX` と `RowJ` から: `P_0(i)` の行 1 が `i` と同じなら `i` はその bump の子で、`BumpLeaf` が `c` をその部分木の最後の列にしてしまう。なので `P_1(i) = P_0(i)` で、その行 2 は `Z1C` から 0、`upg` は `i` を返す）。keep の枠では、残りは値から出る（`keepShape_of_R`）: `o(c) = ψ_{v(i)}(y)` から `v(c) = v(i)`、`v_par1_lt` から `e1(c) ≤ e1(i)`、`c` は数える子なので行 2 が 0、`y ≠ 0` なので `c` は数える子を持ち、`c + 1` はその子。残るのは `KeepShapeR`: `e1(i) ≤ e1(c)` と `i` の行 2 が `1`。測った主張（測った keep の枠ではどれも `c` が `i` へ上がり、`upg_spec` が両方を与える）から出る。
+- **帰着した（2026-11-20、codex の作業 30。ここで確かめた。`V3KeepUpgS.lean`、公理 `propext`、`Classical.choice`、`Quot.sound`）。** 構造の部分は証明済み: `upg_of_shape` — `i` の子 `c` で `e1(c) = e1(i)`、`c` の行 2 が 0、`i` の行 2 が 1、`c + 1` の行 0 が `i` の行 0 より大きいものは、`i` へ上がる（`SInvX` と `RowJ` から: `P_0(i)` の行 1 が `i` と同じなら `i` はその bump の子で、`BumpLeaf` が `c` をその部分木の最後の列にしてしまう。なので `P_1(i) = P_0(i)` で、その行 2 は `Z1C` から 0、`upg` は `i` を返す）。keep の枠では、残りは値から出る（`keepShape_of_R`）: `o(c) = ψ_{v(i)}(y)` から `v(c) = v(i)`、`v_par1_lt` から `e1(c) ≤ e1(i)`、`c` は数える子なので行 2 が 0、`y ≠ 0` なので `c` は数える子を持ち、`c + 1` はその子。残ったのは `KeepShapeR`: `e1(i) ≤ e1(c)` と `i` の行 2 が `1`。
+- **さらに狭めた（2026-11-20、codex の作業 31・32。`V3KeepShape.lean`、`V3KeepRow2.lean`）。** keep の枠では `e1(c) = e1(i)`（`keep_row_eq`。`SInvX`・`RowJ` と値だけから: `e1(c) < e1(i)` なら、`c` の上げがあってもなくても、`i` の `P_1` の鎖に沿った `v_par1_lt` で `v(c) < v(i)`）。なので残るのは `i` の行 2 だけ: `KeepRow2`。その場合（`e1(c) = e1(i)`、`i` の行 2 が 0）で `c` が最初の数える子なら、`c` と `i` は同じ真の祖先 `k` へ上がる（`keep_first_zero_shared_target`）。なので `v(c) = v(i)` は成り立ち、値では枠を除けない。足りないのは、`o(c)` の引数が `Ω_{v(i)+1}` 未満の加数を持つという、標準形から来る事実。測定: `i` の行 2 が 0 の keep の枠はない（測った keep の枠ではどれも `c` が `i` へ上がり、そのとき `i` の行 2 は 1）。
 - 仮定が言うのは、`i` での `c` の枠が書き換えを起こし、`o(c)` の添字が `v(i)` で（したがって `v(c) = v(i)`）、新しい状態が `y` そのものになること（`step_cases` の 2 番目の場合）。以下、このような枠を「保つ枠」と呼ぶ。`c` が最後の数える子なら、保つ枠では `o(i) = o(c)` になる。
 - この主張は親 `qn-upg-parent` より強い: `q ≠ r` の源での `P_0(r)` における `r` の枠だけでなく、すべての標準形のすべての枠についての主張である。親はこれから出る（`qnUpgR_of_keep`、`V3AT1QnKeep.lean`、緑、公理は `propext`、`Classical.choice`、`Quot.sound`）: `QnUpgR` の仮定のもとで、`p = P_0(r)` での `r` の枠は保つ枠になる。証明の中身: `p` の、`D` に入る数える子は `r` である（`p` の後ろの子は数えず、`r` は行 1 の親なので行 2 が 0、`no_par1_of_e2`）; 枠は引数 `br` を保つ（`step_cases` の他の場合は `br` の最後の項の共終数が `ω` になる）; `v(p) = v(r)`。
 - `hQN_of_keep`: `HFrameV3`、`HKeepUpg`（この主張をすべての段の文脈で）、`HQNBadV3`（4 欄 `vlt`、`window`、`rest`、`carry`。種の段に悪い呼び出しがあるときだけ求める）から `HQNInputsV3`。`qnInputs_of_clean_keep`: 種の段に悪い呼び出しがない源で、`HFrameV3` と `KeepUpg M ρ` から束が出る。`hQN_of_keep7`、`hQN_of_eq7`（`V3AT1QnVlt.lean`）: 同じことを 3 欄 `window`、`rest`、`carry` だけで（`vlt` は証明済み）。
