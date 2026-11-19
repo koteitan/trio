@@ -1,0 +1,8 @@
+matrices 7410825
+7 upgrade target, topped, with children: min row 1 below a < row 1 of a; < row 1 of P_0(a)
+948473 upgrade target, topped, with children: min row 1 below a < row 1 of a; = row 1 of P_0(a)
+2040032 upgrade target, topped, with children: min row 1 below a >= row 1 of a; > row 1 of P_0(a)
+EX upgrade target, topped, with children: min row 1 below a < row 1 of a; < row 1 of P_0(a) (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,1,0)(2,2,1)(3,2,1)(4,0,0)(3,2,0)(2,2,1)(3,2,1)(4,0,0)
+EX upgrade target, topped, with children: min row 1 below a < row 1 of a; = row 1 of P_0(a) (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)
+EX upgrade target, topped, with children: min row 1 below a >= row 1 of a; > row 1 of P_0(a) (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,1,0)
+exit=0
