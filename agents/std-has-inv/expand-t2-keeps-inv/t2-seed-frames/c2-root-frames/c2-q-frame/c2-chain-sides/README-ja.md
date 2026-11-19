@@ -23,4 +23,5 @@ Lean: `C2ChainSides`、`ChainSide`、`RootSide`、`CountSide`、`BumpSide`、`St
 
 - 測った（2026-11-20。`../probe_chainres.py`、ログ `../probe_chainres.log`（`n = 2`）、`../probe_chainres_n3.log`（`n = 2, 3`）。手元の C2 の 9 集合、C2 の行列 8,133 個、16,266 組）: すべての欄で失敗 0。数える段 12,322（引き金なし 8,210、引き金ありで低い部分 0 と切り取り 1,646、引き金ありで低い部分 0 でなく高い部分が等しい 2,466）。bump の段 8,384。`r` の一歩 16,266（引き金なし 13,100、`CutAN` 1,636、高い部分が等しい 1,530）。bump の段ではどれも、和 `G` の頭は添字だけで変わる（`../probe_chainside.py`）ので、`omega_cut_switch_example` の切り替わりは起きない。
 - なぜ要るか: `V3C2Chain.lean` の切り取りの補題は、一歩が `M` と `N` で同じ分岐を取るときだけ `CutA` を運ぶ。`omega` を通す一般の運びは偽（`omega_cut_switch_example`）。
+- 証明済みの補題から出るはずの部分（まだしていない）: `RootSide.earlier`（`r` の前の数える子は `N` で `o` が変わらない。定理である `C2Kids6` の第 1 の欄）と `RootSide.ordered`（それに加えて、`o_N(c₀)` は `o_M(c₀)` と同じ添字で引数が増えない、`t2C2Kids7_holds`、`V3AQSC2Chain.lean`）。これらを外すと、一歩の欄と bump の欄が残る。
 - 証明は試していない。中身の中心は引き金の一致: `N` の引数は `M` の引数の切り取りなので小さく、原理的には引き金が外れうる。
