@@ -20,6 +20,8 @@ matrices 7410825
 54 lit: in o_T of every chain column True, in the argument of every chain column above q-1 False, in X1 True
 11715 lit: in o_T of every chain column True, in the argument of every chain column above q-1 True, in X1 True
 11769 lit: in the argument of o_T(c0) True
+2837 pathcol: P_1 = r, row 2 = 0, upg -> c0 True, v_T(a) = v_T(c0) True
+1091 pathcol: P_1 on the path True, v_T(c0) < v_T(a) True
 3313 reach: q-1 at depth 1 of a chain of length 1 (end)
 1471 reach: q-1 at depth 2 of a chain of length 2 (end)
 677 reach: q-1 at depth 3 of a chain of length 3 (end)
@@ -35,6 +37,8 @@ EX link: bump, last counted False, v(next) < v(prev) (12, '(0,0,0)(1,1,1)(2,1,1)
 EX link: counted, last counted True, v(next) < v(prev) (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,1)', 0, 7, 4, [4, 6])
 EX link: counted, last counted True, v(next) = v(prev) (10, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,1,0)(1,1,1)(2,1,1)', 0, 8, 4, [4, 6, 7])
 EX link: counted, last counted True, v(next) > v(prev) (11, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,1,0)(1,1,1)(2,1,1)', 0, 9, 4, [4, 6, 7, 8])
+EX pathcol: P_1 = r, row 2 = 0, upg -> c0 True, v_T(a) = v_T(c0) True (10, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,1,0)(1,1,1)(2,1,1)', 0, 8, 4, [4, 6, 7], 6)
+EX pathcol: P_1 on the path True, v_T(c0) < v_T(a) True (11, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,1,0)(1,1,1)(2,1,1)', 0, 9, 4, [4, 6, 7, 8], 7)
 EX reach: q-1 at depth 1 of a chain of length 1 (end) (9, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(1,1,1)(2,1,1)', 0, 7, 4, [4, 6])
 EX reach: q-1 at depth 2 of a chain of length 2 (end) (10, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,1,0)(1,1,1)(2,1,1)', 0, 8, 4, [4, 6, 7])
 EX reach: q-1 at depth 3 of a chain of length 3 (end) (11, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,1,0)(1,1,1)(2,1,1)', 0, 9, 4, [4, 6, 7, 8])

@@ -106,13 +106,15 @@
      最上位の定理を `C1LitU` に戻した（`translation_order_res43`・`translation_surj_res53`、`V3TopC1LU.lean`）。
      続いて、`q − 1` から `c₀` への道に沿って「引数か添字」を運び、`C1LitU` を `C1UntopPath` と `C1Keep` から証明した
      （codex の作業 23〜26）: 最上位の定理 `translation_order_res44`・`translation_surj_res54`（`V3C1Keep.lean`）。
+     続いて `C1Keep` を、より強い形の葉 `C1UntopPath2` と decP から証明した（codex の作業 27・28）: 最上位の定理
+     `translation_order_res46`・`translation_surj_res56`（`V3C1KeepBot2.lean`）。
 4. **葉を証明する**。材料を共有する組ごとに:
    - 全射: `c1-rules`、`c2-base`
    - `t = 0`: `abs-weak`、`s2-comp`、`s2-seed-abs`、`s3-comp`、`s3-seed-abs`
    - `t = 1`: `t1-qr-inputs`、`keep-upg`、`qn-bad-calls`、`qn-closure-frames`、`qn-carry`
    - すべての標準形について: `frame-qn`、`frame-leaf`、`hard-gap`、`bump-weak-src`、`bump-abs`、`upg-abs`
    - `t = 2`: `t2-seed-facts`、`t2-absorb`、`c2-q-frame`。`fd-inputs`、
-     `moving-comps`。`c1-untop-path`、`c1-keep`、`c1-lev-t`、`c2-last-frame`、`copy-levels`
+     `moving-comps`。`c1-untop-path`、`c1-lev-t`、`c2-last-frame`、`copy-levels`
 5. **目的。** 🚨 と ❌ がなくなれば、2 つの最上位の定理は仮定を持たず、`eval` は順序同型である。
 
 ### 未証明の補題
@@ -145,8 +147,7 @@
 | 3 → 4 | [c2-q-frame](std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/README-ja.md) | 🧭 | `C2QCutB`（G3 の切り口）。59,933 組と 652 組で失敗 0。鎖による証明の不変条件を、変わる呼び出しすべてで測った |
 | 3 → 4 | [fd-inputs](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/fd-shift/fd-inputs/README-ja.md) | ❔ | `FDInWLow`（2026-11-19 に狭めた。codex の作業 20。作業 15 の `FDInW` から）: `V` より下で、吸収される `V′` の加数と、失われた `V` の成分。`hFD`・`hVD`・`KAG2P` の第 1 欄を置き換える（最上位の定理 `res40`・`res50`）。3 つの集合に残るのは第 1 欄の成分 105 個（`ext1x_t2`）だけで、第 2 欄は失われた成分に届かない。`FDInW` そのものは `expP_t2` の全体でも失敗 0 |
 | 3 → 4 | [moving-comps](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/kag-prefix/moving-comps/README-ja.md) | ⛔ | `KG3`。`KG2` の制限（86 集合で失敗 0）。道は見つかっていない |
-| 3 → 4 | [c1-untop-path](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/c1-untop-path/README-ja.md) | ❔ | `C1UntopPath`（2026-11-20）: `q − 1` はトップでない `c₀` の下にあり、`c₀` からの道は数える段と bump の段だけ。`std_b` の全体のトップでない `c₀` 5,794 個で失敗 0。試していない |
-| 3 → 4 | [c1-keep](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/c1-keep/README-ja.md) | ❔ | `C1Keep`（2026-11-20）: `W` の成分が添字にある数える段で、`spArg` の一歩が `o_T(a)` を残す。`std_b` の 5,820 段で失敗 0。`q − 1` では `qnS < v_T(p)`（測定）から出る。`p = c₀` なら decP |
+| 3 → 4 | [c1-untop-path](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/c1-untop-path/README-ja.md) | ❔ | `C1UntopPath2`（2026-11-20）: `q − 1` はトップでない `c₀` の下にあり、`c₀` からの道は数える段と bump の段だけで、`P_1 = r` の道の列は行 2 が `0`。`std_b` の全体のトップでない `c₀` 5,794 個で失敗 0。第 3 の部分は `RowJ` と行の規則 R2（`std_b` の 41,111,610 列で失敗 0）から出る（codex の作業 29 で進行中） |
 | 3 → 4 | [c1-lev-t](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lev-t/README-ja.md) | ❔ | `C1LevT`: `M[n]` での `r` の道の段 `u ≤ V` は `M.take x` での `r` の段。失敗 0（`expP_t2_C` でも 184,776 件）。試していない |
 | 3 → 4 | [c2-last-frame](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c2-last-frame/README-ja.md) | ❔ | 922 組で失敗 0。`c1-last-dom` のやり方では `M` だけの主張に帰着できない。証明は試していない |
 | 3 → 4 | [copy-levels](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/esc-with-vra/copy-levels/README-ja.md) | ❔ | 道に沿ってどの枠が書き換わるか。184,452 組と 190,795 組で例外 0。Lean で狭い残り 2 つに帰着した: 写しの根の道の段（`T2VRACopyLevRt2`）と、守られた列の下の守られない列（`T2VRACopyLevU`） |
@@ -220,8 +221,8 @@
         - 🟡 [c1-last-dom](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/README-ja.md) — C1 の場合: `M[n]` での `q` の枠は `VSmallRAll` の条件を満たす。`X₁` に現れる `qnS` の成分と、`M.take x` での `r` の段から（`C1Lit`、`C1LevT`）
           - ✅ [c1-top-nokid](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-top-nokid/README-ja.md) — C1 の場合: `M.take x` での `r` の最後の数える子 `c₀` がトップなら、`c₀` は数える子を持たない（`C1TopNoKid`）
           - 🟡 [c1-lit-untop](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/README-ja.md) — `c₀` がトップでない C1 の場合: `M.take x` での `r` の段の `qnS` の成分は、`V` か `X₁` の成分（`C1LitU`）
-            - 🚨 [c1-untop-path](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/c1-untop-path/README-ja.md) — `c₀` がトップでない C1 の場合: `M.take x` で `q − 1` は `c₀` の子孫で、`c₀` から `q − 1` への行 0 の道の段のうち bump の段でないものはすべて数える子（`C1UntopPath`）
-            - 🚨 [c1-keep](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/c1-keep/README-ja.md) — `c₀` がトップでない C1 の場合: `c₀` から `q − 1` への道の数える段 `p → a` で、`a = q − 1` か `a` の最後の子が bump の子のとき、`o_T(a)` は `o_T(p)` の引数の加数（`C1Keep`）
+            - 🚨 [c1-untop-path](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/c1-untop-path/README-ja.md) — `c₀` がトップでない C1 の場合: `M.take x` で `q − 1` は `c₀` の子孫で、`c₀` から `q − 1` への行 0 の道の段のうち bump の段でないものはすべて数える子で、`P_1 = r` の `c₀` 以外の道の列は行 2 が `1` でない（`C1UntopPath2`）
+            - ✅ [c1-keep](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/c1-keep/README-ja.md) — `c₀` がトップでない C1 の場合: `c₀` から `q − 1` への道の数える段 `p → a` で、`a = q − 1` か `a` の最後の子が bump の子のとき、`o_T(a)` は `o_T(p)` の引数の加数（`C1Keep`）
           - 🚨 [c1-lev-t](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c1-last-dom/c1-lev-t/README-ja.md) — C1 の場合: `M[n]` での `r` の道の段 `u ≤ V` は、`M.take x` での `r` の段（`C1LevT`）
         - 🚨 [c2-last-frame](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-seed-c/c2-last-frame/README-ja.md) — C2 の場合: `M[n]` での `q` の枠が `VSmallRAll` の条件を満たす（`T2VRASeedCLast2`）
       - 🟡 [vra-copy-esc](std-has-inv/expand-t2-keeps-inv/t2-copy-frames/vra-copy-esc/README-ja.md) — 写しの枠で 3 つの上界を外れる成分は、元の列の段にある（`T2VRACopyEsc2`）
@@ -254,7 +255,7 @@
 
 ## ポイント
 
-- 2026-11-20 の状態。最上位の定理は `translation_order_res44` と `translation_surj_res54`（`V3C1Keep.lean`）: `res43`・`res53` の `C1LitU` を `C1UntopPath` と `C1Keep` に替えたもの（`c1LitU_of_keep`）。全体ビルドは緑（1634 jobs）。その前: `translation_order_res43` と `translation_surj_res53`（`V3TopC1LU.lean`）: `res40`・`res50` で `C1TopNoKid` を証明で埋めたもの（`c1TopNoKid_holds`）。`translation_order_res41`・`translation_surj_res51` と `res42`・`res52`（`V3TopC1U.lean`、`V3C1NoKid.lean`）は偽の `C1UntopShape` を取るので使わない。その前: `translation_order_res40` と `translation_surj_res50`（`V3TopFDLow.lean`）: `res39`・`res49` の `T2CopyK FDInW` を `T2CopyK FDInWLow` に替えたもの（`hInW_of_low`）。その前: `translation_order_res39` と `translation_surj_res49`（`V3TopC1.lean`）: `res38`・`res48` の `hSC` を `C1TopNoKid`・`C1LitU`・`C1LevT`・`T2VRASeedCLast2` に替えたもの（`hSC_res_c1`）。その前: `translation_order_res38` と `translation_surj_res48`（`V3TopKA.lean`）: `res37`・`res47` の `T2VRAK KAG2P` を `T2VRAK KG3` に替えたもの（写しの運び `qVRAshK_KVW` は `FDInW` と `KG2` だけを読む）。その前: `translation_order_res37` と `translation_surj_res47`（`V3TopVF.lean`）: `res36`・`res46` から `hVD` を除いたもの（写しの運び `qVRAshK_KVF` が `FDInW` の `VDomF` を読む）。その前: `translation_order_res36` と `translation_surj_res46`（`V3TopFDW.lean`）: `res35`・`res45` の `hFD` を `T2CopyK FDInW` に替えたもの（`hFD_resW`）。その前: `translation_order_res35` と `translation_surj_res45`（`V3TopNested.lean`。`V3TopQR.lean` の `res33`・`res43` の `hVD` を `VDomTailN` に（`res34`・`res44`）、さらに `VDomNested` に狭めたもの）。
+- 2026-11-20 の状態。最上位の定理は `translation_order_res46` と `translation_surj_res56`（`V3C1KeepBot2.lean`）: `res45`・`res55`（`V3C1KeepBot.lean`）の `C1UntopPath` と `C1KeepBot` を `C1UntopPath2` に替えたもの（`c1KeepBot_of`）。全体ビルドは緑（1636 jobs）。その前: `translation_order_res44` と `translation_surj_res54`（`V3C1Keep.lean`）: `res43`・`res53` の `C1LitU` を `C1UntopPath` と `C1Keep` に替えたもの（`c1LitU_of_keep`）。その前: `translation_order_res43` と `translation_surj_res53`（`V3TopC1LU.lean`）: `res40`・`res50` で `C1TopNoKid` を証明で埋めたもの（`c1TopNoKid_holds`）。`translation_order_res41`・`translation_surj_res51` と `res42`・`res52`（`V3TopC1U.lean`、`V3C1NoKid.lean`）は偽の `C1UntopShape` を取るので使わない。その前: `translation_order_res40` と `translation_surj_res50`（`V3TopFDLow.lean`）: `res39`・`res49` の `T2CopyK FDInW` を `T2CopyK FDInWLow` に替えたもの（`hInW_of_low`）。その前: `translation_order_res39` と `translation_surj_res49`（`V3TopC1.lean`）: `res38`・`res48` の `hSC` を `C1TopNoKid`・`C1LitU`・`C1LevT`・`T2VRASeedCLast2` に替えたもの（`hSC_res_c1`）。その前: `translation_order_res38` と `translation_surj_res48`（`V3TopKA.lean`）: `res37`・`res47` の `T2VRAK KAG2P` を `T2VRAK KG3` に替えたもの（写しの運び `qVRAshK_KVW` は `FDInW` と `KG2` だけを読む）。その前: `translation_order_res37` と `translation_surj_res47`（`V3TopVF.lean`）: `res36`・`res46` から `hVD` を除いたもの（写しの運び `qVRAshK_KVF` が `FDInW` の `VDomF` を読む）。その前: `translation_order_res36` と `translation_surj_res46`（`V3TopFDW.lean`）: `res35`・`res45` の `hFD` を `T2CopyK FDInW` に替えたもの（`hFD_resW`）。その前: `translation_order_res35` と `translation_surj_res45`（`V3TopNested.lean`。`V3TopQR.lean` の `res33`・`res43` の `hVD` を `VDomTailN` に（`res34`・`res44`）、さらに `VDomNested` に狭めたもの）。
   名前空間は `Ytosk.V3Main.SeedPF`。これらは `translation_order_res30`（`V3KAG2Prefix.lean`）と
   `translation_surj_res40`（`V3LbT2Asm.lean`。`V3LBT0B.lean` の `translation_surj_res39` を置き換えた）から、仮定
   `T2VRAQNDom` を除き（`res31`・`res41`、`V3TopQNN.lean`）、種の束 `SeedVFResV3R21` を `SeedVFResV3R22`（欄

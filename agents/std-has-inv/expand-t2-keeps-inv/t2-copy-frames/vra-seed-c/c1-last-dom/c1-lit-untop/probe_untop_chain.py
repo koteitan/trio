@@ -13,6 +13,8 @@ Chain: l_0 = c0, l_{i+1} = the last child of l_i in T, until a column without ch
   X1         : X1 has the summand o_T(c0)
   keep       : at a counted link p -> a of the chain with a = q - 1 or the last child of a a bump child: o_T(a) is a
                summand of the argument of o_T(p) (C1Keep)
+  pathcol    : for a column a strictly between c0 and q - 1 on the path: if P_1(a) = r, its row 2, whether it upgrades to c0
+               and v_T(a) = v_T(c0); otherwise whether P_1(a) is on the path and v_T(c0) < v_T(a)
   inv        : for a chain column a above q - 1: g is a component of the argument of o_T(a), or of v_T(a) if the last
                child of a is a bump child
   c0 step    : for the last counted child l1 of c0: o_T(l1) is a summand of the argument of o_T(c0); the trigger and the
@@ -100,6 +102,13 @@ def measure(M):
             kk = 'keep: o_T(a) a summand of the argument of o_T(p) at a counted link p -> a with %s: %s' % (
                 'a = q-1' if a == k else 'a bump last child', CT.o(a) in summ_of(CT.o(pa)[1]))
             cnt[kk] += 1; keep(ex, kk, (len(M), ms(M), r, q, c0, path))
+    for a in path[1:-1]:
+        p1 = CT.e.par(1, a); up = CT.upg(a)
+        if p1 == r:
+            kk = 'pathcol: P_1 = r, row 2 = %d, upg -> c0 %s, v_T(a) = v_T(c0) %s' % (M[a][2], up == c0, CT.v(a) == CT.v(c0))
+        else:
+            kk = 'pathcol: P_1 on the path %s, v_T(c0) < v_T(a) %s' % (p1 in path, lt(CT.v(c0), CT.v(a)))
+        cnt[kk] += 1; keep(ex, kk, (len(M), ms(M), r, q, c0, path, a))
     p = path[-2]
     bk = 'bottom: v_T(q-1) = qnS %s, qnS %s v_T(p) (p = parent of q-1 on the chain)' % (
         CT.v(k) == Y.add(C.v(r), Y.omega(sumN([ONE] + [C.bumpTerm(q, d) for d in C.ch(q) if d < x]))),
