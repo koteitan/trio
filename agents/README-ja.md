@@ -134,7 +134,7 @@
 | 3 → 4 | [s3-comp](std-has-inv/expand-t0-keeps-inv/t0-seeds/s3-weak/s3-comp/README-ja.md) | ⛔ | `T0S3CompW`。`M` と `M.take x` についての主張。79 集合で弱い配置 914 個、失敗 0 |
 | 3 → 4 | [s3-seed-abs](std-has-inv/expand-t0-keeps-inv/t0-seeds/s3-weak/s3-seed-abs/README-ja.md) | ❔ | `T0SeedAbsPW`。前提の実例は 1 つ（38 列）で、窓が空なので成り立つ |
 | 3 → 4 | [t1-qr-inputs](std-has-inv/expand-t1-keeps-inv/t1-qr-inputs/README-ja.md) | ⛔ | 欄ごと（`ua`、`loc` の (a)〜(e)、`vsf`）に使い手と合わせて調べた。失敗 0。Lean での帰着はない。行き詰まった道は README にある |
-| 3 → 4 | [keep-upg](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/qn-upg-parent/keep-upg/README-ja.md) | 🧭 | `KeepUpg`（または `EqUpg`）: 7,116,382 行列で例外 0。調べた欄をすべて満たす非標準形がこれを破るので、運ぶ欄を新しく足す必要がある |
+| 3 → 4 | [keep-upg](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/qn-upg-parent/keep-upg/README-ja.md) | 🧭 | `KeepUpg`（または `EqUpg`）: 7,116,382 行列で例外 0。2026-11-20 に `KeepShapeR`（keep の枠は `e1(i) ≤ e1(c)` で `i` の行 2 が 1）に狭めた（構造の部分 `upg_of_shape` は証明済み、codex の作業 30）。調べた欄をすべて満たす非標準形が `KeepUpg` を破るので、値による議論か、運ぶ欄を新しく足す必要がある |
 | 3 → 4 | [qn-bad-calls](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/qn-bad-calls/README-ja.md) | ⛔ | 残りは欄 `window` だけ。悪い呼び出しは `graftQ1`〜`Q3` にしかない。試した考えは 1 つで、偽だった |
 | 3 → 4 | [qn-closure-frames](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/qn-closure-frames/README-ja.md) | ❔ | 種に悪い呼び出しがあるときの欄 `rest`。悪い呼び出しがなければ中身がない（証明済み） |
 | 3 → 4 | [qn-carry](std-has-inv/expand-t1-keeps-inv/t1-qn-inputs/qn-carry/README-ja.md) | ❔ | 種に悪い呼び出しがあるときの欄 `carry`。悪い呼び出しがなければ証明済み（`carry_clean`） |

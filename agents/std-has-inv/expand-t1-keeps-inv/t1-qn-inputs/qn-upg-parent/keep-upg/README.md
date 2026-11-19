@@ -12,7 +12,9 @@ Let `M ≠ SRO` be a standard matrix with its valuation (a step context `StepCtx
 
 The parent also follows from the statement in which the values are compared directly (`EqUpg`): a counted child `c` of `i` with `o(c) = o(i)` upgrades to `i`. Either of the two statements is enough.
 
-Lean: `KeepUpg`, `HKeepUpg`, `qnUpgR_of_keep`, `hQNRes6_of_keep`, `hQN_of_keep`, `qnInputs_of_clean_keep`, `expOut1_of_keep`, `EqUpg`, `HEqUpg`, `qnUpgR_of_eq`, `hQN_of_eq`, `keep_of_eq`, `eq_of_keep`, `eqUpg_last_of_keep` (`V3AT1QnKeep.lean`)
+Lean: `KeepUpg`, `HKeepUpg`, `qnUpgR_of_keep`, `hQNRes6_of_keep`, `hQN_of_keep`, `qnInputs_of_clean_keep`, `expOut1_of_keep`, `EqUpg`, `HEqUpg`, `qnUpgR_of_eq`, `hQN_of_eq`, `keep_of_eq`, `eq_of_keep`, `eqUpg_last_of_keep` (`V3AT1QnKeep.lean`); the narrowed form `KeepShapeR`, `HKeepShapeR`, `upg_of_shape`, `keepUpg_of_shape`, `keepShape_of_R`, `keepUpg_of_shapeR`, `hKeepUpg_of_shapeR` (`V3KeepUpgS.lean`, namespace `Ytosk.AT1`)
+
+Narrowed (2026-11-20): it suffices that a keep frame has `e1(i) ≤ e1(c)` and row 2 of `i` equal to `1` (`KeepShapeR`); `HKeepShapeR` gives `HKeepUpg` (`hKeepUpg_of_shapeR`).
 
 ## Tree
 
@@ -20,6 +22,7 @@ No children. This lemma is a leaf.
 
 ## Points
 
+- **Reduced (2026-11-20, codex task 30; checked here; `V3KeepUpgS.lean`, axioms `propext`, `Classical.choice`, `Quot.sound`).** The structural part is proved: `upg_of_shape` — a child `c` of `i` with `e1(c) = e1(i)`, row 2 of `c` zero, row 2 of `i` one, and `c + 1` a column with row 0 above that of `i`, upgrades to `i` (from `SInvX` and `RowJ`: if `P_0(i)` had the row 1 of `i`, `i` would be its bump child and `BumpLeaf` would make `c` the last column of that subtree; so `P_1(i) = P_0(i)`, its row 2 is zero by `Z1C`, and `upg` returns `i`). At a keep frame the rest follows from the values (`keepShape_of_R`): `v(c) = v(i)` from `o(c) = ψ_{v(i)}(y)`; `e1(c) ≤ e1(i)` by `v_par1_lt`; row 2 of `c` zero because `c` is counted; `c` has a counted child because `y ≠ 0`, so `c + 1` is its child. What is left is `KeepShapeR`: `e1(i) ≤ e1(c)` and row 2 of `i` equal to `1`. It follows from the measured statement (every measured keep frame has `c` upgrading to `i`, and `upg_spec` gives both).
 - The hypothesis says that the frame of `c` at `i` rewrites, that the subscript of `o(c)` is `v(i)` (so `v(c) = v(i)`), and that the new state is `y` itself (the second case of `step_cases`). Such a frame is called a keep frame below. If `c` is the last counted child, a keep frame gives `o(i) = o(c)`.
 - This statement is stronger than the parent `qn-upg-parent`: it is about every frame of every standard matrix, not only about the frame of `r` at `P_0(r)` at a source with `q ≠ r`. The parent follows from it (`qnUpgR_of_keep`, `V3AT1QnKeep.lean`, green, axioms `propext`, `Classical.choice`, `Quot.sound`): the hypothesis of `QnUpgR` makes the frame of `r` at `p = P_0(r)` a keep frame. In the proof: the counted child of `p` in `D` is `r` (a later child of `p` is not counted, and `r` has row 2 zero because it is a row-1 parent, `no_par1_of_e2`); the frame keeps the argument `br` (the other case of `step_cases` gives `br` a last summand of cofinality `ω`); `v(p) = v(r)`.
 - `hQN_of_keep`: `HQNInputsV3` from `HFrameV3`, `HKeepUpg` (this statement at every step context) and `HQNBadV3` (the four fields `vlt`, `window`, `rest`, `carry`, asked only when there is a bad call at the seed). `qnInputs_of_clean_keep`: at a source without bad calls at the seed, the bundle from `HFrameV3` and `KeepUpg M ρ`. `hQN_of_keep7`, `hQN_of_eq7` (`V3AT1QnVlt.lean`): the same with the three fields `window`, `rest`, `carry` only (`vlt` is proved).
