@@ -1,0 +1,149 @@
+import Ytosk.V3C2AccHi
+
+/-!
+**In case C2, `x − 1` does not upgrade to a child of `r`** (2026-11-20).
+
+A step towards transferring `DecPShape2` (stated with `M.take x`) to case C2: the target `k` of `upg_M(x − 1)` is `x`
+or an ancestor of `x − 1` (`upg_spec`); an ancestor of `x − 1` that is a child of `r` is `q`; and `q` is topped in `M`
+(its last child `x` is its bump child, `c_q_facts`), so `UAT` excludes `k = q`. Measured first on 27,224 C2 matrices
+(`probe_take.py`).
+-/
+
+namespace Ytosk.AC2
+open T Classical WfExQ1 WfExQ2 WfAbsW WfT2X G V3Main V3Main.SeedPF AQS
+
+theorem upg_last_not_child_r {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std M) (hS : M ≠ SRO)
+    (I : Inv3W M ρ rk) {r L q k : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r) (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q])
+    (hu : upg M (r + L - 1) = some k) : k ∉ children M r := by
+  obtain ⟨hpq, _, hxb⟩ := c_q_facts hM hS I hlen hr hq hqr hncl
+  have hrx : r < r + L := par_lt M 2 _ _ hr
+  have hqx : q < r + L := par_lt M 0 _ _ hq
+  intro hk
+  obtain ⟨m, _, _, _, hk'⟩ := upg_spec hu
+  rcases hk' with hk' | ⟨hA, hlt⟩
+  · have hkx : k = r + L := by omega
+    subst hkx
+    have hp := (mem_children_iff.mp hk).2
+    rw [hq] at hp
+    exact hqr (Option.some.inj hp)
+  · have hAqx : Anc0 M q (r + L) := anc0_of_par M 0 q (r + L) hq
+    have hAq : Anc0 M q (r + L - 1) := anc_between hAqx (r + L - 1) (by omega) (by omega)
+    have hqr' : q ∈ children M r := mem_children_iff.mpr ⟨by omega, hpq⟩
+    have hkq : k = q := by
+      rcases le_total k q with h | h
+      · have hkq := anc0_linear hA hAq h
+        by_contra hne
+        have hkr := anc0_par hkq hne hpq
+        have h1 := hkr.le
+        have h2 := (mem_children hk).1
+        omega
+      · have hqk := anc0_linear hAq hA h
+        by_contra hne
+        have hkp := (mem_children_iff.mp hk).2
+        have hqr2 := anc0_par hqk (Ne.symm hne) hkp
+        have h1 := hqr2.le
+        have h2 := (mem_children hqr').1
+        omega
+    subst hkq
+    have hxq : r + L ∈ children M k := mem_children_iff.mpr ⟨by omega, hq⟩
+    have hcqM : children M k = (children M k).filter (fun d => decide (d < r + L)) ++ [r + L] :=
+      split_last_max _ _ (children_sorted M _) hxq (fun d hd => by have := (mem_children hd).2; omega)
+    have htop : topped M k = true := by
+      unfold topped; rw [hcqM, List.getLast?_append]; simp [hxb]
+    have hfalse := I.uat (r + L - 1) k hu (by omega)
+    rw [htop] at hfalse
+    cases hfalse
+
+/-- Every child of `r` is at most `q` (`x` lies below `q` and is the last column). -/
+theorem child_r_le_q {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std M) (hS : M ≠ SRO)
+    (I : Inv3W M ρ rk) {r L q : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r) (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q])
+    {c : Nat} (hc : c ∈ children M r) : c ≤ q := by
+  obtain ⟨hpq, _, _⟩ := c_q_facts hM hS I hlen hr hq hqr hncl
+  have hqx : q < r + L := par_lt M 0 _ _ hq
+  by_contra hlt
+  have hcM := (mem_children hc).2
+  have hAqx : Anc0 M q (r + L) := anc0_of_par M 0 q (r + L) hq
+  have hcx : c ≤ r + L := by omega
+  have hAqc : Anc0 M q c := anc_between hAqx c (by omega) hcx
+  have hcq : c ≠ q := by omega
+  have hqr2 := anc0_par hAqc (Ne.symm hcq) (mem_children_iff.mp hc).2
+  have h1 := hqr2.le
+  have h2 := (mem_children (mem_children_iff.mpr ⟨by omega, hpq⟩)).1
+  omega
+
+/-- **`CL_T(r) = CL_M(r)` in case C2**, `T = M.take x`. -/
+theorem cl_take_r {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std M) (hS : M ≠ SRO)
+    (I : Inv3W M ρ rk) {r L q k : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r) (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q])
+    (hu : upg M (r + L - 1) = some k) : CL (M.take (r + L)) r = CL M r := by
+  obtain ⟨hpq, hnT, _⟩ := c_q_facts hM hS I hlen hr hq hqr hncl
+  have hrx : r < r + L := par_lt M 2 _ _ hr
+  have hqx : q < r + L := par_lt M 0 _ _ hq
+  have hchT : children (M.take (r + L)) r = children M r := by
+    rw [children_take, List.filter_eq_self]
+    intro c hc
+    simp only [decide_eq_true_eq]
+    have h1 := child_r_le_q hM hS I hlen hr hq hqr hncl hc
+    omega
+  have hnM : ¬ Counted M r q := by
+    intro hcq
+    apply hncl
+    have hqCL : q ∈ CL M r := by
+      unfold CL
+      exact List.mem_filter.mpr ⟨mem_children_iff.mpr ⟨by omega, hpq⟩, by simpa using hcq⟩
+    refine ⟨(CL M r).filter (fun d => decide (d < q)), ?_⟩
+    exact split_last_max _ _ ((children_sorted M r).filter _) hqCL
+      (fun d hd => child_r_le_q hM hS I hlen hr hq hqr hncl (cl_mem_children hd))
+  unfold CL
+  rw [hchT]
+  apply List.filter_congr
+  intro c hc
+  have hcq : c ≤ q := child_r_le_q hM hS I hlen hr hq hqr hncl hc
+  have hcx : c < r + L := by omega
+  by_cases hcq' : c = q
+  · subst hcq'
+    simp only [decide_eq_false hnT, decide_eq_false hnM]
+  · have hcol : col (M.take (r + L)) c = col M c := col_take M hcx
+    have hbump : bump (M.take (r + L)) r = bump M r := bump_take M hrx
+    have hxc : r + L ∉ children M c := by
+      intro h
+      have hp := (mem_children_iff.mp h).2
+      rw [hq] at hp
+      exact hcq' (Option.some.inj hp).symm
+    have htop : topped (M.take (r + L)) c = topped M c := topped_take_eq (by omega) hcx hxc
+    have hup : isUpg (M.take (r + L)) c = isUpg M c := by
+      apply Bool.eq_iff_iff.mpr
+      rw [isUpg_take M (by omega) c]
+      unfold isUpg
+      rw [List.any_eq_true]
+      constructor
+      · rintro ⟨j, hj, hjc⟩
+        exact ⟨j, List.mem_range.mpr (by omega), by simp [hjc]⟩
+      · rintro ⟨j, hj, hjc⟩
+        have hjM := List.mem_range.mp hj
+        have hjc' : upg M j = some c := by simpa using hjc
+        refine ⟨j, ?_, hjc'⟩
+        by_contra hge
+        rcases (show j = r + L - 1 ∨ j = r + L by omega) with hj1 | hj1
+        · subst hj1
+          rw [hu] at hjc'
+          cases hjc'
+          exact upg_last_not_child_r hM hS I hlen hr hq hqr hncl hu hc
+        · subst hj1
+          have hnone : upg M (r + L) = none := by
+            unfold upg
+            rw [if_pos (Or.inr (Or.inr (by omega)))]
+          rw [hnone] at hjc'
+          cases hjc'
+    have hiff : Counted (M.take (r + L)) r c ↔ Counted M r c := by
+      unfold Counted
+      rw [hcol, hbump, htop, hup]
+    exact decide_eq_decide.mpr hiff
+
+end Ytosk.AC2
+
+#print axioms Ytosk.AC2.upg_last_not_child_r
+#print axioms Ytosk.AC2.child_r_le_q
+#print axioms Ytosk.AC2.cl_take_r
