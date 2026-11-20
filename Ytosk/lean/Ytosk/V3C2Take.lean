@@ -263,6 +263,56 @@ theorem par1_r_C2 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std M)
     rw [hcol]
   exact par1_of_child (mem_children_iff.mp hw).2 (by omega)
 
+/-- **The bump child of a block has a single child** (`SibDec` and `BumpLeaf`). -/
+theorem block_kid_single {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std M) (hS : M ≠ SRO)
+    (I : Inv3W M ρ rk) {r L q : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r) (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q])
+    {pre : List Nat} {c0 : Nat} (hCL : CL M r = pre ++ [c0]) {w w' b : Nat} (hw : w ∈ children M r)
+    (hw' : w' ∈ children M r) (hc0w : c0 ≤ w) (hww' : w < w') (hw'q : w' ≤ q)
+    (hb : b ∈ children M w) (hbcol : col M b = bump M w) (hk : w' - 1 ∈ children M b)
+    (hup : upg M (w' - 1) = some w') : children M b = [w' - 1] := by
+  have hBL : BumpLeaf M := (sInvXJ_std hM hS).1.loc.2.2.2
+  have hcw := col_eq_q_C2 hM hS I hlen hr hq hqr hncl hCL (q - w) w le_rfl hw hc0w (by omega)
+  have hcw' := col_eq_q_C2 hM hS I hlen hr hq hqr hncl hCL (q - w') w' le_rfl hw' (by omega) hw'q
+  obtain ⟨m, _, _, hcolw', _⟩ := upg_spec hup
+  have he1k : entry M 1 (w' - 1) = entry M 1 w := by
+    have h1 : entry M 1 w' = entry M 1 (w' - 1) := e1_of_col hcolw'
+    have h2 : entry M 1 w' = entry M 1 w := by
+      show (col M w').2.1 = (col M w).2.1
+      rw [hcw', hcw]
+    omega
+  obtain ⟨_, _, hlastb, _⟩ := hBL w b (w' - 1) hb hbcol hk (by omega)
+  have hall : ∀ c ∈ children M b, c = w' - 1 := by
+    intro c hc
+    have hle := (getLast_children hlastb).2 c hc
+    by_contra hne
+    have hlt : c < w' - 1 := lt_of_le_of_ne hle hne
+    have hcl := sib_le_lt I.sd hc hk hlt
+    have he1c : entry M 1 c < entry M 1 w := by
+      by_contra hge
+      obtain ⟨_, _, hlast2, _⟩ := hBL w b c hb hbcol hc (by omega)
+      rw [hlastb] at hlast2
+      exact hne (Option.some.inj hlast2).symm
+    have h0c := I.r0p c b (mem_children_iff.mp hc).2
+    have h0k := I.r0p (w' - 1) b (mem_children_iff.mp hk).2
+    unfold colLe at hcl
+    have e0k : (col M (w' - 1)).1 = entry M 0 (w' - 1) := rfl
+    have e0c : (col M c).1 = entry M 0 c := rfl
+    have e1k : (col M (w' - 1)).2.1 = entry M 1 (w' - 1) := rfl
+    have e1c : (col M c).2.1 = entry M 1 c := rfl
+    rw [e0k, e0c, e1k, e1c] at hcl
+    omega
+  have hsorted := children_sorted M b
+  generalize hl : children M b = l at hall hsorted hk
+  match l, hall, hsorted, hk with
+  | [], _, _, hk => simp at hk
+  | [x], hall, _, _ => rw [hall x (by simp)]
+  | x :: y :: t, hall, hsorted, _ =>
+    have hx := hall x (by simp)
+    have hy := hall y (by simp)
+    have hxy := (List.pairwise_cons.mp hsorted).1 y (by simp)
+    omega
+
 /-- The narrow fact left for the topped case: in each block the bump child and its child are the only children. -/
 def SibSingle (M : Mat) (r c0 q : Nat) : Prop :=
   ∀ w w', w ∈ children M r → w' ∈ children M r → c0 ≤ w → w < w' → w' ≤ q →
@@ -358,6 +408,39 @@ theorem hC2PathR11_of_R12 (h : T2AtV3 (fun M ρ => C2At C2ChainPathR12 M ρ)) :
     exact Or.inl ⟨pre, c0, hCL, sibChain_of_single C.std C.ne I hlen hr hq hqr hncl hu hCL htop hs⟩
   · exact Or.inr h11
 
+/-- The narrower fact: in each block the bump child is the only child (`children(b)` is then proved). -/
+def SibSingleW (M : Mat) (r c0 q : Nat) : Prop :=
+  ∀ w w', w ∈ children M r → w' ∈ children M r → c0 ≤ w → w < w' → w' ≤ q →
+    (∀ c ∈ children M r, ¬ (w < c ∧ c < w')) →
+    ∀ b, b ∈ children M w → col M b = bump M w → w' - 1 ∈ children M b → children M w = [b]
+
+theorem sibSingle_of_W {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std M) (hS : M ≠ SRO)
+    (I : Inv3W M ρ rk) {r L q k : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r) (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q])
+    (hu : upg M (r + L - 1) = some k) {pre : List Nat} {c0 : Nat} (hCL : CL M r = pre ++ [c0])
+    (htop : topped M c0 = true) (hW : SibSingleW M r c0 q) : SibSingle M r c0 q := by
+  intro w w' hw hw' hc0w hww' hw'q hnb b hb hbcol hk
+  refine ⟨hW w w' hw hw' hc0w hww' hw'q hnb b hb hbcol hk, ?_⟩
+  obtain ⟨b', hb', _, hb'col, hk', hup⟩ :=
+    decPShape2_C2 hM hS I hlen hr hq hqr hncl hu hCL htop w w' hw hw' hc0w hww' hw'q hnb
+  exact block_kid_single hM hS I hlen hr hq hqr hncl hCL hw hw' hc0w hww' hw'q hb hbcol hk hup
+
+/-- The leaf with `SibSingleW` in place of `SibSingle`. -/
+def C2ChainPathR13 (M : Mat) (ρ : Valn) (r L q : Nat) : Prop :=
+  (∃ pre c0, CL M r = pre ++ [c0] ∧ topped M c0 = true ∧ SibSingleW M r c0 q) ∨
+  (∀ n, 2 ≤ n → ∀ σ, Cons (G2 M r L n) σ → Good3 (G2 M r L n) σ →
+    ∃ pre c0, CL M r = pre ++ [c0] ∧ c0 ≠ q - 1 ∧
+      (ChainPathC9 M (G2 M r L n) ρ σ (qnS M ρ r L q) (ρ.v q) (q - 1) c0 ∨ BumpOne M c0 q) ∧
+      RootHiSame M ρ pre c0)
+
+theorem hC2PathR12_of_R13 (h : T2AtV3 (fun M ρ => C2At C2ChainPathR13 M ρ)) :
+    T2AtV3 (fun M ρ => C2At C2ChainPathR12 M ρ) := by
+  intro M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu
+  rcases h M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu with ⟨pre, c0, hCL, htop, hW⟩ | h11
+  · have I := coreW C.S C.I
+    exact Or.inl ⟨pre, c0, hCL, htop, sibSingle_of_W C.std C.ne I hlen hr hq hqr hncl hu hCL htop hW⟩
+  · exact Or.inr h11
+
 end Ytosk.AC2
 
 namespace Ytosk.V3Main.SeedPF
@@ -397,8 +480,48 @@ theorem translation_surj_res73
     (AC2.hC2PathR11_of_R12 hC2PathR12) hInL hP hLev hLast2 hCopy hKG3 hRC hRB hC2 hot hvN hlt
 
 end
+
+section
+variable (hDI : HDropInputsV3) (hF : HFrameV3)
+    (hAbsU : T0AtV3 (fun M ρ r L => T0AbsWU M r L ρ))
+    (hSeeds : T0AtV3 (fun M ρ r L => ∀ n, 2 ≤ n → ∀ σ,
+      Cons (TRIO.gexp M r L 0 0 n) σ → T0SeedsN M ρ r L n σ))
+    (hQR : HQRInputsStepV3) (hQN : HQNInputsV3)
+    (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
+    (hSib3 : HSibColV3)
+    (hC2PathR13 : T2AtV3 (fun M ρ => AC2.C2At AC2.C2ChainPathR13 M ρ))
+    (hInL : T2AtV3 (fun M _ => T2CopyK ACpF.FDInWLow M))
+    (hP : T2AtV3 (fun M _ => ACpF.C1UntopPath M))
+    (hLev : T2AtV3 (fun M ρ => ACpF.C1LevT M ρ))
+    (hLast2 : T2AtV3 (fun M ρ => ACpF.T2VRASeedCLast2 M ρ))
+    (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
+    (hKG3 : T2AtV3 (fun M _ => T2VRAK (fun V _ a Lv cv u => ACpV.KG3 V a Lv cv u) M))
+
+include hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hC2PathR13 hInL hP hLev hLast2 hCopy hKG3
+
+theorem translation_order_res64
+    {A B : Mat} (hA : Std A) (hB : Std B) (hAS : A ≠ SRO)
+    (hBE : B ≠ []) (hlt : TRIO.seqlex B A) :
+    ∃ tA tB, Val A tA ∧ Val B tB ∧ isOT tA = true ∧ isOT tB = true ∧ tB < tA :=
+  translation_order_res63 hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3
+    (AC2.hC2PathR12_of_R13 hC2PathR13) hInL hP hLev hLast2 hCopy hKG3 hA hB hAS hBE hlt
+
+theorem translation_surj_res74
+    (hRC : ALbB.C1RuleCA) (hRB : ALbB.C1RuleBA) (hC2 : ALbB.BumpBase ALbB.SubC2)
+    {t : T} (hot : isOT t = true) {n : Nat} {tN : T}
+    (hvN : Val (expand SRO n) tN) (hlt : t < tN) :
+    ∃ B, Std B ∧ B ≠ SRO ∧ Val B t :=
+  translation_surj_res73 hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3
+    (AC2.hC2PathR12_of_R13 hC2PathR13) hInL hP hLev hLast2 hCopy hKG3 hRC hRB hC2 hot hvN hlt
+
+end
 end Ytosk.V3Main.SeedPF
 
+#print axioms Ytosk.AC2.sibSingle_of_W
+#print axioms Ytosk.AC2.hC2PathR12_of_R13
+#print axioms Ytosk.V3Main.SeedPF.translation_order_res64
+#print axioms Ytosk.V3Main.SeedPF.translation_surj_res74
+#print axioms Ytosk.AC2.block_kid_single
 #print axioms Ytosk.AC2.hC2PathR11_of_R12
 #print axioms Ytosk.V3Main.SeedPF.translation_order_res63
 #print axioms Ytosk.V3Main.SeedPF.translation_surj_res73
