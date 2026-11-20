@@ -6,6 +6,8 @@ P_0(a); for c0: whether P_1(c0) = r, and v_M(c0) vs v_M(q).
 Greedy parse of the path into counted links and bump links (as in ../probe_chainres.py): for each source a != c0 of a counted
 link, the kind of P_1(a) (r, a counted source on the path, a bump source, a bump middle j, the end c of a bump link, other),
 row 2 of a, whether upg_M(a) = c0, v_M(a) vs v_M(c0); and v_M(q) vs v_M(q - 1).
+The order of the link kinds along the path (B = bump link, C = counted link): whether every bump link comes before every
+counted link (the shape B...BC...C).
 usage: nice -n 15 python3 probe_level.py nmax file.json [...]"""
 import sys, os, json, collections
 H = os.path.dirname(os.path.abspath(__file__))
@@ -51,6 +53,13 @@ def measure(M, nmax):
             if pos + 2 < len(path): kind.setdefault(path[pos + 2], 'bump end')
             pos += 2
         note('v_M(q) %s v_M(q-1)' % cmpT(C.v(q), C.v(k)), (n, q))
+        seq = []; pp = 0
+        while pp < len(path) - 1:
+            a2, b2 = path[pp], path[pp + 1]
+            if C.CL(a2) and C.CL(a2)[-1] == b2 and CN.CL(a2) and CN.CL(a2)[-1] == b2: seq.append('C'); pp += 1
+            else: seq.append('B'); pp += 2
+        sq_ = ''.join(seq)
+        note('link order: bump links before counted links %s (numbers of B and C: %d, %d)' % ('CB' not in sq_, sq_.count('B'), sq_.count('C')), (n, sq_))
         for a in path[1:-1]:
             if kind.get(a) != 'count source': continue
             p1 = C.e.par(1, a)
