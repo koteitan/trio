@@ -8,7 +8,8 @@ y_i = psi_w(t), y'_i = psi_w'(t'): whether the comparison is decided by the subs
 y'_i differs from y_i (subscript / argument), p vs w', and whether acc_i < y'_i.  Right end: whether the first changed summand
 of y is its last summand and y' has the same number of summands; and whether that summand is high (>= Omega_{sb+1}).
 With y = P + t, y' = P + t' (the right end): (A) acc < y implies acc <= P; (S) t >= Omega_{sb+1} implies t' >= Omega_{sb+1};
-and where t' differs from t (subscript / argument / t' = Omega_s').
+and where t' differs from t (subscript / argument / t' = Omega_s').  For a high t: the number of summands of y, whether
+acc = 0, whether the list of earlier counted children is empty, acc vs P, and the trigger in M.
 usage: nice -n 15 python3 probe_trigger.py nmax file.json [...]"""
 import sys, os, json, collections
 H = os.path.dirname(os.path.abspath(__file__))
@@ -73,6 +74,9 @@ def measure(M, nmax):
                     P = sumN(SY[:-1]); t, t2 = SY[-1], SY2[-1]
                     hiT = not lt(t, (succ(sb), Z, Z)); hiT2 = not lt(t2, (succ(sb), Z, Z))
                     where = 'Omega_s\'' if t2 == (sq, Z, Z) else ('subscript' if t[0] != t2[0] else 'argument')
+                    if hiT:
+                        note('%s: high t: summands of y %d, acc = 0 %s, no earlier counted children %s, acc %s P, acc < y %s' % (
+                            tag, len(SY), acc == Z, len(pre) == 0, cmpT(acc, P), m1), (n, a, b))
                     note('%s: (A) acc < y -> acc <= P %s; (S) t high -> t\' high %s; t\' differs from t in %s, t high %s' % (
                         tag, (not m1) or not lt(P, acc), (not hiT) or hiT2, where, hiT), (n, a, b))
                 if i0 == j0 and i0 < len(SA) and i0 < len(SY) and i0 < len(SY2):
