@@ -2,6 +2,8 @@
 c0 = u_0 < u_1 < ... < u_m = q.  Counted, per C2 matrix: m; whether every u_i with 1 <= i < m is uncounted, an upgrade target of
 u_i - 1 and topped; whether every block u_i (i < m) has the shape of BumpOne: children(u_i) = [u_i + 1] (its bump child),
 children(u_i + 1) = [u_i + 2], u_i + 2 = u_{i+1} - 1; whether c0 is topped; and, for m = 1, whether q - 1 is below c0.
+For the blocks also the fields of SibChain (V3C2Sib.lean): u_{i+1} = u_i + 3, upg(u_i + 2) = u_i + 3, P_1(u_i) = r, rows 1 and 2 of
+u_i nonzero.
 usage: nice -n 15 python3 probe_sibchain.py file.json [...]"""
 import sys, os, json, collections
 H = os.path.dirname(os.path.abspath(__file__))
@@ -25,6 +27,10 @@ def measure(M):
     def block(u, nxt):
         return (C.ch(u) == [u + 1] and M[u + 1] == C.e.bump(u) and C.ch(u + 1) == [u + 2] and u + 2 == nxt - 1)
     blocks = all(block(us[i], us[i + 1]) for i in range(m))
+    if C.e.topped(c0):
+        sib = all(us[i + 1] == us[i] + 3 and C.upg(us[i] + 2) == us[i] + 3 and C.e.par(1, us[i]) == r and M[us[i]][1] != 0
+                  and M[us[i]][2] != 0 for i in range(m))
+        note('c0 topped: every block has the fields of SibChain %s (m = %d)' % (blocks and sib, m), (r, q, c0, us))
     i = q - 1
     while i is not None and i > c0: i = C.e.par(0, i)
     below = i == c0
