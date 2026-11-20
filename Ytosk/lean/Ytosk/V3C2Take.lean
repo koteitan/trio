@@ -1,4 +1,6 @@
 import Ytosk.V3C2AccHi
+import Ytosk.V3DecPShape
+import Ytosk.V3DecPUntopA
 
 /-!
 **In case C2, `x − 1` does not upgrade to a child of `r`** (2026-11-20).
@@ -142,8 +144,40 @@ theorem cl_take_r {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std M)
       rw [hcol, hbump, htop, hup]
     exact decide_eq_decide.mpr hiff
 
+/-- **`DecPShape2` in case C2, read in `M`**: for a topped `c₀`, each pair of adjacent children `w < w′` of `r` up to `q`
+has a bump child `b` of `w` with `w′ − 1` a child of `b` that upgrades to `w′`. -/
+theorem decPShape2_C2 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std M) (hS : M ≠ SRO)
+    (I : Inv3W M ρ rk) {r L q k : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r) (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q])
+    (hu : upg M (r + L - 1) = some k) {pre : List Nat} {c0 : Nat} (hCL : CL M r = pre ++ [c0])
+    (htop : topped M c0 = true) :
+    ∀ w w', w ∈ children M r → w' ∈ children M r → c0 ≤ w → w < w' → w' ≤ q →
+      (∀ c ∈ children M r, ¬ (w < c ∧ c < w')) →
+      ∃ b, b ∈ children M w ∧ b < r + L ∧ col M b = bump M w ∧ w' - 1 ∈ children M b ∧
+        upg M (w' - 1) = some w' := by
+  have hsh := V3Main.SeedPF.decPShape2_of_colEq hM hS I hlen hr hq hqr hncl
+    (fun Lc c0 hCL _ => V3Main.SeedPF.decPColEqU_holds hM hS I hlen hr hq hqr hncl Lc c0 hCL)
+  have hCLT : CL (M.take (r + L)) r = pre ++ [c0] := by
+    rw [cl_take_r hM hS I hlen hr hq hqr hncl hu]; exact hCL
+  have hc0 : c0 ∈ CL M r := by rw [hCL]; simp
+  have hc0r := cl_mem_children hc0
+  have hc0q : c0 ≠ q := fun h => hncl ⟨pre, by rw [← h]; exact hCL⟩
+  have hqx : q < r + L := par_lt M 0 _ _ hq
+  have hc0x : c0 < r + L := by
+    have := child_r_le_q hM hS I hlen hr hq hqr hncl hc0r
+    omega
+  have hxc : r + L ∉ children M c0 := by
+    intro h
+    have hp := (mem_children_iff.mp h).2
+    rw [hq] at hp
+    exact hc0q (Option.some.inj hp).symm
+  have htopT : topped (M.take (r + L)) c0 = true := by
+    rw [topped_take_eq (by omega) hc0x hxc]; exact htop
+  exact hsh pre c0 hCLT htopT
+
 end Ytosk.AC2
 
+#print axioms Ytosk.AC2.decPShape2_C2
 #print axioms Ytosk.AC2.upg_last_not_child_r
 #print axioms Ytosk.AC2.child_r_le_q
 #print axioms Ytosk.AC2.cl_take_r
