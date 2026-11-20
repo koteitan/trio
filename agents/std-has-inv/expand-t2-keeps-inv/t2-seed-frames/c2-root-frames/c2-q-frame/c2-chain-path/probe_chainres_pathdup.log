@@ -1,0 +1,17 @@
+files ['graft_pathdup.json'] distinct matrices 7428 nmax 3
+7428 C2 matrices
+25984 CountSide.earlier: True
+25984 CountSide.level: True
+3086 CountSide.step: ok (low 0, cut)
+4538 CountSide.step: ok (low nonzero, same high)
+18360 CountSide.step: ok (no trigger)
+25984 CountSide.vSame: True
+14856 RootSide.earlier: True
+14856 RootSide.ordered: True
+2438 RootSide.step: ok (low 0, cut)
+2674 RootSide.step: ok (low nonzero, same high)
+9744 RootSide.step: ok (no trigger)
+25984 Shape.link: counted
+14856 Shape: ok
+14856 pairs (M, n)
+exit=0

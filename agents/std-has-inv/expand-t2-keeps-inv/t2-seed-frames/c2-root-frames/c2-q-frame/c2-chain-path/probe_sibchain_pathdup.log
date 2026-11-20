@@ -1,0 +1,4 @@
+distinct matrices 7428
+7428 m = 1, middle children uncounted upgrade targets and topped True, c0 topped False, every block BumpOne-shaped False, q - 1 below c0 True
+EX m = 1, middle children uncounted upgrade targets and topped True, c0 topped False, every block BumpOne-shaped False, q - 1 below c0 True (21, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,2,0)(6,2,0)(6,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (8, 17, 9, [9, 17]))
+exit=0
