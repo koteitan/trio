@@ -4,11 +4,11 @@ import Ytosk.V3C2Sib
 **`AccLePHi` from two shape facts** (2026-11-20).
 
 `AccLePHi` (a high last summand `t ≥ Ω_{v(b)+1}` of the argument `y` of `o(b)`, and `acc < y`, give `acc ≤ P`) is replaced
-by two narrower facts, measured on the 9 C2 sets and `graft_c0dup.json` (872 instances with earlier counted children):
-- at a counted link `a → b`: with a high last summand, `b` has no earlier counted sibling (then `acc = 0`);
-- at the step of `r` for `c₀`: with a high last summand and earlier counted children, the last of them, `d`, has
-  `v(d) = v(c₀)`.
-The second gives `acc ≥ y`: the state after `d` is at least the high part of the argument of `o(d)` (`step_ge_hi`),
+by a narrower fact, measured on the 9 C2 sets, `graft_c0dup.json` and `graft_pathdup.json` (2,576 instances with earlier
+counted children): with a high last summand and earlier counted children, the last of them, `d`, has `v(d) = v(b)` (at the
+step of `r` for `c₀`: `v(d) = v(c₀)`), and `ψ_{v(a)}(0) < o(d)` (at `r` this is proved from `v(r) < v(c₀)`; at a counted link
+`v(a) = v(b)` in all measured cases, and the argument of `o(d)` is nonzero). (A first form, "no earlier counted child at
+a high counted link", is false on `graft_pathdup.json`: 1,056 links.) It gives `acc ≥ y`: the state after `d` is at least the high part of the argument of `o(d)` (`step_ge_hi`),
 `o(c₀) ≤ o(d)` with the same subscript gives `y ≤ y_d`, the high part is monotone (`split_fst_le_of_le`), and `y` is its own
 high part (`split_fst_eq_of_ge`).
 -/
@@ -64,9 +64,10 @@ theorem summands_ge_of_last {θ P t : T} (hot : isOT (app P t) = true) (ht : Sin
 /-! ## The step of `r` for `c₀` -/
 
 theorem accLePHi_root {M : Mat} {ρ : Valn} (hC : Cons M ρ) (hG : Good3 M ρ) {r c0 : Nat} {pre : List Nat}
-    (hrM : r < M.length) (hCL : CL M r = pre ++ [c0]) (hvr : ρ.v r < ρ.v c0)
+    (hrM : r < M.length) (hCL : CL M r = pre ++ [c0])
     (hsame : ∀ pre' d, pre = pre' ++ [d] → ∀ P t, argT M ρ c0 = app P t → Single t →
-      psi (succ (ρ.v c0)) z z ≤ t → ρ.v d = ρ.v c0) (Y' : T) :
+      psi (succ (ρ.v c0)) z z ≤ t →
+        ρ.v d = ρ.v c0 ∧ lt (psi (ρ.v r) z z) (psi (ρ.v d) (argT M ρ d) z) = true) (Y' : T) :
     AccLePHi (ρ.v c0) (spArg (ρ.v r) z (sumN (pre.map ρ.o))) (argT M ρ c0) Y' := by
   intro P t t' hy _ ht _ hhi hlt
   rcases List.eq_nil_or_concat pre with hpre | ⟨pre', d, hpre⟩
@@ -74,7 +75,7 @@ theorem accLePHi_root {M : Mat} {ρ : Valn} (hC : Cons M ρ) (hG : Good3 M ρ) {
     exact z_le P
   · rw [List.concat_eq_append] at hpre
     subst hpre
-    have hvd := hsame pre' d rfl P t hy ht hhi
+    obtain ⟨hvd, h2⟩ := hsame pre' d rfl P t hy ht hhi
     have hdCL : d ∈ CL M r := by rw [hCL]; simp
     have hcCL : c0 ∈ CL M r := by rw [hCL]; simp
     have hdM := (mem_children (cl_mem_children hdCL)).2
@@ -93,8 +94,6 @@ theorem accLePHi_root {M : Mat} {ρ : Valn} (hC : Cons M ρ) (hG : Good3 M ρ) {
     have hacc : spArg (ρ.v r) z (sumN ((pre' ++ [d]).map ρ.o)) =
         step (ρ.v r) (spArg (ρ.v r) z (sumN (pre'.map ρ.o))) (ρ.v d) (argT M ρ d) z := by
       rw [List.map_append, List.map_singleton, hod, spArg_snoc hs' hp']
-    have h2 : lt (psi (ρ.v r) z z) (psi (ρ.v d) (argT M ρ d) z) = true :=
-      psi_lt_psi.mpr (Or.inl (by rw [hvd]; exact hvr))
     have hI := step_ge_hi (b := spArg (ρ.v r) z (sumN (pre'.map ρ.o))) hotd h2
     rw [← hacc, hvd] at hI
     -- `o(c₀) ≤ o(d)` with the same subscript
@@ -124,15 +123,20 @@ theorem accLePHi_root {M : Mat} {ρ : Valn} (hC : Cons M ρ) (hG : Good3 M ρ) {
 
 structure CountSideR9 (M N : Mat) (ρ σ : Valn) (s a0 : T) (k a b : Nat) (e : CountLink M N a b) : Prop where
   tgt : b ≠ k → CL M b ≠ []
-  hiNil : b ≠ k → CL M b ≠ [] → ∀ P t, argT M ρ b = app P t → Single t →
-    psi (succ (ρ.v b)) z z ≤ t → e.preM = []
+  hiSame : b ≠ k → CL M b ≠ [] → ∀ pre' d, e.preM = pre' ++ [d] → ∀ P t, argT M ρ b = app P t → Single t →
+    psi (succ (ρ.v b)) z z ≤ t →
+      ρ.v d = ρ.v b ∧ lt (psi (ρ.v a) z z) (psi (ρ.v d) (argT M ρ d) z) = true
 
 theorem CountSideR9.toR8 {M N : Mat} {ρ σ : Valn} {s a0 : T} {k a b : Nat} {e : CountLink M N a b}
+    (hC : Cons M ρ) (hG : Good3 M ρ)
     (h : CountSideR9 M N ρ σ s a0 k a b e) : CountSideR8 M N ρ σ s a0 k a b e := by
   refine ⟨h.tgt, ?_⟩
-  intro hbk hcl P t t' hy _ ht _ hhi _
-  rw [h.hiNil hbk hcl P t hy ht hhi]
-  exact z_le P
+  intro hbk hcl
+  have hbCL : b ∈ CL M a := by rw [e.clM]; simp
+  have haM : a < M.length := by
+    have hc := cl_mem_children hbCL
+    have := (mem_children hc).1; have := (mem_children hc).2; omega
+  exact accLePHi_root hC hG haM e.clM (h.hiSame hbk hcl) _
 
 inductive ChainPathC9 (M N : Mat) (ρ σ : Valn) (s a0 : T) (k : Nat) : Nat → Prop
   | base : ChainPathC9 M N ρ σ s a0 k k
@@ -140,10 +144,11 @@ inductive ChainPathC9 (M N : Mat) (ρ σ : Valn) (s a0 : T) (k : Nat) : Nat → 
       ChainPathC9 M N ρ σ s a0 k b → ChainPathC9 M N ρ σ s a0 k a
 
 theorem ChainPathC9.toC {M N : Mat} {ρ σ : Valn} {s a0 : T} {k a : Nat}
+    (hC : Cons M ρ) (hG : Good3 M ρ)
     (hp : ChainPathC9 M N ρ σ s a0 k a) : ChainPathC M N ρ σ s a0 k a := by
   induction hp with
   | base => exact .base
-  | counted e h _ ih => exact .counted e h.toR8 ih
+  | counted e h _ ih => exact .counted e (h.toR8 hC hG) ih
 
 /-- The fact at the step of `r` for `c₀`. -/
 def RootHiSame (M : Mat) (ρ : Valn) (pre : List Nat) (c0 : Nat) : Prop :=
@@ -167,12 +172,12 @@ theorem pt_R10_of_R11 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : Ste
   · right
     intro n hn σ hCN hGN
     obtain ⟨pre, c0, hCL, hne, hp, hroot⟩ := h9 n hn σ hCN hGN
+    have I := coreW C.S C.I
     refine ⟨pre, c0, hCL, hne, ?_, ?_⟩
     · rcases hp with hp | hb
-      · exact Or.inl hp.toC
+      · exact Or.inl (hp.toC I.cons I.good)
       · exact Or.inr hb
     · intro hnil
-      have I := coreW C.S C.I
       have hcCL : c0 ∈ CL M r := by rw [hCL]; simp
       have hc := cl_mem_children hcCL
       have hrM : r < M.length := by have := (mem_children hc).1; have := (mem_children hc).2; omega
@@ -182,7 +187,10 @@ theorem pt_R10_of_R11 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : Ste
       have ha0 := c0_v_ge_q C.std C.ne I hlen hr hq hqr hncl hW hCL
       have hsa := qn_vqlt C.std C.ne I hlen hr hq hqr
       have hvr : ρ.v r < ρ.v c0 := lt_of_lt_of_le (lt_trans (qnS_gt M ρ r L q) hsa) ha0
-      exact accLePHi_root I.cons I.good hrM hCL hvr (hroot hnil) _
+      exact accLePHi_root I.cons I.good hrM hCL
+        (fun pre' d hp P t hy ht hhi => by
+          have hvd := hroot hnil pre' d hp P t hy ht hhi
+          exact ⟨hvd, psi_lt_psi.mpr (Or.inl (by rw [hvd]; exact hvr))⟩) _
 
 theorem hCutB_of_R11 (hSib3 : HSibColV3) (h : T2AtV3 (fun M ρ => C2At C2ChainPathR11 M ρ)) :
     T2AtV3 (fun M ρ => C2At C2QCutB M ρ) :=
