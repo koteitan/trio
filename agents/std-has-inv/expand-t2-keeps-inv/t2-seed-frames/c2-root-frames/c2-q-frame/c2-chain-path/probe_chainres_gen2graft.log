@@ -1,0 +1,17 @@
+files ['graft_gen2.json'] distinct matrices 7514 nmax 3
+7514 C2 matrices
+33416 CountSide.earlier: True
+33416 CountSide.level: True
+4198 CountSide.step: ok (low 0, cut)
+5042 CountSide.step: ok (low nonzero, same high)
+24176 CountSide.step: ok (no trigger)
+33416 CountSide.vSame: True
+15028 RootSide.earlier: True
+15028 RootSide.ordered: True
+3610 RootSide.step: ok (low 0, cut)
+4904 RootSide.step: ok (low nonzero, same high)
+6514 RootSide.step: ok (no trigger)
+33416 Shape.link: counted
+15028 Shape: ok
+15028 pairs (M, n)
+exit=0
