@@ -7,6 +7,8 @@ differ (i < j: decided before the cut; i = j: at the cut summand; i > j: after i
 y_i = psi_w(t), y'_i = psi_w'(t'): whether the comparison is decided by the subscript (p vs w) or by the argument (p = w), where
 y'_i differs from y_i (subscript / argument), p vs w', and whether acc_i < y'_i.  Right end: whether the first changed summand
 of y is its last summand and y' has the same number of summands; and whether that summand is high (>= Omega_{sb+1}).
+With y = P + t, y' = P + t' (the right end): (A) acc < y implies acc <= P; (S) t >= Omega_{sb+1} implies t' >= Omega_{sb+1};
+and where t' differs from t (subscript / argument / t' = Omega_s').
 usage: nice -n 15 python3 probe_trigger.py nmax file.json [...]"""
 import sys, os, json, collections
 H = os.path.dirname(os.path.abspath(__file__))
@@ -38,7 +40,7 @@ def measure(M, nmax):
     for n in range(2, nmax + 1):
         N = [tuple(c) for c in trio.expand([list(c) for c in M], n)]; CN = A.ctx(N)
         if not CN.ok: continue
-        k = q - 1
+        k = q - 1; sq = CN.v(q)
         path = []; i = k
         while i is not None and i != c0 and i > r: path.append(i); i = C.e.par(0, i)
         if i != c0 or c0 == k: continue
@@ -67,6 +69,12 @@ def measure(M, nmax):
                 from probe_inv3_prefix import succ
                 note('%s: right end: the first changed summand of y is its last %s, same number of summands %s, that summand high %s' % (
                     tag, j0 == len(SY) - 1, len(SY) == len(SY2), j0 < len(SY) and not lt(SY[j0], (succ(sb), Z, Z))), (n, a, b))
+                if j0 == len(SY) - 1 and len(SY) == len(SY2):
+                    P = sumN(SY[:-1]); t, t2 = SY[-1], SY2[-1]
+                    hiT = not lt(t, (succ(sb), Z, Z)); hiT2 = not lt(t2, (succ(sb), Z, Z))
+                    where = 'Omega_s\'' if t2 == (sq, Z, Z) else ('subscript' if t[0] != t2[0] else 'argument')
+                    note('%s: (A) acc < y -> acc <= P %s; (S) t high -> t\' high %s; t\' differs from t in %s, t high %s' % (
+                        tag, (not m1) or not lt(P, acc), (not hiT) or hiT2, where, hiT), (n, a, b))
                 if i0 == j0 and i0 < len(SA) and i0 < len(SY) and i0 < len(SY2):
                     (p_, u_, _), (w_, t_, _), (w2, t2, _) = SA[i0], SY[i0], SY2[i0]
                     note('%s at the cut summand: decided by %s, y_i changes in %s, p %s w, p %s w\', acc_i<y_i %s, acc_i<y\'_i %s' % (
