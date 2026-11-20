@@ -175,8 +175,39 @@ theorem decPShape2_C2 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : St
     rw [topped_take_eq (by omega) hc0x hxc]; exact htop
   exact hsh pre c0 hCLT htopT
 
+theorem upg_e1_ne {M : Mat} {n k : Nat} (h : upg M n = some k) : entry M 1 n ≠ 0 := by
+  intro he
+  unfold upg at h
+  rw [if_pos (Or.inl he)] at h
+  cases h
+
+/-- **The rows of a block** in the topped case: row 2 of `w` is `1` (it has a bump child) and row 1 is nonzero (the
+column of `w` is the column of `w′`, the target of an upgrade). -/
+theorem sib_rows_C2 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std M) (hS : M ≠ SRO)
+    (I : Inv3W M ρ rk) {r L q k : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r) (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q])
+    (hu : upg M (r + L - 1) = some k) {pre : List Nat} {c0 : Nat} (hCL : CL M r = pre ++ [c0])
+    (htop : topped M c0 = true) {w w' : Nat} (hw : w ∈ children M r) (hw' : w' ∈ children M r)
+    (hc0w : c0 ≤ w) (hww' : w < w') (hw'q : w' ≤ q) (hnb : ∀ c ∈ children M r, ¬ (w < c ∧ c < w')) :
+    entry M 2 w = 1 ∧ entry M 1 w ≠ 0 := by
+  obtain ⟨b, hb, _, hbcol, _, hup⟩ :=
+    decPShape2_C2 hM hS I hlen hr hq hqr hncl hu hCL htop w w' hw hw' hc0w hww' hw'q hnb
+  refine ⟨I.be w b hb hbcol, ?_⟩
+  have hCLT : CL (M.take (r + L)) r = pre ++ [c0] := by
+    rw [cl_take_r hM hS I hlen hr hq hqr hncl hu]; exact hCL
+  have hcolEq : col M w' = col M w :=
+    V3Main.SeedPF.decPColEqU_holds hM hS I hlen hr hq hqr hncl pre c0 hCLT w w' hw hw' hc0w hww' hw'q hnb
+  obtain ⟨m, _, _, hcolw', _⟩ := upg_spec hup
+  have h1 : entry M 1 w' = entry M 1 (w' - 1) := e1_of_col hcolw'
+  have h2 : entry M 1 w' = entry M 1 w := by
+    show (col M w').2.1 = (col M w).2.1
+    rw [hcolEq]
+  have h3 := upg_e1_ne hup
+  omega
+
 end Ytosk.AC2
 
+#print axioms Ytosk.AC2.sib_rows_C2
 #print axioms Ytosk.AC2.decPShape2_C2
 #print axioms Ytosk.AC2.upg_last_not_child_r
 #print axioms Ytosk.AC2.child_r_le_q
