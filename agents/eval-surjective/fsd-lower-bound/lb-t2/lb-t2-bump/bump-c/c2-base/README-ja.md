@@ -20,6 +20,7 @@ Lean: `ALbB.SubC2` (`V3ALbBC1.lean`); `ALbB.BumpBase` (`V3ALbBC.lean`)
 
 ## ポイント
 
+- 2026-11-20 の C2 の接ぎ木で（`agents/std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/c2-chain-path` の C2 の行列 19,381 個。`agents/std-has-inv/probe_others_graft.py` に `../p5_cbase.py`。ログ `agents/std-has-inv/c2leaves_c2grafts.log`）: `n = 2 … 5` での狭義の下界 `fsD(o_A(r), k) < o_N(r)`、`X_n = sh^{n−1}(X_1)`、`X_M` の上下界が 77,524 組すべてで成り立つ: 失敗 0。
 - 接いだ族で（2026-11-17、計画のステップ 3。`agents/std-has-inv` の `probe_others_graft.py` と `../p5_cbase.py`、`surj_graft.log`）: 基 `fsD(o_A(r), k) < o_N(r)` は副類 C の 5,814 個の行列で `n = 2, …, 5` のそれぞれで成り立ち、C2 の `X_n = sh^(n−1)(X_1)` は 32 件すべてで成り立つ。失敗 0。
 - 測定（`../p5_cbase.py`、`n = 2 … 5`）: C2 は、100 MB より小さい 80 集合の 6,000 個までで 1,019 件、大きい 6 集合（それぞれ 100,000 個の標本）で 1 件。対 `(A, n)` は 4,080 個で、狭義の下界・`o_A(r)` の形・上界はどれも例外 0。
 - `r` の値（同じ測定）: 4,080 対すべてで `X_n = sh^{n−1}(X_1)`。`X_n` は `o_{A[n]}(r)` の引数、`X_1` は `o_{A.take x}(r)` の引数、`sh = sh V s′`、`s′ = v_N(q)`。C2 にはこれの Lean の定理がない: `seed_r_value_CV3` は `upg(x − 1) = none` を要る。順序保存の側は、C2 を値なしで `SeedFr`・`C2Kids6`・`T2C2RootRel4` によって扱っている。
