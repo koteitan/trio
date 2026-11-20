@@ -1,0 +1,14 @@
+4584 same-column siblings: later topped False, earlier topped False
+17597 same-column siblings: later topped False, earlier topped True
+11330 same-column siblings: later topped True, earlier topped False
+24249 same-column siblings: later topped True, earlier topped True
+841 uncounted upgrade-target topped sibling c2, last counted child c before it: c topped False, same column True, children between 0
+8029 uncounted upgrade-target topped sibling c2, last counted child c before it: c topped True, same column True, children between 0
+90 uncounted upgrade-target topped sibling c2, last counted child c before it: c topped True, same column True, children between 1
+EX same-column siblings: later topped False, earlier topped False (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(1,1,1)(2,1,0)(3,0,0)
+EX same-column siblings: later topped False, earlier topped True (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,1,1)(2,0,0)(2,0,0)
+EX same-column siblings: later topped True, earlier topped False (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(2,1,1)(2,1,1)
+EX same-column siblings: later topped True, earlier topped True (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,1,1)(2,0,0)(2,0,0)
+EX uncounted upgrade-target topped sibling c2, last counted child c before it: c topped False, same column True, children between 0 (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(2,1,0)(1,1,1)
+EX uncounted upgrade-target topped sibling c2, last counted child c before it: c topped True, same column True, children between 0 (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,1,1)(2,0,0)(2,0,0)
+EX uncounted upgrade-target topped sibling c2, last counted child c before it: c topped True, same column True, children between 1 (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(0,0,0)(1,0,0)(2,0,0)
