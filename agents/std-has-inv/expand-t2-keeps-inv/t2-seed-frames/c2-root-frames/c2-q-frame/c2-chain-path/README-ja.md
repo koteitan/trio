@@ -2,19 +2,17 @@
 
 # c2-chain-path
 
-C2 の場合: `c₀` から `q − 1` への道は数える段だけ（`q − 1` 以外の行き先は数える子を持つ）か、1 本の bump の段 `c₀ → c₀ + 1 → c₀ + 2 = q − 1` で、高い最後の加数での状態の上界が成り立つ（`C2ChainPathR9`）
+C2 の場合: `c₀` から `q` までの `r` の子が bump の区画の鎖をなすか、`c₀` から `q − 1` への道が数える段だけ（`q − 1` 以外の行き先は数える子を持つ）で高い最後の加数での状態の上界が成り立つ（`C2ChainPathR10`）
 
 状態: 🚨 未証明
 
 ## 補題
 
-C2 の場合、`n ≥ 2`、`N = M[n]` とその付値 `σ`（`Cons`、`Good3`）、`s′ = qnS = v_N(q)`、`a₀ = v_M(q)`。このとき `CL_M(r) = pre ++ [c₀]` で `c₀ ≠ q − 1` であり、`c₀` から `q − 1` への道は次の 2 つの形のどちらか:
-- 数える段だけ（`ChainPathC … (q − 1) c₀`）: 段 `a → b`（`CountLink`: `b` は `M` と `N` で `a` の最後の数える子）で、それぞれ `CountSideR8`: `tgt`（`b ≠ q − 1` なら `CL_M(b) ≠ []`）と `accHi`（`AccLePHi`: `y`、`y′` を `o_M(b)`、`o_N(b)` の引数、`acc` を `b` の前の `a` の状態、`y = P + t`、`y′ = P + t′`、`t`・`t′` は単項として、`t ≥ Ω_{v(b)+1}` かつ `acc < y` なら `acc ≤ P`）。
-- 1 本の bump の段（`BumpOne M c₀ q`）: `children_M(c₀) = [c₀ + 1]`、`col_M(c₀ + 1) = bump_M(c₀)`、`children_M(c₀ + 1) = [c₀ + 2]`、`c₀ + 2 = q − 1`。
+C2 の場合、`n ≥ 2`、`N = M[n]` とその付値 `σ`（`Cons`、`Good3`）、`s′ = qnS = v_N(q)`、`a₀ = v_M(q)`、`CL_M(r) = pre ++ [c₀]`。次のどちらかが成り立つ:
+- 兄弟の鎖（`SibChain M r c₀ q`）: `m ≥ 1` で `q = c₀ + 3m`、`u = c₀ + 3i`（`i < m`）はどれも区画: `children(u) = [u + 1]`、`col(u + 1) = bump(u)`、`children(u + 1) = [u + 2]`、`upg(u + 2) = u + 3`、`P_1(u) = r`、`u` の行 1 と行 2 は 0 でない（`SibBlock`）。`c₀` より後の区画は `r` の数えない子。
+- または `C2ChainPathR9` の数える場合: `c₀ ≠ q − 1` で、`c₀` から `q − 1` への道は数える段だけ（`ChainPathC`）。各段 `a → b` に `tgt`（`b ≠ q − 1` なら `CL_M(b) ≠ []`）と `accHi`（`AccLePHi`: `y`、`y′` を `o_M(b)`、`o_N(b)` の引数、`acc` を `b` の前の `a` の状態、`y = P + t`、`y′ = P + t′`（単項）として、`t ≥ Ω_{v(b)+1}` かつ `acc < y` なら `acc ≤ P`）。`CL_M(c₀) ≠ []` のとき、`c₀` に対する `r` の一歩でも `AccLePHi`。（`C2ChainPathR9` は 1 本の bump の段 `BumpOne`、つまり鎖の `m = 1` の場合も許す。）
 
-そして `r` で、`CL_M(c₀) ≠ []` のとき: `c₀` に対する `r` の一歩で `AccLePHi`。
-
-Lean: `C2ChainPathR9`、`ChainPathC`、`BumpOne`（`V3C2BumpOne.lean`）。`CountSideR8`、`AccLePHi`（`V3C2AccLe.lean`）。`CountLink`（`V3C2ChainAsm.lean`）。名前空間 `Ytosk.AC2`。最上位の定理 `translation_order_res60`・`translation_surj_res70`（`V3C2BumpOne.lean`）の仮定 `hC2PathR9`。
+Lean: `C2ChainPathR10`、`SibChain`、`SibBlock`（`V3C2Sib.lean`）。`C2ChainPathR9`、`ChainPathC`、`BumpOne`（`V3C2BumpOne.lean`）。`CountSideR8`、`AccLePHi`（`V3C2AccLe.lean`）。名前空間 `Ytosk.AC2`。最上位の定理 `translation_order_res61`・`translation_surj_res71`（`V3C2Sib.lean`）の仮定 `hC2PathR10`。
 
 ## ツリー
 
@@ -42,5 +40,8 @@ Lean: `C2ChainPathR9`、`ChainPathC`、`BumpOne`（`V3C2BumpOne.lean`）。`Coun
   - 道は数える段だけ（1〜4 本）か、ちょうど 1 本の bump の段で、その 1 本は `c₀ → c₀ + 1 → c₀ + 2 = q − 1`、`children(c₀) = [c₀ + 1]`、`children(c₀ + 1) = [c₀ + 2]`（`M` でも `N` でも）、`P_1(c₀) = r`（`probe_level.py`、`probe_level.log`、`probe_level_prefix.log`）。よって bump の欄はこの 1 本でだけ要り、そこでは `Ω_{v_M(q)}`、`Ω_{s′}`、`v_M(r)` についての主張になる。
   - 最後の加数が高いとき、`acc < y` になるのは `acc = 0`（前の数える子がない）ときだけ（9 集合でリンク 1,648、根の一歩 1,638）。前の数える子があるとき（根の一歩 10）は `acc > P` で `acc < y` は偽（`probe_trigger.py`、`probe_trigger.log`、`probe_trigger_prefix.log`）。よって `AccLePHi` は「`t` が高く `acc ≠ 0` なら `y ≤ acc`」と言える。
 - **1 本の bump の段で bump の値の欄を証明した（2026-11-20、17:02 に codex が使用上限に達したあとここで書いた。`V3C2BumpOne.lean`、公理 `propext`、`Classical.choice`、`Quot.sound`）。** `o_M(q − 1) = Ω_{a₀}`、`o_N(q − 1) = Ω_{s′}`（`chain_o_upg_next`）と、`w > 0` で `ω(Ω_w) = Ω_w`（`omega_Om_pos`）から: `c₀ + 1` の子の和は `Ω_{a₀}`（`N` では `Ω_{s′}`）なので、`grandRet` の接頭辞は空で、`grandOmega`・`bumpOmega` は新しい和の引数が `0` なので成り立つ（`omegaSide_Om`）。`1` と `v_M(r) < s′ < Ω_{s′} ≤ Ω_{a₀}` は `Ω_{s′}`・`Ω_{a₀}` に吸収されるので、`bumpRet` と `parentAdd` は空の接頭辞で成り立つ（`add_Om_absorb`、`retained_Om`。`P_1(c₀) = r` は `c2_anchor_facts`）。`bumpOne_path` は `BumpOne` から導出 `ChainPathS8` を作り、`hC2PathR8_of_R9` は `C2ChainPathR9` から葉 `C2ChainPathR8` を出す。
-- 残り: 道の形（`tgt` つきの数える段だけ、または `BumpOne`。`c1-untop-path` の C2 版）と `AccLePHi`（上の狭い形）。
+- **`C2ChainPathR9` は偽**（同じ日に `graft_c0dup.py` で見つけた。`c₀` の部分木を `c₀` の前に複製するもので、標準形の C2 の行列 3,516 個。`probe_chainres_c0dup.log`、`probe_sibchain.py`、`probe_sibchain.log`）。最小の例: 標準形 `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)`（22 列、`n = 2, 3`）、`r = 11`、`q = 18`、`c₀ = 12`。`r` の子は `12, 15, 18` で、`15` は数えない子（`14` からの upgrade の行き先で topped）、`q − 1 = 17` は `c₀` でなく `15` の下にある。よって `c₀` から `q − 1` への道はなく、最上位の定理 `res48`〜`res70`（形 `C2ChainShape` とその言い直し）は偽の仮定を持っていた。これらの行列で `C2QCutA`・`C2QCutL` は成り立つ（`../probe_qcutl.py`）。変化は `17 → 16 → v(15)`（bump の項を通る）、upgrade `14 → 15` で `o(14) = Ω_{v(15)}` に入り、`c₀` まで上がる: C1 の `c1Lit_top` の場合 B の兄弟の鎖と同じ。
+- **兄弟の鎖を測った**（`probe_sibchain.py`。9 集合、接頭辞の 2 世代、`graft_c0dup.json` の C2 の行列 12,298 個）: `c₀` が topped でないとき（7,876）は `q` は `r` の次の子で `q − 1` は `c₀` の下。`c₀` が topped のとき（`m = 1` が 4,418、`m = 2` が 3）は、`c₀` から `q` までの `r` の子は区画の鎖をなし、`SibChain` の欄がすべて成り立つ。
+- **鎖に沿って証明した（2026-11-20、ここで書いた。`V3C2Sib.lean`、公理 `propext`、`Classical.choice`、`Quot.sound`）。** 区画で `v(u) = sf(v(r) + ω(1 + ω(o(u + 2))))`、`o(u + 2) = Ω_{v(u + 3)}`（upgrade）で、吸収から `v(u) = Ω_{v(u + 3)}`（`v_block`。`M` でも `N` でも。`M` の区画は `N` の区画: `sibBlock_N`）。区画についての帰納法で `v_M(c₀)`・`v_N(c₀)` は `v_M(q)`・`s′` に `Ω` を重ねたものなので `CutA s′ a₀ (v_M(c₀)) (v_N(c₀))`（`here` のあと `sub`。`sib_cut`）。`CL(c₀) = []` なので `o(c₀) = ψ_{v(c₀)}(0)`、根の一歩の引数は `0` で、`root_cut` から `C2QCutB`（`c2QCutB_of_sib`）。もう一方の場合は、前の帰着を同じ行列で使い（`pt_R8_of_R9` … `pt_R_of_R2`、ラッパーの点ごとの写し）、`c2QCutB_of_pathR` に渡す。最上位の定理 `translation_order_res61`・`translation_surj_res71`（`hCutB_of_R10`、`hVF21_of_R10`）。
+- 残り: 形の場合分け（`c₀` が topped なら兄弟の鎖、そうでなければ数える段だけと `tgt` で `q − 1` は `c₀` の下。`c1-untop-path` の C2 版）と `AccLePHi`。`AccLePHi` の `acc ≠ 0` の場合は 872 回になり、すべて `acc ≥ y`（`probe_trigger_c0dup.log`）。
 - [c1-untop-path](../../../../t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/c1-untop-path/README-ja.md)（C1、トップでない `c₀`）の C2 版であり、`N` での形も求める。
