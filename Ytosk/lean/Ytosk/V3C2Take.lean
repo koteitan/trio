@@ -205,8 +205,68 @@ theorem sib_rows_C2 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std 
   have h3 := upg_e1_ne hup
   omega
 
+/-- The children of `r` from `c₀` to `q` have the column of `q` (adjacent ones are equal, `decPColEqU_holds`). -/
+theorem col_eq_q_C2 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std M) (hS : M ≠ SRO)
+    (I : Inv3W M ρ rk) {r L q : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r) (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q])
+    {pre : List Nat} {c0 : Nat} (hCL : CL M r = pre ++ [c0]) :
+    ∀ d w, q - w ≤ d → w ∈ children M r → c0 ≤ w → w ≤ q → col M w = col M q := by
+  obtain ⟨hpq, _, _⟩ := c_q_facts hM hS I hlen hr hq hqr hncl
+  have hqM : q ∈ children M r := mem_children_iff.mpr ⟨by have := par_lt M 0 _ _ hq; omega, hpq⟩
+  have hCLT : CL (M.take (r + L)) r = pre ++ [c0] := by
+    rw [← cl_C_any hM hS I hlen hr hq hqr hncl]; exact hCL
+  intro d
+  induction d with
+  | zero =>
+    intro w hd _ _ hwq
+    have : w = q := by omega
+    rw [this]
+  | succ d ih =>
+    intro w hd hw hc0w hwq
+    by_cases hwq' : w = q
+    · rw [hwq']
+    · have hne : (children M r).filter (fun c => decide (w < c)) ≠ [] := by
+        intro h
+        have : q ∈ (children M r).filter (fun c => decide (w < c)) :=
+          List.mem_filter.mpr ⟨hqM, by simp; omega⟩
+        rw [h] at this
+        simp at this
+      obtain ⟨w', hw'f, hmin⟩ := V3Main.SeedPF.exists_min_mem hne
+      have hw' := (List.mem_filter.mp hw'f).1
+      have hww' : w < w' := by simpa using (List.mem_filter.mp hw'f).2
+      have hw'q : w' ≤ q := hmin q (List.mem_filter.mpr ⟨hqM, by simp; omega⟩)
+      have hnb : ∀ c ∈ children M r, ¬ (w < c ∧ c < w') := by
+        intro c hc ⟨h1, h2⟩
+        have := hmin c (List.mem_filter.mpr ⟨hc, by simpa using h1⟩)
+        omega
+      have hcol := V3Main.SeedPF.decPColEqU_holds hM hS I hlen hr hq hqr hncl pre c0 hCLT w w' hw hw'
+        hc0w hww' hw'q hnb
+      rw [← hcol]
+      exact ih w' (by omega) hw' (by omega) hw'q
+
+/-- **`P_1(w) = r`** for the children of `r` from `c₀` to `q`. -/
+theorem par1_r_C2 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std M) (hS : M ≠ SRO)
+    (I : Inv3W M ρ rk) {r L q : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r) (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q])
+    {pre : List Nat} {c0 : Nat} (hCL : CL M r = pre ++ [c0]) {w : Nat} (hw : w ∈ children M r)
+    (hc0w : c0 ≤ w) (hwq : w ≤ q) : par M 1 w = some r := by
+  obtain ⟨_, _, hxb⟩ := c_q_facts hM hS I hlen hr hq hqr hncl
+  have hcol := col_eq_q_C2 hM hS I hlen hr hq hqr hncl hCL (q - w) w le_rfl hw hc0w hwq
+  have he1q : entry M 1 r < entry M 1 q := by
+    have hp1x := par1_x_r (show r + L < M.length by omega) I.z2 I.z1 hr
+    have hlt := par1_entry_lt hp1x
+    have he := congrArg (fun c : Nat × Nat × Nat => c.2.1) hxb
+    change entry M 1 (r + L) = entry M 1 q at he
+    omega
+  have he1w : entry M 1 w = entry M 1 q := by
+    show (col M w).2.1 = (col M q).2.1
+    rw [hcol]
+  exact par1_of_child (mem_children_iff.mp hw).2 (by omega)
+
 end Ytosk.AC2
 
+#print axioms Ytosk.AC2.col_eq_q_C2
+#print axioms Ytosk.AC2.par1_r_C2
 #print axioms Ytosk.AC2.sib_rows_C2
 #print axioms Ytosk.AC2.decPShape2_C2
 #print axioms Ytosk.AC2.upg_last_not_child_r
