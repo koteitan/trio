@@ -1,0 +1,10 @@
+distinct matrices 8134 nmax 3
+8384 bump link: children of j 1, children of a 1
+8384 bumpRet: V empty False, every summand of V >= X and X' False, a summand of V with subscript < s' True, Retained True
+8384 grandRet: V empty True, every summand of V >= X and X' True, a summand of V with subscript < s' False, Retained True
+8384 parentAdd: V empty False, every summand of V >= X and X' False, a summand of V with subscript < s' True, Retained True
+EX bump link: children of j 1, children of a 1 (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 9, 10, 11))
+EX bumpRet: V empty False, every summand of V >= X and X' False, a summand of V with subscript < s' True, Retained True (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 9, 10, 11))
+EX grandRet: V empty True, every summand of V >= X and X' True, a summand of V with subscript < s' False, Retained True (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 9, 10, 11))
+EX parentAdd: V empty False, every summand of V >= X and X' False, a summand of V with subscript < s' True, Retained True (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 9, 10, 11))
+exit=0
