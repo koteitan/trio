@@ -2,18 +2,19 @@
 
 # c2-chain-path
 
-C2 の場合: `c₀` から `q − 1` への道は `M` と `M[n]` で数える段と bump の段からなり、数える段の行き先は数える子を持ち、高い最後の加数での状態の上界と bump の段の値の欄が成り立つ（`C2ChainPathR8`）
+C2 の場合: `c₀` から `q − 1` への道は数える段だけ（`q − 1` 以外の行き先は数える子を持つ）か、1 本の bump の段 `c₀ → c₀ + 1 → c₀ + 2 = q − 1` で、高い最後の加数での状態の上界が成り立つ（`C2ChainPathR9`）
 
 状態: 🚨 未証明
 
 ## 補題
 
-C2 の場合、`n ≥ 2`、`N = M[n]` とその付値 `σ`（`Cons`、`Good3`）、`s′ = qnS = v_N(q)`、`a₀ = v_M(q)`。このとき `CL_M(r) = pre ++ [c₀]` で `c₀ ≠ q − 1` であり、`c₀` から `q − 1` への道の導出 `ChainPathS8 … (q − 1) c₀` があって、その段が側の条件を持つ:
-- 数える段 `a → b`（`CountLink`: `b` は `M` と `N` で `a` の最後の数える子）と `CountSideR8`: `tgt`（`b ≠ q − 1` なら `CL_M(b) ≠ []`）と `accHi`（`AccLePHi`: `y`、`y′` を `o_M(b)`、`o_N(b)` の引数、`acc` を `b` の前の `a` の状態、`y = P + t`、`y′ = P + t′`、`t`・`t′` は単項として、`t ≥ Ω_{v(b)+1}` かつ `acc < y` なら `acc ≤ P`）。
-- bump の段 `a → c`（`BumpLink`: `M` と `N` で、`a` の最後の子 `j` は bump の子で、`c` は `j` の最後の子）と `BumpSideR2`: `grandRet`・`bumpRet`・`parentAdd`（`Retained`: 変わらない前の加数に変わる最後の加数を足すとき、頭の段が `s′` 以上の共通の接頭辞が残る）、`grandOmega`・`bumpOmega`（`OmegaSide`: 2 つの和の `omega` は頭の引数の低い側の分岐を切り替えない）。
-- `r` で、`CL_M(c₀) ≠ []` のとき: `c₀` に対する `r` の一歩で `AccLePHi`。
+C2 の場合、`n ≥ 2`、`N = M[n]` とその付値 `σ`（`Cons`、`Good3`）、`s′ = qnS = v_N(q)`、`a₀ = v_M(q)`。このとき `CL_M(r) = pre ++ [c₀]` で `c₀ ≠ q − 1` であり、`c₀` から `q − 1` への道は次の 2 つの形のどちらか:
+- 数える段だけ（`ChainPathC … (q − 1) c₀`）: 段 `a → b`（`CountLink`: `b` は `M` と `N` で `a` の最後の数える子）で、それぞれ `CountSideR8`: `tgt`（`b ≠ q − 1` なら `CL_M(b) ≠ []`）と `accHi`（`AccLePHi`: `y`、`y′` を `o_M(b)`、`o_N(b)` の引数、`acc` を `b` の前の `a` の状態、`y = P + t`、`y′ = P + t′`、`t`・`t′` は単項として、`t ≥ Ω_{v(b)+1}` かつ `acc < y` なら `acc ≤ P`）。
+- 1 本の bump の段（`BumpOne M c₀ q`）: `children_M(c₀) = [c₀ + 1]`、`col_M(c₀ + 1) = bump_M(c₀)`、`children_M(c₀ + 1) = [c₀ + 2]`、`c₀ + 2 = q − 1`。
 
-Lean: `C2ChainPathR8`、`ChainPathS8`、`CountSideR8`、`AccLePHi`（`V3C2AccLe.lean`）。`BumpSideR2`（`V3C2BumpList.lean`）。`CountLink`、`BumpLink`、`Retained`、`OmegaSide`（`V3C2ChainAsm.lean`）。名前空間 `Ytosk.AC2`。最上位の定理 `translation_order_res59`・`translation_surj_res69`（`V3C2AccLe.lean`）の仮定 `hC2PathR8`。
+そして `r` で、`CL_M(c₀) ≠ []` のとき: `c₀` に対する `r` の一歩で `AccLePHi`。
+
+Lean: `C2ChainPathR9`、`ChainPathC`、`BumpOne`（`V3C2BumpOne.lean`）。`CountSideR8`、`AccLePHi`（`V3C2AccLe.lean`）。`CountLink`（`V3C2ChainAsm.lean`）。名前空間 `Ytosk.AC2`。最上位の定理 `translation_order_res60`・`translation_surj_res70`（`V3C2BumpOne.lean`）の仮定 `hC2PathR9`。
 
 ## ツリー
 
@@ -40,5 +41,6 @@ Lean: `C2ChainPathR8`、`ChainPathS8`、`CountSideR8`、`AccLePHi`（`V3C2AccLe.
 - **帰着のあとで測った**（9 集合と `prefix_c2_new.json`: 9 集合の `M[2]`・`M[3]` の接頭辞から `../../../../c2-root-rel/prefix_c2.py` で取った C2 の行列 792 個、1,584 組。`../probe_chainres.py` のすべての欄はそこでも成り立つ、`probe_chainres_prefix.log`）:
   - 道は数える段だけ（1〜4 本）か、ちょうど 1 本の bump の段で、その 1 本は `c₀ → c₀ + 1 → c₀ + 2 = q − 1`、`children(c₀) = [c₀ + 1]`、`children(c₀ + 1) = [c₀ + 2]`（`M` でも `N` でも）、`P_1(c₀) = r`（`probe_level.py`、`probe_level.log`、`probe_level_prefix.log`）。よって bump の欄はこの 1 本でだけ要り、そこでは `Ω_{v_M(q)}`、`Ω_{s′}`、`v_M(r)` についての主張になる。
   - 最後の加数が高いとき、`acc < y` になるのは `acc = 0`（前の数える子がない）ときだけ（9 集合でリンク 1,648、根の一歩 1,638）。前の数える子があるとき（根の一歩 10）は `acc > P` で `acc < y` は偽（`probe_trigger.py`、`probe_trigger.log`、`probe_trigger_prefix.log`）。よって `AccLePHi` は「`t` が高く `acc ≠ 0` なら `y ≤ acc`」と言える。
-- 残り: `tgt` を含む道の形（`c1-untop-path` の C2 版）、`AccLePHi`（上の狭い形）、1 本の bump の段での bump の値の欄（codex の作業 47 は 17:02 の codex の使用上限で途切れた）。
+- **1 本の bump の段で bump の値の欄を証明した（2026-11-20、17:02 に codex が使用上限に達したあとここで書いた。`V3C2BumpOne.lean`、公理 `propext`、`Classical.choice`、`Quot.sound`）。** `o_M(q − 1) = Ω_{a₀}`、`o_N(q − 1) = Ω_{s′}`（`chain_o_upg_next`）と、`w > 0` で `ω(Ω_w) = Ω_w`（`omega_Om_pos`）から: `c₀ + 1` の子の和は `Ω_{a₀}`（`N` では `Ω_{s′}`）なので、`grandRet` の接頭辞は空で、`grandOmega`・`bumpOmega` は新しい和の引数が `0` なので成り立つ（`omegaSide_Om`）。`1` と `v_M(r) < s′ < Ω_{s′} ≤ Ω_{a₀}` は `Ω_{s′}`・`Ω_{a₀}` に吸収されるので、`bumpRet` と `parentAdd` は空の接頭辞で成り立つ（`add_Om_absorb`、`retained_Om`。`P_1(c₀) = r` は `c2_anchor_facts`）。`bumpOne_path` は `BumpOne` から導出 `ChainPathS8` を作り、`hC2PathR8_of_R9` は `C2ChainPathR9` から葉 `C2ChainPathR8` を出す。
+- 残り: 道の形（`tgt` つきの数える段だけ、または `BumpOne`。`c1-untop-path` の C2 版）と `AccLePHi`（上の狭い形）。
 - [c1-untop-path](../../../../t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/c1-untop-path/README-ja.md)（C1、トップでない `c₀`）の C2 版であり、`N` での形も求める。
