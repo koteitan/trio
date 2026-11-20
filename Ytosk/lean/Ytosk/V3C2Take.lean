@@ -263,8 +263,146 @@ theorem par1_r_C2 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std M)
     rw [hcol]
   exact par1_of_child (mem_children_iff.mp hw).2 (by omega)
 
+/-- The narrow fact left for the topped case: in each block the bump child and its child are the only children. -/
+def SibSingle (M : Mat) (r c0 q : Nat) : Prop :=
+  ∀ w w', w ∈ children M r → w' ∈ children M r → c0 ≤ w → w < w' → w' ≤ q →
+    (∀ c ∈ children M r, ¬ (w < c ∧ c < w')) →
+    ∀ b, b ∈ children M w → col M b = bump M w → w' - 1 ∈ children M b →
+      children M w = [b] ∧ children M b = [w' - 1]
+
+/-- **`SibChain` from `SibSingle`** in the topped case. -/
+theorem sibChain_of_single {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std M) (hS : M ≠ SRO)
+    (I : Inv3W M ρ rk) {r L q k : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r) (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q])
+    (hu : upg M (r + L - 1) = some k) {pre : List Nat} {c0 : Nat} (hCL : CL M r = pre ++ [c0])
+    (htop : topped M c0 = true) (hs : SibSingle M r c0 q) : SibChain M r c0 q := by
+  obtain ⟨hpq, _, _⟩ := c_q_facts hM hS I hlen hr hq hqr hncl
+  have hqM : q ∈ children M r := mem_children_iff.mpr ⟨by have := par_lt M 0 _ _ hq; omega, hpq⟩
+  have hc0 : c0 ∈ CL M r := by rw [hCL]; simp
+  have hc0r := cl_mem_children hc0
+  have hc0q : c0 ≠ q := fun h => hncl ⟨pre, by rw [← h]; exact hCL⟩
+  have hc0le : c0 ≤ q := child_r_le_q hM hS I hlen hr hq hqr hncl hc0r
+  have key : ∀ d w, q - w ≤ d → w ∈ children M r → c0 ≤ w → w ≤ q →
+      ∃ m, q = w + 3 * m ∧ ∀ i, i < m → SibBlock M r (w + 3 * i) := by
+    intro d
+    induction d with
+    | zero =>
+      intro w hd _ _ hwq
+      exact ⟨0, by omega, fun i hi => absurd hi (by omega)⟩
+    | succ d ih =>
+      intro w hd hw hc0w hwq
+      by_cases hwq' : w = q
+      · exact ⟨0, by omega, fun i hi => absurd hi (by omega)⟩
+      · have hne : (children M r).filter (fun c => decide (w < c)) ≠ [] := by
+          intro h
+          have : q ∈ (children M r).filter (fun c => decide (w < c)) :=
+            List.mem_filter.mpr ⟨hqM, by simp; omega⟩
+          rw [h] at this
+          simp at this
+        obtain ⟨w', hw'f, hmin⟩ := V3Main.SeedPF.exists_min_mem hne
+        have hw' := (List.mem_filter.mp hw'f).1
+        have hww' : w < w' := by simpa using (List.mem_filter.mp hw'f).2
+        have hw'q : w' ≤ q := hmin q (List.mem_filter.mpr ⟨hqM, by simp; omega⟩)
+        have hnb : ∀ c ∈ children M r, ¬ (w < c ∧ c < w') := by
+          intro c hc ⟨h1, h2⟩
+          have := hmin c (List.mem_filter.mpr ⟨hc, by simpa using h1⟩)
+          omega
+        obtain ⟨b, hb, _, hbcol, hk', hup⟩ :=
+          decPShape2_C2 hM hS I hlen hr hq hqr hncl hu hCL htop w w' hw hw' hc0w hww' hw'q hnb
+        obtain ⟨hchw, hchb⟩ := hs w w' hw hw' hc0w hww' hw'q hnb b hb hbcol hk'
+        have hb1 : b = w + 1 := by
+          have h := first_child hb
+          rw [hchw] at h
+          simp at h
+          omega
+        have hk1 : w' - 1 = b + 1 := by
+          have h := first_child hk'
+          rw [hchb] at h
+          simp at h
+          omega
+        have hw3 : w' = w + 3 := by omega
+        obtain ⟨hr2, hr1⟩ := sib_rows_C2 hM hS I hlen hr hq hqr hncl hu hCL htop hw hw' hc0w hww' hw'q hnb
+        have hp1 := par1_r_C2 hM hS I hlen hr hq hqr hncl hCL hw hc0w (by omega)
+        have hblock : SibBlock M r w := by
+          refine ⟨?_, ?_, ?_, ?_, hp1, hr1, by omega⟩
+          · rw [hchw, hb1]
+          · rw [← hb1]; exact hbcol
+          · rw [← hb1, hchb]; congr 1; omega
+          · have h := hup
+            rw [show w' - 1 = w + 2 by omega, hw3] at h
+            exact h
+        obtain ⟨m, hqm, hbl⟩ := ih w' (by omega) hw' (by omega) hw'q
+        refine ⟨m + 1, by omega, ?_⟩
+        intro i hi
+        rcases i with _ | i
+        · simpa using hblock
+        · have h := hbl i (by omega)
+          rwa [show w' + 3 * i = w + 3 * (i + 1) by omega] at h
+  obtain ⟨m, hqm, hbl⟩ := key (q - c0) c0 le_rfl hc0r le_rfl hc0le
+  exact ⟨m, by omega, hqm, hbl⟩
+
+/-- The leaf: for a topped `c₀` only the single children of the blocks (`SibSingle`), or the other case of
+`C2ChainPathR11`. -/
+def C2ChainPathR12 (M : Mat) (ρ : Valn) (r L q : Nat) : Prop :=
+  (∃ pre c0, CL M r = pre ++ [c0] ∧ topped M c0 = true ∧ SibSingle M r c0 q) ∨
+  (∀ n, 2 ≤ n → ∀ σ, Cons (G2 M r L n) σ → Good3 (G2 M r L n) σ →
+    ∃ pre c0, CL M r = pre ++ [c0] ∧ c0 ≠ q - 1 ∧
+      (ChainPathC9 M (G2 M r L n) ρ σ (qnS M ρ r L q) (ρ.v q) (q - 1) c0 ∨ BumpOne M c0 q) ∧
+      RootHiSame M ρ pre c0)
+
+theorem hC2PathR11_of_R12 (h : T2AtV3 (fun M ρ => C2At C2ChainPathR12 M ρ)) :
+    T2AtV3 (fun M ρ => C2At C2ChainPathR11 M ρ) := by
+  intro M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu
+  rcases h M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu with ⟨pre, c0, hCL, htop, hs⟩ | h11
+  · have I := coreW C.S C.I
+    exact Or.inl ⟨pre, c0, hCL, sibChain_of_single C.std C.ne I hlen hr hq hqr hncl hu hCL htop hs⟩
+  · exact Or.inr h11
+
 end Ytosk.AC2
 
+namespace Ytosk.V3Main.SeedPF
+open T Classical WfExQ1 WfExQ2 WfAbsW WfT2X G ACpF
+
+section
+variable (hDI : HDropInputsV3) (hF : HFrameV3)
+    (hAbsU : T0AtV3 (fun M ρ r L => T0AbsWU M r L ρ))
+    (hSeeds : T0AtV3 (fun M ρ r L => ∀ n, 2 ≤ n → ∀ σ,
+      Cons (TRIO.gexp M r L 0 0 n) σ → T0SeedsN M ρ r L n σ))
+    (hQR : HQRInputsStepV3) (hQN : HQNInputsV3)
+    (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
+    (hSib3 : HSibColV3)
+    (hC2PathR12 : T2AtV3 (fun M ρ => AC2.C2At AC2.C2ChainPathR12 M ρ))
+    (hInL : T2AtV3 (fun M _ => T2CopyK ACpF.FDInWLow M))
+    (hP : T2AtV3 (fun M _ => ACpF.C1UntopPath M))
+    (hLev : T2AtV3 (fun M ρ => ACpF.C1LevT M ρ))
+    (hLast2 : T2AtV3 (fun M ρ => ACpF.T2VRASeedCLast2 M ρ))
+    (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
+    (hKG3 : T2AtV3 (fun M _ => T2VRAK (fun V _ a Lv cv u => ACpV.KG3 V a Lv cv u) M))
+
+include hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hC2PathR12 hInL hP hLev hLast2 hCopy hKG3
+
+theorem translation_order_res63
+    {A B : Mat} (hA : Std A) (hB : Std B) (hAS : A ≠ SRO)
+    (hBE : B ≠ []) (hlt : TRIO.seqlex B A) :
+    ∃ tA tB, Val A tA ∧ Val B tB ∧ isOT tA = true ∧ isOT tB = true ∧ tB < tA :=
+  translation_order_res62 hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3
+    (AC2.hC2PathR11_of_R12 hC2PathR12) hInL hP hLev hLast2 hCopy hKG3 hA hB hAS hBE hlt
+
+theorem translation_surj_res73
+    (hRC : ALbB.C1RuleCA) (hRB : ALbB.C1RuleBA) (hC2 : ALbB.BumpBase ALbB.SubC2)
+    {t : T} (hot : isOT t = true) {n : Nat} {tN : T}
+    (hvN : Val (expand SRO n) tN) (hlt : t < tN) :
+    ∃ B, Std B ∧ B ≠ SRO ∧ Val B t :=
+  translation_surj_res72 hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3
+    (AC2.hC2PathR11_of_R12 hC2PathR12) hInL hP hLev hLast2 hCopy hKG3 hRC hRB hC2 hot hvN hlt
+
+end
+end Ytosk.V3Main.SeedPF
+
+#print axioms Ytosk.AC2.hC2PathR11_of_R12
+#print axioms Ytosk.V3Main.SeedPF.translation_order_res63
+#print axioms Ytosk.V3Main.SeedPF.translation_surj_res73
+#print axioms Ytosk.AC2.sibChain_of_single
 #print axioms Ytosk.AC2.col_eq_q_C2
 #print axioms Ytosk.AC2.par1_r_C2
 #print axioms Ytosk.AC2.sib_rows_C2
