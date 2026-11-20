@@ -1,0 +1,17 @@
+files ['graft_c0dup.json'] distinct matrices 3516 nmax 3
+3516 C2 matrices
+9714 CountSide.earlier: True
+9714 CountSide.level: True
+862 CountSide.step: ok (low 0, cut)
+1646 CountSide.step: ok (low nonzero, same high)
+7206 CountSide.step: ok (no trigger)
+9714 CountSide.vSame: True
+7032 RootSide.earlier: True
+7032 RootSide.ordered: True
+7032 RootSide.step: ok (no trigger)
+9714 Shape.link: counted
+7026 Shape: ok
+6 Shape: q - 1 not below c0
+7032 pairs (M, n)
+EX Shape: q - 1 not below c0 (22, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2,))
+exit=0
