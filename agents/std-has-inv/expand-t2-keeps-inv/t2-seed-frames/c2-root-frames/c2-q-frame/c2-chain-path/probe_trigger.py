@@ -10,7 +10,10 @@ of y is its last summand and y' has the same number of summands; and whether tha
 With y = P + t, y' = P + t' (the right end): (A) acc < y implies acc <= P; (S) t >= Omega_{sb+1} implies t' >= Omega_{sb+1};
 and where t' differs from t (subscript / argument / t' = Omega_s').  For a high t: the number of summands of y, whether
 acc = 0, whether the list of earlier counted children is empty, acc vs P, and the trigger in M; when acc != 0, whether the last
-earlier counted child d has o_M(d) = o_M(b), and acc vs y.
+earlier counted child d has o_M(d) = o_M(b), and acc vs y.  For the route to AccLePHi (at every step with earlier counted
+children): (I) psi_V(0) < o(d) for every earlier d, and the state X_j after the j-th earlier child is at least the high part of
+its argument y_j (the summands >= Omega_{s_j + 1}); (II) for the last earlier d against b: the subscripts (s_d = s_b or s_d > s_b)
+and, when equal, y_d >= y.
 usage: nice -n 15 python3 probe_trigger.py nmax file.json [...]"""
 import sys, os, json, collections
 H = os.path.dirname(os.path.abspath(__file__))
@@ -57,6 +60,18 @@ def measure(M, nmax):
         steps = [('link', a, b, C.CL(a)[:-1]) for a, b in links] + [('root', r, c0, C.CL(r)[:-1])]
         for tag, a, b, pre in steps:
             va = C.v(a); acc = spa(va, sumN([C.o(d) for d in pre]))
+            if pre:
+                from probe_inv3_prefix import split, succ
+                ok1 = all(lt((va, Z, Z), C.o(d)) for d in pre)
+                ok2 = True
+                for jj in range(1, len(pre) + 1):
+                    Xj = spa(va, sumN([C.o(d) for d in pre[:jj]])); sj, yj, _ = C.o(pre[jj - 1])
+                    hij = split(yj, (succ(sj), Z, Z))[0]
+                    if lt(Xj, hij): ok2 = False
+                sd, yd, _ = C.o(pre[-1]); sb0, yb0, _ = C.o(b)
+                rel = 'same subscript, y_d >= y %s' % (not lt(yd, yb0)) if sd == sb0 else ('s_d > s_b' if lt(sb0, sd) else 's_d < s_b')
+                note('%s with earlier counted children: (I) psi_V(0) < o(d) for all %s, X_j >= high part of y_j for all %s; (II) %s' % (
+                    tag, ok1, ok2, rel), (n, a, b))
             sb, y, _ = C.o(b); sb2, y2, _ = CN.o(b)
             m1, m2 = lt(acc, y), lt((va, Z, Z), (sb, y, Z))
             n1, n2 = lt(acc, y2), lt((va, Z, Z), (sb2, y2, Z))
