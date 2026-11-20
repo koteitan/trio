@@ -2,20 +2,18 @@
 
 # c2-chain-path
 
-C2 の場合: `c₀` から `q − 1` への道は `M` と `M[n]` で数える段と bump の段からなり、各段で `M` と `M[n]` の違いは右端にある（`C2ChainPathR6`）
+C2 の場合: `c₀` から `q − 1` への道は `M` と `M[n]` で数える段と bump の段からなり、数える段の行き先は数える子を持ち、高い最後の加数での状態の上界と bump の段の値の欄が成り立つ（`C2ChainPathR8`）
 
 状態: 🚨 未証明
 
 ## 補題
 
-C2 の場合、`n ≥ 2`、`N = M[n]` とその付値 `σ`（`Cons`、`Good3`）、`s′ = qnS = v_N(q)`、`a₀ = v_M(q)`。このとき `CL_M(r) = pre ++ [c₀]` で `c₀ ≠ q − 1` であり、`c₀` から `q − 1` への道の導出 `ChainPathS6 … (q − 1) c₀` があって、その段が側の条件を持つ:
-- 数える段 `a → b`（`CountLink`: `b` は `M` と `N` で `a` の最後の数える子）で、`b ≠ q − 1` かつ `CL_M(b) ≠ []` のとき（`CountSideR6`）: `y`、`y′` を `o_M(b)`、`o_N(b)` の引数、`acc` を `b` の前の `a` の状態として、
-  - `RightEnd`: `y = P + t`、`y′ = P + t′`、`t′ < t` は単項で、`t` と `t′` の添字が同じか、`t′ = Ω_{s′}` かつ `t < Ω_{v(b)+1}`。
-  - `AccLeP`: `acc < y` なら `acc ≤ P`。
+C2 の場合、`n ≥ 2`、`N = M[n]` とその付値 `σ`（`Cons`、`Good3`）、`s′ = qnS = v_N(q)`、`a₀ = v_M(q)`。このとき `CL_M(r) = pre ++ [c₀]` で `c₀ ≠ q − 1` であり、`c₀` から `q − 1` への道の導出 `ChainPathS8 … (q − 1) c₀` があって、その段が側の条件を持つ:
+- 数える段 `a → b`（`CountLink`: `b` は `M` と `N` で `a` の最後の数える子）と `CountSideR8`: `tgt`（`b ≠ q − 1` なら `CL_M(b) ≠ []`）と `accHi`（`AccLePHi`: `y`、`y′` を `o_M(b)`、`o_N(b)` の引数、`acc` を `b` の前の `a` の状態、`y = P + t`、`y′ = P + t′`、`t`・`t′` は単項として、`t ≥ Ω_{v(b)+1}` かつ `acc < y` なら `acc ≤ P`）。
 - bump の段 `a → c`（`BumpLink`: `M` と `N` で、`a` の最後の子 `j` は bump の子で、`c` は `j` の最後の子）と `BumpSideR2`: `grandRet`・`bumpRet`・`parentAdd`（`Retained`: 変わらない前の加数に変わる最後の加数を足すとき、頭の段が `s′` 以上の共通の接頭辞が残る）、`grandOmega`・`bumpOmega`（`OmegaSide`: 2 つの和の `omega` は頭の引数の低い側の分岐を切り替えない）。
-- `r` で、`CL_M(c₀) ≠ []` のとき: `c₀` に対する `r` の一歩で `RightEnd` と `AccLeP`。
+- `r` で、`CL_M(c₀) ≠ []` のとき: `c₀` に対する `r` の一歩で `AccLePHi`。
 
-Lean: `C2ChainPathR6`、`ChainPathS6`、`CountSideR6`、`RightEnd`、`AccLeP`（`V3C2StepCore.lean`）。`BumpSideR2`（`V3C2BumpList.lean`）。`CountLink`、`BumpLink`、`Retained`、`OmegaSide`（`V3C2ChainAsm.lean`）。名前空間 `Ytosk.AC2`。最上位の定理 `translation_order_res57`・`translation_surj_res67`（`V3C2StepCore.lean`）の仮定 `hC2PathR6`。
+Lean: `C2ChainPathR8`、`ChainPathS8`、`CountSideR8`、`AccLePHi`（`V3C2AccLe.lean`）。`BumpSideR2`（`V3C2BumpList.lean`）。`CountLink`、`BumpLink`、`Retained`、`OmegaSide`（`V3C2ChainAsm.lean`）。名前空間 `Ytosk.AC2`。最上位の定理 `translation_order_res59`・`translation_surj_res69`（`V3C2AccLe.lean`）の仮定 `hC2PathR8`。
 
 ## ツリー
 
@@ -36,5 +34,11 @@ Lean: `C2ChainPathR6`、`ChainPathS6`、`CountSideR6`、`RightEnd`、`AccLeP`（
   - 一歩の易しい場合: `q − 1` と数える子のない列では引数は `M` でも `N` でも `0` なので引き金は引かれない。引き金の 2 つめの条件は `v(b)` が同じなので一致する（`stepSide_endpoint`、`rootStepSide_of_nil`、`trigger_second_iff`、`V3C2StepSide.lean`）。
   - 残りの一歩の条件（比較 `acc < y` と低い・高い部分の分岐）を `RightEnd` と `AccLeP` から（`stepCore_of_right`、`rootStepCore_of_right`、`ChainPathS6.restore_cut`、`V3C2StepCore.lean`）。
 - これらの残りのために測った（`probe_trigger.py`、`probe_trigger.log`。C2 の 9 集合、16,266 組、失敗 0）: 数える段の行き先は数える段の元か `q − 1` で、bump の段の元にはならない。`q − 1` では引数は `0`。引数が変わる数える段 4,440 個と根の一歩 7,882 個で、変わるのは最後の加数で、`t′` は `Ω_{s′}`（`t` が低いときだけ）か `t` と同じ添字、そして `acc < y` なら `acc ≤ P`。bump の段（`probe_bumpret.py`、`probe_bumpret.log`）: 8,384 個すべてで `a` と `j` の子は 1 つずつなので、`grandRet` の接頭辞は空で、`bumpRet` は `1` を吸収する。集合が兄弟の形を欠いているかもしれないが、`j` か `c` の部分木を複製しても（`graft_sib.py`、候補 8,362 個）標準形にはならなかった。
-- 残り: `RightEnd`（codex の作業 44: 切り取りの右端の形を鎖に沿って運ぶ）、`AccLeP`、bump の値の欄、そして道の形そのもの。`t` が低いときの `AccLeP` は `o_M(b)` の標準性から出るはず（そのとき `y` の最後の加数は `o_M(b)` 以下で、`acc` の加数はどれも `o_M(b)` 以上）。`t` が高いとき（1,646 段）の理由はまだ分からない。
+- **そのあと証明した欄（codex の作業 44〜46。ここで確かめた。公理は `propext`、`Classical.choice`、`Quot.sound` 以下）。**
+  - `RightEnd`: 鎖は右端の切り取り `CutE`（`CutA` の構成子のうち捨てる残りが空のもの）を運び（`chain_base_end`、`counted_link_end`、`bump_link_end`、`ChainPathS6.restore_end_cut`）、行き先の条件 `tgt` とともに数える段の元の引数はより強い `CutERight` を持ち、そこから `RightEnd` が出る（`cutERight_step_of_side`、`ChainPathS7.restore_right`、`rightEnd_of_cutERight`、`V3C2RightEnd.lean`）。`CutE` だけでは足りない: `cutE_sub_obstacle` は `CutE` を満たし `RightEnd` を満たさない項の組（最後の加数の添字の切り取り）。
+  - 最後の加数が低い（`t < Ω_{v(b)+1}`）ときの `AccLeP`: `o_M(b)` の標準性から `t < o_M(b)`（`low_last_lt_parent`）、`acc` の加数はどれも `o_M(b)` 以上（`acc_ge_last`）なので、`acc < P + t` なら `acc ≤ P`（`acc_le_prefix_of_last_bound`、`acc_le_prefix_low`、`V3C2AccLe.lean`）。高い `t` では項の事実だけでは足りない: `high_last_obstacle`（`acc = ψ_{v(b)}(y)`、`y = ψ_{v(b)+1}(Ω_{a₀})`）は標準性、`CutE`、`RightEnd`、`acc_ge_last` を満たし、`acc ≤ P` は偽。
+- **帰着のあとで測った**（9 集合と `prefix_c2_new.json`: 9 集合の `M[2]`・`M[3]` の接頭辞から `../../../../c2-root-rel/prefix_c2.py` で取った C2 の行列 792 個、1,584 組。`../probe_chainres.py` のすべての欄はそこでも成り立つ、`probe_chainres_prefix.log`）:
+  - 道は数える段だけ（1〜4 本）か、ちょうど 1 本の bump の段で、その 1 本は `c₀ → c₀ + 1 → c₀ + 2 = q − 1`、`children(c₀) = [c₀ + 1]`、`children(c₀ + 1) = [c₀ + 2]`（`M` でも `N` でも）、`P_1(c₀) = r`（`probe_level.py`、`probe_level.log`、`probe_level_prefix.log`）。よって bump の欄はこの 1 本でだけ要り、そこでは `Ω_{v_M(q)}`、`Ω_{s′}`、`v_M(r)` についての主張になる。
+  - 最後の加数が高いとき、`acc < y` になるのは `acc = 0`（前の数える子がない）ときだけ（9 集合でリンク 1,648、根の一歩 1,638）。前の数える子があるとき（根の一歩 10）は `acc > P` で `acc < y` は偽（`probe_trigger.py`、`probe_trigger.log`、`probe_trigger_prefix.log`）。よって `AccLePHi` は「`t` が高く `acc ≠ 0` なら `y ≤ acc`」と言える。
+- 残り: `tgt` を含む道の形（`c1-untop-path` の C2 版）、`AccLePHi`（上の狭い形）、1 本の bump の段での bump の値の欄（codex の作業 47 は 17:02 の codex の使用上限で途切れた）。
 - [c1-untop-path](../../../../t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/c1-untop-path/README-ja.md)（C1、トップでない `c₀`）の C2 版であり、`N` での形も求める。
