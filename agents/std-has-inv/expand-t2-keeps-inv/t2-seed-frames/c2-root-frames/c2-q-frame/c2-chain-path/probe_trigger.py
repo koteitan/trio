@@ -72,6 +72,9 @@ def measure(M, nmax):
                 rel = 'same subscript, y_d >= y %s' % (not lt(yd, yb0)) if sd == sb0 else ('s_d > s_b' if lt(sb0, sd) else 's_d < s_b')
                 note('%s with earlier counted children: (I) psi_V(0) < o(d) for all %s, X_j >= high part of y_j for all %s; (II) %s' % (
                     tag, ok1, ok2, rel), (n, a, b))
+                SYb = summ(yb0)
+                if SYb and not lt(SYb[-1], (succ(sb0), Z, Z)):
+                    note('%s with earlier counted children and a high last summand: (II) %s' % (tag, rel), (n, a, b))
             sb, y, _ = C.o(b); sb2, y2, _ = CN.o(b)
             m1, m2 = lt(acc, y), lt((va, Z, Z), (sb, y, Z))
             n1, n2 = lt(acc, y2), lt((va, Z, Z), (sb2, y2, Z))
