@@ -1,0 +1,24 @@
+files ['prefix_c2_new.json'] distinct matrices 792 nmax 3
+232 BumpSide.baseSame: True
+232 BumpSide.bumpOmega: True
+232 BumpSide.bumpSum: True
+232 BumpSide.grandOmega: True
+232 BumpSide.grandSum: True
+232 BumpSide.parentAdd: True
+792 C2 matrices
+1580 CountSide.earlier: True
+1580 CountSide.level: True
+2 CountSide.step: ok (low 0, cut)
+226 CountSide.step: ok (low nonzero, same high)
+1352 CountSide.step: ok (no trigger)
+1580 CountSide.vSame: True
+1584 RootSide.earlier: True
+1584 RootSide.ordered: True
+2 RootSide.step: ok (low 0, cut)
+1180 RootSide.step: ok (low nonzero, same high)
+402 RootSide.step: ok (no trigger)
+232 Shape.link: bump
+1580 Shape.link: counted
+1584 Shape: ok
+1584 pairs (M, n)
+exit=0
