@@ -1,0 +1,9 @@
+matrices 196645
+621120 absorb: T0BumpMono W_T <= W_N=True
+621120 absorb: W_N <= W_M=True
+310560 absorb: W_T <= W_M=True
+624 absorb: column: W_T != W_M (S2 seed)
+326 absorb: column: W_T != W_M (S3 seed)
+1610 absorb: column: W_T != W_M (other)
+308000 absorb: column: W_T = W_M
+74542 absorb: t0 steps
