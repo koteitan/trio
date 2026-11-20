@@ -2,20 +2,18 @@
 
 # c2-chain-path
 
-case C2: the path from `c₀` down to `q − 1` is made of counted links and bump links in `M` and in `M[n]`, and at every link the change between `M` and `M[n]` sits at the right end (`C2ChainPathR6`)
+case C2: the path from `c₀` down to `q − 1` is made of counted links and bump links in `M` and in `M[n]`, the targets of its counted links have counted children, and the accumulator bound at a high last summand and the value fields of its bump links hold (`C2ChainPathR8`)
 
 Status: 🚨 open
 
 ## Lemma
 
-Case C2, `n ≥ 2`, `N = M[n]` with a valuation `σ` (`Cons`, `Good3`), `s′ = qnS = v_N(q)`, `a₀ = v_M(q)`. Then `CL_M(r) = pre ++ [c₀]` with `c₀ ≠ q − 1`, and there is a derivation `ChainPathS6 … (q − 1) c₀` of the path from `c₀` down to `q − 1` whose links carry side conditions:
-- counted link `a → b` (`CountLink`: `b` is the last counted child of `a` in `M` and in `N`), when `b ≠ q − 1` and `CL_M(b) ≠ []` (`CountSideR6`): with `y`, `y′` the arguments of `o_M(b)`, `o_N(b)` and `acc` the state of `a` before `b`,
-  - `RightEnd`: `y = P + t`, `y′ = P + t′` with single summands `t′ < t`, and either `t`, `t′` have the same subscript, or `t′ = Ω_{s′}` and `t < Ω_{v(b)+1}`;
-  - `AccLeP`: `acc < y` implies `acc ≤ P`;
+Case C2, `n ≥ 2`, `N = M[n]` with a valuation `σ` (`Cons`, `Good3`), `s′ = qnS = v_N(q)`, `a₀ = v_M(q)`. Then `CL_M(r) = pre ++ [c₀]` with `c₀ ≠ q − 1`, and there is a derivation `ChainPathS8 … (q − 1) c₀` of the path from `c₀` down to `q − 1` whose links carry side conditions:
+- counted link `a → b` (`CountLink`: `b` is the last counted child of `a` in `M` and in `N`) with `CountSideR8`: `tgt` (if `b ≠ q − 1`, then `CL_M(b) ≠ []`) and `accHi` (`AccLePHi`: with `y`, `y′` the arguments of `o_M(b)`, `o_N(b)`, `acc` the state of `a` before `b`, and `y = P + t`, `y′ = P + t′` with single summands `t`, `t′`: if `t ≥ Ω_{v(b)+1}` and `acc < y`, then `acc ≤ P`);
 - bump link `a → c` (`BumpLink`: the last child `j` of `a` is its bump child, and `c` is the last child of `j`, in `M` and in `N`) with `BumpSideR2`: `grandRet`, `bumpRet`, `parentAdd` (`Retained`: adding the changed last summand to the unchanged earlier ones keeps a common prefix whose heads have level `≥ s′`), `grandOmega`, `bumpOmega` (`OmegaSide`: `omega` of the two sums does not switch the low branch of the head argument);
-- at `r`, when `CL_M(c₀) ≠ []`: `RightEnd` and `AccLeP` for the step of `r` for `c₀`.
+- at `r`, when `CL_M(c₀) ≠ []`: `AccLePHi` for the step of `r` for `c₀`.
 
-Lean: `C2ChainPathR6`, `ChainPathS6`, `CountSideR6`, `RightEnd`, `AccLeP` (`V3C2StepCore.lean`); `BumpSideR2` (`V3C2BumpList.lean`); `CountLink`, `BumpLink`, `Retained`, `OmegaSide` (`V3C2ChainAsm.lean`); namespace `Ytosk.AC2`. Hypothesis `hC2PathR6` of the top theorems `translation_order_res57`, `translation_surj_res67` (`V3C2StepCore.lean`).
+Lean: `C2ChainPathR8`, `ChainPathS8`, `CountSideR8`, `AccLePHi` (`V3C2AccLe.lean`); `BumpSideR2` (`V3C2BumpList.lean`); `CountLink`, `BumpLink`, `Retained`, `OmegaSide` (`V3C2ChainAsm.lean`); namespace `Ytosk.AC2`. Hypothesis `hC2PathR8` of the top theorems `translation_order_res59`, `translation_surj_res69` (`V3C2AccLe.lean`).
 
 ## Tree
 
@@ -36,5 +34,11 @@ No children. This lemma is a leaf.
   - The easy cases of the step: at `q − 1` and at a column without counted children the arguments are `0` in `M` and `N`, so nothing triggers; the second conjunct of the trigger agrees because `v(b)` agrees (`stepSide_endpoint`, `rootStepSide_of_nil`, `trigger_second_iff`, `V3C2StepSide.lean`).
   - The remaining step condition (the comparison `acc < y` and the low/high branch) from `RightEnd` and `AccLeP` (`stepCore_of_right`, `rootStepCore_of_right`, `ChainPathS6.restore_cut`, `V3C2StepCore.lean`).
 - Measured for these residuals (`probe_trigger.py`, `probe_trigger.log`; the 9 C2 sets, 16,266 pairs, 0 failures): the target of a counted link is a counted source or `q − 1`, never a bump source; at `q − 1` the argument is `0`; at the 4,440 counted links and 7,882 root steps where the argument changes, the change sits in the last summand, `t′` is `Ω_{s′}` (only for a low `t`) or has the subscript of `t`, and `acc < y` implies `acc ≤ P`. The bump links (`probe_bumpret.py`, `probe_bumpret.log`): at all 8,384 of them `a` and `j` have one child each, so `grandRet` has an empty prefix and `bumpRet` absorbs `1`; the sets may miss sibling shapes, but duplicating the subtree of `j` or `c` (`graft_sib.py`, 8,362 candidates) never gave a standard matrix.
-- Left: `RightEnd` (codex task 44: carry a right-end form of the cut along the chain), `AccLeP`, the bump value fields, and the path shape itself. `AccLeP` for a low `t` should follow from the standardness of `o_M(b)` (the last summand of `y` is then at most `o_M(b)`, and every summand of `acc` is at least `o_M(b)`); for a high `t` (1,646 links) no reason is known yet.
+- **Fields proved after that (codex tasks 44–46; checked here, axioms `propext`, `Classical.choice`, `Quot.sound` or fewer).**
+  - `RightEnd`: the chain carries the end cut `CutE` (the constructors of `CutA` whose dropped rest is empty: `chain_base_end`, `counted_link_end`, `bump_link_end`, `ChainPathS6.restore_end_cut`), and with the target condition `tgt` the argument of a counted source gets the stronger `CutERight`, which gives `RightEnd` (`cutERight_step_of_side`, `ChainPathS7.restore_right`, `rightEnd_of_cutERight`, `V3C2RightEnd.lean`). `CutE` alone is not enough: `cutE_sub_obstacle` is a pair of terms with `CutE` and no `RightEnd` (a cut of the subscript of the last summand).
+  - `AccLeP` for a low last summand `t < Ω_{v(b)+1}`: `t < o_M(b)` by the standardness of `o_M(b)` (`low_last_lt_parent`), and every summand of `acc` is `≥ o_M(b)` (`acc_ge_last`), so `acc < P + t` forces `acc ≤ P` (`acc_le_prefix_of_last_bound`, `acc_le_prefix_low`, `V3C2AccLe.lean`). For a high `t` the term facts are not enough: `high_last_obstacle` (`acc = ψ_{v(b)}(y)`, `y = ψ_{v(b)+1}(Ω_{a₀})`) satisfies standardness, `CutE`, `RightEnd` and `acc_ge_last`, and `acc ≤ P` fails.
+- **Measured after the reductions** (the 9 C2 sets and `prefix_c2_new.json`: 792 C2 matrices from the prefixes of `M[2]`, `M[3]` of the 9 sets by `../../../../c2-root-rel/prefix_c2.py`, 1,584 pairs; every field of `../probe_chainres.py` holds there too, `probe_chainres_prefix.log`):
+  - The path is either counted links only (1 to 4 of them) or exactly one bump link, and the one bump link is `c₀ → c₀ + 1 → c₀ + 2 = q − 1` with `children(c₀) = [c₀ + 1]`, `children(c₀ + 1) = [c₀ + 2]`, in `M` and `N`, and `P_1(c₀) = r` (`probe_level.py`, `probe_level.log`, `probe_level_prefix.log`). So the bump fields are needed only at this one link, where they are statements about `Ω_{v_M(q)}`, `Ω_{s′}` and `v_M(r)`.
+  - With a high last summand, `acc < y` holds only when `acc = 0` (no earlier counted children; 1,648 links and 1,638 root steps on the 9 sets); with earlier counted children (10 root steps) `acc > P` and `acc < y` fails (`probe_trigger.py`, `probe_trigger.log`, `probe_trigger_prefix.log`). So `AccLePHi` says: if `t` is high and `acc ≠ 0`, then `y ≤ acc`.
+- Left: the path shape with `tgt` (the C2 analogue of `c1-untop-path`), `AccLePHi` (in the narrower form above), and the bump value fields at the one bump link (codex task 47 was cut by the codex usage limit at 17:02).
 - It is the C2 analogue of [c1-untop-path](../../../../t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/c1-untop-path/README.md) (C1, untopped `c₀`), and it also asks the shape in `N`.
