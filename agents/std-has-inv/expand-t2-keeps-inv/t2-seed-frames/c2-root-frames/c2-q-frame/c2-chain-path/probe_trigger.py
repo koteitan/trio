@@ -74,7 +74,8 @@ def measure(M, nmax):
                     tag, ok1, ok2, rel), (n, a, b))
                 SYb = summ(yb0)
                 if SYb and not lt(SYb[-1], (succ(sb0), Z, Z)):
-                    note('%s with earlier counted children and a high last summand: (II) %s' % (tag, rel), (n, a, b))
+                    note('%s with earlier counted children and a high last summand: (II) %s; psi_V(0) < o(last d) %s; v(a) < v(b) %s' % (
+                        tag, rel, lt((va, Z, Z), C.o(pre[-1])), lt(va, C.v(b))), (n, a, b))
             sb, y, _ = C.o(b); sb2, y2, _ = CN.o(b)
             m1, m2 = lt(acc, y), lt((va, Z, Z), (sb, y, Z))
             n1, n2 = lt(acc, y2), lt((va, Z, Z), (sb2, y2, Z))
