@@ -2,18 +2,19 @@
 
 # c2-chain-path
 
-case C2: the path from `c₀` down to `q − 1` is made of counted links and bump links in `M` and in `M[n]`, the targets of its counted links have counted children, and the accumulator bound at a high last summand and the value fields of its bump links hold (`C2ChainPathR8`)
+case C2: the path from `c₀` down to `q − 1` is counted links only (whose targets other than `q − 1` have counted children) or the one bump link `c₀ → c₀ + 1 → c₀ + 2 = q − 1`, and the accumulator bound at a high last summand holds (`C2ChainPathR9`)
 
 Status: 🚨 open
 
 ## Lemma
 
-Case C2, `n ≥ 2`, `N = M[n]` with a valuation `σ` (`Cons`, `Good3`), `s′ = qnS = v_N(q)`, `a₀ = v_M(q)`. Then `CL_M(r) = pre ++ [c₀]` with `c₀ ≠ q − 1`, and there is a derivation `ChainPathS8 … (q − 1) c₀` of the path from `c₀` down to `q − 1` whose links carry side conditions:
-- counted link `a → b` (`CountLink`: `b` is the last counted child of `a` in `M` and in `N`) with `CountSideR8`: `tgt` (if `b ≠ q − 1`, then `CL_M(b) ≠ []`) and `accHi` (`AccLePHi`: with `y`, `y′` the arguments of `o_M(b)`, `o_N(b)`, `acc` the state of `a` before `b`, and `y = P + t`, `y′ = P + t′` with single summands `t`, `t′`: if `t ≥ Ω_{v(b)+1}` and `acc < y`, then `acc ≤ P`);
-- bump link `a → c` (`BumpLink`: the last child `j` of `a` is its bump child, and `c` is the last child of `j`, in `M` and in `N`) with `BumpSideR2`: `grandRet`, `bumpRet`, `parentAdd` (`Retained`: adding the changed last summand to the unchanged earlier ones keeps a common prefix whose heads have level `≥ s′`), `grandOmega`, `bumpOmega` (`OmegaSide`: `omega` of the two sums does not switch the low branch of the head argument);
-- at `r`, when `CL_M(c₀) ≠ []`: `AccLePHi` for the step of `r` for `c₀`.
+Case C2, `n ≥ 2`, `N = M[n]` with a valuation `σ` (`Cons`, `Good3`), `s′ = qnS = v_N(q)`, `a₀ = v_M(q)`. Then `CL_M(r) = pre ++ [c₀]` with `c₀ ≠ q − 1`, and the path from `c₀` down to `q − 1` is one of two shapes:
+- counted links only (`ChainPathC … (q − 1) c₀`): links `a → b` with `b` the last counted child of `a` in `M` and in `N` (`CountLink`), each with `CountSideR8`: `tgt` (if `b ≠ q − 1`, then `CL_M(b) ≠ []`) and `accHi` (`AccLePHi`: with `y`, `y′` the arguments of `o_M(b)`, `o_N(b)`, `acc` the state of `a` before `b`, and `y = P + t`, `y′ = P + t′` with single summands `t`, `t′`: if `t ≥ Ω_{v(b)+1}` and `acc < y`, then `acc ≤ P`);
+- or the one bump link (`BumpOne M c₀ q`): `children_M(c₀) = [c₀ + 1]`, `col_M(c₀ + 1) = bump_M(c₀)`, `children_M(c₀ + 1) = [c₀ + 2]`, `c₀ + 2 = q − 1`;
 
-Lean: `C2ChainPathR8`, `ChainPathS8`, `CountSideR8`, `AccLePHi` (`V3C2AccLe.lean`); `BumpSideR2` (`V3C2BumpList.lean`); `CountLink`, `BumpLink`, `Retained`, `OmegaSide` (`V3C2ChainAsm.lean`); namespace `Ytosk.AC2`. Hypothesis `hC2PathR8` of the top theorems `translation_order_res59`, `translation_surj_res69` (`V3C2AccLe.lean`).
+and at `r`, when `CL_M(c₀) ≠ []`: `AccLePHi` for the step of `r` for `c₀`.
+
+Lean: `C2ChainPathR9`, `ChainPathC`, `BumpOne` (`V3C2BumpOne.lean`); `CountSideR8`, `AccLePHi` (`V3C2AccLe.lean`); `CountLink` (`V3C2ChainAsm.lean`); namespace `Ytosk.AC2`. Hypothesis `hC2PathR9` of the top theorems `translation_order_res60`, `translation_surj_res70` (`V3C2BumpOne.lean`).
 
 ## Tree
 
@@ -40,5 +41,6 @@ No children. This lemma is a leaf.
 - **Measured after the reductions** (the 9 C2 sets and `prefix_c2_new.json`: 792 C2 matrices from the prefixes of `M[2]`, `M[3]` of the 9 sets by `../../../../c2-root-rel/prefix_c2.py`, 1,584 pairs; every field of `../probe_chainres.py` holds there too, `probe_chainres_prefix.log`):
   - The path is either counted links only (1 to 4 of them) or exactly one bump link, and the one bump link is `c₀ → c₀ + 1 → c₀ + 2 = q − 1` with `children(c₀) = [c₀ + 1]`, `children(c₀ + 1) = [c₀ + 2]`, in `M` and `N`, and `P_1(c₀) = r` (`probe_level.py`, `probe_level.log`, `probe_level_prefix.log`). So the bump fields are needed only at this one link, where they are statements about `Ω_{v_M(q)}`, `Ω_{s′}` and `v_M(r)`.
   - With a high last summand, `acc < y` holds only when `acc = 0` (no earlier counted children; 1,648 links and 1,638 root steps on the 9 sets); with earlier counted children (10 root steps) `acc > P` and `acc < y` fails (`probe_trigger.py`, `probe_trigger.log`, `probe_trigger_prefix.log`). So `AccLePHi` says: if `t` is high and `acc ≠ 0`, then `y ≤ acc`.
-- Left: the path shape with `tgt` (the C2 analogue of `c1-untop-path`), `AccLePHi` (in the narrower form above), and the bump value fields at the one bump link (codex task 47 was cut by the codex usage limit at 17:02).
+- **The bump value fields proved at the one bump link (2026-11-20, written here after codex reached its usage limit at 17:02; `V3C2BumpOne.lean`, axioms `propext`, `Classical.choice`, `Quot.sound`).** With `o_M(q − 1) = Ω_{a₀}`, `o_N(q − 1) = Ω_{s′}` (`chain_o_upg_next`) and `ω(Ω_w) = Ω_w` for `w > 0` (`omega_Om_pos`): the sum over the children of `c₀ + 1` is `Ω_{a₀}` (`Ω_{s′}` in `N`), so `grandRet` has an empty prefix and `grandOmega`, `bumpOmega` hold because the new sum has argument `0` (`omegaSide_Om`); `1` and `v_M(r) < s′ < Ω_{s′} ≤ Ω_{a₀}` are absorbed by `Ω_{s′}` and `Ω_{a₀}`, so `bumpRet` and `parentAdd` hold with an empty prefix (`add_Om_absorb`, `retained_Om`; `P_1(c₀) = r` from `c2_anchor_facts`). `bumpOne_path` builds the derivation `ChainPathS8` from `BumpOne`, and `hC2PathR8_of_R9` gives the leaf `C2ChainPathR8` from `C2ChainPathR9`.
+- Left: the path shape (counted links only with `tgt`, or `BumpOne`; the C2 analogue of `c1-untop-path`) and `AccLePHi` (in the narrower form above).
 - It is the C2 analogue of [c1-untop-path](../../../../t2-copy-frames/vra-seed-c/c1-last-dom/c1-lit-untop/c1-untop-path/README.md) (C1, untopped `c₀`), and it also asks the shape in `N`.
