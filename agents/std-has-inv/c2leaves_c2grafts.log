@@ -1,0 +1,44 @@
+matrices 19381
+19381 p5_cbase: C P0(q) = r=True
+77524 p5_cbase: C base UB: o_N(r) < o_A(r)=True
+19381 p5_cbase: C form: o_A(r) = psi_V(X), X != 0, X not succ=True
+19381 p5_cbase: C n=2 base: fsD(o_A(r), k) < o_N(r)=True
+19381 p5_cbase: C n=3 base: fsD(o_A(r), k) < o_N(r)=True
+19381 p5_cbase: C n=4 base: fsD(o_A(r), k) < o_N(r)=True
+19381 p5_cbase: C n=5 base: fsD(o_A(r), k) < o_N(r)=True
+19381 p5_cbase: C2
+77524 p5_cbase: C2 X_n = sh^(n-1)(X_1)=True
+77524 p5_cbase: C2 X_n >= sh^(n-1)(X_1)=True
+77524 p5_cbase: C2 fsD(X_M, k) < sh^(k+1)(X_1)=True
+77524 p5_cbase: C2 fsD(X_M, k) < sh^k(X_1)=True
+77524 p5_cbase: C2 fsD(X_M, k) <= sh^k(X_1)=True
+19381 p5_cbase: C: o_A(q-1) = Om(v_A(q))=True
+19381 p5_cbase: C: q in upgs, topped=True
+19381 p5_cbase: C: upg(q-1) = q=True
+19381 p5_cbase: bump sub-class C
+52660 probe_c2lit: B_N closed at u: True
+19381 probe_c2lit: C2 matrices
+36662 probe_c2lit: W in v_N(c0): False, c0 topped in M: False
+1642 probe_c2lit: W in v_N(c0): True, c0 topped in M: False
+458 probe_c2lit: W in v_N(c0): True, c0 topped in M: True
+334058 probe_c2lit: trig True: lit B
+38762 probe_c2lit: upgrade sources of q in N: other
+38762 probe_c2lit: v_N(q) = qnS: True
+990590 probe_seedc: C2 B0.comps
+14360 probe_seedc: C2 B0.fail
+353562 probe_seedc: C2 BL.comps
+52660 probe_seedc: C2 LastM.cases
+20030 probe_seedc: C2 LastM.live
+52660 probe_seedc: C2 c0 QVRAt.cases
+496 probe_seedc: C2 c0 QVRAt.live
+52660 probe_seedc: C2 last QVRAt.cases
+20030 probe_seedc: C2 last QVRAt.live
+30066 probe_seedc: C2 last comp alt 12
+289164 probe_seedc: C2 last comp alt 123
+14368 probe_seedc: C2 last comp alt 2
+19964 probe_seedc: C2 last comp alt 23
+19381 probe_seedc: C2 matrices
+96896 probe_seedc: C2 pre QVRAt.cases
+5262 probe_seedc: C2 pre QVRAt.live
+38762 probe_seedc: C2 shape.cases
+EX probe_seedc: C2 B0.fail (41, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,1,0)(4,2,1)(4,2,0)(4,2,0)(3,2,1)(4,2,1)(5,1,0)(6,1,0)(4,2,1)(4,2,0)(4,2,0)(3,2,1)(4,2,1)(5,1,0)(6,1,0)(4,2,1)(4,2,0)(4,2,0)(3,2,1)(4,2,1)(5,1,0)(6,0,0)(7,1,1)(8,1,1)(9,1,0)(7,1,1)(8,1,1)(5,1,0)(4,2,1)')
