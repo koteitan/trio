@@ -23,6 +23,7 @@ Lean: `KG3`, `kG2_of_kG3`, `kG3_of_kG2`, `compsAN_add` (`V3ACpVKG.lean`、名前
 
 ## ポイント
 
+- 兄弟を複製した族で（2026-11-20。`agents/std-has-inv/make_sibdup_family.py`、標準形 196,645 個。`run_kg3_pkl.py`、ログ `kg3_sibdup.log`）: `s < a` の枠 1,636、動く成分はどれもどれかの場合に入る（`Ω_s` で 21,481）: 失敗 0。
 - **2026-11-19 から最上位の定理の仮定**（`translation_order_res38`・`translation_surj_res48`、`V3TopKA.lean`: `T2VRAK KAG2P` の代わりに `T2VRAK KG3`。[kag-prefix](../README-ja.md) を見よ）。`t = 2` の伸ばした集合で測った（`run_kg3_pkl.py`。1 つの pickle に `probe_kg3.py` を走らせる）: `tmp/claude/ext1x_t2.pkl`（225,514 個。`s − a` の動く成分 34,979 個。`kg3_ext1x_t2.log`）と `tmp/claude/expP_t2_C.pkl`（92,388 個。388,002 個。`kg3_expP_t2_C.log`）で失敗 0。そこではどれも `≤ Ω_s` か、`a − V` の動く成分そのもので、「状態以下」の選択肢は一度も要らない。`tmp/claude/expP_t2.pkl` の全体（2,460,115 個。動く成分 2,054,961 個。`kg3_expP_t2.log`）でも同じ。
 - これから `KAG2P` の第 2 欄 `KG2` が出る（`kG2_of_kG3`、緑）。逆に `KG2` からこれが出る（`kG3_of_kG2`）: 第 2 欄を、`a ≤ s` のとき `s − a` の動く成分だけに限ったものである。未証明。
 - 帰着は項についての主張である: 標準形の `V ≤ a ≤ s` で `s − V = (a − V) + (s − a)`（`add_sub_cancel'`・`sub_add_dist`）。和の動く成分は、2 つの項のどちらかの動く成分である（`compsAN_add`）。`a − V` の動く成分は、第 3 の選択肢で `d = g` としたもの。
