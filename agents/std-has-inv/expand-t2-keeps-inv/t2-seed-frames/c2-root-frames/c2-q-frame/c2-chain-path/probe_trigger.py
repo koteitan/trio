@@ -5,7 +5,8 @@ Counted: the kind of b (count source / bump source / q - 1), sb = sb', the two c
 conjunct, the top-level summand index i where acc and y first differ against the index j of the first summand where y and y'
 differ (i < j: decided before the cut; i = j: at the cut summand; i > j: after it).  At i = j, with acc_i = psi_p(u) and
 y_i = psi_w(t), y'_i = psi_w'(t'): whether the comparison is decided by the subscript (p vs w) or by the argument (p = w), where
-y'_i differs from y_i (subscript / argument), p vs w', and whether acc_i < y'_i.
+y'_i differs from y_i (subscript / argument), p vs w', and whether acc_i < y'_i.  Right end: whether the first changed summand
+of y is its last summand and y' has the same number of summands; and whether that summand is high (>= Omega_{sb+1}).
 usage: nice -n 15 python3 probe_trigger.py nmax file.json [...]"""
 import sys, os, json, collections
 H = os.path.dirname(os.path.abspath(__file__))
@@ -63,6 +64,9 @@ def measure(M, nmax):
                 note('%s: acc vs y decided at summand %s the first changed summand of y; acc<y %s' % (
                     tag, '<' if i0 < j0 else ('=' if i0 == j0 else '>'), m1), (n, a, b))
                 SA, SY, SY2 = summ(acc), summ(y), summ(y2)
+                from probe_inv3_prefix import succ
+                note('%s: right end: the first changed summand of y is its last %s, same number of summands %s, that summand high %s' % (
+                    tag, j0 == len(SY) - 1, len(SY) == len(SY2), j0 < len(SY) and not lt(SY[j0], (succ(sb), Z, Z))), (n, a, b))
                 if i0 == j0 and i0 < len(SA) and i0 < len(SY) and i0 < len(SY2):
                     (p_, u_, _), (w_, t_, _), (w2, t2, _) = SA[i0], SY[i0], SY2[i0]
                     note('%s at the cut summand: decided by %s, y_i changes in %s, p %s w, p %s w\', acc_i<y_i %s, acc_i<y\'_i %s' % (
