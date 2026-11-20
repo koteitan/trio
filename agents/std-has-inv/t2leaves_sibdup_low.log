@@ -1,0 +1,244 @@
+matrices 150051
+50737 measure_hn86: FDshAt.cases
+132838 measure_hn86: Pre.cases
+68978 measure_hn86: Seed.cases
+107413 measure_hn86: VDK.cases
+150051 measure_hn86: input
+19099 measure_hn86: t2
+35 measure_rest86: C.frames
+0 measure_rest86: C2.frames
+687 measure_rest86: QNDom.frames
+140 measure_rest86: SeedC.cases
+8197 measure_sibv: all.0TuC>0TuC.oeq
+771 measure_sibv: all.0TuC>0TuC.olt
+8197 measure_sibv: all.0TuC>0TuC.veq
+771 measure_sibv: all.0TuC>0TuC.vlt
+21731 measure_sibv: all.0tuC>0TuC.olt
+18017 measure_sibv: all.0tuC>0TuC.veq
+3714 measure_sibv: all.0tuC>0TuC.vlt
+389 measure_sibv: all.0tuC>0tuC.oeq
+5946 measure_sibv: all.0tuC>0tuC.olt
+6335 measure_sibv: all.0tuC>0tuC.veq
+4 measure_sibv: all.1TUc>1TUc.olt
+4 measure_sibv: all.1TUc>1TUc.vlt
+103 measure_sibv: all.1TUc>1TuC.oeq
+21 measure_sibv: all.1TUc>1TuC.olt
+103 measure_sibv: all.1TUc>1TuC.veq
+21 measure_sibv: all.1TUc>1TuC.vlt
+3 measure_sibv: all.1TUc>1tUC.olt
+3 measure_sibv: all.1TUc>1tUC.vlt
+2 measure_sibv: all.1TUc>1tuC.olt
+2 measure_sibv: all.1TUc>1tuC.vlt
+202 measure_sibv: all.1TuC>1TUc.olt
+202 measure_sibv: all.1TuC>1TUc.vlt
+2114 measure_sibv: all.1TuC>1TuC.oeq
+1898 measure_sibv: all.1TuC>1TuC.olt
+2114 measure_sibv: all.1TuC>1TuC.veq
+1898 measure_sibv: all.1TuC>1TuC.vlt
+794 measure_sibv: all.1TuC>1tUC.olt
+794 measure_sibv: all.1TuC>1tUC.vlt
+570 measure_sibv: all.1TuC>1tuC.olt
+570 measure_sibv: all.1TuC>1tuC.vlt
+609 measure_sibv: all.1Tuc>1Tuc.oeq
+609 measure_sibv: all.1Tuc>1Tuc.veq
+631 measure_sibv: all.1tUC>1TUc.olt
+554 measure_sibv: all.1tUC>1TUc.veq
+77 measure_sibv: all.1tUC>1TUc.vlt
+5274 measure_sibv: all.1tUC>1TuC.olt
+4538 measure_sibv: all.1tUC>1TuC.veq
+736 measure_sibv: all.1tUC>1TuC.vlt
+8 measure_sibv: all.1tUC>1tUC.oeq
+1074 measure_sibv: all.1tUC>1tUC.olt
+899 measure_sibv: all.1tUC>1tUC.veq
+183 measure_sibv: all.1tUC>1tUC.vlt
+7 measure_sibv: all.1tUC>1tuC.oeq
+984 measure_sibv: all.1tUC>1tuC.olt
+891 measure_sibv: all.1tUC>1tuC.veq
+100 measure_sibv: all.1tUC>1tuC.vlt
+413 measure_sibv: all.1tuC>1TUc.olt
+313 measure_sibv: all.1tuC>1TUc.veq
+100 measure_sibv: all.1tuC>1TUc.vlt
+4212 measure_sibv: all.1tuC>1TuC.olt
+3425 measure_sibv: all.1tuC>1TuC.veq
+787 measure_sibv: all.1tuC>1TuC.vlt
+11 measure_sibv: all.1tuC>1tUC.oeq
+511 measure_sibv: all.1tuC>1tUC.olt
+162 measure_sibv: all.1tuC>1tUC.veq
+360 measure_sibv: all.1tuC>1tUC.vlt
+53 measure_sibv: all.1tuC>1tuC.oeq
+516 measure_sibv: all.1tuC>1tuC.olt
+434 measure_sibv: all.1tuC>1tuC.veq
+135 measure_sibv: all.1tuC>1tuC.vlt
+816 measure_sibv: all.1tuc>1Tuc.olt
+816 measure_sibv: all.1tuc>1Tuc.veq
+14 measure_sibv: all.1tuc>1tuc.oeq
+58 measure_sibv: all.1tuc>1tuc.olt
+72 measure_sibv: all.1tuc>1tuc.veq
+11505 measure_sibv: all.oeq
+46431 measure_sibv: all.olt
+47479 measure_sibv: all.veq
+10457 measure_sibv: all.vlt
+103734 measure_sibv: cons.0TuC>0TuC.oeq
+8627 measure_sibv: cons.0TuC>0TuC.olt
+103734 measure_sibv: cons.0TuC>0TuC.veq
+8627 measure_sibv: cons.0TuC>0TuC.vlt
+49843 measure_sibv: cons.0tuC>0TuC.olt
+43093 measure_sibv: cons.0tuC>0TuC.veq
+6750 measure_sibv: cons.0tuC>0TuC.vlt
+48722 measure_sibv: cons.0tuC>0tuC.oeq
+23095 measure_sibv: cons.0tuC>0tuC.olt
+71817 measure_sibv: cons.0tuC>0tuC.veq
+40 measure_sibv: cons.1TUc>1TUc.olt
+40 measure_sibv: cons.1TUc>1TUc.vlt
+1319 measure_sibv: cons.1TUc>1TuC.oeq
+33 measure_sibv: cons.1TUc>1TuC.olt
+1319 measure_sibv: cons.1TUc>1TuC.veq
+33 measure_sibv: cons.1TUc>1TuC.vlt
+49 measure_sibv: cons.1TUc>1tUC.olt
+49 measure_sibv: cons.1TUc>1tUC.vlt
+429 measure_sibv: cons.1TuC>1TUc.olt
+429 measure_sibv: cons.1TuC>1TUc.vlt
+30900 measure_sibv: cons.1TuC>1TuC.oeq
+2850 measure_sibv: cons.1TuC>1TuC.olt
+30900 measure_sibv: cons.1TuC>1TuC.veq
+2850 measure_sibv: cons.1TuC>1TuC.vlt
+2609 measure_sibv: cons.1TuC>1tUC.olt
+2609 measure_sibv: cons.1TuC>1tUC.vlt
+1682 measure_sibv: cons.1TuC>1tuC.olt
+1682 measure_sibv: cons.1TuC>1tuC.vlt
+9330 measure_sibv: cons.1Tuc>1Tuc.oeq
+9330 measure_sibv: cons.1Tuc>1Tuc.veq
+4088 measure_sibv: cons.1tUC>1TUc.olt
+3527 measure_sibv: cons.1tUC>1TUc.veq
+561 measure_sibv: cons.1tUC>1TUc.vlt
+10311 measure_sibv: cons.1tUC>1TuC.olt
+8665 measure_sibv: cons.1tUC>1TuC.veq
+1646 measure_sibv: cons.1tUC>1TuC.vlt
+6084 measure_sibv: cons.1tUC>1tUC.oeq
+6087 measure_sibv: cons.1tUC>1tUC.olt
+11287 measure_sibv: cons.1tUC>1tUC.veq
+884 measure_sibv: cons.1tUC>1tUC.vlt
+262 measure_sibv: cons.1tUC>1tuC.oeq
+3868 measure_sibv: cons.1tUC>1tuC.olt
+3640 measure_sibv: cons.1tUC>1tuC.veq
+490 measure_sibv: cons.1tUC>1tuC.vlt
+2100 measure_sibv: cons.1tuC>1TUc.olt
+1764 measure_sibv: cons.1tuC>1TUc.veq
+336 measure_sibv: cons.1tuC>1TUc.vlt
+8482 measure_sibv: cons.1tuC>1TuC.olt
+7251 measure_sibv: cons.1tuC>1TuC.veq
+1231 measure_sibv: cons.1tuC>1TuC.vlt
+464 measure_sibv: cons.1tuC>1tUC.oeq
+3801 measure_sibv: cons.1tuC>1tUC.olt
+3130 measure_sibv: cons.1tuC>1tUC.veq
+1135 measure_sibv: cons.1tuC>1tUC.vlt
+6891 measure_sibv: cons.1tuC>1tuC.oeq
+1609 measure_sibv: cons.1tuC>1tuC.olt
+7999 measure_sibv: cons.1tuC>1tuC.veq
+501 measure_sibv: cons.1tuC>1tuC.vlt
+2160 measure_sibv: cons.1tuc>1Tuc.olt
+2160 measure_sibv: cons.1tuc>1Tuc.veq
+1781 measure_sibv: cons.1tuc>1tuc.oeq
+234 measure_sibv: cons.1tuc>1tuc.olt
+2015 measure_sibv: cons.1tuc>1tuc.veq
+209487 measure_sibv: cons.oeq
+131997 measure_sibv: cons.olt
+311631 measure_sibv: cons.veq
+29853 measure_sibv: cons.vlt
+150051 measure_sibv: mats
+35 measure_strict: C.cases
+1083 measure_strict: sv.cases
+70 probe_abs: C1 W.lt pos=q use=vacuous
+280 probe_abs: C1 W.rel eq
+70 probe_abs: C1 W.rel lt
+10 probe_abs: qn W.lt pos=anc use=vacuous
+1374 probe_abs: qn W.lt pos=q use=vacuous
+5748 probe_abs: qn W.rel eq
+1384 probe_abs: qn W.rel lt
+92 probe_abs: qr W.lt pos=anc use=vacuous
+118132 probe_abs: qr W.rel eq
+92 probe_abs: qr W.rel lt
+20 probe_abs: sv W.lt pos=anc use=vacuous
+6830 probe_abs: sv W.rel eq
+20 probe_abs: sv W.rel lt
+0 probe_c1: X1 = 0
+35 probe_c1: argT.cases
+73 probe_c1: comp lit
+70 probe_c1: levNT.cases
+35 probe_c1: levT.cases
+73 probe_c1: litT.comps
+35 probe_c1: matrices
+58811 probe_path: all pairs
+14863 probe_path: root case 1
+2032 probe_path: root case 3
+16433 probe_path: root guarded
+2032 probe_path: root guarded u = V'
+16895 probe_path: root pairs
+302 probe_path: root rest
+302 probe_path: root rest guarded
+302 probe_path: root rest lev r
+14561 probe_path: root u = V
+462 probe_path: root unguarded
+78729 probe_path: ung bg columns
+25230 probe_path: ung bg fail
+51987 probe_path: ung bg v <= V
+26742 probe_path: ung bg v > V
+462 probe_path: ung columns
+309 probe_path: ung fail
+462 probe_path: ung v > V
+70 probe_rel: C1 form ok
+70 probe_rel: C1 hiX ok
+70 probe_rel: C1 hiX' ok
+70 probe_rel: C1 lt ok
+70 probe_rel: C1 otX' ok
+70 probe_rel: C1 relR ok
+70 probe_rel: C1 relR.how=self
+70 probe_rel: C1 rer ok
+1374 probe_rel: qn form ok
+1374 probe_rel: qn hiX ok
+1374 probe_rel: qn hiX' ok
+1374 probe_rel: qn lt ok
+1374 probe_rel: qn otX' ok
+1374 probe_rel: qn relR ok
+1374 probe_rel: qn relR.how=self
+1374 probe_rel: qn rer ok
+34588 probe_rel: qr form ok
+34588 probe_rel: qr hiX ok
+34588 probe_rel: qr hiX' ok
+34588 probe_rel: qr lt ok
+34588 probe_rel: qr otX' ok
+34588 probe_rel: qr relR ok
+34588 probe_rel: qr relR.how=self
+34588 probe_rel: qr rer ok
+2166 probe_rel: sv form ok
+2166 probe_rel: sv hiX ok
+2166 probe_rel: sv hiX' ok
+2166 probe_rel: sv lt ok
+2166 probe_rel: sv otX' ok
+2166 probe_rel: sv relR ok
+2166 probe_rel: sv relR.how=self
+2166 probe_rel: sv rer ok
+146 probe_seedc: C1 B0.comps
+146 probe_seedc: C1 BL.comps
+73 probe_seedc: C1 DomT.comps
+70 probe_seedc: C1 LastM.cases
+70 probe_seedc: C1 LastM.live
+70 probe_seedc: C1 c0 QVRAt.cases
+44 probe_seedc: C1 c0 QVRAt.live
+70 probe_seedc: C1 last QVRAt.cases
+70 probe_seedc: C1 last QVRAt.live
+146 probe_seedc: C1 last comp alt 12
+35 probe_seedc: C1 matrices
+70 probe_seedc: C1 shape.cases
+4332 probe_svfs: cof X = omega
+4200 probe_svfs: j-k = 1
+132 probe_svfs: j-k = 2
+4332 probe_svfs: svfs ok
+1083 probe_svfs: vT ok
+108886 probe_t2vrak: KA.cases
+92217 probe_t2vrak: KG.cases
+187347 probe_t2vrak: VD.cases
+150051 probe_t2vrak: input
+19099 probe_t2vrak: t2
+EX probe_path: ung bg fail (8, '(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,1)(4,0,0)(1,1,1)(1,1,1)')
+EX probe_path: ung fail (10, '(0,0,0)(1,1,1)(2,1,1)(2,1,0)(2,0,0)(3,1,1)(4,1,1)(2,0,0)(1,1,1)(1,1,1)')

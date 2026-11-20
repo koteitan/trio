@@ -1,0 +1,24 @@
+matrices 150051
+35 p5_cbase: C P0(q) = r=True
+140 p5_cbase: C base UB: o_N(r) < o_A(r)=True
+35 p5_cbase: C form: o_A(r) = psi_V(X), X != 0, X not succ=True
+35 p5_cbase: C n=2 base: fsD(o_A(r), k) < o_N(r)=True
+35 p5_cbase: C n=3 base: fsD(o_A(r), k) < o_N(r)=True
+35 p5_cbase: C n=4 base: fsD(o_A(r), k) < o_N(r)=True
+35 p5_cbase: C n=5 base: fsD(o_A(r), k) < o_N(r)=True
+35 p5_cbase: C1
+140 p5_cbase: C1 X_n = sh^(n-1)(X_1)=True
+140 p5_cbase: C1 X_n >= sh^(n-1)(X_1)=True
+140 p5_cbase: C1 fsD(X_M, k) < sh^(k+1)(X_1)=True
+140 p5_cbase: C1 fsD(X_M, k) < sh^k(X_1)=True
+140 p5_cbase: C1 fsD(X_M, k) <= sh^k(X_1)=True
+35 p5_cbase: C: o_A(q-1) = Om(v_A(q))=True
+35 p5_cbase: C: q in upgs, topped=True
+35 p5_cbase: C: upg(q-1) = q=True
+35 p5_cbase: bump sub-class C
+687 p5_cbase: bump sub-class qn
+35 p8_rules: C1
+35 p8_rules: C1Form: X_M != 0, not succ=True
+236 p8_rules: RuleC (w = r: False)=True
+140 p8_rules: RuleC (w = r: True)=True
+140 p8_rules: source SVk q=True

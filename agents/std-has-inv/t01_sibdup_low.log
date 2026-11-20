@@ -1,0 +1,79 @@
+matrices 150051
+191562 absorb: T0BumpMono W_T <= W_N=True
+191562 absorb: W_N <= W_M=True
+95781 absorb: W_T <= W_M=True
+145 absorb: column: W_T != W_M (S2 seed)
+107 absorb: column: W_T != W_M (S3 seed)
+117 absorb: column: W_T != W_M (other)
+95412 absorb: column: W_T = W_M
+57430 absorb: t0 steps
+38 probe_bad: cand
+18490 probe_bad: qn.sources
+1589 probe_bad: qn.sources v(r)!=0
+38 probe_bad: qn.sources with candidates
+1502937 probe_fcu2: frames
+150051 probe_fcu2: matrices
+45196 probe_fcu2: upg(c)=i: keep
+54683 probe_fcu2: upg(c)=i: not keep (y!=0, B<y, lo!=0, first counted)
+11961 probe_fcu2: upg(c)=i: not keep (y!=0, B>=y, lo!=0, later counted)
+7570 probe_fcu2: upg(c)=i: not keep (y!=0, B>=y, lo=0, later counted)
+16560 probe_fcu2: upg(c)=i: not keep (y=0, B>=y, lo=0, first counted)
+8228 probe_fcu2: upg(c)=i: not keep (y=0, B>=y, lo=0, later counted)
+54683 probe_fcu2: v(c)=v(i): y!=0, B<y, lo!=0, first counted, upg(c) = i
+4563 probe_fcu2: v(c)=v(i): y!=0, B<y, lo!=0, first counted, upg(c) another column
+12665 probe_fcu2: v(c)=v(i): y!=0, B<y, lo!=0, first counted, upg(c) none
+269 probe_fcu2: v(c)=v(i): y!=0, B<y, lo!=0, later counted, upg(c) another column
+608 probe_fcu2: v(c)=v(i): y!=0, B<y, lo!=0, later counted, upg(c) none
+45196 probe_fcu2: v(c)=v(i): y!=0, B<y, lo=0, first counted, upg(c) = i
+11961 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo!=0, later counted, upg(c) = i
+6224 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo!=0, later counted, upg(c) another column
+18519 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo!=0, later counted, upg(c) none
+7570 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo=0, later counted, upg(c) = i
+2850 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo=0, later counted, upg(c) another column
+25625 probe_fcu2: v(c)=v(i): y!=0, B>=y, lo=0, later counted, upg(c) none
+16560 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, first counted, upg(c) = i
+19917 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, first counted, upg(c) another column
+73259 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, first counted, upg(c) none
+8228 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, later counted, upg(c) = i
+15836 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, later counted, upg(c) another column
+78077 probe_fcu2: v(c)=v(i): y=0, B>=y, lo=0, later counted, upg(c) none
+125720 probe_qr: loc.FStep.cases
+125720 probe_qr: loc.FStep.eta_zero
+125720 probe_qr: loc.FStep.witness_found
+125720 probe_qr: loc.TailFields.base_eta.checked
+0 probe_qr: loc.TailFields.eta_pool_truncations
+19492 probe_qr: loc.TailFields.tail_DQ.witness_found
+190618 probe_qr: loc.a strict o.cases
+324 probe_qr: loc.b strict v.cases
+324 probe_qr: loc.bump.DQ.cases
+324 probe_qr: loc.bump.DQ.eta_zero
+324 probe_qr: loc.bump.DQ.witness_found
+324 probe_qr: loc.bump.single.cases
+0 probe_qr: loc.eta_pool_truncations
+32449 probe_qr: qr.sources
+11516 probe_qr: qr.sources L=1
+20933 probe_qr: qr.sources L>=2
+683 probe_qr: ua.cases L=1,k<r
+128 probe_qr: ua.cases L>=2,k<r
+683 probe_qr: ua.strong L=1,k<r
+128 probe_qr: ua.strong L>=2,k<r
+324 probe_qr: vsf.cases
+426 probe_upgr: hyp without W-candidate
+426 probe_upgr: hyp: P1(p) = P0(p).cases
+426 probe_upgr: hyp: r is the first counted child of p.cases
+426 probe_upgr: hyp: row 2 of p is 1.cases
+426 probe_upgr: hyp: v(p) = v(r).cases
+38 probe_upgr: qn.sources with W-candidate
+18452 probe_upgr: qn.sources without W-candidate
+426 probe_upgr: upgR without W-candidate.cases
+145 resid: S2 configurations
+145 resid: S2: no weakly changed child of r
+145 resid: S2: old strong form omega^G0' <|= omega^G0 = True
+107 resid: S3 configurations
+107 resid: S3: drop at r strong
+145 resid: T0S2Sum=True
+145 resid: T0SeedAbsDropG: T-window empty
+107 resid: T0SeedAbsDropP: T-window empty
+145 resid: T0SeedAbsG: no summand of v(P_1) in [omega^2, W_M)
+107 resid: T0SeedAbsP: no summand of v(P_1) in [omega^2, W_M)
+57430 resid: t0 steps
