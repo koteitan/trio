@@ -441,6 +441,47 @@ theorem hC2PathR12_of_R13 (h : T2AtV3 (fun M ρ => C2At C2ChainPathR13 M ρ)) :
     exact Or.inl ⟨pre, c0, hCL, htop, sibSingle_of_W C.std C.ne I hlen hr hq hqr hncl hu hCL htop hW⟩
   · exact Or.inr h11
 
+/-- **A structural fact of standard matrices** (measured: 245,493 cases, 0 exceptions, `probe_bumponly.py`): a bump
+child whose subtree reaches the row 1 of its parent is the only child (`BumpLeaf` gives: the last child). -/
+def BumpOnly (M : Mat) : Prop :=
+  ∀ w b c, b ∈ children M w → col M b = bump M w → c ∈ children M b → entry M 1 w ≤ entry M 1 c →
+    children M w = [b]
+
+theorem sibSingleW_of_bumpOnly {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std M) (hS : M ≠ SRO)
+    (I : Inv3W M ρ rk) {r L q k : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
+    (hq : par M 0 (r + L) = some q) (hqr : q ≠ r) (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q])
+    (hu : upg M (r + L - 1) = some k) {pre : List Nat} {c0 : Nat} (hCL : CL M r = pre ++ [c0])
+    (htop : topped M c0 = true) (hBO : BumpOnly M) : SibSingleW M r c0 q := by
+  intro w w' hw hw' hc0w hww' hw'q hnb b hb hbcol hk
+  obtain ⟨_, _, _, _, _, hup⟩ :=
+    decPShape2_C2 hM hS I hlen hr hq hqr hncl hu hCL htop w w' hw hw' hc0w hww' hw'q hnb
+  have hcw := col_eq_q_C2 hM hS I hlen hr hq hqr hncl hCL (q - w) w le_rfl hw hc0w (by omega)
+  have hcw' := col_eq_q_C2 hM hS I hlen hr hq hqr hncl hCL (q - w') w' le_rfl hw' (by omega) hw'q
+  obtain ⟨m, _, _, hcolw', _⟩ := upg_spec hup
+  have h1 : entry M 1 w' = entry M 1 (w' - 1) := e1_of_col hcolw'
+  have h2 : entry M 1 w' = entry M 1 w := by
+    show (col M w').2.1 = (col M w).2.1
+    rw [hcw', hcw]
+  exact hBO w b (w' - 1) hb hbcol hk (by omega)
+
+/-- The leaf with `BumpOnly` as a separate structural hypothesis: in the topped case nothing more is asked. -/
+def C2ChainPathR14 (M : Mat) (ρ : Valn) (r L q : Nat) : Prop :=
+  (∃ pre c0, CL M r = pre ++ [c0] ∧ topped M c0 = true) ∨
+  (∀ n, 2 ≤ n → ∀ σ, Cons (G2 M r L n) σ → Good3 (G2 M r L n) σ →
+    ∃ pre c0, CL M r = pre ++ [c0] ∧ c0 ≠ q - 1 ∧
+      (ChainPathC9 M (G2 M r L n) ρ σ (qnS M ρ r L q) (ρ.v q) (q - 1) c0 ∨ BumpOne M c0 q) ∧
+      RootHiSame M ρ pre c0)
+
+theorem hC2PathR13_of_R14 (hBO : T2AtV3 (fun M _ => BumpOnly M))
+    (h : T2AtV3 (fun M ρ => C2At C2ChainPathR14 M ρ)) :
+    T2AtV3 (fun M ρ => C2At C2ChainPathR13 M ρ) := by
+  intro M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu
+  rcases h M ρ rk C hz h2 r L q k hlen hr hq hqr hncl hu with ⟨pre, c0, hCL, htop⟩ | h11
+  · have I := coreW C.S C.I
+    exact Or.inl ⟨pre, c0, hCL, htop,
+      sibSingleW_of_bumpOnly C.std C.ne I hlen hr hq hqr hncl hu hCL htop (hBO M ρ rk C hz h2)⟩
+  · exact Or.inr h11
+
 end Ytosk.AC2
 
 namespace Ytosk.V3Main.SeedPF
@@ -515,8 +556,47 @@ theorem translation_surj_res74
     (AC2.hC2PathR12_of_R13 hC2PathR13) hInL hP hLev hLast2 hCopy hKG3 hRC hRB hC2 hot hvN hlt
 
 end
+section
+variable (hDI : HDropInputsV3) (hF : HFrameV3)
+    (hAbsU : T0AtV3 (fun M ρ r L => T0AbsWU M r L ρ))
+    (hSeeds : T0AtV3 (fun M ρ r L => ∀ n, 2 ≤ n → ∀ σ,
+      Cons (TRIO.gexp M r L 0 0 n) σ → T0SeedsN M ρ r L n σ))
+    (hQR : HQRInputsStepV3) (hQN : HQNInputsV3)
+    (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
+    (hSib3 : HSibColV3)
+    (hBO : T2AtV3 (fun M _ => AC2.BumpOnly M))
+    (hC2PathR14 : T2AtV3 (fun M ρ => AC2.C2At AC2.C2ChainPathR14 M ρ))
+    (hInL : T2AtV3 (fun M _ => T2CopyK ACpF.FDInWLow M))
+    (hP : T2AtV3 (fun M _ => ACpF.C1UntopPath M))
+    (hLev : T2AtV3 (fun M ρ => ACpF.C1LevT M ρ))
+    (hLast2 : T2AtV3 (fun M ρ => ACpF.T2VRASeedCLast2 M ρ))
+    (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
+    (hKG3 : T2AtV3 (fun M _ => T2VRAK (fun V _ a Lv cv u => ACpV.KG3 V a Lv cv u) M))
+
+include hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hBO hC2PathR14 hInL hP hLev hLast2 hCopy hKG3
+
+theorem translation_order_res65
+    {A B : Mat} (hA : Std A) (hB : Std B) (hAS : A ≠ SRO)
+    (hBE : B ≠ []) (hlt : TRIO.seqlex B A) :
+    ∃ tA tB, Val A tA ∧ Val B tB ∧ isOT tA = true ∧ isOT tB = true ∧ tB < tA :=
+  translation_order_res64 hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3
+    (AC2.hC2PathR13_of_R14 hBO hC2PathR14) hInL hP hLev hLast2 hCopy hKG3 hA hB hAS hBE hlt
+
+theorem translation_surj_res75
+    (hRC : ALbB.C1RuleCA) (hRB : ALbB.C1RuleBA) (hC2 : ALbB.BumpBase ALbB.SubC2)
+    {t : T} (hot : isOT t = true) {n : Nat} {tN : T}
+    (hvN : Val (expand SRO n) tN) (hlt : t < tN) :
+    ∃ B, Std B ∧ B ≠ SRO ∧ Val B t :=
+  translation_surj_res74 hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3
+    (AC2.hC2PathR13_of_R14 hBO hC2PathR14) hInL hP hLev hLast2 hCopy hKG3 hRC hRB hC2 hot hvN hlt
+
+end
 end Ytosk.V3Main.SeedPF
 
+#print axioms Ytosk.AC2.sibSingleW_of_bumpOnly
+#print axioms Ytosk.AC2.hC2PathR13_of_R14
+#print axioms Ytosk.V3Main.SeedPF.translation_order_res65
+#print axioms Ytosk.V3Main.SeedPF.translation_surj_res75
 #print axioms Ytosk.AC2.sibSingle_of_W
 #print axioms Ytosk.AC2.hC2PathR12_of_R13
 #print axioms Ytosk.V3Main.SeedPF.translation_order_res64
