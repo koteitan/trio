@@ -48,3 +48,4 @@ Lean: `KG3`, `kG2_of_kG3`, `kG3_of_kG2`, `compsAN_add` (`V3ACpVKG.lean`、名前
   `w = a` なら、`w − V` の成分は定義から `a − V` の成分である。状態が要るのは `w = a` のときだけで、`Y` とその動く成分に対して: `Y` は `c` の bump の加数 `ω^X` の引数。`w` は `c` の bump 子の子の `v` で（`bumpX_index`、`V3VAncPos.lean`）、`w = a` は、その列が `i` と同じ `v` を持つことを言う。（枠, 段）の組 437 個では `s < a`。
 - 試していない道: `Cons P`（`c` での等式 `vRhs`）から `s = add a W` を出し、残りを行列の言葉で `W` についての主張にする。`W = 1` なら動く成分はない。
 - 第 3 の選択肢のない前の形（`KAG`）は偽: 接ぎ木の集合で 2,643 件破れる（`tmp/claude/measure_kag2.py`、`V3T2VRAK2.lean`）。
+- **新しい C2 の行列（2026-12-11。`kg3_ext1c2.log`）。** `run_kg3_pkl.py` を `agents/std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/c2-chain-path` の `ext1_c2_prefix.json` と `ext1_c2_gen2.json` の C2 の行列 7,193 個に使った: `FAIL` はない（動く成分 291 個はすべて `≤ Ω_s`。`s < a` の枠 9,648）。

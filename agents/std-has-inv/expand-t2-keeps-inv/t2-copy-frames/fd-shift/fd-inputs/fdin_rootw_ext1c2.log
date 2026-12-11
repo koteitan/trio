@@ -1,0 +1,11 @@
+# 2026-12-11: probe_fdin_rootw.py on the 7,193 C2 matrices of ext1_c2_prefix.json + ext1_c2_gen2.json (c2-chain-path)
+matrices 7193
+1225031 f1 comps
+90 f2 by (2) only
+2894799 f2 g
+2894356 f2 g <= B + Omega_s
+55693 rewriting frames
+
+real	0m49.480s
+user	4m3.942s
+sys	0m0.252s

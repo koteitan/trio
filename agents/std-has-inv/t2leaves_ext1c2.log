@@ -1,0 +1,181 @@
+# 2026-12-11: probe_others_graft.py on the 7,193 C2 matrices of ext1_c2_prefix.json + ext1_c2_gen2.json (c2-chain-path), stride 1, the t2leaves and dropleaves modules
+matrices 7193
+9 measure_hn86: CopyEsc.cases
+55693 measure_hn86: FDshAt.cases
+98026 measure_hn86: Pre.cases
+85500 measure_hn86: Seed.cases
+176471 measure_hn86: VDK.cases
+639 measure_hn86: VDK.failures
+7193 measure_hn86: input
+7193 measure_hn86: t2
+7193 measure_rest86: C.frames
+7193 measure_rest86: C2.frames
+14386 measure_rest86: C2Q.cases
+54540 measure_rest86: SeedC.cases
+2428 measure_sibv: all.0TuC>0TuC.oeq
+1789 measure_sibv: all.0TuC>0TuC.olt
+2428 measure_sibv: all.0TuC>0TuC.veq
+1789 measure_sibv: all.0TuC>0TuC.vlt
+989 measure_sibv: all.0tuC>0TuC.olt
+609 measure_sibv: all.0tuC>0TuC.veq
+380 measure_sibv: all.0tuC>0TuC.vlt
+4 measure_sibv: all.0tuC>0tuC.oeq
+149 measure_sibv: all.0tuC>0tuC.olt
+153 measure_sibv: all.0tuC>0tuC.veq
+88 measure_sibv: all.1TuC>1TUc.olt
+88 measure_sibv: all.1TuC>1TUc.vlt
+7418 measure_sibv: all.1TuC>1tUC.olt
+7418 measure_sibv: all.1TuC>1tUC.vlt
+7564 measure_sibv: all.1tUC>1TUc.olt
+376 measure_sibv: all.1tUC>1TUc.veq
+7188 measure_sibv: all.1tUC>1TUc.vlt
+542 measure_sibv: all.1tUC>1tUC.oeq
+3939 measure_sibv: all.1tUC>1tUC.olt
+4081 measure_sibv: all.1tUC>1tUC.veq
+400 measure_sibv: all.1tUC>1tUC.vlt
+258 measure_sibv: all.1tUC>1tuC.olt
+258 measure_sibv: all.1tUC>1tuC.veq
+1908 measure_sibv: all.1tuC>1TUc.olt
+29 measure_sibv: all.1tuC>1TUc.veq
+1879 measure_sibv: all.1tuC>1TUc.vlt
+520 measure_sibv: all.1tuC>1tUC.oeq
+1315 measure_sibv: all.1tuC>1tUC.olt
+1277 measure_sibv: all.1tuC>1tUC.veq
+558 measure_sibv: all.1tuC>1tUC.vlt
+8 measure_sibv: all.1tuC>1tuC.olt
+8 measure_sibv: all.1tuC>1tuC.veq
+608 measure_sibv: all.1tuc>1Tuc.olt
+608 measure_sibv: all.1tuc>1Tuc.veq
+3494 measure_sibv: all.oeq
+26033 measure_sibv: all.olt
+9827 measure_sibv: all.veq
+19700 measure_sibv: all.vlt
+6958 measure_sibv: cons.0TuC>0TuC.oeq
+3338 measure_sibv: cons.0TuC>0TuC.olt
+6958 measure_sibv: cons.0TuC>0TuC.veq
+3338 measure_sibv: cons.0TuC>0TuC.vlt
+2742 measure_sibv: cons.0tuC>0TuC.olt
+2473 measure_sibv: cons.0tuC>0TuC.veq
+269 measure_sibv: cons.0tuC>0TuC.vlt
+401 measure_sibv: cons.0tuC>0tuC.oeq
+823 measure_sibv: cons.0tuC>0tuC.olt
+1224 measure_sibv: cons.0tuC>0tuC.veq
+15 measure_sibv: cons.1TUc>1TUc.olt
+15 measure_sibv: cons.1TUc>1TUc.vlt
+7322 measure_sibv: cons.1TUc>1tUC.olt
+7322 measure_sibv: cons.1TUc>1tUC.vlt
+21074 measure_sibv: cons.1TuC>1TUc.olt
+21074 measure_sibv: cons.1TuC>1TUc.vlt
+439 measure_sibv: cons.1TuC>1TuC.oeq
+70 measure_sibv: cons.1TuC>1TuC.olt
+439 measure_sibv: cons.1TuC>1TuC.veq
+70 measure_sibv: cons.1TuC>1TuC.vlt
+6834 measure_sibv: cons.1TuC>1tUC.olt
+6834 measure_sibv: cons.1TuC>1tUC.vlt
+736 measure_sibv: cons.1Tuc>1Tuc.oeq
+736 measure_sibv: cons.1Tuc>1Tuc.veq
+6319 measure_sibv: cons.1tUC>1TUc.olt
+278 measure_sibv: cons.1tUC>1TUc.veq
+6041 measure_sibv: cons.1tUC>1TUc.vlt
+2881 measure_sibv: cons.1tUC>1tUC.oeq
+4489 measure_sibv: cons.1tUC>1tUC.olt
+7073 measure_sibv: cons.1tUC>1tUC.veq
+297 measure_sibv: cons.1tUC>1tUC.vlt
+816 measure_sibv: cons.1tUC>1tuC.olt
+816 measure_sibv: cons.1tUC>1tuC.veq
+921 measure_sibv: cons.1tuC>1TUc.olt
+155 measure_sibv: cons.1tuC>1TUc.veq
+766 measure_sibv: cons.1tuC>1TUc.vlt
+13 measure_sibv: cons.1tuC>1TuC.olt
+13 measure_sibv: cons.1tuC>1TuC.veq
+786 measure_sibv: cons.1tuC>1tUC.oeq
+1132 measure_sibv: cons.1tuC>1tUC.olt
+1337 measure_sibv: cons.1tuC>1tUC.veq
+581 measure_sibv: cons.1tuC>1tUC.vlt
+32 measure_sibv: cons.1tuC>1tuC.oeq
+44 measure_sibv: cons.1tuC>1tuC.olt
+76 measure_sibv: cons.1tuC>1tuC.veq
+15190 measure_sibv: cons.1tuc>1Tuc.olt
+15190 measure_sibv: cons.1tuc>1Tuc.veq
+845 measure_sibv: cons.1tuc>1tuc.olt
+845 measure_sibv: cons.1tuc>1tuc.veq
+12233 measure_sibv: cons.oeq
+71987 measure_sibv: cons.olt
+37613 measure_sibv: cons.veq
+46607 measure_sibv: cons.vlt
+7193 measure_sibv: mats
+12 probe_ab: ab guards=SP- strong v1(i) lhdE v(i):1 x leaf bump child of i, earlier bump terms changed
+12 probe_ab: ab.cases
+27452 probe_abs: C2 W.lt pos=anc use=vacuous
+27368 probe_abs: C2 W.lt pos=other use=vacuous
+24 probe_abs: C2 W.lt pos=q use=lhd
+14362 probe_abs: C2 W.lt pos=q use=vacuous
+330156 probe_abs: C2 W.rel eq
+69206 probe_abs: C2 W.rel lt
+8049 probe_gap7: both rewrite, same subscript: hi equal:0
+8049 probe_gap7: both rewrite, x not a child: subscripts of o1 equal:1, lhdE(o1n, o1o):1
+8049 probe_gap7: hard.cases
+8049 probe_gap7: x child of cs:0, o1 same:0, rewrites new:1 old:1, X1=o1n:0 X0=o1o:0
+52426 probe_path: all pairs
+21185 probe_path: root case 1
+18910 probe_path: root case 3
+40008 probe_path: root guarded
+18910 probe_path: root guarded u = V'
+40095 probe_path: root pairs
+2188 probe_path: root rest
+2188 probe_path: root rest guarded
+2188 probe_path: root rest lev r
+18997 probe_path: root u = V
+87 probe_path: root unguarded
+199230 probe_path: ung bg columns
+333 probe_path: ung bg fail
+197289 probe_path: ung bg v <= V
+1941 probe_path: ung bg v > V
+1626 probe_path: ung columns
+3 probe_path: ung fail
+1026 probe_path: ung v <= V
+600 probe_path: ung v > V
+14386 probe_rel: C2 form ok
+14386 probe_rel: C2 hiX ok
+14386 probe_rel: C2 hiX' ok
+14386 probe_rel: C2 lt ok
+14386 probe_rel: C2 otX' ok
+14386 probe_rel: C2 relR ok
+238 probe_rel: C2 relR.how=cover
+14148 probe_rel: C2 relR.how=self
+14386 probe_rel: C2 rer ok
+242490 probe_seedc: C2 B0.comps
+240 probe_seedc: C2 B0.fail
+14176 probe_seedc: C2 BL.comps
+16574 probe_seedc: C2 LastM.cases
+3290 probe_seedc: C2 LastM.live
+16574 probe_seedc: C2 c0 QVRAt.cases
+0 probe_seedc: C2 c0 QVRAt.live
+16574 probe_seedc: C2 last QVRAt.cases
+3290 probe_seedc: C2 last QVRAt.live
+4330 probe_seedc: C2 last comp alt 12
+9822 probe_seedc: C2 last comp alt 123
+24 probe_seedc: C2 last comp alt 2
+7193 probe_seedc: C2 matrices
+21392 probe_seedc: C2 pre QVRAt.cases
+0 probe_seedc: C2 pre QVRAt.live
+14386 probe_seedc: C2 shape.cases
+134219 probe_t2vrak: KA.cases
+127670 probe_t2vrak: KG.cases
+883720 probe_t2vrak: VD.cases
+1857 probe_t2vrak: VD.failures
+7193 probe_t2vrak: input
+7193 probe_t2vrak: t2
+7012 probe_ua: ua k=anc P0=P1:0 vacuous  side=1
+181 probe_ua: ua k=anc P0=P1:0 weakCS   side=1
+7193 probe_ua: ua.cases
+7193 probe_ua: ua.decomps=1
+7193 probe_ua: ua.side_holds
+7193 probe_ua: ua.t2
+7012 probe_ua: ua.vacuous
+181 probe_ua: ua.weakCS
+EX measure_hn86: VDK.failures (34, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,1,0)(4,2,1)(4,2,0)(4,2,0)(3,2,1)(4,2,1)(5,1,0)(6,1,0)(4,2,1)(4,2,0)(4,2,0)(3,2,1)(4,2,1)(5,1,0)(6,0,0)(7,1,1)(8,1,1)(9,1,0)(7,1,1)(8,1,1)(5,1,0)(4,2,1)')
+EX probe_path: ung bg fail (24, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,1,0)(4,2,1)(4,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)')
+EX probe_path: ung fail (48, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,1,0)(4,2,1)(4,2,0)(4,2,0)(3,2,1)(4,2,1)(5,1,0)(6,1,0)(4,2,1)(4,2,0)(4,2,0)(3,2,1)(4,2,1)(5,1,0)(6,0,0)(7,1,1)(8,1,1)(9,1,0)(7,1,1)(8,1,1)(9,1,0)(7,1,1)(8,1,0)(9,2,1)(10,2,1)(11,1,0)(12,1,0)(10,2,1)(10,2,0)(10,2,0)(9,2,1)(10,2,1)(11,1,0)(12,1,0)(5,1,0)(4,2,1)')
+EX probe_seedc: C2 B0.fail (34, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,1,0)(4,2,1)(4,2,0)(4,2,0)(3,2,1)(4,2,1)(5,1,0)(6,1,0)(4,2,1)(4,2,0)(4,2,0)(3,2,1)(4,2,1)(5,1,0)(6,0,0)(7,1,1)(8,1,1)(9,1,0)(7,1,1)(8,1,1)(5,1,0)(4,2,1)')
+EX probe_t2vrak: VD.failures (34, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(6,1,0)(4,2,1)(4,2,0)(4,2,0)(3,2,1)(4,2,1)(5,1,0)(6,1,0)(4,2,1)(4,2,0)(4,2,0)(3,2,1)(4,2,1)(5,1,0)(6,0,0)(7,1,1)(8,1,1)(9,1,0)(7,1,1)(8,1,1)(5,1,0)(4,2,1)')
