@@ -2,7 +2,9 @@
 i + 1 inside D and have P_1(i) = m with m != P_0(i), m != r.  Case (a') of the level field would be such an i that is
 the last counted child of a chain member c, with m a chain member.  For each such i: is m on the path of last counted
 children from r (LCP), is m below c0, does every step of the row-0 path from m to i go to the last counted child, and
-which step fails (the first step m -> e1, or a later step), and whether m has a counted child after i + 1.
+which step fails (the first step m -> e1, or a later step), and whether m has a counted child after i + 1.  Also,
+for the child e1 of m on the path: is v(e1) in D (and by which rule), its row 2, is col(e1) = col(i + 1), and the
+steps of the path from e1 to i (B: a bump child, C: a counted child, U: another uncounted child).
 usage: nice -n 15 python3 probe_x1upgOther.py SET.pkl [NPROC]"""
 import sys, pickle, collections
 from multiprocessing import Pool
@@ -51,8 +53,15 @@ def measure(M):
         while a is not None and a != c0: a = C.e.par(0, a)
         below = a == c0 and m != c0
         later_cnt = any(C.counted(m, d) for d in C.ch(m) if d > i + 1)
+        e1 = path[1]
         key = 'm on LCP %s; m below c0 %s; path all last counted %s; fail %s; m has a counted child after i+1 %s' % (
             m in lcp, below, fail is None, fail, later_cnt)
+        steps = ''
+        for t in range(1, len(path) - 1):
+            p_, e_ = path[t], path[t + 1]
+            steps += 'B' if M[e_] == C.e.bump(p_) else 'C' if C.counted(p_, e_) else 'U'
+        key += '; e1 = i %s; e1 in D(false) %s (%s); row2(e1) %d; col(e1) = col(i+1) %s; steps %s' % (
+            e1 == i, e1 in Df, rule.get(e1, '-').split('(')[0], M[e1][2], M[e1] == M[i + 1], steps[:6])
         cnt[key] += 1
         if fail is None and len(ex) < 3:
             ex.append((len(M), ''.join('(%d,%d,%d)' % t for t in M), 'r', r, 'q', q, 'm', m, 'i', i))
