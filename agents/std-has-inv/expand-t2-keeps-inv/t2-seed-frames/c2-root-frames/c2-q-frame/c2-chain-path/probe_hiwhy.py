@@ -1,0 +1,82 @@
+"""c2-chain-path (2026-12-11): why v(d) = v(b) at the instances of hiSame and RootHiSame.  On the path from an untopped c0
+down to q - 1 with counted links a -> b (CL_M(a) ends with b), and at the root step r -> c0: when b has earlier counted
+siblings (d the last of them), b != q - 1, CL_M(b) != [] (links only) and the last summand of the argument of o_M(b) is high
+(>= Omega_{v(b)+1}).  Counted: v(d) vs v(b); row 2 of d and b; P_1(d) = P_1(b); col d = col b; for row 2 zero the upgrade
+targets (same column / same value); for row 2 nonzero whether the bump parts bumpW(d), bumpW(b) agree.  For row 2 zero also: whether b upgrades to its parent a,
+whether the target is below b, v(a) = v(b), and whether the argument of o(d) is nonzero.
+usage: nice -n 15 python3 probe_hiwhy.py file.json [...]"""
+import sys, os, json, collections
+H = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(H, '..'))
+sys.path.insert(0, os.path.join(H, '..', '..', '..', '..', 'c2-root-rel'))
+for p in ['/home/koteitan/proofs/trio/tmp/claude', '/home/koteitan/proofs/trio/tools']:
+    sys.path.insert(0, p)
+import probe_c2res as PR
+from probe_c2res import mstr
+from probe_inv3_prefix import Z, lt, succ
+
+
+def summ(t):
+    out = []
+    while t: out.append((t[0], t[1], Z)); t = t[2]
+    return out
+
+
+def cmpT(a, b): return '<' if lt(a, b) else ('=' if a == b else '>')
+
+
+def measure(M):
+    M = [tuple(c) for c in M]; cnt = collections.Counter(); ex = {}
+    fr = PR.c2(M)
+    if fr is None: return cnt, ex
+    C, r, q, Lc0, c0 = fr
+    if C.e.topped(c0): return cnt, ex
+    k = q - 1
+    path = []; i = k
+    while i is not None and i != c0 and i > r: path.append(i); i = C.e.par(0, i)
+    if i != c0 or c0 == k: return cnt, ex
+    path = [c0] + path[::-1]
+    steps = [('root', r, c0)]
+    for a, b in zip(path, path[1:]):
+        if C.CL(a) and C.CL(a)[-1] == b: steps.append(('link', a, b))
+    for tag, a, b in steps:
+        cl = C.CL(a)
+        if b not in cl: continue
+        pre = cl[:cl.index(b)]
+        if not pre: continue
+        if tag == 'link' and (b == k or not C.CL(b)): continue
+        sb, yb, _ = C.o(b); S = summ(yb)
+        if not S or lt(S[-1], (succ(sb), Z, Z)): continue
+        d = pre[-1]
+        rd, rb = M[d][2], M[b][2]
+        key = '%s: v(d) %s v(b); row 2 (d, b) (%d, %d); P_1 same %s; col same %s' % (
+            tag, cmpT(C.v(d), C.v(b)), min(rd, 1), min(rb, 1), C.e.par(1, d) == C.e.par(1, b), M[d] == M[b])
+        if rd == 0 and rb == 0:
+            ud, ub = C.upg(d), C.upg(b)
+            key += '; upg targets: same column %s, same value %s; upg(b) = a %s, upg(b) < b %s; v(a) = v(b) %s; arg(d) != 0 %s' % (
+                ud == ub, (C.v(ud) if ud is not None else None) == (C.v(ub) if ub is not None else None),
+                ub == a, ub is not None and ub < b, C.v(a) == C.v(b), C.o(d)[1] != Z)
+        elif rd and rb:
+            key += '; bumpW same %s' % (C.bumpW(d) == C.bumpW(b))
+        cnt[key] += 1
+        if key not in ex or len(M) < ex[key][0]: ex[key] = (len(M), mstr(M), 'a', a, 'b', b, 'd', d)
+    return cnt, ex
+
+
+if __name__ == '__main__':
+    mats = []; seen = set()
+    for f in sys.argv[1:]:
+        for m in json.load(open(f)):
+            if isinstance(m, dict): m = m.get('M') or m.get('matrix')
+            kk = tuple(map(tuple, m))
+            if kk not in seen: seen.add(kk); mats.append(kk)
+    tot = collections.Counter(); exs = {}
+    from multiprocessing import Pool
+    with Pool(5) as pool:
+        for c, e in pool.imap_unordered(measure, mats, chunksize=20):
+            tot.update(c)
+            for k, v in e.items():
+                if k not in exs or v[0] < exs[k][0]: exs[k] = v
+    print('distinct matrices', len(mats))
+    for k, v in sorted(tot.items()): print(v, k)
+    for k, v in sorted(exs.items()): print('EX', k, v)
