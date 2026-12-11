@@ -1,0 +1,212 @@
+# probe_x1p1.py on the eight sets and on tmp/claude/ext1x_t2.pkl, tmp/claude/expP_t2_C.pkl, tmp/top/std_b.pkl (2026-12-11)
+set beam_s_unt.pkl matrices 117
+230 all counted children below c0: P1(b) above; row2(b) 0; field False
+42 all counted children below c0: P1(b) between; row2(b) 0; field False
+159 all counted children below c0: P1(b) c; row2(b) 0; field True
+53 all counted children below c0: P1(b) c; row2(b) 1; field True
+282 all counted children below c0: P1(b) r; row2(b) 0; field True
+1 path: after the stop; P1(b) between; row2(b) 0; rewrites True; field False
+2 path: after the stop; P1(b) c; row2(b) 0; rewrites True; field True
+3 path: after the stop; P1(b) c; row2(b) 1; rewrites True; field True
+101 path: after the stop; P1(b) r; row2(b) 0; rewrites False; field True
+22 path: after the stop; P1(b) r; row2(b) 0; rewrites True; field True
+1 path: chain (rewrites); P1(b) c; row2(b) 0; rewrites True; field True
+23 path: chain (rewrites); P1(b) c; row2(b) 1; rewrites True; field True
+4 path: chain (rewrites); P1(b) r; row2(b) 0; rewrites True; field True
+94 path: the stop; P1(b) c; row2(b) 1; rewrites False; field True
+23 path: the stop; P1(b) r; row2(b) 0; rewrites False; field True
+2 the stop: b = q - 1 False; P1(b) = c False; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+94 the stop: b = q - 1 False; P1(b) = c True; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+21 the stop: b = q - 1 True; P1(b) = c False; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+EX (18, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,0)(5,2,0)(6,1,0)(7,1,0)(5,1,0)(6,2,0)(5,1,0)(6,1,0)(1,1,1)(2,1,1)', 'path', 'r', 0, 'c0', 4, 'c', 7, 'b', 8, 'P1', 6, 'rw', True, 'after the stop')
+set beamB_unt.pkl matrices 599
+742 all counted children below c0: P1(b) above; row2(b) 0; field False
+90 all counted children below c0: P1(b) between; row2(b) 0; field False
+279 all counted children below c0: P1(b) c; row2(b) 0; field True
+230 all counted children below c0: P1(b) c; row2(b) 1; field True
+1324 all counted children below c0: P1(b) r; row2(b) 0; field True
+4 path: after the stop; P1(b) between; row2(b) 0; rewrites True; field False
+2 path: after the stop; P1(b) c; row2(b) 0; rewrites False; field True
+2 path: after the stop; P1(b) c; row2(b) 0; rewrites True; field True
+2 path: after the stop; P1(b) c; row2(b) 1; rewrites False; field True
+1 path: after the stop; P1(b) c; row2(b) 1; rewrites True; field True
+280 path: after the stop; P1(b) r; row2(b) 0; rewrites False; field True
+50 path: after the stop; P1(b) r; row2(b) 0; rewrites True; field True
+4 path: chain (rewrites); P1(b) between; row2(b) 0; rewrites True; field False
+7 path: chain (rewrites); P1(b) c; row2(b) 0; rewrites True; field True
+371 path: chain (rewrites); P1(b) c; row2(b) 1; rewrites True; field True
+62 path: chain (rewrites); P1(b) r; row2(b) 0; rewrites True; field True
+2 path: the stop; P1(b) c; row2(b) 0; rewrites False; field True
+231 path: the stop; P1(b) c; row2(b) 1; rewrites False; field True
+366 path: the stop; P1(b) r; row2(b) 0; rewrites False; field True
+17 the stop: b = q - 1 False; P1(b) = c False; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+233 the stop: b = q - 1 False; P1(b) = c True; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+349 the stop: b = q - 1 True; P1(b) = c False; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+EX (18, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,0,0)(2,1,1)(3,1,1)(4,0,0)(3,1,1)(3,1,0)(4,2,0)(5,2,0)(6,1,0)(2,1,1)(3,1,1)', 'path', 'r', 7, 'c0', 8, 'c', 13, 'b', 14, 'P1', 12, 'rw', True, 'chain (rewrites)')
+EX (19, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,0,0)(2,1,1)(3,1,1)(4,0,0)(3,1,1)(3,1,0)(4,2,0)(5,2,0)(6,1,0)(2,1,1)(3,1,1)(3,1,1)', 'path', 'r', 7, 'c0', 8, 'c', 13, 'b', 14, 'P1', 12, 'rw', True, 'chain (rewrites)')
+EX (20, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,0,0)(2,1,1)(3,1,1)(4,0,0)(3,1,1)(3,1,0)(4,2,0)(5,2,0)(6,1,0)(2,1,1)(3,1,1)(3,1,1)(3,1,1)', 'path', 'r', 7, 'c0', 8, 'c', 13, 'b', 14, 'P1', 12, 'rw', True, 'chain (rewrites)')
+EX (20, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,0,0)(2,1,1)(3,1,1)(4,0,0)(3,1,1)(3,1,0)(4,2,0)(5,2,0)(6,1,0)(2,1,1)(3,1,1)(4,0,0)(3,1,1)', 'path', 'r', 7, 'c0', 8, 'c', 13, 'b', 14, 'P1', 12, 'rw', True, 'chain (rewrites)')
+set descA_unt.pkl matrices 1129
+1517 all counted children below c0: P1(b) above; row2(b) 0; field False
+482 all counted children below c0: P1(b) between; row2(b) 0; field False
+982 all counted children below c0: P1(b) c; row2(b) 0; field True
+933 all counted children below c0: P1(b) c; row2(b) 1; field True
+3527 all counted children below c0: P1(b) r; row2(b) 0; field True
+6 path: after the stop; P1(b) between; row2(b) 0; rewrites False; field False
+18 path: after the stop; P1(b) between; row2(b) 0; rewrites True; field False
+26 path: after the stop; P1(b) c; row2(b) 0; rewrites False; field True
+23 path: after the stop; P1(b) c; row2(b) 0; rewrites True; field True
+2 path: after the stop; P1(b) c; row2(b) 1; rewrites False; field True
+47 path: after the stop; P1(b) c; row2(b) 1; rewrites True; field True
+1147 path: after the stop; P1(b) r; row2(b) 0; rewrites False; field True
+302 path: after the stop; P1(b) r; row2(b) 0; rewrites True; field True
+2 path: chain (rewrites); P1(b) c; row2(b) 0; rewrites True; field True
+143 path: chain (rewrites); P1(b) c; row2(b) 1; rewrites True; field True
+17 path: chain (rewrites); P1(b) r; row2(b) 0; rewrites True; field True
+1 path: the stop; P1(b) c; row2(b) 0; rewrites False; field True
+988 path: the stop; P1(b) c; row2(b) 1; rewrites False; field True
+140 path: the stop; P1(b) r; row2(b) 0; rewrites False; field True
+3 the stop: b = q - 1 False; P1(b) = c False; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+989 the stop: b = q - 1 False; P1(b) = c True; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+137 the stop: b = q - 1 True; P1(b) = c False; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+EX (15, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,2,0)(5,1,0)(1,1,1)(2,1,1)', 'path', 'r', 0, 'c0', 7, 'c', 10, 'b', 11, 'P1', 9, 'rw', True, 'after the stop')
+EX (19, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,2,0)(5,1,0)(2,1,0)(3,2,0)(4,2,0)(5,1,0)(1,1,1)(2,1,1)', 'path', 'r', 0, 'c0', 7, 'c', 14, 'b', 15, 'P1', 13, 'rw', True, 'after the stop')
+EX (20, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,2,0)(5,1,0)(5,0,0)(6,1,0)(3,2,0)(4,2,0)(5,1,0)(1,1,1)(2,1,1)', 'path', 'r', 0, 'c0', 7, 'c', 15, 'b', 16, 'P1', 9, 'rw', True, 'after the stop')
+EX (19, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,2,0)(5,1,0)(5,1,0)(3,2,0)(4,2,0)(5,1,0)(1,1,1)(2,1,1)', 'path', 'r', 0, 'c0', 7, 'c', 14, 'b', 15, 'P1', 9, 'rw', True, 'after the stop')
+set beam24_l21.pkl matrices 132058
+23 all counted children below c0: P1(b) above; row2(b) 0; field False
+12 all counted children below c0: P1(b) between; row2(b) 0; field False
+13 all counted children below c0: P1(b) c; row2(b) 0; field True
+15 all counted children below c0: P1(b) c; row2(b) 1; field True
+288 all counted children below c0: P1(b) r; row2(b) 0; field True
+3 path: after the stop; P1(b) r; row2(b) 0; rewrites False; field True
+2 path: after the stop; P1(b) r; row2(b) 0; rewrites True; field True
+5 path: chain (rewrites); P1(b) c; row2(b) 1; rewrites True; field True
+2 path: chain (rewrites); P1(b) r; row2(b) 0; rewrites True; field True
+275 path: the stop; P1(b) c; row2(b) 1; rewrites False; field True
+5 path: the stop; P1(b) r; row2(b) 0; rewrites False; field True
+275 the stop: b = q - 1 False; P1(b) = c True; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+5 the stop: b = q - 1 True; P1(b) = c False; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+set graft_family.pkl matrices 162926
+438 all counted children below c0: P1(b) above; row2(b) 0; field False
+438 all counted children below c0: P1(b) c; row2(b) 1; field True
+5806 all counted children below c0: P1(b) r; row2(b) 0; field True
+219 path: chain (rewrites); P1(b) c; row2(b) 1; rewrites True; field True
+5587 path: the stop; P1(b) c; row2(b) 1; rewrites False; field True
+219 path: the stop; P1(b) r; row2(b) 0; rewrites False; field True
+5587 the stop: b = q - 1 False; P1(b) = c True; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+219 the stop: b = q - 1 True; P1(b) = c False; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+set beam_s_l15.pkl matrices 259286
+230 all counted children below c0: P1(b) above; row2(b) 0; field False
+42 all counted children below c0: P1(b) between; row2(b) 0; field False
+159 all counted children below c0: P1(b) c; row2(b) 0; field True
+53 all counted children below c0: P1(b) c; row2(b) 1; field True
+1844 all counted children below c0: P1(b) r; row2(b) 0; field True
+1 path: after the stop; P1(b) between; row2(b) 0; rewrites True; field False
+2 path: after the stop; P1(b) c; row2(b) 0; rewrites True; field True
+3 path: after the stop; P1(b) c; row2(b) 1; rewrites True; field True
+98 path: after the stop; P1(b) r; row2(b) 0; rewrites False; field True
+21 path: after the stop; P1(b) r; row2(b) 0; rewrites True; field True
+1 path: chain (rewrites); P1(b) c; row2(b) 0; rewrites True; field True
+23 path: chain (rewrites); P1(b) c; row2(b) 1; rewrites True; field True
+4 path: chain (rewrites); P1(b) r; row2(b) 0; rewrites True; field True
+1658 path: the stop; P1(b) c; row2(b) 1; rewrites False; field True
+23 path: the stop; P1(b) r; row2(b) 0; rewrites False; field True
+2 the stop: b = q - 1 False; P1(b) = c False; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+1658 the stop: b = q - 1 False; P1(b) = c True; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+21 the stop: b = q - 1 True; P1(b) = c False; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+EX (18, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,0)(5,2,0)(6,1,0)(7,1,0)(5,1,0)(6,2,0)(5,1,0)(6,1,0)(1,1,1)(2,1,1)', 'path', 'r', 0, 'c0', 4, 'c', 7, 'b', 8, 'P1', 6, 'rw', True, 'after the stop')
+set descA_l15.pkl matrices 1229199
+1516 all counted children below c0: P1(b) above; row2(b) 0; field False
+482 all counted children below c0: P1(b) between; row2(b) 0; field False
+982 all counted children below c0: P1(b) c; row2(b) 0; field True
+931 all counted children below c0: P1(b) c; row2(b) 1; field True
+5020 all counted children below c0: P1(b) r; row2(b) 0; field True
+6 path: after the stop; P1(b) between; row2(b) 0; rewrites False; field False
+18 path: after the stop; P1(b) between; row2(b) 0; rewrites True; field False
+26 path: after the stop; P1(b) c; row2(b) 0; rewrites False; field True
+23 path: after the stop; P1(b) c; row2(b) 0; rewrites True; field True
+2 path: after the stop; P1(b) c; row2(b) 1; rewrites False; field True
+47 path: after the stop; P1(b) c; row2(b) 1; rewrites True; field True
+1139 path: after the stop; P1(b) r; row2(b) 0; rewrites False; field True
+299 path: after the stop; P1(b) r; row2(b) 0; rewrites True; field True
+2 path: chain (rewrites); P1(b) c; row2(b) 0; rewrites True; field True
+143 path: chain (rewrites); P1(b) c; row2(b) 1; rewrites True; field True
+17 path: chain (rewrites); P1(b) r; row2(b) 0; rewrites True; field True
+1 path: the stop; P1(b) c; row2(b) 0; rewrites False; field True
+2490 path: the stop; P1(b) c; row2(b) 1; rewrites False; field True
+140 path: the stop; P1(b) r; row2(b) 0; rewrites False; field True
+3 the stop: b = q - 1 False; P1(b) = c False; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+2491 the stop: b = q - 1 False; P1(b) = c True; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+137 the stop: b = q - 1 True; P1(b) = c False; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+EX (15, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,2,0)(5,1,0)(1,1,1)(2,1,1)', 'path', 'r', 0, 'c0', 7, 'c', 10, 'b', 11, 'P1', 9, 'rw', True, 'after the stop')
+EX (19, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,2,0)(5,1,0)(2,1,0)(3,2,0)(4,2,0)(5,1,0)(1,1,1)(2,1,1)', 'path', 'r', 0, 'c0', 7, 'c', 14, 'b', 15, 'P1', 13, 'rw', True, 'after the stop')
+EX (20, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,2,0)(5,1,0)(5,0,0)(6,1,0)(3,2,0)(4,2,0)(5,1,0)(1,1,1)(2,1,1)', 'path', 'r', 0, 'c0', 7, 'c', 15, 'b', 16, 'P1', 9, 'rw', True, 'after the stop')
+EX (19, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,2,0)(5,1,0)(5,1,0)(3,2,0)(4,2,0)(5,1,0)(1,1,1)(2,1,1)', 'path', 'r', 0, 'c0', 7, 'c', 14, 'b', 15, 'P1', 9, 'rw', True, 'after the stop')
+set beamB_l15.pkl matrices 2449431
+741 all counted children below c0: P1(b) above; row2(b) 0; field False
+90 all counted children below c0: P1(b) between; row2(b) 0; field False
+279 all counted children below c0: P1(b) c; row2(b) 0; field True
+230 all counted children below c0: P1(b) c; row2(b) 1; field True
+7494 all counted children below c0: P1(b) r; row2(b) 0; field True
+4 path: after the stop; P1(b) between; row2(b) 0; rewrites True; field False
+2 path: after the stop; P1(b) c; row2(b) 0; rewrites False; field True
+2 path: after the stop; P1(b) c; row2(b) 0; rewrites True; field True
+2 path: after the stop; P1(b) c; row2(b) 1; rewrites False; field True
+1 path: after the stop; P1(b) c; row2(b) 1; rewrites True; field True
+275 path: after the stop; P1(b) r; row2(b) 0; rewrites False; field True
+50 path: after the stop; P1(b) r; row2(b) 0; rewrites True; field True
+4 path: chain (rewrites); P1(b) between; row2(b) 0; rewrites True; field False
+7 path: chain (rewrites); P1(b) c; row2(b) 0; rewrites True; field True
+369 path: chain (rewrites); P1(b) c; row2(b) 1; rewrites True; field True
+62 path: chain (rewrites); P1(b) r; row2(b) 0; rewrites True; field True
+2 path: the stop; P1(b) c; row2(b) 0; rewrites False; field True
+6405 path: the stop; P1(b) c; row2(b) 1; rewrites False; field True
+364 path: the stop; P1(b) r; row2(b) 0; rewrites False; field True
+17 the stop: b = q - 1 False; P1(b) = c False; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+6407 the stop: b = q - 1 False; P1(b) = c True; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+347 the stop: b = q - 1 True; P1(b) = c False; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+EX (18, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,0,0)(2,1,1)(3,1,1)(4,0,0)(3,1,1)(3,1,0)(4,2,0)(5,2,0)(6,1,0)(2,1,1)(3,1,1)', 'path', 'r', 7, 'c0', 8, 'c', 13, 'b', 14, 'P1', 12, 'rw', True, 'chain (rewrites)')
+EX (19, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,0,0)(2,1,1)(3,1,1)(4,0,0)(3,1,1)(3,1,0)(4,2,0)(5,2,0)(6,1,0)(2,1,1)(3,1,1)(3,1,1)', 'path', 'r', 7, 'c0', 8, 'c', 13, 'b', 14, 'P1', 12, 'rw', True, 'chain (rewrites)')
+EX (20, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,0,0)(2,1,1)(3,1,1)(4,0,0)(3,1,1)(3,1,0)(4,2,0)(5,2,0)(6,1,0)(2,1,1)(3,1,1)(3,1,1)(3,1,1)', 'path', 'r', 7, 'c0', 8, 'c', 13, 'b', 14, 'P1', 12, 'rw', True, 'chain (rewrites)')
+EX (20, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,0,0)(2,1,1)(3,1,1)(4,0,0)(3,1,1)(3,1,0)(4,2,0)(5,2,0)(6,1,0)(2,1,1)(3,1,1)(4,0,0)(3,1,1)', 'path', 'r', 7, 'c0', 8, 'c', 13, 'b', 14, 'P1', 12, 'rw', True, 'chain (rewrites)')
+set ext1x_t2.pkl matrices 225514
+1476 all counted children below c0: P1(b) r; row2(b) 0; field True
+1476 path: the stop; P1(b) c; row2(b) 1; rewrites False; field True
+1476 the stop: b = q - 1 False; P1(b) = c True; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+set expP_t2_C.pkl matrices 92388
+92402 all counted children below c0: P1(b) r; row2(b) 0; field True
+10 path: after the stop; P1(b) r; row2(b) 0; rewrites False; field True
+32 path: chain (rewrites); P1(b) c; row2(b) 1; rewrites True; field True
+92356 path: the stop; P1(b) c; row2(b) 1; rewrites False; field True
+32 path: the stop; P1(b) r; row2(b) 0; rewrites False; field True
+92356 the stop: b = q - 1 False; P1(b) = c True; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+32 the stop: b = q - 1 True; P1(b) = c False; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+set std_b.pkl matrices 7410825
+5834 all counted children below c0: P1(b) above; row2(b) 0; field False
+1611 all counted children below c0: P1(b) between; row2(b) 0; field False
+3422 all counted children below c0: P1(b) c; row2(b) 0; field True
+4223 all counted children below c0: P1(b) c; row2(b) 1; field True
+31214 all counted children below c0: P1(b) r; row2(b) 0; field True
+12 path: after the stop; P1(b) between; row2(b) 0; rewrites False; field False
+140 path: after the stop; P1(b) between; row2(b) 0; rewrites True; field False
+163 path: after the stop; P1(b) c; row2(b) 0; rewrites False; field True
+256 path: after the stop; P1(b) c; row2(b) 0; rewrites True; field True
+44 path: after the stop; P1(b) c; row2(b) 1; rewrites False; field True
+403 path: after the stop; P1(b) c; row2(b) 1; rewrites True; field True
+5832 path: after the stop; P1(b) r; row2(b) 0; rewrites False; field True
+2095 path: after the stop; P1(b) r; row2(b) 0; rewrites True; field True
+1 path: chain (rewrites); P1(b) between; row2(b) 0; rewrites True; field False
+5 path: chain (rewrites); P1(b) c; row2(b) 0; rewrites True; field True
+579 path: chain (rewrites); P1(b) c; row2(b) 1; rewrites True; field True
+130 path: chain (rewrites); P1(b) r; row2(b) 0; rewrites True; field True
+2 path: the stop; P1(b) c; row2(b) 0; rewrites False; field True
+22816 path: the stop; P1(b) c; row2(b) 1; rewrites False; field True
+540 path: the stop; P1(b) r; row2(b) 0; rewrites False; field True
+5 the stop: b = q - 1 False; P1(b) = c False; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+22818 the stop: b = q - 1 False; P1(b) = c True; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+535 the stop: b = q - 1 True; P1(b) = c False; P1(q - 1) = r True; row2(q - 1) 0; upg(q - 1) = q True
+EX (12, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,2,0)(5,1,0)(1,1,1)(2,1,1)', 'path', 'r', 0, 'c0', 4, 'c', 7, 'b', 8, 'P1', 6, 'rw', True, 'after the stop')
+EX (14, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,2,0)(5,1,0)(4,2,0)(5,1,0)(1,1,1)(2,1,1)', 'path', 'r', 0, 'c0', 4, 'c', 7, 'b', 10, 'P1', 6, 'rw', False, 'after the stop')
+EX (13, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,2,0)(5,1,0)(5,1,0)(1,1,1)(2,1,1)', 'path', 'r', 0, 'c0', 4, 'c', 7, 'b', 8, 'P1', 6, 'rw', True, 'after the stop')
+EX (14, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,0)(4,2,0)(5,1,0)(6,0,0)(5,1,0)(1,1,1)(2,1,1)', 'path', 'r', 0, 'c0', 4, 'c', 7, 'b', 8, 'P1', 6, 'rw', True, 'after the stop')
