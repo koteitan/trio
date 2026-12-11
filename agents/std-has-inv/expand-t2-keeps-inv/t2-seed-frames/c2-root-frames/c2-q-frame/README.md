@@ -23,7 +23,7 @@ Lean: `C2QCutB`, `colLe_antisymm`, `sibColW_far`, `c2_lo_zero`, `c2QCutA_of_B`, 
 ## Tree
 
 - ✅ [bump-only](bump-only/README.md) — every standard matrix: a bump child whose child reaches the row 1 of its parent is the only child of the parent (`BumpOnly`)
-- 🚨 [c2-chain-path](c2-chain-path/README.md) — case C2: if `c₀` is not topped, the path from `c₀` down to `q − 1` is counted links only (whose targets other than `q − 1` have counted children), and at a high last summand with earlier counted children the last of them has the subscript of the target (`C2ChainPathR14`)
+- 🚨 [c2-chain-path](c2-chain-path/README.md) — case C2: if `c₀` is not topped, the path from `c₀` down to `q − 1` is counted links only (whose targets other than `q − 1` have counted children), and at a high last summand with earlier counted children the last of them has the subscript of the target (`C2ChainPathR14`; the top theorems take `C2ChainPathR15`, where the part on the targets is proved)
 
 ## Points
 
