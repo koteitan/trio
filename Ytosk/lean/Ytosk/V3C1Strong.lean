@@ -86,7 +86,8 @@ theorem c1_drop_dep {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std 
     (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q]) (hun : upg M (r + L - 1) = none)
     {τ : Valn} (hτ : Cons (M.take (r + L)) τ) (hG' : Good3 (M.take (r + L)) τ)
     (hRk' : Rk (M.take (r + L)) rk)
-    (hAbs : ∀ i, i < r + L → i ≠ q → entry M 1 i ≠ 0 → entry M 2 i ≠ 0 → WfAbsW.AbsAt M (M.take (r + L)) ρ τ i) :
+    (hAbs : ∀ i, i < r + L → i ≠ q → DepS M (SVq q) false i → entry M 1 i ≠ 0 → entry M 2 i ≠ 0 →
+      WfAbsW.AbsAt M (M.take (r + L)) ρ τ i) :
     (∀ b i, DepS M (SVq q) b i → i < r + L → Lhd z (valB τ b i) (valB ρ b i)) ∧
     (∀ i, i < r + L → (¬ DepS M (SVq q) true i → τ.o i = ρ.o i) ∧
       (¬ DepS M (SVq q) false i → τ.v i = ρ.v i)) := by
@@ -254,7 +255,45 @@ theorem c1_drop_dep {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std 
       rw [show succ Sp = app Sp one from rfl, h2'] at hltM ⊢
       have := single_between (mem_summands hs) hnT hltM
       rw [this, ← h1', ← h2']; exact hl
-    · exact hAbs i hi hiq h1 h2
+    · by_cases hDi : DepS M (SVq (r + qp)) false i
+      · exact hAbs i hi hiq hDi h1 h2
+      · -- off `D` the bump terms agree, so the premise is empty
+        intro s _ _ hnT hltM
+        exfalso; apply hnT
+        have hbW : bumpW (M.take (r + L)) τ i = bumpW M ρ i := by
+          unfold bumpW
+          rw [hchN i hi hiq]
+          congr 3
+          apply List.map_congr_left
+          intro d hd
+          have hdM := hd
+          have hpd : par M 0 d = some i := (mem_children_iff.mp hd).2
+          have hdx : d < r + L := by
+            have := (mem_children hd).2
+            by_contra h'
+            have hdx' : d = r + L := by omega
+            rw [hdx', hq] at hpd
+            exact hiq (Option.some.inj hpd).symm
+          apply bumpTerm_eq_of
+          · rw [hcolN d hdx, hbumpN i hi]
+          · intro hb
+            have hdq : d ≠ r + qp := by
+              intro hdq; rw [hdq] at hb hpd
+              rw [hpq0] at hpd
+              have hir : i = r := (Option.some.inj hpd).symm
+              rw [hir] at hb; exact Tqb hb
+            rw [hchN d hdx hdq]
+            apply List.map_congr_left
+            intro e he
+            have hex : e < r + L := by
+              have := (mem_children he).2
+              by_contra h'
+              have hex' : e = r + L := by omega
+              have h'' := (mem_children_iff.mp he).2
+              rw [hex', hq] at h''
+              exact hdq (Option.some.inj h'').symm
+            exact (hoff e hex).1 (fun hDe => hDi (DepS.vbump h1 h2 hdM hb he hDe))
+        rw [hbW]; exact hltM
   refine ⟨?_, hoff⟩
   apply deps_lhd_gen (S := SVq (r + qp)) (bnd := r + L) I.cons I.good hτ hG' I.rank (by omega) (by rw [hlT])
     I.fc I.vs I.td I.kd hoff
@@ -344,7 +383,8 @@ theorem c1_drop_strong {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : S
     (hncl : ¬ ∃ Lc, CL M r = Lc ++ [q]) (hun : upg M (r + L - 1) = none)
     {τ : Valn} (hτ : Cons (M.take (r + L)) τ) (hG' : Good3 (M.take (r + L)) τ)
     (hRk' : Rk (M.take (r + L)) rk)
-    (hAbs : ∀ i, i < r + L → i ≠ q → entry M 1 i ≠ 0 → entry M 2 i ≠ 0 → WfAbsW.AbsAt M (M.take (r + L)) ρ τ i) :
+    (hAbs : ∀ i, i < r + L → i ≠ q → DepS M (SVq q) false i → entry M 1 i ≠ 0 → entry M 2 i ≠ 0 →
+      WfAbsW.AbsAt M (M.take (r + L)) ρ τ i) :
     ∀ i, i < r + L → LhdE (τ.v i) (ρ.v i) ∧ LhdE (τ.o i) (ρ.o i) := by
   obtain ⟨hdep, hoff⟩ := c1_drop_dep hM hS0 I hlen hr hq hqr hncl hun hτ hG' hRk' hAbs
   intro i hi
@@ -413,12 +453,12 @@ def C1ArgChZ2 (M : Mat) (ρ : Valn) : Prop :=
     ∀ τ, Cons (M.take (r + L)) τ → ArgChZ2 (M.take (r + L)) M τ ρ r
 
 /-- **Residual (t2, C1):** the absorption of the drop `M.take x` (`AbsWN`, the hypothesis of `deps_lhd_gen`) at the
-columns other than `q` (at `q` it is proved in `c1_drop_dep`). -/
+columns of `D = DepS M {v(q)}` other than `q` (at `q` it is proved in `c1_drop_dep`, and off `D` the bump terms agree). -/
 def C1AbsW (M : Mat) (ρ : Valn) : Prop :=
   ∀ r L, r + L + 1 = M.length → par M 2 (r + L) = some r →
     ∀ q, par M 0 (r + L) = some q → q ≠ r → (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = none →
-    ∀ τ, Cons (M.take (r + L)) τ → ∀ i, i < r + L → i ≠ q → entry M 1 i ≠ 0 → entry M 2 i ≠ 0 →
-      WfAbsW.AbsAt M (M.take (r + L)) ρ τ i
+    ∀ τ, Cons (M.take (r + L)) τ → ∀ i, i < r + L → i ≠ q → DepS M (SVq q) false i →
+      entry M 1 i ≠ 0 → entry M 2 i ≠ 0 → WfAbsW.AbsAt M (M.take (r + L)) ρ τ i
 
 /-- **`C1ArgChZ` from `C1ArgChZ2` and `C1AbsW`** (`c1_drop_strong`, `argZ_of_Z2`). -/
 theorem c1ArgChZ_of_Z2 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) (h : C1ArgChZ2 M ρ)
