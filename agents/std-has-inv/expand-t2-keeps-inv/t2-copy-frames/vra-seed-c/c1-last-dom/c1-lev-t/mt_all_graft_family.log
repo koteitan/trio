@@ -1,0 +1,25 @@
+set /home/koteitan/proofs/trio/tmp/inv/graft_family.pkl matrices 162926
+1451 C1 frame (above r): same B True, same v(k) True, rewrites in M False, in T False
+2559 C1 frame (above r): same B True, same v(k) True, rewrites in M True, in T True
+3510 C1 frame (at r): same B True, same v(k) True, rewrites in M False, in T False
+2293 C1 frame (at r): same B True, same v(k) True, rewrites in M True, in T True
+5806 C1 matrices
+2 C2 frame (above r): same B True, same v(k) True, rewrites in M False, in T False
+6 C2 frame (above r): same B True, same v(k) True, rewrites in M True, in T True
+4 C2 frame (at r): same B True, same v(k) True, rewrites in M False, in T False
+4 C2 frame (at r): same B True, same v(k) True, rewrites in M True, in T True
+8 C2 matrices
+13208 q = r frame (above r): same B True, same v(k) True, rewrites in M False, in T False
+3748 q = r frame (above r): same B True, same v(k) True, rewrites in M True, in T False
+9333 q = r frame (above r): same B True, same v(k) True, rewrites in M True, in T True
+31681 q = r frame (at r): same B True, same v(k) True, rewrites in M False, in T False
+8363 q = r frame (at r): same B True, same v(k) True, rewrites in M True, in T False
+8309 q = r frame (at r): same B True, same v(k) True, rewrites in M True, in T True
+48357 q = r matrices
+11109 q last counted frame (above r): same B True, same v(k) True, rewrites in M False, in T False
+12218 q last counted frame (above r): same B True, same v(k) True, rewrites in M True, in T True
+15997 q last counted frame (at r): same B True, same v(k) True, rewrites in M False, in T False
+17182 q last counted frame (at r): same B True, same v(k) True, rewrites in M True, in T True
+33180 q last counted matrices
+EX q = r frame (above r): same B True, same v(k) True, rewrites in M True, in T False (14, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,0,0)(4,0,0)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(3,2,1)', 0, 4)
+EX q = r frame (at r): same B True, same v(k) True, rewrites in M True, in T False (7, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)', 4, 5)
