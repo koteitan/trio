@@ -1,0 +1,8 @@
+# beam24_l21.pkl: the 132,058 matrices of 21 to 24 columns of c1-lit-untop/gen_beam.py '(0,0,0)(1,1,1)' 24 3 1500 13 (2026-12-11)
+set beam24_l21.pkl matrices 132058
+545 C1 anyanc frame (above r): same B True, same v(k) True, rewrites in M False, in T False
+522 C1 anyanc frame (above r): same B True, same v(k) True, rewrites in M True, in T True
+251 C1 anyanc frame (at r): same B True, same v(k) True, rewrites in M False, in T False
+24 C1 anyanc frame (at r): same B True, same v(k) True, rewrites in M True, in T True
+173 C1 anyanc: uncounted in M (above r)
+280 C1 matrices
