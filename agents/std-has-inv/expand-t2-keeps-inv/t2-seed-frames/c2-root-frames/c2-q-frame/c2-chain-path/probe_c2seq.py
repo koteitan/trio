@@ -2,7 +2,8 @@
 with d the counted child of r before c0: is seq(d) = seq(c0) (seq(i) = the columns of the row-0 subtree of i), split by
 the premise of RootHiSame ('high': CL(c0) nonempty and the last summand of arg o(c0) at least Omega_{v(c0)+1}), by
 |CL(r)| >= 2, and by whether seq(q) is a proper prefix of seq(c0).  At the roots with |CL(r)| >= 2, also how seq(c0) differs from
-seq(d) ('offset 1' means offset >= 1), and whether the counted children of r before c0 have equal subtrees.
+seq(d) ('offset 1' means offset >= 1), and whether the counted children of r before c0 have equal subtrees; and the
+shape S(b) of mode P of probe_hiwhy.py (CL(b) = [lc], upg(lc) = b, P_1 of the last counted child of lc is lc) at c0 and d.
 usage: nice -n 15 python3 probe_c2seq.py SET.pkl"""
 import sys, os, pickle, collections
 H = os.path.dirname(os.path.abspath(__file__))
@@ -47,5 +48,10 @@ for M in ms:
                 min(i, 1), 'smaller' if sc[i] < sd[i] else 'larger (FAIL of SibSubDec)', [k for k in range(3) if sc[i][k] != sd[i][k]][0])
         same = all(M[a:end(a)] == M[cl[0]:end(cl[0])] for a in cl[:-1])
         cnt['  root with |CL(r)| >= 2: high %s; %s; the counted children of r before c0 all equal %s' % (high, rel, same)] += 1
+        def S(b):
+            clb = C.CL(b)
+            if len(clb) != 1 or C.upg(clb[0]) != b: return False
+            cll = C.CL(clb[0]); return bool(cll) and C.e.par(1, cll[-1]) == clb[0]
+        cnt['  root with |CL(r)| >= 2: high %s; seq(d) = seq(c0) %s; S(c0) %s; S(d) %s' % (high, sd == sc, S(c0), S(cl[-2]))] += 1
 print('set', f.split('/')[-1], 'matrices', len(ms), 'C2', nc2)
 for k, v in sorted(cnt.items()): print(v, k)
