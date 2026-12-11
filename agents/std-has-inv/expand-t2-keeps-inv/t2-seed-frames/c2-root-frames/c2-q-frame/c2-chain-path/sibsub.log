@@ -68,3 +68,23 @@ set the eight C2 files matrices 29035 C2 29034
 250   root with |CL(r)| >= 2: high False; seq(d) = seq(c0) False; S(c0) False; S(d) True
 12736   root with |CL(r)| >= 2: high False; seq(d) = seq(c0) True; S(c0) False; S(d) False
 1121   root with |CL(r)| >= 2: high True; seq(d) = seq(c0) True; S(c0) True; S(d) True
+# 2026-12-11: probe_sibsub.py on beamB_unt, beam_s_l15 (stride 1), descA_l15 (stride 10), beamB_l15 (stride 20); no EX lines
+set beamB_unt.pkl stride 1 matrices 599
+2797 SibSubDec: seq(b) < seq(a)
+1382 SibSubDec: seq(b) = seq(a)
+5 high, a child after b: seq(b) = seq(d) False; v(d) = v(b) False; consecutive children False
+set beam_s_l15.pkl stride 1 matrices 259286
+1097639 SibSubDec: seq(b) < seq(a)
+364690 SibSubDec: seq(b) = seq(a)
+16 high, a child after b: seq(b) = seq(d) False; v(d) = v(b) False; consecutive children False
+59 high, a child after b: seq(b) = seq(d) False; v(d) = v(b) False; consecutive children True
+set descA_l15.pkl stride 10 matrices 122920
+597224 SibSubDec: seq(b) < seq(a)
+220337 SibSubDec: seq(b) = seq(a)
+77 high, a child after b: seq(b) = seq(d) False; v(d) = v(b) False; consecutive children False
+10 high, a child after b: seq(b) = seq(d) False; v(d) = v(b) False; consecutive children True
+set beamB_l15.pkl stride 20 matrices 122472
+482830 SibSubDec: seq(b) < seq(a)
+235481 SibSubDec: seq(b) = seq(a)
+17 high, a child after b: seq(b) = seq(d) False; v(d) = v(b) False; consecutive children False
+1 high, a child after b: seq(b) = seq(d) False; v(d) = v(b) False; consecutive children True
