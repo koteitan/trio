@@ -1,0 +1,111 @@
+tmp/wf/WfInvX/audit.py on the gen_beam sets of c1-lit-untop, matrices of 15 to 20 columns (2026-12-11)
+sets: beam_s (from SRO), descA, beamB (from prefixes of the trace of the C1UntopLinks counterexample)
+shard beam_s_l15.pkl 0 200000 {'adw.fail': 4, 'tplow.fail': 7}
+shard beam_s_l15.pkl 200000 59286 {'adw.fail': 1, 'tplow.fail': 2}
+shard descA_l15.pkl 0 200000 {}
+shard descA_l15.pkl 200000 200000 {}
+shard descA_l15.pkl 400000 200000 {}
+shard descA_l15.pkl 600000 200000 {}
+shard descA_l15.pkl 800000 200000 {}
+shard descA_l15.pkl 1000000 200000 {}
+shard descA_l15.pkl 1200000 29199 {}
+shard beamB_l15.pkl 0 200000 {'adw.fail': 2, 'tplow.fail': 4}
+shard beamB_l15.pkl 200000 200000 {}
+shard beamB_l15.pkl 400000 200000 {'adw.fail': 3, 'auwl.fail': 1, 'tplow.fail': 4}
+shard beamB_l15.pkl 600000 200000 {'adw.fail': 1, 'tplow.fail': 2}
+shard beamB_l15.pkl 800000 200000 {'adw.fail': 1, 'tplow.fail': 1}
+shard beamB_l15.pkl 1000000 200000 {}
+shard beamB_l15.pkl 1200000 200000 {}
+shard beamB_l15.pkl 1400000 200000 {}
+shard beamB_l15.pkl 1600000 200000 {}
+shard beamB_l15.pkl 1800000 200000 {}
+shard beamB_l15.pkl 2000000 200000 {}
+shard beamB_l15.pkl 2200000 200000 {'adw.fail': 1, 'auwl.fail': 1, 'tplow.fail': 1}
+shard beamB_l15.pkl 2400000 49431 {'adw.fail': 2, 'tplow.fail': 4}
+matrices 3937916
+12172750 BumpE2.cases
+3937916 BumpE2.mats
+8323440 BumpLeaf.cases
+3937916 BumpLeaf.mats
+3937916 E00.cases
+3937916 E00.mats
+76015067 R01.cases
+3937916 R01.mats
+71303476 R0P.cases
+3937916 R0P.mats
+76015067 R12.cases
+3937916 R12.mats
+71303476 R1S.cases
+3937916 R1S.mats
+31994682 RowJ.cases
+3937916 RowJ.mats
+23976906 SibDec.cases
+3937916 SibDec.mats
+3462091 UAB.cases
+1564790 UAB.mats
+6568158 UAT.cases
+2660966 UAT.mats
+30137850 Z1C.cases
+3937916 Z1C.mats
+76015067 Z2.cases
+3937916 Z2.mats
+53697 adn.cases
+48305 adn.mats
+61616 ads.cases
+52177 ads.mats
+39726 adw.cases
+15 adw.fail
+15 adw.fmats
+34225 adw.mats
+3228 aus.cases
+3227 aus.mats
+1107 auw0.cases
+1107 auw0.mats
+2089 auwl.cases
+2 auwl.fail
+2 auwl.fmats
+2089 auwl.mats
+76015067 cons.cases
+3937916 cons.mats
+10097171 fc.cases
+3660455 fc.mats
+3551706 fc3.cases
+2106226 fc3.mats
+54701599 fo.cases
+3937916 fo.mats
+76015067 good.cases
+3937916 good.mats
+3937916 input
+12172750 kd.cases
+3937916 kd.mats
+255766 ph.cases
+245260 ph.mats
+3937916 rank.cases
+3937916 rank.mats
+3937916 rootP.cases
+3937916 rootP.mats
+4711591 rootS.cases
+3937916 rootS.mats
+31994682 td.cases
+3937916 td.mats
+4397220 tp1.cases
+1939555 tp1.mats
+1856046 tp1w.cases
+923440 tp1w.mats
+87493 tplon.cases
+45543 tplon.mats
+185261 tplos.cases
+107824 tplos.mats
+150375 tplow.cases
+25 tplow.fail
+15 tplow.fmats
+81495 tplow.mats
+127054 trigs.cases
+127054 trigs.mats
+3208059 vra.cases
+678613 vra.mats
+54701599 vs.cases
+3937916 vs.mats
+EX adw 15 (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,0,0)(4,0,0)(3,0,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)
+EX auwl 20 (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,0,0)(3,0,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)
+EX tplow 15 (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,0,0)(4,0,0)(4,0,0)(3,0,0)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)

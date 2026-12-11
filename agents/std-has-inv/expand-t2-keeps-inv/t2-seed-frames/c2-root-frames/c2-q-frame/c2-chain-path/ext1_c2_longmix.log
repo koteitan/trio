@@ -1,0 +1,3 @@
+set /tmp/claude-1000/s/262708010994/scratchpad/longmix.pkl matrices 60000 distinct standard C2 untopped 0
+93 C2 untopped JUMP candidates
+26052 C2 untopped nojump candidates
