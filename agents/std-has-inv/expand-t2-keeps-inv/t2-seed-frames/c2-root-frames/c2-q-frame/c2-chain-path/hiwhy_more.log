@@ -103,3 +103,5 @@ distinct matrices 3967
 3 root: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True; upg(lc) = c0 True; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) True; CL(lc) != [] True; P_1(last counted child of lc) = lc False; arg(c0) = arg(lc) False; |CL(c0)| 3
 5 root: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True; upg(lc) = c0 True; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) True; CL(lc) != [] True; P_1(last counted child of lc) = lc True; arg(c0) = arg(lc) False; |CL(c0)| 2
 34 root: high True; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) False; upg(lc) = c0 True; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) True; CL(lc) != [] True; P_1(last counted child of lc) = lc True; arg(c0) = arg(lc) True; |CL(c0)| 1
+# 2026-12-11: third generation: ext1_c2.py on the 3,434 prefixes of ext1_c2_gen2.json not used in the second generation
+set ext1pre3.pkl matrices 3434 distinct standard C2 untopped 0
