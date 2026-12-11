@@ -2,7 +2,7 @@
 **Copied subtrees have the same values** (2026-12-11).
 
 Two blocks of columns `x + t` and `y + t` (`t < s`) are copies (`SubCopy`) when they have the same columns, the
-children of `x + t` and `y + t` are the same offsets inside the block, `isUpg` and `topped` agree, and `P_1` and the
+children of `x + t` and `y + t` are the same offsets inside the block, `isUpg` agrees, and `P_1` and the
 upgrade target correspond (`Corr`: the same column, or the same offset inside the block).  Then `o` and `v` agree at
 every offset (`subCopy_val`), by induction on a bound of the ranks `rk` (`Rk`): every dependency of `o(i)` and
 `v(i)` has a smaller rank and stays inside the copy at the same offset or goes to the same column.
@@ -31,7 +31,6 @@ structure SubCopy (M : Mat) (x y s : Nat) : Prop where
   ch : ∀ t, t < s → ∃ L : List Nat, (∀ u ∈ L, u < s) ∧
     children M (x + t) = L.map (x + ·) ∧ children M (y + t) = L.map (y + ·)
   isUpg : ∀ t, t < s → isUpg M (x + t) = isUpg M (y + t)
-  topped : ∀ t, t < s → topped M (x + t) = topped M (y + t)
   p1 : ∀ t, t < s → Corr x y s (par M 1 (x + t)) (par M 1 (y + t))
   upg : ∀ t, t < s → Corr x y s (upg M (x + t)) (upg M (y + t))
 
@@ -48,6 +47,19 @@ theorem entry_eq_of_col {M : Mat} {i j : Nat} (h : col M i = col M j) (k : Nat) 
 theorem bump_eq_of_col {M : Mat} {i j : Nat} (h : col M i = col M j) : bump M i = bump M j := by
   unfold bump
   rw [entry_eq_of_col h 0 (by omega), entry_eq_of_col h 1 (by omega)]
+
+/-- `topped` agrees on copies (the last child is at the same offset, with the same column). -/
+theorem SubCopy.topped_eq {M : Mat} {x y s : Nat} (h : SubCopy M x y s) {t : Nat} (ht : t < s) :
+    topped M (x + t) = topped M (y + t) := by
+  obtain ⟨L, hL, hcx, hcy⟩ := h.ch t ht
+  unfold topped
+  rw [hcx, hcy, List.getLast?_map, List.getLast?_map]
+  cases hl : L.getLast? with
+  | none => rfl
+  | some u =>
+    have hu := hL u (List.mem_of_getLast? hl)
+    simp only [Option.map_some]
+    rw [h.col u hu, bump_eq_of_col (h.col t ht)]
 
 /-- The induction hypothesis: agreement below the rank bound `K`. -/
 def CopyIH (ρ : Valn) (rk : Bool → Nat → Nat) (x y s K : Nat) : Prop :=
@@ -154,7 +166,7 @@ theorem subCopy_o_step {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hC : C
     have hbuy : ¬ col M (y + u) = bump M (y + t) := by rw [← hcu, ← hb]; exact hbu
     rw [if_neg hbu, if_neg hbuy]
     have hiu := h.isUpg u hus
-    have htp := h.topped u hus
+    have htp := h.topped_eq hus
     by_cases hut : isUpg M (x + u) = true ∧ topped M (x + u) = true
     · have huty : isUpg M (y + u) = true ∧ topped M (y + u) = true := by rw [← hiu, ← htp]; exact hut
       rw [if_pos hut, if_pos huty]
