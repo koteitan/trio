@@ -1,0 +1,7 @@
+matrices 599
+599 C1 matrices
+155 frame: B_T == B_N True, v(k) <= V False, rewrites in N False
+178 frame: B_T == B_N True, v(k) <= V True, rewrites in N False
+35 frame: B_T == B_N True, v(k) <= V True, rewrites in N True
+35 rewriting frame: B < X1 True, B < Y True, B < XM True, Y <= XM True
+EX rewriting frame: B < X1 True, B < Y True, B < XM True, Y <= XM True (17, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(4,2,1)(4,2,0)(5,2,0)(4,2,0)(3,2,1)(4,2,1)', 7, 8)
