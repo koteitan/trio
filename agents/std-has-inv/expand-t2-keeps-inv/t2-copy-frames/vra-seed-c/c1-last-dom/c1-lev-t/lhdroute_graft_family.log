@@ -1,0 +1,9 @@
+set graft_family.pkl matrices 162926
+5806 C1: Lhd z X1 XM True, LhdE o_T(r) o_M(r) True
+4130 above r, rewrites in M: y_T vs y_M Lhd, s_T = s_M True, rewrites in T True, undominated level of y_T over B False
+15340 above r, rewrites in M: y_T vs y_M Lhd, s_T = s_M True, rewrites in T True, undominated level of y_T over B True
+2293 at r, rewrites in M: y_T vs y_M Lhd, s_T = s_M True, rewrites in T True, undominated level of y_T over B True
+EX C1: Lhd z X1 XM True, LhdE o_T(r) o_M(r) True (6, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)')
+EX above r, rewrites in M: y_T vs y_M Lhd, s_T = s_M True, rewrites in T True, undominated level of y_T over B False (19, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,1)(3,2,1)(3,2,0)(4,3,1)(5,3,1)(6,3,0)(4,3,1)(5,3,1)', 7, 11)
+EX above r, rewrites in M: y_T vs y_M Lhd, s_T = s_M True, rewrites in T True, undominated level of y_T over B True (18, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(4,2,1)', 0, 7)
+EX at r, rewrites in M: y_T vs y_M Lhd, s_T = s_M True, rewrites in T True, undominated level of y_T over B True (14, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)', 7, 8)

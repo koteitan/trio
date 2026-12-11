@@ -1,0 +1,7 @@
+set /home/koteitan/proofs/trio/tmp/inv/graft_family.pkl matrices 162926
+12270 C1 anyanc frame (above r): same B True, same v(k) True, rewrites in M False, in T False
+19470 C1 anyanc frame (above r): same B True, same v(k) True, rewrites in M True, in T True
+3510 C1 anyanc frame (at r): same B True, same v(k) True, rewrites in M False, in T False
+2293 C1 anyanc frame (at r): same B True, same v(k) True, rewrites in M True, in T True
+17146 C1 anyanc: uncounted in M (above r)
+5806 C1 matrices
