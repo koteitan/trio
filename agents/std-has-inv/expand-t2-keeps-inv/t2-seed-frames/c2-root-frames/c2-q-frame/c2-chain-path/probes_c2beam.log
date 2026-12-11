@@ -1,0 +1,59 @@
+distinct matrices 49
+49 m = 1, middle children uncounted upgrade targets and topped True, c0 topped False, every block BumpOne-shaped False, q - 1 below c0 True
+EX m = 1, middle children uncounted upgrade targets and topped True, c0 topped False, every block BumpOne-shaped False, q - 1 below c0 True (21, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,2,0)(6,2,0)(6,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (8, 17, 9, [9, 17]))
+exit=0
+files ['c2beam_c2.json'] distinct matrices 49 nmax 3
+49 C2 matrices
+102 CountSide.earlier: True
+102 CountSide.level: True
+4 CountSide.step: ok (low nonzero, same high)
+98 CountSide.step: ok (no trigger)
+102 CountSide.vSame: True
+98 RootSide.earlier: True
+98 RootSide.ordered: True
+96 RootSide.step: ok (low nonzero, same high)
+2 RootSide.step: ok (no trigger)
+102 Shape.link: counted
+98 Shape: ok
+98 pairs (M, n)
+exit=0
+distinct matrices 49 nmax 3
+2 link with earlier counted children: (I) psi_V(0) < o(d) for all False, X_j >= high part of y_j for all True; (II) same subscript, y_d >= y True
+2 link with earlier counted children: (I) psi_V(0) < o(d) for all True, X_j >= high part of y_j for all True; (II) same subscript, y_d >= y True
+2 link: (A) acc < y -> acc <= P True; (S) t high -> t' high True; t' differs from t in Omega_s', t high False
+2 link: (A) acc < y -> acc <= P True; (S) t high -> t' high True; t' differs from t in argument, t high False
+2 link: acc vs y decided at summand < the first changed summand of y; acc<y True
+2 link: acc vs y decided at summand = the first changed summand of y; acc<y True
+4 link: b count source, sb = sb' True, va = sb, va = sb'; M: acc<y True, psi<psi True; N: acc<y' True, psi<psi True
+98 link: b q-1, sb = sb' False, va = sb, va > sb'; M: acc<y False, psi<psi False; N: acc<y' False, psi<psi False
+4 link: right end: the first changed summand of y is its last True, same number of summands True, that summand high False
+2 root at the cut summand: decided by argument, y_i changes in subscript, p = w, p > w', acc_i<y_i False, acc_i<y'_i False
+2 root with earlier counted children: (I) psi_V(0) < o(d) for all True, X_j >= high part of y_j for all True; (II) same subscript, y_d >= y True
+96 root: (A) acc < y -> acc <= P True; (S) t high -> t' high True; t' differs from t in Omega_s', t high False
+2 root: (A) acc < y -> acc <= P True; (S) t high -> t' high True; t' differs from t in argument, t high False
+2 root: acc vs y decided at summand < the first changed summand of y; acc<y True
+2 root: acc vs y decided at summand = the first changed summand of y; acc<y False
+94 root: acc vs y decided at summand = the first changed summand of y; acc<y True
+2 root: b c0 (root step), sb = sb' True, va < sb, va < sb'; M: acc<y False, psi<psi True; N: acc<y' False, psi<psi True
+96 root: b c0 (root step), sb = sb' True, va < sb, va < sb'; M: acc<y True, psi<psi True; N: acc<y' True, psi<psi True
+98 root: right end: the first changed summand of y is its last True, same number of summands True, that summand high False
+EX link with earlier counted children: (I) psi_V(0) < o(d) for all False, X_j >= high part of y_j for all True; (II) same subscript, y_d >= y True (21, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,2,0)(6,2,0)(6,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 14, 16))
+EX link with earlier counted children: (I) psi_V(0) < o(d) for all True, X_j >= high part of y_j for all True; (II) same subscript, y_d >= y True (32, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,1,0)(6,2,0)(7,2,0)(8,1,0)(9,0,0)(10,1,1)(11,1,1)(11,1,1)(11,1,0)(12,0,0)(9,0,0)(8,1,0)(7,0,0)(4,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 9, 27))
+EX link: (A) acc < y -> acc <= P True; (S) t high -> t' high True; t' differs from t in Omega_s', t high False (21, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,2,0)(6,2,0)(6,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 13, 14))
+EX link: (A) acc < y -> acc <= P True; (S) t high -> t' high True; t' differs from t in argument, t high False (21, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,2,0)(6,2,0)(6,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 9, 13))
+EX link: acc vs y decided at summand < the first changed summand of y; acc<y True (21, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,2,0)(6,2,0)(6,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 13, 14))
+EX link: acc vs y decided at summand = the first changed summand of y; acc<y True (21, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,2,0)(6,2,0)(6,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 9, 13))
+EX link: b count source, sb = sb' True, va = sb, va = sb'; M: acc<y True, psi<psi True; N: acc<y' True, psi<psi True (21, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,2,0)(6,2,0)(6,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 9, 13))
+EX link: b q-1, sb = sb' False, va = sb, va > sb'; M: acc<y False, psi<psi False; N: acc<y' False, psi<psi False (21, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,2,0)(6,2,0)(6,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 14, 16))
+EX link: right end: the first changed summand of y is its last True, same number of summands True, that summand high False (21, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,2,0)(6,2,0)(6,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 9, 13))
+EX root at the cut summand: decided by argument, y_i changes in subscript, p = w, p > w', acc_i<y_i False, acc_i<y'_i False (29, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(6,2,1)(6,2,0)(5,2,1)(6,2,1)(7,1,0)(6,2,1)(6,2,0)(5,2,1)(6,2,1)(7,1,0)(6,2,1)', (2, 14, 20))
+EX root with earlier counted children: (I) psi_V(0) < o(d) for all True, X_j >= high part of y_j for all True; (II) same subscript, y_d >= y True (29, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(6,2,1)(6,2,0)(5,2,1)(6,2,1)(7,1,0)(6,2,1)(6,2,0)(5,2,1)(6,2,1)(7,1,0)(6,2,1)', (2, 14, 20))
+EX root: (A) acc < y -> acc <= P True; (S) t high -> t' high True; t' differs from t in Omega_s', t high False (21, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 11, 12))
+EX root: (A) acc < y -> acc <= P True; (S) t high -> t' high True; t' differs from t in argument, t high False (21, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,2,0)(6,2,0)(6,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 8, 9))
+EX root: acc vs y decided at summand < the first changed summand of y; acc<y True (32, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,1,0)(6,2,0)(7,2,0)(8,1,0)(9,0,0)(10,1,1)(11,1,1)(11,1,1)(11,1,0)(12,0,0)(9,0,0)(8,1,0)(7,0,0)(4,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 8, 9))
+EX root: acc vs y decided at summand = the first changed summand of y; acc<y False (29, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(6,2,1)(6,2,0)(5,2,1)(6,2,1)(7,1,0)(6,2,1)(6,2,0)(5,2,1)(6,2,1)(7,1,0)(6,2,1)', (2, 14, 20))
+EX root: acc vs y decided at summand = the first changed summand of y; acc<y True (21, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,2,0)(6,2,0)(6,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 8, 9))
+EX root: b c0 (root step), sb = sb' True, va < sb, va < sb'; M: acc<y False, psi<psi True; N: acc<y' False, psi<psi True (29, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(4,1,0)(5,2,1)(6,2,1)(7,1,0)(6,2,1)(6,2,0)(5,2,1)(6,2,1)(7,1,0)(6,2,1)(6,2,0)(5,2,1)(6,2,1)(7,1,0)(6,2,1)', (2, 14, 20))
+EX root: b c0 (root step), sb = sb' True, va < sb, va < sb'; M: acc<y True, psi<psi True; N: acc<y' True, psi<psi True (21, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,2,0)(6,2,0)(6,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 8, 9))
+EX root: right end: the first changed summand of y is its last True, same number of summands True, that summand high False (21, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)(4,2,0)(5,2,0)(6,2,0)(6,2,0)(3,2,1)(4,2,1)(5,1,0)(4,2,1)', (2, 8, 9))
+exit=0
