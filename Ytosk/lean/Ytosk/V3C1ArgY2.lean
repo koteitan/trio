@@ -7,6 +7,11 @@ frame of `M` on the chain has `pre = []`), and the trigger in `T` is proved: the
 and `M` (`cl_C`, `cl_take_C`), so the argument of `o_T(b)` is nonzero with the one of `o_M(b)` (`argT_ne_zero_iff`); a
 column of `T` with a nonzero argument keeps its `v` (`new_rewrite_same_v2`), and `v(c)` is kept (`frame_take`).
 `C1ArgChY2`: top theorems `res80`, `res90`.
+
+**`C1ArgChY2` is false** (measured the same day, `probe_x1y2.py` on `descA_unt`): 7 C1 matrices have a rewriting frame
+with earlier counted children, e.g. the 19 columns `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)
+(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(5,1,0)(1,1,1)(2,1,1)` with `r = 0`, `CL_M(r) = [1, 7]`.  So `res80`,
+`res90` take a false hypothesis.  `V3C1ArgY3.lean` allows earlier counted children (`C1ArgChY3`, `res81`, `res91`).
 -/
 import Ytosk.V3C1ArgY
 
