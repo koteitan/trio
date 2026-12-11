@@ -3,12 +3,13 @@
 
 `C1ArgChY3` (`V3C1ArgY3.lean`) asks, at a rewriting frame `(c, b)`, for the shape of the arguments of `b` relative to
 `Ω_{v(b)+1}` (`lo`: the same high part and both low parts nonzero; `hi`: both high).  Here the chain goes on at every
-rewriting frame and ends at the first frame `(c, b)` that does not rewrite in `M` (`nn`), where it asks that `o(b)` is
-`≥ Ω_{v(c)+1}` in `T` exactly when in `M` (`v(c) < v_T(b) ↔ v(c) < v_M(b)`).  The shapes are then proved from below
-(`argY3_of_Z`): at `nn` the argument of `c` is `B + o(b)` in `T` and `M` with the same state `B` (`shape_add_low`,
-`shape_add_high`); at a rewriting frame it is `H(s, arg(b))` with `s = v(b)`, which is high if `v(c) < s`
-(`shape_H_above`) and has the shape of `arg(b)` if `v(c) = s` (`shape_H_eq`).  At a rewriting frame with both arguments
-high `B < arg_T(b)` stays a field.  `C1ArgChZ`: top theorems
+rewriting frame and ends at the first frame `(c, b)` that does not rewrite in `M` (`nn`), where it asks that `c` is the
+row-1 parent of `b` or `v_M(b) ≤ v_M(c)`; then `o(b)` is at least `Ω_{v(c)+1}` in `T` exactly when in `M`
+(`v_par1_lt` in `T`, `PV2.le`).  The shapes are then proved from below (`argY3_of_Z`): at `nn` the argument of `c` is
+`B + o(b)` in `T` and `M` with the same state `B` (`shape_add_low`, `shape_add_high`); at a rewriting frame it is
+`H(s, arg(b))` with `s = v(b)`, which is high if `v(c) < s` (`shape_H_above`) and has the shape of `arg(b)` if
+`v(c) = s` (`shape_H_eq`).  At a rewriting frame with both arguments high, `B < arg_T(b)` is proved when there are no
+earlier counted children (`B = 0`, and `CL_T(b) = CL_M(b) ≠ []`) and stays a field otherwise.  `C1ArgChZ`: top theorems
 `translation_order_res82`, `translation_surj_res92`.
 -/
 import Ytosk.V3C1ArgY3
@@ -27,10 +28,10 @@ inductive ArgChZ (N M : Mat) (τ ρ : Valn) : Nat → Prop
   | nn {c b : Nat} {pre : List Nat} : CL M c = pre ++ [b] →
       (argT N τ b = z → LhdE (τ.v b) (ρ.v b)) →
       ¬ ChTrig (ρ.v c) (spArg (ρ.v c) z (sumN (pre.map ρ.o))) (ρ.v b) (argT M ρ b) →
-      (lt (ρ.v c) (τ.v b) = true ↔ lt (ρ.v c) (ρ.v b) = true) → ArgChZ N M τ ρ c
+      (par M 1 b = some c ∨ ρ.v b ≤ ρ.v c) → ArgChZ N M τ ρ c
   | tt {c b : Nat} {pre : List Nat} : CL M c = pre ++ [b] →
       ChTrig (ρ.v c) (spArg (ρ.v c) z (sumN (pre.map ρ.o))) (ρ.v b) (argT M ρ b) →
-      ((∀ g ∈ summands (argT N τ b), ¬ g < psi (succ (ρ.v b)) z z) →
+      (pre ≠ [] → (∀ g ∈ summands (argT N τ b), ¬ g < psi (succ (ρ.v b)) z z) →
         (∀ g ∈ summands (argT M ρ b), ¬ g < psi (succ (ρ.v b)) z z) →
         lt (spArg (ρ.v c) z (sumN (pre.map ρ.o))) (argT N τ b) = true) →
       ArgChZ N M τ ρ b → ArgChZ N M τ ρ c
@@ -158,10 +159,22 @@ theorem argY3_of_Z :
   intro c h
   induction h with
   | @nil c hM' => intro _ _ _; exact ⟨ArgChY3.nil hM', fun hne => absurd hM' hne⟩
-  | @nn c b pre hM' hrelv hn hlev =>
+  | @nn c b pre hM' hrelv hn hlev0 =>
     intro hrc hc hcq
     refine ⟨ArgChY3.nn hM' hrelv hn, fun _ => ?_⟩
     obtain ⟨hN, hvc, _, hbx, _, hT, hMs⟩ := hframe c b pre hrc hc hcq hM'
+    have hlev : ρ.v c < τ.v b ↔ ρ.v c < ρ.v b := by
+      constructor
+      · intro h; exact lt_of_lt_of_le h (hdrop b hbx).2.le
+      · intro h
+        rcases hlev0 with hp | hle
+        · have hpT : par (M.take (r + L)) 1 b = some c := by rw [par_take M 1 b hbx]; exact hp
+          have hbN : b < (M.take (r + L)).length := by rw [List.length_take]; omega
+          have he : entry (M.take (r + L)) 1 b ≠ 0 := by
+            have := par1_entry_lt hpT; omega
+          rw [← hvc]
+          exact v_par1_lt hτ hG' hRk' _ b c (le_refl _) hbN he hpT
+        · exact absurd hle (not_le.mpr h)
     have hbN : b < (M.take (r + L)).length := by rw [List.length_take]; omega
     have hbM' : b < M.length := by omega
     have hoT : τ.o b = psi (τ.v b) (argT (M.take (r + L)) τ b) z := o_cl_eq hτ hG' hbN
@@ -211,7 +224,15 @@ theorem argY3_of_Z :
     -- the trigger in `T`
     have hBT : lt (spArg (ρ.v c) z (sumN (pre.map ρ.o))) (argT (M.take (r + L)) τ b) = true := by
       rcases hS with ⟨hh', hh⟩ | ⟨hhi, hlo', hlo⟩
-      · exact hhB hh' hh
+      · by_cases hpre : pre = []
+        · subst hpre
+          have hbr : b ≠ r := by
+            have := (mem_children (cl_mem_children (show b ∈ CL M c by rw [hM']; simp))).1; omega
+          have hCLb : CL (M.take (r + L)) b = CL M b := cl_take_C hM hS0 I hlen hr hq hqr hbx hbq hbr
+          have hyT : argT (M.take (r + L)) τ b ≠ z :=
+            (AC2.argT_ne_zero_iff hτ hG' hbN).mpr (by rw [hCLb]; exact hclb)
+          exact lt_z_of_ne' hyT
+        · exact hhB hpre hh' hh
       · exact lo_state_lt hτ hG' I.cons I.good hM' ht hhi hlo' hlo
     have htT := trig_take_of_lt hM hS0 I hlen hr hq hqr hncl hun hτ hG' hRk' hdrop hrc hc hcq hM' ht hBT
     have hyT : argT (M.take (r + L)) τ b ≠ z := ne_z_of_lt hBT
