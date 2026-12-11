@@ -143,3 +143,9 @@ set the eight C2 files matrices 29035
 9 link (a = c0 True): upg at offset last (52 / 63)
 4 link (a = c0 True): upg at offset last (54 / 65)
 1121 root: copy, except that the last column upgrades to the column right after the block on both sides
+# 2026-12-11: probe_bumpblock_upg.py on the eight C2 files
+set the eight C2 files matrices 29035
+1658 bump block, offset inner: both none
+1216 bump block, offset inner: same column, before both blocks True
+1004 bump block, offset last: both none
+125 bump block, offset last: same column, before both blocks True
