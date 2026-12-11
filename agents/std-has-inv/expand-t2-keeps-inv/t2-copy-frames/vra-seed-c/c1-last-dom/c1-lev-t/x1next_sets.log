@@ -1,0 +1,23 @@
+# probe_x1next.py on the three untopped sets (2026-12-11)
+set beam_s_unt.pkl matrices 117
+1 hi: (b,b′) rewrites T True M True; v(b′) vs s: T > M >; o(b′) high T True M True
+1 hi: (b,b′) rewrites T True M True; v(b′) vs s: T eq M eq; o(b′) high T False M False
+9 lo: (b,b′) rewrites T False M False; v(b′) vs s: T < M <; o(b′) high T False M False
+11 lo: (b,b′) rewrites T False M False; v(b′) vs s: T < M eq; o(b′) high T False M False
+3 lo: (b,b′) rewrites T True M True; v(b′) vs s: T eq M eq; o(b′) high T False M False
+set beamB_unt.pkl matrices 599
+2 hi: (b,b′) rewrites T False M False; v(b′) vs s: T > M >; o(b′) high T True M True
+10 hi: (b,b′) rewrites T True M True; v(b′) vs s: T > M >; o(b′) high T True M True
+12 hi: (b,b′) rewrites T True M True; v(b′) vs s: T eq M eq; o(b′) high T False M False
+125 lo: (b,b′) rewrites T False M False; v(b′) vs s: T < M <; o(b′) high T False M False
+177 lo: (b,b′) rewrites T False M False; v(b′) vs s: T < M eq; o(b′) high T False M False
+11 lo: (b,b′) rewrites T False M False; v(b′) vs s: T eq M eq; o(b′) high T False M False
+53 lo: (b,b′) rewrites T True M True; v(b′) vs s: T eq M eq; o(b′) high T False M False
+set descA_unt.pkl matrices 1129
+2 hi: (b,b′) rewrites T False M False; v(b′) vs s: T > M >; o(b′) high T True M True
+3 hi: (b,b′) rewrites T True M True; v(b′) vs s: T > M >; o(b′) high T True M True
+5 hi: (b,b′) rewrites T True M True; v(b′) vs s: T eq M eq; o(b′) high T False M False
+53 lo: (b,b′) rewrites T False M False; v(b′) vs s: T < M <; o(b′) high T False M False
+73 lo: (b,b′) rewrites T False M False; v(b′) vs s: T < M eq; o(b′) high T False M False
+2 lo: (b,b′) rewrites T False M False; v(b′) vs s: T eq M eq; o(b′) high T False M False
+12 lo: (b,b′) rewrites T True M True; v(b′) vs s: T eq M eq; o(b′) high T False M False
