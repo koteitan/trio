@@ -14,6 +14,9 @@ step: inside two blocks of equal columns that are row-0 subtrees, the row-0 pare
   `ch` of `SubCopy`). `filter_range_window` is the list step.
 - `par1_eqBlock`: if moreover `x` and `y` are siblings (`P_0(x) = P_0(y)`), `P_1` of `x + t` and of `y + t` correspond
   (`AC2.Corr`, the field `p1` of `SubCopy`). `climb_eqBlock` is the climb, `climb_fuel` removes the fuel.
+- `par1_eqBlock_up`: the same for blocks whose heads are not siblings but have parents `px`, `py` with equal columns
+  and the same parent, when the head has the row-1 entry of its parent (the bump subtrees of `d` and `c₀`).
+  `climb_eqBlock_up` is the climb.
 - Not done: the field `upg` (at the last column of a block the next column is outside, so it needs facts about the
   columns after the blocks) and `isUpg` (no column outside upgrades into the blocks).
 -/
@@ -231,5 +234,79 @@ theorem par1_eqBlock {M : Mat} {x y s t : Nat} (hB : EqBlock M x y s) (hx : SubB
     rw [climb_fuel (par0_lt M) ok (x + t + 1) (x + y + s + 1) (x + u) (by omega) (by omega),
       climb_fuel (par0_lt M) ok (y + t + 1) (x + y + s + 1) (y + u) (by omega) (by omega)]
     exact climb_eqBlock hB hx hsib hok _ u (by omega)
+
+/-- The climb inside equal blocks whose parents `px`, `py` have the same parent, when the test is the same at `px`
+and `py` and fails at `px` whenever it fails at the head `x` (as for `P_1` under a bump child): the climb ends at the
+same offset or at the same column. -/
+theorem climb_eqBlock_up {M : Mat} {x y s px py : Nat} (hB : EqBlock M x y s) (hx : SubBlock M x s)
+    (hpx : par M 0 x = some px) (hpy : par M 0 y = some py) (hpp : par M 0 px = par M 0 py) {ok : Nat → Bool}
+    (hok : ∀ w, w < s → ok (x + w) = ok (y + w)) (hpo : ok px = ok py) (hpf : ok x = false → ok px = false) :
+    ∀ f w, w < s → AC2.Corr x y s (climb (par M 0) ok f (some (x + w))) (climb (par M 0) ok f (some (y + w)))
+  | 0, _, _ => trivial
+  | f + 1, w, hw => by
+    simp only [climb]
+    rw [← hok w hw]
+    cases hxw : ok (x + w) with
+    | true => exact Or.inr ⟨w, hw, rfl, rfl⟩
+    | false =>
+      simp only [Bool.false_eq_true, if_false]
+      rcases Nat.eq_zero_or_pos w with h0 | h0
+      · subst h0
+        simp only [Nat.add_zero] at hxw ⊢
+        rw [hpx, hpy]
+        cases f with
+        | zero => trivial
+        | succ f =>
+          simp only [climb]
+          rw [← hpo, hpf hxw]
+          simp only [Bool.false_eq_true, if_false]
+          rw [hpp]
+          exact corr_refl x y s _
+      · obtain ⟨u, hu, hux, huy⟩ := par0_block hB hx.2.1 h0 hw
+        rw [hux, huy]
+        exact climb_eqBlock_up hB hx hpx hpy hpp hok hpo hpf f u (by omega)
+
+/-- **`P_1` inside equal blocks under parents with equal columns and the same parent**, when the head has the row-1
+entry of its parent (bump subtrees: `x`, `y` are bump children of `px`, `py`). -/
+theorem par1_eqBlock_up {M : Mat} {x y s t px py : Nat} (hB : EqBlock M x y s) (hx : SubBlock M x s)
+    (hpx : par M 0 x = some px) (hpy : par M 0 y = some py) (hcol : col M px = col M py)
+    (hpp : par M 0 px = par M 0 py) (he1 : entry M 1 x = entry M 1 px) (ht : t < s) :
+    AC2.Corr x y s (par M 1 (x + t)) (par M 1 (y + t)) := by
+  have hp1 : ∀ n, par M 1 n = climb (par M 0) (fun q => decide (entry M 1 q < entry M 1 n)) (n + 1)
+      (par M 0 n) := fun n => rfl
+  have he1t : entry M 1 (x + t) = entry M 1 (y + t) := AC2.entry_eq_of_col (hB t ht) 1 (by omega)
+  have hpe : entry M 1 px = entry M 1 py := AC2.entry_eq_of_col hcol 1 (by omega)
+  rw [hp1, hp1, ← he1t]
+  set ok : Nat → Bool := fun q => decide (entry M 1 q < entry M 1 (x + t)) with hokd
+  have hok : ∀ w, w < s → ok (x + w) = ok (y + w) := by
+    intro w hw
+    simp only [hokd, AC2.entry_eq_of_col (hB w hw) 1 (by omega)]
+  have hpo : ok px = ok py := by simp only [hokd, hpe]
+  have hpf : ok x = false → ok px = false := by
+    intro h; simp only [hokd] at h ⊢; rw [← he1]; exact h
+  have hpxl := par0_lt M x px hpx
+  have hpyl := par0_lt M y py hpy
+  rcases Nat.eq_zero_or_pos t with h0 | h0
+  · subst h0
+    simp only [Nat.add_zero] at hok hpf ⊢
+    rw [hpx, hpy]
+    have hf : ok px = false := by
+      simp only [hokd, Nat.add_zero, decide_eq_false_iff_not, he1]; exact Nat.lt_irrefl _
+    simp only [climb]
+    rw [← hpo, hf]
+    simp only [Bool.false_eq_true, if_false]
+    rw [hpp]
+    cases hq : par M 0 py with
+    | none => simp only [climb_none]; exact trivial
+    | some g =>
+      have hgy := par0_lt M py g hq
+      have hgx := par0_lt M px g (hpp ▸ hq)
+      rw [climb_fuel (par0_lt M) ok x y g (by omega) (by omega)]
+      exact corr_refl x y s _
+  · obtain ⟨u, hu, hux, huy⟩ := par0_block hB hx.2.1 h0 ht
+    rw [hux, huy]
+    rw [climb_fuel (par0_lt M) ok (x + t + 1) (x + y + s + 1) (x + u) (by omega) (by omega),
+      climb_fuel (par0_lt M) ok (y + t + 1) (x + y + s + 1) (y + u) (by omega) (by omega)]
+    exact climb_eqBlock_up hB hx hpx hpy hpp hok hpo hpf _ u (by omega)
 
 end Ytosk
