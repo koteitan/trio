@@ -1,0 +1,75 @@
+# probe_x1abs.py on the eight sets and on tmp/claude/ext1x_t2.pkl, tmp/claude/expP_t2_C.pkl, tmp/top/std_b.pkl (2026-12-11)
+set beam_s_unt.pkl matrices 117
+117 C1 matrices
+18 changed bumpW (i = q False)
+117 changed bumpW (i = q True)
+18 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 True, P_1(i) = P_0(i) True
+set beamB_unt.pkl matrices 599
+599 C1 matrices
+70 changed bumpW (i = q False)
+599 changed bumpW (i = q True)
+1 i != q: summands of v(P_1 i): all < bumpW_T False, some >= bumpW_M True, V = 0 False, P_1(i) = P_0(i) True
+9 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 False, P_1(i) = P_0(i) True
+60 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 True, P_1(i) = P_0(i) True
+set descA_unt.pkl matrices 1129
+1129 C1 matrices
+9 changed bumpW (i = q False)
+1129 changed bumpW (i = q True)
+8 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 False, P_1(i) = P_0(i) True
+1 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 True, P_1(i) = P_0(i) True
+3 premise (i = q True): s lhd bumpW_M True
+set beam24_l21.pkl matrices 132058
+280 C1 matrices
+467 changed bumpW (i = q False)
+280 changed bumpW (i = q True)
+162 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 False, P_1(i) = P_0(i) True
+305 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 True, P_1(i) = P_0(i) True
+set graft_family.pkl matrices 162926
+5806 C1 matrices
+23853 changed bumpW (i = q False)
+5806 changed bumpW (i = q True)
+3372 i != q: summands of v(P_1 i): all < bumpW_T False, some >= bumpW_M True, V = 0 False, P_1(i) = P_0(i) True
+17343 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 False, P_1(i) = P_0(i) True
+3138 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 True, P_1(i) = P_0(i) True
+set beam_s_l15.pkl matrices 259286
+1681 C1 matrices
+1845 changed bumpW (i = q False)
+1681 changed bumpW (i = q True)
+187 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 False, P_1(i) = P_0(i) True
+1658 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 True, P_1(i) = P_0(i) True
+4 premise (i = q True): s lhd bumpW_M True
+set descA_l15.pkl matrices 1229199
+2631 C1 matrices
+1579 changed bumpW (i = q False)
+2631 changed bumpW (i = q True)
+348 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 False, P_1(i) = P_0(i) True
+1231 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 True, P_1(i) = P_0(i) True
+4 premise (i = q True): s lhd bumpW_M True
+set beamB_l15.pkl matrices 2449431
+6771 C1 matrices
+8543 changed bumpW (i = q False)
+6771 changed bumpW (i = q True)
+2 i != q: summands of v(P_1 i): all < bumpW_T False, some >= bumpW_M True, V = 0 False, P_1(i) = P_0(i) True
+1013 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 False, P_1(i) = P_0(i) True
+7528 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 True, P_1(i) = P_0(i) True
+3 premise (i = q True): s lhd bumpW_M True
+set ext1x_t2.pkl matrices 225514
+1476 C1 matrices
+1524 changed bumpW (i = q False)
+1476 changed bumpW (i = q True)
+1524 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 True, P_1(i) = P_0(i) True
+set expP_t2_C.pkl matrices 92388
+92388 C1 matrices
+191698 changed bumpW (i = q False)
+92388 changed bumpW (i = q True)
+6 i != q: summands of v(P_1 i): all < bumpW_T False, some >= bumpW_M True, V = 0 False, P_1(i) = P_0(i) True
+23586 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 False, P_1(i) = P_0(i) True
+168106 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 True, P_1(i) = P_0(i) True
+76 premise (i = q True): s lhd bumpW_M True
+set std_b.pkl matrices 7410825
+23358 C1 matrices
+17770 changed bumpW (i = q False)
+23358 changed bumpW (i = q True)
+80 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 False, P_1(i) = P_0(i) True
+17690 i != q: summands of v(P_1 i): all < bumpW_T True, some >= bumpW_M False, V = 0 True, P_1(i) = P_0(i) True
+3 premise (i = q True): s lhd bumpW_M True

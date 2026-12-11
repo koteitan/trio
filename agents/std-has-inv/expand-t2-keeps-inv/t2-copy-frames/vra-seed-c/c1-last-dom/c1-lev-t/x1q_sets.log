@@ -1,0 +1,23 @@
+# probe_x1q.py on the eight sets and on tmp/claude/ext1x_t2.pkl, tmp/claude/expP_t2_C.pkl, tmp/top/std_b.pkl (2026-12-11)
+set beam_s_unt.pkl matrices 117
+117 x bump True; row2(q) 1; P1(q)=r True; vT(P1 q)=vM True; kidsM = kidsT+[x] True; bump terms same True; vT(q) vs vM(q) lhd
+set beamB_unt.pkl matrices 599
+599 x bump True; row2(q) 1; P1(q)=r True; vT(P1 q)=vM True; kidsM = kidsT+[x] True; bump terms same True; vT(q) vs vM(q) lhd
+set descA_unt.pkl matrices 1129
+1129 x bump True; row2(q) 1; P1(q)=r True; vT(P1 q)=vM True; kidsM = kidsT+[x] True; bump terms same True; vT(q) vs vM(q) lhd
+set beam24_l21.pkl matrices 132058
+280 x bump True; row2(q) 1; P1(q)=r True; vT(P1 q)=vM True; kidsM = kidsT+[x] True; bump terms same True; vT(q) vs vM(q) lhd
+set graft_family.pkl matrices 162926
+5806 x bump True; row2(q) 1; P1(q)=r True; vT(P1 q)=vM True; kidsM = kidsT+[x] True; bump terms same True; vT(q) vs vM(q) lhd
+set beam_s_l15.pkl matrices 259286
+1681 x bump True; row2(q) 1; P1(q)=r True; vT(P1 q)=vM True; kidsM = kidsT+[x] True; bump terms same True; vT(q) vs vM(q) lhd
+set descA_l15.pkl matrices 1229199
+2631 x bump True; row2(q) 1; P1(q)=r True; vT(P1 q)=vM True; kidsM = kidsT+[x] True; bump terms same True; vT(q) vs vM(q) lhd
+set beamB_l15.pkl matrices 2449431
+6771 x bump True; row2(q) 1; P1(q)=r True; vT(P1 q)=vM True; kidsM = kidsT+[x] True; bump terms same True; vT(q) vs vM(q) lhd
+set ext1x_t2.pkl matrices 225514
+1476 x bump True; row2(q) 1; P1(q)=r True; vT(P1 q)=vM True; kidsM = kidsT+[x] True; bump terms same True; vT(q) vs vM(q) lhd
+set expP_t2_C.pkl matrices 92388
+92388 x bump True; row2(q) 1; P1(q)=r True; vT(P1 q)=vM True; kidsM = kidsT+[x] True; bump terms same True; vT(q) vs vM(q) lhd
+set std_b.pkl matrices 7410825
+23358 x bump True; row2(q) 1; P1(q)=r True; vT(P1 q)=vM True; kidsM = kidsT+[x] True; bump terms same True; vT(q) vs vM(q) lhd

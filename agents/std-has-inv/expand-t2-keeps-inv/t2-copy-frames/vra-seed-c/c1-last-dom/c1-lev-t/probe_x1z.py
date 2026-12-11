@@ -1,9 +1,10 @@
 """c1-lev-t (2026-12-11): the chain ArgChZ.  Start at c = r.  At c with CL_M(c) = pre ++ [b], B = spArg(v_M(c), 0,
 Σ o_M(pre)):
-- if the step of b does not rewrite in M (nn): v_T(b) ⊴ v_M(b) when arg_T(b) = 0, and v(c) < v_T(b) ⟺ v(c) < v_M(b)
-  (o(b) is at least Ω_{v(c)+1} in T exactly when in M); the chain ends;
-- if it rewrites in M (tt): B < arg_T(b) when arg_T(b), arg_M(b) are both high (all summands ≥ Ω_{v(b)+1}); the chain
-  goes on at b.
+- if the step of b does not rewrite in M (nn): v_T(b) ⊴ v_M(b) when arg_T(b) = 0, and P_1(b) = c or (row 2 of b is
+  0 and v_M(k) ≤ v_M(c) when b upgrades to k) (the field since the second restatement; the earlier forms
+  "P_1(b) = c or v_M(b) ≤ v_M(c)" and "v(c) < v_T(b) ⟺ v(c) < v_M(b)" follow and are checked too); the chain ends;
+- if it rewrites in M (tt): B < arg_T(b) when pre ≠ [] and arg_T(b), arg_M(b) are both high (all summands
+  ≥ Ω_{v(b)+1}); the chain goes on at b.
 Every failure is printed; also counted: the depth and whether the step also rewrites in T at every tt frame.
 usage: nice -n 15 python3 probe_x1z.py SET.pkl [NPROC]"""
 import sys, pickle, collections
@@ -45,11 +46,16 @@ def measure(M):
             if oT[1] == Z and not lhdE(CT.v(b), C.v(b)): fails.append('nn0')
             if lt(V, CT.v(b)) != lt(V, C.v(b)): fails.append('nn: level (v(c) < v_T(b) %s, < v_M(b) %s)' % (
                 lt(V, CT.v(b)), lt(V, C.v(b))))
+            if not (C.e.par(1, b) == c or not lt(V, C.v(b))): fails.append('nn: neither P_1(b) = c nor v_M(b) <= v(c)')
+            k = C.upg(b)
+            if not (C.e.par(1, b) == c or (M[b][2] == 0 and (k is None or not lt(V, C.v(k))))):
+                fails.append('nn: neither P_1(b) = c nor (row 2 of b is 0 and v(upg b) <= v(c))')
+            cnt['nn: P_1(b) = c %s, upg(b) %s' % (C.e.par(1, b) == c, k is not None)] += 1
             cnt['nn: v(c) < v(b) %s' % lt(V, C.v(b))] += 1
             break
         if not tT: fails.append('tt: no rewrite in T')
         hh = high(oT[1], s) and high(oM[1], s)
-        cnt['tt frame, both high %s' % hh] += 1
+        cnt['tt frame, both high %s, pre empty %s' % (hh, pre == [])] += 1
         if hh and not lt(B, oT[1]): fails.append('tt: high and B not below arg_T(b)')
         depth += 1; c = b
     cnt['depth %d, end %s' % (depth, end)] += 1

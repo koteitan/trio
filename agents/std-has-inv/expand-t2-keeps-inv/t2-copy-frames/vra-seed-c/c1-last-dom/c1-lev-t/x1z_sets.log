@@ -1,14 +1,16 @@
-# probe_x1z.py on the eight sets (2026-12-11)
+# probe_x1z.py (the fields of ArgChZ in their final form of 2026-12-11; the earlier forms are checked too) on the eight sets and on tmp/claude/ext1x_t2.pkl, tmp/claude/expP_t2_C.pkl, tmp/top/std_b.pkl
 set beam_s_unt.pkl matrices 117
 117 C1 matrices
 94 depth 0, end nn
 19 depth 1, end nn
 3 depth 2, end nn
 1 depth 3, end nn
+23 nn: P_1(b) = c False, upg(b) True
+94 nn: P_1(b) = c True, upg(b) False
 23 nn: v(c) < v(b) False
 94 nn: v(c) < v(b) True
-26 tt frame, both high False
-2 tt frame, both high True
+26 tt frame, both high False, pre empty True
+2 tt frame, both high True, pre empty True
 set beamB_unt.pkl matrices 599
 599 C1 matrices
 231 depth 0, end nn
@@ -16,55 +18,72 @@ set beamB_unt.pkl matrices 599
 50 depth 2, end nn
 7 depth 3, end nn
 4 depth 4, end nn
+366 nn: P_1(b) = c False, upg(b) True
+233 nn: P_1(b) = c True, upg(b) False
 366 nn: v(c) < v(b) False
 233 nn: v(c) < v(b) True
-420 tt frame, both high False
-24 tt frame, both high True
+1 tt frame, both high False, pre empty False
+419 tt frame, both high False, pre empty True
+24 tt frame, both high True, pre empty True
 set descA_unt.pkl matrices 1129
 1129 C1 matrices
 987 depth 0, end nn
 125 depth 1, end nn
 14 depth 2, end nn
 3 depth 3, end nn
+140 nn: P_1(b) = c False, upg(b) True
+989 nn: P_1(b) = c True, upg(b) False
 140 nn: v(c) < v(b) False
 989 nn: v(c) < v(b) True
-152 tt frame, both high False
-10 tt frame, both high True
+6 tt frame, both high False, pre empty False
+146 tt frame, both high False, pre empty True
+1 tt frame, both high True, pre empty False
+9 tt frame, both high True, pre empty True
 set beam24_l21.pkl matrices 132058
 280 C1 matrices
 275 depth 0, end nn
 3 depth 1, end nn
 2 depth 2, end nn
+5 nn: P_1(b) = c False, upg(b) True
+275 nn: P_1(b) = c True, upg(b) False
 5 nn: v(c) < v(b) False
 275 nn: v(c) < v(b) True
-7 tt frame, both high False
+7 tt frame, both high False, pre empty True
 set graft_family.pkl matrices 162926
 5806 C1 matrices
 5587 depth 0, end nn
 219 depth 1, end nn
+219 nn: P_1(b) = c False, upg(b) True
+5587 nn: P_1(b) = c True, upg(b) False
 219 nn: v(c) < v(b) False
 5587 nn: v(c) < v(b) True
-219 tt frame, both high False
+219 tt frame, both high False, pre empty True
 set beam_s_l15.pkl matrices 259286
 1681 C1 matrices
 1658 depth 0, end nn
 19 depth 1, end nn
 3 depth 2, end nn
 1 depth 3, end nn
+23 nn: P_1(b) = c False, upg(b) True
+1658 nn: P_1(b) = c True, upg(b) False
 23 nn: v(c) < v(b) False
 1658 nn: v(c) < v(b) True
-26 tt frame, both high False
-2 tt frame, both high True
+26 tt frame, both high False, pre empty True
+2 tt frame, both high True, pre empty True
 set descA_l15.pkl matrices 1229199
 2631 C1 matrices
 2489 depth 0, end nn
 125 depth 1, end nn
 14 depth 2, end nn
 3 depth 3, end nn
+140 nn: P_1(b) = c False, upg(b) True
+2491 nn: P_1(b) = c True, upg(b) False
 140 nn: v(c) < v(b) False
 2491 nn: v(c) < v(b) True
-152 tt frame, both high False
-10 tt frame, both high True
+6 tt frame, both high False, pre empty False
+146 tt frame, both high False, pre empty True
+1 tt frame, both high True, pre empty False
+9 tt frame, both high True, pre empty True
 set beamB_l15.pkl matrices 2449431
 6771 C1 matrices
 6405 depth 0, end nn
@@ -72,36 +91,27 @@ set beamB_l15.pkl matrices 2449431
 50 depth 2, end nn
 7 depth 3, end nn
 4 depth 4, end nn
+364 nn: P_1(b) = c False, upg(b) True
+6407 nn: P_1(b) = c True, upg(b) False
 364 nn: v(c) < v(b) False
 6407 nn: v(c) < v(b) True
-418 tt frame, both high False
-24 tt frame, both high True
-
-# probe_x1z.py (== z) and probe_x1y3.py (== y3) on three more sets: tmp/claude/ext1x_t2.pkl, tmp/claude/expP_t2_C.pkl, tmp/top/std_b.pkl
-== z
+1 tt frame, both high False, pre empty False
+417 tt frame, both high False, pre empty True
+24 tt frame, both high True, pre empty True
 set ext1x_t2.pkl matrices 225514
 1476 C1 matrices
 1476 depth 0, end nn
+1476 nn: P_1(b) = c True, upg(b) False
 1476 nn: v(c) < v(b) True
-== y3
-set ext1x_t2.pkl matrices 225514
-1476 C1 matrices
-1476 depth 0, end nn, arg_T(b)=0 True
-== z
 set expP_t2_C.pkl matrices 92388
 92388 C1 matrices
 92356 depth 0, end nn
 32 depth 1, end nn
+32 nn: P_1(b) = c False, upg(b) True
+92356 nn: P_1(b) = c True, upg(b) False
 32 nn: v(c) < v(b) False
 92356 nn: v(c) < v(b) True
-32 tt frame, both high False
-== y3
-set expP_t2_C.pkl matrices 92388
-92388 C1 matrices
-32 depth 0, end lo, pre empty True
-10 depth 0, end nn, arg_T(b)=0 False
-92346 depth 0, end nn, arg_T(b)=0 True
-== z
+32 tt frame, both high False, pre empty True
 set std_b.pkl matrices 7410825
 23358 C1 matrices
 22798 depth 0, end nn
@@ -109,19 +119,11 @@ set std_b.pkl matrices 7410825
 106 depth 2, end nn
 23 depth 3, end nn
 1 depth 4, end nn
+540 nn: P_1(b) = c False, upg(b) True
+22818 nn: P_1(b) = c True, upg(b) False
 540 nn: v(c) < v(b) False
 22818 nn: v(c) < v(b) True
-627 tt frame, both high False
-88 tt frame, both high True
-== y3
-set std_b.pkl matrices 7410825
-23358 C1 matrices
-52 depth 0, end lo, pre empty False
-464 depth 0, end lo, pre empty True
-5234 depth 0, end nn, arg_T(b)=0 False
-17564 depth 0, end nn, arg_T(b)=0 True
-24 depth 2, end lo, pre empty True
-4 depth 2, end nn, arg_T(b)=0 False
-16 depth 2, end nn, arg_T(b)=0 True
-34 hi frame, pre empty False
-54 hi frame, pre empty True
+52 tt frame, both high False, pre empty False
+575 tt frame, both high False, pre empty True
+34 tt frame, both high True, pre empty False
+54 tt frame, both high True, pre empty True

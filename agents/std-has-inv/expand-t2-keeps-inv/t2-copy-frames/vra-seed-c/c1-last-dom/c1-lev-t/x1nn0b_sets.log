@@ -1,0 +1,31 @@
+# probe_x1nn0b.py on the eight sets and on tmp/claude/ext1x_t2.pkl, tmp/claude/expP_t2_C.pkl, tmp/top/std_b.pkl (2026-12-11)
+set beam_s_unt.pkl matrices 117
+21 upgrade to q: upg_T(b) = k True, vT(k) = vM(k) False, vT(b) = vM(b) False
+set beamB_unt.pkl matrices 599
+349 upgrade to q: upg_T(b) = k True, vT(k) = vM(k) False, vT(b) = vM(b) False
+set descA_unt.pkl matrices 1129
+1 row2(b) != 0: P_1(b) = c True, vT = vM False
+137 upgrade to q: upg_T(b) = k True, vT(k) = vM(k) False, vT(b) = vM(b) False
+set beam24_l21.pkl matrices 132058
+272 row2(b) != 0: P_1(b) = c True, vT = vM False
+5 upgrade to q: upg_T(b) = k True, vT(k) = vM(k) False, vT(b) = vM(b) False
+set graft_family.pkl matrices 162926
+5587 row2(b) != 0: P_1(b) = c True, vT = vM False
+219 upgrade to q: upg_T(b) = k True, vT(k) = vM(k) False, vT(b) = vM(b) False
+set beam_s_l15.pkl matrices 259286
+1567 row2(b) != 0: P_1(b) = c True, vT = vM False
+21 upgrade to q: upg_T(b) = k True, vT(k) = vM(k) False, vT(b) = vM(b) False
+set descA_l15.pkl matrices 1229199
+1511 row2(b) != 0: P_1(b) = c True, vT = vM False
+137 upgrade to q: upg_T(b) = k True, vT(k) = vM(k) False, vT(b) = vM(b) False
+set beamB_l15.pkl matrices 2449431
+6179 row2(b) != 0: P_1(b) = c True, vT = vM False
+347 upgrade to q: upg_T(b) = k True, vT(k) = vM(k) False, vT(b) = vM(b) False
+set ext1x_t2.pkl matrices 225514
+1476 row2(b) != 0: P_1(b) = c True, vT = vM False
+set expP_t2_C.pkl matrices 92388
+92346 row2(b) != 0: P_1(b) = c True, vT = vM False
+32 upgrade to q: upg_T(b) = k True, vT(k) = vM(k) False, vT(b) = vM(b) False
+set std_b.pkl matrices 7410825
+17580 row2(b) != 0: P_1(b) = c True, vT = vM False
+535 upgrade to q: upg_T(b) = k True, vT(k) = vM(k) False, vT(b) = vM(b) False

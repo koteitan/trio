@@ -1,0 +1,25 @@
+# probe_x1lev.py on the three untopped sets (2026-12-11)
+set beam_s_unt.pkl matrices 117
+8 nn: vT=vM False; V vs vT >, vM >; P1(b)=c False; V vs v(P1 b) >; row2(b)>0 False; upg(b) True
+13 nn: vT=vM False; V vs vT >, vM eq; P1(b)=c False; V vs v(P1 b) >; row2(b)>0 False; upg(b) True
+94 nn: vT=vM True; V vs vT <, vM <; P1(b)=c True; V vs v(P1 b) eq; row2(b)>0 True; upg(b) False
+1 nn: vT=vM True; V vs vT >, vM >; P1(b)=c False; V vs v(P1 b) >; row2(b)>0 False; upg(b) True
+1 nn: vT=vM True; V vs vT eq, vM eq; P1(b)=c False; V vs v(P1 b) >; row2(b)>0 False; upg(b) True
+2 tt both high: pre empty True
+set beamB_unt.pkl matrices 599
+142 nn: vT=vM False; V vs vT >, vM >; P1(b)=c False; V vs v(P1 b) >; row2(b)>0 False; upg(b) True
+207 nn: vT=vM False; V vs vT >, vM eq; P1(b)=c False; V vs v(P1 b) >; row2(b)>0 False; upg(b) True
+2 nn: vT=vM True; V vs vT <, vM <; P1(b)=c True; V vs v(P1 b) eq; row2(b)>0 False; upg(b) False
+231 nn: vT=vM True; V vs vT <, vM <; P1(b)=c True; V vs v(P1 b) eq; row2(b)>0 True; upg(b) False
+1 nn: vT=vM True; V vs vT >, vM >; P1(b)=c False; V vs v(P1 b) >; row2(b)>0 False; upg(b) True
+16 nn: vT=vM True; V vs vT eq, vM eq; P1(b)=c False; V vs v(P1 b) >; row2(b)>0 False; upg(b) True
+24 tt both high: pre empty True
+set descA_unt.pkl matrices 1129
+1 nn: vT=vM False; V vs vT <, vM <; P1(b)=c True; V vs v(P1 b) eq; row2(b)>0 True; upg(b) False
+56 nn: vT=vM False; V vs vT >, vM >; P1(b)=c False; V vs v(P1 b) >; row2(b)>0 False; upg(b) True
+81 nn: vT=vM False; V vs vT >, vM eq; P1(b)=c False; V vs v(P1 b) >; row2(b)>0 False; upg(b) True
+1 nn: vT=vM True; V vs vT <, vM <; P1(b)=c True; V vs v(P1 b) eq; row2(b)>0 False; upg(b) False
+987 nn: vT=vM True; V vs vT <, vM <; P1(b)=c True; V vs v(P1 b) eq; row2(b)>0 True; upg(b) False
+3 nn: vT=vM True; V vs vT eq, vM eq; P1(b)=c False; V vs v(P1 b) >; row2(b)>0 False; upg(b) True
+1 tt both high: pre empty False
+9 tt both high: pre empty True
