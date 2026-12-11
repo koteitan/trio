@@ -7,7 +7,8 @@ whether the target is below b, v(a) = v(b), and whether the argument of o(d) is 
 With G as the first argument: at the root steps, the bump grandchildren of d and c0 paired in order (columns, upgrade
 targets relative to c0 and r, o).
 With Q: at the root steps, v(d) against v(q), and whether a column between d and c0 upgrades to c0.
-usage: nice -n 15 python3 probe_hiwhy.py [G|Q] file.json|file.pkl [...]"""
+With R: at the links, whether a = c0 and P_1(b) = r (the situation of anchor_le_nonbump).
+usage: nice -n 15 python3 probe_hiwhy.py [G|Q|R] file.json|file.pkl [...]"""
 import sys, os, json, pickle, collections
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(H, '..'))
@@ -59,6 +60,9 @@ def measure(M):
             key += '; upg targets: same column %s, same value %s; upg(b) = a %s, upg(b) < b %s; v(a) = v(b) %s; arg(d) != 0 %s' % (
                 ud == ub, (C.v(ud) if ud is not None else None) == (C.v(ub) if ub is not None else None),
                 ub == a, ub is not None and ub < b, C.v(a) == C.v(b), C.o(d)[1] != Z)
+            if len(sys.argv) > 1 and sys.argv[1] == 'R' and tag == 'link':
+                key = 'link: a = c0 %s; P_1(b) = r %s; P_1(d) = r %s; d has the column of b %s; CL(d) != [] %s; CL(b) != [] %s' % (
+                    a == c0, C.e.par(1, b) == r, C.e.par(1, d) == r, M[d] == M[b], bool(C.CL(d)), bool(C.CL(b)))
         elif rd and rb:
             def bkids(c): return [j for j in C.ch(c) if M[j] == C.e.bump(c)]
             bd_, bb_ = bkids(d), bkids(b)
@@ -112,7 +116,7 @@ def measure(M):
 
 if __name__ == '__main__':
     mats = []; seen = set()
-    for f in [a for a in sys.argv[1:] if a not in ('G', 'Q')]:
+    for f in [a for a in sys.argv[1:] if a not in ('G', 'Q', 'R')]:
         src = pickle.load(open(f, 'rb')) if f.endswith('.pkl') else json.load(open(f))
         for m in src:
             if isinstance(m, dict): m = m.get('M') or m.get('matrix')
