@@ -5,7 +5,8 @@ import Ytosk.V3C1Strong
 
 `ArgChZ4` is `ArgChZ2` (`V3C1Strong.lean`) with the level field of `nn` (`c = P_1(b)`, or row 2 of `b` is `0` and
 `v(k) ≤ v(c)` if `b` upgrades to `k`) replaced by a statement about the shape of `M` alone: `c = P_1(b)`, or row 2 of
-`b` is `0` and `P_1(b) = r`.
+`b` is `0` and `P_1(b) = r`. All three chains allow `v_T(b) = v_M(b)` as a first alternative: the field is used only
+to get `v(c) < v_T(b) ⟺ v(c) < v_M(b)` (`argY3_of_Z`).
 
 The values come back (`argZ2_of_Z4`, `c1ArgChZ2_of_Z4`):
 - along the chain `v` does not decrease: a frame that rewrites has `Ω_{v(c)} < o(b)`, so `v(c) ≤ v(b)` (`v_le_of_trig`);
@@ -121,13 +122,13 @@ theorem c1_upg_target {M : Mat} (hX : SInvX M) {r L q c0 b k : Nat} (hlen : r + 
       · exact e
       · have := anc0_interval hA c0 hlt (le_refl _); omega
 
-/-- **The chain of frames below `r`** with the level field of `nn` narrowed to `P_1(b)`: `c = P_1(b)`, or row 2 of
-`b` is `0` and `P_1(b) = r`. -/
+/-- **The chain of frames below `r`** with the level field of `nn` narrowed to `P_1(b)`: `v_T(b) = v_M(b)`, or
+`c = P_1(b)`, or row 2 of `b` is `0` and `P_1(b) = r`. -/
 inductive ArgChZ4 (N M : Mat) (τ ρ : Valn) (r : Nat) : Nat → Prop
   | nil {c : Nat} : CL M c = [] → ArgChZ4 N M τ ρ r c
   | nn {c b : Nat} {pre : List Nat} : CL M c = pre ++ [b] →
       ¬ ChTrig (ρ.v c) (spArg (ρ.v c) z (sumN (pre.map ρ.o))) (ρ.v b) (argT M ρ b) →
-      (par M 1 b = some c ∨ (entry M 2 b = 0 ∧ par M 1 b = some r)) → ArgChZ4 N M τ ρ r c
+      (τ.v b = ρ.v b ∨ par M 1 b = some c ∨ (entry M 2 b = 0 ∧ par M 1 b = some r)) → ArgChZ4 N M τ ρ r c
   | tt {c b : Nat} {pre : List Nat} : CL M c = pre ++ [b] →
       ChTrig (ρ.v c) (spArg (ρ.v c) z (sumN (pre.map ρ.o))) (ρ.v b) (argT M ρ b) →
       (pre ≠ [] → (∀ g ∈ summands (argT N τ b), ¬ g < psi (succ (ρ.v b)) z z) →
@@ -146,13 +147,14 @@ theorem argZ2_of_Z4 {N M : Mat} {τ ρ : Valn} {r c0 : Nat} {Lc : List Nat} (hcl
   | @nn c b pre hM' hn hlev =>
     intro hI
     refine ArgChZ2.nn hM' hn ?_
-    rcases hlev with h | ⟨he2, hp1⟩
+    rcases hlev with h | h | ⟨he2, hp1⟩
     · exact Or.inl h
+    · exact Or.inr (Or.inl h)
     rcases hI with hcr | ⟨hAc, hvc⟩
-    · exact Or.inl (hcr ▸ hp1)
+    · exact Or.inr (Or.inl (hcr ▸ hp1))
     have hbc : par M 0 b = some c :=
       (mem_children_iff.mp (cl_mem_children (show b ∈ CL M c by rw [hM']; simp))).2
-    exact Or.inr ⟨he2, fun k hu => le_trans (H b k (Anc0.step hbc hAc) hp1 hu) hvc⟩
+    exact Or.inr (Or.inr ⟨he2, fun k hu => le_trans (H b k (Anc0.step hbc hAc) hp1 hu) hvc⟩)
   | @tt c b pre hM' ht hF3 _ ih =>
     intro hI
     have hbc : par M 0 b = some c :=

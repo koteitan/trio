@@ -406,7 +406,8 @@ inductive ArgChZ2 (N M : Mat) (τ ρ : Valn) : Nat → Prop
   | nil {c : Nat} : CL M c = [] → ArgChZ2 N M τ ρ c
   | nn {c b : Nat} {pre : List Nat} : CL M c = pre ++ [b] →
       ¬ ChTrig (ρ.v c) (spArg (ρ.v c) z (sumN (pre.map ρ.o))) (ρ.v b) (argT M ρ b) →
-      (par M 1 b = some c ∨ (entry M 2 b = 0 ∧ ∀ k, upg M b = some k → ρ.v k ≤ ρ.v c)) → ArgChZ2 N M τ ρ c
+      (τ.v b = ρ.v b ∨ par M 1 b = some c ∨ (entry M 2 b = 0 ∧ ∀ k, upg M b = some k → ρ.v k ≤ ρ.v c)) →
+      ArgChZ2 N M τ ρ c
   | tt {c b : Nat} {pre : List Nat} : CL M c = pre ++ [b] →
       ChTrig (ρ.v c) (spArg (ρ.v c) z (sumN (pre.map ρ.o))) (ρ.v b) (argT M ρ b) →
       (pre ≠ [] → (∀ g ∈ summands (argT N τ b), ¬ g < psi (succ (ρ.v b)) z z) →

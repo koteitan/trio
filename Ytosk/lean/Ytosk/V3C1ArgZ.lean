@@ -3,8 +3,9 @@
 
 `C1ArgChY3` (`V3C1ArgY3.lean`) asks, at a rewriting frame `(c, b)`, for the shape of the arguments of `b` relative to
 `Ω_{v(b)+1}` (`lo`: the same high part and both low parts nonzero; `hi`: both high).  Here the chain goes on at every
-rewriting frame and ends at the first frame `(c, b)` that does not rewrite in `M` (`nn`), where it asks that `c` is the
-row-1 parent of `b`, or row 2 of `b` is `0` and `v_M(k) ≤ v_M(c)` if `b` upgrades to `k`.  Then `c = P_1(b)` or
+rewriting frame and ends at the first frame `(c, b)` that does not rewrite in `M` (`nn`), where it asks that
+`v_T(b) = v_M(b)`, or `c` is the row-1 parent of `b`, or row 2 of `b` is `0` and `v_M(k) ≤ v_M(c)` if `b` upgrades to
+`k` (the first alternative added later on 2026-12-11; it gives the level at once).  Then `c = P_1(b)` or
 `v_M(b) ≤ v_M(c)` (`lev_of_field`: without an upgrade `v(b) = v(P_1 b) + 1` with `v(P_1 b) < v(c)` by
 `v_par1_lt_par0`; with one `v(b) = v(k)` by `v_upg_eq`), so `o(b)` is at least `Ω_{v(c)+1}` in `T` exactly when in
 `M` (`v_par1_lt` in `T`, `PV2.le`).  The shapes are then proved from below (`argY3_of_Z`): at `nn` the argument of `c` is
@@ -32,7 +33,8 @@ inductive ArgChZ (N M : Mat) (τ ρ : Valn) (q : Nat) : Nat → Prop
   | nn {c b : Nat} {pre : List Nat} : CL M c = pre ++ [b] →
       (argT N τ b = z → upg M b = some q ∨ LhdE (τ.v b) (ρ.v b)) →
       ¬ ChTrig (ρ.v c) (spArg (ρ.v c) z (sumN (pre.map ρ.o))) (ρ.v b) (argT M ρ b) →
-      (par M 1 b = some c ∨ (entry M 2 b = 0 ∧ ∀ k, upg M b = some k → ρ.v k ≤ ρ.v c)) → ArgChZ N M τ ρ q c
+      (τ.v b = ρ.v b ∨ par M 1 b = some c ∨ (entry M 2 b = 0 ∧ ∀ k, upg M b = some k → ρ.v k ≤ ρ.v c)) →
+      ArgChZ N M τ ρ q c
   | tt {c b : Nat} {pre : List Nat} : CL M c = pre ++ [b] →
       ChTrig (ρ.v c) (spArg (ρ.v c) z (sumN (pre.map ρ.o))) (ρ.v b) (argT M ρ b) →
       (pre ≠ [] → (∀ g ∈ summands (argT N τ b), ¬ g < psi (succ (ρ.v b)) z z) →
@@ -241,8 +243,10 @@ theorem argY3_of_Z :
     refine ⟨ArgChY3.nn hM' hrelv hn, fun _ => ?_⟩
     have hpb0 : par M 0 b = some c :=
       (mem_children_iff.mp (cl_mem_children (show b ∈ CL M c by rw [hM']; simp))).2
-    have hlev0 := lev_of_field I (by omega) hpb0 hlevF
     have hlev : ρ.v c < τ.v b ↔ ρ.v c < ρ.v b := by
+      rcases hlevF with hsame | hlevF
+      · rw [hsame]
+      have hlev0 := lev_of_field I (by omega) hpb0 hlevF
       constructor
       · intro h; exact lt_of_lt_of_le h (hdrop b hbx).2.le
       · intro h
