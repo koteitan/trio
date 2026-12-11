@@ -1,0 +1,33 @@
+# probe_x1vb.py on the eight sets (2026-12-11)
+set beam_s_unt.pkl matrices 117
+set beamB_unt.pkl matrices 599
+set descA_unt.pkl matrices 1129
+1 branch e2>0
+1 e2>0: P_1(b) same True, v(P_1 b) same True
+1 e2>0: children same True, all bump terms same False
+1 nn0 cases
+set beam24_l21.pkl matrices 132058
+272 branch e2>0
+272 e2>0: P_1(b) same True, v(P_1 b) same True
+272 e2>0: children same True, all bump terms same False
+272 nn0 cases
+set graft_family.pkl matrices 162926
+5587 branch e2>0
+5587 e2>0: P_1(b) same True, v(P_1 b) same True
+5587 e2>0: children same True, all bump terms same False
+5587 nn0 cases
+set beam_s_l15.pkl matrices 259286
+1567 branch e2>0
+1567 e2>0: P_1(b) same True, v(P_1 b) same True
+1567 e2>0: children same True, all bump terms same False
+1567 nn0 cases
+set descA_l15.pkl matrices 1229199
+1511 branch e2>0
+1511 e2>0: P_1(b) same True, v(P_1 b) same True
+1511 e2>0: children same True, all bump terms same False
+1511 nn0 cases
+set beamB_l15.pkl matrices 2449431
+6179 branch e2>0
+6179 e2>0: P_1(b) same True, v(P_1 b) same True
+6179 e2>0: children same True, all bump terms same False
+6179 nn0 cases

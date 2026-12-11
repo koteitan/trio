@@ -1,0 +1,48 @@
+# probe_x1nn0.py on the eight sets (2026-12-11)
+set beam_s_unt.pkl matrices 117
+117 C1 matrices
+set beamB_unt.pkl matrices 599
+599 C1 matrices
+set descA_unt.pkl matrices 1129
+1129 C1 matrices
+1 nn with arg 0
+1 nn0: CL_T(b) empty: True, CL_M(b) empty: True
+1 nn0: arg of o_M(b) zero: True
+1 nn0: b is a child of r: False
+1 nn0: v_T(b) vs v_M(b): <|
+set beam24_l21.pkl matrices 132058
+280 C1 matrices
+272 nn with arg 0
+272 nn0: CL_T(b) empty: True, CL_M(b) empty: True
+272 nn0: arg of o_M(b) zero: True
+272 nn0: b is a child of r: True
+272 nn0: v_T(b) vs v_M(b): <|
+set graft_family.pkl matrices 162926
+5806 C1 matrices
+5587 nn with arg 0
+5587 nn0: CL_T(b) empty: True, CL_M(b) empty: True
+5587 nn0: arg of o_M(b) zero: True
+5587 nn0: b is a child of r: True
+5587 nn0: v_T(b) vs v_M(b): <|
+set beam_s_l15.pkl matrices 259286
+1681 C1 matrices
+1567 nn with arg 0
+1567 nn0: CL_T(b) empty: True, CL_M(b) empty: True
+1567 nn0: arg of o_M(b) zero: True
+1567 nn0: b is a child of r: True
+1567 nn0: v_T(b) vs v_M(b): <|
+set descA_l15.pkl matrices 1229199
+2631 C1 matrices
+1511 nn with arg 0
+1511 nn0: CL_T(b) empty: True, CL_M(b) empty: True
+1511 nn0: arg of o_M(b) zero: True
+1 nn0: b is a child of r: False
+1510 nn0: b is a child of r: True
+1511 nn0: v_T(b) vs v_M(b): <|
+set beamB_l15.pkl matrices 2449431
+6771 C1 matrices
+6179 nn with arg 0
+6179 nn0: CL_T(b) empty: True, CL_M(b) empty: True
+6179 nn0: arg of o_M(b) zero: True
+6179 nn0: b is a child of r: True
+6179 nn0: v_T(b) vs v_M(b): <|
