@@ -6,7 +6,9 @@ A path level comes from a chain of rewriting frames `(k, c)` whose columns `c` a
 So it follows from the frame-local `C1AncRw`: at every counted frame `(k, c)` of `M` with `c` a row-0 ancestor of `r`
 (or `r`) that rewrites in `M`, the same frame of `T` exists, has the same `v(k)` and the same earlier counted values,
 and rewrites in `T`.  The frame of `T` is proved (`anc_frame_take`: `c ≤ r < q`, so `c` stays counted); what is left
-is the value statement `C1AncRwV`: at such a frame, a rewrite in `M` is a rewrite in `T`.  Measured (agents/.../c1-lev-t, `probe_mt_anc.py`): at every such frame, also above frames that
+is the value statement `C1AncRwV`: at such a frame, a rewrite in `M` is a rewrite in `T`.  Its subscript part is proved
+too (`c1AncRwV_of_Y`: a nonzero argument in `T` keeps `v`), so the residual is `C1AncRwY`: `B < y ⇒ B < y′` for the
+arguments `y`, `y′` of `o_M(c)`, `o_T(c)`.  Measured (agents/.../c1-lev-t, `probe_mt_anc.py`): at every such frame, also above frames that
 do not rewrite and above uncounted links, a rewrite in `M` is a rewrite in `T`.
 -/
 import Ytosk.V3C1LevM
@@ -109,6 +111,55 @@ theorem c1AncRw_of_V {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : Step
   rw [hv, hLm]
   exact h r L hlen hr q hq hqr hncl hupg τ hτ k Lc c R R' s y s' y' hcl hR' hanc hsy hsy' ht
 
+/-- **Residual (t2, C1), the argument only:** at a counted frame `(k, c)` of `M` and of `M.take x` with `c` a row-0
+ancestor of `r` (or `r`), if `o_M(c) = ψ_s(y)` rewrites in `M` (`B < y` and `ψ_{v(k)}(0) < ψ_s(y)`, `B` the state before
+`c`), then `B < y′` for `o_T(c) = ψ_{s′}(y′)`. -/
+def C1AncRwY (M : Mat) (ρ : Valn) : Prop :=
+  ∀ r L, r + L + 1 = M.length → par M 2 (r + L) = some r →
+    ∀ q, par M 0 (r + L) = some q → q ≠ r → (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = none →
+    ∀ τ, Cons (M.take (r + L)) τ →
+    ∀ k (Lc : List Nat) c (R R' : List Nat) s y s' y', CL M k = Lc ++ c :: R → CL (M.take (r + L)) k = Lc ++ c :: R' →
+      Anc0 M c r → ρ.o c = psi s y z → τ.o c = psi s' y' z →
+      lt (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) y = true → lt (psi (ρ.v k) z z) (psi s y z) = true →
+      lt (spArg (ρ.v k) z (sumN (Lc.map ρ.o))) y' = true
+
+/-- **`C1AncRwV` from `C1AncRwY`:** the subscripts agree (a nonzero argument in `M.take x` keeps `v`,
+`new_rewrite_same_vNC` with the drop lemma `DropV3`), so the second condition of the rewrite carries over. -/
+theorem c1AncRwV_of_Y {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) (h : C1AncRwY M ρ) :
+    C1AncRwV M ρ := by
+  intro r L hlen hr q hq hqr hncl hupg τ hτ k Lc c R R' s y s' y' hcl hclT hanc hsy hsy' ht
+  have hy' := h r L hlen hr q hq hqr hncl hupg τ hτ k Lc c R R' s y s' y' hcl hclT hanc hsy hsy' ht.1 ht.2
+  refine ⟨hy', ?_⟩
+  have I := coreW C.S C.I
+  have hrx : r < r + L := par_lt M 2 _ _ hr
+  have hcr : c ≤ r := hanc.le
+  have hcx : c < r + L := by omega
+  have hRk : Rk (M.take (r + L)) rk := rk_take_all I.rank I.r0p I.z2 I.sd I.z1 I.uab (r + L) (by omega)
+  have hC1 : Cons (M.take (r + L)) (drop1 M (r + L) rk) := cons_of_rk hRk
+  have hD := (C.drop (by omega)).1
+  rw [show M.length - 1 = r + L by omega] at hD
+  have hdrop : ∀ i, i < r + L → PO ρ (drop1 M (r + L) rk) i ∧ PVnc M ρ (drop1 M (r + L) rk) i :=
+    fun i hi => ⟨(hD i hi).1, (hD i hi).2.toNC⟩
+  have hcT : c < (M.take (r + L)).length := by rw [List.length_take]; omega
+  have hag := agree_of_cons hτ hC1 hRk c hcT
+  have hsy1 : (drop1 M (r + L) rk).o c = psi s' y' z := by rw [← hag.1]; exact hsy'
+  have hv1 := new_rewrite_same_vNC (show r + L + 1 = M.length from hlen) I.r0p I.z2 I.sd I.z1 I.uat I.uab
+    I.cons I.good hC1 hRk hdrop hcx hsy1 (ne_z_of_lt hy')
+  have hvc : τ.v c = ρ.v c := by rw [hag.2]; exact hv1
+  obtain ⟨y0, hy0⟩ := o_psi_sub hτ hcT
+  rw [hsy'] at hy0; simp only [psi.injEq] at hy0
+  obtain ⟨y1, hy1⟩ := o_psi_sub I.cons (show c < M.length by omega)
+  rw [hsy] at hy1; simp only [psi.injEq] at hy1
+  have hss : s' = s := by rw [hy0.1, hy1.1, hvc]
+  subst hss
+  have hz : z < y' := by
+    cases y' with
+    | z => exact absurd rfl (ne_z_of_lt hy')
+    | psi a b c => exact z_lt_psi a b c
+  rcases psi_lt_psi_z_iff.mp ht.2 with h1 | ⟨h1, _⟩
+  · exact psi_lt_psi_z_iff.mpr (Or.inl h1)
+  · exact psi_lt_psi_z_iff.mpr (Or.inr ⟨h1, hz⟩)
+
 /-- **A path level in `M` of a row-0 ancestor of `r` is a path level in `M.take x`**, from `C1AncRw`. -/
 theorem pathLv_M_T {M : Mat} {ρ : Valn} (h : C1AncRw M ρ)
     {r L q : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
@@ -141,6 +192,9 @@ theorem c1LevTM_of_ancAt (h : T2AtV3 (fun M ρ => C1AncRw M ρ)) : T2AtV3 (fun M
 
 theorem c1LevTM_of_ancV (h : T2AtV3 (fun M ρ => C1AncRwV M ρ)) : T2AtV3 (fun M ρ => C1LevTM M ρ) :=
   fun M ρ rk C hz h2 => c1LevTM_of_anc (c1AncRw_of_V C (h M ρ rk C hz h2))
+
+theorem c1LevTM_of_ancY (h : T2AtV3 (fun M ρ => C1AncRwY M ρ)) : T2AtV3 (fun M ρ => C1LevTM M ρ) :=
+  fun M ρ rk C hz h2 => c1LevTM_of_anc (c1AncRw_of_V C (c1AncRwV_of_Y C (h M ρ rk C hz h2)))
 
 end Ytosk.ACpF
 
@@ -182,11 +236,50 @@ theorem translation_surj_res80
     (c1LevTM_of_ancV hAnc) hLast2 hCopy hKG3 hRC hRB hC2 hot hvN hlt
 
 end
+
+section
+variable (hDI : HDropInputsV3) (hF : HFrameV3)
+    (hAbsU : T0AtV3 (fun M ρ r L => T0AbsWU M r L ρ))
+    (hSeeds : T0AtV3 (fun M ρ r L => ∀ n, 2 ≤ n → ∀ σ,
+      Cons (TRIO.gexp M r L 0 0 n) σ → T0SeedsN M ρ r L n σ))
+    (hQR : HQRInputsStepV3) (hQN : HQNInputsV3)
+    (hBXU2 : T2AtV3 (fun M ρ => T2BelowAtV3U2 M ρ))
+    (hSib3 : HSibColV3)
+    (hC2PathR14 : T2AtV3 (fun M ρ => AC2.C2At AC2.C2ChainPathR14 M ρ))
+    (hInL : T2AtV3 (fun M _ => T2CopyK ACpF.FDInWLow M))
+    (hAncY : T2AtV3 (fun M ρ => ACpF.C1AncRwY M ρ))
+    (hLast2 : T2AtV3 (fun M ρ => ACpF.T2VRASeedCLast2 M ρ))
+    (hCopy : T2AtV3 (fun M _ => T2VRACopyEsc2 M))
+    (hKG3 : T2AtV3 (fun M _ => T2VRAK (fun V _ a Lv cv u => ACpV.KG3 V a Lv cv u) M))
+
+include hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hC2PathR14 hInL hAncY hLast2 hCopy hKG3
+
+/-- **The top theorem with `C1AncRwY`** (2026-12-11): `res69` with `C1LevTM` derived from `C1AncRwY`, which asks only
+`B < y ⇒ B < y′` at the counted frames above `r` (`c1LevTM_of_ancY`). -/
+theorem translation_order_res71
+    {A B : Mat} (hA : Std A) (hB : Std B) (hAS : A ≠ SRO)
+    (hBE : B ≠ []) (hlt : TRIO.seqlex B A) :
+    ∃ tA tB, Val A tA ∧ Val B tB ∧ isOT tA = true ∧ isOT tB = true ∧ tB < tA :=
+  translation_order_res69 hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hC2PathR14 hInL
+    (c1LevTM_of_ancY hAncY) hLast2 hCopy hKG3 hA hB hAS hBE hlt
+
+theorem translation_surj_res81
+    (hRC : ALbB.C1RuleCA) (hRB : ALbB.C1RuleBA) (hC2 : ALbB.BumpBase ALbB.SubC2)
+    {t : T} (hot : isOT t = true) {n : Nat} {tN : T}
+    (hvN : Val (expand SRO n) tN) (hlt : t < tN) :
+    ∃ B, Std B ∧ B ≠ SRO ∧ Val B t :=
+  translation_surj_res79 hDI hF hAbsU hSeeds hQR hQN hBXU2 hSib3 hC2PathR14 hInL
+    (c1LevTM_of_ancY hAncY) hLast2 hCopy hKG3 hRC hRB hC2 hot hvN hlt
+
+end
 end Ytosk.V3Main.SeedPF
 
 #print axioms Ytosk.ACpF.pathLv_M_T
 #print axioms Ytosk.ACpF.c1LevTM_of_anc
 #print axioms Ytosk.ACpF.anc_frame_take
 #print axioms Ytosk.ACpF.c1AncRw_of_V
+#print axioms Ytosk.ACpF.c1AncRwV_of_Y
 #print axioms Ytosk.V3Main.SeedPF.translation_order_res70
 #print axioms Ytosk.V3Main.SeedPF.translation_surj_res80
+#print axioms Ytosk.V3Main.SeedPF.translation_order_res71
+#print axioms Ytosk.V3Main.SeedPF.translation_surj_res81
