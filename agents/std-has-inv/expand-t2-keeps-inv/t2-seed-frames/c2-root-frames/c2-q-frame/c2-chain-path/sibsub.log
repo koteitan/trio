@@ -106,3 +106,6 @@ set graft_family.pkl matrices 162926 C2 8
 set beam24_l21.pkl matrices 132058 C2 0
 set expP_t2_C.pkl matrices 92388 C2 0
 set beam_s_l15.pkl matrices 259286 C2 3
+# 2026-12-11: probe_c2seq_links.py on the eight C2 files
+set the eight C2 files matrices 29035
+2074 link with the premise: a = c0 True; seq(d) = seq(b) True; S(b) False; v(d) = v(b) True
