@@ -1,0 +1,59 @@
+# probe_x1Dshape.py on the eight sets and on tmp/claude/ext1x_t2.pkl, tmp/claude/expP_t2_C.pkl, tmp/top/std_b.pkl (2026-12-11)
+set beam_s_unt.pkl matrices 117
+18 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r False; row2(i) 1; i = q - 1 False
+7 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r False; row2(i) 0; i = q - 1 False
+117 rule vupg->q; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 True
+set beamB_unt.pkl matrices 599
+70 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r False; row2(i) 1; i = q - 1 False
+26 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r False; row2(i) 0; i = q - 1 False
+599 rule vupg->q; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 True
+set descA_unt.pkl matrices 1129
+9 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r False; row2(i) 1; i = q - 1 False
+1 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r False; row2(i) 0; i = q - 1 False
+1129 rule vupg->q; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 True
+set beam24_l21.pkl matrices 132058
+192 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r False; row2(i) 1; i = q - 1 False
+275 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r True; row2(i) 1; i = q - 1 False
+85 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r False; row2(i) 0; i = q - 1 False
+3 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 False
+280 rule vupg->q; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 True
+set graft_family.pkl matrices 162926
+17957 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r False; row2(i) 1; i = q - 1 False
+5896 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r True; row2(i) 1; i = q - 1 False
+8738 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r False; row2(i) 0; i = q - 1 False
+309 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 False
+5806 rule vupg->q; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 True
+set beam_s_l15.pkl matrices 259286
+156 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r False; row2(i) 1; i = q - 1 False
+1689 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r True; row2(i) 1; i = q - 1 False
+63 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r False; row2(i) 0; i = q - 1 False
+122 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 False
+1681 rule vupg->q; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 True
+set descA_l15.pkl matrices 1229199
+35 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r False; row2(i) 1; i = q - 1 False
+1544 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r True; row2(i) 1; i = q - 1 False
+1 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r False; row2(i) 0; i = q - 1 False
+34 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 False
+2631 rule vupg->q; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 True
+set beamB_l15.pkl matrices 2449431
+491 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r False; row2(i) 1; i = q - 1 False
+8052 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r True; row2(i) 1; i = q - 1 False
+133 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r False; row2(i) 0; i = q - 1 False
+1873 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 False
+6771 rule vupg->q; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 True
+set ext1x_t2.pkl matrices 225514
+1524 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r True; row2(i) 1; i = q - 1 False
+48 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 False
+1476 rule vupg->q; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 True
+set expP_t2_C.pkl matrices 92388
+74032 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r False; row2(i) 1; i = q - 1 False
+117666 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r True; row2(i) 1; i = q - 1 False
+43186 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r False; row2(i) 0; i = q - 1 False
+25320 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 False
+92388 rule vupg->q; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 True
+set std_b.pkl matrices 7410825
+84 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r False; row2(i) 1; i = q - 1 False
+17686 rule vbump; P_1(i) = P_0(i) True; P_1(i) = r True; row2(i) 1; i = q - 1 False
+29 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r False; row2(i) 0; i = q - 1 False
+122 rule vupg->other, target i + 1 True; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 False
+23358 rule vupg->q; P_1(i) = P_0(i) False; P_1(i) = r True; row2(i) 0; i = q - 1 True
