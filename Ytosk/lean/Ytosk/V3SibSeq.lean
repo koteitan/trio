@@ -12,6 +12,10 @@ step: inside two blocks of equal columns that are row-0 subtrees, the row-0 pare
   in the block.
 - `children_eqBlock`: for equal subtree blocks, the children of `x + t` and `y + t` are at the same offsets (the field
   `ch` of `SubCopy`). `filter_range_window` is the list step.
+- `par1_eqBlock`: if moreover `x` and `y` are siblings (`P_0(x) = P_0(y)`), `P_1` of `x + t` and of `y + t` correspond
+  (`AC2.Corr`, the field `p1` of `SubCopy`). `climb_eqBlock` is the climb, `climb_fuel` removes the fuel.
+- Not done: the field `upg` (at the last column of a block the next column is outside, so it needs facts about the
+  columns after the blocks) and `isUpg` (no column outside upgrades into the blocks).
 -/
 import Ytosk.V3SubCopy
 
@@ -157,5 +161,75 @@ theorem children_eqBlock {M : Mat} {x y s t : Nat} (hB : EqBlock M x y s) (hx : 
   · intro u hu
     exact List.mem_range.mp (List.mem_filter.mp hu).1
   · rw [hcy, hfe]
+
+/-- Enough fuel gives the same climb. -/
+theorem climb_fuel {step : Nat → Option Nat} (hs : ∀ q q', step q = some q' → q' < q) (ok : Nat → Bool) :
+    ∀ f g q, q < f → q < g → climb step ok f (some q) = climb step ok g (some q)
+  | 0, _, _, h, _ => absurd h (Nat.not_lt_zero _)
+  | _ + 1, 0, _, _, h => absurd h (Nat.not_lt_zero _)
+  | f + 1, g + 1, q, hf, hg => by
+    simp only [climb]
+    split
+    · rfl
+    · cases hq : step q with
+      | none => simp [climb_none]
+      | some q' =>
+        have := hs q q' hq
+        exact climb_fuel hs ok f g q' (by omega) (by omega)
+
+theorem corr_refl (x y s : Nat) : ∀ v, AC2.Corr x y s v v
+  | none => trivial
+  | some _ => Or.inl rfl
+
+theorem par0_lt (M : Mat) : ∀ q q', par M 0 q = some q' → q' < q :=
+  fun _ _ h => ((par0_spec M).mp h).1
+
+/-- **The row-0 climb inside equal subtree blocks of siblings** ends at the same offset or at the same column. -/
+theorem climb_eqBlock {M : Mat} {x y s : Nat} (hB : EqBlock M x y s) (hx : SubBlock M x s)
+    (hsib : par M 0 x = par M 0 y) {ok : Nat → Bool} (hok : ∀ w, w < s → ok (x + w) = ok (y + w)) :
+    ∀ f w, w < s → AC2.Corr x y s (climb (par M 0) ok f (some (x + w))) (climb (par M 0) ok f (some (y + w)))
+  | 0, _, _ => trivial
+  | f + 1, w, hw => by
+    simp only [climb]
+    rw [← hok w hw]
+    split
+    · exact Or.inr ⟨w, hw, rfl, rfl⟩
+    · rcases Nat.eq_zero_or_pos w with h0 | h0
+      · subst h0
+        simp only [Nat.add_zero]
+        rw [hsib]
+        exact corr_refl x y s _
+      · obtain ⟨u, hu, hux, huy⟩ := par0_block hB hx.2.1 h0 hw
+        rw [hux, huy]
+        exact climb_eqBlock hB hx hsib hok f u (by omega)
+
+/-- **`P_1` inside equal subtree blocks of siblings** (the field `p1` of `SubCopy`). -/
+theorem par1_eqBlock {M : Mat} {x y s t : Nat} (hB : EqBlock M x y s) (hx : SubBlock M x s)
+    (hsib : par M 0 x = par M 0 y) (ht : t < s) :
+    AC2.Corr x y s (par M 1 (x + t)) (par M 1 (y + t)) := by
+  have hp1 : ∀ n, par M 1 n = climb (par M 0) (fun q => decide (entry M 1 q < entry M 1 n)) (n + 1)
+      (par M 0 n) := fun n => rfl
+  have he1 : entry M 1 (x + t) = entry M 1 (y + t) := AC2.entry_eq_of_col (hB t ht) 1 (by omega)
+  rw [hp1, hp1, ← he1]
+  set ok : Nat → Bool := fun q => decide (entry M 1 q < entry M 1 (x + t)) with hokd
+  have hok : ∀ w, w < s → ok (x + w) = ok (y + w) := by
+    intro w hw
+    simp only [hokd, AC2.entry_eq_of_col (hB w hw) 1 (by omega)]
+  rcases Nat.eq_zero_or_pos t with h0 | h0
+  · subst h0
+    simp only [Nat.add_zero]
+    rw [hsib]
+    cases hq : par M 0 y with
+    | none => simp only [climb_none]; exact trivial
+    | some q =>
+      have hqy := par0_lt M y q hq
+      have hqx := par0_lt M x q (hsib ▸ hq)
+      rw [climb_fuel (par0_lt M) ok (x + 1) (y + 1) q (by omega) (by omega)]
+      exact corr_refl x y s _
+  · obtain ⟨u, hu, hux, huy⟩ := par0_block hB hx.2.1 h0 ht
+    rw [hux, huy]
+    rw [climb_fuel (par0_lt M) ok (x + t + 1) (x + y + s + 1) (x + u) (by omega) (by omega),
+      climb_fuel (par0_lt M) ok (y + t + 1) (x + y + s + 1) (y + u) (by omega) (by omega)]
+    exact climb_eqBlock hB hx hsib hok _ u (by omega)
 
 end Ytosk
