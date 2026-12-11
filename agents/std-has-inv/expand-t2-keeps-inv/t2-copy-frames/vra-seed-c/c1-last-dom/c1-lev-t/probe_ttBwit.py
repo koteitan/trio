@@ -1,0 +1,63 @@
+"""c1-arg-chain (2026-12-11): which column carries the first subscript sigma_T of arg_T(c0) at the frames of the field
+B < arg_T(c0) (B = Omega_{v(d)}).  For each matrix with the premise: the columns e of T with v_T(e) = sigma_T (the
+first one under c0, if any), and for d and for e: the last child of the last bump child and where it upgrades to
+(relative to c0: c0 / an ancestor of c0 / between d and c0 / other); whether v(d) = v_T(e) or v(d) < v_T(e).
+usage: nice -n 15 python3 probe_ttBwit.py SET.pkl [NPROC]"""
+import sys, pickle, collections
+from multiprocessing import Pool
+from probe_x1chain import Ctx, Z, lt, T
+from probe_x1ttB2 import measure as premise, mstr
+
+
+def bumpchain(C, M, e):
+    bj = [j for j in C.ch(e) if M[j] == C.e.bump(e)]
+    if not bj or not C.ch(bj[-1]): return None, None
+    k = C.ch(bj[-1])[-1]
+    return k, C.upg(k)
+
+
+def anc(C, a, b):
+    while b is not None and b > a: b = C.e.par(0, b)
+    return b == a
+
+
+def measure(M):
+    M = [tuple(c) for c in M]; cnt = collections.Counter(); ex = {}
+    c0f, _ = premise(M)
+    if not c0f: return cnt, ex
+    x = len(M) - 1; C = Ctx(M); CT = Ctx(M[:x])
+    r = C.e.par(2, x); cl = C.CL(r); d = cl[-2]; c0 = cl[-1]
+    sT = CT.o(c0)[1][0]
+    es = [e for e in range(c0, x) if anc(CT, c0, e) and CT.v(e) == sT]
+    def rel(u):
+        if u is None: return 'none'
+        if u == c0: return 'c0'
+        if anc(C, u, c0): return 'ancestor of c0'
+        if d < u < c0: return 'between d and c0'
+        if anc(C, c0, u): return 'under c0'
+        return 'other'
+    kd, ud = bumpchain(C, M, d)
+    if es:
+        e = es[0]; ke, ue = bumpchain(CT, M[:x], e)
+        vd = C.v(d); ve = CT.v(e)
+        key = 'e under c0 with v_T(e) = sigma_T: yes; d: last bump grandchild upgrades to %s; e: to %s; v(d) %s v_T(e); col e = col d %s' % (
+            rel(ud), rel(ue), 'eq' if vd == ve else ('lt' if lt(vd, ve) else 'gt'), M[e] == M[d])
+    else:
+        key = 'e under c0 with v_T(e) = sigma_T: no; d: last bump grandchild upgrades to %s' % rel(ud)
+    cnt[key] += 1
+    if key not in ex or len(M) < ex[key][0]: ex[key] = (len(M), mstr(M), 'd', d, 'c0', c0, 'e', es[:1], 'sigma_T', T(sT))
+    return cnt, ex
+
+
+if __name__ == '__main__':
+    f = sys.argv[1]; npr = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    data = pickle.load(open(f, 'rb'))
+    print('set', f.split('/')[-1], 'matrices', len(data), flush=True)
+    tot = collections.Counter(); exs = {}
+    with Pool(npr) as pool:
+        for c, e in pool.imap_unordered(measure, data, chunksize=50):
+            tot.update(c)
+            for k, v in e.items():
+                if k not in exs or v[0] < exs[k][0]: exs[k] = v
+    for k, v in sorted(tot.items()): print(v, k)
+    for k in sorted(exs): print('EX', exs[k])
