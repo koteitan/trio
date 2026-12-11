@@ -17,6 +17,7 @@ step: inside two blocks of equal columns that are row-0 subtrees, the row-0 pare
 - `par1_eqBlock_up`: the same for blocks whose heads are not siblings but have parents `px`, `py` with equal columns
   and the same parent, when the head has the row-1 entry of its parent (the bump subtrees of `d` and `c₀`).
   `climb_eqBlock_up` is the climb.
+- `subCopy_of_block`: so equal bump subtrees give `SubCopy` from the hypotheses `upg` and `isUpg` alone.
 - Not done: the field `upg` (at the last column of a block the next column is outside, so it needs facts about the
   columns after the blocks) and `isUpg` (no column outside upgrades into the blocks).
 -/
@@ -308,5 +309,20 @@ theorem par1_eqBlock_up {M : Mat} {x y s t px py : Nat} (hB : EqBlock M x y s) (
     rw [climb_fuel (par0_lt M) ok (x + t + 1) (x + y + s + 1) (x + u) (by omega) (by omega),
       climb_fuel (par0_lt M) ok (y + t + 1) (x + y + s + 1) (y + u) (by omega) (by omega)]
     exact climb_eqBlock_up hB hx hpx hpy hpp hok hpo hpf _ u (by omega)
+
+/-- **Equal bump subtrees are copies, up to the upgrades**: the fields `lenx`, `leny`, `col`, `ch`, `p1` of `SubCopy`
+come from the blocks; `upg` and `isUpg` are the hypotheses left. -/
+theorem subCopy_of_block {M : Mat} {x y s px py : Nat} (hB : EqBlock M x y s) (hx : SubBlock M x s)
+    (hy : SubBlock M y s) (hpx : par M 0 x = some px) (hpy : par M 0 y = some py) (hcol : col M px = col M py)
+    (hpp : par M 0 px = par M 0 py) (he1 : entry M 1 x = entry M 1 px)
+    (hiu : ∀ t, t < s → isUpg M (x + t) = isUpg M (y + t))
+    (hupg : ∀ t, t < s → AC2.Corr x y s (upg M (x + t)) (upg M (y + t))) : AC2.SubCopy M x y s where
+  lenx := hx.1
+  leny := hy.1
+  col := hB
+  ch := fun _ ht => children_eqBlock hB hx hy ht
+  isUpg := hiu
+  p1 := fun _ ht => par1_eqBlock_up hB hx hpx hpy hcol hpp he1 ht
+  upg := hupg
 
 end Ytosk
