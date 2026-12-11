@@ -1,0 +1,32 @@
+chunks 17: leaves_c00_beam_s_l15 leaves_c01_beam_s_l15 leaves_c02_descA_l15 leaves_c03_descA_l15 leaves_c04_descA_l15 leaves_c05_descA_l15 leaves_c06_descA_l15 leaves_c07_beamB_l15 leaves_c08_beamB_l15 leaves_c09_beamB_l15 leaves_c10_beamB_l15 leaves_c11_beamB_l15 leaves_c12_beamB_l15 leaves_c13_beamB_l15 leaves_c14_beamB_l15 leaves_c15_beamB_l15 leaves_c16_beamB_l15
+matrices 3937916
+11118 p5_cbase: C P0(q) = r=True
+44472 p5_cbase: C base UB: o_N(r) < o_A(r)=True
+11118 p5_cbase: C form: o_A(r) = psi_V(X), X != 0, X not succ=True
+11118 p5_cbase: C n=2 base: fsD(o_A(r), k) < o_N(r)=True
+11118 p5_cbase: C n=3 base: fsD(o_A(r), k) < o_N(r)=True
+11118 p5_cbase: C n=4 base: fsD(o_A(r), k) < o_N(r)=True
+11118 p5_cbase: C n=5 base: fsD(o_A(r), k) < o_N(r)=True
+11083 p5_cbase: C1
+44332 p5_cbase: C1 X_n = sh^(n-1)(X_1)=True
+44332 p5_cbase: C1 X_n >= sh^(n-1)(X_1)=True
+44332 p5_cbase: C1 fsD(X_M, k) < sh^(k+1)(X_1)=True
+44332 p5_cbase: C1 fsD(X_M, k) < sh^k(X_1)=True
+44332 p5_cbase: C1 fsD(X_M, k) <= sh^k(X_1)=True
+35 p5_cbase: C2
+140 p5_cbase: C2 X_n = sh^(n-1)(X_1)=True
+140 p5_cbase: C2 X_n >= sh^(n-1)(X_1)=True
+140 p5_cbase: C2 fsD(X_M, k) < sh^(k+1)(X_1)=True
+140 p5_cbase: C2 fsD(X_M, k) < sh^k(X_1)=True
+140 p5_cbase: C2 fsD(X_M, k) <= sh^k(X_1)=True
+11118 p5_cbase: C: o_A(q-1) = Om(v_A(q))=True
+11118 p5_cbase: C: q in upgs, topped=True
+11118 p5_cbase: C: upg(q-1) = q=True
+11118 p5_cbase: bump sub-class C
+118010 p5_cbase: bump sub-class qn
+11083 p8_rules: C1
+11083 p8_rules: C1Form: X_M != 0, not succ=True
+45148 p8_rules: RuleB=True
+55760 p8_rules: RuleC (w = r: False)=True
+44332 p8_rules: RuleC (w = r: True)=True
+44332 p8_rules: source SVk q=True

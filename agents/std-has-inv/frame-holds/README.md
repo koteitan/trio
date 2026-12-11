@@ -22,6 +22,7 @@ Lean: `HFrameV3` (`WfExQ2.lean`, namespace `Ytosk.WfExQ2`), `QNFrameInputsL`, `T
 ## Points
 
 - On the sibling-duplication family (2026-11-20; `agents/std-has-inv/make_sibdup_family.py`, 196,645 standard matrices; `probe_fields.py` with `LIVEONLY=1`, log `fields_sibdup.log`): the live fields have 0 failures; only the unrestricted form `holedom`, known to be false, fails (7 times; 80 times on `std_b`).
+- On the long matrices (2026-12-11; the 3,937,916 standard matrices of 15 to 20 columns of the three `gen_beam` sets, in 17 chunks; `probe_fields.py` with `LIVEONLY=1`, log `fields_beam_long.log`): the live fields have 0 failures (`adsx` 61,616 cases, `aus` 3,228, `leaf` 3, `tp1D` 1,797,851); only the unrestricted form `holedom` fails (2,560 of 44,503).
 - 2026-11-17: the former child `frame-unused` (the six fields that no declaration read) was removed with the fields themselves; its README is in the git history. The children are now the parts of `QNFrameInputsL`: `frame-qn` (`TPLoSX`, `AbsDSX`, `AbsUS`) and `frame-leaf` (`TP1LeafS`). The points below speak of the former `HFrameV3`.
 - **Which fields are read.** Measured in Lean on the two top theorems (`draft_deps.lean`, `draft_deps2.lean` in this
   directory, both green; 13,841 constants are reachable from `translation_order_res30` and

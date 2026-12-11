@@ -1,0 +1,83 @@
+LIVEONLY=1 frame-holds/probe_fields.py on the 17 chunks (250,000 each) of the three gen_beam sets, 15 to 20 columns (2026-12-11); counters summed over the chunks
+61616 ads.old.cases
+52177 ads.old.mats
+61616 adsx.cases
+52177 adsx.mats
+1 adsx|A0:needs more than A0
+61615 adsx|A0:ok at A0
+115 adsx|E:needs more than E
+61501 adsx|E:ok at E
+9612 adsx|G:W=Om_a gap
+2756 adsx|G:W=Om_a t<W[0]
+468 adsx|G:W=Om_a t<W[1]
+4020 adsx|G:sub= <b[0]
+108 adsx|G:sub= <b[1]
+1 adsx|G:sub= gap
+4634 adsx|G:sub= pfx
+3888 adsx|H:hole dom
+5724 adsx|H:hole sub<mu
+47608 adsx|sub< W!=A
+5245 adsx|sub< W=A
+3956 adsx|sub= W!=A
+4807 adsx|sub= W=A
+3228 aus.cases
+3227 aus.mats
+3228 aus|A0:ok at A0
+8 aus|E:needs more than E
+3220 aus|E:ok at E
+472 aus|G:W=Om_a gap
+184 aus|G:sub= <b[0]
+7 aus|G:sub= <b[1]
+334 aus|G:sub= pfx
+186 aus|H:hole dom
+286 aus|H:hole sub<mu
+3228 aus|S:seed>=E
+2340 aus|sub< W!=A
+363 aus|sub< W=A
+145 aus|sub= W!=A
+380 aus|sub= W=A
+30197 frame|A0:A0<seed
+209543 frame|A0:A0>seed
+599416 frame|A0:seed=A0
+839156 frame|qn
+839156 frame|seed>=E
+44503 holedom.cases
+2560 holedom.fail
+35731 holedom.mats
+3888 holedomB.cases
+3682 holedomB.mats
+186 holedomU.cases
+186 holedomU.mats
+3937916 input
+3 leaf.cases
+3 leaf.mats
+3 leafw.lim.cases
+3 leafw.lim.mats
+3 leaf|P:pfx
+3 leaf|inner
+3 leaf|s<k[0]
+3937916 measured
+1797851 tp1D.cases
+666146 tp1D.mats
+16176 tp1D|B other
+43577 tp1D|B prefix of y
+1738098 tp1D|B=0
+1797851 tp1S.cases
+666146 tp1S.mats
+185261 tplos.old.cases
+107824 tplos.old.mats
+185261 tplosx.cases
+107824 tplosx.mats
+2 tplosx|A0:needs more than A0
+185259 tplosx|A0:ok at A0
+212 tplosx|E:needs more than E
+185049 tplosx|E:ok at E
+105490 tplosx|P:<b[0]
+927 tplosx|P:<b[1]
+12963 tplosx|P:gap
+65881 tplosx|P:pfx
+157417 tplosx|c other
+27844 tplosx|c=r
+12963 tplosx|needs-seed
+151352 tplosx|s<a[0]
+20946 tplosx|s<a[1]

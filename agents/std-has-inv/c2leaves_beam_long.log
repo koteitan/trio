@@ -1,0 +1,62 @@
+chunks 17: leaves_c00_beam_s_l15 leaves_c01_beam_s_l15 leaves_c02_descA_l15 leaves_c03_descA_l15 leaves_c04_descA_l15 leaves_c05_descA_l15 leaves_c06_descA_l15 leaves_c07_beamB_l15 leaves_c08_beamB_l15 leaves_c09_beamB_l15 leaves_c10_beamB_l15 leaves_c11_beamB_l15 leaves_c12_beamB_l15 leaves_c13_beamB_l15 leaves_c14_beamB_l15 leaves_c15_beamB_l15 leaves_c16_beamB_l15
+matrices 3937916
+11118 p5_cbase: C P0(q) = r=True
+44472 p5_cbase: C base UB: o_N(r) < o_A(r)=True
+11118 p5_cbase: C form: o_A(r) = psi_V(X), X != 0, X not succ=True
+11118 p5_cbase: C n=2 base: fsD(o_A(r), k) < o_N(r)=True
+11118 p5_cbase: C n=3 base: fsD(o_A(r), k) < o_N(r)=True
+11118 p5_cbase: C n=4 base: fsD(o_A(r), k) < o_N(r)=True
+11118 p5_cbase: C n=5 base: fsD(o_A(r), k) < o_N(r)=True
+11083 p5_cbase: C1
+44332 p5_cbase: C1 X_n = sh^(n-1)(X_1)=True
+44332 p5_cbase: C1 X_n >= sh^(n-1)(X_1)=True
+44332 p5_cbase: C1 fsD(X_M, k) < sh^(k+1)(X_1)=True
+44332 p5_cbase: C1 fsD(X_M, k) < sh^k(X_1)=True
+44332 p5_cbase: C1 fsD(X_M, k) <= sh^k(X_1)=True
+35 p5_cbase: C2
+140 p5_cbase: C2 X_n = sh^(n-1)(X_1)=True
+140 p5_cbase: C2 X_n >= sh^(n-1)(X_1)=True
+140 p5_cbase: C2 fsD(X_M, k) < sh^(k+1)(X_1)=True
+140 p5_cbase: C2 fsD(X_M, k) < sh^k(X_1)=True
+140 p5_cbase: C2 fsD(X_M, k) <= sh^k(X_1)=True
+11118 p5_cbase: C: o_A(q-1) = Om(v_A(q))=True
+11118 p5_cbase: C: q in upgs, topped=True
+11118 p5_cbase: C: upg(q-1) = q=True
+11118 p5_cbase: bump sub-class C
+118010 p5_cbase: bump sub-class qn
+138 probe_c2lit: B_N closed at u: True
+35 probe_c2lit: C2 matrices
+2 probe_c2lit: W in v_N(c0): True, c0 topped in M: False
+68 probe_c2lit: W in v_N(c0): True, c0 topped in M: True
+1390 probe_c2lit: trig True: lit B
+70 probe_c2lit: upgrade sources of q in N: other
+70 probe_c2lit: v_N(q) = qnS: True
+168706 probe_seedc: C1 B0.comps
+160398 probe_seedc: C1 BL.comps
+80199 probe_seedc: C1 DomT.comps
+22584 probe_seedc: C1 LastM.cases
+20248 probe_seedc: C1 LastM.live
+22584 probe_seedc: C1 c0 QVRAt.cases
+184 probe_seedc: C1 c0 QVRAt.live
+22584 probe_seedc: C1 last QVRAt.cases
+20248 probe_seedc: C1 last QVRAt.live
+155144 probe_seedc: C1 last comp alt 12
+3550 probe_seedc: C1 last comp alt 123
+1690 probe_seedc: C1 last comp alt 2
+14 probe_seedc: C1 last comp alt 23
+11083 probe_seedc: C1 matrices
+2944 probe_seedc: C1 pre QVRAt.cases
+4 probe_seedc: C1 pre QVRAt.live
+22166 probe_seedc: C1 shape.cases
+1124 probe_seedc: C2 B0.comps
+1390 probe_seedc: C2 BL.comps
+138 probe_seedc: C2 LastM.cases
+138 probe_seedc: C2 LastM.live
+138 probe_seedc: C2 c0 QVRAt.cases
+0 probe_seedc: C2 c0 QVRAt.live
+138 probe_seedc: C2 last QVRAt.cases
+138 probe_seedc: C2 last QVRAt.live
+414 probe_seedc: C2 last comp alt 12
+976 probe_seedc: C2 last comp alt 123
+35 probe_seedc: C2 matrices
+70 probe_seedc: C2 shape.cases

@@ -22,6 +22,7 @@ Lean: `HFrameV3`（`WfExQ2.lean`、名前空間 `Ytosk.WfExQ2`）、`QNFrameInpu
 ## ポイント
 
 - 兄弟を複製した族で（2026-11-20。`agents/std-has-inv/make_sibdup_family.py`、標準形 196,645 個。`probe_fields.py` に `LIVEONLY=1`、ログ `fields_sibdup.log`）: 使われる欄は失敗 0。失敗するのは偽と分かっている制限のない形 `holedom` だけ（7 回。`std_b` では 80 回）。
+- 長い行列で（2026-12-11。3 つの `gen_beam` 集合の 15〜20 列の標準形 3,937,916 個を 17 分割。`LIVEONLY=1` の `probe_fields.py`、ログ `fields_beam_long.log`）: 生きている欄は失敗 0（`adsx` 61,616 件、`aus` 3,228 件、`leaf` 3 件、`tp1D` 1,797,851 件）。失敗するのは制限のない形 `holedom` だけ（44,503 件中 2,560 件）。
 - 2026-11-17: 前の子 `frame-unused`（どの宣言も読まない 6 欄）は、欄そのものと一緒に消した。README は git の履歴にある。子は `QNFrameInputsL` の部分になった: `frame-qn`（`TPLoSX`・`AbsDSX`・`AbsUS`）と `frame-leaf`（`TP1LeafS`）。下のポイントは前の `HFrameV3` についてのもの。
 - **どの欄が読まれているか。** 最上位の 2 定理について Lean で測った（このディレクトリの `draft_deps.lean`・
   `draft_deps2.lean`、どちらも緑。`translation_order_res30` と `translation_surj_res39` から 13,841 個の定数に届く）:

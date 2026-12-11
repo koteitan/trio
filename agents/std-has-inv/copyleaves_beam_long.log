@@ -1,0 +1,76 @@
+chunks 17: leaves_c00_beam_s_l15 leaves_c01_beam_s_l15 leaves_c02_descA_l15 leaves_c03_descA_l15 leaves_c04_descA_l15 leaves_c05_descA_l15 leaves_c06_descA_l15 leaves_c07_beamB_l15 leaves_c08_beamB_l15 leaves_c09_beamB_l15 leaves_c10_beamB_l15 leaves_c11_beamB_l15 leaves_c12_beamB_l15 leaves_c13_beamB_l15 leaves_c14_beamB_l15 leaves_c15_beamB_l15 leaves_c16_beamB_l15
+matrices 3937916
+2409 measure_edge_m: RootEdgeM: shape FAILS
+3586 measure_edge_m: RootEdgeM: steps with a lost nonzero component
+20126 measure_edge_m: RootEdgeM: steps with a lost summand
+129128 measure_edge_m: RootEdgeM: steps with q != r
+728434 measure_edge_m: t2 matrices
+24 measure_edge_m: table: w<V lost=False nonzero=False strong=True
+23 measure_edge_m: table: w<V lost=True nonzero=False strong=True
+30 measure_edge_m: table: w<V lost=True nonzero=True strong=True
+108978 measure_edge_m: table: w=0 lost=False nonzero=False strong=True
+15407 measure_edge_m: table: w=0 lost=True nonzero=False strong=True
+2379 measure_edge_m: table: w=0 lost=True nonzero=True strong=True
+1110 measure_edge_m: table: w=V lost=True nonzero=False strong=True
+1177 measure_edge_m: table: w=V lost=True nonzero=True strong=True
+270282 measure_edge_w: (step, level)
+48 measure_edge_w: (step, level) w<V u=w
+154 measure_edge_w: (step, level) w<V w<u
+198670 measure_edge_w: (step, level) w=0 u=0
+66412 measure_edge_w: (step, level) w=0 w<u
+41 measure_edge_w: (step, level) w=V 0<u<w
+383 measure_edge_w: (step, level) w=V u=0
+4574 measure_edge_w: (step, level) w=V u=w
+129128 measure_edge_w: t2 steps with q != r
+0 probe_c1: X1 = 0
+11291 probe_c1: argT.cases
+78506 probe_c1: comp lit
+1693 probe_c1: comp litV
+22166 probe_c1: levNT.cases
+2 probe_c1: levNT.fail
+11083 probe_c1: levT.cases
+1 probe_c1: levT.fail
+80197 probe_c1: litT.comps
+11083 probe_c1: matrices
+40643 probe_kg3: frames with s < a
+4 probe_kg3: w=a arg: Om_s
+4 probe_kg3: w=a in arg: Om_s
+192262 probe_kg3: w>a arg: Om_s
+121330 probe_kg3: w>a in sub: Om_s
+693 probe_low: abs.comps
+63 probe_low: abs.nz
+693 probe_low: abs2 kind W t=V
+693 probe_low: abs2.comps
+63 probe_low: abs2.nz
+1173 probe_low: base a* != a
+867117 probe_low: base a* = a
+868290 probe_low: columns
+3803 probe_low: vnot.comps
+3803 probe_low: vnot.nz
+1075708 probe_path: all pairs
+355294 probe_path: root case 1
+261742 probe_path: root case 3
+605448 probe_path: root guarded
+261742 probe_path: root guarded u = V'
+617036 probe_path: root pairs
+13289 probe_path: root rest
+12975 probe_path: root rest guarded
+13019 probe_path: root rest lev r
+314 probe_path: root rest unguarded
+44 probe_path: root rest v_N(i+L) <= V
+342005 probe_path: root u = V
+11588 probe_path: root unguarded
+384 probe_path: ua pairs
+1732386 probe_path: ung bg columns
+423132 probe_path: ung bg fail
+1230606 probe_path: ung bg v <= V
+501780 probe_path: ung bg v > V
+63324 probe_path: ung columns
+40506 probe_path: ung fail
+14271 probe_path: ung v <= V
+49053 probe_path: ung v > V
+EX measure_edge_m: RootEdgeM: shape FAILS (15, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,1)(5,0,0)(6,1,0)(7,1,0)(7,1,0)(4,2,1)(4,2,1)')
+EX probe_path: ung bg fail (15, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(1,1,1)(2,0,0)(3,1,1)(3,1,0)(4,2,0)(5,2,0)(6,1,0)(4,0,0)(1,1,1)')
+EX probe_path: ung fail (15, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,0,0)(3,1,1)(4,1,1)(5,1,0)(3,1,1)(4,1,1)(3,1,1)(4,1,1)(1,1,1)')
+EX probe_c1: levNT.fail (15, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,1)(3,2,1)(4,1,0)(3,2,1)')
+EX probe_c1: levT.fail (15, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,1)(3,2,1)(4,1,0)(3,2,1)')
