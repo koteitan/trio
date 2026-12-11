@@ -3,8 +3,11 @@ down to q - 1 with counted links a -> b (CL_M(a) ends with b), and at the root s
 siblings (d the last of them), b != q - 1, CL_M(b) != [] (links only) and the last summand of the argument of o_M(b) is high
 (>= Omega_{v(b)+1}).  Counted: v(d) vs v(b); row 2 of d and b; P_1(d) = P_1(b); col d = col b; for row 2 zero the upgrade
 targets (same column / same value); for row 2 nonzero whether the bump parts bumpW(d), bumpW(b) agree.  For row 2 zero also: whether b upgrades to its parent a,
-whether the target is below b, v(a) = v(b), and whether the argument of o(d) is nonzero.
-usage: nice -n 15 python3 probe_hiwhy.py file.json [...]"""
+whether the target is below b, v(a) = v(b), and whether the argument of o(d) is nonzero.  For row 2 nonzero also: the numbers of bump children and whether they are leaves.
+With G as the first argument: at the root steps, the bump grandchildren of d and c0 paired in order (columns, upgrade
+targets relative to c0 and r, o).
+With Q: at the root steps, v(d) against v(q), and whether a column between d and c0 upgrades to c0.
+usage: nice -n 15 python3 probe_hiwhy.py [G|Q] file.json [...]"""
 import sys, os, json, collections
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(H, '..'))
@@ -57,7 +60,51 @@ def measure(M):
                 ud == ub, (C.v(ud) if ud is not None else None) == (C.v(ub) if ub is not None else None),
                 ub == a, ub is not None and ub < b, C.v(a) == C.v(b), C.o(d)[1] != Z)
         elif rd and rb:
-            key += '; bumpW same %s' % (C.bumpW(d) == C.bumpW(b))
+            def bkids(c): return [j for j in C.ch(c) if M[j] == C.e.bump(c)]
+            bd_, bb_ = bkids(d), bkids(b)
+            key += '; bumpW same %s; bump children (d, b) (%d, %d); bump children of d leaves %s, of b leaves %s' % (
+                C.bumpW(d) == C.bumpW(b), len(bd_), len(bb_), all(not C.ch(j) for j in bd_), all(not C.ch(j) for j in bb_))
+            if len(sys.argv) > 1 and sys.argv[1] == 'G' and tag == 'root' and len(bd_) == len(bb_):
+                def rel(u):
+                    if u is None: return 'none'
+                    if u == b: return 'c0'
+                    if C.e.par(0, u) == a and u > b: return 'a later child of r'
+                    if u == a: return 'r'
+                    if u > b: return 'other after c0'
+                    return 'other'
+                parts = []
+                for jd, jb in zip(bd_, bb_):
+                    gd, gb = C.ch(jd), C.ch(jb)
+                    if len(gd) != len(gb): parts.append('grandchildren %d vs %d' % (len(gd), len(gb))); continue
+                    for kd, kb in zip(gd, gb):
+                        parts.append('col same %s, upg of d-side to %s, of c0-side to %s, row 2 (%d, %d), o same %s, v(targets) same %s' % (
+                            M[kd] == M[kb], rel(C.upg(kd)), rel(C.upg(kb)), M[kd][2], M[kb][2], C.o(kd) == C.o(kb),
+                            (C.v(C.upg(kd)) if C.upg(kd) is not None else None) == (C.v(C.upg(kb)) if C.upg(kb) is not None else None)))
+                key = 'root grandchildren: ' + ' | '.join(parts)
+            if len(sys.argv) > 1 and sys.argv[1] == 'Q' and tag == 'root':
+                key = 'root: v(d) %s v(q); col d = col q %s; v(c0) %s v(q); the other target of the d-side is c0 %s' % (
+                    cmpT(C.v(d), C.v(q)), M[d] == M[q], cmpT(C.v(b), C.v(q)),
+                    any(C.upg(x) == b for x in range(d, b)))
+            if len(sys.argv) > 1 and sys.argv[1] == 'G' and tag == 'root':
+                def sub(c):
+                    out = [c]; j = c + 1
+                    while j < len(M) and C.e.par(0, j) is not None and j > c:
+                        p = j
+                        while p is not None and p > c: p = C.e.par(0, p)
+                        if p != c: break
+                        out.append(j); j += 1
+                    return out
+                Sd, Sb = sub(d), sub(b)
+                same = len(Sd) == len(Sb) and all(M[x] == M[y] for x, y in zip(Sd, Sb))
+                off = b - d
+                def tmap(x, u):
+                    if u is None: return 'none'
+                    if u in Sd: return 'inside (shifted)' if C.upg(x + off) == u + off else 'inside (not shifted)'
+                    return 'outside, same target' if C.upg(x + off) == u else 'outside, other target'
+                tg = collections.Counter(tmap(x, C.upg(x)) for x in Sd) if same else {}
+                key = 'root subtree copy: same columns %s (sizes %d, %d); upgrades from the d-side: %s; P_1 outside the same %s' % (
+                    same, len(Sd), len(Sb), dict(sorted(tg.items())),
+                    same and all((C.e.par(1, x) == C.e.par(1, x + off)) or (C.e.par(1, x) in Sd and C.e.par(1, x + off) == C.e.par(1, x) + off) for x in Sd))
         cnt[key] += 1
         if key not in ex or len(M) < ex[key][0]: ex[key] = (len(M), mstr(M), 'a', a, 'b', b, 'd', d)
     return cnt, ex
@@ -65,7 +112,7 @@ def measure(M):
 
 if __name__ == '__main__':
     mats = []; seen = set()
-    for f in sys.argv[1:]:
+    for f in [a for a in sys.argv[1:] if a not in ('G', 'Q')]:
         for m in json.load(open(f)):
             if isinstance(m, dict): m = m.get('M') or m.get('matrix')
             kk = tuple(map(tuple, m))
