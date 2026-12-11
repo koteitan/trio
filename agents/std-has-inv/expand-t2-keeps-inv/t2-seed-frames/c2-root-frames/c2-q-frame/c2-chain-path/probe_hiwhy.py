@@ -134,7 +134,28 @@ def measure(M):
                                      if C.e.upg(t) is not None and not lo <= C.e.upg(t) < hi))
                     parts.append('cols %s, P_1 %s, upg %s, isUpg %s; upgrades into it from outside %s; P_1 outside %s; upg outside %s' % (
                         cols, p1, up, iu, into, p1o, upo))
-                key = 'root copy: ' + ' | '.join(parts)
+                # the Lean field RootHiCopy literally: col d = col c0, row 2 of c0 nonzero, Forall2 BumpPairCopy
+                def subcopy(a1, a2):
+                    e1_, e2_ = sub_end(a1), sub_end(a2); sz = e1_ - a1
+                    if e2_ - a2 != sz: return False
+                    def corr(i, j):
+                        if i is None or j is None: return i is None and j is None
+                        return i == j or (a1 <= i < a1 + sz and j - a2 == i - a1)
+                    for t in range(sz):
+                        if M[a1 + t] != M[a2 + t]: return False
+                        L1 = [c - a1 for c in C.ch(a1 + t)]; L2 = [c - a2 for c in C.ch(a2 + t)]
+                        if L1 != L2 or any(not 0 <= u < sz for u in L1): return False
+                        if bool(ups.get(a1 + t)) != bool(ups.get(a2 + t)): return False
+                        if C.e.topped(a1 + t) != C.e.topped(a2 + t): return False
+                        if not corr(C.e.par(1, a1 + t), C.e.par(1, a2 + t)): return False
+                        if not corr(C.e.upg(a1 + t), C.e.upg(a2 + t)): return False
+                    return sz >= 1
+                chd, chc = C.ch(d), C.ch(b)
+                f2 = len(chd) == len(chc) and all(
+                    ((M[a1] == C.e.bump(d)) == (M[a2] == C.e.bump(b))) and (M[a1] != C.e.bump(d) or subcopy(a1, a2))
+                    for a1, a2 in zip(chd, chc))
+                lean = M[d] == M[b] and M[b][2] != 0 and f2
+                key = 'root copy: RootHiCopy %s; children (d, c0) %d, %d; ' % (lean, len(chd), len(chc)) + ' | '.join(parts)
             if len(sys.argv) > 1 and sys.argv[1] == 'Q' and tag == 'root':
                 key = 'root: v(d) %s v(q); col d = col q %s; v(c0) %s v(q); the other target of the d-side is c0 %s' % (
                     cmpT(C.v(d), C.v(q)), M[d] == M[q], cmpT(C.v(b), C.v(q)),

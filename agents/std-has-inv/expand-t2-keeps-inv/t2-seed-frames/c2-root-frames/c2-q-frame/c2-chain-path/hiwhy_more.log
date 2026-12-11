@@ -43,3 +43,7 @@ distinct matrices 25068
 distinct matrices 25068
 1079 root copy: cols True, P_1 True, upg True, isUpg True; upgrades into it from outside []; P_1 outside ['<r', 'r']; upg outside ['<r']
 8 root copy: cols True, P_1 True, upg True, isUpg True; upgrades into it from outside []; P_1 outside ['<r', 'r']; upg outside ['<r'] | cols True, P_1 True, upg True, isUpg True; upgrades into it from outside []; P_1 outside ['r']; upg outside []
+# probe_hiwhy.py C with the Lean field RootHiCopy measured literally (col d = col c0, row 2 of c0 nonzero, Forall2 BumpPairCopy over the children; SubCopy with children offsets, isUpg, topped, Corr of P_1 and upg), the same seven files
+distinct matrices 25068
+1079 root copy: RootHiCopy True; children (d, c0) 2, 2; cols True, P_1 True, upg True, isUpg True; upgrades into it from outside []; P_1 outside ['<r', 'r']; upg outside ['<r']
+8 root copy: RootHiCopy True; children (d, c0) 3, 3; cols True, P_1 True, upg True, isUpg True; upgrades into it from outside []; P_1 outside ['<r', 'r']; upg outside ['<r'] | cols True, P_1 True, upg True, isUpg True; upgrades into it from outside []; P_1 outside ['r']; upg outside []
