@@ -2,7 +2,9 @@
 B < arg_T(c0) (B = Omega_{v(d)}).  For each matrix with the premise: the columns e of T with v_T(e) = sigma_T (the
 first one under c0, if any), and for d and for e: the last child of the last bump child and where it upgrades to
 (relative to c0: c0 / an ancestor of c0 / between d and c0 / other); whether v(d) = v_T(e) or v(d) < v_T(e).
-usage: nice -n 15 python3 probe_ttBwit.py SET.pkl [NPROC]"""
+With a third argument D: the case (a/b) or (c) of probe_ttBcls.py against whether e keeps its value (v_T(e) = v_M(e)) and
+whether v_M(e) = sigma_M.
+usage: nice -n 15 python3 probe_ttBwit.py SET.pkl [NPROC [D]]"""
 import sys, pickle, collections
 from multiprocessing import Pool
 from probe_x1chain import Ctx, Z, lt, T
@@ -40,8 +42,13 @@ def measure(M):
     if es:
         e = es[0]; ke, ue = bumpchain(CT, M[:x], e)
         vd = C.v(d); ve = CT.v(e)
-        key = 'e under c0 with v_T(e) = sigma_T: yes; d: last bump grandchild upgrades to %s; e: to %s; v(d) %s v_T(e); col e = col d %s' % (
-            rel(ud), rel(ue), 'eq' if vd == ve else ('lt' if lt(vd, ve) else 'gt'), M[e] == M[d])
+        sM = C.o(c0)[1][0]
+        case = '(a/b) sigma_T = sigma_M' if sT == sM else '(c) sigma_T < sigma_M'
+        if len(sys.argv) > 3 and sys.argv[3] == 'D':
+            key = '%s; v_T(e) = v_M(e) %s; v_M(e) = sigma_M %s' % (case, CT.v(e) == C.v(e), C.v(e) == sM)
+        else:
+            key = 'e under c0 with v_T(e) = sigma_T: yes; d: last bump grandchild upgrades to %s; e: to %s; v(d) %s v_T(e); col e = col d %s' % (
+                rel(ud), rel(ue), 'eq' if vd == ve else ('lt' if lt(vd, ve) else 'gt'), M[e] == M[d])
     else:
         key = 'e under c0 with v_T(e) = sigma_T: no; d: last bump grandchild upgrades to %s' % rel(ud)
     cnt[key] += 1
