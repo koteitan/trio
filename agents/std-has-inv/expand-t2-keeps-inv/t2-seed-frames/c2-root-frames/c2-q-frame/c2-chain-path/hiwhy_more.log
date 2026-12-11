@@ -30,3 +30,12 @@ EX root: v(d) = v(b); row 2 (d, b) (1, 1); P_1 same True; col same True; bumpW s
 # probe_hiwhy.py mode R on the six C2 sets and ext1_c2_prefix.json (2026-12-11)
 distinct matrices 25068
 2056 link: a = c0 True; P_1(b) = r True; P_1(d) = r True; d has the column of b True; CL(d) != [] True; CL(b) != [] True
+# probe_hiwhy.py (default mode), root steps, on the six C2 sets and ext1_c2_prefix.json (2026-12-11): the fields of RootHiBW
+distinct matrices 25068
+1079 root: v(d) = v(b); row 2 (d, b) (1, 1); P_1 same True; col same True; bumpW same True; bump children (d, b) (1, 1); bump children of d leaves False, of b leaves False
+8 root: v(d) = v(b); row 2 (d, b) (1, 1); P_1 same True; col same True; bumpW same True; bump children (d, b) (2, 2); bump children of d leaves False, of b leaves False
+# probe_hiwhy.py B, root steps, the same files: the bump children of d and c0 and their children
+685 root bump: bump children 1, 1; the same positions among the children True | grandchildren 1, 1, columns same True, leaves False, P_1 same True, upg same True
+364 root bump: bump children 1, 1; the same positions among the children True | grandchildren 2, 2, columns same True, leaves False, P_1 same True, upg same True
+30 root bump: bump children 1, 1; the same positions among the children True | grandchildren 3, 3, columns same True, leaves False, P_1 same True, upg same True
+8 root bump: bump children 2, 2; the same positions among the children True | grandchildren 1, 1, columns same True, leaves True, P_1 same True, upg same True | grandchildren 0, 0, columns same True, leaves True, P_1 same True, upg same True

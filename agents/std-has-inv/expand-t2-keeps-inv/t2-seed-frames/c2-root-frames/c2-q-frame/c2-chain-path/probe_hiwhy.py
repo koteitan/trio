@@ -8,7 +8,8 @@ With G as the first argument: at the root steps, the bump grandchildren of d and
 targets relative to c0 and r, o).
 With Q: at the root steps, v(d) against v(q), and whether a column between d and c0 upgrades to c0.
 With R: at the links, whether a = c0 and P_1(b) = r (the situation of anchor_le_nonbump).
-usage: nice -n 15 python3 probe_hiwhy.py [G|Q|R] file.json|file.pkl [...]"""
+With B: at the root steps, the bump children of d and c0 and their children (leaves, same P_1, same upgrade target).
+usage: nice -n 15 python3 probe_hiwhy.py [G|Q|R|B] file.json|file.pkl [...]"""
 import sys, os, json, pickle, collections
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(H, '..'))
@@ -85,6 +86,19 @@ def measure(M):
                             M[kd] == M[kb], rel(C.upg(kd)), rel(C.upg(kb)), M[kd][2], M[kb][2], C.o(kd) == C.o(kb),
                             (C.v(C.upg(kd)) if C.upg(kd) is not None else None) == (C.v(C.upg(kb)) if C.upg(kb) is not None else None)))
                 key = 'root grandchildren: ' + ' | '.join(parts)
+            if len(sys.argv) > 1 and sys.argv[1] == 'B' and tag == 'root':
+                def bk(c): return [j for j in C.ch(c) if M[j] == C.e.bump(c)]
+                jd, jb = bk(d), bk(b)
+                parts = ['bump children %d, %d; the same positions among the children %s' % (
+                    len(jd), len(jb), [C.ch(d).index(j) for j in jd] == [C.ch(b).index(j) for j in jb])]
+                for x, y in zip(jd, jb):
+                    gx, gy = C.ch(x), C.ch(y)
+                    parts.append('grandchildren %d, %d, columns same %s, leaves %s, P_1 same %s, upg same %s' % (
+                        len(gx), len(gy), [M[t] for t in gx] == [M[t] for t in gy],
+                        all(not C.ch(t) for t in gx + gy),
+                        len(gx) == len(gy) and all(C.e.par(1, s1) == C.e.par(1, s2) for s1, s2 in zip(gx, gy)),
+                        len(gx) == len(gy) and all(C.upg(s1) == C.upg(s2) for s1, s2 in zip(gx, gy))))
+                key = 'root bump: ' + ' | '.join(parts)
             if len(sys.argv) > 1 and sys.argv[1] == 'Q' and tag == 'root':
                 key = 'root: v(d) %s v(q); col d = col q %s; v(c0) %s v(q); the other target of the d-side is c0 %s' % (
                     cmpT(C.v(d), C.v(q)), M[d] == M[q], cmpT(C.v(b), C.v(q)),
@@ -116,7 +130,7 @@ def measure(M):
 
 if __name__ == '__main__':
     mats = []; seen = set()
-    for f in [a for a in sys.argv[1:] if a not in ('G', 'Q', 'R')]:
+    for f in [a for a in sys.argv[1:] if a not in ('G', 'Q', 'R', 'B')]:
         src = pickle.load(open(f, 'rb')) if f.endswith('.pkl') else json.load(open(f))
         for m in src:
             if isinstance(m, dict): m = m.get('M') or m.get('matrix')
