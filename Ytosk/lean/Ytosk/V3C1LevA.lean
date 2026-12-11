@@ -9,7 +9,10 @@ and rewrites in `T`.  The frame of `T` is proved (`anc_frame_take`: `c ≤ r < q
 is the value statement `C1AncRwV`: at such a frame, a rewrite in `M` is a rewrite in `T`.  Its subscript part is proved
 too (`c1AncRwV_of_Y`: a nonzero argument in `T` keeps `v`), so the residual is `C1AncRwY`: `B < y ⇒ B < y′` for the
 arguments `y`, `y′` of `o_M(c)`, `o_T(c)`.  Measured (agents/.../c1-lev-t, `probe_mt_anc.py`): at every such frame, also above frames that
-do not rewrite and above uncounted links, a rewrite in `M` is a rewrite in `T`.
+do not rewrite and above uncounted links, a rewrite in `M` is a rewrite in `T`, except at one frame of 2,449,431
+matrices: on the standard matrix (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,1)
+(3,2,1)(4,1,0)(3,2,1) the frame `(0, r)`, `r = 7`, has `B = y′`.  So `C1AncRw`, `C1AncRwV`, `C1AncRwY` are false
+(2026-12-11), and so was the former form of `C1LevTM`; `C1LevTM` now has the alternative `C1DomAt`.
 -/
 import Ytosk.V3C1LevM
 
@@ -185,7 +188,7 @@ theorem pathLv_M_T {M : Mat} {ρ : Valn} (h : C1AncRw M ρ)
 
 theorem c1LevTM_of_anc {M : Mat} {ρ : Valn} (h : C1AncRw M ρ) : C1LevTM M ρ := by
   intro r L hlen hr q hq hqr hncl hupg τ hτ u hu _
-  exact Or.inr (pathLv_M_T h hlen hr hq hqr hncl hupg hτ r u hu (Anc0.refl r))
+  exact Or.inl (Or.inr (pathLv_M_T h hlen hr hq hqr hncl hupg hτ r u hu (Anc0.refl r)))
 
 theorem c1LevTM_of_ancAt (h : T2AtV3 (fun M ρ => C1AncRw M ρ)) : T2AtV3 (fun M ρ => C1LevTM M ρ) :=
   fun M ρ rk C hz h2 => c1LevTM_of_anc (h M ρ rk C hz h2)

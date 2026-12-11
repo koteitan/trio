@@ -10,7 +10,8 @@ form of `o_T(k)` gives: every component of `X₁` at `u` is below `X₁` (`x1_cl
 The frame of `q` in `M[n]` has the subscript `s′` and the state `X₁` (`seed_last_CV3`).  So `QVRAt` there follows from
 - `C1Lit`: a component of `s′` at a level `u ≤ V` of `r` in `T` is a component of `V` or of `X₁` at `u` (a statement
   about the shape of the terms, in `M` and `T` only), and
-- `C1LevT`: a path level `u ≤ V` of `r` in `M[n]` is a level of `r` in `T` (the own level `V` is one).
+- `C1LevT`: a path level `u ≤ V` of `r` in `M[n]` is a level of `r` in `T` (the own level `V` is one), or the frame
+  of `q` satisfies its condition at `u` (`C1DomAt`; restated 2026-12-11, the former form is false).
 `t2VRASeedCLast_of_lit`, `hSC_of_lit`, `hSC_res_lit`.  `T2VRACDomT` (V3ACpFSeedCDom) is not used.
 -/
 import Ytosk.V3ACpFSeedCDom
@@ -109,14 +110,25 @@ def C1Lit (M : Mat) (ρ : Valn) : Prop :=
     ∀ τ, Cons (M.take (r + L)) τ → ∀ u, LevAt (M.take (r + L)) τ r u → ¬ lt (ρ.v r) u = true →
       ∀ g ∈ comps u (qnS M ρ r L q), g ∈ comps u (ρ.v r) ∨ g ∈ comps u (t2X1 M r L τ)
 
-/-- **Residual (t2, C1): the path levels `u ≤ V` of `r` in `M[n]`** are levels of `r` in `M.take x`. (The own level
-`v_N(r) = V = v_T(r)` needs nothing.) -/
+/-- The condition of the frame of `q` at a level `u` (case C1): every component `g` of `s′ = qnS` at `u` is at most
+`Ω_{s′}`, at most `X₁`, at most `X₁ + Ω_{s′}` when `u ≠ V`, or at most a component of `V` at `u` (the conclusion of
+`QVRAt` at the frame of `q` in `M[n]`, whose state is `X₁`). -/
+def C1DomAt (M : Mat) (ρ : Valn) (r L q : Nat) (τ : Valn) (u : T) : Prop :=
+  ∀ g ∈ comps u (qnS M ρ r L q),
+    g ≤ psi (qnS M ρ r L q) z z ∨
+      (g ≤ t2X1 M r L τ ∨ (u ≠ ρ.v r ∧ g ≤ app (t2X1 M r L τ) (psi (qnS M ρ r L q) z z))) ∨
+      ∃ d ∈ comps u (ρ.v r), g ≤ d
+
+/-- **Residual (t2, C1): a path level `u ≤ V` of `r` in `M[n]`** is a level of `r` in `M.take x`, or the frame of `q`
+satisfies its condition there (`C1DomAt`). (The own level `v_N(r) = V = v_T(r)` needs nothing.)
+Restated 2026-12-11: the former form without the second alternative is false (a standard matrix of 15 columns where
+`0` is a path level of `r` in `M[n]`, `n = 2, 3`, and not in `M.take x`). -/
 def C1LevT (M : Mat) (ρ : Valn) : Prop :=
   ∀ r L, r + L + 1 = M.length → par M 2 (r + L) = some r →
     ∀ q, par M 0 (r + L) = some q → q ≠ r → (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = none →
     ∀ n, 2 ≤ n → ∀ σ, Cons (G2 M r L n) σ → Good3 (G2 M r L n) σ →
     ∀ τ, Cons (M.take (r + L)) τ → ∀ u, PathLvAll (G2 M r L n) σ r u → ¬ lt (ρ.v r) u = true →
-      LevAt (M.take (r + L)) τ r u
+      LevAt (M.take (r + L)) τ r u ∨ C1DomAt M ρ r L q τ u
 
 section
 variable {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (I : Inv3W M ρ rk) (Ctx : StepCtx3 M ρ rk)
@@ -265,13 +277,15 @@ theorem t2VRASeedCLast_of_lit {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} 
     simp only [psi.injEq] at hsy
     obtain ⟨rfl, -⟩ := hsy
     rw [hstate]
-    have huT : LevAt (M.take (r + L)) τ0 r u := by
+    have huT : LevAt (M.take (r + L)) τ0 r u ∨ C1DomAt M ρ r L q τ0 u := by
       rcases hu with hu | hu
-      · exact Or.inl (by rw [hu, hvr, hv0 τ0 hC0])
+      · exact Or.inl (Or.inl (by rw [hu, hvr, hv0 τ0 hC0]))
       · exact hLev r L hlen hr q hq hqr hncl hu' n hn σ hCN hGN τ0 hC0 u hu hu2
-    rcases hLit r L hlen hr q hq hqr hncl hu' τ0 hC0 u huT hu2 g hg with h | h
-    · exact Or.inr (Or.inr ⟨g, h, le_refl _⟩)
-    · exact Or.inr (Or.inl (Or.inl (le_of_lt (x1_closed I Ctx hlen hr hCR.decP hv0 τ0 hC0 u huT g h))))
+    rcases huT with huT | hdom
+    · rcases hLit r L hlen hr q hq hqr hncl hu' τ0 hC0 u huT hu2 g hg with h | h
+      · exact Or.inr (Or.inr ⟨g, h, le_refl _⟩)
+      · exact Or.inr (Or.inl (Or.inl (le_of_lt (x1_closed I Ctx hlen hr hCR.decP hv0 τ0 hC0 u huT g h))))
+    · exact hdom g hg
 
 /-- **The residual `hSC` of `translation_order_res30`** from `C1Lit`, `C1LevT` (C1) and the last frame at the C2
 configurations, with the chain facts of `hSC_of_last`. -/

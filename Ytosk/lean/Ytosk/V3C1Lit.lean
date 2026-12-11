@@ -130,9 +130,9 @@ theorem c1Lit_top {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
     (hun : upg M (r + L - 1) = none) {τ : Valn} (hτ : Cons (M.take (r + L)) τ)
     {Lc : List Nat} {c0 : Nat} (hCL : CL (M.take (r + L)) r = Lc ++ [c0])
     (htop : topped (M.take (r + L)) c0 = true) :
-    ∀ u, LevAt (M.take (r + L)) τ r u → ¬ lt (ρ.v r) u = true →
+    ∀ u, ¬ lt (ρ.v r) u = true →
       ∀ g ∈ comps u (qnS M ρ r L q), g ∈ comps u (ρ.v r) ∨ g ∈ comps u (t2X1 M r L τ) := by
-  intro u hlev hu g hg
+  intro u hu g hg
   have hx : r + L + 1 = M.length := hlen
   have hrx : r < r + L := par_lt M 2 _ _ hr
   have hx1 : M.length - 1 = r + L := by omega
@@ -371,7 +371,7 @@ theorem c1Lit_of {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
   rw [List.concat_eq_append] at hlast
   cases ht : topped (M.take (r + L)) c0 with
   | false => exact hU r L hlen hr q hq hqr hncl hun τ hτ Lc c0 hlast ht
-  | true => exact c1Lit_top hM hS I Ctx hNK hlen hr hq hqr hncl hun hτ hlast ht
+  | true => exact fun u _ => c1Lit_top hM hS I Ctx hNK hlen hr hq hqr hncl hun hτ hlast ht u
 
 end Ytosk.ACpF
 

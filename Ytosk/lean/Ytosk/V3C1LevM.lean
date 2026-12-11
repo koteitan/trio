@@ -5,8 +5,9 @@
 The path levels of `r` in `N` are path levels of `r` in `M`: the frames of the chain lie at strict row-0 ancestors of
 `r`, which are below `x` and not seed columns, so `FrameShapeXU` holds there (`AC2.frameShape_below`) and each frame
 that rewrites in `N` rewrites in `M` (`pathLv_of_shapeXRU`).  So `C1LevT` follows from `C1LevTM`: every path level
-`u ≤ V` of `r` in `M` is a level of `r` in `T`.  Measured (agents/.../c1-lev-t, `probe_mt.py`): along the chain of
-frames above `r` that rewrite in `M`, every frame rewrites in `T` (0 exceptions whenever `q ≠ r`).
+`u ≤ V` of `r` in `M` is a level of `r` in `T`, or `C1DomAt` holds there.  (Both residuals were restated on
+2026-12-11 with the alternative `C1DomAt`: on a standard matrix of 15 columns the frame of `r` at the root rewrites
+in `M` and ties in `T`, so `0` is a path level of `r` in `M` and `M[n]` and not in `T`.)
 -/
 import Ytosk.V3C1Jump
 import Ytosk.V3AC2Root
@@ -15,13 +16,14 @@ import Ytosk.WfT2R1U
 namespace Ytosk.ACpF
 open T Classical WfExQ1 WfExQ2 WfT2X WfAbsW G V3Main V3Main.SeedPF
 
-/-- **Residual (t2, C1), about `M` and `M.take x`:** the path levels `u ≤ V` of `r` in `M` are levels of `r` in
-`M.take x`. -/
+/-- **Residual (t2, C1), about `M` and `M.take x`:** a path level `u ≤ V` of `r` in `M` is a level of `r` in
+`M.take x`, or the frame of `q` satisfies its condition there (`C1DomAt`).  Restated 2026-12-11: the former form
+without the second alternative is false (a standard matrix of 15 columns, the frame `(0, r)` ties in `M.take x`). -/
 def C1LevTM (M : Mat) (ρ : Valn) : Prop :=
   ∀ r L, r + L + 1 = M.length → par M 2 (r + L) = some r →
     ∀ q, par M 0 (r + L) = some q → q ≠ r → (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = none →
     ∀ τ, Cons (M.take (r + L)) τ → ∀ u, PathLvAll M ρ r u → ¬ lt (ρ.v r) u = true →
-      LevAt (M.take (r + L)) τ r u
+      LevAt (M.take (r + L)) τ r u ∨ C1DomAt M ρ r L q τ u
 
 /-- **The path levels of a row-0 ancestor of `r` in `M[n]` are path levels in `M`** (`t = 2`, `q ≠ r`). -/
 theorem pathLv_anc_N_M {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk)

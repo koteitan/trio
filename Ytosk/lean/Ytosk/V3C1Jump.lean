@@ -113,10 +113,19 @@ theorem no_jump_after_bump {N : Mat} (hR0 : R0P N) (hZ2 : Z2 N) (hBE : BumpE2 N)
   have := hZ2 d
   omega
 
-/-- **`C1LitU` holds** (case C1 with `c0` not topped), carried along the jump path. -/
-theorem c1LitU_jump {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
-    (hM : Std M) (hS : M ≠ SRO) (I : Inv3W M ρ rk) (Ctx : StepCtx3 M ρ rk) : C1LitU M ρ := by
-  intro r L hlen hr q hq hqr hncl hun τ hτ Lc c0 hCL htop u _hlev hu g hg
+/-- `C1LitU` without the level premise (2026-12-11): the proof below does not use it. -/
+def C1LitUA (M : Mat) (ρ : Valn) : Prop :=
+  ∀ r L, r + L + 1 = M.length → par M 2 (r + L) = some r →
+    ∀ q, par M 0 (r + L) = some q → q ≠ r → (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = none →
+    ∀ τ, Cons (M.take (r + L)) τ →
+    ∀ Lc c0, CL (M.take (r + L)) r = Lc ++ [c0] → topped (M.take (r + L)) c0 = false →
+    ∀ u, ¬ lt (ρ.v r) u = true →
+      ∀ g ∈ comps u (qnS M ρ r L q), g ∈ comps u (ρ.v r) ∨ g ∈ comps u (t2X1 M r L τ)
+
+/-- **`C1LitUA` holds** (case C1 with `c0` not topped), carried along the jump path; at every level `u ≤ V`. -/
+theorem c1LitUA_jump {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
+    (hM : Std M) (hS : M ≠ SRO) (I : Inv3W M ρ rk) (Ctx : StepCtx3 M ρ rk) : C1LitUA M ρ := by
+  intro r L hlen hr q hq hqr hncl hun τ hτ Lc c0 hCL htop u hu g hg
   have hrx : r < r + L := par_lt M 2 _ _ hr
   have hqx : q < r + L := par_lt M 0 _ _ hq
   have hkx : q - 1 < r + L := by omega
@@ -378,6 +387,12 @@ theorem c1LitU_jump {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
   have hlec0 : TRIO.le1 (M.take (r + L)) r c0 := hle1_anc c0 (q - 1) hrc hEnd hkT hguardK
   exact comps_step_of_arg (by have hot := hG.ot_o c0 hc0T; rw [o_cl_eq hτ hG hc0T] at hot; exact hot)
     (hlevb c0 hlec0) harg0
+
+/-- **`C1LitU` holds** (case C1 with `c0` not topped): `c1LitUA_jump`. -/
+theorem c1LitU_jump {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat}
+    (hM : Std M) (hS : M ≠ SRO) (I : Inv3W M ρ rk) (Ctx : StepCtx3 M ρ rk) : C1LitU M ρ :=
+  fun r L hlen hr q hq hqr hncl hun τ hτ Lc c0 hCL htop u _ hu =>
+    c1LitUA_jump hM hS I Ctx r L hlen hr q hq hqr hncl hun τ hτ Lc c0 hCL htop u hu
 
 end Ytosk.ACpF
 
