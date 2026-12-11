@@ -1,0 +1,12 @@
+# graft_ttB.py x1ttB2_sets.log 3 5 (2026-12-11): three rounds of one inserted column, standard by bms -s, premise of the field kept; in all 24,117 matrices r = 0, pre = [1], CL(1) = [] and the first six columns are (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)
+start 36
+round 1 new 293 max length 20
+round 1 fails so far 0
+round 2 new 2508 max length 21
+round 2 fails so far 0
+round 3 new 21316 max length 22
+round 3 fails so far 0
+20329 B < arg_T True; first summands same subscript False; B arg < arg_T head arg False; subscript = v(last pre) True; B single True; B = psi_sigma(0) True
+1318 B < arg_T True; first summands same subscript True; B arg < arg_T head arg False; subscript = v(last pre) True; B single True; B = psi_sigma(0) True
+2470 B < arg_T True; first summands same subscript True; B arg < arg_T head arg True; subscript = v(last pre) True; B single True; B = psi_sigma(0) True
+fails 0
