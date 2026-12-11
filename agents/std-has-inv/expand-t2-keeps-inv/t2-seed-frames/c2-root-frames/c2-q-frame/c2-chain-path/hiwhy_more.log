@@ -39,3 +39,7 @@ distinct matrices 25068
 364 root bump: bump children 1, 1; the same positions among the children True | grandchildren 2, 2, columns same True, leaves False, P_1 same True, upg same True
 30 root bump: bump children 1, 1; the same positions among the children True | grandchildren 3, 3, columns same True, leaves False, P_1 same True, upg same True
 8 root bump: bump children 2, 2; the same positions among the children True | grandchildren 1, 1, columns same True, leaves True, P_1 same True, upg same True | grandchildren 0, 0, columns same True, leaves True, P_1 same True, upg same True
+# probe_hiwhy.py C, root steps, the same seven files: the subtrees of the paired bump children of d and c0 as copies
+distinct matrices 25068
+1079 root copy: cols True, P_1 True, upg True, isUpg True; upgrades into it from outside []; P_1 outside ['<r', 'r']; upg outside ['<r']
+8 root copy: cols True, P_1 True, upg True, isUpg True; upgrades into it from outside []; P_1 outside ['<r', 'r']; upg outside ['<r'] | cols True, P_1 True, upg True, isUpg True; upgrades into it from outside []; P_1 outside ['r']; upg outside []

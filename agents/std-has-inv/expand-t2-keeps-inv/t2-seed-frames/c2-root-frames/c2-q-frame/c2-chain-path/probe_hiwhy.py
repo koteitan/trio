@@ -9,7 +9,9 @@ targets relative to c0 and r, o).
 With Q: at the root steps, v(d) against v(q), and whether a column between d and c0 upgrades to c0.
 With R: at the links, whether a = c0 and P_1(b) = r (the situation of anchor_le_nonbump).
 With B: at the root steps, the bump children of d and c0 and their children (leaves, same P_1, same upgrade target).
-usage: nice -n 15 python3 probe_hiwhy.py [G|Q|R|B] file.json|file.pkl [...]"""
+With C: at the root steps, the subtrees of the paired bump children of d and c0 as copies (columns, P_1 and upgrade
+targets inside at the same offset or the same outside column, isUpg; upgrades into them from outside; the outside targets).
+usage: nice -n 15 python3 probe_hiwhy.py [G|Q|R|B|C] file.json|file.pkl [...]"""
 import sys, os, json, pickle, collections
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(H, '..'))
@@ -99,6 +101,40 @@ def measure(M):
                         len(gx) == len(gy) and all(C.e.par(1, s1) == C.e.par(1, s2) for s1, s2 in zip(gx, gy)),
                         len(gx) == len(gy) and all(C.upg(s1) == C.upg(s2) for s1, s2 in zip(gx, gy))))
                 key = 'root bump: ' + ' | '.join(parts)
+            if len(sys.argv) > 1 and sys.argv[1] == 'C' and tag == 'root':
+                nM = len(M)
+                def sub_end(j):
+                    e = j + 1
+                    while e < nM and M[e][0] > M[j][0]: e += 1
+                    return e
+                ups = {}
+                for kk in range(nM):
+                    u = C.e.upg(kk)
+                    if u is not None: ups.setdefault(u, []).append(kk)
+                def bk(c): return [j for j in C.ch(c) if M[j] == C.e.bump(c)]
+                def outname(i):
+                    return 'd' if i == d else 'c0' if i == b else 'r' if i == r else '<r' if i < r else 'r<_<d' if i < d else 'other'
+                parts = []
+                for x, y in zip(bk(d), bk(b)):
+                    xe, ye = sub_end(x), sub_end(y); sz = xe - x
+                    if xe - x != ye - y: parts.append('sizes differ'); continue
+                    def rel(i, lo, hi):
+                        if i is None: return ('none',)
+                        return ('in', i - lo) if lo <= i < hi else ('out', i)
+                    cols = all(M[x + t] == M[y + t] for t in range(sz))
+                    p1 = all(rel(C.e.par(1, x + t), x, xe) == rel(C.e.par(1, y + t), y, ye) for t in range(sz))
+                    up = all(rel(C.e.upg(x + t), x, xe) == rel(C.e.upg(y + t), y, ye) for t in range(sz))
+                    iu = all(bool(ups.get(x + t)) == bool(ups.get(y + t)) for t in range(sz))
+                    into = sorted(set(('d' if lo == x else 'c0') for lo, hi in [(x, xe), (y, ye)]
+                                      for t in range(lo, hi) for kk in ups.get(t, []) if not lo <= kk < hi))
+                    sides = [(x, xe), (y, ye)]
+                    p1o = sorted(set(outname(C.e.par(1, t)) for lo, hi in sides for t in range(lo, hi)
+                                     if C.e.par(1, t) is not None and not lo <= C.e.par(1, t) < hi))
+                    upo = sorted(set(outname(C.e.upg(t)) for lo, hi in sides for t in range(lo, hi)
+                                     if C.e.upg(t) is not None and not lo <= C.e.upg(t) < hi))
+                    parts.append('cols %s, P_1 %s, upg %s, isUpg %s; upgrades into it from outside %s; P_1 outside %s; upg outside %s' % (
+                        cols, p1, up, iu, into, p1o, upo))
+                key = 'root copy: ' + ' | '.join(parts)
             if len(sys.argv) > 1 and sys.argv[1] == 'Q' and tag == 'root':
                 key = 'root: v(d) %s v(q); col d = col q %s; v(c0) %s v(q); the other target of the d-side is c0 %s' % (
                     cmpT(C.v(d), C.v(q)), M[d] == M[q], cmpT(C.v(b), C.v(q)),
@@ -130,7 +166,7 @@ def measure(M):
 
 if __name__ == '__main__':
     mats = []; seen = set()
-    for f in [a for a in sys.argv[1:] if a not in ('G', 'Q', 'R', 'B')]:
+    for f in [a for a in sys.argv[1:] if a not in ('G', 'Q', 'R', 'B', 'C')]:
         src = pickle.load(open(f, 'rb')) if f.endswith('.pkl') else json.load(open(f))
         for m in src:
             if isinstance(m, dict): m = m.get('M') or m.get('matrix')
