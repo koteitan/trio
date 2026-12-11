@@ -18,7 +18,7 @@ Lean: `T2VRACDomT`, `t2VRASeedCLast_of_dom` (`V3ACpFSeedCDom.lean`), `qnS`, `t2X
 
 - ✅ [c1-top-nokid](c1-top-nokid/README-ja.md) — C1 の場合: `M.take x` での `r` の最後の数える子 `c₀` がトップなら、`c₀` は数える子を持たない（`C1TopNoKid`）
 - ✅ [c1-lit-untop](c1-lit-untop/README-ja.md) — `c₀` がトップでない C1 の場合: `M.take x` での `r` の段の `qnS` の成分は、`V` か `X₁` の成分（`C1LitU`）
-- 🟡 [c1-lev-t](c1-lev-t/README-ja.md) — C1 の場合: `M.take x` と `M` での `r` の引数は、`M` で書き換える枠ではいつも続く枠の鎖で作られる（`C1ArgChZ`）。`v(b)` についての欄を除いた鎖（`C1ArgChZ2`）と、落とした行列の `q` 以外の列での吸収（`C1AbsW`）に帰着した
+- 🟡 [c1-lev-t](c1-lev-t/README-ja.md) — C1 の場合: `M.take x` と `M` での `r` の引数は、`M` で書き換える枠ではいつも続く枠の鎖で作られる（`C1ArgChZ`）。`v(b)` についての欄を除いた鎖（`C1ArgChZ2`）と、落とした行列の `D` の `q` 以外の列での吸収（`C1AbsW`）に帰着した
 
 ## ポイント
 

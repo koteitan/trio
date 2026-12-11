@@ -18,7 +18,7 @@ Lean: `T2VRACDomT`, `t2VRASeedCLast_of_dom` (`V3ACpFSeedCDom.lean`), `qnS`, `t2X
 
 - ✅ [c1-top-nokid](c1-top-nokid/README.md) — case C1: a topped last counted child `c₀` of `r` in `M.take x` has no counted child (`C1TopNoKid`)
 - ✅ [c1-lit-untop](c1-lit-untop/README.md) — case C1 with `c₀` not topped: the components of `qnS` at the levels of `r` in `M.take x` are components of `V` or of `X₁` (`C1LitU`)
-- 🟡 [c1-lev-t](c1-lev-t/README.md) — case C1: the arguments of `r` in `M.take x` and in `M` are built by a chain of frames that goes on at every frame that rewrites in `M` (`C1ArgChZ`); reduced to the chain without its field about `v(b)` (`C1ArgChZ2`) and the absorption of the drop at the columns other than `q` (`C1AbsW`)
+- 🟡 [c1-lev-t](c1-lev-t/README.md) — case C1: the arguments of `r` in `M.take x` and in `M` are built by a chain of frames that goes on at every frame that rewrites in `M` (`C1ArgChZ`); reduced to the chain without its field about `v(b)` (`C1ArgChZ2`) and the absorption of the drop at the columns of `D` other than `q` (`C1AbsW`)
 
 ## Points
 
