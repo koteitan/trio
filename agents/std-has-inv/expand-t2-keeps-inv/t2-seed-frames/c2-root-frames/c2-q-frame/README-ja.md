@@ -22,7 +22,7 @@ Lean: `C2QCutB`, `colLe_antisymm`, `sibColW_far`, `c2_lo_zero`, `c2QCutA_of_B`, 
 
 ## ツリー
 
-- 🚨 [bump-only](bump-only/README-ja.md) — すべての標準形: 子が親の行 1 に届く bump の子は、親のただ 1 つの子（`BumpOnly`）
+- ✅ [bump-only](bump-only/README-ja.md) — すべての標準形: 子が親の行 1 に届く bump の子は、親のただ 1 つの子（`BumpOnly`）
 - 🚨 [c2-chain-path](c2-chain-path/README-ja.md) — C2 の場合: `c₀` が topped でなければ、 `c₀` から `q − 1` への道が数える段だけ（`q − 1` 以外の行き先は数える子を持つ）で、高い最後の加数で前の数える子があれば、最後の前の子の添字は行き先の添字に等しい（`C2ChainPathR14`）
 
 ## ポイント
