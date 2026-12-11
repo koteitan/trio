@@ -149,3 +149,18 @@ set the eight C2 files matrices 29035
 1216 bump block, offset inner: same column, before both blocks True
 1004 bump block, offset last: both none
 125 bump block, offset last: same column, before both blocks True
+# 2026-12-11: probe_bumpblock_upg.py (second run: the parent test and the links) on the eight C2 files
+set the eight C2 files matrices 29035
+1658 bump block, offset inner: both none
+1216 bump block, offset inner: same column, before both blocks True
+1004 bump block, offset last: both none
+125 bump block, offset last: same column, before both blocks True
+1341 root: the upg test at the parent d, for a column of the bump block with an upgrade: False
+# 2026-12-11: probe_bumpblock_upg.py (third run: root and links decoupled) on the eight C2 files
+set the eight C2 files matrices 29035
+1658 bump block, offset inner: both none
+1216 bump block, offset inner: same column, before both blocks True
+1004 bump block, offset last: both none
+125 bump block, offset last: same column, before both blocks True
+2074 link: bump children paired (same number, same positions) True
+1341 root: the upg test at the parent d, for a column of the bump block with an upgrade: False
