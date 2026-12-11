@@ -7,8 +7,8 @@ whether the target is below b, v(a) = v(b), and whether the argument of o(d) is 
 With G as the first argument: at the root steps, the bump grandchildren of d and c0 paired in order (columns, upgrade
 targets relative to c0 and r, o).
 With Q: at the root steps, v(d) against v(q), and whether a column between d and c0 upgrades to c0.
-usage: nice -n 15 python3 probe_hiwhy.py [G|Q] file.json [...]"""
-import sys, os, json, collections
+usage: nice -n 15 python3 probe_hiwhy.py [G|Q] file.json|file.pkl [...]"""
+import sys, os, json, pickle, collections
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(H, '..'))
 sys.path.insert(0, os.path.join(H, '..', '..', '..', '..', 'c2-root-rel'))
@@ -113,7 +113,8 @@ def measure(M):
 if __name__ == '__main__':
     mats = []; seen = set()
     for f in [a for a in sys.argv[1:] if a not in ('G', 'Q')]:
-        for m in json.load(open(f)):
+        src = pickle.load(open(f, 'rb')) if f.endswith('.pkl') else json.load(open(f))
+        for m in src:
             if isinstance(m, dict): m = m.get('M') or m.get('matrix')
             kk = tuple(map(tuple, m))
             if kk not in seen: seen.add(kk); mats.append(kk)
