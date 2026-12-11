@@ -1,0 +1,34 @@
+# probe_cntbump.py on the eleven sets (2026-12-11)
+set beam_s_unt.pkl matrices 117
+130 row2(p) 0; e1(i) > e1(p); P_1(i) = p True
+elapsed 0
+set beamB_unt.pkl matrices 599
+725 row2(p) 0; e1(i) > e1(p); P_1(i) = p True
+elapsed 0
+set descA_unt.pkl matrices 1129
+1256 row2(p) 0; e1(i) > e1(p); P_1(i) = p True
+elapsed 0
+set beam24_l21.pkl matrices 132058
+110483 row2(p) 0; e1(i) > e1(p); P_1(i) = p True
+elapsed 22
+set graft_family.pkl matrices 162926
+1664821 row2(p) 0; e1(i) > e1(p); P_1(i) = p True
+elapsed 129
+set beam_s_l15.pkl matrices 259286
+356222 row2(p) 0; e1(i) > e1(p); P_1(i) = p True
+elapsed 151
+set ext1x_t2.pkl matrices 225514
+184499 row2(p) 0; e1(i) > e1(p); P_1(i) = p True
+elapsed 199
+set expP_t2_C.pkl matrices 92388
+406706 row2(p) 0; e1(i) > e1(p); P_1(i) = p True
+elapsed 223
+set descA_l15.pkl matrices 1229199
+1570657 row2(p) 0; e1(i) > e1(p); P_1(i) = p True
+elapsed 136
+set beamB_l15.pkl matrices 2449431
+3473953 row2(p) 0; e1(i) > e1(p); P_1(i) = p True
+elapsed 365
+set std_b.pkl matrices 7410825
+8310968 row2(p) 0; e1(i) > e1(p); P_1(i) = p True
+elapsed 787

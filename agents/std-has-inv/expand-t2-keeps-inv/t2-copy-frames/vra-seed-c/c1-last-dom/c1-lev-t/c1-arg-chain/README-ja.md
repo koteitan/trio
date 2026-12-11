@@ -2,13 +2,15 @@
 
 # c1-arg-chain
 
-C1 の場合: `r` の下の枠の鎖が、段の欄を `b` が昇格するところだけにして `c₀` から存在する（`C1ArgChZ7`。前は `C1ArgChZ5`、`C1ArgChZ4`、`C1ArgChZ2`）
+C1 の場合: `r` の下の枠の鎖が、段の欄を `b` が `D` の中の `b + 1` に昇格するところだけにして `c₀` から存在する（`C1ArgChZ8`。前は `C1ArgChZ7`、`C1ArgChZ5`、`C1ArgChZ4`、`C1ArgChZ2`）
 
 状態: 🚨 未証明
 
 ## 補題
 
-C1 の場合（`x` は最後の列、`r = P_2(x)`、`q = P_0(x) ≠ r`、`q` は `r` の最後の数える子でない、`upg M (x − 1) = none`）、`T = M.take x` と任意の付値 `τ`、`M` と `ρ`。記法は [c1-lev-t](../README-ja.md) と同じ: `arg_T(c)`・`arg_M(c)` は `o_T(c)`・`o_M(c)` の引数。`CL_M(c) = pre ++ [b]` の枠で `B_M = spArg(v_M(c), 0, Σ o_M(pre))`。`B_M < arg_M(b)` かつ `Ω_{v(c)} < o_M(b)` のとき `b` の手番は `M` で書き換えると言う。項がすべて `Ω_{v_M(b)+1}` 以上の項を高いと言う。`C1ArgChZ7`: `CL_M(r) = pre ++ [c₀]` で `c₀` の手番が `M` で書き換えるなら、`B_M < arg_T(c₀)`（`pre` が空でなく `c₀` の引数がどちらも高いとき）と、`c₀` での `ArgChZ7`。`ArgChZ7` は下の `ArgChZ4` の `nn` の段の欄を、`b` の行 2 が `0` で `b` が昇格するときだけ求めるもの（そのとき `v_T(b) = v_M(b)`、`P_1(b) = c` か `P_1(b) = r`）。（`C1ArgChZ5` は `c₀` での `ArgChZ4`、`C1ArgChZ4` は `r` での `ArgChZ4` を求める。書き換えない最初の枠では、`r` の子はどれも `P_1 = r` なので段の欄が成り立つ: `c1_par1_child`、`c1ArgChZ4_of_Z5`。）`c` での `ArgChZ4` は次のどれか:
+C1 の場合（`x` は最後の列、`r = P_2(x)`、`q = P_0(x) ≠ r`、`q` は `r` の最後の数える子でない、`upg M (x − 1) = none`）、`T = M.take x` と任意の付値 `τ`、`M` と `ρ`。記法は [c1-lev-t](../README-ja.md) と同じ: `arg_T(c)`・`arg_M(c)` は `o_T(c)`・`o_M(c)` の引数。`CL_M(c) = pre ++ [b]` の枠で `B_M = spArg(v_M(c), 0, Σ o_M(pre))`。`B_M < arg_M(b)` かつ `Ω_{v(c)} < o_M(b)` のとき `b` の手番は `M` で書き換えると言う。項がすべて `Ω_{v_M(b)+1}` 以上の項を高いと言う。`C1ArgChZ8`: 下の `C1ArgChZ7` の `ArgChZ7` を `ArgChZ8` に替えたもの。`ArgChZ8` は `nn` の段の欄を、`b` の行 2 が `0` で `upg b = b + 1` かつ `v(b + 1)` が `D = DepS M {v(q)}` にあるときだけ求める。これから `ArgChZ7` が出る（`argZ7_of_Z8`、`c1ArgChZ7_of_Z8`）: `v(b)` が `D` になければ `v_T(b) = v_M(b)`（`c1_off`。`c1_drop_dep` のうち `C1AbsW` を使わない部分）。`D` にあれば `b` は `vupg` で `D` に入り（`vpar` は `vsh_S` で除かれ、`vbump` は行 2 が 0 でないことを要る）、昇格先 `k` は `q`（そのとき `P_1(b) = P_1(q) = r`）か `b + 1`（`c1_depv_e2zero`: `D` にある `k ≠ q` は行 2 が 0 でないので `vsh_S` から最後の子が bump の子で `k` は topped。`UAT` から `b + 1` 以外の昇格先は topped でない）。
+
+`C1ArgChZ7`: `CL_M(r) = pre ++ [c₀]` で `c₀` の手番が `M` で書き換えるなら、`B_M < arg_T(c₀)`（`pre` が空でなく `c₀` の引数がどちらも高いとき）と、`c₀` での `ArgChZ7`。`ArgChZ7` は下の `ArgChZ4` の `nn` の段の欄を、`b` の行 2 が `0` で `b` が昇格するときだけ求めるもの（そのとき `v_T(b) = v_M(b)`、`P_1(b) = c` か `P_1(b) = r`）。（`C1ArgChZ5` は `c₀` での `ArgChZ4`、`C1ArgChZ4` は `r` での `ArgChZ4` を求める。書き換えない最初の枠では、`r` の子はどれも `P_1 = r` なので段の欄が成り立つ: `c1_par1_child`、`c1ArgChZ4_of_Z5`。）`c` での `ArgChZ4` は次のどれか:
 - `CL_M(c) = []`;
 - `CL_M(c) = pre ++ [b]` で、`b` の手番は `M` で書き換えず、`v_T(b) = v_M(b)` か、`c = P_1(b)` か、`b` の行 2 が `0` で `P_1(b) = r`（`nn`）;
 - `CL_M(c) = pre ++ [b]` で、`b` の手番は `M` で書き換え、`pre` が空でなく `arg_T(b)`・`arg_M(b)` がどちらも高いなら `B_M < arg_T(b)` で、`b` で `ArgChZ4` が成り立つ（`tt`）。
@@ -20,9 +22,9 @@ C1 の場合（`x` は最後の列、`r = P_2(x)`、`q = P_0(x) ≠ r`、`q` は
 
 `ArgChZ7` から `ArgChZ2` が出る仕組み（`argZ2_of_Z7`、`c1ArgChZ2_of_Z7`）: `b` の行 2 が 0 でなければ `P_1(b) = c`（`par1_of_rowJ`: `RowJ` から `e1(c) ≤ e1(b)`。`b` は数えるので bump の列 `(e0 c + 1, e1 c, 1)` でない。`b` の行 0 は `e0 c + 1`、行 2 は `1` なので `e1(b) ≠ e1(c)`）。行 2 が `0` で昇格しなければ、`ArgChZ2` の選択肢（行 2 が `0` で、すべての昇格先 `k` で `v(k) ≤ v(c)`）は昇格先がないので成り立つ。昇格して `P_1(b) = r` なら `argZ2_of_Z4` と同じ。
 
-最上位の定理は `translation_order_res87`・`translation_surj_res97`（前は `C1ArgChZ6`（欄は行 2 が `0` のときだけ）で `translation_order_res86`・`translation_surj_res96`、`C1ArgChZ5` で `translation_order_res85`・`translation_surj_res95`、`C1ArgChZ4` で `translation_order_res84`・`translation_surj_res94`）。残る欄は 2 つ: 最初の枠より下で、`b` の行 2 が `0` で `b` が昇格する `nn` の枠での「`v_T(b) = v_M(b)`、`c = P_1(b)`、または `P_1(b) = r`」と、`pre` が空でなく引数がどちらも高い `tt` の枠での `B_M < arg_T(b)`。
+最上位の定理は `translation_order_res88`・`translation_surj_res98`（前は `C1ArgChZ7` で `translation_order_res87`・`translation_surj_res97`、 `C1ArgChZ6`（欄は行 2 が `0` のときだけ）で `translation_order_res86`・`translation_surj_res96`、`C1ArgChZ5` で `translation_order_res85`・`translation_surj_res95`、`C1ArgChZ4` で `translation_order_res84`・`translation_surj_res94`）。残る欄は 2 つ: 最初の枠より下で、`b` の行 2 が `0` で `b` が昇格する `nn` の枠での「`v_T(b) = v_M(b)`、`c = P_1(b)`、または `P_1(b) = r`」と、`pre` が空でなく引数がどちらも高い `tt` の枠での `B_M < arg_T(b)`。
 
-Lean: `C1ArgChZ7`、`ArgChZ7`、`argZ2_of_Z7`、`c1ArgChZ2_of_Z7`、`translation_order_res87`、`translation_surj_res97`（`V3C1ArgZ7.lean`）。`par1_of_rowJ`、`C1ArgChZ6`、`ArgChZ6`、`argZ4_of_Z6`、`translation_order_res86`、`translation_surj_res96`（`V3C1ArgZ6.lean`）。`RowJ`、`rowJ_std`（`V3InvJ.lean`）。`C1ArgChZ5`、`c1ArgChZ4_of_Z5`、`c1ArgChZ2_of_Z5`、`c1_par1_child`、`c1_par1_q`、`c1_child_le_q`、`translation_order_res85`、`translation_surj_res95`（`V3C1ArgZ5.lean`）。`C1ArgChZ4`、`ArgChZ4`、`argZ2_of_Z4`、`v_le_of_trig`、`c1_upg_target`、`c1_child_col`、`c1_qm1`、`c1ArgChZ2_of_Z4`、`translation_order_res84`、`translation_surj_res94`（`V3C1ArgZ4.lean`）。`C1ArgChZ2`、`ArgChZ2`（`V3C1Strong.lean`）。`HSibColV3`、`sibColU_of_3`（`V3SibColLeaf.lean`）、`sibColW_of_U`（`V3SibCol.lean`）、`sibColW_far`（`V3AC2QCutB.lean`）。`t_child_col`（`V3Tame.lean`）。段の欄の使い道: `lev_of_field`（`V3C1ArgZ.lean`）。
+Lean: `C1ArgChZ8`、`ArgChZ8`、`argZ7_of_Z8`、`c1ArgChZ7_of_Z8`、`c1_off`、`c1_depv_e2zero`、`translation_order_res88`、`translation_surj_res98`（`V3C1ArgZ8.lean`）。`C1ArgChZ7`、`ArgChZ7`、`argZ2_of_Z7`、`c1ArgChZ2_of_Z7`、`translation_order_res87`、`translation_surj_res97`（`V3C1ArgZ7.lean`）。`par1_of_rowJ`、`C1ArgChZ6`、`ArgChZ6`、`argZ4_of_Z6`、`translation_order_res86`、`translation_surj_res96`（`V3C1ArgZ6.lean`）。`RowJ`、`rowJ_std`（`V3InvJ.lean`）。`C1ArgChZ5`、`c1ArgChZ4_of_Z5`、`c1ArgChZ2_of_Z5`、`c1_par1_child`、`c1_par1_q`、`c1_child_le_q`、`translation_order_res85`、`translation_surj_res95`（`V3C1ArgZ5.lean`）。`C1ArgChZ4`、`ArgChZ4`、`argZ2_of_Z4`、`v_le_of_trig`、`c1_upg_target`、`c1_child_col`、`c1_qm1`、`c1ArgChZ2_of_Z4`、`translation_order_res84`、`translation_surj_res94`（`V3C1ArgZ4.lean`）。`C1ArgChZ2`、`ArgChZ2`（`V3C1Strong.lean`）。`HSibColV3`、`sibColU_of_3`（`V3SibColLeaf.lean`）、`sibColW_of_U`（`V3SibCol.lean`）、`sibColW_far`（`V3AC2QCutB.lean`）。`t_child_col`（`V3Tame.lean`）。段の欄の使い道: `lev_of_field`（`V3C1ArgZ.lean`）。
 
 ## ツリー
 

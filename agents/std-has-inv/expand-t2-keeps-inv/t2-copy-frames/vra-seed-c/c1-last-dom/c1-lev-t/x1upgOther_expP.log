@@ -1,0 +1,5 @@
+# probe_x1upgOther.py on tmp/claude/expP_t2_C.pkl (2026-12-11)
+set expP_t2_C.pkl matrices 92388
+12456 m on LCP False; m below c0 False; path all last counted False; fail first; m has a counted child after i+1 False
+30730 m on LCP False; m below c0 False; path all last counted False; fail later (child counted False, last child True); m has a counted child after i+1 False
+elapsed 37
