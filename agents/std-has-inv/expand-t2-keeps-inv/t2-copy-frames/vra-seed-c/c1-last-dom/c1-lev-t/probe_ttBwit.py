@@ -4,7 +4,8 @@ first one under c0, if any), and for d and for e: the last child of the last bum
 (relative to c0: c0 / an ancestor of c0 / between d and c0 / other); whether v(d) = v_T(e) or v(d) < v_T(e).
 With a third argument D: the case (a/b) or (c) of probe_ttBcls.py against whether e keeps its value (v_T(e) = v_M(e)) and
 whether v_M(e) = sigma_M.
-usage: nice -n 15 python3 probe_ttBwit.py SET.pkl [NPROC [D]]"""
+With P: in the case (c), the row-1 parent of e against v(d), and the bump term of e in T against v(d).
+usage: nice -n 15 python3 probe_ttBwit.py SET.pkl [NPROC [D|P]]"""
 import sys, pickle, collections
 from multiprocessing import Pool
 from probe_x1chain import Ctx, Z, lt, T
@@ -44,7 +45,16 @@ def measure(M):
         vd = C.v(d); ve = CT.v(e)
         sM = C.o(c0)[1][0]
         case = '(a/b) sigma_T = sigma_M' if sT == sM else '(c) sigma_T < sigma_M'
-        if len(sys.argv) > 3 and sys.argv[3] == 'D':
+        if len(sys.argv) > 3 and sys.argv[3] == 'P' and sT != sM:
+            p = C.e.par(1, e)
+            vp = C.v(p) if p is not None else Z
+            vpT = CT.v(p) if p is not None else Z
+            key = '(c): row 2 of e %d; P_1(e) keeps its value %s; v(d) %s v_M(P_1 e); v(d) %s bumpW_T(e)' % (
+                M[e][2], vp == vpT, 'eq' if vd == vp else ('lt' if lt(vd, vp) else 'gt'),
+                ('eq' if vd == CT.bumpW(e) else ('lt' if lt(vd, CT.bumpW(e)) else 'gt')) if M[e][2] else '-')
+        elif len(sys.argv) > 3 and sys.argv[3] == 'P':
+            return cnt, ex
+        elif len(sys.argv) > 3 and sys.argv[3] == 'D':
             key = '%s; v_T(e) = v_M(e) %s; v_M(e) = sigma_M %s' % (case, CT.v(e) == C.v(e), C.v(e) == sM)
         else:
             key = 'e under c0 with v_T(e) = sigma_T: yes; d: last bump grandchild upgrades to %s; e: to %s; v(d) %s v_T(e); col e = col d %s' % (

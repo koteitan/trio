@@ -1,0 +1,73 @@
+# probe_gb.py on the eleven sets (2026-12-11); totals: a = P_1(e) 52,948 true, 0 false; a a row-0 ancestor of e 221,800 true, 1,705 false; other a 1,353,341 true, 14,338 false
+set beam_s_unt.pkl matrices 117
+117 C1 matrices
+4 GB True; a a row-0 ancestor of e
+11 GB True; other a
+set beamB_unt.pkl matrices 599
+599 C1 matrices
+9 GB True; a = P_1(e)
+21 GB True; a a row-0 ancestor of e
+147 GB True; other a
+set descA_unt.pkl matrices 1129
+1129 C1 matrices
+8 GB True; a = P_1(e)
+10 GB True; a a row-0 ancestor of e
+51 GB True; other a
+set beam24_l21.pkl matrices 132058
+280 C1 matrices
+183 GB False; other a
+193 GB True; a = P_1(e)
+1565 GB True; a a row-0 ancestor of e
+3145 GB True; other a
+EX (21, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(1,0,0)(2,1,1)(3,1,1)(4,1,0)(2,1,1)(3,1,1)(4,1,0)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)', 'e', 16, 'a', 3, 'q', 19, 's', 'p_{p(1)}(0)', 'bumpW_T', 'p_{p(1)}(0)', 'bumpW_M', 'p_{p(1+1)}(0)')
+set graft_family.pkl matrices 162926
+5806 C1 matrices
+1702 GB False; a a row-0 ancestor of e
+10592 GB False; other a
+18170 GB True; a = P_1(e)
+117082 GB True; a a row-0 ancestor of e
+868483 GB True; other a
+EX (38, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,1,0)(6,2,1)(7,2,1)(8,0,0)(9,1,1)(10,1,1)(11,1,0)(9,1,1)(10,1,1)(4,2,0)(5,3,1)(6,3,1)(7,3,0)(5,3,1)(6,3,1)(7,1,0)(8,2,1)(9,2,1)(10,0,0)(11,1,1)(12,1,1)(13,1,0)(11,1,1)(12,1,1)', 'e', 33, 'a', 12, 'q', 36, 's', 'p_{p(1)}(p_{p(p_{p_{p(1+1)}(0)}(0))}(0))', 'bumpW_T', 'p_{p(1)}(0)', 'bumpW_M', 'p_{p(1+1)}(0)')
+EX (20, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,2,0)(3,2,1)(4,2,1)(5,0,0)(6,1,1)(7,1,1)(8,1,0)(6,1,1)(7,1,1)', 'e', 15, 'a', 3, 'q', 18, 's', 'p_{p(1)}(0)', 'bumpW_T', 'p_{p(1)}(0)', 'bumpW_M', 'p_{p(1+1)}(0)')
+set beam_s_l15.pkl matrices 259286
+1681 C1 matrices
+177 GB False; other a
+189 GB True; a = P_1(e)
+1498 GB True; a a row-0 ancestor of e
+3858 GB True; other a
+EX (15, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,0,0)(4,1,1)(5,1,1)(6,1,0)(4,1,1)(5,1,1)', 'e', 10, 'a', 3, 'q', 13, 's', 'p_{p(1)}(0)', 'bumpW_T', 'p_{p(1)}(0)', 'bumpW_M', 'p_{p(1+1)}(0)')
+set descA_l15.pkl matrices 1229199
+2631 C1 matrices
+1 GB False; a a row-0 ancestor of e
+367 GB False; other a
+348 GB True; a = P_1(e)
+3165 GB True; a a row-0 ancestor of e
+11945 GB True; other a
+EX (20, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(4,0,0)(5,1,1)(6,1,1)(7,1,0)(5,1,1)(6,1,1)(6,1,1)', 'e', 14, 'a', 10, 'q', 17, 's', 'p_{p(1+1)}(0)', 'bumpW_T', 'p_{p(1+1)}(0)', 'bumpW_M', 'p_{p(1+1+1)}(0)')
+EX (17, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(2,0,0)(3,1,1)(4,1,1)(5,1,0)(3,1,1)(4,1,1)(4,1,1)', 'e', 11, 'a', 3, 'q', 14, 's', 'p_{p(1+1)}(0)', 'bumpW_T', 'p_{p(1+1)}(0)', 'bumpW_M', 'p_{p(1+1+1)}(0)')
+set beamB_l15.pkl matrices 2449431
+6771 C1 matrices
+2 GB False; a a row-0 ancestor of e
+2458 GB False; other a
+1019 GB True; a = P_1(e)
+10166 GB True; a a row-0 ancestor of e
+33390 GB True; other a
+EX (20, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(5,1,0)(5,1,0)(4,2,0)(5,0,0)(6,1,1)(7,1,1)(8,1,0)(6,1,1)(7,1,1)', 'e', 15, 'a', 9, 'q', 18, 's', 'p_{p(1)}(p_{p(1)}(p_{p(1)}(0)))', 'bumpW_T', 'p_{p(1)}(0)', 'bumpW_M', 'p_{p(1+1)}(0)')
+EX (15, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,0,0)(1,0,0)(2,1,1)(3,1,1)(4,1,0)(2,1,1)(3,1,1)', 'e', 10, 'a', 3, 'q', 13, 's', 'p_{p(1)}(0)', 'bumpW_T', 'p_{p(1)}(0)', 'bumpW_M', 'p_{p(1+1)}(0)')
+set ext1x_t2.pkl matrices 225514
+1476 C1 matrices
+50 GB True; other a
+set expP_t2_C.pkl matrices 92388
+92388 C1 matrices
+553 GB False; other a
+32932 GB True; a = P_1(e)
+88176 GB True; a a row-0 ancestor of e
+430967 GB True; other a
+EX (16, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,0,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,1)(3,2,1)', 'e', 11, 'a', 3, 'q', 14, 's', 'p_{p(1)}(0)', 'bumpW_T', 'p_{p(1)}(0)', 'bumpW_M', 'p_{p(1+1)}(0)')
+set std_b.pkl matrices 7410825
+23358 C1 matrices
+8 GB False; other a
+80 GB True; a = P_1(e)
+113 GB True; a a row-0 ancestor of e
+1294 GB True; other a
+EX (14, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)', 'e', 9, 'a', 3, 'q', 12, 's', 'p_{p(1)}(0)', 'bumpW_T', 'p_{p(1)}(0)', 'bumpW_M', 'p_{p(1+1)}(0)')
