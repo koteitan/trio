@@ -1,0 +1,81 @@
+# probe_levn.py on eight sets (2026-12-11): the three untopped C1 sets, beam24_l21 (21-24 columns), the three gen_beam sets of 15-20 columns, the grafted family
+set beam_s_unt.pkl matrices 117
+117 C1 matrices
+241 DomT(M-level) ok
+472 T-level comp: QVRAt ok, om+st
+10 T-level comp: QVRAt ok, om+st+stOm+vd
+118 T-level n=2
+118 T-level n=3
+set beamB_unt.pkl matrices 599
+599 C1 matrices
+1179 DomT(M-level) ok
+2280 T-level comp: QVRAt ok, om+st
+4 T-level comp: QVRAt ok, om+st+stOm
+74 T-level comp: QVRAt ok, om+st+stOm+vd
+610 T-level n=2
+610 T-level n=3
+set descA_unt.pkl matrices 1129
+1129 C1 matrices
+2218 DomT(M-level) ok
+4424 T-level comp: QVRAt ok, om+st
+12 T-level comp: QVRAt ok, om+st+stOm+vd
+1130 T-level n=2
+1130 T-level n=3
+set beam24_l21.pkl matrices 132058
+280 C1 matrices
+642 DomT(M-level) ok
+1016 T-level comp: QVRAt ok, om+st
+252 T-level comp: QVRAt ok, om+st+stOm+vd
+16 T-level comp: QVRAt ok, st
+297 T-level n=2
+297 T-level n=3
+set beam_s_l15.pkl matrices 259286
+1681 C1 matrices
+26917 DomT(M-level) ok
+52600 T-level comp: QVRAt ok, om+st
+4 T-level comp: QVRAt ok, om+st+stOm
+886 T-level comp: QVRAt ok, om+st+stOm+vd
+330 T-level comp: QVRAt ok, st
+14 T-level comp: QVRAt ok, st+stOm+vd
+1735 T-level n=2
+1735 T-level n=3
+set graft_family.pkl matrices 162926
+5806 C1 matrices
+40924 DomT(M-level) ok
+11114 T-level comp: QVRAt ok, om+st
+5870 T-level comp: QVRAt ok, om+st+stOm
+57588 T-level comp: QVRAt ok, om+st+stOm+vd
+846 T-level comp: QVRAt ok, st
+2790 T-level comp: QVRAt ok, st+stOm
+3640 T-level comp: QVRAt ok, st+stOm+vd
+8047 T-level n=2
+8047 T-level n=3
+set descA_l15.pkl matrices 1229199
+2631 C1 matrices
+5679 DomT(M-level) ok
+10252 T-level comp: QVRAt ok, om+st
+146 T-level comp: QVRAt ok, om+st+stOm
+956 T-level comp: QVRAt ok, om+st+stOm+vd
+2 T-level comp: QVRAt ok, st
+2 T-level comp: QVRAt ok, st+stOm
+2672 T-level n=2
+2672 T-level n=3
+set beamB_l15.pkl matrices 2449431
+6771 C1 matrices
+47603 DomT(M-level) ok
+4 N-only level comp: QVRAt ok, om+st+stOm+vd
+1 N-only level n=2
+1 N-only level n=3
+2 N-only: >= some T-level False
+2 N-only: is M-level True
+91710 T-level comp: QVRAt ok, om+st
+432 T-level comp: QVRAt ok, om+st+stOm
+1704 T-level comp: QVRAt ok, om+st+stOm+vd
+1320 T-level comp: QVRAt ok, st
+36 T-level comp: QVRAt ok, st+stOm
+6884 T-level n=2
+6884 T-level n=3
+EX (15, '[(0, 0, 0), (1, 1, 1), (2, 1, 1), (3, 1, 0), (1, 1, 1), (2, 1, 1), (3, 1, 0), (1, 1, 0), (2, 2, 1), (3, 2, 1), (4, 2, 0), (2, 2, 1), (3, 2, 1), (4, 1, 0), (3, 2, 1)]', 2, '0', '0', 'p_{p_{p_{1}(0)}(0)}(0)', 'p_{1}(0)', '1', ['om', 'st', 'stOm', 'vd'])
+EX (15, '[(0, 0, 0), (1, 1, 1), (2, 1, 1), (3, 1, 0), (1, 1, 1), (2, 1, 1), (3, 1, 0), (1, 1, 0), (2, 2, 1), (3, 2, 1), (4, 2, 0), (2, 2, 1), (3, 2, 1), (4, 1, 0), (3, 2, 1)]', 2, '0', '0', 'p_{p_{p_{1}(0)}(0)}(0)', 'p_{1}(0)', '1', ['om', 'st', 'stOm', 'vd'])
+EX (15, '[(0, 0, 0), (1, 1, 1), (2, 1, 1), (3, 1, 0), (1, 1, 1), (2, 1, 1), (3, 1, 0), (1, 1, 0), (2, 2, 1), (3, 2, 1), (4, 2, 0), (2, 2, 1), (3, 2, 1), (4, 1, 0), (3, 2, 1)]', 3, '0', '0', 'p_{p_{p_{1}(0)}(0)}(0)', 'p_{1}(0)', '1', ['om', 'st', 'stOm', 'vd'])
+EX (15, '[(0, 0, 0), (1, 1, 1), (2, 1, 1), (3, 1, 0), (1, 1, 1), (2, 1, 1), (3, 1, 0), (1, 1, 0), (2, 2, 1), (3, 2, 1), (4, 2, 0), (2, 2, 1), (3, 2, 1), (4, 1, 0), (3, 2, 1)]', 3, '0', '0', 'p_{p_{p_{1}(0)}(0)}(0)', 'p_{1}(0)', '1', ['om', 'st', 'stOm', 'vd'])

@@ -18,7 +18,7 @@ Lean: `T2VRACDomT`, `t2VRASeedCLast_of_dom` (`V3ACpFSeedCDom.lean`), `qnS`, `t2X
 
 - ✅ [c1-top-nokid](c1-top-nokid/README-ja.md) — C1 の場合: `M.take x` での `r` の最後の数える子 `c₀` がトップなら、`c₀` は数える子を持たない（`C1TopNoKid`）
 - ✅ [c1-lit-untop](c1-lit-untop/README-ja.md) — `c₀` がトップでない C1 の場合: `M.take x` での `r` の段の `qnS` の成分は、`V` か `X₁` の成分（`C1LitU`）
-- 🚨 [c1-lev-t](c1-lev-t/README-ja.md) — C1 の場合: `M[n]` での `r` の道の段 `u ≤ V` は、`M.take x` での `r` の段（`C1LevT`。最上位の定理は枠ごとの `C1AncRwY` を取り、そこから `C1LevTM` と `C1LevT` が出る）
+- 🚨 [c1-lev-t](c1-lev-t/README-ja.md) — C1 の場合: `M` での `r` の道の段 `u ≤ V` で `M.take x` での `r` の段でないものでは、`X₁` は閉じている（`C1X1ClM`。以前の `C1LevT`・`C1LevTM`・`C1AncRwY` は偽で、`C1LevT`・`C1LevTM` は選択肢 `C1DomAt` を足して書き直した）
 
 ## ポイント
 
@@ -38,3 +38,4 @@ Lean: `T2VRACDomT`, `t2VRASeedCLast_of_dom` (`V3ACpFSeedCDom.lean`), `qnS`, `t2X
   - `probe_c1.py` で、100 MB 未満の 79 集合の上限つきの標本を測った（集合ごとに行列 1,500 個、C1 の行列 3,105 個。`c1_small_cap1500.log`）: `C1Lit` は 116,092 成分で失敗 0。`C1LevT` は 6,210 件（`n = 2, 3`）で失敗 0。`M` での `r` の段 `u ≤ V` は `T` での `r` の段である: 3,105 件で失敗 0。エージェント QN の接ぎ木の行列（C1 が 1,093 個。`c1_graft3.log`）: `C1Lit` は 18,320 成分で失敗 0、`C1LevT` は 2,186 件で失敗 0。これらの接ぎ木の第 2 世代（C1 が 98 個。`c1_gen2.log`）: 1,950 成分と 196 件で失敗 0。
   - `C1LevT` は易しい向きの逆である: `T` での `r` の値は `M[n]` での値より小さく、`r` の上の枠が書き換わるのは、その状態 `B` が渡される引数（`T` では `X₁`、`M[n]` では `σ^{n−1} X₁`）より小さいときである。`probe_sw.py` で、`r` の道に沿った `r` の上の枠を測った（`sw_small_cap1500.log`。行列 3,105 個で 4,197 枠。道は、状態が `σ² X₁` より小さいあいだたどる）: `B = 0` が 2,681 枠、`0 < B < X₁` が 1,054、`B ≥ σ² X₁` が 441、`X₁ ≤ B < σ² X₁` が 21。この 21 では、状態は `M[3]` の引数より小さく、`T` の引数より小さくない。そこに段 `u ≤ V` は現れない（同じ標本で `C1LevT` は失敗 0）。
 - `T2VRACDomT` にも `C1Lit`・`C1LevT` にも、これ以上は手をつけていない。
+- **`C1LevT` は偽だった（2026-12-11。[c1-lev-t](c1-lev-t/README-ja.md)）。** 15 列の標準形で、`0` は `M[n]` での `r` の道の段で、`T` での `r` の段でない（根での `r` の枠が `T` では等しくなる）。`C1LevT` はいま、`T` での `r` の段であるか、`u` での `q` の枠の条件 `C1DomAt`（`QVRAt` の結論）を求め、`t2VRASeedCLast_of_lit` はそれをそのまま使う。`C1Lit` は段の前提なしで成り立つ（`c1LitA_holds`、`V3C1LevX.lean`）。

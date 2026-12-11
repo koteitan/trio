@@ -1,0 +1,73 @@
+# probe_x1lhd.py on the eight sets (2026-12-11): the three untopped sets, beam24_l21, the grafted family and the three long sets (gen_beam.py, 15 to 20 columns)
+set beam_s_unt.pkl matrices 117
+117 C1 matrices
+117 CL_M(r) = CL_T(r): True
+117 X1 high: True
+117 Y = spArg(V, 0, sum o_M(CL_M r)): True
+117 Y high: True
+117 o_M(r) = psi_V(Y): True
+117 relation: X1 <| Y
+117 v_T(r) = V: True
+set beamB_unt.pkl matrices 599
+599 C1 matrices
+599 CL_M(r) = CL_T(r): True
+599 X1 high: True
+599 Y = spArg(V, 0, sum o_M(CL_M r)): True
+599 Y high: True
+599 o_M(r) = psi_V(Y): True
+599 relation: X1 <| Y
+599 v_T(r) = V: True
+set descA_unt.pkl matrices 1129
+1129 C1 matrices
+1129 CL_M(r) = CL_T(r): True
+1129 X1 high: True
+1129 Y = spArg(V, 0, sum o_M(CL_M r)): True
+1129 Y high: True
+1129 o_M(r) = psi_V(Y): True
+1129 relation: X1 <| Y
+1129 v_T(r) = V: True
+set beam24_l21.pkl matrices 132058
+280 C1 matrices
+280 CL_M(r) = CL_T(r): True
+280 X1 high: True
+280 Y = spArg(V, 0, sum o_M(CL_M r)): True
+280 Y high: True
+280 o_M(r) = psi_V(Y): True
+280 relation: X1 <| Y
+280 v_T(r) = V: True
+set graft_family.pkl matrices 162926
+5806 C1 matrices
+5806 CL_M(r) = CL_T(r): True
+5806 X1 high: True
+5806 Y = spArg(V, 0, sum o_M(CL_M r)): True
+5806 Y high: True
+5806 o_M(r) = psi_V(Y): True
+5806 relation: X1 <| Y
+5806 v_T(r) = V: True
+set beam_s_l15.pkl matrices 259286
+1681 C1 matrices
+1681 CL_M(r) = CL_T(r): True
+1681 X1 high: True
+1681 Y = spArg(V, 0, sum o_M(CL_M r)): True
+1681 Y high: True
+1681 o_M(r) = psi_V(Y): True
+1681 relation: X1 <| Y
+1681 v_T(r) = V: True
+set descA_l15.pkl matrices 1229199
+2631 C1 matrices
+2631 CL_M(r) = CL_T(r): True
+2631 X1 high: True
+2631 Y = spArg(V, 0, sum o_M(CL_M r)): True
+2631 Y high: True
+2631 o_M(r) = psi_V(Y): True
+2631 relation: X1 <| Y
+2631 v_T(r) = V: True
+set beamB_l15.pkl matrices 2449431
+6771 C1 matrices
+6771 CL_M(r) = CL_T(r): True
+6771 X1 high: True
+6771 Y = spArg(V, 0, sum o_M(CL_M r)): True
+6771 Y high: True
+6771 o_M(r) = psi_V(Y): True
+6771 relation: X1 <| Y
+6771 v_T(r) = V: True

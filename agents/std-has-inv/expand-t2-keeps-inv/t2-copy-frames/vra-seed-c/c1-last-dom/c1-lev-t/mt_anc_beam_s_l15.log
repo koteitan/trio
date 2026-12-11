@@ -1,0 +1,8 @@
+# beam_s_l15.pkl: standard matrices of 15 to 20 columns of c1-lit-untop/gen_beam.py (2026-12-11)
+set beam_s_l15.pkl matrices 259286
+610 C1 anyanc frame (above r): same B True, same v(k) True, rewrites in M False, in T False
+587 C1 anyanc frame (above r): same B True, same v(k) True, rewrites in M True, in T True
+525 C1 anyanc frame (at r): same B True, same v(k) True, rewrites in M False, in T False
+107 C1 anyanc frame (at r): same B True, same v(k) True, rewrites in M True, in T True
+148 C1 anyanc: uncounted in M (above r)
+1681 C1 matrices

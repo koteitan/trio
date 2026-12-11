@@ -1,0 +1,8 @@
+set beam_s_unt.pkl matrices 117
+117 C1: x bump child of q True, row1 q>0 True, row2 q>0 True, v_T(q)=v_M(q) False, v_T(q) Lhd v_M(q) True
+set beamB_unt.pkl matrices 599
+599 C1: x bump child of q True, row1 q>0 True, row2 q>0 True, v_T(q)=v_M(q) False, v_T(q) Lhd v_M(q) True
+set descA_unt.pkl matrices 1129
+1129 C1: x bump child of q True, row1 q>0 True, row2 q>0 True, v_T(q)=v_M(q) False, v_T(q) Lhd v_M(q) True
+set graft_family.pkl matrices 162926
+5806 C1: x bump child of q True, row1 q>0 True, row2 q>0 True, v_T(q)=v_M(q) False, v_T(q) Lhd v_M(q) True
