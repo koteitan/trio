@@ -43,3 +43,22 @@ set std_b.pkl stride 50 matrices 148217
 85298 SibSubDec: seq(b) = seq(a)
 27 high, a child after b: seq(b) = seq(d) False; v(d) = v(b) False; consecutive children False
 191 high, a child after b: seq(b) = seq(d) False; v(d) = v(b) False; consecutive children True
+# 2026-12-11: probe_c2seq.py with the split by how seq(c0) differs from seq(d), on the eight C2 files
+set the eight C2 files matrices 29035 C2 29034
+4644   root with |CL(r)| >= 2: high False; equal; the counted children of r before c0 all equal False
+8092   root with |CL(r)| >= 2: high False; equal; the counted children of r before c0 all equal True
+1770   root with |CL(r)| >= 2: high False; first difference at offset 1, the column of c0 smaller, in row 0; the counted children of r before c0 all equal True
+477   root with |CL(r)| >= 2: high False; first difference at offset 1, the column of c0 smaller, in row 1; the counted children of r before c0 all equal True
+612   root with |CL(r)| >= 2: high False; seq(c0) a proper prefix of seq(d); the counted children of r before c0 all equal True
+5   root with |CL(r)| >= 2: high True; equal; the counted children of r before c0 all equal False
+1116   root with |CL(r)| >= 2: high True; equal; the counted children of r before c0 all equal True
+8444 high False; |CL(r)| >= 2 False; seq(d) = seq(c0) False; seq(q) proper prefix of seq(c0) False
+771 high False; |CL(r)| >= 2 False; seq(d) = seq(c0) False; seq(q) proper prefix of seq(c0) True
+1849 high False; |CL(r)| >= 2 True; seq(d) = seq(c0) False; seq(q) proper prefix of seq(c0) False
+1010 high False; |CL(r)| >= 2 True; seq(d) = seq(c0) False; seq(q) proper prefix of seq(c0) True
+10216 high False; |CL(r)| >= 2 True; seq(d) = seq(c0) True; seq(q) proper prefix of seq(c0) False
+2520 high False; |CL(r)| >= 2 True; seq(d) = seq(c0) True; seq(q) proper prefix of seq(c0) True
+3102 high True; |CL(r)| >= 2 False; seq(d) = seq(c0) False; seq(q) proper prefix of seq(c0) False
+1 high True; |CL(r)| >= 2 False; seq(d) = seq(c0) False; seq(q) proper prefix of seq(c0) True
+1113 high True; |CL(r)| >= 2 True; seq(d) = seq(c0) True; seq(q) proper prefix of seq(c0) False
+8 high True; |CL(r)| >= 2 True; seq(d) = seq(c0) True; seq(q) proper prefix of seq(c0) True
