@@ -1,0 +1,62 @@
+# probe_qc0.py on the eight sets and on tmp/claude/ext1x_t2.pkl, tmp/claude/expP_t2_C.pkl, tmp/top/std_b.pkl (2026-12-11)
+set beam_s_unt.pkl matrices 117
+117 ArgChZ3 level field at the last frame True
+117 P1(b) = c or (row2(b) = 0 and P1(b) = r) at the last frame True
+50 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+67 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) = v(c0); in T v(q) < v(c0)
+set beamB_unt.pkl matrices 599
+599 ArgChZ3 level field at the last frame True
+599 P1(b) = c or (row2(b) = 0 and P1(b) = r) at the last frame True
+289 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+310 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) = v(c0); in T v(q) < v(c0)
+set descA_unt.pkl matrices 1129
+1129 ArgChZ3 level field at the last frame True
+1129 P1(b) = c or (row2(b) = 0 and P1(b) = r) at the last frame True
+56 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+1073 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) = v(c0); in T v(q) < v(c0)
+set beam24_l21.pkl matrices 132058
+280 ArgChZ3 level field at the last frame True
+280 P1(b) = c or (row2(b) = 0 and P1(b) = r) at the last frame True
+3 col q = col c0 True; q next after c0 False; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+274 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+3 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) = v(c0); in T v(q) < v(c0)
+set graft_family.pkl matrices 162926
+5806 ArgChZ3 level field at the last frame True
+5806 P1(b) = c or (row2(b) = 0 and P1(b) = r) at the last frame True
+309 col q = col c0 True; q next after c0 False; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+5497 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+set beam_s_l15.pkl matrices 259286
+1681 ArgChZ3 level field at the last frame True
+1681 P1(b) = c or (row2(b) = 0 and P1(b) = r) at the last frame True
+122 col q = col c0 True; q next after c0 False; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+1494 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+65 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) = v(c0); in T v(q) < v(c0)
+set descA_l15.pkl matrices 1229199
+2631 ArgChZ3 level field at the last frame True
+2631 P1(b) = c or (row2(b) = 0 and P1(b) = r) at the last frame True
+34 col q = col c0 True; q next after c0 False; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+1532 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+1065 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) = v(c0); in T v(q) < v(c0)
+set beamB_l15.pkl matrices 2449431
+6771 ArgChZ3 level field at the last frame True
+6771 P1(b) = c or (row2(b) = 0 and P1(b) = r) at the last frame True
+1873 col q = col c0 True; q next after c0 False; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+4592 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+306 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) = v(c0); in T v(q) < v(c0)
+set ext1x_t2.pkl matrices 225514
+1476 ArgChZ3 level field at the last frame True
+1476 P1(b) = c or (row2(b) = 0 and P1(b) = r) at the last frame True
+46 col q = col c0 True; q next after c0 False; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+1430 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+set expP_t2_C.pkl matrices 92388
+92388 ArgChZ3 level field at the last frame True
+92388 P1(b) = c or (row2(b) = 0 and P1(b) = r) at the last frame True
+20114 col q = col c0 True; q next after c0 False; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+72232 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+42 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) = v(c0); in T v(q) < v(c0)
+set std_b.pkl matrices 7410825
+23358 ArgChZ3 level field at the last frame True
+23358 P1(b) = c or (row2(b) = 0 and P1(b) = r) at the last frame True
+122 col q = col c0 True; q next after c0 False; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+20097 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) < v(c0); in T v(q) < v(c0)
+3139 col q = col c0 True; q next after c0 True; row2(c0) 1; P1(c0)=r True; v(q) = v(c0); in T v(q) < v(c0)

@@ -1,0 +1,42 @@
+# probe_x1upg2.py on the eight sets and on tmp/claude/ext1x_t2.pkl, tmp/claude/expP_t2_C.pkl, tmp/top/std_b.pkl (2026-12-11)
+set beam_s_unt.pkl matrices 117
+19 depth 1; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+2 depth 2; k=b+1 False; k=q False; k=c0 True; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+2 depth 2; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+set beamB_unt.pkl matrices 599
+11 depth 1; k=b+1 False; k=q False; k=c0 True; k=c True; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+296 depth 1; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+6 depth 2; k=b+1 False; k=q False; k=c0 True; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+53 depth 2; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+set descA_unt.pkl matrices 1129
+2 depth 1; k=b+1 False; k=q False; k=c0 True; k=c True; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+123 depth 1; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+1 depth 2; k=b+1 False; k=q False; k=c0 True; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+14 depth 2; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+set beam24_l21.pkl matrices 132058
+3 depth 1; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+2 depth 2; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+set graft_family.pkl matrices 162926
+219 depth 1; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+set beam_s_l15.pkl matrices 259286
+19 depth 1; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+2 depth 2; k=b+1 False; k=q False; k=c0 True; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+2 depth 2; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+set descA_l15.pkl matrices 1229199
+2 depth 1; k=b+1 False; k=q False; k=c0 True; k=c True; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+123 depth 1; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+1 depth 2; k=b+1 False; k=q False; k=c0 True; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+14 depth 2; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+set beamB_l15.pkl matrices 2449431
+11 depth 1; k=b+1 False; k=q False; k=c0 True; k=c True; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+294 depth 1; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+6 depth 2; k=b+1 False; k=q False; k=c0 True; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+53 depth 2; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+set ext1x_t2.pkl matrices 225514
+set expP_t2_C.pkl matrices 92388
+32 depth 1; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+set std_b.pkl matrices 7410825
+2 depth 1; k=b+1 False; k=q False; k=c0 True; k=c True; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+428 depth 1; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+3 depth 2; k=b+1 False; k=q False; k=c0 True; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
+107 depth 2; k=b+1 True; k=q True; k=c0 False; k=c False; P1(b)=r True; mono True; v(k)<=v(c0) True; v(k)<=v(c) True
