@@ -32,3 +32,4 @@ Lean: `T2VRASeedCLast2`, `t2VRASeedCLast_of_dom` (`V3ACpFSeedCDom.lean`), `T2VRA
 - 引き金の立つ枠では、添字の成分はどれも状態 `B` 以下である: `N` での `r` の段の成分 49,466 個（欄 BL）、段 `0` の成分 53,842 個（欄 B0）、どちらも失敗 0。
 - `M` だけの主張には帰着していない。C2 では `N` での `q` の前の状態は、`M` の状態でも `M.take x` の状態でもない（8 集合の標本の C2 の行列 72 個、`n = 2, 3` で確かめた: どの場合も両方と違う。`CL_{M.take x}(r) = CL_M(r)`、`v_{M.take x}(r) = v_M(r)` は成り立つ）。`M` での `r` の最後の数える子は `N` で添字を保って引数は大きくならず、その前の子は値を保つ（`T2C2Kids`）。だから c1-last-dom の `M.take x` を通る道は、そのままでは使えない。
 - 証明は試みていない。
+- **新しい C2 の行列（2026-12-11。`agents/std-has-inv/c2leaves_ext1.log`）。** 同じ probe（`probe_others_graft.py` と `../probe_seedc.py`、`probe_c2lit.py`）を `../../../t2-seed-frames/c2-root-frames/c2-q-frame/c2-chain-path` の `ext1_c2_prefix.json` と `ext1_c2_gen2.json` の C2 の行列 7,193 個（接頭辞に 1 列足したもの、2 世代）に使った: `LastM` 16,574 件（生きているもの 3,290）、最後・前・`c₀` の枠での `QVRAt`、欄 `BL`（成分 14,176）で失敗 0。偽になるのは前と同じく観察 `B0` だけ（成分 242,490 のうち 240）。

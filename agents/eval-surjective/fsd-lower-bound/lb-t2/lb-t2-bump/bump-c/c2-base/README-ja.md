@@ -27,3 +27,4 @@ Lean: `ALbB.SubC2` (`V3ALbBC1.lean`); `ALbB.BumpBase` (`V3ALbBC.lean`)
 - 4,080 対すべてで `fsD(X_M, k) < sh^k(X_1)`（`X_M` は `o_A(r)` の引数）。
 - 鎖に沿っては、`A.take x` の値は比べる相手として合わない（`../p6_cchain.py`、400 件）: すべてで `v_take(q) ≠ v_N(q)`。`A.take x` では `x − 1` が上げを失うためである。`A` と `A.take x` で値の違う呼び出しに沿って、関係 `fsD(old, k) ≤ sh^k(new)` は `o` の呼び出し 18,880 件中 1,969 件で破れ、値の変わる列の 1,383 個は高い列でない。`r` の引数では成り立つ（1,600 件中 1,600 件）。
 - これ以上は調べていない: 今の形の証明は試していない。
+- **新しい C2 の行列（2026-12-11。`agents/std-has-inv/c2leaves_ext1.log`）。** `p5_cbase` を `agents/std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/c2-chain-path` の `ext1_c2_prefix.json` と `ext1_c2_gen2.json` の C2 の行列 7,193 個に使った: すべての数え上げが真（`X_n = sh^(n−1)(X_1)` と基の上下の評価、組 `(M, n)` 28,772 個）。

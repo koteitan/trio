@@ -27,3 +27,4 @@ No children. This lemma is a leaf.
 - `fsD(X_M, k) < sh^k(X_1)` holds in all 4,080 pairs (`X_M` the argument of `o_A(r)`).
 - The valuation of `A.take x` is not the right comparison along the chain (`../p6_cchain.py`, 400 instances): `v_take(q) ≠ v_N(q)` in all of them, because `x − 1` loses its upgrade in `A.take x`. Along the calls that change between `A` and `A.take x`, the relation `fsD(old, k) ≤ sh^k(new)` fails at 1,969 of 18,880 `o` calls, and 1,383 changed columns are not high. At the argument of `r` it holds (1,600 of 1,600).
 - Not examined further: no proof of the present form was attempted.
+- **New C2 matrices (2026-12-11; `agents/std-has-inv/c2leaves_ext1.log`).** `p5_cbase` on the 7,193 C2 matrices of `ext1_c2_prefix.json` and `ext1_c2_gen2.json` of `agents/std-has-inv/expand-t2-keeps-inv/t2-seed-frames/c2-root-frames/c2-q-frame/c2-chain-path`: every counter true (`X_n = sh^(n−1)(X_1)` and the base bounds at 28,772 pairs `(M, n)`).
