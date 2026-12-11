@@ -11,7 +11,9 @@ row-1 parent of `b`, or row 2 of `b` is `0` and `v_M(k) ≤ v_M(c)` if `b` upgra
 `B + o(b)` in `T` and `M` with the same state `B` (`shape_add_low`, `shape_add_high`); at a rewriting frame it is
 `H(s, arg(b))` with `s = v(b)`, which is high if `v(c) < s` (`shape_H_above`) and has the shape of `arg(b)` if
 `v(c) = s` (`shape_H_eq`).  At a rewriting frame with both arguments high, `B < arg_T(b)` is proved when there are no
-earlier counted children (`B = 0`, and `CL_T(b) = CL_M(b) ≠ []`) and stays a field otherwise.  `C1ArgChZ`: top theorems
+earlier counted children (`B = 0`, and `CL_T(b) = CL_M(b) ≠ []`) and stays a field otherwise.  At `nn` with
+`arg_T(b) = 0`, `v_T(b) ⊴ v_M(b)` is proved when `b` upgrades to `q = P_0(x)`: then `v(b) = v(q)` in `T` and `M`
+(`v_upg_eq`, `upg_take`) and `v_T(q) ◁ v_M(q)` (`qn_drop_v_noupg`); it stays a field otherwise.  `C1ArgChZ`: top theorems
 `translation_order_res82`, `translation_surj_res92`.
 -/
 import Ytosk.V3C1ArgY3
@@ -25,18 +27,18 @@ def ShapeOK (θ y' y : T) : Prop :=
   ((split y' θ).1 = (split y θ).1 ∧ (split y' θ).2 ≠ z ∧ (split y θ).2 ≠ z)
 
 /-- **The chain down to the first frame that does not rewrite in `M`.** -/
-inductive ArgChZ (N M : Mat) (τ ρ : Valn) : Nat → Prop
-  | nil {c : Nat} : CL M c = [] → ArgChZ N M τ ρ c
+inductive ArgChZ (N M : Mat) (τ ρ : Valn) (q : Nat) : Nat → Prop
+  | nil {c : Nat} : CL M c = [] → ArgChZ N M τ ρ q c
   | nn {c b : Nat} {pre : List Nat} : CL M c = pre ++ [b] →
-      (argT N τ b = z → LhdE (τ.v b) (ρ.v b)) →
+      (argT N τ b = z → upg M b = some q ∨ LhdE (τ.v b) (ρ.v b)) →
       ¬ ChTrig (ρ.v c) (spArg (ρ.v c) z (sumN (pre.map ρ.o))) (ρ.v b) (argT M ρ b) →
-      (par M 1 b = some c ∨ (entry M 2 b = 0 ∧ ∀ k, upg M b = some k → ρ.v k ≤ ρ.v c)) → ArgChZ N M τ ρ c
+      (par M 1 b = some c ∨ (entry M 2 b = 0 ∧ ∀ k, upg M b = some k → ρ.v k ≤ ρ.v c)) → ArgChZ N M τ ρ q c
   | tt {c b : Nat} {pre : List Nat} : CL M c = pre ++ [b] →
       ChTrig (ρ.v c) (spArg (ρ.v c) z (sumN (pre.map ρ.o))) (ρ.v b) (argT M ρ b) →
       (pre ≠ [] → (∀ g ∈ summands (argT N τ b), ¬ g < psi (succ (ρ.v b)) z z) →
         (∀ g ∈ summands (argT M ρ b), ¬ g < psi (succ (ρ.v b)) z z) →
         lt (spArg (ρ.v c) z (sumN (pre.map ρ.o))) (argT N τ b) = true) →
-      ArgChZ N M τ ρ b → ArgChZ N M τ ρ c
+      ArgChZ N M τ ρ q b → ArgChZ N M τ ρ q c
 
 /-! ## The shapes of the steps -/
 
@@ -170,7 +172,7 @@ include hM hS0 I hlen hr hq hqr hncl hun hτ hG' hRk' hdrop
 
 /-- **`ArgChY3` and the shape of the arguments, from `ArgChZ`** (case C1). -/
 theorem argY3_of_Z :
-    ∀ {c : Nat}, ArgChZ (M.take (r + L)) M τ ρ c → r ≤ c → c < r + L → c ≠ q →
+    ∀ {c : Nat}, ArgChZ (M.take (r + L)) M τ ρ q c → r ≤ c → c < r + L → c ≠ q →
       ArgChY3 (M.take (r + L)) M τ ρ c ∧
         (CL M c ≠ [] → ShapeOK (psi (succ (ρ.v c)) z z) (argT (M.take (r + L)) τ c) (argT M ρ c)) := by
   have hx : r + L + 1 = M.length := hlen
@@ -207,10 +209,36 @@ theorem argY3_of_Z :
   intro c h
   induction h with
   | @nil c hM' => intro _ _ _; exact ⟨ArgChY3.nil hM', fun hne => absurd hM' hne⟩
-  | @nn c b pre hM' hrelv hn hlevF =>
+  | @nn c b pre hM' hrelv0 hn hlevF =>
     intro hrc hc hcq
-    refine ⟨ArgChY3.nn hM' hrelv hn, fun _ => ?_⟩
     obtain ⟨hN, hvc, _, hbx, _, hT, hMs⟩ := hframe c b pre hrc hc hcq hM'
+    -- `v_T(b) ⊴ v_M(b)` when `arg_T(b) = 0`: an upgrade to `q` gives the relation at `q` (`qn_drop_v_noupg`)
+    have hrelv : argT (M.take (r + L)) τ b = z → LhdE (τ.v b) (ρ.v b) := by
+      intro h0
+      rcases hrelv0 h0 with hu | h
+      · have hb1 : b + 1 < r + L := by
+          rcases Nat.lt_or_ge (b + 1) (r + L) with h' | h'
+          · exact h'
+          · have hb' : b = r + L - 1 := by omega
+            rw [hb'] at hu; rw [hun] at hu; cases hu
+        have hqx : q < r + L := par_lt M 0 _ _ hq
+        have hbN : b < (M.take (r + L)).length := by rw [List.length_take]; omega
+        have hqT : q < (M.take (r + L)).length := by rw [List.length_take]; omega
+        have huT : upg (M.take (r + L)) b = some q := by rw [upg_take M hb1]; exact hu
+        have hbM : b < M.length := by omega
+        obtain ⟨he1, he2'⟩ := upg_e12 hu
+        have he2 : entry M 2 b = 0 := by have := I.z2 b; omega
+        have hvM : ρ.v b = ρ.v q :=
+          v_upg_eq I.cons hbM he1 he2 hu (vOpt_ot I.good hbM)
+            (fun j _ _ k' hk' => I.good.ot_o k' (mem_children hk').2)
+        have hvT : τ.v b = τ.v q :=
+          v_upg_eq hτ hbN (by rw [entry_take M 1 (by omega)]; exact he1)
+            (by rw [entry_take M 2 (by omega)]; exact he2) huT (vOpt_ot hG' hbN)
+            (fun j _ _ k' hk' => hG'.ot_o k' (mem_children hk').2)
+        rw [hvM, hvT]
+        exact qn_drop_v_noupg hM hS0 I hlen hr hq hqr hun τ hτ
+      · exact h
+    refine ⟨ArgChY3.nn hM' hrelv hn, fun _ => ?_⟩
     have hpb0 : par M 0 b = some c :=
       (mem_children_iff.mp (cl_mem_children (show b ∈ CL M c by rw [hM']; simp))).2
     have hlev0 := lev_of_field I (by omega) hpb0 hlevF
@@ -319,7 +347,7 @@ exists at `r`. -/
 def C1ArgChZ (M : Mat) (ρ : Valn) : Prop :=
   ∀ r L, r + L + 1 = M.length → par M 2 (r + L) = some r →
     ∀ q, par M 0 (r + L) = some q → q ≠ r → (¬ ∃ Lc, CL M r = Lc ++ [q]) → upg M (r + L - 1) = none →
-    ∀ τ, Cons (M.take (r + L)) τ → ArgChZ (M.take (r + L)) M τ ρ r
+    ∀ τ, Cons (M.take (r + L)) τ → ArgChZ (M.take (r + L)) M τ ρ q r
 
 /-- **`C1ArgChY3` from `C1ArgChZ`.** -/
 theorem c1ArgChY3_of_Z {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (C : StepCtx3 M ρ rk) (h : C1ArgChZ M ρ) :
