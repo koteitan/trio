@@ -72,3 +72,34 @@ distinct matrices 25068
 1 root: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True; upg(lc) = c0 True; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) True; CL(lc) != [] True; P_1(last counted child of lc) = lc False; arg(c0) = arg(lc) False; |CL(c0)| 4
 51 root: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True; upg(lc) = c0 True; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) True; CL(lc) != [] True; P_1(last counted child of lc) = lc True; arg(c0) = arg(lc) False; |CL(c0)| 2
 1087 root: high True; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) False; upg(lc) = c0 True; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) True; CL(lc) != [] True; P_1(last counted child of lc) = lc True; arg(c0) = arg(lc) True; |CL(c0)| 1
+# 2026-12-11: ext1_c2.py on the 33,161 prefixes of ext1_c2_prefix.json (second generation): 7,995 standard C2 untopped matrices, 3,967 not in the seven files (ext1_c2_gen2.json)
+set ext1pre2.pkl matrices 33161 distinct standard C2 untopped 7995
+114508 C2 untopped JUMP candidates
+76142 C2 untopped nojump candidates
+7995 C2 untopped nojump standard
+# probe_hiwhy.py R ext1_c2_gen2.json
+distinct matrices 3967
+18 link: a = c0 True; P_1(b) = r True; P_1(d) = r True; d has the column of b True; CL(d) != [] True; CL(b) != [] True
+34 root: v(d) = v(b); row 2 (d, b) (1, 1); P_1 same True; col same True; bumpW same True; bump children (d, b) (1, 1); bump children of d leaves False, of b leaves False
+# probe_hiwhy.py C ext1_c2_gen2.json
+distinct matrices 3967
+18 link: v(d) = v(b); row 2 (d, b) (0, 0); P_1 same True; col same True; upg targets: same column True, same value True; upg(b) = a True, upg(b) < b True; v(a) = v(b) True; arg(d) != 0 True
+34 root copy: RootHiCopy True; children (d, c0) 2, 2; cols True, P_1 True, upg True, isUpg True; upgrades into it from outside []; P_1 outside ['<r', 'r']; upg outside ['<r']
+# probe_hiwhy.py P ext1_c2_gen2.json
+distinct matrices 3967
+256 link: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True
+18 link: high True; P_1(lc) = b True; e1(lc) > e1(b) True; last summand = o(lc) True
+1301 root: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True; upg(lc) = c0 False; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) False; CL(lc) != [] False; P_1(last counted child of lc) = lc False; arg(c0) = arg(lc) False; |CL(c0)| 1
+595 root: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True; upg(lc) = c0 False; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) False; CL(lc) != [] False; P_1(last counted child of lc) = lc False; arg(c0) = arg(lc) False; |CL(c0)| 2
+251 root: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True; upg(lc) = c0 False; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) False; CL(lc) != [] False; P_1(last counted child of lc) = lc False; arg(c0) = arg(lc) False; |CL(c0)| 3
+55 root: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True; upg(lc) = c0 False; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) False; CL(lc) != [] False; P_1(last counted child of lc) = lc False; arg(c0) = arg(lc) False; |CL(c0)| 4
+20 root: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True; upg(lc) = c0 False; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) False; CL(lc) != [] False; P_1(last counted child of lc) = lc False; arg(c0) = arg(lc) False; |CL(c0)| 5
+7 root: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True; upg(lc) = c0 False; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) False; CL(lc) != [] False; P_1(last counted child of lc) = lc False; arg(c0) = arg(lc) False; |CL(c0)| 6
+288 root: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True; upg(lc) = c0 False; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) True; CL(lc) != [] False; P_1(last counted child of lc) = lc False; arg(c0) = arg(lc) False; |CL(c0)| 1
+63 root: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True; upg(lc) = c0 False; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) True; CL(lc) != [] False; P_1(last counted child of lc) = lc False; arg(c0) = arg(lc) False; |CL(c0)| 2
+6 root: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True; upg(lc) = c0 False; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) True; CL(lc) != [] False; P_1(last counted child of lc) = lc False; arg(c0) = arg(lc) False; |CL(c0)| 3
+285 root: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True; upg(lc) = c0 True; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) True; CL(lc) != [] True; P_1(last counted child of lc) = lc False; arg(c0) = arg(lc) False; |CL(c0)| 1
+75 root: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True; upg(lc) = c0 True; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) True; CL(lc) != [] True; P_1(last counted child of lc) = lc False; arg(c0) = arg(lc) False; |CL(c0)| 2
+3 root: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True; upg(lc) = c0 True; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) True; CL(lc) != [] True; P_1(last counted child of lc) = lc False; arg(c0) = arg(lc) False; |CL(c0)| 3
+5 root: high False; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) True; upg(lc) = c0 True; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) True; CL(lc) != [] True; P_1(last counted child of lc) = lc True; arg(c0) = arg(lc) False; |CL(c0)| 2
+34 root: high True; P_1(lc) = b False; e1(lc) > e1(b) False; last summand = o(lc) False; upg(lc) = c0 True; col(lc) = (e0(c0)+1, e1(c0), 0) True; v(lc) = v(c0) True; CL(lc) != [] True; P_1(last counted child of lc) = lc True; arg(c0) = arg(lc) True; |CL(c0)| 1
