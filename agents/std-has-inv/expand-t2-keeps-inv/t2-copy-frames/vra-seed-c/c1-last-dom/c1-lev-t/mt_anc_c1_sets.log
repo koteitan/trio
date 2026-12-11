@@ -1,18 +1,18 @@
-set /tmp/claude-1000/s/262708010994/scratchpad/beam_s_unt.pkl matrices 117
+set beam_s_unt.pkl matrices 117
 27 C1 anyanc frame (above r): same B True, same v(k) True, rewrites in M False, in T False
 21 C1 anyanc frame (above r): same B True, same v(k) True, rewrites in M True, in T True
 19 C1 anyanc frame (at r): same B True, same v(k) True, rewrites in M False, in T False
 2 C1 anyanc frame (at r): same B True, same v(k) True, rewrites in M True, in T True
 18 C1 anyanc: uncounted in M (above r)
 117 C1 matrices
-set /tmp/claude-1000/s/262708010994/scratchpad/beamB_unt.pkl matrices 599
+set beamB_unt.pkl matrices 599
 268 C1 anyanc frame (above r): same B True, same v(k) True, rewrites in M False, in T False
 151 C1 anyanc frame (above r): same B True, same v(k) True, rewrites in M True, in T True
 310 C1 anyanc frame (at r): same B True, same v(k) True, rewrites in M False, in T False
 25 C1 anyanc frame (at r): same B True, same v(k) True, rewrites in M True, in T True
 57 C1 anyanc: uncounted in M (above r)
 599 C1 matrices
-set /tmp/claude-1000/s/262708010994/scratchpad/descA_unt.pkl matrices 1129
+set descA_unt.pkl matrices 1129
 137 C1 anyanc frame (above r): same B True, same v(k) True, rewrites in M False, in T False
 118 C1 anyanc frame (above r): same B True, same v(k) True, rewrites in M True, in T True
 110 C1 anyanc frame (at r): same B True, same v(k) True, rewrites in M False, in T False

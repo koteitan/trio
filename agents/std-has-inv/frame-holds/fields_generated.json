@@ -334,7 +334,7 @@
   }
  },
  "std_low10.pkl@0": {
-  "set": "/tmp/claude-1000/-home-koteitan-proofs-trio/c6b2696a-d7fd-4524-bcbc-c84dbbdf8a30/scratchpad/std_low10.pkl",
+  "set": "std_low10.pkl",
   "total": 3227924,
   "n": 3227924,
   "sec": 76,

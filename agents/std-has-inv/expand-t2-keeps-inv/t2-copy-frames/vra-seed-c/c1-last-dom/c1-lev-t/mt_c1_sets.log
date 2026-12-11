@@ -1,16 +1,16 @@
-set /tmp/claude-1000/s/262708010994/scratchpad/beam_s_unt.pkl matrices 117
+set beam_s_unt.pkl matrices 117
 2 C1 frame (above r): same B True, same v(k) True, rewrites in M False, in T False
 1 C1 frame (above r): same B True, same v(k) True, rewrites in M True, in T True
 19 C1 frame (at r): same B True, same v(k) True, rewrites in M False, in T False
 2 C1 frame (at r): same B True, same v(k) True, rewrites in M True, in T True
 117 C1 matrices
-set /tmp/claude-1000/s/262708010994/scratchpad/descA_unt.pkl matrices 1129
+set descA_unt.pkl matrices 1129
 1129 C1 matrices
 20 frame (above r): same B True, same v(k) True, rewrites in M False, in T False
 1 frame (above r): same B True, same v(k) True, rewrites in M True, in T True
 110 frame (at r): same B True, same v(k) True, rewrites in M False, in T False
 20 frame (at r): same B True, same v(k) True, rewrites in M True, in T True
-set /tmp/claude-1000/s/262708010994/scratchpad/beamB_unt.pkl matrices 599
+set beamB_unt.pkl matrices 599
 599 C1 matrices
 23 frame (above r): same B True, same v(k) True, rewrites in M False, in T False
 10 frame (above r): same B True, same v(k) True, rewrites in M True, in T True

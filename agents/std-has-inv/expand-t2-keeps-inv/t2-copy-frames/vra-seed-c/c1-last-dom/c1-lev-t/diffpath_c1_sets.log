@@ -1,4 +1,4 @@
-set /tmp/claude-1000/s/262708010994/scratchpad/beam_s_unt.pkl matrices 117
+set beam_s_unt.pkl matrices 117
 117 C1 matrices, X1 == XM False
 117 X1 has Z at the end of p True, XM nonzero there True
 1 above r: b prefix of p, B >= Om_{V+1} False, B < X1 True
@@ -15,7 +15,7 @@ set /tmp/claude-1000/s/262708010994/scratchpad/beam_s_unt.pkl matrices 117
 117 p ends with t
 EX above r: b prefix of p, B >= Om_{V+1} False, B < X1 True (17, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(6,1,0)(7,2,1)(8,2,1)(8,2,0)(7,2,1)(8,2,1)', 8, 9, '', 'ystyt')
 EX at r: b prefix of p, B >= Om_{V+1} False, B < X1 True (17, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(2,1,0)(3,2,1)(4,0,0)(5,1,1)(6,1,1)(6,1,0)(7,2,1)(8,2,1)(8,2,0)(7,2,1)(8,2,1)', 9, 11, '', 'ystyt')
-set /tmp/claude-1000/s/262708010994/scratchpad/beamB_unt.pkl matrices 599
+set beamB_unt.pkl matrices 599
 599 C1 matrices, X1 == XM False
 599 X1 has Z at the end of p True, XM nonzero there True
 10 above r: b prefix of p, B >= Om_{V+1} False, B < X1 True
@@ -36,7 +36,7 @@ set /tmp/claude-1000/s/262708010994/scratchpad/beamB_unt.pkl matrices 599
 EX above r: b prefix of p, B >= Om_{V+1} False, B < X1 True (19, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,1,0)(4,0,0)(5,1,1)(6,1,1)(6,1,0)(7,2,1)(8,2,1)(8,2,0)(7,2,1)(8,2,1)', 10, 11, '', 'ystyt')
 EX at r: b diverges earlier, B >= Om_{V+1} True, B < X1 True (20, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)(2,2,1)(3,2,1)(4,1,0)(3,2,1)(4,1,0)(3,2,0)(4,2,0)(2,2,1)(3,2,1)', 0, 7, 'ssy', 'tyysyt')
 EX at r: b prefix of p, B >= Om_{V+1} False, B < X1 True (17, '(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,0)(3,2,1)(4,2,1)(4,2,1)(4,2,0)(5,2,0)(4,2,0)(3,2,1)(4,2,1)', 7, 8, '', 'ytsyt')
-set /tmp/claude-1000/s/262708010994/scratchpad/descA_unt.pkl matrices 1129
+set descA_unt.pkl matrices 1129
 1129 C1 matrices, X1 == XM False
 1129 X1 has Z at the end of p True, XM nonzero there True
 1 above r: b prefix of p, B >= Om_{V+1} False, B < X1 True
