@@ -1,0 +1,45 @@
+# 2026-12-11: probe_c2seq.py on the eight C2 files of this directory (29,035 matrices)
+set the eight C2 files matrices 29035 C2 29034
+8444 high False; |CL(r)| >= 2 False; seq(d) = seq(c0) False; seq(q) proper prefix of seq(c0) False
+771 high False; |CL(r)| >= 2 False; seq(d) = seq(c0) False; seq(q) proper prefix of seq(c0) True
+1849 high False; |CL(r)| >= 2 True; seq(d) = seq(c0) False; seq(q) proper prefix of seq(c0) False
+1010 high False; |CL(r)| >= 2 True; seq(d) = seq(c0) False; seq(q) proper prefix of seq(c0) True
+10216 high False; |CL(r)| >= 2 True; seq(d) = seq(c0) True; seq(q) proper prefix of seq(c0) False
+2520 high False; |CL(r)| >= 2 True; seq(d) = seq(c0) True; seq(q) proper prefix of seq(c0) True
+3102 high True; |CL(r)| >= 2 False; seq(d) = seq(c0) False; seq(q) proper prefix of seq(c0) False
+1 high True; |CL(r)| >= 2 False; seq(d) = seq(c0) False; seq(q) proper prefix of seq(c0) True
+1113 high True; |CL(r)| >= 2 True; seq(d) = seq(c0) True; seq(q) proper prefix of seq(c0) False
+8 high True; |CL(r)| >= 2 True; seq(d) = seq(c0) True; seq(q) proper prefix of seq(c0) True
+# 2026-12-11: probe_sibsub.py on the eight C2 files (c2all8), beam_s_unt, descA_unt, graft_family, ext1x_t2, expP_t2_C, beam24_l21 (stride 1) and std_b (stride 50); no EX lines
+set the eight C2 files stride 1 matrices 29035
+379517 SibSubDec: seq(b) < seq(a)
+116552 SibSubDec: seq(b) = seq(a)
+1121 high, a child after b: seq(b) = seq(d) True; v(d) = v(b) True; consecutive children True
+set beam_s_unt.pkl stride 1 matrices 117
+628 SibSubDec: seq(b) < seq(a)
+172 SibSubDec: seq(b) = seq(a)
+4 high, a child after b: seq(b) = seq(d) False; v(d) = v(b) False; consecutive children True
+set descA_unt.pkl stride 1 matrices 1129
+6251 SibSubDec: seq(b) < seq(a)
+2188 SibSubDec: seq(b) = seq(a)
+82 high, a child after b: seq(b) = seq(d) False; v(d) = v(b) False; consecutive children False
+set graft_family.pkl stride 1 matrices 162926
+1608537 SibSubDec: seq(b) < seq(a)
+219358 SibSubDec: seq(b) = seq(a)
+set ext1x_t2.pkl stride 1 matrices 225514
+897859 SibSubDec: seq(b) < seq(a)
+309061 SibSubDec: seq(b) = seq(a)
+20 high, a child after b: seq(b) = seq(d) False; v(d) = v(b) False; consecutive children False
+432 high, a child after b: seq(b) = seq(d) False; v(d) = v(b) False; consecutive children True
+350 high, a child after b: seq(b) = seq(d) True; v(d) = v(b) True; consecutive children True
+set expP_t2_C.pkl stride 1 matrices 92388
+521315 SibSubDec: seq(b) < seq(a)
+152583 SibSubDec: seq(b) = seq(a)
+set beam24_l21.pkl stride 1 matrices 132058
+768137 SibSubDec: seq(b) < seq(a)
+201272 SibSubDec: seq(b) = seq(a)
+set std_b.pkl stride 50 matrices 148217
+615253 SibSubDec: seq(b) < seq(a)
+85298 SibSubDec: seq(b) = seq(a)
+27 high, a child after b: seq(b) = seq(d) False; v(d) = v(b) False; consecutive children False
+191 high, a child after b: seq(b) = seq(d) False; v(d) = v(b) False; consecutive children True
