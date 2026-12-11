@@ -1,0 +1,41 @@
+# probe_x1strong.py on the eight sets (2026-12-11)
+set beam_s_unt.pkl matrices 117
+117 C1 matrices
+259 o <|, v <|
+357 o <|, v eq
+1317 o eq, v eq
+set beamB_unt.pkl matrices 599
+599 C1 matrices
+1294 o <|, v <|
+2177 o <|, v eq
+7476 o eq, v eq
+set descA_unt.pkl matrices 1129
+1129 C1 matrices
+2268 o <|, v <|
+3249 o <|, v eq
+15173 o eq, v eq
+set beam24_l21.pkl matrices 132058
+280 C1 matrices
+1115 o <|, v <|
+2060 o <|, v eq
+2938 o eq, v eq
+set graft_family.pkl matrices 162926
+5806 C1 matrices
+44512 o <|, v <|
+66063 o <|, v eq
+246328 o eq, v eq
+set beam_s_l15.pkl matrices 259286
+1681 C1 matrices
+5392 o <|, v <|
+5470 o <|, v eq
+16510 o eq, v eq
+set descA_l15.pkl matrices 1229199
+2631 C1 matrices
+6876 o <|, v <|
+10248 o <|, v eq
+31402 o eq, v eq
+set beamB_l15.pkl matrices 2449431
+6771 C1 matrices
+24091 o <|, v <|
+28500 o <|, v eq
+69705 o eq, v eq

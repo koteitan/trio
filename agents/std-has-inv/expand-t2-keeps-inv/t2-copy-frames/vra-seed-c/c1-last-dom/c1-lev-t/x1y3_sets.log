@@ -1,0 +1,59 @@
+# probe_x1y3.py on the eight sets (2026-12-11)
+set beam_s_unt.pkl matrices 117
+117 C1 matrices
+22 depth 0, end lo, pre empty True
+94 depth 0, end nn, arg_T(b)=0 False
+1 depth 2, end lo, pre empty True
+2 hi frame, pre empty True
+set beamB_unt.pkl matrices 599
+599 C1 matrices
+356 depth 0, end lo, pre empty True
+231 depth 0, end nn, arg_T(b)=0 False
+10 depth 2, end lo, pre empty True
+2 depth 2, end nn, arg_T(b)=0 False
+24 hi frame, pre empty True
+set descA_unt.pkl matrices 1129
+1129 C1 matrices
+6 depth 0, end lo, pre empty False
+131 depth 0, end lo, pre empty True
+987 depth 0, end nn, arg_T(b)=0 False
+3 depth 2, end lo, pre empty True
+1 depth 2, end nn, arg_T(b)=0 False
+1 depth 2, end nn, arg_T(b)=0 True
+1 hi frame, pre empty False
+9 hi frame, pre empty True
+set beam24_l21.pkl matrices 132058
+280 C1 matrices
+5 depth 0, end lo, pre empty True
+3 depth 0, end nn, arg_T(b)=0 False
+272 depth 0, end nn, arg_T(b)=0 True
+set graft_family.pkl matrices 162926
+5806 C1 matrices
+219 depth 0, end lo, pre empty True
+5587 depth 0, end nn, arg_T(b)=0 True
+set beam_s_l15.pkl matrices 259286
+1681 C1 matrices
+22 depth 0, end lo, pre empty True
+91 depth 0, end nn, arg_T(b)=0 False
+1567 depth 0, end nn, arg_T(b)=0 True
+1 depth 2, end lo, pre empty True
+2 hi frame, pre empty True
+set descA_l15.pkl matrices 1229199
+2631 C1 matrices
+6 depth 0, end lo, pre empty False
+131 depth 0, end lo, pre empty True
+979 depth 0, end nn, arg_T(b)=0 False
+1510 depth 0, end nn, arg_T(b)=0 True
+3 depth 2, end lo, pre empty True
+1 depth 2, end nn, arg_T(b)=0 False
+1 depth 2, end nn, arg_T(b)=0 True
+1 hi frame, pre empty False
+9 hi frame, pre empty True
+set beamB_l15.pkl matrices 2449431
+6771 C1 matrices
+354 depth 0, end lo, pre empty True
+226 depth 0, end nn, arg_T(b)=0 False
+6179 depth 0, end nn, arg_T(b)=0 True
+10 depth 2, end lo, pre empty True
+2 depth 2, end nn, arg_T(b)=0 False
+24 hi frame, pre empty True
