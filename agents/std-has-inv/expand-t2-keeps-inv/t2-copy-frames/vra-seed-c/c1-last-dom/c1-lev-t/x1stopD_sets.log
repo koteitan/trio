@@ -1,0 +1,63 @@
+# probe_x1stopD.py on the eight sets and on tmp/claude/ext1x_t2.pkl, tmp/claude/expP_t2_C.pkl, tmp/top/std_b.pkl (2026-12-11)
+set beam_s_unt.pkl matrices 117
+94 stop at depth 0; v_T(b) = v_M(b) True; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+21 stop at depth >=1; v_T(b) = v_M(b) False; P1(b) r; row2(b) 0; upg(b) q; b = q - 1 or above it True; v(c) < v_M(b) False; v(c) < v_T(b) False
+2 stop at depth >=1; v_T(b) = v_M(b) True; P1(b) r; row2(b) 0; upg(b) c0; b = q - 1 or above it True; v(c) < v_M(b) False; v(c) < v_T(b) False
+set beamB_unt.pkl matrices 599
+231 stop at depth 0; v_T(b) = v_M(b) True; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+349 stop at depth >=1; v_T(b) = v_M(b) False; P1(b) r; row2(b) 0; upg(b) q; b = q - 1 or above it True; v(c) < v_M(b) False; v(c) < v_T(b) False
+2 stop at depth >=1; v_T(b) = v_M(b) True; P1(b) c; row2(b) 0; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+17 stop at depth >=1; v_T(b) = v_M(b) True; P1(b) r; row2(b) 0; upg(b) c0; b = q - 1 or above it True; v(c) < v_M(b) False; v(c) < v_T(b) False
+set descA_unt.pkl matrices 1129
+987 stop at depth 0; v_T(b) = v_M(b) True; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+1 stop at depth >=1; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it False; v(c) < v_M(b) True; v(c) < v_T(b) True
+137 stop at depth >=1; v_T(b) = v_M(b) False; P1(b) r; row2(b) 0; upg(b) q; b = q - 1 or above it True; v(c) < v_M(b) False; v(c) < v_T(b) False
+1 stop at depth >=1; v_T(b) = v_M(b) True; P1(b) c; row2(b) 0; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+3 stop at depth >=1; v_T(b) = v_M(b) True; P1(b) r; row2(b) 0; upg(b) c0; b = q - 1 or above it True; v(c) < v_M(b) False; v(c) < v_T(b) False
+set beam24_l21.pkl matrices 132058
+3 stop at depth 0; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it False; v(c) < v_M(b) True; v(c) < v_T(b) True
+269 stop at depth 0; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+3 stop at depth 0; v_T(b) = v_M(b) True; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+5 stop at depth >=1; v_T(b) = v_M(b) False; P1(b) r; row2(b) 0; upg(b) q; b = q - 1 or above it True; v(c) < v_M(b) False; v(c) < v_T(b) False
+set graft_family.pkl matrices 162926
+309 stop at depth 0; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it False; v(c) < v_M(b) True; v(c) < v_T(b) True
+5278 stop at depth 0; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+219 stop at depth >=1; v_T(b) = v_M(b) False; P1(b) r; row2(b) 0; upg(b) q; b = q - 1 or above it True; v(c) < v_M(b) False; v(c) < v_T(b) False
+set beam_s_l15.pkl matrices 259286
+122 stop at depth 0; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it False; v(c) < v_M(b) True; v(c) < v_T(b) True
+1445 stop at depth 0; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+91 stop at depth 0; v_T(b) = v_M(b) True; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+21 stop at depth >=1; v_T(b) = v_M(b) False; P1(b) r; row2(b) 0; upg(b) q; b = q - 1 or above it True; v(c) < v_M(b) False; v(c) < v_T(b) False
+2 stop at depth >=1; v_T(b) = v_M(b) True; P1(b) r; row2(b) 0; upg(b) c0; b = q - 1 or above it True; v(c) < v_M(b) False; v(c) < v_T(b) False
+set descA_l15.pkl matrices 1229199
+34 stop at depth 0; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it False; v(c) < v_M(b) True; v(c) < v_T(b) True
+1476 stop at depth 0; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+979 stop at depth 0; v_T(b) = v_M(b) True; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+1 stop at depth >=1; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it False; v(c) < v_M(b) True; v(c) < v_T(b) True
+137 stop at depth >=1; v_T(b) = v_M(b) False; P1(b) r; row2(b) 0; upg(b) q; b = q - 1 or above it True; v(c) < v_M(b) False; v(c) < v_T(b) False
+1 stop at depth >=1; v_T(b) = v_M(b) True; P1(b) c; row2(b) 0; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+3 stop at depth >=1; v_T(b) = v_M(b) True; P1(b) r; row2(b) 0; upg(b) c0; b = q - 1 or above it True; v(c) < v_M(b) False; v(c) < v_T(b) False
+set beamB_l15.pkl matrices 2449431
+1873 stop at depth 0; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it False; v(c) < v_M(b) True; v(c) < v_T(b) True
+4306 stop at depth 0; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+226 stop at depth 0; v_T(b) = v_M(b) True; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+347 stop at depth >=1; v_T(b) = v_M(b) False; P1(b) r; row2(b) 0; upg(b) q; b = q - 1 or above it True; v(c) < v_M(b) False; v(c) < v_T(b) False
+2 stop at depth >=1; v_T(b) = v_M(b) True; P1(b) c; row2(b) 0; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+17 stop at depth >=1; v_T(b) = v_M(b) True; P1(b) r; row2(b) 0; upg(b) c0; b = q - 1 or above it True; v(c) < v_M(b) False; v(c) < v_T(b) False
+set ext1x_t2.pkl matrices 225514
+46 stop at depth 0; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it False; v(c) < v_M(b) True; v(c) < v_T(b) True
+1430 stop at depth 0; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+set expP_t2_C.pkl matrices 92388
+20114 stop at depth 0; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it False; v(c) < v_M(b) True; v(c) < v_T(b) True
+72232 stop at depth 0; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+10 stop at depth 0; v_T(b) = v_M(b) True; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+32 stop at depth >=1; v_T(b) = v_M(b) False; P1(b) r; row2(b) 0; upg(b) q; b = q - 1 or above it True; v(c) < v_M(b) False; v(c) < v_T(b) False
+set std_b.pkl matrices 7410825
+122 stop at depth 0; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it False; v(c) < v_M(b) True; v(c) < v_T(b) True
+17442 stop at depth 0; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+5234 stop at depth 0; v_T(b) = v_M(b) True; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+16 stop at depth >=1; v_T(b) = v_M(b) False; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+535 stop at depth >=1; v_T(b) = v_M(b) False; P1(b) r; row2(b) 0; upg(b) q; b = q - 1 or above it True; v(c) < v_M(b) False; v(c) < v_T(b) False
+2 stop at depth >=1; v_T(b) = v_M(b) True; P1(b) c; row2(b) 0; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+2 stop at depth >=1; v_T(b) = v_M(b) True; P1(b) c; row2(b) 1; upg(b) none; b = q - 1 or above it True; v(c) < v_M(b) True; v(c) < v_T(b) True
+5 stop at depth >=1; v_T(b) = v_M(b) True; P1(b) r; row2(b) 0; upg(b) c0; b = q - 1 or above it True; v(c) < v_M(b) False; v(c) < v_T(b) False
