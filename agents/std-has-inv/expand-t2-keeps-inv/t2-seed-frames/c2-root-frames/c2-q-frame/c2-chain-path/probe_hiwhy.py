@@ -11,7 +11,9 @@ With R: at the links, whether a = c0 and P_1(b) = r (the situation of anchor_le_
 With B: at the root steps, the bump children of d and c0 and their children (leaves, same P_1, same upgrade target).
 With C: at the root steps, the subtrees of the paired bump children of d and c0 as copies (columns, P_1 and upgrade
 targets inside at the same offset or the same outside column, isUpg; upgrades into them from outside; the outside targets).
-usage: nice -n 15 python3 probe_hiwhy.py [G|Q|R|B|C] file.json|file.pkl [...]"""
+With P: at all steps with earlier counted children and CL(b) != [] (links: b != q - 1), the value premise (high last
+summand of arg(b)) against the shape P_1(lc) = b for the last counted child lc of b.
+usage: nice -n 15 python3 probe_hiwhy.py [G|Q|R|B|C|P] file.json|file.pkl [...]"""
 import sys, os, json, pickle, collections
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(H, '..'))
@@ -53,6 +55,20 @@ def measure(M):
         if not pre: continue
         if tag == 'link' and (b == k or not C.CL(b)): continue
         sb, yb, _ = C.o(b); S = summ(yb)
+        if len(sys.argv) > 1 and sys.argv[1] == 'P':
+            if not C.CL(b): continue
+            lc = C.CL(b)[-1]
+            high = bool(S) and not lt(S[-1], (succ(sb), Z, Z))
+            key = '%s: high %s; P_1(lc) = b %s; e1(lc) > e1(b) %s; last summand = o(lc) %s' % (
+                tag, high, C.e.par(1, lc) == b, M[lc][1] > M[b][1], S[-1] == C.o(lc) if S else None)
+            if tag == 'root':
+                llc = C.CL(lc)[-1] if C.CL(lc) else None
+                key += '; upg(lc) = c0 %s; col(lc) = (e0(c0)+1, e1(c0), 0) %s; v(lc) = v(c0) %s; CL(lc) != [] %s; P_1(last counted child of lc) = lc %s; arg(c0) = arg(lc) %s; |CL(c0)| %d' % (
+                    C.e.upg(lc) == b, M[lc] == (M[b][0] + 1, M[b][1], 0), C.v(lc) == C.v(b), llc is not None,
+                    llc is not None and C.e.par(1, llc) == lc, C.o(b)[1] == C.o(lc)[1], len(C.CL(b)))
+            cnt[key] += 1
+            if key not in ex or len(M) < ex[key][0]: ex[key] = (len(M), mstr(M), 'a', a, 'b', b, 'd', pre[-1])
+            continue
         if not S or lt(S[-1], (succ(sb), Z, Z)): continue
         d = pre[-1]
         rd, rb = M[d][2], M[b][2]
@@ -187,7 +203,7 @@ def measure(M):
 
 if __name__ == '__main__':
     mats = []; seen = set()
-    for f in [a for a in sys.argv[1:] if a not in ('G', 'Q', 'R', 'B', 'C')]:
+    for f in [a for a in sys.argv[1:] if a not in ('G', 'Q', 'R', 'B', 'C', 'P')]:
         src = pickle.load(open(f, 'rb')) if f.endswith('.pkl') else json.load(open(f))
         for m in src:
             if isinstance(m, dict): m = m.get('M') or m.get('matrix')
