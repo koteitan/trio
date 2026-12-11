@@ -18,6 +18,8 @@ step: inside two blocks of equal columns that are row-0 subtrees, the row-0 pare
   and the same parent, when the head has the row-1 entry of its parent (the bump subtrees of `d` and `c₀`).
   `climb_eqBlock_up` is the climb.
 - `subCopy_of_block`: so equal bump subtrees give `SubCopy` from the hypotheses `upg` and `isUpg` alone.
+- `par1_same_before`: for disjoint subtree blocks, a `P_1` that is the same column on both sides is before both blocks
+  (`anc_before_block`), the strong form of `Corr` that a proof of `upg` needs.
 - Not done: the field `upg` (at the last column of a block the next column is outside, so it needs facts about the
   columns after the blocks) and `isUpg` (no column outside upgrades into the blocks).
 -/
@@ -324,5 +326,30 @@ theorem subCopy_of_block {M : Mat} {x y s px py : Nat} (hB : EqBlock M x y s) (h
   isUpg := hiu
   p1 := fun _ ht => par1_eqBlock_up hB hx hpx hpy hcol hpp he1 ht
   upg := hupg
+
+/-- A common row-0 ancestor of `x + t` and `y + t` (disjoint blocks, `[x, x + s)` a subtree block) is before `x`. -/
+theorem anc_before_block {M : Mat} {x y s t i : Nat} (hx : SubBlock M x s) (hdis : x + s ≤ y ∨ y + s ≤ x)
+    (ht : t < s) (hyl : y + s ≤ M.length) (hax : Anc0 M i (x + t)) (hay : Anc0 M i (y + t)) : i < x := by
+  by_contra hc
+  have hix := hax.le
+  have hiy := hay.le
+  rcases hdis with h | h
+  · have h1 := anc0_interval hay (x + s) (by omega) (by omega)
+    have h2 := hx.2.2 (by omega)
+    have h3 : entry M 0 x ≤ entry M 0 i := by
+      rcases Nat.eq_or_lt_of_le (Nat.le_of_not_lt hc) with h4 | h4
+      · rw [h4]
+      · have := hx.2.1 (i - x) (by omega) (by omega)
+        rw [show x + (i - x) = i by omega] at this
+        exact Nat.le_of_lt this
+    omega
+  · omega
+
+/-- **The same `P_1` of the two blocks is before both** (the strong form of `Corr` needed for `upg`). -/
+theorem par1_same_before {M : Mat} {x y s t i : Nat} (hx : SubBlock M x s) (hy : SubBlock M y s)
+    (hdis : x + s ≤ y ∨ y + s ≤ x) (ht : t < s) (hpx : par M 1 (x + t) = some i)
+    (hpy : par M 1 (y + t) = some i) : i < x ∧ i < y :=
+  ⟨anc_before_block hx hdis ht hy.1 (anc0_of_par M 1 i _ hpx) (anc0_of_par M 1 i _ hpy),
+    anc_before_block hy (hdis.symm) ht hx.1 (anc0_of_par M 1 i _ hpy) (anc0_of_par M 1 i _ hpx)⟩
 
 end Ytosk
