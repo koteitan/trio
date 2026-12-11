@@ -4,8 +4,10 @@
 `C1ArgChY3` (`V3C1ArgY3.lean`) asks, at a rewriting frame `(c, b)`, for the shape of the arguments of `b` relative to
 `Ω_{v(b)+1}` (`lo`: the same high part and both low parts nonzero; `hi`: both high).  Here the chain goes on at every
 rewriting frame and ends at the first frame `(c, b)` that does not rewrite in `M` (`nn`), where it asks that `c` is the
-row-1 parent of `b` or `v_M(b) ≤ v_M(c)`; then `o(b)` is at least `Ω_{v(c)+1}` in `T` exactly when in `M`
-(`v_par1_lt` in `T`, `PV2.le`).  The shapes are then proved from below (`argY3_of_Z`): at `nn` the argument of `c` is
+row-1 parent of `b`, or row 2 of `b` is `0` and `v_M(k) ≤ v_M(c)` if `b` upgrades to `k`.  Then `c = P_1(b)` or
+`v_M(b) ≤ v_M(c)` (`lev_of_field`: without an upgrade `v(b) = v(P_1 b) + 1` with `v(P_1 b) < v(c)` by
+`v_par1_lt_par0`; with one `v(b) = v(k)` by `v_upg_eq`), so `o(b)` is at least `Ω_{v(c)+1}` in `T` exactly when in
+`M` (`v_par1_lt` in `T`, `PV2.le`).  The shapes are then proved from below (`argY3_of_Z`): at `nn` the argument of `c` is
 `B + o(b)` in `T` and `M` with the same state `B` (`shape_add_low`, `shape_add_high`); at a rewriting frame it is
 `H(s, arg(b))` with `s = v(b)`, which is high if `v(c) < s` (`shape_H_above`) and has the shape of `arg(b)` if
 `v(c) = s` (`shape_H_eq`).  At a rewriting frame with both arguments high, `B < arg_T(b)` is proved when there are no
@@ -28,7 +30,7 @@ inductive ArgChZ (N M : Mat) (τ ρ : Valn) : Nat → Prop
   | nn {c b : Nat} {pre : List Nat} : CL M c = pre ++ [b] →
       (argT N τ b = z → LhdE (τ.v b) (ρ.v b)) →
       ¬ ChTrig (ρ.v c) (spArg (ρ.v c) z (sumN (pre.map ρ.o))) (ρ.v b) (argT M ρ b) →
-      (par M 1 b = some c ∨ ρ.v b ≤ ρ.v c) → ArgChZ N M τ ρ c
+      (par M 1 b = some c ∨ (entry M 2 b = 0 ∧ ∀ k, upg M b = some k → ρ.v k ≤ ρ.v c)) → ArgChZ N M τ ρ c
   | tt {c b : Nat} {pre : List Nat} : CL M c = pre ++ [b] →
       ChTrig (ρ.v c) (spArg (ρ.v c) z (sumN (pre.map ρ.o))) (ρ.v b) (argT M ρ b) →
       (pre ≠ [] → (∀ g ∈ summands (argT N τ b), ¬ g < psi (succ (ρ.v b)) z z) →
@@ -111,6 +113,52 @@ theorem shape_H_eq {s y' y : T} (hot' : isOT (psi s y' z) = true) (hot : isOT (p
     rw [split_H_low hot' hlo', split_H_low hot hlo]
     exact ⟨hhi, psi_ne_z' s y', psi_ne_z' s y⟩
 
+/-- **`v(P_1 b) < v(P_0 b)` when the two parents differ** (the strict case of `v_par1_le_par0`). -/
+theorem v_par1_lt_par0 {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hC : Cons M ρ) (hG : Good3 M ρ)
+    (hR : Rk M rk) {b c p : Nat} (hb : b < M.length) (h0 : par M 0 b = some c) (h1 : par M 1 b = some p)
+    (hpc : p ≠ c) : ρ.v p < ρ.v c := by
+  have hcb : c < b := par_lt M 0 b c h0
+  rw [par1_find, ancL_eq h0, List.find?_cons] at h1
+  by_cases hit : entry M 1 c < entry M 1 b
+  · simp only [decide_eq_true hit] at h1
+    cases h1; exact absurd rfl hpc
+  · simp only [decide_eq_false hit] at h1
+    exact v_find_lt hC hG hR c (by omega) _ p (by omega) h1
+
+/-- **The level at the last frame**: `c = P_1(b)`, or `v(b) ≤ v(c)`, from the field of `nn`.  Without an upgrade
+`v(b) = v(P_1 b) + 1` and `v(P_1 b) < v(c)` (`v_par1_lt_par0`); with an upgrade `v(b) = v(k)` (`v_upg_eq`). -/
+theorem lev_of_field {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (I : Inv3W M ρ rk) {c b : Nat}
+    (hb : b < M.length) (h0 : par M 0 b = some c)
+    (h : par M 1 b = some c ∨ (entry M 2 b = 0 ∧ ∀ k, upg M b = some k → ρ.v k ≤ ρ.v c)) :
+    par M 1 b = some c ∨ ρ.v b ≤ ρ.v c := by
+  rcases h with h | ⟨he2, hk⟩
+  · exact Or.inl h
+  by_cases he1 : entry M 1 b = 0
+  · right
+    have : ρ.v b = z := by rw [(I.cons b hb).2]; unfold vRhs; rw [if_pos he1]
+    rw [this]; exact z_le _
+  have hbk : ∀ k, ∀ j ∈ children M k, col M j = bump M k → ∀ k' ∈ children M j, isOT (ρ.o k') = true :=
+    fun k j _ _ k' hk' => I.good.ot_o k' (mem_children hk').2
+  cases hu : upg M b with
+  | some k =>
+    right
+    rw [v_upg_eq I.cons hb he1 he2 hu (vOpt_ot I.good hb) (hbk k)]
+    exact hk k hu
+  | none =>
+    obtain ⟨p, hp⟩ := par1_exists I.e00 I.r01 (Nat.pos_of_ne_zero he1)
+    by_cases hpc : p = c
+    · left; rw [hp, hpc]
+    · right
+      have hpb : p < b := par_lt M 1 b p hp
+      have hvb : ρ.v b = succ (ρ.v p) := by
+        rw [(I.cons b hb).2]; unfold vRhs
+        rw [if_neg he1, if_pos he2, hp, hu]
+        have hpot := I.good.ot_v p (by omega)
+        show sf (add (ρ.v p) one) = _
+        rw [sf_ot (isOT_add hpot isOT_one), add_one_eq_succ hpot]
+      rw [hvb]
+      exact succ_le_of_lt (v_par1_lt_par0 I.cons I.good I.rank hb h0 hp hpc)
+
 section
 variable {M : Mat} {ρ : Valn} {rk : Bool → Nat → Nat} (hM : Std M) (hS0 : M ≠ SRO) (I : Inv3W M ρ rk)
   {r L q : Nat} (hlen : r + L + 1 = M.length) (hr : par M 2 (r + L) = some r)
@@ -159,10 +207,13 @@ theorem argY3_of_Z :
   intro c h
   induction h with
   | @nil c hM' => intro _ _ _; exact ⟨ArgChY3.nil hM', fun hne => absurd hM' hne⟩
-  | @nn c b pre hM' hrelv hn hlev0 =>
+  | @nn c b pre hM' hrelv hn hlevF =>
     intro hrc hc hcq
     refine ⟨ArgChY3.nn hM' hrelv hn, fun _ => ?_⟩
     obtain ⟨hN, hvc, _, hbx, _, hT, hMs⟩ := hframe c b pre hrc hc hcq hM'
+    have hpb0 : par M 0 b = some c :=
+      (mem_children_iff.mp (cl_mem_children (show b ∈ CL M c by rw [hM']; simp))).2
+    have hlev0 := lev_of_field I (by omega) hpb0 hlevF
     have hlev : ρ.v c < τ.v b ↔ ρ.v c < ρ.v b := by
       constructor
       · intro h; exact lt_of_lt_of_le h (hdrop b hbx).2.le
