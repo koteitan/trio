@@ -21,3 +21,9 @@ set graft_ttB3.pkl matrices 24117
 # probe_ttBwit.py on the grafts of graft_ttB.py, mode P (case (c) only; 2026-12-11)
 set graft_ttB3.pkl matrices 24117
 6375 (c): row 2 of e 1; P_1(e) keeps its value True; v(d) gt v_M(P_1 e); v(d) lt bumpW_T(e)
+# probe_ttBwit.py on the grafts of graft_ttB.py, mode S (case (c) only; 2026-12-11)
+set graft_ttB3.pkl matrices 24117
+44 (c) bump terms: d a proper prefix of e_T
+522 (c) bump terms: differ at an earlier one (of d 1, e_T 2, e_M 2), d lt e_T there, d lt e_M there, the e_T, e_M terms differ there False
+6 (c) bump terms: differ at an earlier one (of d 1, e_T 3, e_M 3), d lt e_T there, d lt e_M there, the e_T, e_M terms differ there False
+5803 (c) bump terms: differ at the last of e_T (of d 1, e_T 1, e_M 1), d lt e_T there, d lt e_M there, the e_T, e_M terms differ there True

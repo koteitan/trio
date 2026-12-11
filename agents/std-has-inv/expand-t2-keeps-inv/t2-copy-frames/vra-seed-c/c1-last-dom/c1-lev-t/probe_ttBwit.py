@@ -5,7 +5,8 @@ first one under c0, if any), and for d and for e: the last child of the last bum
 With a third argument D: the case (a/b) or (c) of probe_ttBcls.py against whether e keeps its value (v_T(e) = v_M(e)) and
 whether v_M(e) = sigma_M.
 With P: in the case (c), the row-1 parent of e against v(d), and the bump term of e in T against v(d).
-usage: nice -n 15 python3 probe_ttBwit.py SET.pkl [NPROC [D|P]]"""
+With S: in the case (c), the lists of nonzero bump terms of d (in M) and of e (in T and in M), where they first differ.
+usage: nice -n 15 python3 probe_ttBwit.py SET.pkl [NPROC [D|P|S]]"""
 import sys, pickle, collections
 from multiprocessing import Pool
 from probe_x1chain import Ctx, Z, lt, T
@@ -52,7 +53,20 @@ def measure(M):
             key = '(c): row 2 of e %d; P_1(e) keeps its value %s; v(d) %s v_M(P_1 e); v(d) %s bumpW_T(e)' % (
                 M[e][2], vp == vpT, 'eq' if vd == vp else ('lt' if lt(vd, vp) else 'gt'),
                 ('eq' if vd == CT.bumpW(e) else ('lt' if lt(vd, CT.bumpW(e)) else 'gt')) if M[e][2] else '-')
-        elif len(sys.argv) > 3 and sys.argv[3] == 'P':
+        elif len(sys.argv) > 3 and sys.argv[3] == 'S' and sT != sM:
+            def bts(Cx, i): return [t for t in (Cx.bumpTerm(i, j) for j in Cx.ch(i)) if t != Z]
+            bd, beT, beM = bts(C, d), bts(CT, e), bts(C, e)
+            k = 0
+            while k < min(len(bd), len(beT)) and bd[k] == beT[k]: k += 1
+            if k == len(bd) and k == len(beT): pos = 'equal lists'
+            elif k == len(bd): pos = 'd a proper prefix of e_T'
+            elif k == len(beT): pos = 'e_T a proper prefix of d'
+            else: pos = 'differ at %s (of d %d, e_T %d, e_M %d), d %s e_T there, d %s e_M there, the e_T, e_M terms differ there %s' % (
+                'the last of e_T' if k == len(beT) - 1 else 'an earlier one', len(bd), len(beT), len(beM),
+                'lt' if lt(bd[k], beT[k]) else 'gt', ('lt' if lt(bd[k], beM[k]) else ('eq' if bd[k] == beM[k] else 'gt')) if k < len(beM) else '-',
+                k < len(beM) and beT[k] != beM[k])
+            key = '(c) bump terms: %s' % pos
+        elif len(sys.argv) > 3 and sys.argv[3] in ('P', 'S'):
             return cnt, ex
         elif len(sys.argv) > 3 and sys.argv[3] == 'D':
             key = '%s; v_T(e) = v_M(e) %s; v_M(e) = sigma_M %s' % (case, CT.v(e) == C.v(e), C.v(e) == sM)
