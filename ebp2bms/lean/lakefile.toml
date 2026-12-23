@@ -1,0 +1,14 @@
+name = "ebp2bms"
+defaultTargets = ["Inverse"]
+
+[[require]]
+name = "ytosk"
+path = "../../Ytosk/lean"
+
+[[require]]
+name = "googology"
+path = "../../../googology-lean-main"
+
+[[lean_lib]]
+name = "Inverse"
+roots = ["Inverse", "Inverse.Cofinal", "Inverse.Multiples", "Inverse.Remaining", "Inverse.Examples"]
