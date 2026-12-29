@@ -1,8 +1,10 @@
-# 000 111 210 210 110 221 320 300 411 510 510 210 310 400 までの階数保存
+[← Back](../README.md) | [Chinese (Simplified)](Inlay-zh-Hans.md) | [Chinese (Traditional)](Inlay-zh-Hant.md) | [English](Inlay.md) | [Japanese](Inlay-ja.md) | [Korean](Inlay-ko.md)
 
-[前の区間](Arbor.md) | [区間全体の定理](InlayCut.lean) | [残る区間の分割](OmegaPartition.md)
+# Rank preservation through 000 111 210 210 110 221 320 300 411 510 510 210 310 400
 
-行列の各列を 3 桁で書き、列の連結を空白で表す。次の表の各行で、左の行列以下の全標準行列と、右の項以下の全可算標準項が対応する。
+[Previous interval](Arbor.md) | [Theorem for the entire interval](InlayCut.lean) | [Partition of the remaining intervals](OmegaPartition.md)
+
+Three digits denote each column and spaces denote concatenation. Each row below pairs all standard matrices up to the matrix on the left with all countable standard terms up to the term on the right.
 
     w = omega
     W_i = psi_i(0)
@@ -13,45 +15,45 @@
     P = 000 111 210 210
     Q = P 110 221 320 300 411 510 510
 
-| 行列の上端 | 項の上端 |
+| Matrix endpoint | Term endpoint |
 |---|---|
 | P | C |
-| P 110 221 320（前回） | psi_0(A + psi_1(U(W_2))) |
+| P 110 221 320 (previous) | psi_0(A + psi_1(U(W_2))) |
 | Q | psi_0(A + psi_1(B)) |
 | Q 210 | psi_0(A + psi_1(B + W_1)) |
 | Q 210 310 | psi_0(A + psi_1(B + psi_1(W_1))) |
-| Q 210 310 400（今回） | psi_0(A + psi_1(B + psi_1(psi_1(1)))) |
+| Q 210 310 400 (current) | psi_0(A + psi_1(B + psi_1(psi_1(1)))) |
 
-## 上端での展開
+## Expansion of the upper endpoint
 
-最後の行の行列を R、対応する項を t とする。[expand_roof と eval_expand](InlayCut.lean) は、すべての自然数 n について次の 2 式を証明する。
+Denote the matrix in the final row by R and the term by t. Theorems [expand_roof and eval_expand](InlayCut.lean) prove the next two formulas for every natural number n.
 
-    R[n] = Q 210 (310 を n 個)
+    R[n] = Q 210 (n copies of 310)
     evaluate(R[n]) = t[n] = psi_0(A + psi_1(B + psi_1(W_1 * n)))
 
-たとえば R[0] は Q 210、R[1] は Q 210 310、R[2] は Q 210 310 310 となる。
-この添字ごとの一致を証明したのは上端 R である。区間全体については、以下の共終性を使う。
+For example, R[0] is Q 210, R[1] is Q 210 310 and R[2] is Q 210 310 310.
+This index-by-index agreement is proved for the endpoint R. For the whole interval we use the cofinality property below.
 
-## 変換の性質
+## Properties of the conversion
 
-`Inverse.InlayCut` を import し、`Ytosk.Inverse.Inlay.Bound` の定理を使う。
-全域での降下性や共終性の仮定は要らない。
+Import `Inverse.InlayCut` and use the theorems in `Ytosk.Inverse.Inlay.Bound`.
+No assumption of global descent or cofinality is needed.
 
-| 定理 | 内容 |
+| Theorem | Result |
 |---|---|
-| `rank_all`、`rank_val` | 各行列の階数と評価値の表す順序数が一致する。逆変換の出力を googology-lean の `bmsAllL 2` に埋め込んでも入力の階数を保つ |
-| `run_iff`、`extends_segment` | 区間内での逆変換を ytosk の `Val` で特徴付ける。以前の区間での出力は変わらない |
-| `search_iff`、`agrees` | SRO からの探索は十分な回数で成功し、その後も同じ行列を返す |
-| `locate_iff_rank` | 入力項か候補行列の少なくとも一方が区間内なら、接頭辞探索がその候補を返すことと階数の一致が同値になる |
-| `onto`、`cofinal` | 各行列に原像がある。出力行列の任意の一段の展開先へ、入力項の一段の展開先を選んで変換した行列から 0 回以上の展開で到達できる |
+| `rank_all`, `rank_val` | Each matrix rank equals the ordinal denoted by its value. The inverse preserves input rank even after embedding the output in `bmsAllL 2` from googology-lean |
+| `run_iff`, `extends_segment` | Ytosk's `Val` characterizes the inverse in the interval. Outputs in the earlier interval remain unchanged |
+| `search_iff`, `agrees` | Search from SRO succeeds with sufficiently many steps and keeps returning the same matrix |
+| `locate_iff_rank` | If the input term or candidate matrix lies in the interval, prefix search returns the candidate exactly when ranks agree |
+| `onto`, `cofinal` | Every matrix has a preimage. Each one-step expansion of the output is reachable in zero or more steps from the image of some one-step expansion of the input |
 
-## 証明の組み立て
+## Proof structure
 
-1. [InlayStep](InlayStep.lean) では P を 3 段持ち上げた 300 411 510 510 を扱う。引数が C より小さいときは前の区間の証明を使える。C 自身はその基本列を通して扱う。
-2. [InlayClose](InlayClose.lean) の `Front.close` は、証明済みの行列を 2 段持ち上げて末尾に追加する。[InlayLimit](InlayLimit.lean) の `diagonal` は、その追加を反復して得る基本列から上端の対応を導く。
-3. [InlayBranch](InlayBranch.lean) の `add_all` は、210 の下で、すでに読める部分に任意の証明済み行列を 3 段持ち上げて追加する。後続数なら直前の行列を含むブロックを複製する。極限なら引数の基本列項を使い、行列の展開先を上から覆う。
-4. [InlayRun](InlayRun.lean) の `extend` は 310 を一つ追加した後にも同じ構成を使えることを示す。[InlayEnd](InlayEnd.lean) の `all_rows` と `end_closed` が、任意個の 310 とその極限を扱う。
+1. [InlayStep](InlayStep.lean) treats 300 411 510 510, obtained by lifting P three levels. For arguments below C we use the previous interval proof. For C itself we use its fundamental sequence.
+2. Theorem `Front.close` in [InlayClose](InlayClose.lean) appends a previously proved matrix lifted two levels. Theorem `diagonal` in [InlayLimit](InlayLimit.lean) derives the endpoint correspondence from the fundamental sequence obtained by iterating this operation.
+3. Under 210, `add_all` in [InlayBranch](InlayBranch.lean) extends an already readable segment by any previously proved matrix lifted three levels. For a successor, copy a block containing the predecessor matrix. For a limit, use the fundamental sequence of the argument to bound matrix expansions from above.
+4. Theorem `extend` in [InlayRun](InlayRun.lean) permits the same construction after appending one 310. Theorems `all_rows` and `end_closed` in [InlayEnd](InlayEnd.lean) treat any number of copies of 310 and their limit.
 
-## 残る範囲
+## Remaining range
 
-[inlay_partition](InlayCut.lean) により、[最初の区間 First](OmegaPartition.md) では R より上から 000 111 210 310 までの部分が残る。後者の値は psi_0(U(U(W_1))) である。さらに上の区間と、SRO 未満の全域での階数保存も未証明である。
+By [inlay_partition](InlayCut.lean), the rest of [the first interval First](OmegaPartition.md) lies above R through 000 111 210 310, whose value is psi_0(U(U(W_1))). Higher intervals and rank preservation on the entire domain below SRO remain open here.

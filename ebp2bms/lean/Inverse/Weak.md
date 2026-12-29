@@ -1,10 +1,12 @@
-# ytosk の評価と BMS の階数が一致する範囲
+[← Back](../README.md) | [Chinese (Simplified)](Weak-zh-Hans.md) | [Chinese (Traditional)](Weak-zh-Hant.md) | [English](Weak.md) | [Japanese](Weak-ja.md) | [Korean](Weak-ko.md)
 
-[次の区間](Grove.md) | [前の区間](Fan.md) | [探索の正しさ](Locate.md) | [区間の証明](WeakFaceCut.lean) | [全域の目標](Forest.lean)
+# Where Ytosk evaluation agrees with BMS rank
 
-## 証明した区間
+[Next interval](Grove.md) | [Previous interval](Fan.md) | [Search correctness](Locate.md) | [Interval proof](WeakFaceCut.lean) | [Goal for the full range](Forest.lean)
 
-列を 3 桁で書く。w を omega、W_i を psi_i(0)、+ を順序数の和とする。
+## Interval proved
+
+Write each column as three digits. Let w denote omega, W_i denote psi_i(0), and + denote ordinal addition.
 
     F = 000 111 210 200
     R = 110 221 320 300
@@ -14,63 +16,63 @@
     v = psi_0(t + psi_1(t + W_1))
     u = psi_0(t + psi_1(t + psi_1(1)))
 
-[Stairs.run_iff](WeakFaceCut.lean) は、0 から u までの全区間について、区間用の逆写像が M を返すことと、M が D 以下の標準行列で入力項を ytosk の Val で表すことの同値を示す。両端を含む。
+[Stairs.run_iff](WeakFaceCut.lean) proves that throughout the interval from 0 through u, including both endpoints, the interval inverse returns M exactly when M is a standard matrix at or below D representing the input term under Ytosk’s Val.
 
-- Stairs.rank_val はこの区間で入力項の Term.val と出力行列の bmsAllL 2 による階数が等しいことを示す。
-- Stairs.locate_iff_rank は入力項が u 以下か、候補行列が D 以下なら、接頭辞探索がその行列を返すことと階数の一致が同値になることを示す。
-- Stairs.steps と Stairs.fs_eq より、任意の k について D[k] の値が u[k] になる。
+- Stairs.rank_val proves that on this interval Term.val of the input term equals the bmsAllL 2 rank of the output matrix.
+- Stairs.locate_iff_rank shows that if the input term is at most u or the candidate matrix is at most D, prefix search returns that matrix exactly when the ranks agree.
+- By Stairs.steps and Stairs.fs_eq, D[k] evaluates to u[k] for every k.
 
-## 列を繰り返す場合
+## Repeated columns
 
-自然数 k, n に対し、次の行列と項が対応する。列の右の ^ はその列を指定回数だけ並べることを表す。
+For natural numbers k and n, the following matrix and term correspond. A ^ after a column indicates the number of repetitions.
 
     M(k,n) = F R 210^k 200^n
     a(k,n) = psi_0(t + psi_1(t + W_1 * k + n))
 
-Stairs.point_tree は評価と全ての展開先についての証明を与える。Stairs.point_run は a(k,n) を接頭辞探索に渡すと M(k,n) が得られることを示す。M(k,n) は全て D より小さい。D[k] は M(k,0) である。
+Stairs.point_tree proves the evaluation and the result for all expansions. Stairs.point_run shows that prefix search on a(k,n) gives M(k,n). All M(k,n) are below D, and D[k] is M(k,0).
 
-[WeakSeries](WeakSeries.lean) では末尾が 200 のとき、直前の深さ 1 から始まる部分が繰り返されることを使う。例えば [Repeat.line_value](WeakSeriesCut.lean) では、M(1,1) の第 j 展開は F の後ろに R 210 を j 回並べたもので、値は a(1,1)[j] になる。
+[WeakSeries](WeakSeries.lean) uses the fact that when the last column is 200, the segment starting at the preceding depth 1 repeats. For instance, in [Repeat.line_value](WeakSeriesCut.lean) the jth expansion of M(1,1) consists of F followed by j copies of R 210, with value a(1,1)[j].
 
-[WeakFace](WeakFace.lean) と [WeakFaceRead](WeakFaceRead.lean) は後続の列によって先頭部分の読みが変わらない条件を与える。[WeakFaceLevel](WeakFaceLevel.lean) は 200 の追加を、[WeakFaceBuild](WeakFaceBuild.lean) は 210 の追加を扱う。[WeakFaceStandard](WeakFaceStandard.lean) と [WeakFaceOrigin](WeakFaceOrigin.lean) で必要な標準性を証明する。
+[WeakFace](WeakFace.lean) and [WeakFaceRead](WeakFaceRead.lean) give conditions under which later columns do not change the reading of the initial segment. [WeakFaceLevel](WeakFaceLevel.lean) handles appending 200 and [WeakFaceBuild](WeakFaceBuild.lean) handles appending 210. [WeakFaceStandard](WeakFaceStandard.lean) and [WeakFaceOrigin](WeakFaceOrigin.lean) prove the required standardness.
 
-## 途中の上端 C
+## Intermediate endpoint C
 
-[Quad.run_iff](WeakQuadCut.lean) は、区間用の逆写像が M を返すことと、
-M が C 以下の標準行列で入力項を ytosk の Val で表すことの同値を示す。
-上端 C の値は v。0 と v も含む。
+[Quad.run_iff](WeakQuadCut.lean) proves that the interval inverse returns M exactly when
+M is a standard matrix at or below C representing the input term under Ytosk’s Val.
+The upper endpoint C has value v. Both 0 and v are included.
 
-- Quad.rank_val は、この区間で入力項の Term.val と出力行列の bmsAllL 2 による階数が等しいことを示す。
-- Quad.locate_iff_rank は SRO から始める接頭辞探索にも適用できる。入力項が v 以下か、候補行列 M が C 以下なら、M の列数から決めた回数で M を返すことと階数の一致が同値になる。
-- Quad.line_value は全ての自然数 n について C[n+1] の値が v[n] に等しいことを示す。C[0] は空行列。
+- Quad.rank_val proves that on this interval Term.val of the input term equals the bmsAllL 2 rank of the output matrix.
+- Quad.locate_iff_rank also applies to prefix search starting at SRO. If the input is at most v or the candidate M is at most C, the search with a step count determined by the number of columns of M returns M exactly when the ranks agree.
+- Quad.line_value shows that C[n+1] evaluates to v[n] for every natural number n. C[0] is the empty matrix.
 
-## 展開と基本列を対応させる方法
+## Matching expansions to fundamental sequences
 
-[WeakRoot](WeakRoot.lean) と [WeakGraft](WeakGraft.lean) では、根が一つの行列 P で、
-根の子の寄与を足した項 Snoc.arg P と、正規化後の psi_0 の引数 b を区別する。
-中間項については [WeakForm](WeakForm.lean) の Form を使う。
-[WeakNormalize](WeakNormalize.lean) で、任意の項 x に対して Form (sf x) と sf (sf x) = sf x を証明した。
-最終的な値の標準性は isOT で確認する。
+For a single-rooted matrix P, [WeakRoot](WeakRoot.lean) and [WeakGraft](WeakGraft.lean)
+distinguish the term Snoc.arg P, obtained by summing contributions of the root’s children, from the argument b of psi_0 after normalization.
+For intermediate terms we use Form from [WeakForm](WeakForm.lean).
+[WeakNormalize](WeakNormalize.lean) proves Form (sf x) and sf (sf x) = sf x for any term x.
+We check standardness of the final value with isOT.
 
-1. [WeakQuad](WeakQuad.lean) で P R の第 n 展開が P 110 の後ろに 221 320 を n 回並べた行列になることを示す。各展開の値を基本列と比較して、P R の値が psi_0(b + psi_1(t)) となる条件を証明する。
-2. [WeakQuadTail](WeakQuadTail.lean) では、P R の末尾に行列 D の各列の先頭を 2 増やしたものを付ける。D の値を x とすると、条件を満たす場合の値は f_b(x) = psi_0(b + psi_1(t + x)) となる。[WeakQuadBuild](WeakQuadBuild.lean) の Tail.build には、付けた行列の標準性、項の大小条件、P と D の証明が必要になる。
-3. [WeakQuadEnd](WeakQuadEnd.lean) で P R 210 の第 n 展開の値が 0 に f_b を n 回適用した項になることを示す。第 n+1 展開を作るには、前の段階の行列を手順 2 の D に使う。P = F では b = t となり、全ての条件を証明できる。
+1. [WeakQuad](WeakQuad.lean) shows that the nth expansion of P R consists of P 110 followed by n copies of 221 320. Comparing the value of each expansion with the fundamental sequence establishes conditions under which P R evaluates to psi_0(b + psi_1(t)).
+2. [WeakQuadTail](WeakQuadTail.lean) appends D to P R after increasing the first component of each column of D by 2. If D evaluates to x, then under the stated conditions the result has value f_b(x) = psi_0(b + psi_1(t + x)). Tail.build in [WeakQuadBuild](WeakQuadBuild.lean) requires standardness of the resulting matrix, order conditions on terms, and proofs for P and D.
+3. [WeakQuadEnd](WeakQuadEnd.lean) shows that the nth expansion of P R 210 evaluates to the nth iterate of f_b at 0. To construct expansion n+1, use the matrix from the previous stage as D in step 2. For P = F we have b = t and can prove all the conditions.
 
-## 全域で残っていること
+## What remains for the full range
 
-[Forest.Complete](Forest.lean) は、全ての可算な標準項を対象とする逆写像の存在、全射性、階数保存をまとめた命題である。まだ全域では証明していない。
+[Forest.Complete](Forest.lean) combines existence, surjectivity, and rank preservation of the inverse on all countable standard terms. The full result was still open at this stage.
 
-[WeakInsertRank](WeakInsertRank.lean) は、階数 eps(a) の行列の後ろに 110 と上記の方法でずらした D を付けたとき、定理の標準性と形の条件の下で、階数が eps(a + w^rank(D)) になることを示す。eps はイプシロン数の列挙関数である。
-[WeakZeta](WeakZeta.lean) はこれを反復し、110 210 の追加によって、直前の階数を超える最小の eps の不動点が得られる条件を示す。
-Cap.zeta_iff により、より小さい行列の証明を仮定してよいなら、F より大きく階数が eps の不動点の極限である場合に絞れる。
+[WeakInsertRank](WeakInsertRank.lean) shows that appending 110 and D shifted as above to a matrix of rank eps(a) gives rank eps(a + w^rank(D)) under the theorem’s standardness and shape conditions. Here eps enumerates epsilon numbers.
+[WeakZeta](WeakZeta.lean) iterates this argument, giving conditions under which appending 110 210 yields the least fixed point of eps above the preceding rank.
+By Cap.zeta_iff, assuming the result for all smaller matrices, we may restrict attention to matrices above F whose ranks are limits of fixed points of eps.
 
-[WeakBlocks](WeakBlocks.lean) と [WeakQuadStandard](WeakQuadStandard.lean) は、同じ全域の目標を行列の形で絞る。
-Quad.bounds_iff で残るのは、より小さい行列が全て証明済みで、Blocks.Pending Quad.rule を満たす行列 M について、次を示すことである。
+[WeakBlocks](WeakBlocks.lean) and [WeakQuadStandard](WeakQuadStandard.lean) narrow the same global goal by matrix shape.
+By Quad.bounds_iff, it remains to prove the following for every M satisfying Blocks.Pending Quad.rule, assuming the result for all smaller matrices.
 
     isOT (evaluate M) = true
-    任意の k に対し、ある n >= k+2 が存在して
+    for every k there exists n >= k+2 such that
     (evaluate M)[k] <= evaluate (M[n]) < evaluate M
 
-右辺の条件は [Remaining.At](Remaining.lean) である。展開の番号が一致することは要求しない。
+The condition on the right is [Remaining.At](Remaining.lean). The expansion indices need not agree.
 
 
-[WeakHigher](WeakHigher.lean) と [WeakFaceCut](WeakFaceCut.lean) により、全ての k, n の結果を同時に使える。Stairs.bounds_iff では上の条件を調べる対象を Stairs.PendingAll に絞った。これは R 210^k 200^n のどの組についても Blocks.Pending を満たすことをいう。Stairs.complete_above によれば、より小さい行列が全て証明済みのとき、さらに D より大きいものだけに対して、評価が標準項になることと階数の一致を示せば全域の証明が完成する。
+[WeakHigher](WeakHigher.lean) and [WeakFaceCut](WeakFaceCut.lean) allow us to use the results for all k and n simultaneously. Stairs.bounds_iff restricts the check above to Stairs.PendingAll. This means that Blocks.Pending holds for every combination R 210^k 200^n. By Stairs.complete_above, assuming the result for all smaller matrices, it suffices to prove standardness of the evaluation and equality of ranks for the remaining matrices above D.

@@ -1,8 +1,10 @@
-# 000 111 210 210 110 221 320 300 411 510 510 210 320 430 までの階数保存
+[← Back](../README.md) | [Chinese (Simplified)](Spire-zh-Hans.md) | [Chinese (Traditional)](Spire-zh-Hant.md) | [English](Spire.md) | [Japanese](Spire-ja.md) | [Korean](Spire-ko.md)
 
-[前回の区間](Inlay.md) | [階数と逆変換](SpireCut.lean) | [残る区間の分割](OmegaPartition.md)
+# Rank preservation through 000 111 210 210 110 221 320 300 411 510 510 210 320 430
 
-前回と同じく、3 桁で 1 列を表す。次の略記を使う。
+[Previous interval](Inlay.md) | [Rank and inverse translation](SpireCut.lean) | [Partition of the remaining interval](OmegaPartition.md)
+
+As before, three digits represent one column. We use these abbreviations.
 
     Q = 000 111 210 210 110 221 320 300 411 510 510
     w = omega
@@ -13,18 +15,18 @@
     B = U(W_w + C)
     V(x) = psi_0(A + psi_1(B + x))
 
-| 行列の上端 | 対応する項 | 証明 |
+| Upper endpoint (matrix) | Corresponding term | Proof |
 |---|---|---|
-| Q 210 310 400 | V(psi_1(psi_1(1))) | [前回](InlayCut.lean) |
+| Q 210 310 400 | V(psi_1(psi_1(1))) | [Previous interval](InlayCut.lean) |
 | Q 210 320 | V(psi_1(W_2)) | [SpirePair](SpirePair.lean) |
 | Q 210 320 430 | V(psi_1(W_3)) | [SpireTriple](SpireTriple.lean) |
 
-最後の行の上端を含め、それ以下の全標準行列で階数保存を証明した。
-対応する項以下の全可算標準項について、SRO からの探索と接頭辞探索の正しさ、全射性、共終性も得られる。
-Lean では `Inverse.SpireCut` を import し、`Ytosk.Inverse.Spire.Bound` を使う。
-主な定理は `rank_all`、`rank_val`、`search_iff`、`locate_iff_rank`、`onto`、`cofinal` である。
+Rank preservation holds for all standard matrices up to and including the endpoint in the last row.
+For all countable standard terms up to the corresponding term, we also obtain correctness of search from SRO and prefix search, surjectivity, and cofinality.
+In Lean, import `Inverse.SpireCut` and use `Ytosk.Inverse.Spire.Bound`.
+The main theorems are `rank_all`, `rank_val`, `search_iff`, `locate_iff_rank`, `onto`, and `cofinal`.
 
-## 二つの上端での展開
+## Expansions at the two endpoints
 
 | n | (Q 210 320)[n] | (Q 210 320 430)[n] |
 |---|---|---|
@@ -33,28 +35,28 @@ Lean では `Inverse.SpireCut` を import し、`Ytosk.Inverse.Spire.Bound` を�
 | 2 | Q 210 310 | Q 210 320 420 |
 | 3 | Q 210 310 410 | Q 210 320 420 520 |
 
-左では 210 から始めて第 2 成分が 1 の列を n 個並べる。右では 210 の後ろに 320 から始めて第 2 成分が 2 の列を n 個並べる。どちらも第 1 成分を 1 ずつ増やす。
+On the left, take n columns starting with 210 and keeping the second component at 1. On the right, append n columns to 210, starting with 320 and keeping the second component at 2. In both sequences the first component increases by 1 each time.
 
-左の列では **n+1 回分のコピー**が項の第 n 基本列項に対応する。右の列では **n 回分のコピー**が第 n 基本列項に対応する。
-[eval_child](SpirePair.lean) と [step_eval](SpireTriple.lean) が、すべての自然数 n について次の等式を証明する。
+The nth term of the fundamental sequence corresponds to **n+1 copies** on the left and **n copies** on the right.
+[eval_child](SpirePair.lean) and [step_eval](SpireTriple.lean) establish the following equalities for every natural number n.
 
     evaluate((Q 210 320)[n+1])   = V(psi_1(W_2))[n]
     evaluate((Q 210 320 430)[n]) = V(psi_1(W_3))[n]
 
-## 任意の有限添字を扱う一般定理
+## A general theorem for arbitrary finite subscripts
 
-[forest_rank](SpireCut.lean) は、具体的な上端とは独立に使える。行列 M と項 x に対して次の三条件を置く。
+[forest_rank](SpireCut.lean) is independent of the particular endpoint. Suppose a matrix M and a term x satisfy three conditions.
 
-1. `Levels.Word 3 M x` が成り立つ。これは深さ 3 から始まる正の有限添字の森を表す。葉には、変換の正しさが証明済みの可算項の行列も、深さの分だけ持ち上げて置ける。
-2. D = Q 210 M が標準行列である。
-3. V(psi_1(x)) が標準項である。
+1. `Levels.Word 3 M x` holds. This represents a forest of positive finite subscripts starting at depth 3. At a leaf we may also place the matrix of a countable term whose translation has already been verified, lifted by the depth of that leaf.
+2. D = Q 210 M is a standard matrix.
+3. V(psi_1(x)) is a standard term.
 
-このとき D の評価値は V(psi_1(x)) であり、その示す順序数は D の階数に等しい。さらに D 以下の全標準行列でも階数を保存する。添字の大きさや入れ子の深さに一律の上限は置かない。
+Then D evaluates to V(psi_1(x)), and the ordinal denoted by this term equals the rank of D. Rank is also preserved for all standard matrices below D. There is no uniform bound on subscript size or nesting depth.
 
-証明の中心は [finite_indices](SpireGeneral.lean) である。項の順序の整礎性 `wf_OT` を使う。[SpirePath](SpirePath.lean) で末尾の項をたどり、[SpireFactor](SpireFactor.lean) で複製の始点と終点を特定する。複製が先頭の 210 まで戻ると、同じ深さに複数の項が並ぶ。[SpireStage](SpireStage.lean) の `copies` がこの場合を扱う。
+The key step is [finite_indices](SpireGeneral.lean), which uses well-foundedness of the term order (`wf_OT`). [SpirePath](SpirePath.lean) follows the final term, and [SpireFactor](SpireFactor.lean) locates the start and end of the block to copy. When copying reaches back to the initial 210, several terms appear at the same depth. `copies` in [SpireStage](SpireStage.lean) handles this case.
 
-今回の上端では、列をそのまま読むと内側に psi_1(psi_2(W_3)) が現れ、条件 3 を満たさない。[triple_pre](SpireTriple.lean) は [Levels.normal](LevelNormal.lean) を使って psi_1(W_3) に標準化する。展開先には上の一般定理を適用できる。
+Reading the columns of the present endpoint directly produces an inner psi_1(psi_2(W_3)), violating condition 3. [triple_pre](SpireTriple.lean) uses [Levels.normal](LevelNormal.lean) to normalize it to psi_1(W_3). The general theorem then applies to the expansions.
 
-## 残る範囲
+## Remaining range
 
-[spire_partition](SpireCut.lean) により、[First](OmegaPartition.md) で残るのは Q 210 320 430 より上から 000 111 210 310 までである。SRO 未満全域の証明には、さらに上の区間も必要になる。
+By [spire_partition](SpireCut.lean), the remaining part of [First](OmegaPartition.md) lies strictly above Q 210 320 430 and extends through 000 111 210 310. A proof covering everything below SRO also needs the higher intervals.

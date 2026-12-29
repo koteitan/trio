@@ -1,53 +1,55 @@
-# 添字 omega+1 までの区間
+[← Back](../README.md) | [Chinese (Simplified)](OmegaPartition-zh-Hans.md) | [Chinese (Traditional)](OmegaPartition-zh-Hant.md) | [English](OmegaPartition.md) | [Japanese](OmegaPartition-ja.md) | [Korean](OmegaPartition-ko.md)
 
-[添字ごとの変換](Index.md) | [添字 epsilon_0 までの区間](Shield.md) | [全域で残る命題](Width.md)
+# Intervals through subscript omega+1
 
-w は omega、W_i = psi_i(0)、U(x) = psi_w(x) とする。U^m は m 回の反復を表す。
-行列の大小には標準行列の辞書順を使う。第 1 成分で親子を定める。
+[Conversion by subscript](Index.md) | [Intervals through subscript epsilon_0](Shield.md) | [Remaining global statement](Width.md)
 
-## 無条件で得られる上界
+Write w for omega, W_i = psi_i(0) and U(x) = psi_w(x). U^m denotes m iterations.
+Use lexicographic order on standard matrices and the first component to define parents and children.
 
-B(m) を 000 111 の後ろに (2,1,0) から (m+1,1,0) まで順に並べた行列とする。m >= 1 とする。
-以下の各行で、標準行列 M が左の上端未満であることと、M 自身を含む全展開先の ytosk 値が右の上端未満であることは同値になる。上端の行列自身は右の値を取る。
+## Unconditional upper bounds
 
-| 行列の上端 | 項の上端 | 証明 |
+For m >= 1, define B(m) by appending the columns from (2,1,0) through (m+1,1,0) in order to 000 111.
+In each row below, a standard matrix M lies strictly below the left endpoint exactly when the Ytosk values of all its expansions, including M itself, lie strictly below the right endpoint. The endpoint matrix itself takes the value on the right.
+
+| Matrix upper bound | Term upper bound | Proof |
 |---|---|---|
 | B(m) | P(m) = psi_0(U^m(W_1)) | [separates](OmegaSeparation.lean) |
 | B(m) 111 | T(w,m) = psi_0(U^(m+1)(0)) | [inside_tag](OmegaIntervals.lean) |
 | 000 111 210 320 | A(w+1) = psi_0(W_(w+1)) | [inside_wall](OmegaIntervals.lean) |
 
-B(m) は最下行の行列をコピー数 m で展開した結果である。間には B(m) 111 が入り、P(m) < T(w,m) < P(m+1) となる。
+Expanding the matrix in the bottom row with m copies gives B(m). The intermediate matrix B(m) 111 gives P(m) < T(w,m) < P(m+1).
 
-### 列の条件
+### Column conditions
 
-各列 i に 0 以上 m 以下のラベル f(i) を割り当てる。以下の条件を満たす割り当てが存在することを Fits m と書く。
+Assign each column i a label f(i) between 0 and m inclusive. Write Fits m for existence of a labeling satisfying these conditions.
 
-- 第 3 成分が 1 なら f(i) > 0 とする。
-- f(i) = 1 なら全ての子の第 2 成分は 0 とする。
-- f(i) > 0 で子 j の第 2 成分が親以上なら、第 2 成分は親子で等しく、第 3 成分は子で 0、かつ 0 < f(j) < f(i) とする。
+- If the third entry is 1, then f(i) > 0.
+- If f(i) = 1, every child has second entry 0.
+- If f(i) > 0 and a child j has second entry at least its parent's, these entries must coincide, the child's third entry must be 0 and 0 < f(j) < f(i).
 
-[fits_iff](OmegaLayers.lean) は Fits m が B(m) 未満と同値であることを示す。何らかの m で Fits m を満たすことは A(w+1) の像未満と同値になる。
-[short_iff](OmegaShort.lean) は、Fits (m+1) の条件に「ラベル 1 の列は第 3 成分が 0 で、上げもない」を加えると B(m) 111 未満と同値になることを示す。
+By [fits_iff](OmegaLayers.lean), Fits m is equivalent to being below B(m). Existence of some m satisfying Fits m is equivalent to being below the image of A(w+1).
+By [short_iff](OmegaShort.lean), being below B(m) 111 is equivalent to Fits (m+1) together with the requirement that columns labeled 1 have third entry 0 and no upgrade.
 
-この範囲では、[subscript](OmegaIndices.lean) により、各列の v は第 3 成分が 1 または上げがあれば w、その他は第 2 成分である。w の列から w の子へ進むとラベルは必ず減る。有限の添字での標準化では引数の内部から項が出てくることがある。[Below.fold と upper_fold](OmegaBound.lean) はこの場合を含めて上界を示す。
+In this range, by [subscript](OmegaIndices.lean), v for each column is w if its third entry is 1 or it has an upgrade, and otherwise equals its second entry. From a w column to a w child the label strictly decreases. Normalization at a finite subscript may expose terms from inside the argument. Theorems [Below.fold and upper_fold](OmegaBound.lean) cover this case in the upper bound.
 
-[omega_column](OmegaFold.lean) により、添字が w の列の値は、子の値を左から順に sumN で足して U を適用したものに等しい。さらに、その列の値が標準項であることと和が標準項であることは同値である。
-[subscripts_sorted](OmegaSiblings.lean) は、同じ親を持つ列の v が左から右へ増えないことを示す。どちらも階数保存を仮定しない。
+By [omega_column](OmegaFold.lean) a column of subscript w has value U applied to the sumN sum of the child values from left to right. The value is standard exactly when the sum is standard.
+[subscripts_sorted](OmegaSiblings.lean) proves that v is nonincreasing from left to right among siblings. Neither result assumes rank preservation.
 
-## 階数保存までに残る証明
+## Remaining proofs for rank preservation
 
-[partition](OmegaPartition.lean) は、A(w+1) の像より下の全行列で証明を完成させることと、次の各区間で [Bridge](OmegaBridge.lean) を示すことが同値だと証明する。
+By [partition](OmegaPartition.lean), completing the proof for all matrices below the image of A(w+1) is equivalent to establishing [Bridge](OmegaBridge.lean) in each of these intervals.
 
-| 区間 | 行列の下端と上端 | 項の下端と上端 |
+| Interval | Matrix endpoints | Term endpoints |
 |---|---|---|
-| First | [D](Grove.md) から B(2) | [c](Grove.md) から P(2) |
-| Left n | B(n+2) から B(n+2) 111 | P(n+2) から T(w,n+2) |
-| Right n | B(n+2) 111 から B(n+3) | T(w,n+2) から P(n+3) |
+| First | [D](Grove.md) to B(2) | [c](Grove.md) to P(2) |
+| Left n | B(n+2) to B(n+2) 111 | P(n+2) to T(w,n+2) |
+| Right n | B(n+2) 111 to B(n+3) | T(w,n+2) to P(n+3) |
 
-n は 0 以上。Bridge の内容は次の通り。
+Here n >= 0. Bridge states the following.
 
-> 行列 M は両端を除く区間内の標準行列、a は下端を除き上端を含む区間内の可算標準項で [critical](Width.md) を満たすものとする。a の基本列項のうち下端を超えるものが全て、行列の下端より大きく M より小さい行列の値として現れるならば、a も行列の下端より大きく M 以下の行列の値として現れる。
+> Let M be a standard matrix strictly between the matrix endpoints and a a countable standard term satisfying [critical](Width.md), strictly above the lower term endpoint and at most the upper one. Suppose every fundamental sequence term of a above the lower endpoint occurs as the value of a matrix strictly between the lower matrix endpoint and M. Then a also occurs as the value of a matrix above that lower endpoint and at most M.
 
-この条件は各区間の内部で調べられ、順序数を使わない。条件そのものの証明は残っている。全ての区間で成り立てば、[rank_at と tower_at](OmegaPartition.lean) により元の変換の添字 w+1 での階数保存と全ての T(w,m) での階数保存が従う。
+This condition can be checked within each interval without ordinals. Its proof remains open here. If it holds in every interval, [rank_at and tower_at](OmegaPartition.lean) yield rank preservation for the original conversion at subscript w+1 and for every T(w,m).
 
-[arch_partition](ArchCut.lean) により First は、下端を [000 111 210 200 200](Arch.md) とその値 psi_0(U(W_w+2)) に引き上げた BeyondArch と同値である。
+By [arch_partition](ArchCut.lean), First is equivalent to BeyondArch, with lower endpoints raised to [000 111 210 200 200](Arch.md) and its value psi_0(U(W_w+2)).

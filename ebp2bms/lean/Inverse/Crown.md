@@ -1,8 +1,10 @@
-# Q 210 321 310 420 530 までの階数保存
+[← Back](../README.md) | [Chinese (Simplified)](Crown-zh-Hans.md) | [Chinese (Traditional)](Crown-zh-Hant.md) | [English](Crown.md) | [Japanese](Crown-ja.md) | [Korean](Crown-ko.md)
 
-[前回の区間](Spire.md) | [階数と逆変換](CrownCut.lean) | [全体の分割](OmegaPartition.md)
+# Rank preservation through Q 210 321 310 420 530
 
-3 桁で 1 列を表す。前回と同じ略記を使う。
+[Previous interval](Spire.md) | [Rank and inverse](CrownCut.lean) | [Global partition](OmegaPartition.md)
+
+Three digits denote one column. We retain the previous abbreviations.
 
     Q = 000 111 210 210 110 221 320 300 411 510 510
     w = omega
@@ -13,22 +15,22 @@
     B = U(W_w + C)
     V(x) = psi_0(A + psi_1(B + x))
 
-| 上端 | 評価値 |
+| Upper endpoint | Value |
 |---|---|
-| Q 210 320 430 （前回） | V(psi_1(W_3)) |
+| Q 210 320 430 (previous) | V(psi_1(W_3)) |
 | Q 210 321 | V(psi_1(W_w)) |
 | Q 210 321 310 420 530 | V(psi_1(W_w + psi_1(W_3))) |
 
-最後の行以下の**全標準行列**で階数保存を証明した。Lean では `Inverse.CrownCut` を import し、`Ytosk.Inverse.Crown.Bound` の定理を使う。
+Rank preservation now holds for **every standard matrix** through the last row. In Lean import `Inverse.CrownCut` and use the theorems in `Ytosk.Inverse.Crown.Bound`.
 
-- `rank_all` は行列の階数と評価値が表す順序数の一致を与える。
-- `search_iff` は上端の値以下の可算標準項について、SRO からの探索と区間の逆変換が同じ行列を返すことを示す。
-- `locate_iff_rank` は接頭辞探索の成功と階数の一致を結ぶ。`onto` と `cofinal` はこの区間での全射性と共終性を与える。
-- `extends_segment` により、前回の逆変換が返した行列は変わらない。
+- `rank_all` identifies matrix rank with the ordinal denoted by its value.
+- `search_iff` shows that for countable standard terms up to the endpoint value, search from SRO and the interval inverse return the same matrix.
+- `locate_iff_rank` relates success of prefix search to equality of ranks. `onto` and `cofinal` give surjectivity and cofinality on this interval.
+- By `extends_segment`, matrices returned by the previous inverse remain unchanged.
 
-## Q 210 321 の基本列
+## Fundamental sequence of Q 210 321
 
-G = Q 210 321 とする。[expand_limit](CrownGeneral.lean) によると、G[n] は Q に (2+j,1+j,0) を j = 0 から n-1 まで順に付けた行列である。
+Set G = Q 210 321. By [expand_limit](CrownGeneral.lean), G[n] appends (2+j,1+j,0) to Q for j from 0 to n-1 in order.
 
 | n | G[n] | evaluate(G[n]) | evaluate(G)[n] |
 |---|---|---|---|
@@ -38,18 +40,18 @@ G = Q 210 321 とする。[expand_limit](CrownGeneral.lean) によると、G[n] 
 | 3 | Q 210 320 430 | V(psi_1(W_3)) | V(psi_1(W_3)) |
 | 4 | Q 210 320 430 540 | V(psi_1(W_4)) | V(psi_1(W_4)) |
 
-[exact_indices](CrownLimit.lean) は、両辺が一致する必要十分条件が n >= 2 であることを示す。階数の証明には n+2 番目の展開先を使う。最初の 2 項を除いても、任意の基本列項を上から押さえる展開先が残る。
+[exact_indices](CrownLimit.lean) shows that the two sides agree exactly for n >= 2. For rank we use expansion n+2. Even after dropping the first two entries, every fundamental sequence term has an expansion above or equal to it.
 
-さらに H = G 310 420 530 とすると、H[n] は G 310 に (4+j,2,0) を n 個付けた行列である。こちらは [Upper.step_eval](CrownUpper.lean) により、n = 0 からすべての n で両辺が一致する。
+Now set H = G 310 420 530. Then H[n] appends n columns (4+j,2,0) to G 310. Here [Upper.step_eval](CrownUpper.lean) proves agreement at every n starting at 0.
 
-## どの標準化を扱えるか
+## Scope of normalization
 
-前回は、Q 210 の下に現れる正の有限添字の木をそのまま項として読み、標準項になることを仮定していた。例えば Q 210 320 430 では psi_1(psi_2(W_3)) を psi_1(W_3) に直す個別の証明が必要だった。
+Previously we read the tree of positive finite subscripts under Q 210 directly as a term and assumed it was standard. For example, Q 210 320 430 required a separate proof reducing psi_1(psi_2(W_3)) to psi_1(W_3).
 
-今回の [forest_rank](CrownCut.lean) は、Q 210 M が標準行列で、`Normal.Body (Levels.idx 0) 3 M x` が成立し、V(psi_1(x)) が標準項なら使える。Body は木の内部の標準化の過程を記録する。[normalized](CrownGeneral.lean) は標準化後の引数 x に関する整礎帰納法でこれを扱う。各段で末尾を 6 通りに分け、[複製と正の添字の対角化](CrownActive.lean)、[添字 0 の対角化](CrownBranch.lean)、[可算極限の展開](CrownSolve.lean) などに帰着する。これにより、上の表の階段を任意の長さまで扱える。
+We can now apply [forest_rank](CrownCut.lean) when Q 210 M is a standard matrix, `Normal.Body (Levels.idx 0) 3 M x` holds and V(psi_1(x)) is standard. Body records normalization inside the tree. The theorem [normalized](CrownGeneral.lean) uses well-founded induction on the normalized argument x. At each stage six cases for the tail reduce the problem to results including [copying and diagonalization at positive subscripts](CrownActive.lean), [diagonalization at subscript 0](CrownBranch.lean) and [expansion of countable limits](CrownSolve.lean). This covers the staircases in the table at arbitrary lengths.
 
-321 の後ろについては、[Tail.fill](CrownTail.lean) が証明済みの可算項の行列を持ち上げて続ける場合を扱う。[extend](CrownStage.lean) はこの結果を使い、深さ 3 の `Spire.Universal` が成立する森を続ける場合に拡張する。
+After 321, [Tail.fill](CrownTail.lean) handles appending a lifted matrix for a countable term already covered. Using this, [extend](CrownStage.lean) extends the result to an appended forest satisfying `Spire.Universal` at depth 3.
 
-## 残る範囲
+## Remaining range
 
-[crown_partition](CrownCut.lean) により、`First` の残りは H より上から 000 111 210 310 までである。SRO 未満の全域には、その先の区間の証明も必要になる。
+By [crown_partition](CrownCut.lean) the rest of `First` lies above H through 000 111 210 310. The whole domain below SRO also requires proofs for the intervals beyond it.

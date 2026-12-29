@@ -1,21 +1,23 @@
-# psi_0(W_w + W_1) 以下の逆写像
+[← Back](../README.md) | [Chinese (Simplified)](Tower-zh-Hans.md) | [Chinese (Traditional)](Tower-zh-Hant.md) | [English](Tower.md) | [Japanese](Tower-ja.md) | [Korean](Tower-ko.md)
 
-[Lean 証明](Tower.lean) | [階数が一致する理由](../../../rank.md) | [前の区間](Lift.md)
+# The inverse through psi_0(W_w + W_1)
 
-上端を `L = psi_0(W_w + W_1)`、対応する行列を `P = (000)(111)(110)` と書く。
-`Tower.segment.convert` は L 以下の可算標準項と、辞書順で P 以下の標準3行行列との全単射である。
-この区間で共終性と階数保存を追加の仮定なしに証明した。評価関係は [Ytosk.Val](../../../Ytosk/lean/Ytosk/Val.lean) を使う。
+[Lean proofs](Tower.lean) | [Why the ranks agree](../../../rank.md) | [Previous interval](Lift.md)
 
-## 変換の規則
+Write `L = psi_0(W_w + W_1)` for the upper endpoint and `P = (000)(111)(110)` for the corresponding matrix.
+`Tower.segment.convert` is a bijection between countable standard terms up to L and standard three-row matrices up to P in lexicographic order.
+We proved cofinality and rank preservation on this interval without additional assumptions. Evaluation uses [Ytosk.Val](../../../Ytosk/lean/Ytosk/Val.lean).
 
-`F(x) = psi_0(W_w + x)` と置く。
-`x < L` のとき、x の変換結果から F(x) の行列を直接作れる。
+## Translation rule
 
-1. 各列 `(a,b,c)` を `(a+1,b,c)` にする。
-2. 左端に `(000)(111)` を付ける。
+Put `F(x) = psi_0(W_w + x)`.
+For `x < L` we can construct the matrix of F(x) directly from the translation of x.
 
-例えば `F(0)` は `(000)(111)`、`F(F(0))` は `(000)(111)(100)(211)` になる。
-引数が `W_1` のときは特別に P を返す。引数が L 自身のときは `F(L)` が標準項にならず、結果は `none` になる。
+1. Replace every column `(a,b,c)` by `(a+1,b,c)`.
+2. Prepend `(000)(111)`.
+
+For example, `F(0)` translates to `(000)(111)`, and `F(F(0))` to `(000)(111)(100)(211)`.
+The special argument `W_1` gives P. For the argument L itself, `F(L)` is nonstandard and the result is `none`.
 
 ```lean
 import Inverse.Tower
@@ -27,54 +29,54 @@ open Ytosk.Inverse.Tower Googology.Notation.ExBuchholz
 -- some [(0, 0, 0), (1, 1, 1), (1, 1, 0)]
 ```
 
-`run?` はこの規則を再帰的に適用し、残った項には区間の一般探索を使う。
-`run_spec` で一般探索との一致をすべての入力について証明した。和も扱い、非標準の項や区間外の項には `none` を返す。
-`extends_lift` により、前の区間で成功した変換の結果も変わらない。
+`run?` applies this rule recursively and uses the general interval search for the remaining terms.
+`run_spec` proves agreement with the general search on every input. The procedure handles sums and returns `none` for nonstandard terms or terms outside the interval.
+By `extends_lift`, every successful translation on the earlier interval still gives the same result.
 
-## 同じ上端で基本列がどう違うか
+## How the fundamental sequences differ at the same endpoint
 
-`F^k(x)` は F を x に k 回適用した項を表す。添字 n は 0 から始める。
+Write `F^k(x)` for the result of applying F to x k times. The index n starts at 0.
 
-| 系 | 上端からの第 n 展開 |
+| System | nth expansion of the upper endpoint |
 |---|---|
-| ytosk の ψ 基本列 | `F^(n+1)(0)` |
-| googology-lean の ψ 基本列 | `F^(n+1)(1)` |
-| googology-lean の BMS | BM4 で P をコピー数 n+1 で展開した行列 |
+| Ytosk ψ fundamental sequence | `F^(n+1)(0)` |
+| googology-lean ψ fundamental sequence | `F^(n+1)(1)` |
+| googology-lean BMS | Expansion of P in BM4 with copy count n+1 |
 
-`peak_fs` と `exb_step` が二つの基本列を与える。`interleave` により、各 n で次が成り立つ。
+`peak_fs` and `exb_step` give the two fundamental sequences. By `interleave`, the following holds for each n.
 
 ```text
 F^(n+1)(0) < F^(n+1)(1) < F^(n+2)(0)
 ```
 
-googology-lean の ψ 項と BMS を同じ添字で1回展開して比較すると、次のようになる。
+Compare one-step expansions of the ψ term and the BMS matrix at the same index in googology-lean.
 
-| n | P を BMS で展開 | L を ψ 基本列で展開してから変換 |
+| n | BMS expansion of P | Translation of the ψ fundamental sequence term for L |
 |---|---|---|
 | 0 | (000)(111) | (000)(111)(100) |
 | 1 | (000)(111)(100)(211) | (000)(111)(100)(211)(200) |
 | 2 | (000)(111)(100)(211)(200)(311) | (000)(111)(100)(211)(200)(311)(300) |
 
-**右の行列には末尾にちょうど1列 `(n+1,0,0)` が付く**（`converted_step`）。
-左の行列はいつも偶数列、右は奇数列なので、添字を選び直しても一致しない（`no_matching_index`）。
-右の行列をさらに添字 0 で1回展開すると、最後の1列が消えて左の行列になる（`delete_last`）。
-これが、1回の展開の保存に失敗しても共終性を満たす具体例である。
+**The matrix on the right has exactly one extra column `(n+1,0,0)` at the end** (`converted_step`).
+The matrix on the left always has an even number of columns and the one on the right an odd number, so changing the index cannot make them agree (`no_matching_index`).
+Expanding the right-hand matrix once more at index 0 removes the last column and gives the matrix on the left (`delete_last`).
+This illustrates how cofinality can hold even when one-step preservation fails.
 
-## 証明の要点と残る範囲
+## Proof outline and remaining range
 
-`upgrade` と `inner` は、3行の引数を上の規則で組み込んでも、内部で参照する列とその値が対応することを示す。
-`pack_tree` はこの対応を展開先すべてに広げる。末尾がゼロ列の場合は行列全体の有限回の繰り返しを使い、
-それ以外の場合は引数の展開を使う。`child` で P の各展開先を扱い、`segment` で上端まで含める。
+`upgrade` and `inner` show that embedding a three-row argument by the rule above preserves the correspondence of internally referenced columns and their values.
+`pack_tree` extends this correspondence to all expansions. If the last column is zero, the proof uses finitely many repetitions of the entire matrix.
+Otherwise it uses expansions of the argument. `child` handles each expansion of P, and `segment` includes the endpoint.
 
-`goals` と `goalsAll` では、1回の展開の保存と可換性に反例がある。全3行行列を行き先にした `goalsAll` では全射性にも反例がある。
+`goals` and `goalsAll` give counterexamples to one-step preservation and commutation. For `goalsAll`, whose codomain consists of all three-row matrices, surjectivity also has a counterexample.
 
-SRO 未満全体で階数を保つ逆写像が全単射になるために残る必要十分条件は `rank_inverse_iff_above` にある。
-P より辞書順で大きく末尾がゼロ列でない SRO 未満の標準行列 M について、評価値 v(M) が標準項で、
-任意の自然数 k に対して次を満たすコピー数 n があることが未証明である。
+`rank_inverse_iff_above` states the remaining necessary and sufficient condition for a rank-preserving inverse to give a bijection on the full range below SRO.
+For every standard matrix M below SRO that is lexicographically greater than P and does not end in a zero column, it remains to show that the value v(M) is standard
+and that for every natural number k some copy count n satisfies the following inequalities.
 
 ```text
 n >= k + 2
 v(M)[k] <= v(expand M n) < v(M)
 ```
 
-ここで `v(M)[k]` は ytosk の基本列の第 k 項を指す。
+Here `v(M)[k]` denotes the kth term of Ytosk’s fundamental sequence.

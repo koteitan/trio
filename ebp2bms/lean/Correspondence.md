@@ -1,27 +1,29 @@
-# ytosk の評価と標準トリオ数列の全域対応
+[← Back](../README.md) | [Chinese (Simplified)](Correspondence-zh-Hans.md) | [Chinese (Traditional)](Correspondence-zh-Hant.md) | [English](Correspondence.md) | [Japanese](Correspondence-ja.md) | [Korean](Correspondence-ko.md)
 
-[Correspondence.lean](Inverse/Correspondence.lean) に、両方向の変換とその証明をまとめた。
-[従来の説明](README.md) で仮定していた `Desc3` と `EvalCof` は、それぞれ
-`Correspondence.descent` と `Correspondence.evalCof` で証明した。
+# Ytosk evaluation and the full correspondence for standard trio sequences
 
-## 何と何が対応するか
+[Correspondence.lean](Inverse/Correspondence.lean) collects the two conversions and their proofs.
+The [earlier account](README.md) assumed `Desc3` and `EvalCof`.
+The theorems `Correspondence.descent` and `Correspondence.evalCof` now prove them, respectively.
 
-- 項は googology-lean の `Term.exbOT.State`。$`\Omega_1`$ 未満の標準項すべてで、$`0`$ を含む。
-- 行列は [trio.State](Inverse.lean#L146)。ytosk の `Std` を満たし、端点 `SRO` を除いた標準3行行列すべてで、空行列を含む。
+## Objects in the correspondence
 
-`toTrio a` は項 $`a`$ に対応する行列を返す。対応を定めるのは ytosk の評価関係 `Val` である。
-逆向きの `toPsi M` は行列 $`M`$ を評価して、項の構文を googology-lean 側に移す。
+- Terms are instances of `Term.exbOT.State` from googology-lean. They comprise all standard terms below $`\Omega_1`$, including $`0`$.
+- Matrices are instances of [trio.State](Inverse.lean#L146). These are all standard three-row matrices satisfying Ytosk's `Std` except the endpoint `SRO`. The empty matrix is included.
+
+`toTrio a` returns the matrix corresponding to term $`a`$. Ytosk's evaluation relation `Val` defines this correspondence.
+Conversely, `toPsi M` evaluates matrix $`M`$ and transfers the syntax of the term to googology-lean.
 
 ```lean
 toTrio a = M ↔ Ytosk.Val M.1 (readTerm a.1)
 ```
 
-この同値が `graph` であり、`equivalence` は両者の全単射を与える。
-`toAll` で全3行行列の系に埋め込んだ場合にも、像は上記の標準行列に限られる。これが `image` の主張である。
+The theorem `graph` expresses this equivalence, and `equivalence` gives a bijection.
+When `toAll` embeds the result into the system of all three-row matrices, its image still consists exactly of the standard matrices above. This is the statement of `image`.
 
-## Lean で使う
+## Using Lean
 
-[ビルド方法](../README.md#ビルド方法)に従って依存先を配置し、リポジトリのルートから次を実行する。
+Arrange the dependencies as in the [build instructions](../README.md#building) and run the following from the repository root.
 
 ```sh
 cd ebp2bms/lean
@@ -43,7 +45,7 @@ open Ytosk.Inverse Ytosk.Inverse.Correspondence
 #print axioms cofinal
 ```
 
-最初の3例は $`3,\omega,\psi_0(\Omega_\omega)`$ で、順に次の行列が得られる。最後の照合は `true` になる。
+The first three examples are $`3,\omega,\psi_0(\Omega_\omega)`$, yielding the matrices below in order. The last check returns `true`.
 
 ```text
 (000)(000)(000)
@@ -51,45 +53,45 @@ open Ytosk.Inverse Ytosk.Inverse.Correspondence
 (000)(111)
 ```
 
-`toTrio` は [search](Inverse.lean#L942) の探索上限を1から順に増やす。
-ある有限の上限で必ず成功し、失敗するたびに成功までの最小の残り回数が減る。
-この量は停止性の証明にだけ用いる。大きな項では計算時間が長くなる。
-[Python 版](../inverse.py) は接頭辞も使う別の実装で、この停止性証明は Lean 版に対するもの。
+`toTrio` increases the bound for [search](Inverse.lean#L942) starting at 1.
+Some finite bound must succeed, and each failure reduces the minimum number of remaining attempts before success.
+This measure is used only to prove termination. Large terms can take a long time to compute.
+The [Python version](../inverse.py) also uses prefixes and runs a different algorithm. This termination proof concerns the Lean version.
 
-## 証明した性質
+## Proved properties
 
-| 性質 | 項から行列 | 行列から項 |
+| Property | Terms to matrices | Matrices to terms |
 |---|---|---|
-| 往復で元に戻る | `toPsi_toTrio` | `toTrio_toPsi` |
-| 項の順序と行列の辞書順が一致 | `order` | `order` と往復 |
-| 1回以上の有限回の展開で届く関係が一致 | `reach` | `reverse_reach` |
-| 共終性 | `cofinal` | `reverse_cofinal` |
-| 階数と項の順序数値が一致 | `rank_eq_val` | `matrix_rank` |
-| 1回の展開の保存に対する反例 | `not_one_step` | `reverse_not_one_step` |
-| googology-lean の `TransGoals` | `standardGoals` | `reverseGoals` |
+| Round trip gives the identity | `toPsi_toTrio` | `toTrio_toPsi` |
+| Term order agrees with matrix lexicographic order | `order` | `order` and the round trip |
+| Reachability by a positive finite number of expansions agrees | `reach` | `reverse_reach` |
+| Cofinality | `cofinal` | `reverse_cofinal` |
+| Rank equals the ordinal denoted by the term | `rank_eq_val` | `matrix_rank` |
+| Counterexample to single-step preservation | `not_one_step` | `reverse_not_one_step` |
+| `TransGoals` from googology-lean | `standardGoals` | `reverseGoals` |
 
-項 $`a`$ の像から1回展開して $`N`$ が得られたとする。`cofinal` は、$`a`$ の1回の展開先 $`b`$ を選んで、
-その像から0回以上の展開で $`N`$ に届くことを保証する。[階数の説明](../../rank.md) も参照。
+Suppose one expansion of the image of a term $`a`$ gives $`N`$. The theorem `cofinal` lets us choose a one-step expansion $`b`$ of $`a`$
+whose image reaches $`N`$ in zero or more steps. See also the [explanation of rank](../../rank.md).
 
-1手の保存には両方向で反例がある。$`\psi_0(\Omega_\omega)[0]=\omega`$ に対し、対応する行列間では最短2手かかる。
-逆向きには、$`(000)(111)`$ をコピー数0で展開すると空行列になるが、$`\psi_0(\Omega_\omega)`$ の1回の展開先に $`0`$ はない。
-このため、添字の付け替えによる展開との可換性も両方向で成立しない。
+There are counterexamples to single-step preservation in both directions. Although $`\psi_0(\Omega_\omega)[0]=\omega`$, the corresponding matrices require at least two steps.
+Conversely, expanding $`(000)(111)`$ with zero copies gives the empty matrix, but no single expansion of $`\psi_0(\Omega_\omega)`$ gives $`0`$.
+Thus no reindexing can make either conversion commute with expansion.
 
-## 証明の最後の帰納法
+## The final induction
 
-[Forest.Complete](Inverse/Forest.lean#L459) は、評価関係を逆にたどる全射が存在し、すべての項で階数が一致するという命題。
-[最後の比較への帰着](Inverse/VaultReturnLayerConflict.lean) と
-[layered_descent](Inverse/VaultReturnLayerDescent.lean) からこれを得る。
+[Forest.Complete](Inverse/Forest.lean#L459) asserts that a surjection reversing the evaluation relation exists and preserves rank for every term.
+This follows from the [reduction to the final comparison](Inverse/VaultReturnLayerConflict.lean) and
+[layered_descent](Inverse/VaultReturnLayerDescent.lean).
 
-1. 反例を仮定し、[最初に列が異なる位置を含む枝](Inverse/VaultReturnLayerEdge.lean) に絞る。
-2. [比較を開始](Inverse/VaultReturnLayerStart.lean) し、条件を満たす最後の節点を取る。
-3. そこで左側の子の値の列が辞書順で大きいことを [Core.win](Inverse/VaultReturnLayerBump.lean) で示す。
-   逆の場合は [出力](Inverse/VaultReturnLayerPair.lean) または [添字](Inverse/VaultReturnLayerWeight.lean) の変化を追うと、さらに先の節点が得られてしまう。
-4. その節点を起点として、[すべての短い接頭辞で比較条件を再構成](Inverse/VaultReturnLayerInner.lean) する。
-   これで同じ反例がより小さい評価呼出しの階数で得られ、帰納法の仮定に矛盾する。
+1. Assume a counterexample and restrict to the [branch containing the first differing column](Inverse/VaultReturnLayerEdge.lean).
+2. [Start the comparison](Inverse/VaultReturnLayerStart.lean) and choose the last node satisfying the conditions.
+3. Use [Core.win](Inverse/VaultReturnLayerBump.lean) to show that the sequence of child values on the left is lexicographically larger at this node.
+   Otherwise tracking changes in the [output](Inverse/VaultReturnLayerPair.lean) or [subscript](Inverse/VaultReturnLayerWeight.lean) produces a later node.
+4. From this node [reconstruct the comparison conditions for every shorter prefix](Inverse/VaultReturnLayerInner.lean).
+   This gives the same counterexample with a smaller rank of the evaluation call, contradicting the induction hypothesis.
 
-ここで減るのは行列内部の評価呼出しに付けた自然数の階数である。
-`matrix_rank` の左辺は、行列全体の展開関係から定まる順序数の階数である。
+The decreasing rank here is a natural number assigned to an evaluation call inside the matrix.
+The left side of `matrix_rank` is the ordinal rank under expansion of the entire matrix.
 
-[rank_inverse_iff](Inverse.lean#L779) の順方向を使うと、`Complete` から下降性と共終性が従う。
-公開定理の `#print axioms` で確認した依存公理は `propext`、`Classical.choice`、`Quot.sound` の3つ。
+The forward implication of [rank_inverse_iff](Inverse.lean#L779) yields descent and cofinality from `Complete`.
+For the public theorems `#print axioms` reports three axioms, `propext`, `Classical.choice` and `Quot.sound`.

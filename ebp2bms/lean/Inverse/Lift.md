@@ -1,19 +1,21 @@
-# psi_0(W_w + psi_0(W_w)) 以下の逆写像
+[← Back](../README.md) | [Chinese (Simplified)](Lift-zh-Hans.md) | [Chinese (Traditional)](Lift-zh-Hant.md) | [English](Lift.md) | [Japanese](Lift-ja.md) | [Korean](Lift-ko.md)
 
-[変換と証明](Lift.lean) | [区間に共通する性質](Interface.lean) | [前の区間](Stack.md)
+# Inverse through psi_0(W_w + psi_0(W_w))
 
-`H = psi_0(W_w)` とする。`Ytosk.Inverse.Lift.segment.convert` は
-`psi_0(W_w + H)` 以下の可算標準項と、辞書順で `(000)(111)(100)(211)` 以下の標準行列との全単射。
-上端と空行列を含む。[Ytosk.Val](../../../Ytosk/lean/Ytosk/Val.lean) をそのまま使う。
+[Conversion and proof](Lift.lean) | [Properties shared by the intervals](Interface.lean) | [Previous interval](Stack.md)
 
-## 変換の規則
+Put `H = psi_0(W_w)`. The map `Ytosk.Inverse.Lift.segment.convert` is
+a bijection between countable standard terms up to `psi_0(W_w + H)` and standard matrices lexicographically at most `(000)(111)(100)(211)`.
+This includes the upper endpoint and the empty matrix. We use [Ytosk.Val](../../../Ytosk/lean/Ytosk/Val.lean) unchanged.
 
-`x <= H` で、項 x に対応する行列を M とする。
-`psi_0(W_w + x)` に対応する行列は、M の第1行の各成分に 1 を足し、先頭に2列 `(000)(111)` を付けたものになる（`run_wrap`）。
+## Conversion rule
 
-| x | M | psi_0(W_w + x) に対応する行列 |
+Suppose `x <= H`, with M corresponding to x.
+The matrix for `psi_0(W_w + x)` is obtained by adding 1 to every entry of the first row of M and prepending the two columns `(000)(111)` (`run_wrap`).
+
+| x | M | Matrix for psi_0(W_w + x) |
 |---|---|---|
-| 0 | 空 | (000)(111) |
+| 0 | Empty | (000)(111) |
 | w | (000)(100) | (000)(111)(100)(200) |
 | psi_0(W_1) | (000)(110) | (000)(111)(100)(210) |
 | H | (000)(111) | (000)(111)(100)(211) |
@@ -26,40 +28,40 @@ open Ytosk.Inverse.Lift Googology.Notation.ExBuchholz
 -- some [(0, 0, 0), (1, 1, 1), (1, 0, 0), (2, 1, 0)]
 ```
 
-`run?` は和を含む区間内の全標準項を扱う。区間外または非標準なら `none` を返す。
-前の区間の変換結果と一致することは `extends_stack` で証明した。
+`run?` handles all standard terms in this interval, including sums. It returns `none` for nonstandard terms and terms outside the interval.
+`extends_stack` proves agreement with the previous interval.
 
-## BMS の階数
+## BMS rank
 
-[googology-lean の階数](https://github.com/koteitan/googology-lean/blob/main/Googology/Rank.lean) は、1回の展開で進める先の階数から決まる順序数。
-[3行 BMS](https://github.com/koteitan/googology-lean/blob/main/Googology/Trans/BMS/common/AllL.lean) では、空行列が停止状態になる。
+The [rank in googology-lean](https://github.com/koteitan/googology-lean/blob/main/Googology/Rank.lean) is an ordinal determined by the ranks of all one-step expansions.
+In [three-row BMS](https://github.com/koteitan/googology-lean/blob/main/Googology/Trans/BMS/common/AllL.lean) the empty matrix is terminal.
 
 ```text
 rank([]) = 0
-rank(M)  = sup { rank(M[n]) + 1 | n = 0, 1, 2, ... }   (M が空でないとき)
+rank(M)  = sup { rank(M[n]) + 1 | n = 0, 1, 2, ... }   (M nonempty)
 ```
 
-ここで `M[n]` は `bmsAllL 2` の添字 n による展開。ytosk の BM4 でのコピー数は n+1。
-BM4 はコピー数 0 も許す。両者の階数の一致は [bm4_rank](../Inverse.lean) で証明済み。
+Here `M[n]` means expansion at index n of `bmsAllL 2`, using n+1 copies in Ytosk's BM4.
+BM4 also allows zero copies. Theorem [bm4_rank](../Inverse.lean) proves equality of the two ranks.
 
-- `Cut.rank_injective` は SRO 未満の標準行列すべてについて、階数が同じなら行列も同じことを示す。
-- `Lift.run_iff_rank` は、可算標準項 a と SRO 未満の標準行列 M の少なくとも一方が今回の区間に入るとき、次の同値を示す。
+- For all standard matrices below SRO, `Cut.rank_injective` shows that equal ranks imply equal matrices.
+- For a countable standard term a and a standard matrix M below SRO, `Lift.run_iff_rank` gives the following equivalence whenever at least one lies in this interval.
 
 ```text
 segment.run? a = some M  <=>  rank(M) = Term.val(a)
 ```
 
-両方が区間外のとき、左辺は常に偽なので、この同値は主張していない。
+When both lie outside the interval, the left side is always false, so we make no such claim.
 
-## 共終性と残る問題
+## Cofinality and remaining problem
 
-`goals` では、単射性・全射性・共終性・階数保存を追加の仮定なしに証明した。
-1回の展開の保存と展開との可換性には [以前と同じ反例](../README.md) がある。
-全3行行列を行き先とする `goalsAll` では、さらに全射性に反例がある。
+`goals` proves injectivity, surjectivity, cofinality and rank preservation without further hypotheses.
+[The earlier counterexamples](../README.md) refute single-step preservation and commutation with expansion.
+With all three-row matrices as codomain, `goalsAll` also has a counterexample to surjectivity.
 
-`rank_inverse_iff_above` は、SRO 未満全体で階数を保つ逆写像が全単射になるための必要十分条件を示す。
-対象は今回の上端より辞書順で大きく、かつ末尾がゼロ列でない SRO 未満の標準行列 M。
-その評価値 v(M) が標準項で、任意の自然数 k に対して次を満たすコピー数 n が存在することが未証明。
+`rank_inverse_iff_above` gives a necessary and sufficient condition for a rank-preserving inverse bijection throughout the domain below SRO.
+Consider standard matrices M below SRO, lexicographically above this endpoint and with a nonzero final column.
+It remains to show that v(M) is standard and for every natural k some copy count n satisfies
 
 ```text
 n >= k + 2

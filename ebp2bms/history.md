@@ -1,78 +1,80 @@
-# トリオ数列と拡張ブーフホルツの ψ の対応（定義の違い）
+[← Back](../README.md) | [Chinese (Simplified)](history-zh-Hans.md) | [Chinese (Traditional)](history-zh-Hant.md) | [English](history.md) | [Japanese](history-ja.md) | [Korean](history-ko.md)
 
-- ← は、左隣と同じ定義を示す。
-- ◀ は、左隣で未定義だった値や条件を定めたことを示す。
-- ★ は、その行の規則だけを左隣から変更すると、変換結果が変わる行列があることを示す。
+# Trio sequences and extended Buchholz ψ compared across definitions
 
-| 内容 | 1. [Ytosk 氏の Fandom 記事](https://googology.fandom.com/wiki/User_blog:Ytosk/Algorithm_that_changes_BMS_matrices_into_ordinals_up_to_SRO) | 2. Ytosk の Miro の図（非公開） | 3. [hemisemidemipresent 氏の JavaScript 版](https://github.com/hemisemidemipresent/bms) | 4. [今回の定義](proof/translation.md) |
+- ← means the definition is unchanged from the column to its left.
+- ◀ marks a value or condition left unspecified in the preceding column.
+- ★ means that changing just this rule from the preceding version changes the result for some matrix.
+
+| Rule | 1. [Ytosk's Fandom article](https://googology.fandom.com/wiki/User_blog:Ytosk/Algorithm_that_changes_BMS_matrices_into_ordinals_up_to_SRO) | 2. Ytosk's Miro diagram (private) | 3. [JavaScript version by hemisemidemipresent](https://github.com/hemisemidemipresent/bms) | 4. [Our definition](proof/en/translation.md) |
 |---|---|---|---|---|
-| 定義日 | 2020/9/6 | 2024/6/3 | [2026/5/19](https://github.com/hemisemidemipresent/bms/commit/3a36161111bd835a7dcfbf8321826a79d939387c) | 2026/12/29 |
-| 空行列の値 | 未定義 | ◀ $`0`$ | ← | ← |
-| 第 $`2`$ 成分が $`0`$ の列の添字 | 本文では未定義（例表では $`0`$） | ◀ $`0`$ | ← | ← |
-| 末尾の列のアップグレード | 未定義 | ◀ なし | ← | ← |
-| 直後の列にも祖先にもアップグレード先がない場合 | 未定義 | 候補が尽きた直後の判定が曖昧 | ◀ アップグレードなし | ← |
-| 標準化で $`\eta'`$ から切り離す末尾の範囲 | 商と余りへの分解は使わない | $`\eta'=\Omega_{\eta+1}\cdot\delta+\delta'`$ とするが、余り $`\delta'`$ の上限は未指定 | ◀ $`\Omega_{\eta+1}`$ 未満の主項が続く末尾を切り離す | ← |
-| 零列 $`(0,0,0)`$ が複数ある場合の行列の値 | 先頭列の値 | ★ すべての零列の値の和 | ← | ← |
-| 親の候補と比較する成分が等しい場合 | 親にしない | ★ 親にする（図の不等号どおり） | ★ 親にしない | ← |
-| 親 $`(a,b,c)`$ の子 $`(x,y,z)`$ がアップグレード先で、さらに子を持つとき、$`(x,y,z)`$ を和から除く条件 | その子がすべて第 $`3`$ 成分に $`1`$ を持つ | ★ 最後の子が $`(a+1,b,1)`$ | ★ 最後の子が $`(x+1,y,1)`$ | ← |
-| 標準化の書き換えに使う値 | 共終数などの条件を満たすとき、内側の引数を使う | ★ 商 $`\delta`$ を使う | ★ $`\eta'`$ から末尾を除いた部分を使う | ← |
-| 逆写像 $`F`$（EBP から TSS へ） | 未定義 | ← | ← | ◀ 可算標準項 $`X`$ に対し、$`E(M)=X`$ となる標準トリオ数列 $`M`$ を[探索する](proof/translation.md#項からトリオ数列への翻訳) |
+| Date | 2020/9/6 | 2024/6/3 | [2026/5/19](https://github.com/hemisemidemipresent/bms/commit/3a36161111bd835a7dcfbf8321826a79d939387c) | 2026/12/29 |
+| Empty matrix | Unspecified | ◀ $`0`$ | ← | ← |
+| Subscript when component number $`2`$ is $`0`$ | Unspecified in the text ($`0`$ in the examples) | ◀ $`0`$ | ← | ← |
+| Upgrade of the final column | Unspecified | ◀ None | ← | ← |
+| No upgrade target among the next column or the ancestors | Unspecified | Unclear test after exhausting the candidates | ◀ No upgrade | ← |
+| Suffix removed from $`\eta'`$ in normalization | No quotient and remainder | $`\eta'=\Omega_{\eta+1}\cdot\delta+\delta'`$, with no bound given for the remainder $`\delta'`$ | ◀ Remove the trailing run of principal terms below $`\Omega_{\eta+1}`$ | ← |
+| Matrix value with several zero columns $`(0,0,0)`$ | Value of the first column | ★ Sum of the values of all zero columns | ← | ← |
+| Equal entries in the parent test | Reject | ★ Accept (reading the inequality literally) | ★ Reject | ← |
+| If a child $`(x,y,z)`$ of $`(a,b,c)`$ is an upgrade target and has children, when is $`(x,y,z)`$ excluded from the sum? | All its children have $`1`$ in component number $`3`$ | ★ Last child equals $`(a+1,b,1)`$ | ★ Last child equals $`(x+1,y,1)`$ | ← |
+| Value used in the normalization rewrite | Inner argument under conditions including cofinality | ★ Quotient $`\delta`$ | ★ Part of $`\eta'`$ remaining after suffix removal | ← |
+| Inverse $`F`$ (EBP to TSS) | Unspecified | ← | ← | ◀ Given a countable standard term $`X`$, [search](proof/en/translation.md#translating-terms-into-trio-sequences) for a standard trio sequence $`M`$ such that $`E(M)=X`$ |
 
-# 1. [Ytosk の Fandom 記事](https://googology.fandom.com/wiki/User_blog:Ytosk/Algorithm_that_changes_BMS_matrices_into_ordinals_up_to_SRO)
+# 1. [Ytosk's Fandom article](https://googology.fandom.com/wiki/User_blog:Ytosk/Algorithm_that_changes_BMS_matrices_into_ordinals_up_to_SRO)
 
-## 定義
+## Definition
 
-次の行列 $`S`$ から展開で得られる $`S`$ 未満の標準トリオ数列 $`M`$ を対象とする。
+Consider standard trio sequences $`M`$ below $`S`$ obtained by expanding the matrix $`S`$ given below.
 
 ```math
 S=(0,0,0)(1,1,1)(2,1,1)(3,1,0)(2,0,0).
 ```
 
-$`M=C_0\cdots C_{\ell-1}`$ とし、$`C_i=(a_i,b_i,c_i)`$ と書く。
-列 $`i`$ の $`\psi`$ の添字を $`v_i=v(M,i)`$、列の値を $`o_i=o(M,i)`$ とする。
-**行列全体の値は先頭列の値 $`E(M)=o_0`$** とする。空行列の値は指定されていない。
+Let $`M=C_0\cdots C_{\ell-1}`$ with $`C_i=(a_i,b_i,c_i)`$.
+For column $`i`$ write $`v_i=v(M,i)`$ for its $`\psi`$-subscript and $`o_i=o(M,i)`$ for its value.
+**The entire matrix takes the value of the first column, $`E(M)=o_0`$.** The value of the empty matrix is unspecified.
 
-### 親と子
+### Parents and children
 
-[記事が参照する BMS の定義](https://googology.fandom.com/wiki/Bashicu_matrix_system#Definition_with_mathematical_equations)に従い、列 $`i`$ の親 $`P_r(i)`$ を行番号 $`r=0,1,2`$ の順に定める。
+Following the [BMS definition cited in the article](https://googology.fandom.com/wiki/Bashicu_matrix_system#Definition_with_mathematical_equations), define the parent $`P_r(i)`$ of column $`i`$ in row order $`r=0,1,2`$.
 
-- $`r=0`$ ならば、$`i-1,i-2,\ldots,0`$ の順に調べ、初めて $`a_j\lt a_i`$ となる列 $`j`$ を $`P_0(i)`$ とする。
-- $`r=1`$ ならば、$`P_0(i),P_0^2(i),\ldots`$ の順に調べ、初めて $`b_j\lt b_i`$ となる列 $`j`$ を $`P_1(i)`$ とする。
-- $`r=2`$ ならば、$`P_1(i),P_1^2(i),\ldots`$ の順に調べ、初めて $`c_j\lt c_i`$ となる列 $`j`$ を $`P_2(i)`$ とする。
-- 該当する列がなければ、その行の親は存在しない。
+- For $`r=0`$, scan $`i-1,i-2,\ldots,0`$ and take the first column $`j`$ satisfying $`a_j\lt a_i`$ as $`P_0(i)`$.
+- For $`r=1`$, scan $`P_0(i),P_0^2(i),\ldots`$ and take the first column $`j`$ satisfying $`b_j\lt b_i`$ as $`P_1(i)`$.
+- For $`r=2`$, scan $`P_1(i),P_1^2(i),\ldots`$ and take the first column $`j`$ satisfying $`c_j\lt c_i`$ as $`P_2(i)`$.
+- If there is no such column, the parent in this row does not exist.
 
-列 $`i`$ の子の集合を $`D_i=\{j\mid P_0(j)=i\}`$ とする。以下、列についての和は列番号の小さい順に取る。
+The children of column $`i`$ form the set $`D_i=\{j\mid P_0(j)=i\}`$. Sums over columns use increasing column order throughout.
 
-### 添字
+### Subscripts
 
-列 $`i+1`$ が直前の列 $`i`$ をアップグレードする条件を $`A_i`$ と略記する。
+Abbreviate the condition that column $`i+1`$ upgrades the preceding column $`i`$ by $`A_i`$.
 
 ```math
 A_i\iff c_i=0\ \land\ c_{i+1}=1\ \land\ b_{i+1}=b_i\space
 \land\ \exists m\,\bigl(P_1(i)\lt m\lt i\ \land\ C_m=C_{i+1}\bigr).
 ```
 
-$`v_i`$ を次のうち該当する条件をすべて満たす最小の順序数とする。
+Let $`v_i`$ be the least ordinal satisfying all applicable conditions below.
 
-- $`c_i=0`$ のとき
-  - $`v_i\geq v_{P_1(i)}+1`$。
-  - $`A_i`$ ならば、$`v_i\geq v_{i+1}`$。
-  - $`m=P_0^k(i)`$ となる $`k\geq 1`$ があり、$`c_m=1`$、$`c_{P_0(m)}=0`$、$`b_m=b_i`$ を満たす最大の $`m`$ を取る。$`a_{i+1}\gt a_m`$ ならば、$`v_i\geq v_m`$。
-- $`c_i=1`$ のとき
-  - $`v_i\geq v_{P_2(i)}+\omega`$。
-  - $`j\in D_i`$ かつ $`c_j=1`$ ならば、$`v_i\geq v_j`$。
-  - $`p=P_0(i)`$、$`c_p=1`$ ならば、$`M_{\lt i}=C_0\cdots C_{i-1}`$、$`\Sigma_i=\sum_{j\in D_i}o_j`$ とおき、$`v_i\geq v(M_{\lt i},p)\cdot\omega^{\omega^{\Sigma_i}}`$。
+- When $`c_i=0`$
+  - $`v_i\geq v_{P_1(i)}+1`$.
+  - If $`A_i`$, then $`v_i\geq v_{i+1}`$.
+  - Take the greatest $`m`$ such that $`m=P_0^k(i)`$ for some $`k\geq 1`$, with $`c_m=1`$, $`c_{P_0(m)}=0`$ and $`b_m=b_i`$. If $`a_{i+1}\gt a_m`$, then $`v_i\geq v_m`$.
+- When $`c_i=1`$
+  - $`v_i\geq v_{P_2(i)}+\omega`$.
+  - If $`j\in D_i`$ and $`c_j=1`$, then $`v_i\geq v_j`$.
+  - If $`p=P_0(i)`$ and $`c_p=1`$, set $`M_{\lt i}=C_0\cdots C_{i-1}`$ and $`\Sigma_i=\sum_{j\in D_i}o_j`$. Then $`v_i\geq v(M_{\lt i},p)\cdot\omega^{\omega^{\Sigma_i}}`$.
 
-$`c_i=0`$ の三条件について、順に、親 $`P_1(i)`$ がない場合、次の列がない場合、候補となる祖先がない場合の扱いは本文に指定がない。記事の例表では $`b_i=0`$ の列の添字は $`0`$ である。
+For the three conditions under $`c_i=0`$, the text leaves three cases unspecified, respectively a missing parent $`P_1(i)`$, a missing next column and the absence of an eligible ancestor. In the example table columns with $`b_i=0`$ have subscript $`0`$.
 
-### 列の値
+### Column values
 
-列 $`n`$ の子 $`i\in D_n`$ のうち、次のいずれかを満たす列を除いた集合を $`D_n^*`$ とする。
+From the children $`i\in D_n`$ of column $`n`$ remove those meeting either condition below to obtain $`D_n^*`$.
 
-- $`c_n=c_i=1`$。
-- $`A_{i-1}`$ が成り立ち、すべての $`j\in D_i`$ について $`c_j=1`$。$`D_i=\varnothing`$ のときもこの全称条件は成り立つ。
+- $`c_n=c_i=1`$.
+- $`A_{i-1}`$ holds and $`c_j=1`$ for every $`j\in D_i`$. The latter condition also holds when $`D_i=\varnothing`$.
 
-標準化を $`\sigma`$ と書く。列の値 $`o_n`$ と記事中の標準化前の式 $`\mathrm{NSE}(M,n)`$ はそれぞれ次のとおりである。
+Write $`\sigma`$ for normalization. The value $`o_n`$ and the article's expression $`\mathrm{NSE}(M,n)`$ before normalization are given respectively by
 
 ```math
 \begin{aligned}
@@ -81,16 +83,16 @@ o_n&=\sigma\left(\psi_{v_n}\left(\sum_{i\in D_n^*}o_i\right)\right),\cr
 \end{aligned}
 ```
 
-### 標準化
+### Normalization
 
-$`\sigma(0)=0`$ とする。記事では次の二つの書き換え式に対して、共通の条件を次のように記している。$`\mathrm{cf}`$ は共終数、$`\mathrm{card}`$ は濃度を表す。
+Put $`\sigma(0)=0`$. The article gives the following joint conditions for its two rewrite rules. Here $`\mathrm{cf}`$ denotes cofinality and $`\mathrm{card}`$ cardinality.
 
-- $`\sigma(\gamma_1)\lt \sigma(\gamma_2)`$。
-- $`i=1,2`$ のそれぞれについて、$`\mathrm{cf}(\sigma(\gamma_i))\gt \max\{\Omega_{\sigma(\alpha)},\Omega_{\sigma(\beta)}\}`$。
-- $`\mathrm{card}(\sigma(\gamma_3))\lt \Omega_{\beta+1}`$。
-- $`\sigma(\gamma_4)\lt \sigma(\gamma_5)`$、$`\mathrm{cf}(\gamma_4)=\Omega_{\gamma_1}`$、$`\mathrm{cf}(\gamma_5)=\Omega_{\gamma_2}`$。
+- $`\sigma(\gamma_1)\lt \sigma(\gamma_2)`$.
+- For each $`i=1,2`$, we have $`\mathrm{cf}(\sigma(\gamma_i))\gt \max\{\Omega_{\sigma(\alpha)},\Omega_{\sigma(\beta)}\}`$.
+- $`\mathrm{card}(\sigma(\gamma_3))\lt \Omega_{\beta+1}`$.
+- $`\sigma(\gamma_4)\lt \sigma(\gamma_5)`$, $`\mathrm{cf}(\gamma_4)=\Omega_{\gamma_1}`$ and $`\mathrm{cf}(\gamma_5)=\Omega_{\gamma_2}`$.
 
-これらの条件のもとで、
+Under these conditions,
 
 ```math
 \begin{aligned}
@@ -101,157 +103,157 @@ $`\sigma(0)=0`$ とする。記事では次の二つの書き換え式に対し�
 \end{aligned}
 ```
 
-いずれの書き換えも適用しない場合は次のように定める。
+When neither rewrite applies, use the following clauses.
 
-- 主項ならば、$`\sigma(\psi_\alpha(\gamma))=\psi_{\sigma(\alpha)}(\sigma(\gamma))`$。
-- 和ならば、$`\sigma(\alpha+\beta)=\sigma(\alpha)+\sigma(\beta)`$。
+- For a principal term, $`\sigma(\psi_\alpha(\gamma))=\psi_{\sigma(\alpha)}(\sigma(\gamma))`$.
+- For a sum, $`\sigma(\alpha+\beta)=\sigma(\alpha)+\sigma(\beta)`$.
 
-# 2. Ytosk の Miro の図（非公開）
+# 2. Ytosk's Miro diagram (private)
 
-## 新規定義部分
+## Additions
 
-- ◀ **空行列**　$`E(\varnothing)=0`$。
-- ◀ **第 $`2`$ 成分が $`0`$ の列**　$`b_i=0`$ ならば $`v_i=0`$。
-- ◀ **末尾の列**　列 $`i`$ のアップグレード先を $`U(i)`$ と書く。$`i=\ell-1`$ ならば $`U(i)=-1`$ とする。$`-1`$ はアップグレード先がないことを表す。
+- ◀ **Empty matrix**. Set $`E(\varnothing)=0`$.
+- ◀ **Columns with $`0`$ in component number $`2`$**. If $`b_i=0`$, then $`v_i=0`$.
+- ◀ **Final column**. Denote the upgrade target of column $`i`$ by $`U(i)`$. If $`i=\ell-1`$, set $`U(i)=-1`$. The symbol $`-1`$ denotes the absence of an upgrade target.
 
-## 定義変更部分
+## Changes
 
-### ★ 行列全体の値
+### ★ Value of the whole matrix
 
-先頭列だけを取る規則を、すべての零列を対象にする規則に変更する。
+The new rule uses every zero column in place of the first column alone.
 
 ```math
 E(M)=\sigma\left(\sum_{\substack{0\leq i\lt \ell\cr  C_i=(0,0,0)}}o_i\right).
 ```
 
-### ★ 親の判定
+### ★ Parent test
 
-列 $`i`$ の第 $`r`$ 行の成分を $`M_{i,r}`$ と書く。候補を調べる順序は第 $`1`$ 章と同じである。
+Write $`M_{i,r}`$ for the entry in row $`r`$ of column $`i`$. The search order is the same as in Section $`1`$.
 
-- 候補 $`q`$ について $`M_{q,r}\gt M_{i,r}`$ ならば、次の候補に進む。
-- $`M_{q,r}\leq M_{i,r}`$ ならば、$`P_r(i)=q`$ とする。図の不等号どおりに読むと、成分が等しい場合もここに含まれる。
+- For a candidate $`q`$, move on if $`M_{q,r}\gt M_{i,r}`$.
+- If $`M_{q,r}\leq M_{i,r}`$, set $`P_r(i)=q`$. Reading the inequality in the diagram literally includes equal entries.
 
-### ★ アップグレード先になった列を和から除く条件
+### ★ Excluding upgrade targets from the sum
 
-$`b_i=0`$、$`c_i=1`$、$`i=\ell-1`$ のいずれかならば、$`U(i)=-1`$ とする。それ以外では $`p=P_1(i)`$、$`L=(a_p+1,b_i,c_p+1)`$ とおく。
+If $`b_i=0`$, $`c_i=1`$ or $`i=\ell-1`$, set $`U(i)=-1`$. Otherwise put $`p=P_1(i)`$ and $`L=(a_p+1,b_i,c_p+1)`$.
 
-- $`P_1(i+1)=p`$ かつ $`C_{i+1}=L`$ ならば、$`U(i)=i+1`$。
-- それ以外では $`P_0(i),P_0^2(i),\ldots`$ の順に調べ、$`P_1(q)=p`$、$`C_q=L`$、$`a_q\lt a_{i+1}`$ を満たす最初の列 $`q`$ を $`U(i)`$ とする。候補が尽きた直後の判定は第 $`3`$ 章で扱う。
+- If $`P_1(i+1)=p`$ and $`C_{i+1}=L`$, then $`U(i)=i+1`$.
+- Otherwise scan $`P_0(i),P_0^2(i),\ldots`$ in order and take as $`U(i)`$ the first column $`q`$ satisfying $`P_1(q)=p`$, $`C_q=L`$ and $`a_q\lt a_{i+1}`$. Section $`3`$ addresses what happens when candidates run out.
 
-$`B_i=(a_i+1,b_i,1)`$ とおく。列 $`n`$ の子 $`i\in D_n`$ について、次のいずれかに当たるものを除いた集合を $`D_n^*`$ とする。
+Set $`B_i=(a_i+1,b_i,1)`$. To obtain $`D_n^*`$, remove from the children $`i\in D_n`$ of column $`n`$ those satisfying either condition below.
 
-- $`C_i=B_n`$。
-- ある $`k`$ について $`U(k)=i`$ であり、さらに次のどちらかが成り立つ。
-  - $`D_i=\varnothing`$。
-  - $`D_i\ne\varnothing`$ かつ $`C_{\max D_i}=B_n`$。比較の基準は親 $`n`$ である。
+- $`C_i=B_n`$.
+- There exists $`k`$ with $`U(k)=i`$ and one of the following holds.
+  - $`D_i=\varnothing`$.
+  - $`D_i\ne\varnothing`$ and $`C_{\max D_i}=B_n`$. The reference column is the parent $`n`$.
 
-### 添字と列の値
+### Subscripts and column values
 
-上の $`U(i)`$ と $`D_i^*`$ を使って、$`v_i`$ と $`o_i`$ を次のように求める。
+With $`U(i)`$ and $`D_i^*`$ as above, compute $`v_i`$ and $`o_i`$ as follows.
 
-- $`b_i=0`$ ならば、$`v_i=0`$。
-- $`b_i\gt 0`$ かつ $`c_i=0`$ のとき
-  - $`U(i)=-1`$ ならば、$`v_i=v_{P_1(i)}+1`$。
-  - $`U(i)\geq 0`$ ならば、$`v_{U(i)}`$ の末尾の加法主項を $`\omega^\alpha`$ とし、$`v_i=v_{P_1(i)}+\omega^\alpha`$。
-- $`b_i\gt 0`$ かつ $`c_i=1`$ ならば、$`\rho=1+\sum_{j\in D_i,\ C_j=B_i}\omega^{\sum_{k\in D_j}o_k}`$ とおき、$`v_i=v_{P_1(i)}+\omega^\rho`$。
-- いずれの場合も、$`o_i=\psi_{v_i}\left(\sum_{j\in D_i^*}o_j\right)`$。
+- If $`b_i=0`$, then $`v_i=0`$.
+- When $`b_i\gt 0`$ and $`c_i=0`$
+  - If $`U(i)=-1`$, then $`v_i=v_{P_1(i)}+1`$.
+  - If $`U(i)\geq 0`$, write $`\omega^\alpha`$ for the final additive principal term of $`v_{U(i)}`$ and set $`v_i=v_{P_1(i)}+\omega^\alpha`$.
+- If $`b_i\gt 0`$ and $`c_i=1`$, put $`\rho=1+\sum_{j\in D_i,\ C_j=B_i}\omega^{\sum_{k\in D_j}o_k}`$ and set $`v_i=v_{P_1(i)}+\omega^\rho`$.
+- In every case $`o_i=\psi_{v_i}\left(\sum_{j\in D_i^*}o_j\right)`$.
 
-### ★ 標準化の書き換えに使う値
+### ★ Value used in the normalization rewrite
 
-$`\psi_\alpha`$ の引数のうち処理済みの部分を $`\beta`$、残りを $`\gamma`$ とし、$`s(\alpha,\beta,\gamma)`$ を次のように定める。
+Let $`\beta`$ be the processed part of the argument of $`\psi_\alpha`$ and $`\gamma`$ the remainder. Define $`s(\alpha,\beta,\gamma)`$ as follows.
 
-- $`\gamma=0`$ ならば、$`s(\alpha,\beta,0)=\psi_\alpha(\beta)`$。
-- $`\gamma=\psi_\eta(\eta')+\gamma'`$ ならば、$`\eta'=\Omega_{\eta+1}\cdot\delta+\delta'`$ と分解する。図には余り $`\delta'`$ の上限が記されていない。
-  - $`\beta\lt \eta'`$ かつ $`\gamma\gt \Omega_\alpha`$ ならば、商 $`\delta`$ を使って $`s(\alpha,\beta,\gamma)=s(\alpha,\delta+(\psi_\eta(\eta')-\psi_\eta(\delta)),\gamma')`$ とする。ここで $`-`$ は左からの減法である。
-  - それ以外ならば、$`s(\alpha,\beta,\gamma)=s(\alpha,\beta+\psi_\eta(\eta'),\gamma')`$。
+- If $`\gamma=0`$, then $`s(\alpha,\beta,0)=\psi_\alpha(\beta)`$.
+- If $`\gamma=\psi_\eta(\eta')+\gamma'`$, decompose $`\eta'=\Omega_{\eta+1}\cdot\delta+\delta'`$. The diagram gives no bound for the remainder $`\delta'`$.
+  - If $`\beta\lt \eta'`$ and $`\gamma\gt \Omega_\alpha`$, use the quotient $`\delta`$ to set $`s(\alpha,\beta,\gamma)=s(\alpha,\delta+(\psi_\eta(\eta')-\psi_\eta(\delta)),\gamma')`$. Here $`-`$ denotes subtraction from the left.
+  - Otherwise $`s(\alpha,\beta,\gamma)=s(\alpha,\beta+\psi_\eta(\eta'),\gamma')`$.
 
-標準化は次のように定める。
+Define normalization by the following rules.
 
-- $`\sigma(0)=0`$。
-- $`\sigma(\psi_\beta(\gamma)+R)=s(\sigma(\beta),0,\sigma(\gamma))+\sigma(R)`$。
+- $`\sigma(0)=0`$.
+- $`\sigma(\psi_\beta(\gamma)+R)=s(\sigma(\beta),0,\sigma(\gamma))+\sigma(R)`$.
 
 # 3. [hemisemidemipresent/bms](https://github.com/hemisemidemipresent/bms)
 
-## 新規定義部分
+## Additions
 
-### ◀ アップグレード先が見つからない場合
+### ◀ No upgrade target found
 
-直後の列が条件を満たさず、祖先にも条件を満たす列がなければ、アップグレード先はない。第 $`2`$ 章と同じ記号で $`U(i)=-1`$ と書く。
-このとき $`b_i\gt 0`$ かつ $`c_i=0`$ ならば、$`v_i=v_{P_1(i)}+1`$ となる。
+If neither the next column nor any ancestor qualifies, there is no upgrade target. In the notation of Section $`2`$ write $`U(i)=-1`$.
+In this case $`b_i\gt 0`$ and $`c_i=0`$ give $`v_i=v_{P_1(i)}+1`$.
 
-### ◀ 標準化で切り離す末尾の範囲
+### ◀ Suffix removed during normalization
 
-$`\eta'=Q_1+\cdots+Q_m`$ を主項の和とする。$`\Omega_{\eta+1}`$ 未満の主項が末尾から続く限り、それらを切り離す。残った部分を $`T`$ とする。
+Write $`\eta'=Q_1+\cdots+Q_m`$ as a sum of principal terms. Remove the trailing run of terms below $`\Omega_{\eta+1}`$ and denote the remaining part by $`T`$.
 
-- すべての $`Q_j`$ が $`\Omega_{\eta+1}`$ 未満ならば、$`T=0`$。空和もこの場合に含める。
-- それ以外ならば、$`k=\max\{j\mid Q_j\geq\Omega_{\eta+1}\}`$ とおき、$`T=Q_1+\cdots+Q_k`$ とする。
+- If every $`Q_j`$ is below $`\Omega_{\eta+1}`$, then $`T=0`$. This includes the empty sum.
+- Otherwise put $`k=\max\{j\mid Q_j\geq\Omega_{\eta+1}\}`$ and $`T=Q_1+\cdots+Q_k`$.
 
-## 定義変更部分
+## Changes
 
-### ★ 親の判定
+### ★ Parent test
 
-- $`M_{q,r}\geq M_{i,r}`$ ならば、次の候補に進む。
-- $`M_{q,r}\lt M_{i,r}`$ ならば、$`P_r(i)=q`$ とする。
+- If $`M_{q,r}\geq M_{i,r}`$, move on to the next candidate.
+- If $`M_{q,r}\lt M_{i,r}`$, set $`P_r(i)=q`$.
 
-### ★ アップグレード先になった列を和から除く条件
+### ★ Excluding upgrade targets from the sum
 
-列 $`n`$ の子 $`i`$ がある列のアップグレード先であり、$`D_i\ne\varnothing`$ の場合、最後の子との比較の基準を親 $`n`$ から列 $`i`$ 自身に変更する。
+Suppose child $`i`$ of column $`n`$ is an upgrade target and $`D_i\ne\varnothing`$. The reference column for the comparison with its last child changes from the parent $`n`$ to the column $`i`$ itself.
 
-- 第 $`2`$ 章では、$`C_{\max D_i}=B_n=(a_n+1,b_n,1)`$ ならば除く。
-- 第 $`3`$ 章では、$`C_{\max D_i}=B_i=(a_i+1,b_i,1)`$ ならば除く。
+- In Section $`2`$ the exclusion condition is $`C_{\max D_i}=B_n=(a_n+1,b_n,1)`$.
+- In Section $`3`$ the exclusion condition is $`C_{\max D_i}=B_i=(a_i+1,b_i,1)`$.
 
-$`C_i=B_n`$ の場合と、アップグレード先で $`D_i=\varnothing`$ の場合は、引き続き除く。
+Columns with $`C_i=B_n`$ and upgrade targets with $`D_i=\varnothing`$ remain excluded.
 
-### ★ 標準化の書き換えに使う値
+### ★ Value used in the normalization rewrite
 
-$`\gamma=\psi_\eta(\eta')+\gamma'`$、$`\beta\lt \eta'`$、$`\gamma\gt \Omega_\alpha`$ の場合、第 $`2`$ 章の商 $`\delta`$ を、上で定めた $`T`$ に置き換える。
+When $`\gamma=\psi_\eta(\eta')+\gamma'`$, $`\beta\lt \eta'`$ and $`\gamma\gt \Omega_\alpha`$, replace the quotient $`\delta`$ in Section $`2`$ by $`T`$ as defined above.
 
 ```math
 s(\alpha,\beta,\gamma)
 =s\bigl(\alpha,T\oplus(\psi_\eta(\eta')\ominus\psi_\eta(T)),\gamma'\bigr).
 ```
 
-$`\oplus`$ と $`\ominus`$ は[項の演算](proof/translation.md#項の演算)に従う。
+The operations $`\oplus`$ and $`\ominus`$ follow the [definitions for terms](proof/en/translation.md#operations-on-terms).
 
 # 4. koteitan/trio
 
-## 新規定義部分
+## Additions
 
-### TSS から EBP への変換写像
+### Conversion from TSS to EBP
 
-第 $`3`$ 章の評価規則をもとに、SRO 未満の標準トリオ数列 $`M\in\mathcal M`$ を、拡張ブーフホルツの $`\psi`$ による可算標準項 $`E(M)\in\mathcal P`$ に変換する写像を定める。
+Based on the evaluation rules in Section $`3`$, we define a map sending a standard trio sequence $`M\in\mathcal M`$ below SRO to a countable standard term $`E(M)\in\mathcal P`$ in the extended Buchholz $`\psi`$ notation.
 
 ```math
 E\colon\mathcal M\longrightarrow\mathcal P,\qquad
 M\longmapsto\Sigma(o_i\mid 0\leq i\lt \ell,\ C_i=(0,0,0)).
 ```
 
-[TSS から EBP への変換写像の定義](proof/translation.md#列の添字と値)では、零列の値 $`o_i`$ を列番号の小さい順に、[各段で標準化する和](proof/translation.md#標準化) $`\Sigma`$ で足す。
+Our [definition of the TSS-to-EBP map](proof/en/translation.md#column-subscripts-and-values) adds the values $`o_i`$ of the zero columns in increasing column order, using the sum $`\Sigma`$ that [normalizes at every step](proof/en/translation.md#normalization).
 
-## 定義変更部分
+## Changes
 
-### 標準化の時点
+### Timing of normalization
 
-第 $`3`$ 章では、零列の値をすべて足した後に一度だけ標準化する。今回は同じ標準化 $`\sigma`$ を計算の各段で適用する。
+Section $`3`$ normalizes only once, after adding the values of all the zero columns. We apply the same normalization $`\sigma`$ at every step.
 
-- 添字 $`v_i`$ を求める式の右辺が $`V`$ ならば、$`v_i=\sigma(V)`$ とする。
-- 和は左から順に、項を一つ加えるたびに標準化する。$`\Sigma()=0`$、$`\Sigma(X_1,\ldots,X_m,X)=\sigma(\Sigma(X_1,\ldots,X_m)\oplus X)`$ とする。
-- 列の値は $`o_i=\sigma\bigl(\psi_{v_i}(\Sigma(o_j\mid j\in D_i^*))\bigr)`$ とする。
-- 行列全体の値も同じ和を使い、$`E(M)=\Sigma(o_i\mid C_i=(0,0,0))`$ とする。
+- If $`V`$ is the right-hand side of the formula for the subscript $`v_i`$, set $`v_i=\sigma(V)`$.
+- Sum from left to right, normalizing after each addition. Set $`\Sigma()=0`$ and $`\Sigma(X_1,\ldots,X_m,X)=\sigma(\Sigma(X_1,\ldots,X_m)\oplus X)`$.
+- The column value is $`o_i=\sigma\bigl(\psi_{v_i}(\Sigma(o_j\mid j\in D_i^*))\bigr)`$.
+- For the whole matrix use the same sum, giving $`E(M)=\Sigma(o_i\mid C_i=(0,0,0))`$.
 
-### 非標準行列で結果が異なる例
+### A nonstandard matrix with different results
 
-次の行列は[標準トリオ数列](proof/tss.md#標準トリオ数列)の範囲外だが、両方の評価規則を適用すると結果が異なる。
+The following matrix falls outside the [standard trio sequences](proof/en/tss.md#standard-trio-sequences). Applying the two evaluation rules gives different results.
 
 ```math
 M=(0,0,0)(1,0,0)(2,0,0)(3,1,0)(1,0,0)(2,1,0).
 ```
 
-$`A=\psi_0(\Omega_1)=\varepsilon_0`$、$`B=\psi_0(A)`$ とおく。先頭列の二つの子の値を足すときに差が生じる。
+Set $`A=\psi_0(\Omega_1)=\varepsilon_0`$ and $`B=\psi_0(A)`$. The difference arises when adding the values of the first column's two children.
 
-- **第 $`3`$ 章**　標準化前の項の順序では $`B\lt A`$ なので、$`B\oplus A=A`$ となる。最終値は $`\sigma(\psi_0(A))=A=\varepsilon_0`$ である。
-- **今回**　加算の前に $`\sigma(B)=A`$ となるので、和には $`A+A`$ が残る。最終値は $`\sigma(\psi_0(A+A))=\psi_0(\Omega_1+\varepsilon_0)`$ である。
+- **Section $`3`$**. Before normalization the order of terms gives $`B\lt A`$, so $`B\oplus A=A`$. The final value is $`\sigma(\psi_0(A))=A=\varepsilon_0`$.
+- **Our definition**. We obtain $`\sigma(B)=A`$ before addition, leaving $`A+A`$ in the sum. The final value is $`\sigma(\psi_0(A+A))=\psi_0(\Omega_1+\varepsilon_0)`$.
 
-### 標準行列での比較
+### Comparison on standard matrices
 
-SRO 未満の標準トリオ数列では、第 $`3`$ 章と今回の定義で最終値が異なる例は見つかっていない。添字の中も含めて $`\psi`$ の出現数が $`9`$ 個以下の可算標準項に対応する $`15{,}891`$ 個の行列では、すべて最終値が一致した。
+We have found no standard trio sequence below SRO for which Section $`3`$ and our definition give different final values. All $`15{,}891`$ matrices corresponding to countable standard terms with at most $`9`$ occurrences of $`\psi`$, including occurrences in subscripts, gave identical final values.

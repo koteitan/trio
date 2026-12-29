@@ -1,119 +1,121 @@
-# 3行 BMS の階数から逆写像を調べる
+[← Back](../README.md) | [Chinese (Simplified)](Rank-zh-Hans.md) | [Chinese (Traditional)](Rank-zh-Hant.md) | [English](Rank.md) | [Japanese](Rank-ja.md) | [Korean](Rank-ko.md)
 
-[順序型の上界を導く](Width.md) | [階数保存の基本証明](../../../rank.md) | [変換プログラム](../../README.md) | [Lean の実行例](RankExamples.lean)
+# Investigating the inverse via three-row BMS ranks
 
-## 何がどこまで分かったか
+[Bounding the order type](Width.md) | [Basic rank preservation proof](../../../rank.md) | [Converter](../../README.md) | [Lean examples](RankExamples.lean)
 
-`w` は最小の無限順序数、`W_a = psi_a(0)` とする。
+## Results and scope
 
-| 対象 | Lean で証明したこと |
+Let `w` be the least infinite ordinal and put `W_a = psi_a(0)`.
+
+| Domain | Results proved in Lean |
 |---|---|
-| SRO 未満の全標準行列 | 階数の一意性、階数の範囲、根ごとの和への分解 |
-| `psi_0(W_w + psi_1(w))` 以下の全可算標準項 | ytosk の評価の逆写像、共終性、階数保存、SRO からの Lean の探索の停止 |
-| 全可算標準項 | 全域の主張と同値な条件を [Criterion.lean](Criterion.lean) の `probe_iff` で証明。条件そのものの全域証明は残る |
+| All standard matrices below SRO | Rank uniqueness, range of ranks and decomposition as a sum over roots |
+| All countable standard terms up to `psi_0(W_w + psi_1(w))` | Inverse of Ytosk evaluation, cofinality, rank preservation and termination of the Lean search from SRO |
+| All countable standard terms | Theorem `probe_iff` in [Criterion.lean](Criterion.lean) proves a criterion equivalent to the global claim. Proving the criterion everywhere remains open at this stage |
 
-## 小さい行列から階数を求める
+## Computing rank from smaller matrices
 
-[Rank.lean](Rank.lean) の `BMRank.rank` は BM4 の展開関係の階数である。
-コピー数 0 も使える。元の googology-lean の3行 BMS の階数との一致は
-[Inverse.lean](../Inverse.lean) の `bm4_rank` が保証する。
+In [Rank.lean](Rank.lean), `BMRank.rank` is the rank of the BM4 expansion relation.
+Zero copies are allowed. Agreement with the original three-row BMS rank of googology-lean follows from
+`bm4_rank` in [Inverse.lean](../Inverse.lean).
 
 ```text
 B([]) = 0
-B(M)  = sup_n (B(M[n]) + 1)    (M が空でないとき)
+B(M)  = sup_n (B(M[n]) + 1)    (M nonempty)
 ```
 
-根は第1成分が 0 の列。根が一つの行列を A とし、同じく根が一つで
-辞書順で A より小さい全標準行列 D を使って添字 I を定める。
+A root is a column with first entry 0. For a matrix A with one root,
+define its index I using all lexicographically smaller standard matrices D with one root.
 
 ```text
 I(A) = sup { I(D) + 1 | D < A }
 B(A) = w ^ I(A)
 ```
 
-これが `index_eq` と `principal_bms`。例えば `(000)` の添字は 0 で、階数は 1。
-A に `(100)` を付けると添字は 1 増え、階数は右から w を掛けたものになる。
-展開先が A を n 個並べた行列になるからである。
+These are `index_eq` and `principal_bms`. For example, `(000)` has index 0 and rank 1.
+Appending `(100)` to A increases the index by one and multiplies the rank on the right by w,
+because the expansions concatenate n copies of A.
 
-複数の根がある場合は、根で区切った部分を左から順に A1, ..., Ar とすれば
+With several roots, split the matrix at its roots into pieces A1, ..., Ar from left to right. Then
 
 ```text
 B(M) = w ^ I(A1) + ... + w ^ I(Ar)
 I(A1) >= ... >= I(Ar)
 ```
 
-となる。`cnf` がこの分解を与え、`assemble` は逆にこの順に並べれば標準形になることを示す。
-和は順序数の和なので、順番を保つ。ここまでは ytosk の評価に関する予想を使わない。
+by `cnf`. Conversely `assemble` shows that concatenating in this order gives a standard matrix.
+The sum is ordinal addition, so order matters. None of this uses conjectures about Ytosk evaluation.
 
-## 階数だけで対応先が決まる範囲
+## When rank alone determines the corresponding object
 
-[Common.lean](Common.lean) で `H = height` は SRO 行列自身の BMS 階数、
-`L = ceiling` は googology-lean の `Ord.psi Lam 0` である。
+In [Common.lean](Common.lean), `H = height` denotes the BMS rank of the SRO matrix itself and
+`L = ceiling` denotes `Ord.psi Lam 0` from googology-lean.
 
-- 標準行列の階数は、0 以上 H 未満の各順序数をちょうど1回ずつ取る（`matrices`）。
-- 可算標準項の値は、0 以上 L 未満の各順序数をちょうど1回ずつ取る（`terms`）。
+- Standard matrix ranks take every ordinal from 0 up to but excluding H exactly once (`matrices`).
+- Countable standard terms denote every ordinal from 0 up to but excluding L exactly once (`terms`).
 
-従って `Term.val(a) < H` なら、a と同じ階数の行列がただ一つ存在する。
-`Common.atRank` はこの行列を選ぶ非計算的な写像である。
-`Common.convert` は定義域の外で空行列を返す。階数保存の定理には上の範囲条件がある。
-`Common.goals` の全射性の反例は、出力先を非標準形も含む全3行行列としたときのもの。
+Thus if `Term.val(a) < H`, exactly one matrix has the same rank as a.
+`Common.atRank` selects it noncomputably.
+`Common.convert` returns the empty matrix outside the domain. The rank preservation theorem assumes the range condition above.
+The counterexample to surjectivity in `Common.goals` takes all three-row matrices as codomain, including nonstandard ones.
 
-同じ階数の全ての組で、行列を ytosk の方法で評価すると元の項になることを
-`Agreement` と書く。この条件があれば `L <= H` が従う（`lower`）。
-実際、SRO の直接の展開は、値が分かっていて L に共終な項の列になる。
-もし H が L より小さければ、H 以上の値を持つそのような項を一つ選べる。
-対応する展開行列の階数は H 未満なので、その階数の別の項も同じ行列の評価値になる。これは評価値の一意性に反する。
+The condition that Ytosk evaluation recovers the term from the matrix for every pair of equal rank
+is called `Agreement`. It implies `L <= H` (`lower`).
+Indeed, direct expansions of SRO have known values forming a sequence of terms cofinal in L.
+If H were below L, we could choose such a term with value at least H.
+The corresponding matrix has rank below H, so another term of that rank would also be its value. This contradicts uniqueness of evaluation.
 
-全域の主張 `Forest.Complete` は `Agreement` と `H <= L` の組と同値である。
-H と L の一致だけでは、指定された ytosk の評価との一致は分からない。
+The global statement `Forest.Complete` is equivalent to the conjunction of `Agreement` and `H <= L`.
+Equality of H and L alone does not establish agreement with the specified Ytosk evaluation.
 
-## 証明済みの区間と探索
+## Proved interval and search
 
-[Powers.lean](Powers.lean) では `(110)` の後に `(200)` を k 個付けた列を使う。
-接頭辞が `(000)(111)` なら、次の対応を全ての自然数 k で証明した。
+[Powers.lean](Powers.lean) uses `(110)` followed by k copies of `(200)`.
+For the prefix `(000)(111)` the following correspondence is proved for every natural k.
 
 ```text
 psi_0(W_w + psi_1(k))  <->  (000)(111)(110)(200)^k
 psi_0(W_w + psi_1(w))  <->  (000)(111)(110)(200)(300)
 ```
 
-右辺の冪は列の反復。2行目の行列をコピー数 k で展開すると1行目の行列になる。
-`Powers.segment.run?` は上端以下で実行できる。区間内の入力に対して、同じ階数の標準行列と
-実行結果は一致する（`run_iff_rank`）。1手の保存と展開番号の付け替えによる可換性は
-`(000)(111)` から `(000)(100)` への反例がある。
+Powers on the right denote column repetition. Expansion of the second matrix with k copies gives the first.
+`Powers.segment.run?` runs through the upper endpoint. For inputs in the interval its result agrees with the standard matrix
+of the same rank (`run_iff_rank`). A counterexample to single-step preservation and commutation by reindexing
+is the pair `(000)(111)` and `(000)(100)`.
 
-[Search.lean](Search.lean) の `checked` は、SRO からこの上端までの14手で、
-各段のそれより少ないコピー数の候補が全て証明済みの区間に入ることを検査する。
-`agrees` により、上端以下の各入力では、Lean の `search` の予算を十分大きくすると結果が一定になる。
-Python 版は列を一つずつ調べるため、ここで形式化した Lean の探索と手順が異なる。
+In [Search.lean](Search.lean), `checked` checks the 14 steps from SRO to this upper endpoint.
+At every step it verifies that all candidates with fewer copies fall in the proved interval.
+By `agrees`, for each input through the endpoint the Lean `search` result stabilizes at sufficiently large budgets.
+The Python version checks one column at a time and follows a different procedure from the formalized Lean search.
 
-## 残る条件を有限な計算に分ける
+## Reducing the remaining condition to finite computations
 
-[Criterion.lean](Criterion.lean) の `probe_iff` は次の主張と全域の主張が同値だと示す。
+In [Criterion.lean](Criterion.lean), `probe_iff` proves that the following statement is equivalent to the global claim.
 
-上端を超える可算標準項 a について、ある予算で `search` が M を返したとする。
-任意の自然数 j, n に対して、次の3条件を満たす i と予算 l が存在する。
+For a countable standard term a above the endpoint suppose `search` returns M at some budget.
+For arbitrary natural j,n, some i and budget l satisfy all three conditions below.
 
-1. `i < l` で、項の基本列について `a[j] <= a[i]`。
-2. `search a[i] l` が行列 C を返す。
-3. 辞書順で `M[n] <= C`。
+1. `i < l` and `a[j] <= a[i]` for the fundamental sequence of the term.
+2. `search a[i] l` returns a matrix C.
+3. `M[n] <= C` in lexicographic order.
 
-固定した l での判定は `probe a M j n l` で行える。l の存在は無限個の入力に関する主張である。
+For fixed l, `probe a M j n l` checks the conditions. Existence of l is a statement over infinitely many inputs.
 
-これが十分な理由は二つある。
+Sufficiency follows from two arguments.
 
-- どの項より上にも探索に成功する項がある（`Search.marker`）。そこから目標を下回らない小さい成功項を選び続けると、整礎性から目標に着く（`total`）。
-- 行列のどの展開先も、より小さい成功項の行列以下になるので、行列の階数は項の値以下になる（`upper`）。逆に、初めて階数が小さすぎる出力があれば、その階数の行列は既に小さい項が使っている。評価値の一意性に反する（`lower`）。
+- Above any term there is a term with successful search (`Search.marker`). Repeatedly choose a smaller successful term at or above the target. Well-foundedness forces the process to reach the target (`total`).
+- Every expansion of a matrix is bounded by the matrix of a smaller successful term, so matrix rank is at most term value (`upper`). Conversely, at a first output with rank too small, a smaller term already uses the matrix of that rank. This contradicts uniqueness of evaluation (`lower`).
 
-別の十分条件を [Limit.lean](Limit.lean) の `complete_of_indices` にまとめた。
-そちらでは根が一つで、`Series.summit` を超え、途中にも `(100)` がなく、末尾が `(110)` でもない場合だけを扱えばよい。
-この帰納法では根の引数の標準性も一緒に示す。
+Theorem `complete_of_indices` in [Limit.lean](Limit.lean) gives another sufficient condition.
+It suffices there to treat one-root matrices above `Series.summit` containing no `(100)` and not ending in `(110)`.
+This induction simultaneously proves standardness of the root argument.
 
-## SRO の直下での共終性
+## Cofinality immediately below SRO
 
-[Markers.lean](Markers.lean) では SRO を直接展開した各行列について、全てのコピー数で評価式を証明した。
-`A[k] = SRO[k+1]` とし、`W^r(x)` は `x -> W_x` を r 回繰り返す操作とする。
-ここでの `A[k]` の角括弧は行列の番号で、`A[k][n]` の二つ目の角括弧は展開を表す。
+[Markers.lean](Markers.lean) proves evaluation formulas for every copy count at each direct expansion of SRO.
+Put `A[k] = SRO[k+1]` and write `W^r(x)` for r iterations of `x -> W_x`.
+The brackets in `A[k]` index the matrix. The second brackets in `A[k][n]` denote expansion.
 
 ```text
 F(k,x) = psi_0(W^(k+1)(x))
@@ -125,25 +127,25 @@ evaluate(A[k][0]) = 0
 evaluate(A[k][n]) = t(k,n)                  (n >= 1)
 ```
 
-`t(k,0)` は漸化式の初期値である。コピー数 0 の行列は空になる。
-`Markers.direct_step` はどの展開先でも評価値が真に小さくなることを示す。
-`cofinal_step` は元の評価値より小さい任意の標準項を、任意に大きいコピー数の展開先で超えられることを示す。
-`all_hits` により、正のコピー数ではこの項から Lean の探索で元の展開先を取り戻せる。
-従って `Criterion.Test` は各 `A[k]` で成立する（`all_pass`）。
-この結果だけでは `A[k]` より下の全行列での階数保存までは従わない。
+`t(k,0)` is the initial value of the recurrence. The matrix for zero copies is empty.
+`Markers.direct_step` proves strict descent of the value under every expansion.
+By `cofinal_step` any standard term below the original value can be exceeded by expansions at arbitrarily large copy counts.
+By `all_hits`, for positive copy counts Lean search on this term recovers the expanded matrix.
+Thus `Criterion.Test` holds at each `A[k]` (`all_pass`).
+This alone does not establish rank preservation at all matrices below `A[k]`.
 
-## 二つの向きを別々に調べる
+## Separating the two directions
 
-[Directions.lean](Directions.lean) で `Hit(a,A)` は、ある有限の予算で Lean の `search` が
-a から A を返すことを表す。次の二つは証人に別の項を選んでもよい。
+In [Directions.lean](Directions.lean), `Hit(a,A)` means that the Lean `search`
+returns A on input a with some finite budget. The two statements below may use different witness terms.
 
-- **出力側**。成功した `Hit(a,A)` で A が空でなければ、どの展開先 `A[n]` に対しても、
-  `c < a` かつ `A[n] <= C` となる `Hit(c,C)` がある。これは `Desc3` と同値（`outputs_iff`）。
-- **入力側**。成功した `Hit(a,A)` で、どの `b < a` に対しても、
-  `b <= c < a` となる `Hit(c,C)` がある。これは全入力で有限の予算が存在することと同値（`inputs_iff`）。
-  `Desc3` のもとでは `EvalCof` とも同値（`cof_iff`）。
+- **Output side**. Given `Hit(a,A)` with nonempty A, for every expansion `A[n]`,
+  there exists `Hit(c,C)` such that `c < a` and `A[n] <= C`. This is equivalent to `Desc3` (`outputs_iff`).
+- **Input side**. Given `Hit(a,A)`, for every `b < a`
+  there exists `Hit(c,C)` with `b <= c < a`. This is equivalent to existence of a finite budget for every input (`inputs_iff`).
+  Under `Desc3` it is also equivalent to `EvalCof` (`cof_iff`).
 
-出力側だけを仮定すると、全標準行列がいずれかの成功項の出力となり、`B(A) <= Term.val(a)` まで従う。
-両方の条件を証明できれば全域の階数保存が従う（`independent`）。
-どちらも `psi_0(W_w + psi_1(w))` 以下と SRO 直下の `A[k]` では証明済みである。
-それ以外の成功例に対する一様な証明が残る（`output_iff` と `input_iff`）。
+The output side alone ensures that every standard matrix is the output of some successful term and that `B(A) <= Term.val(a)`.
+Together these conditions imply global rank preservation (`independent`).
+Both are proved up to `psi_0(W_w + psi_1(w))` and at the matrices `A[k]` immediately below SRO.
+A uniform proof for the remaining successful searches is still needed here (`output_iff` and `input_iff`).

@@ -34,6 +34,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, ROOT)
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 
@@ -246,7 +247,14 @@ def check_builder_hydra(sheets):
 # ---- E: the ebp2bms tables against the builder ----
 
 def md_alpha(cell):
+    """Read the index of the ordinal in the first column, including the limit."""
     a = cell.strip().strip('$` ')
+    if a == r'\psi_0(\Omega_{\Omega_{\Omega_{\ddots}}})=\psi_0(\Lambda)=\mathrm{SRO}':
+        return 'Lambda'
+    prefix, suffix = r'\psi_0(\Omega_{', '})'
+    if not (a.startswith(prefix) and a.endswith(suffix)):
+        raise ValueError(f'Expected psi_0(Omega_alpha) in {cell}')
+    a = a[len(prefix):-len(suffix)]
     for tex, plain in (('\\omega', 'w'), ('\\cdot', '*'), ('\\varepsilon_0', 'psi_0(W)'),
                        ('\\Omega', 'W'), ('\\psi', 'psi'), ('\\Lambda', 'L')):
         a = a.replace(tex, plain)
@@ -265,6 +273,7 @@ def md_matrix(cell):
 
 def check_tables():
     from probe_eps_range import Many
+    from ebp2bms.python import SRO
     bad = 0
     for name in ('sheet/1/README.md', 'sheet/2/README.md',
                  'sheet/1/README-en.md', 'sheet/2/README-en.md'):
@@ -280,12 +289,14 @@ def check_tables():
             if not mat:
                 continue
             n += 1
-            got = [tuple(c) for c in (Many(md_alpha(cells[0])) or [])]
+            alpha = md_alpha(cells[0])
+            # The finite-term builder excludes the endpoint.
+            got = list(SRO) if alpha == 'Lambda' else [tuple(c) for c in (Many(alpha) or [])]
             if got == mat:
                 ok += 1
             else:
                 bad += 1
-                print('  %s alpha=%s' % (name, md_alpha(cells[0])))
+                print('  %s alpha=%s' % (name, alpha))
                 print('     table %s' % ''.join('(%d,%d,%d)' % c for c in mat))
                 print('     built %s' % ''.join('(%d,%d,%d)' % c for c in got))
         print('  ebp2bms/%-22s %d/%d rows agree with the builder' % (name, ok, n))

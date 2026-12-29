@@ -1,12 +1,14 @@
-# 拡張ブーフホルツのψからトリオ数列システムの停止性への翻訳写像
+[← Back](../README.md) | [Chinese (Simplified)](README-zh-Hans.md) | [Chinese (Traditional)](README-zh-Hant.md) | [English](README.md) | [Japanese](README-ja.md) | [Korean](README-ko.md)
 
-[課題と成果](../README.md) ・ [変換写像の定義の変遷](history.md) ・ [主定理](#主定理) ・ [対応表](sheet/0/README.md) ・ [計算例](python/README.md) ・ [参考文献](#参考文献)
+# From extended Buchholz ψ to termination of the Trio Sequence System
 
-[hemisemidemipresent/bms](https://github.com/hemisemidemipresent/bms) の `BMSMatrixAnalysis` のメソッド [`finalOrdinal(true)`](https://github.com/hemisemidemipresent/bms/blob/3a36161111bd835a7dcfbf8321826a79d939387c/src/lib/BMSMatrixAnalysis.js#L170-L179) をもとに、SRO 未満の標準トリオ数列 $`M`$ を拡張ブーフホルツの ψ の可算な標準項 $`E(M)`$ に翻訳する評価写像を定めた。
-本稿では[計算の各段で標準化する](history.md#標準化の時点)ように変更し、この評価写像の妥当性を Lean で形式証明した。
-また、可算な標準項 $`X`$ を標準トリオ数列 $`F(X)`$ に翻訳する逆写像を定義し、[両者が互いに逆写像であること](proof/equivalence.md)を証明した。
+[Goals and results](../README.md) · [History of the translation](history.md) · [Main theorems](#main-theorems) · [Correspondence table](sheet/0/README-en.md) · [Examples](python/README.md) · [References](#references)
 
-例えば、次のように対応する。各列の三つの成分は行番号の順に書いた。
+We use the [`finalOrdinal(true)`](https://github.com/hemisemidemipresent/bms/blob/3a36161111bd835a7dcfbf8321826a79d939387c/src/lib/BMSMatrixAnalysis.js#L170-L179) method of `BMSMatrixAnalysis` in [hemisemidemipresent/bms](https://github.com/hemisemidemipresent/bms) as the basis for an evaluation map that sends a standard trio sequence $`M`$ below SRO to a countable standard term $`E(M)`$ in the extended Buchholz ψ notation.
+We modified the evaluation to [normalize at every step](history.md#timing-of-normalization) and formally proved its correctness in Lean.
+We also defined the inverse translation from a countable standard term $`X`$ to a standard trio sequence $`F(X)`$ and proved that [the two maps are mutual inverses](proof/en/equivalence.md).
+
+Here are some examples. The three entries of each column appear in row order.
 
 | $`X`$ | $`F(X)`$ |
 |---|---|
@@ -17,162 +19,162 @@
 | $`\varepsilon_0=\psi_0(\Omega_1)`$ | $`(0,0,0)(1,1,0)`$ |
 | $`\psi_0(\Omega_\omega)`$ | $`(0,0,0)(1,1,1)`$ |
 
-展開のたびに $`E(M)`$ は真に小さくなる。さらに、$`F(X)`$ からの展開で定まる階数は $`X`$ が表す順序数そのものになる。
+Every expansion strictly decreases $`E(M)`$. Moreover, the rank of $`F(X)`$ under expansion is exactly the ordinal denoted by $`X`$.
 
-## 拡張ブーフホルツのψに伴う順序数表記の定義
+## Ordinal notation for extended Buchholz ψ
 
-順序数全体のクラスを $`\mathrm{Ord}`$、項全体を $`T`$、$`\Omega_1`$ 未満の標準項全体を $`\mathcal P`$ とする。
+Let $`\mathrm{Ord}`$ denote the class of all ordinals, $`T`$ the set of terms, and $`\mathcal P`$ the set of standard terms below $`\Omega_1`$.
 
 ```math
 \begin{array}{lrcl}
-\text{崩壊関数} & \psi\colon \mathrm{Ord}\times\mathrm{Ord} & \to & \mathrm{Ord} \cr
+\text{Collapsing function} & \psi\colon \mathrm{Ord}\times\mathrm{Ord} & \to & \mathrm{Ord} \cr
  & (v,\alpha) & \mapsto & \psi_v(\alpha) \cr
  & & & \cr
-\text{順序数への評価} & \lVert\,\cdot\,\rVert\colon T & \to & \mathrm{Ord} \cr
+\text{Ordinal value} & \lVert\,\cdot\,\rVert\colon T & \to & \mathrm{Ord} \cr
  & X & \mapsto & \lVert X\rVert \cr
  & & & \cr
-\text{基本列の定義域} & \mathrm{dom}\colon T & \to & T \cr
+\text{Domain of the fundamental sequence} & \mathrm{dom}\colon T & \to & T \cr
  & X & \mapsto & \mathrm{dom}(X) \cr
  & & & \cr
-\text{基本列} & [\,]\colon T\times T & \to & T \cr
+\text{Fundamental sequence} & [\,]\colon T\times T & \to & T \cr
  & (X,Y) & \mapsto & X[Y] \cr
  & & & \cr
-\text{自然数による展開} & [\,]\colon (\mathcal P\setminus\{0\})\times\mathbb N & \to & \mathcal P \cr
+\text{Expansion at a natural number} & [\,]\colon (\mathcal P\setminus\{0\})\times\mathbb N & \to & \mathcal P \cr
  & (X,n) & \mapsto & X[n]
 \end{array}
 ```
 
-[崩壊関数・項・順序・標準形・基本列の定義](proof/psi.md)
+[Definitions of the collapsing function, terms, order, normal forms and fundamental sequences](proof/en/psi.md)
 
-## トリオ数列システムの定義
+## The Trio Sequence System
 
-トリオ数列全体を $`\mathcal T`$ とする。親を求めるときは $`\ell`$ 列の行列 $`M`$ を固定し、列番号の集合を $`I_M=\{i\in\mathbb N\mid i\lt \ell\}`$ とする。
-親がないことを $`\bot`$ で表す。展開のコピー数 $`n`$ には $`0`$ も許す。
+Let $`\mathcal T`$ be the set of all trio sequences. To find parents, fix a matrix $`M`$ with $`\ell`$ columns and let $`I_M=\{i\in\mathbb N\mid i\lt \ell\}`$ be its set of column indices.
+Write $`\bot`$ for a missing parent. The number $`n`$ of copies in an expansion may be $`0`$.
 
 ```math
 \begin{array}{lrcl}
-\text{親} & P_M\colon \{0,1,2\}\times I_M & \to & I_M\cup\{\bot\} \cr
+\text{Parent} & P_M\colon \{0,1,2\}\times I_M & \to & I_M\cup\{\bot\} \cr
  & (r,i) & \mapsto & P_r(i) \cr
  & & & \cr
-\text{展開} & [\,]\colon (\mathcal T\setminus\{\varnothing\})\times\mathbb N & \to & \mathcal T \cr
+\text{Expansion} & [\,]\colon (\mathcal T\setminus\{\varnothing\})\times\mathbb N & \to & \mathcal T \cr
  & (M,n) & \mapsto & M[n]
 \end{array}
 ```
 
-[親・祖先・展開・標準トリオ数列の定義](proof/tss.md)
+[Definitions of parents, ancestors, expansion and standard trio sequences](proof/en/tss.md)
 
-## 翻訳写像の定義
+## The translation
 
-[標準トリオ数列](proof/tss.md#標準トリオ数列)の集合 $`\mathcal S`$ から端点 $`S`$ を除いた集合を $`\mathcal M=\mathcal S\setminus\{S\}`$ とする。
-翻訳を $`F`$、評価を $`E`$ と書く。
+From the set $`\mathcal S`$ of [standard trio sequences](proof/en/tss.md#standard-trio-sequences), remove the endpoint $`S`$ to obtain $`\mathcal M=\mathcal S\setminus\{S\}`$.
+Write $`F`$ for translation and $`E`$ for evaluation.
 
 ```math
 \begin{array}{lrcl}
-\text{翻訳写像} & F\colon \mathcal P & \to & \mathcal M \cr
+\text{Translation} & F\colon \mathcal P & \to & \mathcal M \cr
  & X & \mapsto & F(X) \cr
  & & & \cr
-\text{評価写像} & E\colon \mathcal M & \to & \mathcal P \cr
+\text{Evaluation} & E\colon \mathcal M & \to & \mathcal P \cr
  & M & \mapsto & E(M)
 \end{array}
 ```
 
-[翻訳写像と評価の定義](proof/translation.md)
+[Definitions of translation and evaluation](proof/en/translation.md)
 
-### 今までの経緯
+### History
 
-2020年、Ytosk 氏は Fandom の記事で、SRO 未満の標準トリオ数列から拡張ブーフホルツの $`\psi`$ 項を求める方法を提案した。
-2024年、Ytosk 氏は Miro の「BMS analysis」ボード（非公開）で定義をさらに進め、各列の添字と値を再帰的に求める手順をフローチャートにまとめた。
-2026年、hemisemidemipresent 氏は各列の添字と値の計算過程を可視化する JavaScript 版を公開した。
+In 2020 Ytosk proposed a method on Fandom for computing an extended Buchholz $`\psi`$-term from a standard trio sequence below SRO.
+In 2024 Ytosk developed the definition further in a flowchart on the private Miro board “BMS analysis”. It gives a recursive procedure for finding the subscript and value of each column.
+In 2026 hemisemidemipresent published a JavaScript implementation that visualizes these calculations.
 
-本研究では JavaScript 版をもとに、計算の各段で項を標準化する評価写像 $`E`$ を定めた。
-さらに、与えられた項 $`X`$ に対して $`E(M)=X`$ となる行列 $`M`$ を探す翻訳写像 $`F`$ を構成し、両者が互いに逆写像であることを証明した。
+Based on that implementation we defined an evaluation map $`E`$ that normalizes terms at each step.
+Given a term $`X`$, our translation $`F`$ searches for a matrix $`M`$ satisfying $`E(M)=X`$. We proved that the two maps are mutual inverses.
 
-[変換写像の定義の変遷と各資料の比較](history.md)
+[History of the definitions and comparison of sources](history.md)
 
-## 証明
+## Proof
 
-一回の展開を $`\to`$、一回以上の有限回の展開を $`\to^+`$、零回以上の有限回の展開を $`\to^*`$ と書く。
-以下では $`X,Y\in\mathcal P`$、$`M,N\in\mathcal M`$ とする。
+Write $`\to`$ for one expansion, $`\to^+`$ for a nonempty finite sequence of expansions and $`\to^*`$ for a finite sequence that may be empty.
+Throughout this section, $`X,Y\in\mathcal P`$ and $`M,N\in\mathcal M`$.
 
-### 主定理
+### Main theorems
 
-| 定理と証明 | 主張 |
+| Theorem and proof | Statement |
 |---|---|
-| [評価の下降性と共終性](proof/complete.md) | $`M\ne\varnothing`$ ならば $`E(M[n])\lt E(M)`$。任意の $`X\lt E(M)`$ に対して、ある $`n`$ で $`X\leq E(M[n])`$。 |
-| [探索の停止性と正しさ](proof/graph.md) | $`F(X)`$ は有限回で求まり、$`F(X)=M\iff E(M)=X`$。 |
-| [全単射](proof/equivalence.md) | $`E(F(X))=X`$ かつ $`F(E(M))=M`$。 |
-| [像の特徴付け](proof/image.md) | 三行行列全体の中で $`F(\mathcal P)=\mathcal S\setminus\{S\}`$。 |
-| [順序の一致](proof/order.md) | $`X\lt Y\iff F(X)\lt _{\mathrm{lex}}F(Y)`$。 |
-| [有限回の展開による到達関係](proof/reach.md) | $`X\to^+Y\iff F(X)\to^+F(Y)`$。 |
-| [双方向の共終性](proof/cofinal.md) | $`F(X)\to N`$ ならば、ある $`Y`$ で $`X\to Y`$ かつ $`F(Y)\to^*N`$。逆方向も成立する。 |
-| [階数の一致](proof/rank.md) | $`\mathrm{rk}(F(X))=\mathrm{rk}(X)=\lVert X\rVert`$。 |
-| [一手の保存と可換性への反例](proof/not_one_step.md) | 両方向とも、一手が常に一手に移るとは限らない。 |
-| [標準トリオ数列の停止性](proof/termination.md) | $`S`$ から始めても、無限に展開を続けることはできない。 |
+| [Descent and cofinality of evaluation](proof/en/complete.md) | If $`M\ne\varnothing`$, then $`E(M[n])\lt E(M)`$. For every $`X\lt E(M)`$, some $`n`$ satisfies $`X\leq E(M[n])`$. |
+| [Termination and correctness of the search](proof/en/graph.md) | The search computes $`F(X)`$ in finitely many steps and $`F(X)=M\iff E(M)=X`$. |
+| [Bijection](proof/en/equivalence.md) | $`E(F(X))=X`$ and $`F(E(M))=M`$. |
+| [Characterization of the image](proof/en/image.md) | Among all three-row matrices, $`F(\mathcal P)=\mathcal S\setminus\{S\}`$. |
+| [Agreement of orders](proof/en/order.md) | $`X\lt Y\iff F(X)\lt _{\mathrm{lex}}F(Y)`$. |
+| [Reachability by finitely many expansions](proof/en/reach.md) | $`X\to^+Y\iff F(X)\to^+F(Y)`$. |
+| [Cofinality in both directions](proof/en/cofinal.md) | If $`F(X)\to N`$, some $`Y`$ satisfies $`X\to Y`$ and $`F(Y)\to^*N`$. The analogous statement holds in the other direction. |
+| [Equality of ranks](proof/en/rank.md) | $`\mathrm{rk}(F(X))=\mathrm{rk}(X)=\lVert X\rVert`$. |
+| [Counterexamples to preservation of one step and to commutation](proof/en/not_one_step.md) | In either direction a single step can map to more than one step. |
+| [Termination for standard trio sequences](proof/en/termination.md) | Even starting at $`S`$, there is no infinite sequence of expansions. |
 
-最後の停止性は、すでに知られている整礎性を使う。[構成的証明の課題](../README.md#停止性の構成的証明)は引き続き未完成である。
+This last proof uses an established well-foundedness result. The [constructive proof](../README.md#constructive-termination) remains incomplete.
 
-## lean
+## Lean
 
-### 公理と前提
+### Axioms and prerequisites
 
-主定理の依存公理は `propext`、`Classical.choice`、`Quot.sound` の三つ。
-[googology-lean](https://github.com/koteitan/googology-lean) で証明された三行行列と可算標準項の整礎性、基本列の共終性、項の階数と順序数値の一致を利用する。
-[評価の下降性と共終性](lean/Inverse/Correspondence.lean#L14-L18) は証明済みで、追加の仮定は要らない。
+The main theorems depend on three axioms, `propext`, `Classical.choice` and `Quot.sound`.
+We use the proofs in [googology-lean](https://github.com/koteitan/googology-lean) of well-foundedness for three-row matrices and countable standard terms, cofinality of fundamental sequences and equality of term ranks with ordinal values.
+[Descent and cofinality of evaluation](lean/Inverse/Correspondence.lean#L14-L18) have been proved and require no additional hypotheses.
 
-証明対象は [各段で標準化する評価関係](../Ytosk/lean/Ytosk/Val.lean#L37-L70) である。
-[ytosk 氏の原記事](https://googology.fandom.com/wiki/User_blog:Ytosk/Algorithm_that_changes_BMS_matrices_into_ordinals_up_to_SRO) の最小性条件との同値性、および Python 版のプログラム全体の正しさは証明範囲に含まれない。
+The proofs concern the [evaluation relation with normalization at every step](../Ytosk/lean/Ytosk/Val.lean#L37-L70).
+They do not establish equivalence to the minimality condition in [Ytosk's original article](https://googology.fandom.com/wiki/User_blog:Ytosk/Algorithm_that_changes_BMS_matrices_into_ordinals_up_to_SRO) or the correctness of the entire Python program.
 
-### lean コード
+### Lean code
 
-[Lean のコードと定理の一覧](lean/README.md)
+[Lean code and list of theorems](lean/README.md)
 
-### ビルド方法
+### Building
 
-Lean に付属する Lake を使う。[lean-toolchain](lean/lean-toolchain) で指定した Lean のバージョンは `v4.30.0`。
+Use Lake, which comes with Lean. The file [lean-toolchain](lean/lean-toolchain) specifies Lean `v4.30.0`.
 
-[依存先の設定](lean/lakefile.toml) に合わせて、[googology-lean](https://github.com/koteitan/googology-lean) を `trio/` と同じ親ディレクトリに `googology-lean-main/` という名前で置く。
-まだ取得していない場合は、`trio/` で次を実行する。
+To match the [dependency configuration](lean/lakefile.toml), place [googology-lean](https://github.com/koteitan/googology-lean) next to `trio/` under the name `googology-lean-main/`.
+If needed, run the following command from `trio/`.
 
 ```sh
 git clone https://github.com/koteitan/googology-lean.git ../googology-lean-main
 ```
 
-`trio/` から次の手順で[主定理](lean/Inverse/Correspondence.lean)とその依存先をビルドする。
+From `trio/`, run the following commands to build the [main theorems](lean/Inverse/Correspondence.lean) and their dependencies.
 
 ```sh
 cd ebp2bms/lean
 lake build Inverse.Correspondence
 ```
 
-ライブラリ全体をビルドする場合は、同じ `ebp2bms/lean/` で `lake build` を実行する。
+To build the whole library, run `lake build` in the same `ebp2bms/lean/` directory.
 
-## python コード
+## Python code
 
-[Python 版の使い方](python/README.md)
+[Using the Python implementation](python/README.md)
 
-## 参考文献
+## References
 
-### 定義と翻訳写像の出典
+### Sources for the definitions and translation
 
-| 著者・資料 | 本稿で参照した内容 |
+| Author and source | Material used |
 |---|---|
-| Googology Wiki, [Extended Buchholz's function](https://googology.miraheze.org/wiki/Extended_Buchholz%27s_function) | Denis Maksudov 氏による拡張。閉包 $`C_v(\alpha)`$ と崩壊関数 $`\psi_v(\alpha)`$ の定義。 |
-| P進大好きbot「[拡張Buchholz OCFに伴う順序数表記](https://googology.fandom.com/ja/wiki/ユーザーブログ:P進大好きbot/拡張Buchholz_OCFに伴う順序数表記)」巨大数研究 Wiki、2018年6月9日 | 項とその順序、順序数への評価、標準形、$`\mathrm{dom}(X)`$ と基本列 $`X[Y]`$。 |
-| BashicuHyudora「[BASIC言語による巨大数のまとめ](https://googology.fandom.com/ja/wiki/ユーザーブログ:BashicuHyudora/BASIC言語による巨大数のまとめ?oldid=15603)」巨大数研究 Wiki | バシク行列システムの展開規則 BM4 の原典。 |
-| Koteitan「[バシク行列の数式的定義](https://googology.fandom.com/ja/wiki/ユーザーブログ:Koteitan/バシク行列の数式的定義)」巨大数研究 Wiki、2018年9月22日 | 親、コピーする区間、上昇量、上昇行列。三行の場合を本稿のトリオ数列の展開に用いた。 |
-| Ytosk, [Algorithm that changes BMS matrices into ordinals up to SRO](https://googology.fandom.com/wiki/User_blog:Ytosk/Algorithm_that_changes_BMS_matrices_into_ordinals_up_to_SRO), Googology Wiki, 2020年9月6日 | 端点 $`S`$ と、各列の添字・値から行列を評価する方法。 |
-| Ytosk, Miro「BMS analysis」ボードのフローチャート（非公開）、2024年6月3日 | 各列のアップグレード先、添字、値を再帰的に求める手順。 |
-| [hemisemidemipresent/bms](https://github.com/hemisemidemipresent/bms)、[2026年5月19日版](https://github.com/hemisemidemipresent/bms/tree/3a36161111bd835a7dcfbf8321826a79d939387c) | 評価写像 $`E`$ のもとにした JavaScript 実装。`finalOrdinal(true)` は零列の値を順に足し、最後に和を標準化する。 |
+| Googology Wiki, [Extended Buchholz's function](https://googology.miraheze.org/wiki/Extended_Buchholz%27s_function) | Denis Maksudov's extension, including the closure $`C_v(\alpha)`$ and collapsing function $`\psi_v(\alpha)`$. |
+| P進大好きbot, [Ordinal notation associated with the extended Buchholz OCF](https://googology.fandom.com/ja/wiki/ユーザーブログ:P進大好きbot/拡張Buchholz_OCFに伴う順序数表記), Japanese Googology Wiki, June 9, 2018 | Terms and their order, ordinal values, normal forms, $`\mathrm{dom}(X)`$ and fundamental sequences $`X[Y]`$. |
+| BashicuHyudora, [A survey of large numbers in BASIC](https://googology.fandom.com/ja/wiki/ユーザーブログ:BashicuHyudora/BASIC言語による巨大数のまとめ?oldid=15603), Japanese Googology Wiki | Original source of the BM4 expansion rules for the Bashicu Matrix System. |
+| Koteitan, [Mathematical definition of Bashicu matrices](https://googology.fandom.com/ja/wiki/ユーザーブログ:Koteitan/バシク行列の数式的定義), Japanese Googology Wiki, September 22, 2018 | Parents, intervals to copy, increments and the ascending matrix. We use the three-row case for trio sequence expansion. |
+| Ytosk, [Algorithm that changes BMS matrices into ordinals up to SRO](https://googology.fandom.com/wiki/User_blog:Ytosk/Algorithm_that_changes_BMS_matrices_into_ordinals_up_to_SRO), Googology Wiki, September 6, 2020 | The endpoint $`S`$ and the evaluation of matrices from column subscripts and values. |
+| Ytosk, flowchart on the private Miro board “BMS analysis”, June 3, 2024 | Recursive procedures for finding the upgrade target, subscript and value of each column. |
+| [hemisemidemipresent/bms](https://github.com/hemisemidemipresent/bms), [May 19, 2026 revision](https://github.com/hemisemidemipresent/bms/tree/3a36161111bd835a7dcfbf8321826a79d939387c) | JavaScript implementation underlying $`E`$. The method `finalOrdinal(true)` adds the values of zero columns in order and normalizes the sum at the end. |
 
-### 証明で参照した論文・講義録
+### Papers and lecture notes used in the proofs
 
-- W. Buchholz, [A new system of proof-theoretic ordinal functions](https://epub.ub.uni-muenchen.de/3841/), *Annals of Pure and Applied Logic* **32** (1986), 195–207. 第3節の補題3.2–3.6を、基本列の展開先が標準項になることの証明に用いた。拡張版では添字自身の成分も調べる。
-- T. Arai, [Wellfoundedness proof with the maximal distinguished set](https://arxiv.org/abs/2211.08619), 2022. 最大の区別された集合を使って標準項の整礎性を示す方法を参照した。
-- T. Arai, [Lectures on Ordinal Analysis](https://arxiv.org/abs/2304.00246), 2023. 第3節の閉包と帰納法を拡張ブーフホルツの項に適用した。[整礎性の証明](../Ytosk/wf.md)に補題の対応を記した。
-- T. J. Carlson, [Elementary patterns of resemblance](https://www.sciencedirect.com/science/article/pii/S0168007200000403), *Annals of Pure and Applied Logic* **108** (2001), 19–77. 本稿で利用する行列の整礎性の証明で、列に付ける順序数の関係の基になった。
+- W. Buchholz, [A new system of proof-theoretic ordinal functions](https://epub.ub.uni-muenchen.de/3841/), *Annals of Pure and Applied Logic* **32** (1986), 195–207. We used Lemmas 3.2–3.6 in Section 3 to show that fundamental sequences yield standard terms. In the extended system we also check the components of the subscript itself.
+- T. Arai, [Wellfoundedness proof with the maximal distinguished set](https://arxiv.org/abs/2211.08619), 2022. We used the method of proving well-foundedness of standard terms via the maximal distinguished set.
+- T. Arai, [Lectures on Ordinal Analysis](https://arxiv.org/abs/2304.00246), 2023. We applied the closure and induction arguments from Section 3 to extended Buchholz terms. The [well-foundedness proof](../Ytosk/wf.md) lists the corresponding lemmas.
+- T. J. Carlson, [Elementary patterns of resemblance](https://www.sciencedirect.com/science/article/pii/S0168007200000403), *Annals of Pure and Applied Logic* **108** (2001), 19–77. This work underlies the relation on ordinals assigned to columns in the matrix well-foundedness proof used here.
 
-### 利用した形式化と実装
+### Formalizations and implementations
 
-- [koteitan/bms-elem-pattern](https://github.com/koteitan/bms-elem-pattern) は、Carlson の初等部分構造の関係を用いたバシク行列システムの停止性証明である。[三行の場合の解説](https://github.com/koteitan/bms-elem-pattern/blob/main/proof/tss/README.md)も参照。
-- [koteitan/googology-lean](https://github.com/koteitan/googology-lean) から、[可算標準項の基本列・共終性・階数](https://github.com/koteitan/googology-lean/blob/main/Googology/Notation/ExBuchholz/README-ja.md)と、上の停止性証明を[任意の行列へ拡張した結果](https://github.com/koteitan/googology-lean/blob/main/Googology/Notation/BMS/Any.lean)を利用した。
-- [hemisemidemipresent/bms](https://github.com/hemisemidemipresent/bms) は、Ytosk 氏の評価を再帰式で計算する際に参照した JavaScript 実装である。
+- [koteitan/bms-elem-pattern](https://github.com/koteitan/bms-elem-pattern) proves termination of the Bashicu Matrix System using Carlson's elementary substructure relation. See also the [three-row case](https://github.com/koteitan/bms-elem-pattern/blob/main/proof/tss/README.md).
+- From [koteitan/googology-lean](https://github.com/koteitan/googology-lean) we use the results on [fundamental sequences, cofinality and ranks of countable standard terms](https://github.com/koteitan/googology-lean/blob/main/Googology/Notation/ExBuchholz/README-ja.md) and the [extension of the termination proof to arbitrary matrices](https://github.com/koteitan/googology-lean/blob/main/Googology/Notation/BMS/Any.lean).
+- [hemisemidemipresent/bms](https://github.com/hemisemidemipresent/bms) is the JavaScript implementation we consulted for the recursive calculation of Ytosk's evaluation.

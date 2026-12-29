@@ -1,11 +1,13 @@
-# 行列だけで w の冪と対数を計算する
+[← Back](../README.md) | [Chinese (Simplified)](Epsilon-zh-Hans.md) | [Chinese (Traditional)](Epsilon-zh-Hant.md) | [English](Epsilon.md) | [Japanese](Epsilon-ja.md) | [Korean](Epsilon-ko.md)
 
-[階数の定義](Rank.md) | [Lean の計算手順](Principal.lean) | [階数の証明](Epsilon.lean) | [ψ 側の証明](Logarithm.lean)
+# Computing powers and logarithms to base w using matrices alone
 
-以下では SRO 未満の標準3行行列を扱う。B は BM4 の階数、w は最小の無限順序数。
-根は第1成分が 0 の列。根が1つの行列 A について、I(A) は A より小さい根が1つの標準行列だけを使って測った階数で、B(A) = w^I(A) になる。
+[Rank definition](Rank.md) | [Lean algorithm](Principal.lean) | [Rank proof](Epsilon.lean) | [Proof for ψ](Logarithm.lean)
 
-## 全域で証明した式
+We consider standard three-row matrices below SRO. Let B be the BM4 rank and w the least infinite ordinal.
+A root is a column whose first entry is 0. For a matrix A with one root, I(A) measures its rank using only smaller standard matrices with one root. Then B(A) = w^I(A).
+
+## Formulas proved throughout the domain
 
 ```text
 B(power M)     = w^B(M)
@@ -14,78 +16,78 @@ logarithm (power M) = M
 power (logarithm A) = A
 ```
 
-M は空行列でも、根が複数あってもよい。A は根が1つの行列。
-両方の計算で得られる行列は標準形。Lean の定理は `power_spec`、`log_spec`、`log_pow`、`pow_log`。
-これらの証明で ytosk の評価値についての予想は使わない。
+M may be empty or have several roots. A has one root.
+Both operations return standard matrices. The Lean theorems are `power_spec`, `log_spec`, `log_pow` and `pow_log`.
+Their proofs use no conjecture about Ytosk evaluation.
 
-### 例
+### Examples
 
 | M | power M |
 |---|---|
-| 空 | (000) |
+| Empty | (000) |
 | (000) | (000)(100) |
 | (000)(000) | (000)(100)(100) |
 | (000)(110) | (000)(110) |
 | (000)(110)(000) | (000)(110)(100) |
 | (000)(110)(100) | (000)(110)(100)(210)(200) |
 
-例の4行目を P とすると B(P) = eps(0)。5行目の左辺は eps(0)+1、右辺は eps(0)*w。
-6行目の左辺は eps(0)*w で、先頭の eps(0) を足しても変わらない。
+Let P be the fourth example, with B(P) = eps(0). The fifth row has eps(0)+1 on the left and eps(0)*w on the right.
+The sixth row has eps(0)*w on the left. Adding eps(0) at the front leaves it unchanged.
 
-## 証明の要点
+## Proof outline
 
-P に続けて、N の全列の第1成分を1増やしたものを置く。これを graft(P,N) と書く。
-P は根が1つで、P と N と結果がすべて標準形のとき
+Let graft(P,N) append N to P after increasing the first entry of each column of N by one.
+If P has one root and P, N and the result are standard, then
 
 ```text
 I(graft(P,N)) = I(P) + B(N)
 ```
 
-となる。これが `index_graft`。N の末尾が (000) のときは左辺の行列が (100) で終わり、両辺が1ずつ増える。それ以外の空でない N では、展開が graft の内側に入る。どの展開先も根が1つなので、両辺に同じ上限の式が使える。
+by `index_graft`. When N ends in (000), the matrix on the left ends in (100) and both sides increase by one. For all other nonempty N, expansion takes place inside graft. Every expansion has one root, so the same supremum formula applies on both sides.
 
-B(M) がイプシロン数、すなわち w^B(M) = B(M) となる必要十分条件は次の3つ（`iff_large`）。
+By `iff_large`, B(M) is an epsilon number, meaning w^B(M) = B(M), exactly when all three conditions hold.
 
-- 根が1つ。
-- 長さが2以上。
-- (100) がどこにもない。
+- There is one root.
+- The length is at least two.
+- No column is (100).
 
-P の末尾に (110) を付けた標準形を diag(P) とする。その展開先の階数は、0 から始めて x を w^(I(P)+x) に置き換えた列になる。よって B(diag(P)) は I(P) を超える最小のイプシロン数（`diag_fixed` と `least`）。
-(100) の初出を境にした行列の階数は、このような P と diag(P) の間に入るためイプシロン数にはなれない。逆に (100) を含まず、末尾が (110) でもなければ、2コピー以上の展開先でも上記3条件が保たれる。これに整礎帰納法を使う。
+Let diag(P) be the standard matrix formed by appending (110) to P. Its expansion ranks start at 0 and repeatedly replace x by w^(I(P)+x). Hence B(diag(P)) is the least epsilon number above I(P) (`diag_fixed` and `least`).
+Splitting at the first (100) places the rank between those of such a P and diag(P), precluding an epsilon number. Conversely, if the matrix has no (100) and does not end in (110), expansions with at least two copies preserve the three conditions. Apply well-founded induction.
 
-上記3条件を満たす行列だけを小さい順に数え、M より小さいものについての階数を J(M) とすると
+Enumerate only matrices satisfying these conditions in increasing order. Let J(M) be the rank obtained by counting those smaller than M. Then
 
 ```text
 B(M) = eps(J(M))
-J(M) = sup { J(N)+1 | N < M かつ N が3条件を満たす }
+J(M) = sup { J(N)+1 | N < M and N satisfies all three conditions }
 ```
 
-となる（`number_rank`、`number_eq`）。(110) を末尾に1列付けると J は1増える（`number_step`）。
+by `number_rank` and `number_eq`. Appending one (110) increases J by one (`number_step`).
 
-## ψ 側との接続
+## Connection to ψ
 
-可算標準項 t について、ytosk の `omega t` の順序数値が w^(t の順序数値) に等しいことを `Logarithm.value_omega` で証明した。
-単項 psi_0(b) を受け取ったら `Logarithm.exponent b` がその指数を返す。
-b が W_1 以上なら、b を W_1 以上の部分 p と残り r に分ける。r の先頭が psi_0(p) より大きければ r、そうでなければ psi_0(p)+r が答え。
+For a countable standard term t, `Logarithm.value_omega` proves that the ordinal denoted by Ytosk's `omega t` equals w raised to the ordinal denoted by t.
+Given a single term psi_0(b), `Logarithm.exponent b` returns its exponent.
+For b at least W_1, split b into the part p at or above W_1 and remainder r. If the leading term of r exceeds psi_0(p), return r. Otherwise return psi_0(p)+r.
 
-同じ階数の行列を選ぶ `Common.convert` については、対応する行列が存在する範囲で
-`convert(omega t) = power(convert t)` が成り立つ（`Principal.convert`）。
-この範囲に t が入ることと omega t が入ることも同値（`Principal.domain`）。
+For `Common.convert`, which selects a matrix of equal rank, wherever such a matrix exists we have
+`convert(omega t) = power(convert t)` (`Principal.convert`).
+Moreover t belongs to this domain exactly when omega t does (`Principal.domain`).
 
-行列の階数と ytosk の評価が全域で一致するかは残る。M で一致するなら、power M で一致することは
-`evaluate(power M) = omega(evaluate M)` と同値（`correct_power`）。
+Global agreement of matrix rank and Ytosk evaluation remains open here. Assuming agreement at M, agreement at power M is equivalent to
+`evaluate(power M) = omega(evaluate M)` (`correct_power`).
 
-## SRO の3段目
+## Third stage of SRO
 
-[行列の形](Third.lean) | [親子関係](Runs.lean) | [評価](Cascade.lean) | [逆探索](Path.lean) | [接尾部](Peel.lean)
+[Matrix form](Third.lean) | [Parents and children](Runs.lean) | [Evaluation](Cascade.lean) | [Inverse search](Path.lean) | [Suffix](Peel.lean)
 
 ```text
 A = SRO[k+1]
 B = A[n+1]
-F(x) = psi_0(W_(...W_x...))   ただし W を k+1 回使う
+F(x) = psi_0(W_(...W_x...))   with k+1 occurrences of W
 evaluate(B) = F^(n+1)(w^2)
 evaluate(B[m]) = F^(n+1)(w*m) = fs(evaluate(B),m)    (m > 0)
 B[0] = A[n]
 ```
 
-ここで F の冪は反復。k,n は任意の自然数。正の m では Lean の逆探索はこの項から B[m] を返す（`Third.hits`）。
-B での降下と共終性も成立する。B の全子孫で階数保存が証明されたことまでは意味しない。
+Powers of F denote iteration. The indices k,n are arbitrary natural numbers. For positive m the Lean inverse search returns B[m] from this term (`Third.hits`).
+Descent and cofinality also hold at B. Rank preservation for all descendants of B is a further claim.

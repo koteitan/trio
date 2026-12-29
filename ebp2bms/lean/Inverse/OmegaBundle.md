@@ -1,13 +1,15 @@
-# A(w+1) 以下で基本列をもう 1 手たどる
+[← Back](../README.md) | [Chinese (Simplified)](OmegaBundle-zh-Hans.md) | [Chinese (Traditional)](OmegaBundle-zh-Hant.md) | [English](OmegaBundle.md) | [Japanese](OmegaBundle-ja.md) | [Korean](OmegaBundle-ko.md)
 
-[元の写像と 2 手までの変換](Index.md) | [証明済み区間](Grove.md) | [変換関数](OmegaBundleConvert.lean) | [元の写像の階数に残る条件](OmegaBundleSup.lean)
+# One more fundamental sequence step through A(w+1)
 
-w は omega、W = psi_w(0)、W_i = psi_i(0)、U(x) = psi_w(x) とする。
-A(b) = psi_0(W_b) と置く。T(b,n) は A(b+1) の第 n 基本列項であり、
-T(w,n) = psi_0(U^(n+1)(0)) である。U の肩の数は反復回数を表す。
-角括弧は第 0 項から始まる googology-lean の基本列を表す。
+[Original map and conversion through two steps](Index.md) | [Proved interval](Grove.md) | [Conversion function](OmegaBundleConvert.lean) | [Remaining rank condition for the original map](OmegaBundleSup.lean)
 
-## 使い方
+Let w denote omega, W = psi_w(0), W_i = psi_i(0) and U(x) = psi_w(x).
+Put A(b) = psi_0(W_b). Write T(b,n) for fundamental sequence term n of A(b+1), so
+T(w,n) = psi_0(U^(n+1)(0)). The superscript on U denotes iteration.
+Brackets denote the googology-lean fundamental sequence starting at index 0.
+
+## Usage
 
 ```lean
 import Inverse.OmegaBundleChecked
@@ -22,81 +24,81 @@ open Ytosk.Inverse.Index.NextLayer.Deeper
 -- none
 ```
 
-入力は Term である。Input.term ⟨n,i,j⟩ は例示用に T(w,n+2)[i][j] を作る。
-[decode](OmegaBundleDecode.lean) は項から U の反復回数、添字、基本列の番号を復元する。
-復元した数から入力を作り直し、元の項に一致する場合だけ採用する。
+The input is a Term. For examples, Input.term ⟨n,i,j⟩ constructs T(w,n+2)[i][j].
+[decode](OmegaBundleDecode.lean) recovers the number of iterations of U, the subscript and fundamental sequence indices from the term.
+Reconstruct the input from the recovered numbers and accept only an exact match.
 
-[accepted_iff](OmegaBundleConvert.lean) によると、次のいずれかを満たす可算標準項でちょうど変換できる。
-前の変換を g、今回の変換を h と書く。
+By [accepted_iff](OmegaBundleConvert.lean) a countable standard term is convertible exactly when it satisfies one of these conditions.
+Write g for the preceding conversion and h for the present one.
 
-- g で変換できる。
-- [Grove の上端 c](Grove.md) 以下である。
-- g で変換でき、かつ A(w+1) 以下のある項の基本列項である。
+- It is convertible by g.
+- It is at most [the upper endpoint c of Grove](Grove.md).
+- It is a fundamental sequence term of some term convertible by g and at most A(w+1).
 
-extends_old は g の出力が全て保たれることを示す。
-[original_goal](OmegaBundleChecked.lean) は正の添字で元の exbToTrio との一致を示す。
-A(0) には従来の補正を使う。
-Pair.val は ytosk の Val との一致、Pair.reach は 1 回以上の展開による到達の保存と反映、
-Pair.compare_rank は階数の大小関係の一致を示す。
+extends_old proves that all outputs of g are preserved.
+[original_goal](OmegaBundleChecked.lean) proves agreement with the original exbToTrio at positive subscripts.
+Use the previous correction at A(0).
+Pair.val gives agreement with Ytosk's Val. Pair.reach shows that conversion preserves and reflects reachability in one or more expansions.
+Pair.compare_rank identifies the rank comparisons.
 
-## 共終性が成り立つ範囲
+## Where cofinality holds
 
-[cofinal_iff](OmegaBundleChecked.lean) と [Pair.closed_iff](OmegaBundleCofinal.lean) により、
-h で変換できる項 a について、以下の三つは同値である。
+By [cofinal_iff](OmegaBundleChecked.lean) and [Pair.closed_iff](OmegaBundleCofinal.lean),
+the following are equivalent for any term a convertible by h.
 
-1. a は [1 手までの変換 f](Index.md) の定義域にあるか、c 以下か、g で変換できて A(w+1) 以下である。
-2. a の全ての基本列項が h で変換できる。
-3. h(a) のどの展開先 M に対しても、a の基本列項 b があり、h(b) から 0 回以上の展開で M へ到達できる。
+1. Either a lies in the domain of [the one-step conversion f](Index.md), or a is at most c, or a is convertible by g and at most A(w+1).
+2. Every fundamental sequence term of a is convertible by h.
+3. For every expansion M of h(a), some fundamental sequence term b of a has h(b) reaching M in zero or more expansions.
 
-特に T(w,n+2)[i][j] でこの条件が成り立つのは、i = 0 なら j が 0 または 1、i > 0 なら j = 0 の場合に限る（fresh_iff）。
-T(w,2)[0][2] は h で変換できるが、条件 3 は成立しない。この点で [Pair.missing](OmegaBundleCofinal.lean) は h の像に入らない展開先の存在も示す。
+In particular, for T(w,n+2)[i][j] this holds exactly for j = 0 or 1 when i = 0 and for j = 0 when i > 0 (fresh_iff).
+The term T(w,2)[0][2] is convertible by h but fails condition 3. Here [Pair.missing](OmegaBundleCofinal.lean) also gives an expansion outside the image of h.
 
-## 第 0 基本列項をどう扱ったか
+## Handling fundamental sequence term 0
 
-[GroveIndex](GroveIndex.lean) で、g の出力には次の 2 行列の間にあるものがないことを証明した。
-小さい方は T(w,1) の像、大きい方は T(w,2)[0] の像である。
+[GroveIndex](GroveIndex.lean) proves that no output of g lies strictly between these two matrices.
+The smaller is the image of T(w,1) and the larger the image of T(w,2)[0].
 
     000 111 210 111
     000 111 210 300
 
-B(n) を 000 111 の後に、深さ 2 から n+1 までの (d,1,0) を順に並べた行列とする。B(0) は 000 111 である。
-H(n) は B(n) の後に (n+2,1,0) と (n+3,0,0) を付けた行列で、T(w,n+2)[0] の像である。
-D(n,k) は H(n) の第 k 展開であり、BM4 ではコピー数 k+1 を使う。
-I(n,k) = h(T(w,n+2)[0][k]) と置く。
+Let B(n) append (d,1,0) in order for depths 2 through n+1 to 000 111. In particular, B(0) is 000 111.
+H(n) appends (n+2,1,0) and (n+3,0,0) to B(n) and is the image of T(w,n+2)[0].
+D(n,k) is expansion k of H(n), using k+1 copies in BM4.
+Set I(n,k) = h(T(w,n+2)[0][k]).
 
-| 行列 | B(n) の後に続く列 | U を n+1 回適用し psi_0 で包む前の引数 |
+| Matrix | Columns after B(n) | Argument before applying U n+1 times and wrapping in psi_0 |
 |---|---|---|
-| D(n,k) | (n+2,1,0) を k+1 個 | W*k + W_1 |
-| I(n,k+1) | (n+2,1,0) を k+1 個と 111 | W*(k+1) |
+| D(n,k) | k+1 copies of (n+2,1,0) | W*k + W_1 |
+| I(n,k+1) | k+1 copies of (n+2,1,0) followed by 111 | W*(k+1) |
 
-I(n,0) は T(w,n) の像である。
-[OmegaBundleSteps](OmegaBundleSteps.lean) で両側の展開式を、
-[OmegaBundleSearch](OmegaBundleSearch.lean) で次の厳密な順序を示した。
+I(n,0) is the image of T(w,n).
+[OmegaBundleSteps](OmegaBundleSteps.lean) gives the expansion formulas on both sides.
+[OmegaBundleSearch](OmegaBundleSearch.lean) proves the following strict order.
 
     I(n,k) < D(n,k) < I(n,k+1)
 
-ここで < は左の行列へ右の行列から 1 回以上の展開で到達できることを表す。
-[Joined.closed](OmegaBundleClosed.lean) はこの結果と正の番号の結果を組み合わせ、A(w+1) 以下の g の全入力で、両側のどの展開先にも接頭辞探索が成功することを示す。
+Here < means that one or more expansions reach the left matrix from the right.
+[Joined.closed](OmegaBundleClosed.lean) combines this result with the positive index cases to prove successful prefix search for every expansion on either side at every input of g through A(w+1).
 
-## 階数の一致に残る条件
+## Remaining conditions for rank agreement
 
-[OmegaBundleRank](OmegaBundleRank.lean) の rank_iff は、h 全域の階数保存が次の 2 群での階数保存と同値であることを示す。
+In [OmegaBundleRank](OmegaBundleRank.lean), rank_iff reduces rank preservation on the whole domain of h equivalently to preservation for two families.
 
-- b > w に対する T(b,n+1)[i] の像。
-- T(w,n+2)[i][j] の像のうち、i = 0 なら j >= 2、i > 0 なら j >= 1 のもの。
+- Images of T(b,n+1)[i] for b > w.
+- Images of T(w,n+2)[i][j] with j >= 2 if i = 0 and j >= 1 if i > 0.
 
-[OmegaBundleSup](OmegaBundleSup.lean) の original_iff は、元の exbToTrio の全ての正の添字での階数保存について、別の必要十分条件を与える。
-b ごとに、次の項の列 u と、対応する行列の列 f を取る。
+In [OmegaBundleSup](OmegaBundleSup.lean), original_iff gives another necessary and sufficient condition for rank preservation by the original exbToTrio at every positive subscript.
+For each b, take the term sequence u and the corresponding matrix sequence f below.
 
 | b | u(n) | f(n) |
 |---|---|---|
-| w | psi_0(U^(n+1)(W*2)) | B(n) の後に (n+2,1,0) を 2 個と 111 |
-| w より大きく epsilon_0 未満 | T(b,n+1)[0] | g(u(n)) |
+| w | psi_0(U^(n+1)(W*2)) | B(n) followed by two copies of (n+2,1,0) and 111 |
+| Strictly between w and epsilon_0 | T(b,n+1)[0] | g(u(n)) |
 
-P(n) を u(n) の階数、Q(n) を f(n) の階数とすると、必要十分条件は全ての b で次の両方が成り立つこと。
+Write P(n) for the rank of u(n) and Q(n) for the rank of f(n). The condition is that both inequalities below hold for every b.
 
-    全ての i について、ある j で Q(i) <= P(j)
-    全ての i について、ある j で P(i) <= Q(j)
+    For every i, some j satisfies Q(i) <= P(j)
+    For every i, some j satisfies P(i) <= Q(j)
 
-これは A(b+1) の階数が sup_n (P(n)+1)、その像の階数が sup_n (Q(n)+1) であることから従う。
-各 n での P(n) = Q(n) を仮定する必要はない。両方の不等式を全ての b で示すことは未解決である。
+This follows because A(b+1) has rank sup_n (P(n)+1) and its image has rank sup_n (Q(n)+1).
+There is no need to assume pointwise equality P(n) = Q(n). Proving both inequalities for all b remains open here.

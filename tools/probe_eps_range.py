@@ -1,29 +1,18 @@
 # -*- coding: utf-8 -*-
-"""M(alpha) = the standard form of psi_0(Omega_alpha), for alpha up to the Omega arithmetic.
+"""Construct M(alpha) for psi_0(Omega_alpha) directly from CNF units.
 
-Ordinals are ordinary base-w CNFs over two families of atoms, both of them fixed points of
-x -> w^x that the CNF cannot decompose:
+Omega_v and the high part of psi_v(X) are fixed points of x -> w^x.
+Each summand gives one additive unit. Each summand of its exponent
+after removing the initial 1 gives a digit and an embedded argument.
 
-  Omega_v   the v-th uncountable cardinal    ('W', v)
-  psi_v(X)  a collapse                       ('psi', v, X)   (E = eps_0 = psi_0(Omega_1))
+When a leaf requests an index, use the nearest smaller row-1 address.
+Write the remaining summands as markers and replay the intervening
+columns under a fresh anchor when continuation would change the leaf.
+This uses only local indices from the forward evaluator. Prefix-search
+inversion is reserved for the regression tests in test_probe_eps_range.
 
-The matrix side has four rules:
-
-  unit_loop  alpha = w^{beta_1} + ... + w^{beta_m}: one add unit per summand, each an
-             anchor plus a body (a z1 root and one digit per summand of beta_i').
-  block      a summand w^delta becomes ONE column whose children spell out delta. Its row-1
-             entry names the level: 0 for a countable psi_0 node, v for Omega_v. Row 1
-             repeats row 0 one storey up, with Omega_v in the place of 1.
-  M          alpha >= Omega_v is built on top of M(Omega_v): the units are laid out one
-             storey higher, starting at the base's last z1 root.
-  storey     a lifted copy of the matrix so far, laid where the ladder of levels runs out.
-
-The level a column names is its position in the chain of z0 ancestors, not the bare entry,
-so a unit's leaf names it in one column while a collapse argument spells the whole subscript
-out (the "emergent address"). A leaf that ends the matrix takes a suffix that says which
-limit level it was -- the upgrade effect. Of the sheet's 813 rows the builder reproduces
-744 of the 785 whose matrix is a
-standard form; dom.md lists what the other 41 need. The CLI mirrors build_omega_alpha.py:
+Agreement on finite test sets is not a proof of this direct construction.
+The CLI mirrors build_omega_alpha.py:
 
   python3 probe_eps_range.py 'psi_0(W)^psi_0(W)'  print psi_0(W_alpha)
   python3 probe_eps_range.py 'W_2+W*w' 2          also print the expansion
@@ -35,7 +24,9 @@ check on every matrix written.
 """
 import re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from trio import expand
+from trio import expand, is_ancestor
+import ytosk_eval as terms
+from ytosk_eval2 import Ev2
 
 class Unsupported(Exception):
     """A shape the builder does not write yet (an infinite Omega subscript in a place where
@@ -101,7 +92,13 @@ def add(a, b):
     return tuple(keep) + b
 
 def wpow(x):
-    return ((x, 1),)
+    return ((_exponent(x), 1),)
+
+def _exponent(x):
+    """Store a fixed point as an atom, also after absorption in a product."""
+    if len(x) == 1 and x[0][1] == 1 and is_atom(x[0][0]):
+        return x[0][0]
+    return x
 
 def mul(a, b):
     if not a or not b: return ZERO
@@ -115,21 +112,42 @@ def mul(a, b):
     return out
 
 def add_exp(x, y):
-    return add(ato(x), ato(y))
+    return _exponent(add(ato(x), ato(y)))
 
 def power(a, b):
     if b == ZERO: return ONE
+    if a == ZERO: return ZERO
     if a == ONE: return ONE
     if b == ONE: return a
-    # a finite exponent is repeated multiplication
-    if len(b) == 1 and b[0][0] == ZERO:
-        r = a
-        for _ in range(b[0][1] - 1): r = mul(r, a)
-        return r
-    e1 = a[0][0]
-    if e1 == ZERO:                             # a finite base
-        return wpow(b)
-    return wpow(mul(ato(e1), b))
+    # Separate the finite tail before taking the limit power. For a
+    # finite base n > 1, n^(omega*q) = omega^q.
+    k = b[-1][1] if b[-1][0] == ZERO else 0
+    limit = b[:-1] if k else b
+    if a[0][0] == ZERO:
+        q = tuple((pred_beta(ato(e)) if fin(ato(e)) is not None else e, c)
+                  for e, c in limit)
+        return ((q, a[0][1] ** k),)
+    result = wpow(mul(ato(a[0][0]), limit))
+    for _ in range(k):
+        result = mul(result, a)
+    return result
+
+def _cnf_psi(index, arg):
+    """Only the high part of a collapse is a fixed point of omega-power."""
+    v = _true_level(Psi(index, arg)) or ZERO
+    i = 0
+    while i < len(arg):
+        level = _true_level(arg[i][0])
+        if not level or cmp_ord(level, v) <= 0:
+            break
+        i += 1
+    high, low = arg[:i], arg[i:]
+    if high:
+        # Keep the input index, including the sheet's cardinal convention.
+        base = ato(Psi(index, high))
+    else:
+        base = ato(Om(v)) if v else ZERO
+    return wpow(add(base, low))
 
 # ---- Parser: w, digits, W[_sub], psi[_sub]( ), + * ^ ( ) ----
 TOK = re.compile(r'psi|w|W|\d+|[+*^()_]')
@@ -155,12 +173,14 @@ def parse(s):
         if t == '(':
             e = expr(); assert eat() == ')'; return e
         if t == 'w': return wpow(ONE)
-        if t == 'W': return ato(Om(sub() if peek() == '_' else ONE))
+        if t == 'W':
+            v = sub() if peek() == '_' else ONE
+            return ato(Om(v)) if v else ONE  # Omega_0 = psi_0(0)
         if t == 'psi':
             v = sub() if peek() == '_' else ZERO
             assert eat() == '('
             x = expr(); assert eat() == ')'
-            return ato(Psi(v, x))
+            return _cnf_psi(v, x)
         return nat(int(t))
     def pw():
         b = atom()
@@ -267,7 +287,10 @@ def lower(x):
 def _lower_exp(e, storey=True):
     if not is_atom(e): return lower(e)
     if e[0] == 'W': return ('W', lower(e[1]))
-    v = lower(e[1]); X = lower(e[2]); v1 = add(v, ONE)
+    # A finite sheet subscript Omega_(v+1) names exactly psi_v.
+    # Lower both forms on the same finite ladder.
+    index = _pred_level(lvl(e)) if is_card_psi(e) and fin(lvl(e)) else e[1]
+    v = lower(index); X = lower(e[2]); v1 = add(v, ONE)
     i = 0
     while i < len(X):
         l = lvl(ato(X[i][0]))
@@ -759,9 +782,15 @@ def _attach(run):
         m = par[j]
         c = run[j]
         if m is not None and c[2] == 1 and run[m][2] == 1 and run[m][1] == c[1]:
-            if all(r[1] < c[1] for r in run[j + 1:]):
-                return m
-            return None
+            # A lower column shields its whole subtree, even when one
+            # of its descendants subsequently returns to this height.
+            hidden = set()
+            for k in range(j + 1, len(run)):
+                if run[k][1] < c[1] or par[k] in hidden:
+                    hidden.add(k)
+                else:
+                    return None
+            return m
     return None
 
 def _anc(lad, run):
@@ -836,11 +865,10 @@ def block(gamma, x, d=0, arg=False, ctx=None, plvl=None, py=None, top=True, path
     columns are the argument of a collapse (the uncollapse). A countable summand is the
     single psi_0 node (x,0,0); an uncountable one names its level through write_level.
 
-    With a context (only place_units passes one) the columns go straight into the matrix
-    being built, so a spent ladder can be laid again by a storey here too -- between two
-    summands, or between a column and the next one.
+    With a context, append the embedded collapse directly to the current
+    columns. Without one, use the separate rules for general sheet labels.
     """
-    cols = ctx.cols if ctx is not None else []
+    cols = ctx if ctx is not None else []
     pend = []                                    # an upgrade suffix waiting for the next unit
     prev = None                                  # the last unit written here: (e, run)
     prev_suf = []                                # its trailing upgrade suffix, if any
@@ -852,12 +880,9 @@ def block(gamma, x, d=0, arg=False, ctx=None, plvl=None, py=None, top=True, path
         for _ in range(c):
             start = len(cols)
             lad = list(path)                     # the ladder the run was written against
-            if ctx is not None and not ctx.fresh and ctx.spent():
-                ctx.lay_storey()
-                x, d = cols[-1][0], cols[-1][1]
             v = lvl(e)
             if ctx is None and la is not None and is_card_psi(la) and la == eo[0][0]:
-                v = _pred_level(v)               # psi_{Omega_{u+1}}(X) is the collapse at level u
+                v = _pred_level(v) or None       # psi_{Omega_1} is countable
             if v is None:
                 run = [(x, 0, 0)]
             elif not arg and plvl is not None and cmp_ord(v, plvl) == 0:
@@ -867,18 +892,6 @@ def block(gamma, x, d=0, arg=False, ctx=None, plvl=None, py=None, top=True, path
                 # one level above a leaf at a limit level: that leaf is the rung, so only
                 # the next leaf is left (psi_W_(w+1)(W_(w+1))^2 writes (2,1,0)(3,2,0))
                 run = [(x, py + 1, 0)]
-            elif (ctx is not None and not arg and ctx.storeys
-                  and ctx.regime is not None and cmp_ord(v, ctx.regime) == 0):
-                # past a storey the regime sits deeper: under a countable subscript by the
-                # unit's own anchor, under an uncountable one by one per storey
-                run = [(x, ctx.level if lvl(ctx.regime) is None
-                        else ctx.leaf_level, 0)]
-            elif (ctx is not None and not arg and ctx.regime is not None
-                  and lvl(ctx.regime) is not None
-                  and leaf_y(v) == leaf_y(ctx.regime) and cmp_ord(v, ONE) != 0):
-                # under an uncountable subscript this level would leave the regime's own
-                # leaf, so it takes the slot one deeper (the bottom level keeps its own)
-                run = [(x, leaf_y(v) + 1, 0)]
             else:
                 if ctx is not None:
                     run = write_level(v, x, d, arg, cols)
@@ -916,12 +929,7 @@ def block(gamma, x, d=0, arg=False, ctx=None, plvl=None, py=None, top=True, path
             if ctx is not None:
                 sub = strip(e)
                 nx, nd = run[-1][0] + 1, run[-1][1]
-                ctx.prev = None if arg else v
-                if sub != ZERO and not ctx.fresh and ctx.spent():   # spent before the children
-                    ctx.lay_storey()
-                    nx, nd = cols[-1][0] + 1, cols[-1][1]
                 block(sub, nx, nd, sub_arg, ctx, v, run[-1][1])
-                ctx.prev = _tail_block(ato(e), arg)
             else:
                 sub = strip(e)
                 coll = la is not None and la[0] == 'psi' and not is_card_psi(la)
@@ -972,16 +980,6 @@ def block(gamma, x, d=0, arg=False, ctx=None, plvl=None, py=None, top=True, path
     _LAST_PEND[0] = pend if (ctx is None and not top) else []
     return cols + pend if top else cols         # an inner suffix waits for the unit above
 
-def body(beta, x0, y):
-    """The body of an add unit w^beta at level y: the z1 root and one digit per summand of
-    beta', each digit followed by the block of that summand's exponent."""
-    cols = [(x0, y, 1)]
-    for e, c in pred_beta(beta):
-        for _ in range(c):
-            cols.append((x0 + 1, y, 1))
-            cols += block(ato(e), x0 + 2, y - 1)     # the anchor's level is y-1
-    return cols
-
 def suffix(v):
     """The trailing z1 columns of M(v) (the part after its last z0 column).
 
@@ -1028,240 +1026,398 @@ def append_suffix(cols, v, storeys=0, tail_sub=None):
                 return cols + seg
     return cols + suf
 
-def tail_level(alpha):
-    """The level named by the very last column of M(alpha), or None."""
-    us = units(alpha)
-    if not us: return None
-    beta = ato(us[-1])
-    bp = pred_beta(beta)
-    if beta == ZERO or bp == ZERO: return None    # a +1 marker or a bare root ends it
-    return _tail_block(ato(bp[-1][0]), False)
-
-def _tail_block(gamma, arg):
-    """The level of the last column block(gamma, .., arg) writes, or None. A column
-    written inside a collapse argument spells its level out, so it takes no suffix."""
-    if gamma == ZERO: return None
-    e = gamma[-1][0]
-    rest = strip(e)
-    if rest != ZERO:                              # the children are written after it
-        h = ato(e)[0][0]
-        return _tail_block(rest, is_atom(h) and h[0] == 'psi')
-    return None if arg else lvl(e)
-
 def leaf_y(v):
     """The row-1 entry a leaf naming level v carries."""
     return M(v)[-1][1]
 
-def storey(cols, y):
-    """The lifted copy of cols that psi_0(Omega_b + psi_1(Omega_b)) puts on top of
-    M(b) = cols: every column one level deeper, with the final leaf naming level y."""
-    out = lift(cols)
-    out[-1] = (out[-1][0], y, out[-1][2])
-    return out
+def _index_term(v):
+    """Read a CNF index as a term for comparison with a row-1 ancestor."""
+    if is_atom(v):
+        if v[0] == 'W':
+            return (_index_term(v[1]), terms.Z, terms.Z)
+        index = _pred_level(lvl(v)) if is_card_psi(v) else v[1]
+        return terms.sp(_index_term(index), terms.Z, _index_term(v[2]))
+    value = terms.Z
+    for e, count in v:
+        power = terms.omega(_index_term(e))
+        for _ in range(count):
+            value = terms.add(value, power)
+    return value
 
-def unit_tail_level(beta):
-    """The level named by the last column of the add unit w^beta, or None."""
-    bp = pred_beta(beta)
-    if beta == ZERO or bp == ZERO: return None
-    return _tail_block(ato(bp[-1][0]), False)
+class _Units:
+    """Construct the additive units, including units nested in an upgrade.
 
-def needs_storey(prev, regime):
-    """Does a storey have to come before the next add unit?
+    A position that has moved into a new storey can be copied again while
+    spelling a nested subscript. Keep the new location of the old leaf so
+    that each return from recursion resumes at the current copy.
 
-    Under a limit regime the ladder of anchors reads Omega_regime, Omega_{regime+1}, ...,
-    so a leaf there can only name the regime's own level or the bottom one. Once a unit has
-    named anything else the ladder has to be laid again, and the lifted copy lays it.
+    'more' is the exclusive upper bound on anchor positions affected
+    by the continuation. Zero ends the branch, infinity means an
+    ordinary continuation, and a collapse can impose a finite bound.
     """
-    return (regime is not None and prev is not None and cmp_ord(prev, regime) != 0
-            and suffix(regime) and leaf_y(prev) == leaf_y(regime))
+    CONTINUE = float('inf')
 
-class Ctx:
-    """The matrix being built, plus what a storey needs: where the last one starts and
-    which level the last leaf named."""
-    def __init__(self, cols, regime):
-        self.cols = cols; self.st = 0; self.regime = regime; self.prev = None
-        self.storeys = 0; self.level = 0; self.tail_sub = None; self.leaf_level = None
-        self.fresh = False
+    def __init__(self):
+        self.cols = []
+        self.moved = {}
+        self.next_index = {}
 
-    def spent(self):
-        """Has the last leaf used up the regime's own leaf on a different level?"""
-        u = self.prev; v = self.regime
-        return (v is not None and u is not None and cmp_ord(u, v) != 0
-                and bool(suffix(v)) and leaf_y(u) == leaf_y(v))
+    def _rung(self, x, target):
+        """Deepest z0 ancestor with a smaller index, and the units still to add."""
+        value = _index_term(target)
+        n = len(self.cols)
+        ev = Ev2(self.cols + [(x, 1, 0)])
+        i = ev.par(0, n)
+        while i is not None:
+            if self.cols[i][2] == 0:
+                try:
+                    prefix = ev.v(i)
+                except terms.Cycle:
+                    # This candidate depends on the unfinished digit itself.
+                    pass
+                else:
+                    if prefix < value:
+                        # Ordinal left subtraction drops the common leading
+                        # summands. A smaller residual prefix is absorbed.
+                        rest = units(target)
+                        k = 0
+                        while (prefix and k < len(rest)
+                               and terms.head(prefix) == _index_term(((rest[k], 1),))):
+                            k += 1
+                            prefix = prefix[2]
+                        return i, rest[k:]
+            i = ev.par(0, i)
+        raise Unsupported("no lower rung for the subscript")
 
-    def last_storey(self):
-        """Where the last storey of the matrix starts: its last level column, or 0 when
-        the matrix has none and is therefore one storey."""
-        cols = self.cols
-        par, _ = _forest(cols)
-        lv = [i for i in range(1, len(cols)) if _is_level(cols, par, i)]
-        return lv[-1] if lv else 0
+    def _implicit(self, target):
+        """Will an ordinary continuation already name the requested level?
 
-    def copy_storey(self, ax):
-        """Lay copies of the last storey until one sub-unit is left.
-
-        Each copy lifts the previous one (its final leaf keeps the level it names) and drops
-        its last sub-unit, so a subscript that is uncountable several times over descends one
-        sub-unit per copy; the add unit the loop then writes is the last step.
+        A dummy sibling triggers the ancestor case of the upgrade rule.
+        Only the current leaf's index is read, never the root's output.
         """
-        cols = self.cols
-        i0 = self.last_storey()
-        z0 = [j for j in range(i0, len(cols)) if cols[j][2] == 0]
-        src = cols[i0:z0[-1] + 1]
-        while True:
-            dx = ax - src[0][0]
-            seg = [(c[0] + dx, c[1] + 1, c[2]) for c in src]
-            seg[-1] = (seg[-1][0], src[-1][1], seg[-1][2])   # the leaf keeps its level
-            self.st = len(cols); cols += seg
-            self.storeys += 1; self.prev = None
-            zs = [j for j in range(len(seg)) if seg[j][2] == 0]
-            if len(zs) <= 3:                                 # sub-units left in the copy
-                one = len(zs) - 1 == 1
-                # a copy that still holds more than one sub-unit is an extra storey, so
-                # the leaf naming the regime sits one deeper than the copy's own leaf, and
-                # that copy's last sub-unit is the level's upgrade suffix
-                self.leaf_level = seg[-1][1] + (0 if one else 1)
-                if not one and len(zs) >= 2: self.tail_sub = seg[zs[-2] + 1:]
-                return len(zs) - 1
-            src = seg[:zs[-2] + 1]                          # drop the last sub-unit
-            src = seg[:zs[-2] + 1]                          # drop the last sub-unit
-            ax = last_root_plain(cols)[1] + 1
+        n = len(self.cols) - 1
+        ev = Ev2(self.cols + [(self.cols[n][0], 0, 0)])
+        try:
+            return ev.v(n) == _index_term(target)
+        except terms.Cycle:
+            return False
 
-    def lay_storey(self, y=None):
-        seg = storey(self.cols[self.st:], self.cols[-1][1] if y is None else y)
-        self.st = len(self.cols); self.cols += seg; self.prev = None; self.storeys += 1
-        self.fresh = True                        # it serves the rest of this add unit
+    def _replay(self, i, n, step):
+        """Copy [i,n) under a new anchor, leaving n for the caller to fill."""
+        length = n - i
+        while n in self.moved:
+            n = self.moved[n]
+        i = n - length
+        start = len(self.cols)
+        for j in range(i, n):
+            x, y, z = self.cols[j]
+            # Absolute references outside this row-1 subtree keep their y.
+            rise = int(is_ancestor(self.cols, 1, i, j))
+            self.cols.append((x + step, y + rise, z))
+            # Preserve the first link if a later, longer copy includes
+            # this position and its copy. Follow the links in time order.
+            self.moved.setdefault(j, start + (j - i))
+        self.moved[n] = len(self.cols)
+        return start, self.cols[n][0] + step
 
-def place_units(cols, alpha, level, root_x, regime=None):
-    """Lay alpha's add units out after cols, starting at the given level and root x.
+    def _level(self, x, target, more):
+        """Write a leaf, then its upgrade and any copies needed to continue."""
+        i, rest = self._rung(x, target)
+        active = i < more
+        if more in self.next_index:
+            base, following = self.next_index[more]
+            active = i < base or (i <= more and following > _index_term(target))
+        dx = dy = 0
+        for k, exponent in enumerate(rest):
+            final = k == len(rest) - 1
+            px, py, _ = self.cols[i]
+            n = len(self.cols)
+            self.cols.append((x, py + 1, 0))
+            if final and active and self._implicit(target):
+                break
+            # A successor needs no explicit marker. For an infinite
+            # summand the marker is a complete unit, including its digits.
+            step = 1
+            if exponent:
+                step = 2
+                sx, sy = self._body(ato(exponent), px + 1, py + 1,
+                                    more if final else self.CONTINUE)
+                dx += sx
+                dy += sy
+            if final and not active:
+                break
+            i, x = self._replay(i, n, step)
+            dx += step
+            dy += 1
+            if final:
+                # Keep this level. For a nonfinal replay the next iteration
+                # instead advances one rung from the copied anchor.
+                self.cols.append((x, self.cols[i][1], 0))
+        return dx, dy
 
-    Three things interrupt the plain loop, all of them in a limit regime, and all of them
-    storeys -- lifted copies of the matrix so far (of the last storey, once there is one):
-      * a leaf only reaches as deep as the regime's own leaf, so naming a level whose leaf
-        is deeper takes one storey per extra step;
-      * once a leaf has named a level that shares the regime's leaf, the ladder is spent
-        and the next add unit needs a fresh one;
-      * the same holds between the digits of one add unit.
-    """
-    ctx = Ctx(list(cols), regime)
-    cols = ctx.cols
-    skip = 0
-    if regime is not None and lvl(regime) is not None:
-        # an uncountable subscript: the level is named by a copy of the base's last
-        # storey, not by a plain add unit. When that copy is already down to one sub-unit
-        # it IS the first add unit, so the loop starts at the second.
-        skip = 1 if ctx.copy_storey(root_x + 1) == 1 else 0
-        level, root_x = last_root_plain(cols)
-    prev0 = False; first = True
-    for b in units(alpha)[skip:]:
-        beta = ato(b)
-        ctx.fresh = False                        # each add unit starts with a fresh check
-        laid = not first and ctx.spent()
-        if laid:
-            ctx.lay_storey()
-            level, root_x = last_root_plain(cols)
-            prev0 = False
-        if beta == ZERO and prev0:
-            tx, ty, _ = cols[-1]; cols.append((tx + 1, ty + 1, 0))
-        elif beta == ZERO:
-            cols += [(root_x + 1, level, 0), (root_x + 2, level + 1, 0)]
-            ctx.prev = None
-        else:
-            ax = root_x + 1
-            x0, y = ax + 1, level + 1
-            ctx.level = level
-            cols += [(ax, level, 0), (x0, y, 1)]             # anchor and z1 root
-            for i, e in enumerate([e for e, c in pred_beta(beta) for _ in range(c)]):
-                if i and not ctx.fresh and ctx.spent():      # the ladder is spent mid-unit
-                    ctx.lay_storey()
-                    y, x0 = last_root_plain(cols)
-                    ctx.level = y - 1
-                cols.append((x0 + 1, y, 1))
-                block(ato(e), x0 + 2, y - 1, False, ctx)
-            root_x = x0
-        level += 1
-        prev0 = (beta == ZERO)
-        if beta != ZERO: ctx.prev = unit_tail_level(beta)
-        if (ctx.prev is not None and regime is not None and lvl(regime) is None
-                and not laid and cmp_ord(ctx.prev, regime) < 0):
-            dy = leaf_y(ctx.prev) - leaf_y(regime)
-            if dy > 0:                           # the leaf cannot reach that deep here
-                cols[-1] = (cols[-1][0], leaf_y(regime), cols[-1][2])
-                for k in range(1, dy + 1):
-                    ctx.lay_storey(leaf_y(regime) + k)
-                level, root_x = last_root_plain(cols)
-                prev0 = False
-        first = False
-    return ctx
+    @staticmethod
+    def _residual(v, t):
+        """Left difference d with v+d=t, given v < t."""
+        for e in units(v):
+            if cmp_exp(t[0][0], e) > 0:
+                break  # The leading summand absorbs the rest of v.
+            t = lsub(e, t)
+        return t
 
-def last_root_plain(cols):
-    """(level, root x) of the last add unit's z1 root, for a continuation that hangs one
-    step below that root."""
-    par, _ = _forest(cols)
-    i = max(j for j in range(len(cols))
-            if cols[j][2] == 1 and (par[j] is None or cols[par[j]][2] == 0))
-    return cols[i][1], cols[i][0]
+    @staticmethod
+    def _cardinal_products(arg):
+        """Products Omega_t * omega^Y with a countable exponent Y."""
+        return all(lead_atom(e) and lead_atom(e)[0] == 'W' and not lvl(strip(e))
+                   for e, _ in arg)
 
-def last_root(cols):
-    """(level, anchor x) for the add unit that continues the base matrix cols.
+    def _with_child(self, i):
+        """Read a collapse anchor with an ordinary child already present."""
+        x, y, _ = self.cols[i]
+        return Ev2(self.cols + [(x + 1, y + 1, 0)])
 
-    The last add unit's z1 root is the last z1 column whose x parent is a z0 column (a
-    digit's parent is the root, which is z1). The next anchor takes the root's own x when
-    that unit is complete -- when a leaf closes the base -- and the next x when the base
-    trails off in markers or digits.
-    """
-    par, _ = _forest(cols)
-    i = max(j for j in range(len(cols))
-            if cols[j][2] == 1 and (par[j] is None or cols[par[j]][2] == 0))
-    return cols[i][1], cols[i][0] + (0 if cols[-1][2] == 0 else 1)
+    def _copy_siblings(self, i, prior, step):
+        """Lift the preceding siblings into a shared subscript prefix."""
+        prefix = self.cols[i:i + 1 + prior]
+        par = _forest(prefix)[0]
+        ev = Ev2(self.cols)
+        for p in range(i + 1, i + 1 + prior):
+            x, y, z = self.cols[p]
+            # An ordinary leaf under a digit that points straight back
+            # to i keeps its index. An upgraded one carries its marker.
+            relative = (_relative(prefix, par, p - i)
+                        or ev.upg(p) is not None or y > self.cols[i][1] + 1)
+            rise = int(relative and is_ancestor(self.cols, 1, i, p))
+            self.cols.append((x + step, y + rise, z))
 
-def is_psi_level(alpha):
-    """alpha = psi_{Omega_u}(X) written with a cardinal index: (u, X), else None.
+    def _resume_path(self, origin, i, target, path):
+        """Return to the latest copy whose index precedes the next target."""
+        ev = self._with_child(i)
+        while i > origin and (self.cols[i][2] or ev.v(i) >= target):
+            i = ev.par(0, i)
+        prefix = ev.v(i)
+        while prefix and terms.head(prefix) == terms.head(target):
+            prefix, target = prefix[2], target[2]
+        length = 0
+        while target:
+            length += 1
+            target = target[2]
+        return i, path[-length:]
 
-    The sheet writes psi_a(b) with a the cardinal itself, so such a collapse lands just
-    above Omega_u and is written inside the level-u unit rather than as a new one.
-    """
-    if len(alpha) != 1 or alpha[0][1] != 1: return None
-    a = alpha[0][0]
-    if not (is_atom(a) and a[0] == 'psi' and a[1] != ZERO): return None
-    u = lvl(a)
-    return (u, a[2]) if cmp_ord(u, a[1]) != 0 else None
+    def _trailing_marker(self, i, e):
+        """Can a nonempty argument reuse the preceding upgrade marker?"""
+        ev = Ev2(self.cols)
+        if not ev.children[i]:
+            return False
+        j = ev.children[i][-1]
+        if j not in ev.upgs or not ev.topped(j):
+            return False
+        target = terms.add(ev.v(i), _index_term(((e, 1),)))
+        return ev.v(j) == target
+
+    def _paths(self, i, paths, tails, more):
+        """Share nonterminal units and attach each tail to its final root."""
+        base = i
+        targets = []
+        if len(paths) > 1:
+            prefix = self._with_child(i).v(i)
+            for path in paths:
+                target = prefix
+                for exponent in path:
+                    target = terms.add(target, _index_term(((exponent, 1),)))
+                targets.append(target)
+        pos = 0
+        while pos < len(paths):
+            # A copy lifted for an earlier sibling may be too high for
+            # this one. Recompute its address from the original anchor.
+            if base != i:
+                i, paths[pos] = self._resume_path(base, i, targets[pos], paths[pos])
+            e = paths[pos][0]
+            end = pos + 1
+            descend = len(paths[pos]) > 1
+            if descend:
+                while end < len(paths):
+                    level, rest = (self._resume_path(base, i, targets[end], paths[end])
+                                   if base != i else (i, paths[end]))
+                    if level != i or len(rest) == 1 or rest[0] != e:
+                        break
+                    paths[end] = rest
+                    end += 1
+            origin = i
+            follows = more
+            if end < len(paths):
+                # Only a strictly higher next index requires a replay
+                # at this anchor or an earlier copy of it. Ancestors
+                # before the entire group always see continuation.
+                self.next_index[i] = (base, targets[end])
+                follows = i
+            x, y, _ = self.cols[i]
+            start = len(self.cols)
+            prior = start - i - 1
+            if e and not (tails[pos] and not descend and self._trailing_marker(i, e)):
+                bound = self.CONTINUE if descend or tails[pos] else follows
+                self._body(ato(e), x + 1, y + 1, bound)
+                while self.moved.get(i, -1) >= start:
+                    i = self.moved[i]
+                x, y, _ = self.cols[i]
+            if not e or descend:
+                step = 2 if e else 1
+                j = len(self.cols)
+                self.cols.append((x + step, y + 1, 0))
+            if descend:
+                self._copy_siblings(i, prior, step)
+                self._paths(j, [p[1:] for p in paths[pos:end]], tails[pos:end], follows)
+            elif tails[pos]:
+                self._block(tails[pos], x + 2, follows)
+            if descend or tails[pos]:
+                while self.moved.get(i, -1) >= start:
+                    i = self.moved[i]
+            pos = end
+            if pos < len(paths):
+                del self.next_index[origin]
+                if i != origin:
+                    # The bound is exclusive. Follow the last included
+                    # column if the preceding group moved it.
+                    while more - 1 in self.moved:
+                        more = self.moved[more - 1] + 1
+
+    def _argument(self, v, arg, x, y, more):
+        """Write the children of a collapse column (x,y,0) at level v.
+
+        For Omega_t with t > v, use the residual subscript d with v+d=t.
+        The collapse column already serves as the first anchor. Nested
+        cardinals then use the same upgrade and replay as outer units.
+        """
+        t = lvl(arg)
+        if t and cmp_ord(v, t) < 0:
+            if (self._cardinal_products(arg) and cmp_ord(v, lvl(arg[-1][0])) < 0
+                    and sum(c for _, c in arg) > 1):
+                exponents = units(arg)
+                paths = [units(self._residual(v, lvl(e))) for e in exponents]
+                tails = [strip(e) for e in exponents]
+                i = len(self.cols) - 1
+                return self._paths(i, paths, tails, min(i, more))
+            if len(arg) == 1 and arg[0][1] == 1 and lead_atom(arg) == Om(t):
+                residual = self._residual(v, t)
+                # Omega_t * omega^tail has its argument under the last
+                # unit's root, even when that root is followed by digits.
+                tail = strip(arg[0][0])
+                # An outer continuation cannot change markers anchored
+                # within this collapse. A child of the last root can.
+                bound = min(more, len(self.cols) - 1)
+                root = self._units(residual, x, y, True, self.CONTINUE if tail else bound)
+                if tail:
+                    self._block(tail, root + 1, bound)
+                return
+        block(arg, x + 1, y, True, self.cols)
+        if not more:
+            self._close_argument(arg, True, v)
+
+    def _block(self, gamma, x, more):
+        dx = dy = 0
+        summands = units(gamma)
+        for i, e in enumerate(summands):
+            v = lvl(e)
+            atom = lead_atom(e)
+            if atom and is_card_psi(atom):
+                v = _pred_level(v)
+            follows = self.CONTINUE if i + 1 < len(summands) else more
+            if not v:
+                if is_atom(e) and e[0] == 'psi':
+                    arg = e[2]
+                    if self._cardinal_products(arg) or (len(arg) == 1 and arg[0][1] == 1
+                                                and lead_atom(arg)[0] == 'W'):
+                        # A countable collapse starts its own level-zero
+                        # ladder. Resume below the last root, not its digit.
+                        self.cols.append((x, 0, 0))
+                        self._argument(ZERO, arg, x, 0, 0)
+                    else:
+                        self.cols.extend(block(lower(((e, 1),)), x))
+                else:
+                    block(((e, 1),), x, ctx=self.cols)
+                    if not follows:
+                        self._close_argument(((e, 1),), False, None)
+                continue
+            rest = strip(e)
+            sx, sy = self._level(x, v, self.CONTINUE if rest else follows)
+            x += sx
+            dx += sx
+            dy += sy
+            if rest:
+                if atom[0] == 'psi':
+                    # Replaying the collapse column itself (or a later
+                    # anchor) moves its digits, not its outer siblings.
+                    # Only replays including the preceding column shift
+                    # the caller's coordinates.
+                    prev = len(self.cols) - 2
+                    self._argument(v, rest, x, self.cols[-1][1], follows)
+                    current = prev
+                    while current in self.moved:
+                        current = self.moved[current]
+                    sx = self.cols[current][0] - self.cols[prev][0]
+                    sy = self.cols[current][1] - self.cols[prev][1]
+                else:
+                    sx, sy = self._block(rest, x + 1, follows)
+                x += sx
+                dx += sx
+                dy += sy
+        return dx, dy
+
+    def _close_argument(self, gamma, arg, level):
+        """An embedded collapse can end in a limit leaf of its own."""
+        v = _leaf_tail(gamma, arg, level)
+        if v:
+            self.cols = append_suffix(self.cols, v)
+
+    def _body(self, beta, x, y, more):
+        dx = dy = 0
+        self.cols.append((x, y, 1))
+        digits = units(pred_beta(beta))
+        for i, e in enumerate(digits):
+            self.cols.append((x + dx + 1, y + dy, 1))
+            follows = self.CONTINUE if i + 1 < len(digits) else more
+            sx, sy = self._block(ato(e), x + dx + 2, follows)
+            dx += sx
+            dy += sy
+        return dx, dy
+
+    def _units(self, alpha, x, y, anchored, more):
+        """Return the final root's depth, accounting for inserted storeys."""
+        summands = units(alpha)
+        for i, e in enumerate(summands):
+            if not anchored:
+                self.cols.append((x + 1, y, 0))
+            x += 1 if anchored else 2
+            y += 1
+            if e:
+                follows = self.CONTINUE if i + 1 < len(summands) else more
+                sx, sy = self._body(ato(e), x, y, follows)
+                x += sx
+                y += sy
+            else:
+                self.cols.append((x, y, 0))
+            anchored = not e
+        return x
+
+    def build(self, alpha):
+        self._units(alpha, -1, 0, False, 0)
+        return self.cols
+
 
 def M_psi_level(u, X):
-    """M(psi_{Omega_u}(X)): M(Omega_u) with its leaf dropped one level -- the collapse --
-    and the argument written below it."""
-    base = M_Omega(u)
-    y0 = base[-1][1]
-    cols = base[:-1] + [(base[-1][0], y0 - 1, base[-1][2])]
-    x = base[-1][0] + 1
-    w = lvl(X)
-    if w is None: raise Unsupported('a countable psi argument')
-    if cmp_ord(w, u) == 0:
-        return cols + [(x, y0, 0)]               # the argument is the level itself
-    return append_suffix(cols + write_level(w, x, y0 - 1, True, M(u), cols), w)
+    """M of a collapse with sheet subscript Omega_u."""
+    return M(_cnf_psi(ato(Om(u)) if u else ONE, X))
+
 
 def M(alpha):
     """alpha -> the standard form of psi_0(Omega_alpha).
 
-    Below Omega_1 the add units are laid out from (0,0,0). Otherwise they are laid out on
-    top of M(Omega_v), starting at its last z1 root. alpha = Omega_v itself is that base,
-    which M_Omega builds by writing the subscript v as a chain of level columns.
+    Use direct insertion for a single cardinal. For arithmetic, the
+    upgrade and replay rules build the base while placing the first unit.
     """
     v = lvl(alpha)
-    pl = is_psi_level(alpha) if v is not None else None
-    if pl is not None:
-        return M_psi_level(*pl)
-    if v is None:
-        ctx = place_units([], alpha, 0, -1)
-    elif alpha == ato(Om(v)):                # alpha = Omega_v itself: the base
+    if v is not None and alpha == ato(Om(v)):
         return M_Omega(v)
-    else:
-        base = M_Omega(v)
-        y, ax = last_root(base)
-        ctx = place_units(base, alpha, y, ax - 1, v)
-    t = tail_level(alpha)                    # the upgrade effect, if a leaf ends the matrix
-    return (append_suffix(ctx.cols, t, ctx.storeys, ctx.tail_sub)
-            if t is not None else ctx.cols)
+    return _Units().build(alpha)
 
 def Many(t):
     """M(alpha) for the string t; None when it does not parse."""
@@ -1286,15 +1442,16 @@ def _forest(cols):
 def _is_level(cols, par, i):
     """Is this a level column (an anchor or a +1 marker)? Omega leaves and psi_0 nodes
     are excluded."""
-    x, y, z = cols[i]
-    if z != 0 or y < 1: return False
+    if cols[i][2] != 0 or cols[i][1] < 1: return False
+    # A digit's *entire* argument is an OT embedding. A z0 column inside
+    # that subtree can have another positive z0 column as its parent.
     p = par[i]
-    if p is None: return True
-    if cols[p][2] == 0:
-        # a parent that is a psi_0 node (a z0 column with y=0, other than the root)
-        return not (p != 0 and cols[p][1] == 0)
-    gp = par[p]
-    return gp is None or cols[gp][2] == 0        # parent is a root -> level; a digit -> leaf
+    while p is not None:
+        gp = par[p]
+        if gp is not None and cols[p][2] == 1 and cols[gp][2] == 1:
+            return False
+        p = gp
+    return True
 
 def _relative(cols, par, i):
     """Does this column's row-1 entry track the unit level (so that embedding the matrix
@@ -1304,6 +1461,8 @@ def _relative(cols, par, i):
 def M_Omega(v):
     """M(Omega_v): insert B's tail below every level column of M(v) and drop a trailing
     level column."""
+    if not v:
+        return M(ONE)
     cols = M(v)
     par, kids = _forest(cols)
     lev = {i for i in range(len(cols)) if _is_level(cols, par, i)}
@@ -1322,6 +1481,8 @@ def M_Omega(v):
 
 def M_Omega_fin(v):
     """The closed form for finite v (agrees with M_Omega): B ++ L(B) ++ ... ++ L^{v-1}(B)."""
+    if v == 0:
+        return M(ONE)
     out = []
     for k in range(v): out += lift(BASE_B, k)
     return out
@@ -1331,37 +1492,25 @@ def mat(s):
     cs = [tuple(int(v) for v in x.split(',')) for x in re.findall(r'\((\d+(?:,\d+)*)\)', s)]
     return [c + (0,) * (3 - len(c)) for c in cs]
 
-# Rows whose label and matrix do not agree. The orbit-law audit (M(alpha)[n] = M(alpha_n),
-# expanding a trusted neighbouring row) sides with the builder on all of them, but the
-# orbit law is itself empirical, so these are mismatches, not proven errata.
-# Rows whose own matrix yaBMS calls non-standard, so they cannot be a standard form's
-# entry. run_standard re-derives the list; the builder is measured on the rest.
-SHEET_NONSTANDARD = {
-    '2755', '2756', '2757', '3481', '3482', '3953', '4306', '4307', '4308',
-    '4499', '4519', '4520', '4521', '4522', '4523', '4524', '4525', '4526', '4527',
-    '4528', '4529', '4530', '4531', '4532', '4533', '4534', '4535',
-}
-
-KNOWN_MISMATCH = {}   # the sheet rows 1947/2113/2131/2133/2532/2723/3439/3452/3453 were fixed in the xlsx (column I)
-
 def rows():
     tsv = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'omega_alpha_rows.tsv')
-    for L in open(tsv):
-        p = L.rstrip('\n').split('\t')
-        if p[0] != 'row': yield p
+    with open(tsv, encoding='utf-8') as source:
+        for line in source:
+            p = line.rstrip('\n').split('\t')
+            if p[0] != 'row': yield p
 
 def group(alpha):
     return ('Omega_v arithmetic' if 'W_' in alpha else
             'Omega_1 arithmetic' if 'W' in alpha else 'alpha < Omega_1')
 
-BMS = os.path.expanduser('~/code/yaBMS/c/bms')
+BMS = os.environ.get('BMS', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'bms'))
 
 def run_standard(built):
     """Second opinion from yaBMS: every matrix the builder writes has to be a standard
     form. Skipped when the bms binary is not built."""
     import subprocess
     if not os.path.exists(BMS): return
-    ok = ng = 0; bad = []; stale = []
+    ok = ng = 0; bad = []; nonstandard = []
     for row, alpha, agrees, cols in built:
         m = ''.join('(%d,%d,%d)' % c for c in cols)
         v = subprocess.run([BMS, '-s', m], capture_output=True, text=True).stdout.strip()
@@ -1372,17 +1521,16 @@ def run_standard(built):
     print('yaBMS standard check: %d standard / %d not (of the built matrices)' % (ok, ng))
     for r, a in bad:
         print(' non-standard row %s a=%s' % (r, a))
-    for p in rows():                             # keep SHEET_NONSTANDARD honest
+    for p in rows():
         v = subprocess.run([BMS, '-s', p[3]], capture_output=True, text=True).stdout.strip()
-        if (v == '0') != (p[0] in SHEET_NONSTANDARD): stale.append(p[0])
-    if stale: print(' SHEET_NONSTANDARD is out of date at rows: %s' % ' '.join(stale))
+        if v == '0': nonstandard.append(p[0])
+    print('yaBMS non-standard sheet matrices: %d' % len(nonstandard))
 
 def run_check():
     from collections import Counter
-    ok = Counter(); ng = Counter(); skip = Counter(); uns = Counter(); known = 0
+    ok = Counter(); ng = Counter(); skip = Counter(); uns = Counter()
     bad = []; built = []
     for p in rows():
-        if p[0] in SHEET_NONSTANDARD: continue   # not a standard form: nothing to match
         g = group(p[1])
         try:
             a = parse(p[1])
@@ -1395,7 +1543,6 @@ def run_check():
             uns[g] += 1; continue
         built.append((p[0], p[1], got == mat(p[3]), got))
         if got == mat(p[3]): ok[g] += 1
-        elif p[0] in KNOWN_MISMATCH: known += 1
         else:
             ng[g] += 1
             if len(bad) < 8: bad.append((p[0], p[1], mat(p[3]), got))
@@ -1403,9 +1550,8 @@ def run_check():
         print('%-20s %4d match / %3d mismatch / %3d unsupported / %3d unparsed'
               % (g, ok[g], ng[g], uns[g], skip[g]))
     print('%-20s %4d match / %3d mismatch / %3d unsupported / %3d unparsed'
-          ' (+%d known mismatch, %d sheet rows non-standard)'
           % ('total', sum(ok.values()), sum(ng.values()), sum(uns.values()),
-             sum(skip.values()), known, len(SHEET_NONSTANDARD)))
+             sum(skip.values())))
     for r, t, w, g in bad:
         print(' row %s a=%s' % (r, t))
         print('   sheet:', ''.join('(%d,%d,%d)' % c for c in w))

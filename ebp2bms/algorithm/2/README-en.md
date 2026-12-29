@@ -2,15 +2,15 @@
 
 [← Back](../../../README.md) | [Japanese](README.md) | [English](README-en.md) | [α < ε₀](../1/README-en.md) | [ε₀ ≤ α < Λ](README-en.md)
 
-The general formula that builds the standard form of the trio sequence system (the z<2
-fragment) corresponding to $`\psi_0(\Omega_\alpha)`$, for $`\varepsilon_0 \le \alpha \lt \Lambda`$ ($`\Lambda`$ is the least $`\Omega`$ fixed point).
+For $`\varepsilon_0\le\alpha\lt\Lambda`$ such that $`\psi_0(\Omega_\alpha)`$ is a standard term, this algorithm constructs the corresponding standard trio sequence $`M(\alpha)`$ directly from add units. Here $`\Lambda`$ is the least $`\Omega`$ fixed point.
+
+The direct construction has been checked on finite families. Its correctness over the full domain remains unproved. The tests use the [prefix-search inverse](../../proof/en/translation.md), whose correspondence has been proved on the full domain.
 
 The matrices themselves are in the [table](../../sheet/2/README-en.md).
 
 The grammar is **the same** as in the [α < ε₀ page](../1/README-en.md); only the contents of the exponent slot change.
-Write $`\alpha = \sum_i \omega^{\beta_i}`$, $`1 + \beta_i' = \beta_i`$,
-$`\beta_i' = \sum_j \omega^{\gamma_{ij}}`$ as a two-level CNF and lay the summands out as
-add units.
+Write $`\alpha = \sum_i \omega^{\beta_i}`$. For each $`\beta_i\gt0`$, use $`1 + \beta_i' = \beta_i`$ and
+$`\beta_i' = \sum_j \omega^{\gamma_{ij}}`$ to form a two-level CNF. Lay out the summands as additive units.
 
 ```math
 M(\alpha) = U_1 +\!\!+ U_2 +\!\!+ \cdots +\!\!+ U_m .
@@ -60,7 +60,7 @@ With $`1 + \beta' = \beta`$ and $`\beta' = \omega^{\gamma_1} + \cdots + \omega^{
 
 ### OT embedding (exponentiation and collapse)
 
-Read $`\gamma`$ as a term of Buchholz's ordinal notation and copy it into columns as is.
+First consider the case where the only fixed point used as an atom in $`\gamma`$ is $`\varepsilon_0`$. Rule 1 below extends this to general atoms.
 For each summand $`\omega^\delta`$ place a $`\psi_0`$ node $`(x,0,0)`$ and write its
 argument $`\mathrm{arg}(\delta)`$ as its row-0 children:
 
@@ -74,14 +74,13 @@ argument $`\mathrm{arg}(\delta)`$ as its row-0 children:
 \mathrm{arg}(\delta,\ x) = \begin{cases}
 \varepsilon & (\delta = 0)\cr
 (x,\ 1,\ 0) +\!\!+ \mathrm{B}(\delta \ominus \varepsilon_0,\ x)
-  & (\delta = \varepsilon_0 + \delta')\cr
-\mathrm{B}(\delta,\ x) & (\text{otherwise})
+  & (\delta = \varepsilon_0 + \delta',\quad \delta'\lt\varepsilon_0\cdot\omega)\cr
+\mathrm{B}(\delta,\ x) & (0\lt\delta\lt\varepsilon_0\text{ or the first summand exceeds }\varepsilon_0)
 \end{cases}
 ```
 
 The second clause is the **uncollapse**. For $`\delta \lt \varepsilon_0`$ we have
-$`\omega^\delta = \psi_0(\delta)`$, so the argument is just $`\delta`$; but for
-$`\delta \ge \varepsilon_0`$, $`\omega^\delta`$ is not $`\psi_0(\delta)`$. Since
+$`\omega^\delta = \psi_0(\delta)`$, so the argument is just $`\delta`$. A leading summand of $`\varepsilon_0`$ calls for a different argument. Since
 $`\varepsilon_0 = \psi_0(\Omega_1)`$ and
 $`\varepsilon_0 \cdot \omega = \omega^{\varepsilon_0+1} = \psi_0(\Omega_1+1)`$, the rule
 **turns the leading $`\varepsilon_0`$ of the argument back into an $`\Omega_1`$ leaf
@@ -122,15 +121,21 @@ over unchanged once the atoms are widened to two families**. Implementation:
 | $`\Omega_v`$ | the $`v`$-th uncountable cardinal |
 | $`\psi_v(X)`$ | a collapse value ($`\varepsilon_0 = \psi_0(\Omega_1)`$ is the special case) |
 
-Both are fixed points of $`x \mapsto \omega^x`$, so CNF cannot take them apart; they sit in
-an exponent slot as a single symbol. The $`v`$ with
-$`\Omega_v \le \alpha \lt \Omega_{v+1}`$ is the **level** $`\mathrm{lvl}(\alpha)`$ of
-$`\alpha`$ (fixed by the leading exponent alone; no level means countable).
+At index $`0`$ use $`\Omega_0=\psi_0(0)=1`$.
+
+Before treating a collapse as an atom, split $`X=H+L`$. Take the leading summands at least $`\Omega_{v+1}`$ as $`H`$, leaving $`L\lt\Omega_{v+1}`$.
+
+- If $`H\ne0`$, write $`\psi_v(X)=\omega^{\psi_v(H)+L}`$ and treat $`\psi_v(H)`$ as an atom.
+- If $`H=0`$ and $`v\gt0`$, write $`\psi_v(X)=\omega^{\Omega_v+L}`$.
+- If $`H=v=0`$, write $`\psi_0(X)=\omega^L`$.
+
+Both $`\Omega_v`$ for $`v\gt0`$ and the atom $`\psi_v(H)`$ above are fixed points of $`x\mapsto\omega^x`$. Drop the outer power when its exponent is a single atom. For example, $`\omega^3\cdot\Omega_1=\omega^{3+\Omega_1}=\Omega_1`$.
+The **level** of $`\alpha`$ is the $`v\gt0`$ satisfying $`\Omega_v\le\alpha\lt\Omega_{v+1}`$. Countable terms have no level.
 
 ### The base $`M(\Omega_v)`$
 
-When $`\alpha`$ is uncountable no $`\psi_0`$ node is raised, and the matrix is built out of
-$`B = (0,0,0)(1,1,1)(2,1,1)(3,1,0) = M(\Omega_1)`$ as its unit. With the lift
+For $`\alpha=\Omega_v`$ with $`v\gt0`$, the first leaf has positive level. The basic block is
+$`B = (0,0,0)(1,1,1)(2,1,1)(3,1,0) = M(\Omega_1)`$. With the lift
 $`\mathrm{L}(x,y,z) = (x{+}1,\ y{+}1,\ z)`$, **finite $`v`$** closes up:
 
 ```math
@@ -139,28 +144,32 @@ M(\Omega_v) = B +\!\!+ \mathrm{L}(B) +\!\!+ \mathrm{L}^2(B) +\!\!+ \cdots +\!\!+
 
 so one cardinal successor is one lift.
 
-General $`v`$ is built by **insertion** into $`M(v)`$. Read $`M(v)`$ as a row-0 forest and
-call a column a **level column** when $`z = 0`$, $`y \ge 1`$ and its row-0 parent is
+For general $`v`$, insert columns into $`M(v)`$. In its row-0 forest, a **digit** is a column with $`z=1`$ whose parent also has $`z=1`$.
 
-- absent or a z0 column (but not a $`\psi_0`$ node other than the root anchor — that is an
-  $`\Omega`$ leaf), or
-- a z1 column that is a **root** (parent z0); if the parent is a **digit** it is an
-  $`\Omega`$ leaf instead.
-
-That is, the anchors and the $`{+}1`$ markers. Then
+- A **level column** has $`z=0`$, $`y\ge1`$ and no digit among its ancestors.
+- The entire subtree under a digit embeds its argument, so exclude all descendants of digits.
 
 1. if the last column of $`M(v)`$ is a level column, drop it;
 2. under the root anchor and under every remaining level column $`c`$, insert the tail of
    $`B`$, namely $`(1,1,1)(2,1,1)(3,1,0)`$, with $`y`$ lifted by $`c_y`$;
 3. write out row-0 depth as $`x`$.
 
-For finite $`v`$ this is machine-checked against the closed form above ($`v = 1,\dots,6`$).
-Of the 132 sheet rows with $`\alpha = \Omega_v`$ exactly, **124 agree** (including nested
-subscripts up to $`\Omega_{\Omega_{\Omega_\Omega}}`$).
+For finite subscripts we checked agreement with the closed form for $`v=1,\ldots,6`$.
+
+For instance, let $`v=\psi_0(\Omega_2)`$. Then
+
+```math
+\begin{aligned}
+M(v)&=(0,0,0)(1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,2,0),\cr
+M(\Omega_v)&=B\, (1,1,1)(2,1,1)(3,0,0)(4,1,0)(5,2,0).
+\end{aligned}
+```
+
+Keep the final $`(5,2,0)`$ because it descends from the digit $`(2,1,1)`$. The old rule deleted it and produced the same matrix as $`M(\Omega_{\varepsilon_0})`$. With subscript $`v+1`$, this column still receives no copy of the tail of $`B`$.
 
 Rules 1-10 below are how a general $`\alpha`$ containing $`\Omega_v`$ is written.
 
-### Rule 1: row 1 is a copy of row 0 one storey up
+### Rule 1. Row 1 is a copy of row 0 one storey up
 
 An add term $`\omega^\delta`$ becomes **one column** whose children spell the remainder:
 
@@ -183,227 +192,177 @@ $`\Omega`$ → $`(x,1,0)`$, $`\Omega\cdot2`$ → $`(x,1,0)(x,1,0)`$,
 $`\Omega^2 = \omega^{\Omega\cdot2}`$ → $`(x,1,0)(x{+}1,1,0)`$,
 $`\Omega^\Omega`$ → $`(x,1,0)(x{+}1,1,0)(x{+}2,1,0)`$.
 
-### Rule 2: $`\alpha \ge \Omega_v`$ stacks on top of $`M(\Omega_v)`$
+### Rule 2. Write the add units from left to right
 
-```math
-M(\alpha) = M(\Omega_v) +\!\!+ \big[\,U_1 +\!\!+ U_2 +\!\!+ \cdots\,\big]
-\qquad (v = \mathrm{lvl}(\alpha),\ \alpha \neq \Omega_v)
-```
+- Start with $`(r,h)=(-1,0)`$. Here $`r`$ is the depth of the previous root and $`h`$ the height of the current anchor.
+- For the summand $`\omega^\beta`$, write $`(r+1,h,0)`$. Skip this column if the previous summand was $`1`$, since its last column doubles as an anchor.
+- Place the root at $`(r+2,h+1,1)`$, using $`x=r+1`$ if the anchor was skipped. For $`\beta=0`$, change the root's $`z`$ to $`0`$. Otherwise use the opening rules to write each digit and its argument.
+- Each copy in rule 6 shifts subsequent coordinates. Update $`(r,h)`$ to the coordinates of the current copy of the new root.
 
-The add units are laid out exactly as above; only the initial state comes from the base.
-With $`R`$ the **last root** of the base (the last z1 column whose row-0 parent is z0), the
-level is $`R_y`$ and the first anchor's $`x`$ is given by rule 7. For $`\alpha = \Omega_v`$
-exactly, the answer is the base itself.
+For example, the first summand of $`\Omega_1+\delta`$ is $`\omega^{\Omega_1}`$. Processing the leaf for $`\Omega_1`$ constructs both the base $`B`$ and the unit that follows it.
 
-That $`\Omega+\delta`$ puts a "bridge" $`\Omega`$ unit right after $`B`$ is a consequence of
-this rule, not a special case: the first add unit of $`\Omega+\delta`$ is $`\omega^\Omega`$.
+### Rule 3. Choose the ancestor that supplies the level
 
-### Rule 3: a level is an address, not the value of $`y`$
+Suppose a leaf for $`\Omega_v`$ is needed at depth $`x`$. Write $`V(i)`$ for the index of column $`i`$ in the [definition of the valuation](../../proof/en/translation.md).
 
-The level a column names is not the number in row 1 but the **depth of its z0 ancestor
-chain** — its address. The context already supplies the first $`1+k`$ columns of that chain,
-so writing $`\Omega_v`$ only writes the remainder $`M(v)[1+k:]`$ ($`k`$ = how far the
-anchor staircase agrees with $`M(v)`$). The copy lands $`d-k`$ deeper, because the context
-spent $`d-k`$ steps on something else, so **only the row-1 values that track the unit's
-level (z1 columns and level columns) are lifted by $`d-k`$**; columns naming an absolute
-level ($`\Omega`$ leaves, $`\psi`$ nodes) are not.
+- Temporarily append $`(x,1,0)`$. Follow its row-0 ancestors, nearest first. Choose the first column $`i`$ with $`z_i=0`$ and $`V(i)\lt v`$. Skip candidates whose index computation cycles through the unfinished digit.
+- Find the residual $`D`$ such that $`V(i)+D=v`$. Remove the common leading summands in order. Any smaller summands remaining on the left are absorbed by the first remaining summand on the right.
+- Write $`D=\omega^{b_1}+\cdots+\omega^{b_k}`$, expanding coefficients into repeated summands. Apply rules 4–6 to these summands in order.
 
-The same $`\Omega_2`$ is written differently by context: in the argument of
-$`\psi_0(\Omega_2)`$ ($`d=0`$) it is $`(x,1,0)(x{+}1,2,0)`$, inside a level-2 unit
-($`d=2`$) it is the single column $`(x,2,0)`$.
+### Rule 4. Place the leaf
 
-### Rule 4: a unit's leaf only names the level (one column)
+- For the current ancestor $`i`$ and summand $`\omega^b`$, append the leaf $`(x,y_i+1,0)`$ at position $`n`$.
+- On the last summand, if writing continues after this leaf, check the index under an ordinary continuation. A temporary sibling $`(x,0,0)`$ triggers any implicit upgrade from an ancestor.
+  - If $`V(n)=v`$, remove the temporary sibling and continue directly.
+  - If the index differs or its computation cycles, remove the temporary sibling and apply rules 5–6.
+- In all other cases proceed to rule 5.
 
-A unit's leaf — the place where $`\Omega_v`$ is written as the child of a digit — is
-**always one column**, whatever the depth. Its row-1 value is the row-1 value of the **last
-column of $`M(v)`$**, written $`\mathrm{leaf\_y}(v)`$, and row 2 is $`0`$.
+Leaf height alone cannot decide this choice. For example, $`M(\Omega_{\Omega_2}+\Omega_2)`$ and $`M(\Omega_{\Omega_2}+\Omega_3)`$ end in $`(9,2,0)`$ and $`(9,3,0)`$, respectively. The old rule gave $`(9,3,0)`$ for both.
 
-| $`v`$ | last column of $`M(v)`$ | leaf |
-|---|---|---|
-| $`1`$ | $`(1,1,0)`$ | $`(x,1,0)`$ |
-| $`2`$ | $`(2,2,0)`$ | $`(x,2,0)`$ |
-| $`\omega`$ | $`(1,1,1)`$ | $`(x,1,0)`$ |
-| $`\omega+1`$ | $`(3,2,0)`$ | $`(x,2,0)`$ |
-| $`\omega\cdot2`$ | $`(3,2,1)`$ | $`(x,2,0)`$ |
-| $`\omega^2`$ | $`(2,1,1)`$ | $`(x,1,0)`$ |
+### Rule 5. Write the upgrade marker
 
-Only a collapse argument (the child of a $`\psi`$ column) still spells $`M(v)`$ as in
-rule 3. That is why $`\Omega_\omega`$ is $`(x,1,1)`$ in the argument of
-$`\psi_0(\Omega_\omega)`$ but $`(x,1,0)`$ as a unit's leaf.
+- If $`b=0`$, omit the marker and put $`s=1`$.
+- If $`b\gt0`$, put $`s=2`$ and write $`\mathrm{body}(b,x_i+1,y_i+1)`$ with root $`(x_i+1,y_i+1,1)`$. Apply the same rules recursively to its digits and their leaves.
+- Stop here if this is the last summand and nothing follows. Otherwise proceed to rule 6.
 
-### Rule 5: the upgrade effect (a mark at the end)
+This is Hexirp's upgrade effect. The marker can itself include columns with $`z=0`$.
 
-Rule 4 cannot tell $`\Omega_\omega`$ from $`\Omega_1`$ — both leaves are $`(x,1,0)`$. The
-sheet distinguishes them by **appending a mark at the end of the matrix**. The mark is
-whatever follows the last z0 column of $`M(v)`$, i.e. its trailing z1 columns:
-
-```math
-\mathrm{suffix}(v) = M(v)[\,i{+}1:\,],\qquad i = \max\{\,j \mid M(v)[j]_z = 0\,\}
-```
-
-$`\mathrm{suffix}(\omega) = (1,1,1)`$, $`\mathrm{suffix}(\omega^2) = (1,1,1)(2,1,1)`$,
-$`\mathrm{suffix}(\omega\cdot2) = (3,2,1)`$,
-$`\mathrm{suffix}(1) = \mathrm{suffix}(\omega+1) = \varepsilon`$.
-
-The mark appears only when that leaf is the **last column of the matrix**; anything written
-after it absorbs the mark. Its $`x`$ matches where the same mark already stands in that
-matrix.
-
-```
-M(Omega_w)         = M(Omega_1) ++ (1,1,1)
-M(Omega_w + W)     = ...(7,1,0)                 no mark (the last leaf is Omega_1)
-M(Omega_w * 2)     = ...(7,1,0)(1,1,1)          mark (the last leaf is Omega_w)
-M(Omega_w * 2 + 1) = ...(7,1,0)(6,3,0)(7,4,0)   the +1 absorbs the mark
-```
-
-This is the writer's side of what Hexirp calls the **upgrade effect**.
-
-### Rule 6: storeys — relaying the ladder
-
-In a limit-level region a leaf reaches only as deep as the region's own leaf,
-$`\mathrm{leaf\_y}(v)`$. To name a level beyond that, or once the ladder is used up, one
-**lifted copy of the matrix (of the previous storey)** is inserted:
-
-```math
-\mathrm{storey}(C,\ y) = \mathrm{L}(C)\ \text{with the row-1 value of its last column set to } y
-```
-
-This is a row that really exists in the sheet: for $`C = M(\beta)`$,
-$`C +\!\!+ \mathrm{storey}(C)`$ is the row of
-$`\psi_0(\Omega_\beta + \psi_1(\Omega_\beta))`$. The $`B +\!\!+ \mathrm{L}(B)`$ of the
-$`\Omega_1`$ region and the 26-column row of the $`\Omega_\omega+\Omega`$ region have the
-same shape.
-
-Four things trigger a storey:
-
-| trigger | example |
+| Matrix | Final leaf and subsequent columns |
 |---|---|
-| a leaf names a level deeper than the region (one storey per level) | $`\Omega_\omega+\Omega_2`$, $`\Omega_\omega+\Omega_3`$ |
-| the next add unit, after the previous leaf used the region's own leaf | $`\Omega_\omega+\Omega+1`$ |
-| the same, between two digits of one unit | $`\Omega_\omega+\Omega\cdot\omega`$ |
-| the same, between two columns inside one digit | $`\Omega_\omega+\Omega^\Omega`$ |
+| $`M(\Omega_\omega+\Omega_1)`$ | $`(7,1,0)`$ |
+| $`M(\Omega_\omega\cdot2)`$ | $`(7,1,0)(1,1,1)`$ |
+| $`M(\Omega_\omega\cdot2+1)`$ | $`(7,1,0)(6,3,0)(7,4,0)`$ |
+| $`M(\Omega_{\Omega_{\Omega_1}}\cdot2)`$ | $`(10,3,0)(4,3,1)(5,3,1)(6,2,0)(2,2,1)(3,2,1)(4,1,0)`$ |
 
-The second and later storeys lift the **previous storey**, not the whole matrix (the same
-stacking as $`M(\Omega_v) = B +\!\!+ \mathrm{L}(B) +\!\!+ \mathrm{L}^2(B) \cdots`$). A
-storey laid inside one add unit serves the rest of that add unit.
+### Rule 6. Copy a storey
 
-### Rule 7: the next anchor's $`x`$ — does the base close on a leaf?
+Let $`P_1`$ be the row-1 parent. If recursion in rule 5 copied the leaf at position $`n`$, follow the copies in order to obtain its current position. Move $`i`$ by the same amount, preserving the length $`n-i`$.
 
-With $`R`$ the root of the base's last add unit, the anchor that follows it has
+- For $`i\le j\lt n`$, append the following columns in order after the marker.
 
 ```math
-x = R_x + \begin{cases} 0 & (\text{the base's last column is a z0 leaf}) \cr 1 & (\text{it ends in a mark or a digit}) \end{cases}
+(x_j+s,\;y_j+\eta_j,\;z_j),\qquad
+\eta_j=\begin{cases}
+1 & (P_1^a(j)=i\text{ for some }a\ge0)\cr
+0 & (0\lt\delta\lt\varepsilon_0\text{ or the first summand exceeds }\varepsilon_0)
+\end{cases}
 ```
 
-For $`B`$ (closing on the leaf $`(3,1,0)`$) that is $`x=1`$, the same as the root; for
-$`M(\Omega_\omega) = B +\!\!+ (1,1,1)`$ (ending in a mark) it is $`x=2`$; for
-$`M(\Omega_{\omega^2}) = B +\!\!+ (1,1,1)(2,1,1)`$ (ending in a digit) it is also $`x=2`$.
+- Take the first position of the copy as the new $`i`$. The copied leaf will have first coordinate $`x'=x_n+s`$.
+  - If summands remain, put $`x=x'`$ and return to rule 4.
+  - On the last summand append $`(x',y_i,0)`$. This preserves the level already specified, so the height stays at $`y_i`$.
+- Shift the coordinates of later digits and add units by $`(s,1)`$ for this storey. Include the displacements of any nested copies as well.
 
-### Rule 8: an uncountable subscript names its level by copying the base
+For example, in the last copy for $`\Omega_\omega\cdot\Omega_1+\Omega_3`$, the column $`(6,1,0)`$ becomes $`(7,1,0)`$ because its row-1 parent lies outside the copied segment.
 
-When $`v`$ itself is uncountable ($`\Omega_\Omega`$, $`\Omega_{\Omega_\omega}`$, …), a
-**copy of the base's last storey** takes the place of the first add unit: the trailing mark
-is dropped, $`x`$ is moved to the anchor position, row-1 values are raised by $`1`$, and the
-final leaf keeps the level being named. Ordinary units follow.
+### Rule 7. Resume the remaining digits and summands
 
-```
-M(W_{W+1}) = M(W_W) ++ copy ++ [unit] ++ [+1 unit]
-             |7 cols| |7 cols|
-```
+- Write each further digit of the current add unit as a child of the relocated root. A copy that supplies the first digit still leaves the later digits to be written.
+- If another add unit follows, return to rule 2.
+- For a continuation outside a collapse argument, apply the restriction in rule 9 when deciding whether the leaf in rule 4 has a continuation.
 
-After a storey has been crossed, a leaf naming the region's own level takes **the row-1
-value of its own unit's anchor** (before crossing, $`\mathrm{leaf\_y}(v)`$). The upgrade
-mark likewise goes at the position of the copy, lifted by the storeys.
+The end of $`M(\Omega_{\Omega_1+1}\cdot\omega)`$ is $`(6,4,1)(7,3,0)(6,4,1)`$. The last $`(6,4,1)`$ represents the factor $`\omega`$.
 
-### Rule 9: $`\psi_{\Omega_u}(X)`$ is a collapse, so it raises no unit
+### Rule 8. Uncountable subscripts
 
-A collapse whose subscript is written as the cardinal itself, $`\psi_{\Omega_u}(X)`$, sits
-**just below** $`\Omega_u`$ (the opposite of $`\psi_u`$ with an ordinal subscript, which
-sits just above $`\Omega_u`$). The matrix raises no new unit either: it **lowers the row-1
-value of the last leaf of $`M(\Omega_u)`$ by one** — that is the mark of the collapse — and
-spells the argument underneath:
+The marker in rule 5 is itself an add unit even for an uncountable subscript. For example, the leaf naming $`\Omega_{\Omega_1}`$ requires a digit for $`\Omega_1=\omega^{\Omega_1}`$, and that digit has a leaf naming $`1`$. Returning to rule 3 at each stage lets each leaf select its own ancestor.
 
-```math
-M(\psi_{\Omega_u}(X)) = M(\Omega_u)^{\downarrow} +\!\!+ \mathrm{write\_level}(\mathrm{lvl}(X),\ x,\ y_0{-}1)
-```
+### Rule 9. Spelling the relative subscript of a collapse argument
 
-with $`y_0`$ the original leaf's row-1 value. If the argument is the subscript itself, one
-column $`(x,y_0,0)`$ suffices.
+The sheet writes $`\psi_{\Omega_{v+1}}(X)`$ for $`\psi_v(X)`$ in ordinary subscript notation.
+Split the argument as $`X=H+L`$. The initial segment $`H`$ contains all summands at least $`\Omega_{v+1}`$, and $`L\lt\Omega_{v+1}`$.
 
-### Rule 10: ladder coverage is the deepest level column in the common prefix
+- For $`H=0`$ and $`v=0`$, write $`\omega^L`$.
+- For $`H=0`$ and $`v\gt0`$, write $`\Omega_v\cdot\omega^L=\omega^{\Omega_v+L}`$.
+- For $`H\ne0`$, write $`\omega^{\psi_v(H)+L}`$. The summands of $`L`$ become subsequent digits of the same unit.
 
-The $`k`$ of rule 3 — how much of the head of $`M(v)`$ the context supplies — is counted as
-follows. Take the **common prefix** of $`M(v)`$ with each candidate ladder matrix — the
-anchor staircase $`M(d)`$, the matrix being written, and $`M(u)`$ when inside
-$`\psi_{\Omega_u}`$ — and count coverage up to the **deepest level column** in it (row-1
-value at most $`d`$). The maximum over the candidates is taken, capped at depth $`d`$.
+#### Continuing from the collapse column
 
-The same $`M(\omega\cdot2)`$ therefore comes out differently: inside
-$`\psi_{\Omega_{\omega+1}}`$ (ladder $`M(\omega{+}1)`$) it is covered down to one remaining
-column, while inside $`\psi_1`$ (ladders: the staircase $`M(1)`$ and the matrix so far) it
-is not covered and all of $`M(\omega\cdot2)[1:]`$ is written one storey up.
+Suppose we have already placed column $`(x,y,0)`$ for $`\psi_v(H)`$. When $`H\ne0`$, write its children as follows.
+
+- For $`H=\Omega_{v+1}\cdot n`$, place $`n`$ copies of $`(x+1,y+1,0)`$.
+- More generally, for $`H=\Omega_{t_1}+\cdots+\Omega_{t_n}`$ with $`n\ge2`$, share prefixes as described under “Sums of cardinals” below.
+- If $`H`$ is a single summand $`\omega^{\Omega_t+Y}`$ with leading cardinal $`\Omega_t`$ and $`t\gt v`$, proceed in this order.
+  1. Find $`\delta`$ such that $`v+\delta=t`$. Cancel the common initial summands in Cantor normal form. Once the remainder on the $`v`$ side falls below the leading summand on the $`t`$ side, that summand absorbs it.
+  2. Write the additive units of $`\delta`$ using the collapse column as the first anchor. The first root is $`(x+1,y+1,1)`$, or $`(x+1,y+1,0)`$ when the first summand is $`1`$. Insert storeys as in Rule 6.
+  3. If $`Y\ne0`$, write $`Y`$ as **children of the last unit’s root**. Even if digits follow the root, the children have depth equal to the root’s depth plus $`1`$.
+- Use the argument embedding of Rule 10 for the remaining shapes. For compound arguments of countable collapses, first perform the rewriting associated with uncollapsing.
+
+#### Sums of cardinals
+
+For each $`t_j`$ find $`\delta_j`$ with $`v+\delta_j=t_j`$. List its summands with multiplicity.
+Write the lists together by the following recursion, using the collapse column as the initial anchor.
+
+1. Group consecutive lists with equal first summands whenever every list in the group has further summands. Write the common first summand only once. Write each final summand separately.
+2. At an anchor $`(a,b,0)`$, write $`(a+1,b+1,0)`$ for a first summand of $`1`$. For an infinite first summand, start its body at $`(a+1,b+1,1)`$ and append $`(a+2,b+1,0)`$ if further summands remain. If a storey was inserted, use the shifted coordinates.
+3. When further summands remain, take the last column just written as the new anchor. Copy the columns after the original anchor and before this group under the new anchor. Increase $`x`$ by the difference in anchor depths. Increase $`y`$ by $`1`$ for columns whose row-1 ancestors include the original anchor, with one exception. A leaf under a digit keeps its height if it refers directly to the anchor without an upgrade. Remove the first summand of each list in the group and recurse.
+4. If an earlier group moved the anchor, follow the row-0 ancestors back towards the original anchor of this list. Choose the deepest column with $`z=0`$ whose index is strictly below the next subscript. Read each candidate’s index with a temporary ordinary child present. Remove the leading summands already supplied by that anchor before starting the next group. Repeat the choice for every subsequent subscript.
+
+Use the same procedure for the subscripts of summands $`\Omega_{t_j}\cdot\omega^{Y_j}`$ with $`Y_j\lt\Omega_1`$. When $`Y_j\ne0`$, write $`Y_j`$ as children of the last root. If the preceding upgrade marker has the required index and has no children other than digits, reuse it as that root. For example, in $`\psi_0(\Omega_{\Omega_\omega}+\Omega_\omega\cdot\omega)`$ the $`\omega`$ marker for the first summand’s leaf receives a child representing $`1`$ from the second summand.
+
+For example, in $`\psi_1(\Omega_3+\Omega_3)`$ both differences are $`1+1`$.
+Sharing the first $`1`$ and writing the last $`1`$ twice gives $`(5,2,0)(6,3,0)(6,3,0)`$ after the collapse column $`(4,1,0)`$.
+For $`\psi_1(\Omega_\omega+\Omega_3)`$ the differences are $`\omega`$ and $`1+1`$.
+Copying the earlier $`(5,2,1)`$ under the anchor $`(5,2,0)`$ gives $`(5,2,1)(5,2,0)(6,3,1)(6,3,0)`$.
+
+#### Which anchors a continuation affects
+
+Number positions from $`0`$. Normally a continuation affects an anchor at position $`i`$ exactly when $`i\lt b`$.
+
+- Set $`b=0`$ at the end, and $`b=\infty`$ when another term or digit follows within the same sequence.
+- A continuation outside a collapse at position $`p`$ cannot affect markers anchored inside it. If $`Y=0`$, pass the bound $`\min(b,p)`$ to the end of $`\delta`$. If $`Y\ne0`$, a child follows inside the collapse, so pass $`\infty`$.
+- Between groups of cardinal summands, let $`a`$ and $`b`$ be the positions of the initial and current anchors of this list. Continue if $`i\lt a`$, or if $`a\le i\le b`$ and the next subscript is strictly larger than the index requested by the current leaf.
+- For the test in Rule 6, use the position of the anchor chosen before inserting storeys. If a copy moves the last included column $`b-1`$, move the bound to the position just after its copy before processing the next group.
+- A copy starting at or after the collapse column leaves the outer coordinates unchanged. When the copy includes the preceding column, shift the outer coordinates by the displacement of that column.
+
+For example, $`\psi_\omega(\Omega_{\Omega_\omega})`$ gives $`\delta=\Omega_\omega`$.
+The final columns are $`(6,2,1)(7,2,1)(8,1,0)(1,1,1)`$. The last marker starts at the root anchor.
+For $`\psi_{\Omega_1}(\Omega_{\psi_\omega(\Omega_{\omega+1})})`$ in ordinary subscript notation, $`\delta=\psi_\omega(\Omega_{\omega+1})`$.
+The marker $`(2,2,1)`$ under $`(1,1,0)`$ now starts a new storey, and the final $`(11,2,0)`$ has child $`(12,3,0)`$.
+
+### Rule 10. Shared prefixes in compound arguments
+
+For compound arguments outside the cases of Rule 9, reuse existing columns. Compare $`M(v)`$ for the subscript of $`\Omega_v`$ with the staircase of anchors and the matrices supplied by ancestors and siblings.
+
+- Share the common prefix up to the deepest available level column at the current depth. Exclude columns beneath digits.
+- When moving the remaining columns, lift only the entries whose heights are relative.
+- If a parent and child marker have equal heights and only lower subtrees follow, attach subsequent children to the parent marker. For example, $`\Omega_{\omega^2}\cdot\omega`$ is written $`(1,1,1)(2,1,1)(2,0,0)`$.
 
 ### Validation
 
-Of the 812 pure $`\psi_0(\Omega_\alpha)`$ rows of the sheet, yaBMS `bms -s` rejects **27
-rows whose own matrix is not a standard form**; the remaining 785 are the measured set:
+Run the [direct construction](../../../tools/probe_eps_range.py) and [regression tests](../../../tools/test_probe_eps_range.py) from the repository root.
 
-| region | match | mismatch |
-|---|---|---|
-| $`\alpha \lt \Omega_1`$ | 128 | 0 |
-| arithmetic on $`\Omega_1`$ | 101 | 0 |
-| arithmetic on $`\Omega_v`$ ($`v \ge 2`$) | 525 | 31 |
-| total | **754** | 31 |
+```sh
+python3 tools/probe_eps_range.py 'W_psi_0(W_2)'
+python3 tools/probe_eps_range.py
+python3 -m unittest tools.test_probe_eps_range
+```
 
-The 31 mismatches break down as:
+To extend the exhaustive test from ten to eleven occurrences of $`\psi`$, run the following command.
 
-| verdict | rows | grounds |
-|---|---|---|
-| the sheet is right | 3 | our output is not a standard form |
-| undecided | 28 | both are standard forms |
+```sh
+TRIO_PSI_LIMIT=11 python3 -m unittest tools.test_probe_eps_range.ConstructionTest.test_small_pure_terms
+```
 
-Nine sheet rows with an error (1947 / 2113 / 2131 / 2133 / 2532 / 2723 / 3439 / 3452 / 3453)
-were fixed on the sheet's side (the old value and the grounds are in the sheet's column I).
-Each was checked by a BM4 expansion ($`M(\beta)[n]`$ of a following row) or is a
-parenthesis typo.
+We used the expressions from [all 812 extracted rows](../../../tools/omega_alpha_rows.tsv), constructing matrices without consulting the matrix column. The reference implementation uses [prefix search](../../python/README.md).
 
-Two independent cross-checks run alongside.
+| Reference | Match | Mismatch |
+|---|---:|---:|
+| Prefix-search inverse | 812 | 0 |
+| Matrix column of the table | 777 | 35 |
 
-- **Row order**: the 754 matching rows come out strictly increasing under the builder's own
-  ordinal comparison, in the sheet's row order (0 violations).
-  This check is what found the direction of rule 9: the matrices agreed but the order broke
-  in 14 places, and setting $`\psi_{\Omega_u}(X) \lt \Omega_u`$ brought it to 0.
-- **Standard form**: **782 of the 785** matrices the builder writes are standard forms
-  (`bms -s`). This checker found 12 separate fixes and also flagged the non-standard
-  sheet rows. Collisions, where two different $`\alpha`$ produce the same matrix, went from
-  57 pairs down to 11.
+- The 811 distinct standard terms produced 811 distinct matrices. Rows 4369 and 4392 represent the same term by absorption as above.
+- Of the 35 differences from the table, 27 have nonstandard matrices in the table. The other eight table matrices evaluate to different terms. These are rows 3480, 3552, 3706, 3709, 3923, 4303, 4369 and 4496.
+- Separate comparisons with the inverse covered 1,843 arithmetic cases, 438 compound cases and 183 collapses of sums of two cardinals. We excluded 136, 147 and 21 generated cases, respectively, because $`\psi_0(\Omega_\alpha)`$ was not a standard term.
+- We also checked standardness and round trips for 404 cases of $`\alpha=\Omega_{\psi_v(\Omega_t+\Omega_u)+d}`$ with $`d\in\{0,1\}`$. The same standardness condition excluded 20 further cases.
+- Further round trips used the same outer form with sums of cardinals multiplied by countable factors (1,040 cases) and sums of three cardinals (866 cases). Standardness excluded 72 and 90 cases respectively.
+- Count occurrences of $`\psi`$ including subscripts, with $`\Omega_t=\psi_t(0)`$. For all 59,966 standard terms $`\psi_0(\Omega_\alpha)`$ with $`\alpha\gt0`$ and at most eleven occurrences (13,747 with at most ten), we checked that the matrix was standard and evaluated back to the given term.
 
-### Open (the 31 mismatches)
-
-What is left splits into small families; none of them exceeds 20 rows.
-
-1. **One digit's row-1 value raised by $`1`$ (17 rows).** In the storey copies of the
-   $`\Omega_{\Omega_2}`$ family the sheet writes the first sub-unit's digit as $`(4,4,1)`$
-   where rule 8's copy gives $`(4,3,1)`$. Across the whole sheet this shape (a digit's row-1
-   value above its root's) occurs in exactly these 17 of 2618 places.
-2. **Nestings from $`\Omega_{\Omega_\Omega}`$ up (14 rows)**, the leaf depth after crossing
-   a storey, an $`x`$ offset in the base — families of a few rows each.
-
-Aiming for the "plain" form instead (no storeys, no lift corrections, the leaf always
-$`\mathrm{leaf\_y}(v)`$) drops the match count to 681 and the standard-form count to 761.
-Indeed the plain leaf $`(8,3,0)`$ for $`\Omega_\omega\cdot\Omega+\Omega_3`$ is non-standard
-in BM4 and in BM3.3 alike: **no depth-3 address exists in that context**. Addresses are
-emergent, so the plain form is not a matter of taste but of whether it exists at all.
-
-**Summary**: what the three nesting levels carry never changes — **the number of add units
-is addition**, **the number of multiply units is multiplication** (one factor each), and
-**the nesting of $`\mathrm{B}`$ is exponentiation and collapse**. Row $`y`$ carries the
-subscript of $`\Omega`$, and that subscript is again written in the same grammar. All the
-arithmetic on $`\Omega`$ adds is two things: the values in row $`y`$ are **addresses, not
-absolute numbers** (rules 3 and 4), and the ladder has to be relaid when the addresses run
-out (rule 6).
+These finite checks leave two general obligations. Show that every copy preserves standardness and that the spelling of arguments and the upgrades produce the intended indices and values.
 
 ## Extension to the gap rows (general $`\psi_0(X)`$)
+
+The numbers below record the results before this revision.
 
 The rules above are for the pure rows $`\psi_0(\Omega_\alpha)`$. For the other rows of the
 sheet (the gap rows) the builder first lowers the label $`X`$ to the form the matrix writes
@@ -466,5 +425,4 @@ The 27 sheet matrices with broken parentheses (such as `(3,2,1(4,2,1)`) are now 
 normalization (rule 4 of `tools/normalize_sheet.py`); before, the broken column was dropped.
 
 27 rows remain where both the sheet's matrix and the builder's are standard and in order, but
-the evaluator gives the sheet's matrix a value other than the label. The evaluator has no proof
-either, so which one is wrong is left open.
+the evaluator gives the sheet's matrix a value other than the label. At the time, the correctness of the evaluator was open, so these cases were left undecided. See the [proof of correspondence](../../proof/en/equivalence.md) for the current valuation.

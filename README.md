@@ -1,56 +1,58 @@
-# トリオ数列システムの停止性の構成的証明（未完成）
+[← Back](./) | [Chinese (Simplified)](README-zh-Hans.md) | [Chinese (Traditional)](README-zh-Hant.md) | [English](README.md) | [Japanese](README-ja.md) | [Korean](README-ko.md)
 
-## 課題と成果
+# A constructive proof of termination for the Trio Sequence System (incomplete)
 
-| 課題 | 状態 |
+## Goals and results
+
+| Goal | Status |
 |---|---|
-| [トリオ数列システムの停止性の構成的証明](#停止性の構成的証明) | 未完成 |
-| [拡張ブーフホルツのψからトリオ数列システムへの翻訳写像](ebp2bms/README.md) | 形式証明済み |
+| [Constructive proof of termination for the Trio Sequence System](#constructive-termination) | Incomplete |
+| [Translation from extended Buchholz ψ to the Trio Sequence System](ebp2bms/README.md) | Formally proved |
 
-翻訳写像の対象は、可算標準 ψ 項と SRO 未満の標準トリオ数列である。
-[主定理と証明](ebp2bms/README.md#主定理)では、双方向の変換と階数の一致を扱う。
-[Python 版](ebp2bms/python/README.md)で具体例を計算できる。
+The translation relates countable standard ψ-terms to standard trio sequences below SRO.
+The [main theorems and proofs](ebp2bms/README.md#main-theorems) cover both directions and show that ranks agree.
+Use the [Python implementation](ebp2bms/python/README.md) to compute examples.
 
-<a id="停止性の構成的証明"></a>
+<a id="constructive-termination"></a>
 
-## 停止性の構成的証明（未完成）
+## Constructive proof of termination (incomplete)
 
-[Lean のコード](lean/) ・ [証明の組み立て](lean/Final.lean) ・ [研究記録](STATUS.md)
+[Lean code](lean/) · [Proof structure](lean/Final.lean) · [Research notes](STATUS.md)
 
-[ペア数列の停止性の証明](https://github.com/koteitan/yet-another-pss-proof)に続き、
-三行バシク行列の展開が必ず停止することを、構文に基づいて証明するのが目標である。
-まず、第 $`3`$ 成分 $`z`$ が $`z\lt 2`$ を満たす範囲を扱う。
+Building on the [termination proof for pair sequences](https://github.com/koteitan/yet-another-pss-proof),
+we aim to prove syntactically that expansion of three-row Bashicu matrices always terminates.
+We first consider matrices in which entry $`z`$ in row $`3`$ satisfies $`z\lt 2`$.
 
-生成元は第 $`3`$ 成分を $`1`$ で打ち切った対角列である。$`v\geq 1`$ に対し、
+The generator is the diagonal sequence with row $`3`$ capped at $`1`$. For $`v\geq 1`$ we have
 
 ```math
 (0,0,0)(1,1,1)(2,2,2)[v]
 =(0,0,0)(1,1,1)\cdots(v,v,1).
 ```
 
-ここでは $`v`$ をコピー数とする。この断片は BM4-Analysis の $`\psi(K)`$（弱コンパクト）までの主脈を含む。
-展開規則は Koteitan 氏の「[バシク行列の数式的定義](https://googology.fandom.com/ja/wiki/ユーザーブログ:Koteitan/バシク行列の数式的定義)」の BM4 の節に従う。上昇行列 $`A_{xy}`$ もそこで定義されている。
+Here $`v`$ counts copies. This fragment includes the main branch of BM4-Analysis up to $`\psi(K)`$ (weakly compact).
+We follow the BM4 section of Koteitan's [Mathematical definition of Bashicu matrices](https://googology.fandom.com/ja/wiki/ユーザーブログ:Koteitan/バシク行列の数式的定義), which also defines the ascending matrix $`A_{xy}`$.
 
-- [lean/](lean/) に停止性の構成的証明のための形式化を置く。
-- [tools/](tools/) に BM4 の実行モデルと検証用のプログラムを置く。
+- [lean/](lean/) contains the formalization of the constructive termination proof.
+- [tools/](tools/) contains an executable BM4 model and verification tools.
 
-## 資料
+## Resources
 
-- [bms2dbms/tools/README.md](bms2dbms/tools/README.md) — CLI `bms2dbms` / `dbms2yseq` / `bms2yseq`
-  （BMS 2 行標準形 <-> DBMS 標準形 <-> Y 数列）の使い方（[English](bms2dbms/tools/README-en.md)）、
-  [algorithm.md](bms2dbms/tools/algorithm.md) — 変換アルゴリズムと証明されていること
-  （[English](bms2dbms/tools/algorithm-en.md)）
-- [dom.md](dom.md) — 拡張ブーフホルツ OCF の `dom` 関数と BM4 展開分岐の対応
-- `tools/normalize_sheet.py` — BM4-Analysis シートのラベルを形式だけ正規化して
-  `tmp/fixed-sheet/`（バージョン管理外）と `tools/omega_alpha_rows.tsv` を作る
-- 拡張ブーフホルツ $`\psi`$ ↔ **DBMS 3 行**
-  — $`\alpha\lt \varepsilon_0`$ [対応表1](ebp2dbms/sheet/1/README.md) / $`\varepsilon_0\leq\alpha`$ [対応表2](ebp2dbms/sheet/2/README.md)
-  （[English](ebp2dbms/sheet/1/README-en.md)）。変換関数は
-  [MrredsharkFan 氏の `bmsToDbms`](https://github.com/MrredsharkFan/w-Y-global-lngi)
-- 拡張ブーフホルツ $`\psi`$ ↔ トリオ数列
-  — 対応表
-  $`M\leq\psi_0(\Omega_\omega)`$ [対応表0](ebp2bms/sheet/0/README.md) /
-  $`\psi_0(\Omega_\omega)\leq M\lt \psi_0(\Omega_{\varepsilon_0})`$ [対応表1](ebp2bms/sheet/1/README.md) /
-  $`\psi_0(\Omega_{\varepsilon_0})\leq M\leq\psi_0(\Omega_\Lambda)`$ [対応表2](ebp2bms/sheet/2/README.md)、
-  $`\alpha\lt \varepsilon_0`$ [アルゴリズム1](ebp2bms/algorithm/1/README.md) / $`\varepsilon_0\leq\alpha\lt \Lambda`$ [アルゴリズム2](ebp2bms/algorithm/2/README.md)
-  （[English](ebp2bms/sheet/0/README-en.md)）
+- [bms2dbms/tools/README-en.md](bms2dbms/tools/README-en.md) — the command-line tools `bms2dbms`, `dbms2yseq` and `bms2yseq`
+  convert between two-row BMS normal forms, DBMS normal forms and Y sequences ([Japanese](bms2dbms/tools/README.md)).
+  [algorithm-en.md](bms2dbms/tools/algorithm-en.md) describes the conversion algorithm and the results proved
+  ([Japanese](bms2dbms/tools/algorithm.md)).
+- [dom.md](dom.md) relates the `dom` function of the extended Buchholz OCF to the cases of BM4 expansion.
+- `tools/normalize_sheet.py` normalizes the formatting of labels in the BM4-Analysis sheets and writes
+  `tmp/fixed-sheet/` (ignored by version control) and `tools/omega_alpha_rows.tsv`.
+- Extended Buchholz $`\psi`$ ↔ **three-row DBMS**
+  — $`\alpha\lt \varepsilon_0`$ [Table 1](ebp2dbms/sheet/1/README-en.md) / $`\varepsilon_0\leq\alpha`$ [Table 2](ebp2dbms/sheet/2/README-en.md)
+  ([Table 1 in Japanese](ebp2dbms/sheet/1/README.md)). The conversion uses
+  [MrredsharkFan's `bmsToDbms`](https://github.com/MrredsharkFan/w-Y-global-lngi).
+- Extended Buchholz $`\psi`$ ↔ trio sequences
+  — correspondence tables
+  $`M\leq\psi_0(\Omega_\omega)`$ [Table 0](ebp2bms/sheet/0/README-en.md) /
+  $`\psi_0(\Omega_\omega)\leq M\lt \psi_0(\Omega_{\varepsilon_0})`$ [Table 1](ebp2bms/sheet/1/README-en.md) /
+  $`\psi_0(\Omega_{\varepsilon_0})\leq M\leq\psi_0(\Omega_\Lambda)`$ [Table 2](ebp2bms/sheet/2/README-en.md) and algorithms
+  $`\alpha\lt \varepsilon_0`$ [Algorithm 1](ebp2bms/algorithm/1/README-en.md) / $`\varepsilon_0\leq\alpha\lt \Lambda`$ [Algorithm 2](ebp2bms/algorithm/2/README-en.md)
+  ([Table 0 in Japanese](ebp2bms/sheet/0/README.md)).

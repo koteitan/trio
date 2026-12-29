@@ -1,64 +1,66 @@
-# 000 111 210 210 110 221 320 までの階数保存
+[← Back](../README.md) | [Chinese (Simplified)](Arbor-zh-Hans.md) | [Chinese (Traditional)](Arbor-zh-Hant.md) | [English](Arbor.md) | [Japanese](Arbor-ja.md) | [Korean](Arbor-ko.md)
 
-[前の区間](Arch.md) | [今回解決した条件](Canopy.md) | [区間全体の定理](ArborFinal.lean) | [次の区間](OmegaPartition.md)
+# Rank preservation through 000 111 210 210 110 221 320
 
-[Canopy](Canopy.md) の最後に残っていた条件 `Tails` を [ArborTop.lean](ArborTop.lean) で証明した。
-これにより、下表の各行で、左の行列以下の**すべての標準行列**と、右の項以下の**すべての可算標準項**との対応が得られた。
-w は omega、W_i = psi_i(0)、U(x) = psi_w(x) とする。
+[Previous interval](Arch.md) | [Condition resolved here](Canopy.md) | [Theorem for the entire interval](ArborFinal.lean) | [Next interval](OmegaPartition.md)
 
-| 行列の上端 | 項の上端 | 証明 |
+[ArborTop.lean](ArborTop.lean) proves `Tails`, the condition left open at the end of [Canopy](Canopy.md).
+Each row below now gives a correspondence between **all standard matrices** up to the matrix on the left and **all countable standard terms** up to the term on the right.
+Write w for omega, W_i = psi_i(0) and U(x) = psi_w(x).
+
+| Matrix endpoint | Term endpoint | Proof |
 |---|---|---|
 | 000 111 210 200 200 | psi_0(U(W_w + 2)) | [ArchCut](ArchCut.lean) |
 | 000 111 210 210 | psi_0(U(W_w + W_1)) | [ArborCut](ArborCut.lean) |
 | 000 111 210 210 110 221 320 | psi_0(U(W_w + W_1) + psi_1(U(W_2))) | [ArborFinal](ArborFinal.lean) |
 
-## 変換と階数
+## Conversion and rank
 
-Lean では `Inverse.ArborFinal` を import し、`Ytosk.Inverse.Canopy.Larger` を使う。
-以下はすべて [ArborFinal.lean](ArborFinal.lean) にある。全域についての仮定 `Desc3` と `EvalCof` は使わない。
+In Lean import `Inverse.ArborFinal` and use `Ytosk.Inverse.Canopy.Larger`.
+The results below are in [ArborFinal.lean](ArborFinal.lean). None requires the global assumptions `Desc3` or `EvalCof`.
 
-| 名前 | 内容 |
+| Name | Result |
 |---|---|
-| `formula`、`run_top` | 上端の項の式とその変換結果 |
-| `segment_domain`、`run_iff` | 区間用の逆写像 `segment.run?` の定義域と、ytosk の `Val` による出力の特徴付け |
-| `rank_all` | 各行列の評価値が標準項で、その順序数は行列自身の階数に等しい |
-| `rank_val` | 変換結果を googology-lean の `bmsAllL 2` に埋め込んだときの階数は入力の `Term.val` に等しい |
-| `succeeds`、`search_iff` | SRO から始める `search` は十分な探索回数で成功し、区間用の逆写像と一致する |
-| `locate_iff_rank` | 接頭辞探索 `Locate.run` が候補行列を返すことと階数の一致が同値になる。入力か候補の少なくとも一方が区間内ならよい |
-| `cofinal` | 出力行列の任意の一段の展開先に対して、入力の一段の展開先を選び、その変換結果から行列側の展開先に有限回で到達できる。0 回も許す |
-| `onto` | 区間内の各標準行列に接頭辞探索での原像がある |
+| `formula`, `run_top` | Expression for the upper endpoint and its conversion |
+| `segment_domain`, `run_iff` | Domain of the interval inverse `segment.run?` and characterization of the output via Ytosk's `Val` |
+| `rank_all` | Every matrix evaluates to a standard term denoting its rank |
+| `rank_val` | The output matrix embedded in `bmsAllL 2` from googology-lean has rank equal to `Term.val` of the input |
+| `succeeds`, `search_iff` | With enough steps, `search` from SRO succeeds and agrees with the interval inverse |
+| `locate_iff_rank` | Prefix search `Locate.run` returns a candidate if and only if ranks agree, provided either input or candidate lies in the interval |
+| `cofinal` | For any one-step expansion of the output, we can choose a one-step expansion of the input whose image reaches that matrix in finitely many steps, possibly zero |
+| `onto` | Every standard matrix in the interval has a preimage under prefix search |
 
-同じ番号の一段展開どうしが常に一致するという主張は含めていない。[最後の引数が 1 になる例](CanopyExact.lean) では評価値が隣り合う基本列項の間に入る。
-前回の和の直接変換 `Canopy.run?` についても、[direct_rank と direct_locate](ArborCut.lean) で階数保存と接頭辞探索との一致を示した。区間全体を扱う入口は `Canopy.Larger.segment.run?` である。
+This makes no general claim about single expansions at equal indices. In the [example with last argument 1](CanopyExact.lean), the value lies between adjacent fundamental sequence terms.
+For the earlier direct sum conversion `Canopy.run?`, [direct_rank and direct_locate](ArborCut.lean) prove rank preservation and agreement with prefix search. Use `Canopy.Larger.segment.run?` for the entire interval.
 
-## Tails の証明
+## Proof of Tails
 
-各 M_i は空でない標準行列で、展開木の証明と値 x_i が与えられているとする。lift2 は全列の第 1 成分に 2 を足す操作とする。
+Each M_i is a nonempty standard matrix with an expansion-tree proof and value x_i. The operation lift2 adds 2 to the first entry of every column.
 
     P = 000 (111 210 lift2(M_1)) ... (111 210 lift2(M_k))
     A = U(W_w + x_1) + ... + U(W_w + x_k)
 
-psi_0(A) は標準項とする。R = U(W_w) と置く。n >= 0 のとき、次の 2 行の差が重要になる。
+Assume psi_0(A) is standard. Set R = U(W_w). For n >= 0 the difference between the two rows below is crucial.
 
-| 行列 | ytosk の値 |
+| Matrix | Ytosk value |
 |---|---|
 | P (111 210)^(n+1) | psi_0(A + R*n + U(W_1)) |
 | P (111 210)^(n+1) 111 | psi_0(A + R*(n+1)) |
 
-末尾の 111 は、直前の 210 の寄与を変える。これを使って、ブロックの中身が消える場合も基本列に対応する行列を作れる。
-以前の [Arch](Arch.md) は M_i がすべて 000 の場合を扱っていた。
+A final 111 changes the contribution of the preceding 210. This gives matrices representing the fundamental sequence even when the contents of a block disappear.
+The earlier [Arch](Arch.md) treated the case where every M_i is 000.
 
-1. [ArborBase](ArborBase.lean) と [ArborPath](ArborPath.lean) で、前置部分を任意のブロック列に広げ、コピーと列の評価を証明した。
-2. [ArborFocus](ArborFocus.lean) の `blocks_end` は、最後の M_i が後続数か極限数かで場合分けする。後続数で中身が消えるときは上表の 2 行目を使う。極限数では M_i 自身の基本列を使う。[ArborResolve](ArborResolve.lean) がこれらを内部の展開に適用する。
-3. [ArborRows](ArborRows.lean) と [ArborDiagonal](ArborDiagonal.lean) で、P までの証明から、P に 111 210 を任意の正の回数つないだ行列までの証明を作った。
-4. [ArborTop](ArborTop.lean) の `complete` は行列の到達関係に沿った整礎帰納法を使う。P は尾を付けた行列より小さいので、前項で必要な P の証明は帰納法の仮定から得られる。これで `Tails` が従う。
-5. [ArborNext](ArborNext.lean) の `large_solved` は、条件を満たす大きな前置部分に 110 221 320 を付けた場合を扱う。これを 000 111 210 210 に適用して最後の行まで広げた。
+1. [ArborBase](ArborBase.lean) and [ArborPath](ArborPath.lean) extend the prefix to arbitrary sequences of blocks and prove the copying and column evaluation formulas.
+2. The theorem `blocks_end` in [ArborFocus](ArborFocus.lean) splits on whether the last M_i represents a successor or a limit. For successors whose contents disappear, use the second row above. For limits use the fundamental sequence of M_i itself. [ArborResolve](ArborResolve.lean) applies these results to internal expansions.
+3. In [ArborRows](ArborRows.lean) and [ArborDiagonal](ArborDiagonal.lean) we extend a proof through P to a proof through P followed by any positive number of copies of 111 210.
+4. The theorem `complete` in [ArborTop](ArborTop.lean) uses well-founded induction on matrix reachability. P is smaller than the matrix with the tail appended, so the induction hypothesis supplies the proof for P needed in the previous step. This establishes `Tails`.
+5. The theorem `large_solved` in [ArborNext](ArborNext.lean) treats appending 110 221 320 to a sufficiently large prefix satisfying the conditions. Applying it to 000 111 210 210 gives the last row.
 
-## 残る区間
+## Remaining interval
 
-[arbor_partition](ArborFinal.lean) により、[OmegaPartition](OmegaPartition.md) の最初の区間で残る部分を次の範囲に絞った。
+By [arbor_partition](ArborFinal.lean) the part still open in the first interval of [OmegaPartition](OmegaPartition.md) is
 
-    000 111 210 210 110 221 320 より上
-    000 111 210 310 まで
+    above 000 111 210 210 110 221 320
+    through 000 111 210 310
 
-その上端の値は psi_0(U(U(W_1))) である。これより上の区間も残っており、SRO 未満の全域での階数保存は未証明である。
+Its upper endpoint has value psi_0(U(U(W_1))). Higher intervals also remain open at this stage, so the proof of rank preservation below SRO is still incomplete.

@@ -1,16 +1,18 @@
-# Python で拡張ブーフホルツの ψ 項とトリオ数列を相互変換する
+[← Back](../README.md) | [Chinese (Simplified)](README-zh-Hans.md) | [Chinese (Traditional)](README-zh-Hant.md) | [English](README.md) | [Japanese](README-ja.md) | [Korean](README-ko.md)
 
-[翻訳写像に戻る](../README.md) | [従来の構成法](../algorithm/2/README.md) | [Ytosk 評価器](../../Ytosk/README.md)
+# Converting between extended Buchholz ψ-terms and trio sequences in Python
 
-拡張 Buchholz の可算標準項を、BM4 の標準形行列に変換する。
-逆向きも使える。範囲は `psi(I)`（SRO）まで。SRO は端点として別に扱う。
-SRO を超える 3 行行列や、非可算の項は対象外。
+[Back to the translation](../README.md) | [Earlier construction](../algorithm/2/README-en.md) | [Ytosk evaluator](../../Ytosk/README.md)
 
-## 使い方
+Convert countable standard terms in extended Buchholz notation into BM4 matrices in normal form.
+The inverse is also available. The range extends to `psi(I)` (SRO), handled separately as the endpoint.
+Three-row matrices above SRO and uncountable terms are outside the scope.
 
-`trio/` のルートで実行する。変換には Python 3 とこのリポジトリのコードだけを使う。
-実装はこのディレクトリにある。以前のパスには相対リンクを残しているので、
-下の例の `python3 -m ebp2bms.python` は `python3 -m ebp2bms` と書いてもよい。
+## Usage
+
+Run from the root of `trio/`. Only Python 3 and the code in this repository are needed for conversion.
+The implementation resides in this directory. Relative symlinks remain at the old paths, so
+`python3 -m ebp2bms` also works in place of `python3 -m ebp2bms.python` in the examples below.
 
 ```console
 $ python3 -m ebp2bms.python 'psi(W_w^2)'
@@ -24,32 +26,32 @@ expand(2).take(7)
 (0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)
 ```
 
-- 通常は項全体を渡す。`--alpha a` は従来の `M(a) = psi(W_a)` を作る。
-- `--reverse` は入力が標準形であることを確かめてから評価する。行末の 0 を省いた列も読める。空行列は `[]`。
-- `--trace` は SRO からの展開手順を標準エラーに書く。`expand(n).take(k)` は悪い部分のコピーを n 個並べ、先頭 k 列を取る操作。
-- `--max-columns N` は出力を N 列までに制限する。超えればエラーで終了する。省略時は列数を制限しない。
+- Normally supply the whole term. Use `--alpha a` for the earlier construction `M(a) = psi(W_a)`.
+- `--reverse` checks that the input is standard before evaluation. You may omit trailing zeros in columns. Use `[]` for the empty matrix.
+- `--trace` writes the expansion trace from SRO to standard error. `expand(n).take(k)` means expanding with n copies of the bad part and taking the first k columns.
+- `--max-columns N` limits output to N columns and raises an error if the limit is exceeded. By default there is no column limit.
 
-### 記法
+### Notation
 
-| 入力 | 意味 |
+| Input | Meaning |
 |---|---|
-| `0`, `1`, `2`, ... | 自然数 |
-| `w`, `W`, `W_a` | $`\omega`$、$`\Omega_1`$、$`\Omega_a=\psi_a(0)`$ |
+| `0`, `1`, `2`, ... | Natural numbers |
+| `w`, `W`, `W_a` | $`\omega`$, $`\Omega_1`$, $`\Omega_a=\psi_a(0)`$ |
 | `psi(x)`, `p(x)` | $`\psi_0(x)`$ |
 | `psi_a(x)`, `p_{a}(x)`, `psi(a,x)` | $`\psi_a(x)`$ |
-| `+`, `*`, `^` | 順序数の和・積・冪。冪は右結合。`w2` は `w*2` |
-| `e0`, `z0`, `phi(3,0)`, `G0` | 表の略記。順に `psi(W)`, `psi(W^2)`, `psi(W^3)`, `psi(W^W)` |
-| `psi(I)`, `SRO` | 端点 `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(2,0,0)` |
+| `+`, `*`, `^` | Ordinal addition, multiplication and exponentiation. Exponentiation associates to the right. `w2` means `w*2` |
+| `e0`, `z0`, `phi(3,0)`, `G0` | Table abbreviations for `psi(W)`, `psi(W^2)`, `psi(W^3)` and `psi(W^W)`, respectively |
+| `psi(I)`, `SRO` | Endpoint `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(2,0,0)` |
 
-添字は直後の 1 原子。例えば `W_w^2` は `(W_w)^2`。添字を二乗するなら `W_(w^2)` と書く。
-計算は[項の演算](../proof/translation.md#項の演算)と[標準化](../proof/translation.md#標準化)に従う。
-最後に[標準形](../proof/psi.md#標準形)の条件を検査する。任意の非標準式を正規化する機能はない。
-例えば `psi(W_psi(W_W))` は添字の中の成分が大きすぎるため受け付けない。
+A subscript consists of the next atom. For example, `W_w^2` means `(W_w)^2`. To square the subscript, write `W_(w^2)`.
+Calculations follow the definitions of [term operations](../proof/en/translation.md#operations-on-terms) and [normalization](../proof/en/translation.md#normalization).
+The program finally checks the [normal form](../proof/en/psi.md#normal-forms) conditions. It does not normalize arbitrary nonstandard expressions.
+For instance, it rejects `psi(W_psi(W_W))` because a component inside the subscript is too large.
 
-**表の添字を読むときだけ** `--sheet` を付ける。
-通常の `psi_W_(u+1)(X)` の添字は `W_(u+1)`。表ではこれを `psi_u(X)` と読む。
-極限 $`v`$ の `psi_W_v(X)` は旧版の `probe_fs.to_unit` と同じく `psi_v(X)` と読む。
-逆変換の出力には常に通常の読みを使う。
+Use `--sheet` **only when reading subscripts from the tables**.
+Normally `psi_W_(u+1)(X)` has subscript `W_(u+1)`. In the table convention it means `psi_u(X)`.
+For limit $`v`$, read `psi_W_v(X)` as `psi_v(X)`, as in the earlier `probe_fs.to_unit`.
+Inverse conversion always prints the ordinary notation.
 
 ```python
 from ebp2bms.python import encode, decode, parse_term, from_term, to_term
@@ -60,55 +62,55 @@ t = parse_term("psi(W_w^2)")
 assert to_term(from_term(t)) == t
 ```
 
-内部では 0 を `()`、`psi_a(b)+c` を `(a,b,c)` とする。行列は列のタプル。
-端点には有限の項がないので、`encode` と `decode` でだけ扱う。
+Internally 0 is `()` and `psi_a(b)+c` is `(a,b,c)`. A matrix is a tuple of columns.
+Only `encode` and `decode` handle the endpoint because it has no finite term.
 
-## 変換法
+## Conversion algorithm
 
-[変換器](inverse.py) は、[各段で標準化する評価器](../../tools/ytosk_eval2.py)と
-[行列の展開](../../tools/trio.py)を使う。対応表を参照せず、和・冪・入れ子の添字を同じ手続きで処理する。
+The [converter](inverse.py) uses the [evaluator that normalizes at every step](../../tools/ytosk_eval2.py) and
+[matrix expansion](../../tools/trio.py). It handles sums, powers and nested subscripts uniformly without consulting the tables.
 
-目標の項を $`X`$、確定した接頭辞を $`P`$、直前に目標を超えた行列を $`U`$ とする。
-初期値は $`P=\varnothing`$、$`U=S`$ である。
+Let $`X`$ be the target term, $`P`$ the confirmed prefix and $`U`$ the last matrix to overshoot the target.
+Initially $`P=\varnothing`$ and $`U=S`$.
 
-- $`X=0`$ ならば、空行列を返す。
-- $`X\gt 0`$ ならば、$`U[1],U[2],U[4],\ldots`$ を順に調べる。コピー数を倍にすると右に列が加わるので、既に読んだ列は読み飛ばす。
-  - 次の列を $`C`$ とし、$`A=P\mathbin{\frown}(C)`$ とおく。
-  - $`E(A)=X`$ ならば、$`A`$ を返す。
-  - $`E(A)\lt X`$ ならば、$`P`$ を $`A`$ に替えて次の列へ進む。
-  - $`X\lt E(A)`$ ならば、$`P`$ はそのままで $`U`$ を $`A`$ に替える。$`A[1]=P`$ なので、$`A[2]`$ のうち $`P`$ に続く列から再開する。
+- If $`X=0`$, return the empty matrix.
+- If $`X\gt 0`$, inspect $`U[1],U[2],U[4],\ldots`$ in turn. Doubling the copy count appends columns on the right, so skip the columns already read.
+  - Let $`C`$ be the next column and put $`A=P\mathbin{\frown}(C)`$.
+  - If $`E(A)=X`$, return $`A`$.
+  - If $`E(A)\lt X`$, replace $`P`$ by $`A`$ and move to the next column.
+  - If $`X\lt E(A)`$, keep $`P`$ and replace $`U`$ by $`A`$. Since $`A[1]=P`$, resume at the first column after $`P`$ in $`A[2]`$.
 
-列を付けるたびに行列全体を評価する。例えば `psi(W_w^2)` に対応する行列では、
-末尾の $`(1,1,1)`$ を加えると直前の列の添字が $`1`$ から $`\omega`$ に変わる。
+Each appended column triggers reevaluation of the entire matrix. For example, in the matrix for `psi(W_w^2)`
+adding the final $`(1,1,1)`$ changes the preceding column's subscript from $`1`$ to $`\omega`$.
 
-逆向きでは、目標と候補を行列の辞書順で比較する。入力の列数までに入力そのものに届かなければ拒否する。
+In the reverse direction compare target and candidate in lexicographic matrix order. Reject the input if the search fails to reach it within its column count.
 
-### 何を保証できるか
+### Guarantees
 
-候補はすべて $`S`$ の展開と接頭辞を取る操作で作る。接頭辞は末尾を落とす展開の反復で得られる。
-出力時には評価値が入力の標準項と等しいことを照合する。端点だけは評価が循環するため、別に扱う。
+All candidates come from expansions of $`S`$ and taking prefixes. Repeated expansions deleting the last column give every such prefix.
+Before returning, the program checks that the value equals the input standard term. Only the endpoint needs separate treatment because its evaluation is circular.
 
-[最初の展開で目標を超えられる理由](../proof/graph.md)から、最初の候補は有限個のコピーで見つかる。
-その後は[評価の下降性と共終性](../proof/complete.md)を使う。
+The [bound for the first expansion](../proof/en/graph.md) ensures that finitely many copies suffice to find the first candidate.
+After this we use [descent and cofinality of evaluation](../proof/en/complete.md).
 
-- $`X\lt E(U)`$ ならば、ある $`n`$ で $`X\leq E(U[n])`$ となる。$`U[n]`$ は十分大きな $`U[2^k]`$ の接頭辞に現れるので、$`U`$ を固定して読む列数は有限である。
-- $`U`$ を替えるたびに、新しい行列は以前の行列の展開の接頭辞になる。端点を離れた後は、$`U`$ の評価が真に小さくなる。標準項の整礎性から交換回数も有限である。
-- 末尾が零列ならば $`E(A)=E(P)+1`$ なので、$`E(P)\lt X\lt E(A)`$ となる標準項はない。
-- 出力の一意性は[評価の狭義単調性](../proof/order.md)から従う。
+- If $`X\lt E(U)`$, some $`n`$ satisfies $`X\leq E(U[n])`$. Since $`U[n]`$ is a prefix of $`U[2^k]`$ for sufficiently large exponents, only finitely many columns are read for fixed $`U`$.
+- Each replacement of $`U`$ gives a prefix of an expansion of the previous matrix. After leaving the endpoint the value of $`U`$ strictly decreases, so well-foundedness of standard terms bounds the number of replacements by a finite number.
+- A final zero column gives $`E(A)=E(P)+1`$, leaving no standard term satisfying $`E(P)\lt X\lt E(A)`$.
+- Uniqueness follows from [strict monotonicity of evaluation](../proof/en/order.md).
 
-この説明は接頭辞を使う探索の数学的な根拠である。プログラムには再帰の深さやメモリなどの実行環境による制約がある。
+This justifies the prefix search mathematically. The program is subject to runtime limits such as recursion depth and available memory.
 
-## 変換結果を Lean で検査する
+## Checking conversions in Lean
 
-[certificate.py](certificate.py) は具体的な項と行列について、SRO からの展開手順と
-評価値を Lean に検査させるファイルを出力する。生成したファイルの検査方法は
-[Lean の説明](../lean/README.md) を参照。
+[certificate.py](certificate.py) generates a Lean file for a specific term and matrix to check the expansion trace from SRO
+and the value. For instructions on checking the generated file,
+see the [Lean guide](../lean/README.md).
 
 ```sh
 python3 -m ebp2bms.python.certificate 'psi(W_w)' > /tmp/YtoskExample.lean
 ```
 
-## 検査
+## Tests
 
 ```sh
 nice -n 15 python3 -m unittest ebp2bms.python.test_inverse
@@ -116,27 +118,27 @@ nice -n 15 python3 -m ebp2bms.python.audit
 nice -n 15 python3 -m ebp2bms.python.audit --full --table tmp/results.tsv
 ```
 
-[単体テスト](test_inverse.py) では添字も含めて psi が 9 個以下の可算標準項 15,891 個（0 を含む）を全列挙し、
-往復と狭義単調性を検査する。逆側からも、SRO からコピー数 1〜3 の展開と 7 列以下の接頭辞を反復して作った 14,080 行列で往復を検査する。
+The [unit tests](test_inverse.py) enumerate all 15,891 countable standard terms with at most nine occurrences of psi, including occurrences in subscripts and counting 0 among the terms.
+They check round trips and strict monotonicity. In the reverse direction they check round trips for 14,080 matrices obtained from SRO by repeatedly expanding with 1–3 copies and taking prefixes of up to seven columns.
 
-[表の検査](audit.py) は別途 yaBMS の `./bms -s` を使う。場所は `--bms` で変更できる。
-既定の入力は [純粋行の TSV](../../tools/omega_alpha_rows.tsv)。
-`--full` は [normalize_sheet.py](../../tools/normalize_sheet.py) で作った `tmp/fixed-sheet/to-psi-I.tsv` を使う。
-`--table` は全行、`--differences` は不一致行だけを新しい TSV に書く。
+The [table audit](audit.py) also uses `./bms -s` from yaBMS. Set its path with `--bms`.
+The default input is the [TSV of pure rows](../../tools/omega_alpha_rows.tsv).
+`--full` uses `tmp/fixed-sheet/to-psi-I.tsv` generated by [normalize_sheet.py](../../tools/normalize_sheet.py).
+`--table` writes every row to a new TSV, while `--differences` writes only discrepancies.
 
-| 対象 | 行数 | 表と同じ | 表が非標準 | 表の評価値が違う |
+| Data | Rows | Matches table | Nonstandard table entry | Different table value |
 |---|---:|---:|---:|---:|
 | psi(W_a) | 812 | 777 | 27 | 8 |
-| 全体（上の 812 行を含む） | 4,768 | 4,459 | 176 | 133 |
+| Full table (including the 812 rows above) | 4,768 | 4,459 | 176 | 133 |
 
-全体の内訳は有限の項 4,767 行（空行列を含む）と端点 1 行。
-有限の項は全件で展開手順を再現でき、逆変換と[旧評価器](../../tools/ytosk_eval.py)の両方で元の標準項に戻った。
-異なる標準項は 4,749 個で、順序違反も衝突も 0 件。空行列の標準性は定義で確認し、ほかは全件 yaBMS で確認した。
+The full table contains 4,767 finite-term rows (including the empty matrix) and one endpoint row.
+Every finite term had a reproducible expansion trace, and both reverse conversion and the [old evaluator](../../tools/ytosk_eval.py) recovered the original standard term.
+There were 4,749 distinct standard terms with no order violations or collisions. We checked standardness by definition for the empty matrix and with yaBMS for all others.
 
-表の正規化済みラベルについて、3・8・188 行は同じ行に書かれた等式の片側を採用。
-さらに次の 6 行は読みを推定した。`kind=repair` と記録し、変換本体にも元の表にも補正を入れていない。
+For the normalized table labels in rows 3, 8 and 188, we chose one side of an equality in the same row.
+We inferred the readings for the six rows below and recorded them as `kind=repair`. We left the converter and the source table unchanged.
 
-| 行 | 元の箇所 | 検査での読み |
+| Row | Original fragment | Reading used for the check |
 |---:|---|---|
 | 1188 | `psi_w_` | `psi_W_` |
 | 2619 | `w=1` | `w+1` |
@@ -145,6 +147,6 @@ nice -n 15 python3 -m ebp2bms.python.audit --full --table tmp/results.tsv
 | 3025 | `+si_` | `+psi_` |
 | 3037 | `w2+!` | `w2+1` |
 
-純粋行で表の行列も標準形なのに値が異なるのは 3480、3552、3706、3709、3923、4303、4369、4496 行。
-例えば 4369 行では `w^3*W = W` なので 4392 行と同じ項になる。
-表と食い違う全行について表の誤りと断定することはできない。
+In the pure rows, the table matrix is standard but its value differs in rows 3480, 3552, 3706, 3709, 3923, 4303, 4369 and 4496.
+For example, row 4369 reduces to the term in row 4392 because `w^3*W = W`.
+A discrepancy alone does not establish an error in the source table.

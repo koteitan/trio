@@ -1,39 +1,41 @@
-# 逆変換をどこまで保証できるか
+[← Back](../README.md) | [Chinese (Simplified)](Locate-zh-Hans.md) | [Chinese (Traditional)](Locate-zh-Hant.md) | [English](Locate.md) | [Japanese](Locate-ja.md) | [Korean](Locate-ko.md)
 
-[階数の証明](../../../rank.md) | [階数が一致する区間](Fan.md) | [探索例](LocateExamples.lean)
+# Scope of the guarantees for inverse conversion
 
-`Locate.run a fuel` は SRO から展開し、先頭から列を一つずつ読んで ytosk の値と入力項を比べる。大きすぎればその接頭辞を展開し、小さすぎれば次の列を読む。列が足りなくなるとコピー数を倍にする。探索の打ち切りは逆像の不存在を意味しない。
+[Rank proof](../../../rank.md) | [Interval of rank agreement](Fan.md) | [Search examples](LocateExamples.lean)
 
-[LocateTerm.lean](LocateTerm.lean) の `Hit a D` はこの探索が D を返すという命題。候補 D があるなら、[LocateBound.lean](LocateBound.lean) により列数 n に対して 2n(n+1)^2 回で判定できる。n は出力の長さである。
+`Locate.run a fuel` expands from SRO, reading one column at a time from the left and comparing the Ytosk value to the input term. If too large, expand that prefix. If too small, read another column. When columns run out, double the copy count. Stopping the search early does not rule out a preimage.
 
-| 仮定 | 証明したこと |
+In [LocateTerm.lean](LocateTerm.lean), `Hit a D` means that the search returns D. Given a candidate D with n columns, [LocateBound.lean](LocateBound.lean) gives a decision bound of 2n(n+1)^2 steps. Here n is the output length.
+
+| Assumption | Proved result |
 |---|---|
-| 入力が標準項で探索成功 | 出力は標準行列で、ytosk の Val が入力項に等しい。Hit.sound |
-| 二つの探索が成功 | 到達関係を保存・反映する。Hit.reach。階数の大小も一致する。Hit.compare_rank |
-| 小さい項がすべて探索成功 | 項の階数 <= 出力の階数。[Hit.lower](LocateCover.lean) |
-| 小さい行列がすべて探索の像に入る | 出力の階数 <= 項の階数。[Hit.upper](LocateCover.lean) |
+| Standard input and successful search | The output is standard and Ytosk's Val equals the input. Hit.sound |
+| Two searches succeed | Reachability is preserved and reflected (Hit.reach), and rank comparisons agree (Hit.compare_rank) |
+| Search succeeds for all smaller terms | Term rank <= output rank. [Hit.lower](LocateCover.lean) |
+| All smaller matrices are in the image of the search | Output rank <= term rank. [Hit.upper](LocateCover.lean) |
 
-[accepts](LocateMatrix.lean) は SRO を除く標準行列をちょうど判定する。
-[descent_iff](LocateCut.lean) により、全標準行列で値からの往復が成功することと、ytosk の値の降下性 Desc3 は同値。
-[total_of_cof](LocateCover.lean) により EvalCof だけで全標準項の探索成功を導ける。
+[accepts](LocateMatrix.lean) recognizes exactly the standard matrices other than SRO.
+By [descent_iff](LocateCut.lean), successful round trips from the values of all standard matrices are equivalent to descent of Ytosk values, Desc3.
+By [total_of_cof](LocateCover.lean), EvalCof alone gives success for every standard term.
 
-## 全域で残る問題
+## Remaining global problem
 
-[closed_iff](LocateClosed.lean) は全域の目標と次の命題が同値であることを示す。任意の Hit a D について
+By [closed_iff](LocateClosed.lean) the global goal is equivalent to the following statement for every Hit a D.
 
-1. a の基本列の各項 b に対して Hit b E となる E がある。
-2. D の各展開先 E に対して Hit b E となる b がある。
+1. For every fundamental sequence term b of a, some E satisfies Hit b E.
+2. For every expansion E of D, some b satisfies Hit b E.
 
-この二つを合わせて Closed a D と呼ぶ。両方が成り立てば、googology-lean の実際の展開についても複数手での到達と共終性が従う。全域での Closed は未証明。
+Together these conditions are Closed a D. They imply reachability in multiple steps and cofinality for the actual expansions in googology-lean. Global Closed remains open here.
 
-## SRO の展開先での証明
+## Proof for expansions of SRO
 
-W_x = psi_x(0) とし、F(k,x) は x に W を k+1 回適用してから psi_0 で包む項とする。
-A(k) = SRO[k+1]、B(k,n) = A(k)[n] とし、角括弧はコピー数 0 を含む ytosk の展開を表す。
-[marker](LocateMarkers.lean) は A(k) の値 F(k,W_1) からの探索成功を示す。
+Let W_x = psi_x(0) and let F(k,x) apply W to x k+1 times and then wrap the result in psi_0.
+Put A(k) = SRO[k+1] and B(k,n) = A(k)[n]. Brackets denote Ytosk expansion, including zero copies.
+[marker](LocateMarkers.lean) proves that search succeeds on F(k,W_1), the value of A(k).
 
-[LocateMarkerSteps.lean](LocateMarkerSteps.lean) では F(k,W_1) の googology-lean の第 n 基本列項を、1 に F(k,.) を n+1 回適用した項として計算した。その逆像 I(k,n) は次を満たす。
+[LocateMarkerSteps.lean](LocateMarkerSteps.lean) computes term n of the googology-lean fundamental sequence of F(k,W_1) by iterating F(k,.) on 1 exactly n+1 times. Its preimage I(k,n) satisfies
 
     B(k,n) < I(k,n) < B(k,n+1)
 
-ここで < は行列の階数の大小。従って基本列の 1 手と行列の 1 手はどの番号を選んでも一致しない。googology-lean の行列側の第 n 展開は B(k,n+1) なので、I(k,n) と I(k,n+1) の間に入る。Marker.raw_between が両側の到達を、Marker.closed が上記の二条件を示す。
+Here < compares matrix ranks. Thus no choice of indices makes a single fundamental sequence step coincide with a single matrix step. On the matrix side in googology-lean, expansion n is B(k,n+1), between I(k,n) and I(k,n+1). Marker.raw_between proves reachability on both sides and Marker.closed proves both conditions above.

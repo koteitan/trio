@@ -1,29 +1,31 @@
-# (000)(111)(210)(200) までの階数保存
+[← Back](../README.md) | [Chinese (Simplified)](Fan-zh-Hans.md) | [Chinese (Traditional)](Fan-zh-Hant.md) | [English](Fan.md) | [Japanese](Fan-ja.md) | [Korean](Fan-ko.md)
 
-[前の区間](Pier.md) | [探索の正しさ](Locate.md) | [Lean の定理](FanCut.lean)
+# Rank preservation through (000)(111)(210)(200)
 
-W_x = psi_x(0)、w = omega、U(x) = psi_w(x) とする。
-上端 M = (000)(111)(210)(200) の値は C = psi_0(U(W_w+1))。
-0 から C まで、両端を含む全標準項について次を証明した。
+[Previous interval](Pier.md) | [Correctness of search](Locate.md) | [Lean theorems](FanCut.lean)
 
-- Fan.run_iff により、Fan.segment.run? の出力と、この区間の標準行列に対する ytosk の Val が対応する。
-- Fan.rank_val により、出力の bmsAllL 2 の階数は入力の Term.val と一致する。
-- Locate.Fan.rank_iff により、SRO からの接頭辞探索も階数の一致で特徴付けられる。
+Write W_x = psi_x(0), w = omega and U(x) = psi_w(x).
+The upper endpoint M = (000)(111)(210)(200) has value C = psi_0(U(W_w+1)).
+The following results hold for every standard term from 0 through C, inclusive.
 
-## 上端の基本列
+- Fan.run_iff relates the output of Fan.segment.run? to Ytosk's Val for standard matrices in this interval.
+- By Fan.rank_val the bmsAllL 2 rank of the output equals Term.val of the input.
+- Locate.Fan.rank_iff also characterizes prefix search from SRO by equality of ranks.
 
-[MarchLine.lean](MarchLine.lean) で M の第 n 展開を計算した。P(n) = (000) に (111)(210) を n 回続けた行列である。
-R = U(W_w)、B = U(W_1) とすると
+## Fundamental sequence at the upper endpoint
 
-    P(n+1)       の値 = psi_0(R*n+B)
-    P(n+1)(111)  の値 = psi_0(R*(n+1))
+[MarchLine.lean](MarchLine.lean) computes expansion n of M. It is P(n) = (000) followed by n copies of (111)(210).
+Put R = U(W_w) and B = U(W_1). Then
 
-下の行は C の基本列の第 n+1 項で、上の行と P(n+2) の値の間にある。
-[FanTop.lean](FanTop.lean) はこの列に加え、その下の全ての展開先を扱う。
+    value of P(n+1)      = psi_0(R*n+B)
+    value of P(n+1)(111) = psi_0(R*(n+1))
 
-## 区間外に使えること
+The second value is entry n+1 of the fundamental sequence of C. It lies between the first value and that of P(n+2).
+[FanTop.lean](FanTop.lean) also covers all expansions below this sequence.
 
-[encode_run](LocateExponents.lean) は任意の k と 0 < x < C で、F(k,w^x) の逆像を x の和の各項から組み立てる。F の記法は [探索の説明](Locate.md) を参照。
-[ladder](LocateLimit.lean) は共終数が w の x <= C について、対応が入力と出力の双方の展開先に及ぶことを示す。区間外での階数の等しさは別途証明が必要。
+## Applications outside the interval
 
-[complete_above_fan](FanGaps.lean) は全域の目標を行列の形で三つに分ける。既に証明した区間より上で、各場合の Snoc.Ready が残っている。
+For any k and 0 < x < C, [encode_run](LocateExponents.lean) constructs the preimage of F(k,w^x) from the summands of x. For F see the [search description](Locate.md).
+For x <= C of cofinality w, [ladder](LocateLimit.lean) extends the correspondence to expansions of both input and output. Rank equality outside the interval needs a separate proof.
+
+[complete_above_fan](FanGaps.lean) divides the global goal into three cases by matrix shape. Above the proved interval, Snoc.Ready remains to be shown in each case.
