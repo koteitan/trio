@@ -2,7 +2,10 @@
 
 [課題と成果](../README.md) ・ [変換写像の定義の変遷](history.md) ・ [主定理](#主定理) ・ [対応表](sheet/0/README.md) ・ [計算例](python/README.md) ・ [参考文献](#参考文献)
 
-可算な標準項 $X$ に標準トリオ数列 $F(X)$ を対応させる。逆に、標準トリオ数列 $M$ を評価して得る項を $E(M)$ と書く。
+[hemisemidemipresent/bms](https://github.com/hemisemidemipresent/bms) の `BMSMatrixAnalysis` のメソッド [`finalOrdinal(true)`](https://github.com/hemisemidemipresent/bms/blob/3a36161111bd835a7dcfbf8321826a79d939387c/src/lib/BMSMatrixAnalysis.js#L170-L179) をもとに、SRO 未満の標準トリオ数列 $`M`$ を拡張ブーフホルツの ψ の可算な標準項 $`E(M)`$ に翻訳する評価写像を定めた。
+本稿では[計算の各段で標準化する](history.md#標準化の時点)ように変更し、この評価写像の妥当性を Lean で形式証明した。
+また、可算な標準項 $`X`$ を標準トリオ数列 $`F(X)`$ に翻訳する逆写像を定義し、[両者が互いに逆写像であること](proof/equivalence.md)を証明した。
+
 例えば、次のように対応する。各列の三つの成分は行番号の順に書いた。
 
 | $X$ | $F(X)$ |
@@ -151,7 +154,9 @@ lake build Inverse.Correspondence
 | P進大好きbot「[拡張Buchholz OCFに伴う順序数表記](https://googology.fandom.com/ja/wiki/ユーザーブログ:P進大好きbot/拡張Buchholz_OCFに伴う順序数表記)」巨大数研究 Wiki、2018年6月9日 | 項とその順序、順序数への評価、標準形、$\operatorname{dom}(X)$ と基本列 $X[Y]$。 |
 | BashicuHyudora「[BASIC言語による巨大数のまとめ](https://googology.fandom.com/ja/wiki/ユーザーブログ:BashicuHyudora/BASIC言語による巨大数のまとめ?oldid=15603)」巨大数研究 Wiki | バシク行列システムの展開規則 BM4 の原典。 |
 | Koteitan「[バシク行列の数式的定義](https://googology.fandom.com/ja/wiki/ユーザーブログ:Koteitan/バシク行列の数式的定義)」巨大数研究 Wiki、2018年9月22日 | 親、コピーする区間、上昇量、上昇行列。三行の場合を本稿のトリオ数列の展開に用いた。 |
-| Ytosk, [Algorithm that changes BMS matrices into ordinals up to SRO](https://googology.fandom.com/wiki/User_blog:Ytosk/Algorithm_that_changes_BMS_matrices_into_ordinals_up_to_SRO), Googology Wiki, 2020年9月6日 | 端点 $S$ と、各列の添字・値から行列を評価する方法。逆向きの探索 $F$ は本稿で構成した。 |
+| Ytosk, [Algorithm that changes BMS matrices into ordinals up to SRO](https://googology.fandom.com/wiki/User_blog:Ytosk/Algorithm_that_changes_BMS_matrices_into_ordinals_up_to_SRO), Googology Wiki, 2020年9月6日 | 端点 $`S`$ と、各列の添字・値から行列を評価する方法。 |
+| Ytosk, Miro「BMS analysis」ボードのフローチャート（非公開）、2024年6月3日 | 各列のアップグレード先、添字、値を再帰的に求める手順。 |
+| [hemisemidemipresent/bms](https://github.com/hemisemidemipresent/bms)、[2026年5月19日版](https://github.com/hemisemidemipresent/bms/tree/3a36161111bd835a7dcfbf8321826a79d939387c) | 評価写像 $`E`$ のもとにした JavaScript 実装。`finalOrdinal(true)` は零列の値を順に足し、最後に和を標準化する。 |
 
 ### 証明で参照した論文・講義録
 
