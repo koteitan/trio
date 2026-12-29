@@ -1,146 +1,167 @@
-# 拡張 Buchholz の項とトリオ数列の相互変換
+# 拡張ブーフホルツのψからトリオ数列システムの停止性への翻訳写像
 
-[trio に戻る](../README.md) | [従来の構成法](algorithm/2/README.md) | [Ytosk 評価器](../Ytosk/README.md)
+[課題と成果](../README.md) ・ [変換写像の定義の変遷](history.md) ・ [主定理](#主定理) ・ [対応表](sheet/0/README.md) ・ [計算例](python/README.md) ・ [参考文献](#参考文献)
 
-拡張 Buchholz の可算標準項を、BM4 の標準形行列に変換する。
-逆向きも使える。範囲は `psi(I)`（SRO）まで。SRO は端点として別に扱う。
-SRO を超える 3 行行列や、非可算の項は対象外。
+可算な標準項 $X$ に標準トリオ数列 $F(X)$ を対応させる。逆に、標準トリオ数列 $M$ を評価して得る項を $E(M)$ と書く。
+例えば、次のように対応する。各列の三つの成分は行番号の順に書いた。
 
-## 使い方
-
-trio のルートで実行する。変換には Python 3 とこのリポジトリのコードだけを使う。
-
-```console
-$ python3 -m ebp2bms 'psi(W_w^2)'
-(0,0,0)(1,1,1)(2,1,0)(1,1,1)
-$ python3 -m ebp2bms --reverse '(0,0,0)(1,1,1)(2,1,0)(1,1,1)'
-p(p_{p(1)}(p_{p(1)}(0)))
-$ python3 -m ebp2bms --alpha 'W_2'
-(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,0)(2,2,1)(3,2,1)(4,2,0)
-$ python3 -m ebp2bms --trace 'psi(W_W_W)'
-expand(2).take(7)
-(0,0,0)(1,1,1)(2,1,1)(3,1,0)(1,1,1)(2,1,1)(3,1,0)
-```
-
-- 通常は項全体を渡す。`--alpha a` は従来の `M(a) = psi(W_a)` を作る。
-- `--reverse` は入力が標準形であることを確かめてから評価する。行末の 0 を省いた列も読める。空行列は `[]`。
-- `--trace` は SRO からの展開手順を標準エラーに書く。`expand(n).take(k)` は悪い部分のコピーを n 個並べ、先頭 k 列を取る操作。
-- `--max-columns N` は出力を N 列までに制限する。超えればエラーで終了する。省略時は列数を制限しない。
-
-### 記法
-
-| 入力 | 意味 |
+| $X$ | $F(X)$ |
 |---|---|
-| `0`, `1`, `2`, ... | 自然数 |
-| `w`, `W`, `W_a` | omega、Omega_1、Omega_a = psi_a(0) |
-| `psi(x)`, `p(x)` | psi_0(x) |
-| `psi_a(x)`, `p_{a}(x)`, `psi(a,x)` | 添字 a、引数 x の項 |
-| `+`, `*`, `^` | 順序数の和・積・冪。冪は右結合。`w2` は `w*2` |
-| `e0`, `z0`, `phi(3,0)`, `G0` | 表の略記。順に `psi(W)`, `psi(W^2)`, `psi(W^3)`, `psi(W^W)` |
-| `psi(I)`, `SRO` | 端点 `(0,0,0)(1,1,1)(2,1,1)(3,1,0)(2,0,0)` |
+| $0$ | $\varnothing$ |
+| $1$ | $(0,0,0)$ |
+| $2$ | $(0,0,0)(0,0,0)$ |
+| $\omega$ | $(0,0,0)(1,0,0)$ |
+| $\varepsilon_0=\psi_0(\Omega_1)$ | $(0,0,0)(1,1,0)$ |
+| $\psi_0(\Omega_\omega)$ | $(0,0,0)(1,1,1)$ |
 
-添字は直後の 1 原子。例えば `W_w^2` は `(W_w)^2`。添字を二乗するなら `W_(w^2)` と書く。
-計算は [Term.lean](../Ytosk/lean/Ytosk/Term.lean) の和・omega 冪・崩壊の標準化に従う。
-最後に [OT.lean](../Ytosk/lean/Ytosk/OT.lean) の条件を検査する。任意の非標準式を正規化する機能はない。
-例えば `psi(W_psi(W_W))` は添字の中の成分が大きすぎるため受け付けない。
+展開のたびに $E(M)$ は真に小さくなる。さらに、$F(X)$ からの展開で定まる階数は $X$ が表す順序数そのものになる。
 
-**表の添字を読むときだけ** `--sheet` を付ける。
-通常の `psi_W_(u+1)(X)` の添字は `W_(u+1)`。表ではこれを `psi_u(X)` と読む。
-極限 v の `psi_W_v(X)` は旧版の `probe_fs.to_unit` と同じく `psi_v(X)` と読む。
-逆変換の出力には常に通常の読みを使う。
+## 拡張ブーフホルツのψに伴う順序数表記の定義
 
-```python
-from ebp2bms import encode, decode, parse_term, from_term, to_term
+順序数全体のクラスを $\mathrm{Ord}$、項全体を $T$、$\Omega_1$ 未満の標準項全体を $\mathcal P$ とする。
 
-m = encode("psi(W_(w+1))")
-assert encode(decode(m)) == m
-t = parse_term("psi(W_w^2)")
-assert to_term(from_term(t)) == t
-```
+$$
+\begin{array}{lrcl}
+\text{崩壊関数} & \psi\colon \mathrm{Ord}\times\mathrm{Ord} & \to & \mathrm{Ord} \\
+ & (v,\alpha) & \mapsto & \psi_v(\alpha) \\[1em]
+\text{順序数への評価} & \lVert\,\cdot\,\rVert\colon T & \to & \mathrm{Ord} \\
+ & X & \mapsto & \lVert X\rVert \\[1em]
+\text{基本列の定義域} & \operatorname{dom}\colon T & \to & T \\
+ & X & \mapsto & \operatorname{dom}(X) \\[1em]
+\text{基本列} & [\,]\colon T\times T & \to & T \\
+ & (X,Y) & \mapsto & X[Y] \\[1em]
+\text{自然数による展開} & [\,]\colon (\mathcal P\setminus\{0\})\times\mathbb N & \to & \mathcal P \\
+ & (X,n) & \mapsto & X[n]
+\end{array}
+$$
 
-内部では 0 を `()`、`psi_a(b)+c` を `(a,b,c)` とする。行列は列のタプル。
-端点には有限の項がないので、`encode` と `decode` でだけ扱う。
+[崩壊関数・項・順序・標準形・基本列の定義](proof/psi.md)
 
-## 変換法
+## トリオ数列システムの定義
 
-[実装](inverse.py) は表を参照しない。和・冪・入れ子の添字も同じ手続きで処理する。
-列の値には [Ytosk の各段で標準化する評価器](../tools/ytosk_eval2.py) を用いる。
+トリオ数列全体を $\mathcal T$ とする。親を求めるときは $\ell$ 列の行列 $M$ を固定し、列番号の集合を $I_M=\{i\in\mathbb N\mid i<\ell\}$ とする。
+親がないことを $\bot$ で表す。展開のコピー数 $n$ には $0$ も許す。
 
-目標を t、確定した接頭辞を P、直前に大きすぎた行列を U とする。
-最初は P が空で、U は SRO。t が 0 なら空行列を返す。
+$$
+\begin{array}{lrcl}
+\text{親} & P_M\colon \{0,1,2\}\times I_M & \to & I_M\cup\{\bot\} \\
+ & (r,i) & \mapsto & P_r(i) \\[1em]
+\text{展開} & [\,]\colon (\mathcal T\setminus\{\varnothing\})\times\mathbb N & \to & \mathcal T \\
+ & (M,n) & \mapsto & M[n]
+\end{array}
+$$
 
-1. [BM4](../tools/trio.py) で U を展開する。U[1], U[2], ... はコピーが増えるごとに右に伸びる。その列を P の次から 1 列ずつ読む。
-2. 次の列を c とし、行列 A = P ++ [c] を評価する。値が t に等しければ A を返す。
-3. 値が t より小さければ P を A にして読み進める。
-4. 値が t より大きければ P はそのままで U を A に替え、手順 1 に戻る。A[1] は P なので、A[2] から調べればよい。
+[親・祖先・展開・標準トリオ数列の定義](proof/tss.md)
 
-コピーを使い切ったときは個数を倍にして続きだけ読む。
-候補の各列を付けるたびに行列全体を評価する。後ろの列で前の列の添字が変わる場合も扱える。
-例えば `psi(W_w^2)` の末尾の `(1,1,1)` は直前の列の添字を 1 から w に変える。
+## 翻訳写像の定義
 
-逆向きは同じ手続きで値の代わりに行列を辞書順で比べる。
-指定列数までに入力そのものに届かない場合は拒否する。
+[標準トリオ数列](proof/tss.md#標準トリオ数列)の集合 $\mathcal S$ から端点 $S$ を除いた集合を $\mathcal M=\mathcal S\setminus\{S\}$ とする。
+翻訳を $F$、評価を $E$ と書く。
 
-### 何を保証できるか
+$$
+\begin{array}{lrcl}
+\text{翻訳写像} & F\colon \mathcal P & \to & \mathcal M \\
+ & X & \mapsto & F(X) \\[1em]
+\text{評価写像} & E\colon \mathcal M & \to & \mathcal P \\
+ & M & \mapsto & E(M)
+\end{array}
+$$
 
-**返した行列の標準性と往復**は個別に検査できる。候補はすべて SRO から展開と接頭辞を取る操作で作る。
-接頭辞は末尾を落とす展開 [1] の反復で得られる（[std_take](../Ytosk/lean/Ytosk/V3ExpOne.lean)）。
-成功時には評価値が入力の標準項と等しいことを直接照合している。端点だけは評価が循環するため、既知の対応を使う。
+[翻訳写像と評価の定義](proof/translation.md)
 
-**すべての可算標準項で必ず終了し、一意となること**は次の 2 条件のもとで示せる。
-この 2 条件の無条件の証明は残っている。
+### 今までの経緯
 
-- [Desc3](../Ytosk/lean/Ytosk/V3Order.lean) が成り立つ。SRO 未満の標準形の評価値は標準項で、展開で真に下がる。
-- [EvalCof](../Ytosk/lean/Ytosk/V3Surj.lean) が成り立つ。t が U の値より小さければ、ある U[n] の値が t 以上になる。
+2020年、Ytosk 氏は Fandom の記事で、SRO 未満の標準トリオ数列から拡張ブーフホルツの $\psi$ 項を求める方法を提案した。
+2024年、Ytosk 氏は Miro の「BMS analysis」ボード（非公開）で定義をさらに進め、各列の添字と値を再帰的に求める手順をフローチャートにまとめた。
+2026年、hemisemidemipresent 氏は各列の添字と値の計算過程を可視化する JavaScript 版を公開した。
 
-実際、最初の SRO[n] は n >= 1 で `psi_0(P^(n+1)(1))` になる。
-ここで `P(x) = psi_x(0)`、上付きは反復回数（[塔の評価](../Ytosk/lean/Ytosk/V3BaseV.lean)）。
-任意の有限項 b は十分高い塔より小さい。b が 0 でなければ、先頭の添字が高さ k の塔より小さいとき、b は高さ k+1 の塔より小さいからである。
-可算項の先頭は `psi_0(b)` なので、最初の展開列でも有限個のコピーで目標を超える。
+本研究では JavaScript 版をもとに、計算の各段で項を標準化する評価写像 $E$ を定めた。
+さらに、与えられた項 $X$ に対して $E(M)=X$ となる行列 $M$ を探す翻訳写像 $F$ を構成し、両者が互いに逆写像であることを証明した。
 
-以後は EvalCof により、U を固定して読む列数は毎回有限。
-U を替えるたびに新しい U は旧 U の展開の接頭辞なので、SRO を離れた後は Desc3 により値が真に下がる。
-末尾が零列なら値は P の値に 1 を足したものだから、その間に目標は入らない。
-[標準項の整礎性](../Ytosk/lean/Ytosk/WF.lean) から U の交換も有限回で終わる。
-一意性は Desc3 から従う [order_pres](../Ytosk/lean/Ytosk/V3Order.lean) による。
+[変換写像の定義の変遷と各資料の比較](history.md)
 
-## 検査
+## 証明
+
+一回の展開を $\to$、一回以上の有限回の展開を $\to^+$、零回以上の有限回の展開を $\to^*$ と書く。
+以下では $X,Y\in\mathcal P$、$M,N\in\mathcal M$ とする。
+
+### 主定理
+
+| 定理と証明 | 主張 |
+|---|---|
+| [評価の下降性と共終性](proof/complete.md) | $M\ne\varnothing$ ならば $E(M[n])<E(M)$。任意の $X<E(M)$ に対して、ある $n$ で $X\leq E(M[n])$。 |
+| [探索の停止性と正しさ](proof/graph.md) | $F(X)$ は有限回で求まり、$F(X)=M\iff E(M)=X$。 |
+| [全単射](proof/equivalence.md) | $E(F(X))=X$ かつ $F(E(M))=M$。 |
+| [像の特徴付け](proof/image.md) | 三行行列全体の中で $F(\mathcal P)=\mathcal S\setminus\{S\}$。 |
+| [順序の一致](proof/order.md) | $X<Y\iff F(X)<_{\mathrm{lex}}F(Y)$。 |
+| [有限回の展開による到達関係](proof/reach.md) | $X\to^+Y\iff F(X)\to^+F(Y)$。 |
+| [双方向の共終性](proof/cofinal.md) | $F(X)\to N$ ならば、ある $Y$ で $X\to Y$ かつ $F(Y)\to^*N$。逆方向も成立する。 |
+| [階数の一致](proof/rank.md) | $\operatorname{rk}(F(X))=\operatorname{rk}(X)=\lVert X\rVert$。 |
+| [一手の保存と可換性への反例](proof/not_one_step.md) | 両方向とも、一手が常に一手に移るとは限らない。 |
+| [標準トリオ数列の停止性](proof/termination.md) | $S$ から始めても、無限に展開を続けることはできない。 |
+
+最後の停止性は、すでに知られている整礎性を使う。[構成的証明の課題](../README.md#停止性の構成的証明)は引き続き未完成である。
+
+## lean
+
+### 公理と前提
+
+主定理の依存公理は `propext`、`Classical.choice`、`Quot.sound` の三つ。
+[googology-lean](https://github.com/koteitan/googology-lean) で証明された三行行列と可算標準項の整礎性、基本列の共終性、項の階数と順序数値の一致を利用する。
+[評価の下降性と共終性](lean/Inverse/Correspondence.lean#L14-L18) は証明済みで、追加の仮定は要らない。
+
+証明対象は [各段で標準化する評価関係](../Ytosk/lean/Ytosk/Val.lean#L37-L70) である。
+[ytosk 氏の原記事](https://googology.fandom.com/wiki/User_blog:Ytosk/Algorithm_that_changes_BMS_matrices_into_ordinals_up_to_SRO) の最小性条件との同値性、および Python 版のプログラム全体の正しさは証明範囲に含まれない。
+
+### lean コード
+
+[Lean のコードと定理の一覧](lean/README.md)
+
+### ビルド方法
+
+Lean に付属する Lake を使う。[lean-toolchain](lean/lean-toolchain) で指定した Lean のバージョンは `v4.30.0`。
+
+[依存先の設定](lean/lakefile.toml) に合わせて、[googology-lean](https://github.com/koteitan/googology-lean) を `trio/` と同じ親ディレクトリに `googology-lean-main/` という名前で置く。
+まだ取得していない場合は、`trio/` で次を実行する。
 
 ```sh
-nice -n 15 python3 -m unittest ebp2bms.test_inverse
-nice -n 15 python3 -m ebp2bms.audit
-nice -n 15 python3 -m ebp2bms.audit --full --table tmp/results.tsv
+git clone https://github.com/koteitan/googology-lean.git ../googology-lean-main
 ```
 
-[単体テスト](test_inverse.py) では添字も含めて psi が 9 個以下の可算標準項 15,891 個（0 を含む）を全列挙し、
-往復と狭義単調性を検査する。逆側からも、SRO からコピー数 1〜3 の展開と 7 列以下の接頭辞を反復して作った 14,080 行列で往復を検査する。
+`trio/` から次の手順で[主定理](lean/Inverse/Correspondence.lean)とその依存先をビルドする。
 
-[表の検査](audit.py) は別途 yaBMS の `./bms -s` を使う。場所は `--bms` で変更できる。
-既定の入力は [純粋行の TSV](../tools/omega_alpha_rows.tsv)。
-`--full` は [normalize_sheet.py](../tools/normalize_sheet.py) で作った `tmp/fixed-sheet/to-psi-I.tsv` を使う。
-`--table` は全行、`--differences` は不一致行だけを新しい TSV に書く。
+```sh
+cd ebp2bms/lean
+lake build Inverse.Correspondence
+```
 
-| 対象 | 行数 | 表と同じ | 表が非標準 | 表の評価値が違う |
-|---|---:|---:|---:|---:|
-| psi(W_a) | 812 | 777 | 27 | 8 |
-| 全体（上の 812 行を含む） | 4,768 | 4,459 | 176 | 133 |
+ライブラリ全体をビルドする場合は、同じ `ebp2bms/lean/` で `lake build` を実行する。
 
-全体の内訳は有限の項 4,767 行（空行列を含む）と端点 1 行。
-有限の項は全件で展開手順を再現でき、逆変換と[旧評価器](../tools/ytosk_eval.py)の両方で元の標準項に戻った。
-異なる標準項は 4,749 個で、順序違反も衝突も 0 件。空行列の標準性は定義で確認し、ほかは全件 yaBMS で確認した。
+## python コード
 
-表の正規化済みラベルについて、3・8・188 行は同じ行に書かれた等式の片側を採用。
-さらに次の 6 行は読みを推定した。`kind=repair` と記録し、変換本体にも元の表にも補正を入れていない。
+[Python 版の使い方](python/README.md)
 
-| 行 | 元の箇所 | 検査での読み |
-|---:|---|---|
-| 1188 | `psi_w_` | `psi_W_` |
-| 2619 | `w=1` | `w+1` |
-| 2657 | `W_w_2` | `W_W_2` |
-| 3013 | `)))*W` | `))*W)` |
-| 3025 | `+si_` | `+psi_` |
-| 3037 | `w2+!` | `w2+1` |
+## 参考文献
 
-純粋行で表の行列も標準形なのに値が異なるのは 3480、3552、3706、3709、3923、4303、4369、4496 行。
-例えば 4369 行では `w^3*W = W` なので 4392 行と同じ項になる。
-表と食い違う全行について表の誤りと断定することはできない。
+### 定義と翻訳写像の出典
+
+| 著者・資料 | 本稿で参照した内容 |
+|---|---|
+| Googology Wiki, [Extended Buchholz's function](https://googology.miraheze.org/wiki/Extended_Buchholz%27s_function) | Denis Maksudov 氏による拡張。閉包 $C_v(\alpha)$ と崩壊関数 $\psi_v(\alpha)$ の定義。 |
+| P進大好きbot「[拡張Buchholz OCFに伴う順序数表記](https://googology.fandom.com/ja/wiki/ユーザーブログ:P進大好きbot/拡張Buchholz_OCFに伴う順序数表記)」巨大数研究 Wiki、2018年6月9日 | 項とその順序、順序数への評価、標準形、$\operatorname{dom}(X)$ と基本列 $X[Y]$。 |
+| BashicuHyudora「[BASIC言語による巨大数のまとめ](https://googology.fandom.com/ja/wiki/ユーザーブログ:BashicuHyudora/BASIC言語による巨大数のまとめ?oldid=15603)」巨大数研究 Wiki | バシク行列システムの展開規則 BM4 の原典。 |
+| Koteitan「[バシク行列の数式的定義](https://googology.fandom.com/ja/wiki/ユーザーブログ:Koteitan/バシク行列の数式的定義)」巨大数研究 Wiki、2018年9月22日 | 親、コピーする区間、上昇量、上昇行列。三行の場合を本稿のトリオ数列の展開に用いた。 |
+| Ytosk, [Algorithm that changes BMS matrices into ordinals up to SRO](https://googology.fandom.com/wiki/User_blog:Ytosk/Algorithm_that_changes_BMS_matrices_into_ordinals_up_to_SRO), Googology Wiki, 2020年9月6日 | 端点 $S$ と、各列の添字・値から行列を評価する方法。逆向きの探索 $F$ は本稿で構成した。 |
+
+### 証明で参照した論文・講義録
+
+- W. Buchholz, [A new system of proof-theoretic ordinal functions](https://epub.ub.uni-muenchen.de/3841/), *Annals of Pure and Applied Logic* **32** (1986), 195–207. 第3節の補題3.2–3.6を、基本列の展開先が標準項になることの証明に用いた。拡張版では添字自身の成分も調べる。
+- T. Arai, [Wellfoundedness proof with the maximal distinguished set](https://arxiv.org/abs/2211.08619), 2022. 最大の区別された集合を使って標準項の整礎性を示す方法を参照した。
+- T. Arai, [Lectures on Ordinal Analysis](https://arxiv.org/abs/2304.00246), 2023. 第3節の閉包と帰納法を拡張ブーフホルツの項に適用した。[整礎性の証明](../Ytosk/wf.md)に補題の対応を記した。
+- T. J. Carlson, [Elementary patterns of resemblance](https://www.sciencedirect.com/science/article/pii/S0168007200000403), *Annals of Pure and Applied Logic* **108** (2001), 19–77. 本稿で利用する行列の整礎性の証明で、列に付ける順序数の関係の基になった。
+
+### 利用した形式化と実装
+
+- [koteitan/bms-elem-pattern](https://github.com/koteitan/bms-elem-pattern) は、Carlson の初等部分構造の関係を用いたバシク行列システムの停止性証明である。[三行の場合の解説](https://github.com/koteitan/bms-elem-pattern/blob/main/proof/tss/README.md)も参照。
+- [koteitan/googology-lean](https://github.com/koteitan/googology-lean) から、[可算標準項の基本列・共終性・階数](https://github.com/koteitan/googology-lean/blob/main/Googology/Notation/ExBuchholz/README-ja.md)と、上の停止性証明を[任意の行列へ拡張した結果](https://github.com/koteitan/googology-lean/blob/main/Googology/Notation/BMS/Any.lean)を利用した。
+- [hemisemidemipresent/bms](https://github.com/hemisemidemipresent/bms) は、Ytosk 氏の評価を再帰式で計算する際に参照した JavaScript 実装である。

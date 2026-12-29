@@ -1,68 +1,101 @@
-# Ytosk の逆写像の Lean 証明
+# 翻訳写像の Lean コード
 
-[変換ツール](../README.md) | [証明](Inverse.lean) | [Ytosk の評価関係](../../Ytosk/lean/Ytosk/Val.lean) | [7項目の定義](https://github.com/koteitan/googology-lean/blob/main/Googology/Goals/Basic.lean)
+[翻訳写像](../README.md) ・ [数学的な証明](../README.md#主定理) ・ [証明の構成と計算例](Correspondence.md) ・ [Python 版](../python/README.md)
 
-`Ytosk.Inverse` では、`googology-lean` の可算標準項 `a : exbOT.State` と標準行列 `M` の対応を
-`Val M (readTerm a.1)` で定義する。和と任意の添字を含む。端点 SRO では `Val` が成り立たないため、対象は SRO 未満とする。
+入口は [Inverse/Correspondence.lean](Inverse/Correspondence.lean)。名前空間は `Ytosk.Inverse.Correspondence` である。
+可算標準項から標準トリオ数列へは `toTrio`、逆方向には `toPsi` を使う。
 
-## 7項目
+```lean
+import Inverse.Correspondence
+open Ytosk.Inverse Ytosk.Inverse.Correspondence
 
-`goals` と `goalsAll` は両方とも `TransGoals` 型で、引数に次の2つの命題の証明を取る。**この2命題の一般証明は未完**。
+#eval (toTrio (Witness.num 3)).1
+#eval (toTrio Witness.low).1
+#eval (toTrio Witness.high).1
+#eval (toPsi Witness.highM).1 == Witness.high.1
 
-- [Desc3](../../Ytosk/lean/Ytosk/V3Top.lean) は、SRO 未満の空でない標準行列の値が標準項で、展開すると真に下がるという命題。
-- [EvalCof](../../Ytosk/lean/Ytosk/V3Surj.lean) は、その値より小さい標準項 t に対し、ある展開の値が t 以上になるという命題。
+#check graph
+#check equivalence
+#check matrix_rank
+#print axioms Ytosk.Inverse.Correspondence.complete
+#print axioms rank_eq_val
+```
 
-| 項目 | `goals` での行き先は SRO 未満の標準行列 | `goalsAll` での行き先は全3行行列 |
-|---|---|---|
-| 定義 | 有限回の探索 `search` を実装。全域性は EvalCof から従う | 同じ結果を `bmsAllL 2` に埋め込む |
-| 1回の展開の保存 | 反例あり | 同じ反例 |
-| 展開との可換性 | 反例あり | 同じ反例 |
-| 単射性 | 探索成功時は無条件 | 同左 |
-| 全射性 | 2命題から従う | SRO 自身に原像がない |
-| 共終性 | 2命題から従う | 同左 |
-| 階数保存 | 2命題から従う | 同左 |
-
-`rank_inverse_iff` は、標準行列への階数を保つ全単射が評価関係の逆写像として存在することと、2命題の組が同値だと示す。
-`IsInverse.reach` では、同じ条件の下で、有限回の展開で到達できるかどうかが両方向で一致する。
-`raw_image` は全3行行列のうちどれが像に入るかを特定する。
-
-## 仮定なしに示せたこと
-
-- `read_lt` と `read_ot` で両プロジェクトの項の順序と標準性が一致する。
-- `bm4_wf` と `bm4_rank` で標準行列の展開は整礎で、階数は `googology-lean` の行列の階数に等しい。
-  BM4 のコピー数 n+1 は `bmsAllL 2` の添字 n に相当する。コピー数 0 で得る接頭辞へは末尾の削除を繰り返せば届く。
-- `Witness` で全ての自然数、w と `psi_0(W_w)` の評価と階数が一致する。
-- `psi_0(W_w)[0] = w` に対応する下の2行列は BM4 で最短2手かかる。
-  `Witness.source`、`high_val`、`low_val`、`no_step`、`two_steps` でこの事実を示す。
-  したがって、評価関係の両方向の逆写像なら必ず1手の保存に失敗する。
+順に $3$、$\omega$、$\psi_0(\Omega_\omega)$ の像を計算し、最後に逆方向を照合する。
 
 ```text
-(0,0,0)(1,1,1)   psi_0(W_w)
-     ↓ コピー数 2
-(0,0,0)(1,1,0)   e0
-     ↓ コピー数 2
-(0,0,0)(1,0,0)   w
+(000)(000)(000)
+(000)(100)
+(000)(111)
+true
 ```
 
-## 計算と検証
+## ファイルの読み方
 
-`search a k` は探索の深さと調べるコピー数を k で制限する。各段で目標以上になる最初の展開へ進む。
-`none` は今回の予算内で見つからなかったことを表す。
-`search_sound`、`search_injective`、`searchFrom_mono` は成功時の正しさ、単射性、予算を増やしても同じ結果になることを示す。
-`search_total` は EvalCof だけで全入力について成功する有限の予算が存在することを示す。
+| ファイル | 役割 |
+|---|---|
+| [Inverse/Correspondence.lean](Inverse/Correspondence.lean#L14) | 利用者向けの変換関数と、追加の仮定を取らない主定理 |
+| [Inverse.lean](Inverse.lean#L35) | 項の表現の相互変換、展開系、評価、探索、個別の検査 |
+| [Ytosk/Val.lean](../../Ytosk/lean/Ytosk/Val.lean#L37) | 列の評価式と依存関係をまとめた `Ytosk.Val` |
+| [Ytosk/Term.lean](../../Ytosk/lean/Ytosk/Term.lean) ・ [OT.lean](../../Ytosk/lean/Ytosk/OT.lean) | 項の演算、標準化、標準形の判定 |
+| [Ytosk/BMS.lean](../../Ytosk/lean/Ytosk/BMS.lean#L24) ・ [Eval.lean](../../Ytosk/lean/Ytosk/Eval.lean#L45) | 行列の展開と親の計算 |
+| [Inverse/Forest.lean](Inverse/Forest.lean#L459) | 全域で必要な結論を `Forest.Complete` にまとめる |
+| [Inverse/VaultReturnLayerDescent.lean](Inverse/VaultReturnLayerDescent.lean#L14) | 最後の帰納法と `full_correspondence` |
 
-Python は展開の接頭辞も使う。個々の出力を Lean で確認するには、[証明生成器](../certificate.py) を使う。
-生成された項と行列に対し、Lean が標準性と評価値を検証する。
-`evaluate_val` によって列数の2倍の反復で評価でき、`checkTrace_iff` によって正しい対応には必ず検査を通る手順がある。
-Python の探索自体の全入力に対する停止性と、入力文字列の構文解析はこの検査の対象外。
+[従来の入口](Inverse.lean#L610)の `goals` と `goalsAll` は、`Desc3` と `EvalCof` を引数に取る。
+現在は [descent と evalCof](Inverse/Correspondence.lean#L17-L18) が両方を証明している。
+具体的には `full_correspondence` に [rank_inverse_iff](Inverse.lean#L779) の順方向を適用する。
+端点を含む停止性への帰着は [terminates_of_desc3](../../Ytosk/lean/Ytosk/V3Top.lean#L611) で確認できる。
 
-手元では `trio` の隣に `googology-lean-main` がある。Lean は両方とも v4.30.0。
-以下は `trio` のルートで実行する。
+## 主定理
+
+| 数学的な説明 | 対応する宣言 |
+|---|---|
+| [評価の下降性と共終性](../proof/complete.md) | [descent, evalCof](Inverse/Correspondence.lean#L17) |
+| [探索の停止性と正しさ](../proof/graph.md) | [run, toTrio, graph](Inverse/Correspondence.lean#L35) |
+| [全単射](../proof/equivalence.md) | [bijective, toPsi, toPsi_toTrio, toTrio_toPsi, equivalence](Inverse/Correspondence.lean#L57) |
+| [像](../proof/image.md) | [image](Inverse/Correspondence.lean#L182) |
+| [順序](../proof/order.md) | [order](Inverse/Correspondence.lean#L85) |
+| [到達関係](../proof/reach.md) | [reach, reverse_reach](Inverse/Correspondence.lean#L81) |
+| [双方向の共終性](../proof/cofinal.md) | [cofinal, reverse_cofinal](Inverse/Correspondence.lean#L101) |
+| [階数](../proof/rank.md) | [rank, rank_eq_val, matrix_rank](Inverse/Correspondence.lean#L115) |
+| [一手の反例](../proof/not_one_step.md) | [not_one_step, reverse_not_one_step](Inverse/Correspondence.lean#L127) |
+
+## googology-lean の7項目
+
+[TransGoals](https://github.com/koteitan/googology-lean/blob/main/Googology/Goals/Basic.lean) の結果は
+[standardGoals](Inverse/Correspondence.lean#L150)、[reverseGoals](Inverse/Correspondence.lean#L156)、[allGoals](Inverse/Correspondence.lean#L187) にまとまっている。
+
+| 項目 | 可算標準項から標準行列 | 標準行列から可算標準項 | 可算標準項から三行行列全体 |
+|---|---|---|---|
+| 写像 | `toTrio` | `toPsi` | `toAll` |
+| 一回の展開の保存 | 反例あり | 反例あり | 反例あり |
+| 展開との可換性 | 反例あり | 反例あり | 反例あり |
+| 単射性 | 証明済み | 証明済み | 証明済み |
+| 全射性 | 証明済み | 証明済み | 端点に原像がない |
+| 共終性 | 証明済み | 証明済み | 証明済み |
+| 階数保存 | 証明済み | 証明済み | 証明済み |
+
+## 他の形式化との接続
+
+- [read_lt と read_ot](Inverse.lean#L51) は `googology-lean` と `Ytosk` の項の順序と標準性を照合する。
+- [bm4_wf と bm4_rank](Inverse.lean#L227) は `googology-lean` の行列の整礎性と階数を利用する。
+  コピー数 $n+1$ は `bmsAllL 2` の添字 $n$ に対応する。コピー数 $0$ で得る接頭辞には末尾の削除を繰り返して到達できる。
+- [Witness](Inverse.lean#L386) は反例の二つの行列を、[自然数の例](Inverse.lean#L684)は零列を並べた行列を扱う。
+- [search](Inverse.lean#L931) は上限付きの探索である。成功時の正しさは `search_sound`、単射性は `search_injective`、上限を増やしても成功が保たれることは `searchFrom_mono`、成功する上限の存在は `search_total` で確認できる。
+
+## ビルドと個別の変換結果の検査
+
+[ビルド方法](../README.md#ビルド方法)に従って主定理をビルドする。
+個別の変換結果を検査するには、`trio/` で[証明生成器](../python/certificate.py)を実行し、生成したファイルを Lean で検査する。
 
 ```sh
-env --chdir=ebp2bms/lean nice -n 5 leanman build
-python3 -m ebp2bms.certificate 'psi(W_w)' > /tmp/YtoskExample.lean
-LEANMAN_TIMEOUT=900 leanman check --backend lean -C "$PWD/ebp2bms/lean" /tmp/YtoskExample.lean
+python3 -m ebp2bms.python.certificate 'psi(W_w)' > /tmp/YtoskExample.lean
+cd ebp2bms/lean
+lake env lean /tmp/YtoskExample.lean
 ```
 
-大きな式の検査は Lean の計算量の上限に達することがある。生成器の出力だけでは証明の成功は判定できない。検査の終了コード 0 を確認する。
+[evaluate_val](Inverse.lean#L882) は列数の $2$ 倍の反復で評価できることを保証する。
+[checkTrace_iff](Inverse.lean#L901) は正しい対応には検査を通る展開手順が存在することも示す。
+検査対象は個々の展開手順、標準性、評価値である。Python の探索全体の停止性や文字列解析は含まれない。
+大きな式では計算量の上限に達することがあるので、検査の終了コードが `0` であることを確認する。

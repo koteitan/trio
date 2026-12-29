@@ -21,10 +21,11 @@ toTrio a = M ↔ Ytosk.Val M.1 (readTerm a.1)
 
 ## Lean で使う
 
-リポジトリのルートから次を実行する。
+[ビルド方法](../README.md#ビルド方法)に従って依存先を配置し、リポジトリのルートから次を実行する。
 
 ```sh
-env --chdir=ebp2bms/lean nice -n 5 leanman build Inverse.Correspondence
+cd ebp2bms/lean
+lake build Inverse.Correspondence
 ```
 
 ```lean
