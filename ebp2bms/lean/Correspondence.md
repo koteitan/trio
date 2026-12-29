@@ -6,11 +6,11 @@
 
 ## 何と何が対応するか
 
-- 項は googology-lean の `Term.exbOT.State`。$\Omega_1$ 未満の標準項すべてで、$0$ を含む。
+- 項は googology-lean の `Term.exbOT.State`。$`\Omega_1`$ 未満の標準項すべてで、$`0`$ を含む。
 - 行列は [trio.State](Inverse.lean#L146)。ytosk の `Std` を満たし、端点 `SRO` を除いた標準3行行列すべてで、空行列を含む。
 
-`toTrio a` は項 $a$ に対応する行列を返す。対応を定めるのは ytosk の評価関係 `Val` である。
-逆向きの `toPsi M` は行列 $M$ を評価して、項の構文を googology-lean 側に移す。
+`toTrio a` は項 $`a`$ に対応する行列を返す。対応を定めるのは ytosk の評価関係 `Val` である。
+逆向きの `toPsi M` は行列 $`M`$ を評価して、項の構文を googology-lean 側に移す。
 
 ```lean
 toTrio a = M ↔ Ytosk.Val M.1 (readTerm a.1)
@@ -43,7 +43,7 @@ open Ytosk.Inverse Ytosk.Inverse.Correspondence
 #print axioms cofinal
 ```
 
-最初の3例は $3,\omega,\psi_0(\Omega_\omega)$ で、順に次の行列が得られる。最後の照合は `true` になる。
+最初の3例は $`3,\omega,\psi_0(\Omega_\omega)`$ で、順に次の行列が得られる。最後の照合は `true` になる。
 
 ```text
 (000)(000)(000)
@@ -68,11 +68,11 @@ open Ytosk.Inverse Ytosk.Inverse.Correspondence
 | 1回の展開の保存に対する反例 | `not_one_step` | `reverse_not_one_step` |
 | googology-lean の `TransGoals` | `standardGoals` | `reverseGoals` |
 
-項 $a$ の像から1回展開して $N$ が得られたとする。`cofinal` は、$a$ の1回の展開先 $b$ を選んで、
-その像から0回以上の展開で $N$ に届くことを保証する。[階数の説明](../../rank.md) も参照。
+項 $`a`$ の像から1回展開して $`N`$ が得られたとする。`cofinal` は、$`a`$ の1回の展開先 $`b`$ を選んで、
+その像から0回以上の展開で $`N`$ に届くことを保証する。[階数の説明](../../rank.md) も参照。
 
-1手の保存には両方向で反例がある。$\psi_0(\Omega_\omega)[0]=\omega$ に対し、対応する行列間では最短2手かかる。
-逆向きには、$(000)(111)$ をコピー数0で展開すると空行列になるが、$\psi_0(\Omega_\omega)$ の1回の展開先に $0$ はない。
+1手の保存には両方向で反例がある。$`\psi_0(\Omega_\omega)[0]=\omega`$ に対し、対応する行列間では最短2手かかる。
+逆向きには、$`(000)(111)`$ をコピー数0で展開すると空行列になるが、$`\psi_0(\Omega_\omega)`$ の1回の展開先に $`0`$ はない。
 このため、添字の付け替えによる展開との可換性も両方向で成立しない。
 
 ## 証明の最後の帰納法

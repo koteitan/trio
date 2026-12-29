@@ -8,100 +8,106 @@
 
 例えば、次のように対応する。各列の三つの成分は行番号の順に書いた。
 
-| $X$ | $F(X)$ |
+| $`X`$ | $`F(X)`$ |
 |---|---|
-| $0$ | $\varnothing$ |
-| $1$ | $(0,0,0)$ |
-| $2$ | $(0,0,0)(0,0,0)$ |
-| $\omega$ | $(0,0,0)(1,0,0)$ |
-| $\varepsilon_0=\psi_0(\Omega_1)$ | $(0,0,0)(1,1,0)$ |
-| $\psi_0(\Omega_\omega)$ | $(0,0,0)(1,1,1)$ |
+| $`0`$ | $`\varnothing`$ |
+| $`1`$ | $`(0,0,0)`$ |
+| $`2`$ | $`(0,0,0)(0,0,0)`$ |
+| $`\omega`$ | $`(0,0,0)(1,0,0)`$ |
+| $`\varepsilon_0=\psi_0(\Omega_1)`$ | $`(0,0,0)(1,1,0)`$ |
+| $`\psi_0(\Omega_\omega)`$ | $`(0,0,0)(1,1,1)`$ |
 
-展開のたびに $E(M)$ は真に小さくなる。さらに、$F(X)$ からの展開で定まる階数は $X$ が表す順序数そのものになる。
+展開のたびに $`E(M)`$ は真に小さくなる。さらに、$`F(X)`$ からの展開で定まる階数は $`X`$ が表す順序数そのものになる。
 
 ## 拡張ブーフホルツのψに伴う順序数表記の定義
 
-順序数全体のクラスを $\mathrm{Ord}$、項全体を $T$、$\Omega_1$ 未満の標準項全体を $\mathcal P$ とする。
+順序数全体のクラスを $`\mathrm{Ord}`$、項全体を $`T`$、$`\Omega_1`$ 未満の標準項全体を $`\mathcal P`$ とする。
 
-$$
+```math
 \begin{array}{lrcl}
-\text{崩壊関数} & \psi\colon \mathrm{Ord}\times\mathrm{Ord} & \to & \mathrm{Ord} \\
- & (v,\alpha) & \mapsto & \psi_v(\alpha) \\[1em]
-\text{順序数への評価} & \lVert\,\cdot\,\rVert\colon T & \to & \mathrm{Ord} \\
- & X & \mapsto & \lVert X\rVert \\[1em]
-\text{基本列の定義域} & \operatorname{dom}\colon T & \to & T \\
- & X & \mapsto & \operatorname{dom}(X) \\[1em]
-\text{基本列} & [\,]\colon T\times T & \to & T \\
- & (X,Y) & \mapsto & X[Y] \\[1em]
-\text{自然数による展開} & [\,]\colon (\mathcal P\setminus\{0\})\times\mathbb N & \to & \mathcal P \\
+\text{崩壊関数} & \psi\colon \mathrm{Ord}\times\mathrm{Ord} & \to & \mathrm{Ord} \cr
+ & (v,\alpha) & \mapsto & \psi_v(\alpha) \cr
+ & & & \cr
+\text{順序数への評価} & \lVert\,\cdot\,\rVert\colon T & \to & \mathrm{Ord} \cr
+ & X & \mapsto & \lVert X\rVert \cr
+ & & & \cr
+\text{基本列の定義域} & \mathrm{dom}\colon T & \to & T \cr
+ & X & \mapsto & \mathrm{dom}(X) \cr
+ & & & \cr
+\text{基本列} & [\,]\colon T\times T & \to & T \cr
+ & (X,Y) & \mapsto & X[Y] \cr
+ & & & \cr
+\text{自然数による展開} & [\,]\colon (\mathcal P\setminus\{0\})\times\mathbb N & \to & \mathcal P \cr
  & (X,n) & \mapsto & X[n]
 \end{array}
-$$
+```
 
 [崩壊関数・項・順序・標準形・基本列の定義](proof/psi.md)
 
 ## トリオ数列システムの定義
 
-トリオ数列全体を $\mathcal T$ とする。親を求めるときは $\ell$ 列の行列 $M$ を固定し、列番号の集合を $I_M=\{i\in\mathbb N\mid i<\ell\}$ とする。
-親がないことを $\bot$ で表す。展開のコピー数 $n$ には $0$ も許す。
+トリオ数列全体を $`\mathcal T`$ とする。親を求めるときは $`\ell`$ 列の行列 $`M`$ を固定し、列番号の集合を $`I_M=\{i\in\mathbb N\mid i\lt \ell\}`$ とする。
+親がないことを $`\bot`$ で表す。展開のコピー数 $`n`$ には $`0`$ も許す。
 
-$$
+```math
 \begin{array}{lrcl}
-\text{親} & P_M\colon \{0,1,2\}\times I_M & \to & I_M\cup\{\bot\} \\
- & (r,i) & \mapsto & P_r(i) \\[1em]
-\text{展開} & [\,]\colon (\mathcal T\setminus\{\varnothing\})\times\mathbb N & \to & \mathcal T \\
+\text{親} & P_M\colon \{0,1,2\}\times I_M & \to & I_M\cup\{\bot\} \cr
+ & (r,i) & \mapsto & P_r(i) \cr
+ & & & \cr
+\text{展開} & [\,]\colon (\mathcal T\setminus\{\varnothing\})\times\mathbb N & \to & \mathcal T \cr
  & (M,n) & \mapsto & M[n]
 \end{array}
-$$
+```
 
 [親・祖先・展開・標準トリオ数列の定義](proof/tss.md)
 
 ## 翻訳写像の定義
 
-[標準トリオ数列](proof/tss.md#標準トリオ数列)の集合 $\mathcal S$ から端点 $S$ を除いた集合を $\mathcal M=\mathcal S\setminus\{S\}$ とする。
-翻訳を $F$、評価を $E$ と書く。
+[標準トリオ数列](proof/tss.md#標準トリオ数列)の集合 $`\mathcal S`$ から端点 $`S`$ を除いた集合を $`\mathcal M=\mathcal S\setminus\{S\}`$ とする。
+翻訳を $`F`$、評価を $`E`$ と書く。
 
-$$
+```math
 \begin{array}{lrcl}
-\text{翻訳写像} & F\colon \mathcal P & \to & \mathcal M \\
- & X & \mapsto & F(X) \\[1em]
-\text{評価写像} & E\colon \mathcal M & \to & \mathcal P \\
+\text{翻訳写像} & F\colon \mathcal P & \to & \mathcal M \cr
+ & X & \mapsto & F(X) \cr
+ & & & \cr
+\text{評価写像} & E\colon \mathcal M & \to & \mathcal P \cr
  & M & \mapsto & E(M)
 \end{array}
-$$
+```
 
 [翻訳写像と評価の定義](proof/translation.md)
 
 ### 今までの経緯
 
-2020年、Ytosk 氏は Fandom の記事で、SRO 未満の標準トリオ数列から拡張ブーフホルツの $\psi$ 項を求める方法を提案した。
+2020年、Ytosk 氏は Fandom の記事で、SRO 未満の標準トリオ数列から拡張ブーフホルツの $`\psi`$ 項を求める方法を提案した。
 2024年、Ytosk 氏は Miro の「BMS analysis」ボード（非公開）で定義をさらに進め、各列の添字と値を再帰的に求める手順をフローチャートにまとめた。
 2026年、hemisemidemipresent 氏は各列の添字と値の計算過程を可視化する JavaScript 版を公開した。
 
-本研究では JavaScript 版をもとに、計算の各段で項を標準化する評価写像 $E$ を定めた。
-さらに、与えられた項 $X$ に対して $E(M)=X$ となる行列 $M$ を探す翻訳写像 $F$ を構成し、両者が互いに逆写像であることを証明した。
+本研究では JavaScript 版をもとに、計算の各段で項を標準化する評価写像 $`E`$ を定めた。
+さらに、与えられた項 $`X`$ に対して $`E(M)=X`$ となる行列 $`M`$ を探す翻訳写像 $`F`$ を構成し、両者が互いに逆写像であることを証明した。
 
 [変換写像の定義の変遷と各資料の比較](history.md)
 
 ## 証明
 
-一回の展開を $\to$、一回以上の有限回の展開を $\to^+$、零回以上の有限回の展開を $\to^*$ と書く。
-以下では $X,Y\in\mathcal P$、$M,N\in\mathcal M$ とする。
+一回の展開を $`\to`$、一回以上の有限回の展開を $`\to^+`$、零回以上の有限回の展開を $`\to^*`$ と書く。
+以下では $`X,Y\in\mathcal P`$、$`M,N\in\mathcal M`$ とする。
 
 ### 主定理
 
 | 定理と証明 | 主張 |
 |---|---|
-| [評価の下降性と共終性](proof/complete.md) | $M\ne\varnothing$ ならば $E(M[n])<E(M)$。任意の $X<E(M)$ に対して、ある $n$ で $X\leq E(M[n])$。 |
-| [探索の停止性と正しさ](proof/graph.md) | $F(X)$ は有限回で求まり、$F(X)=M\iff E(M)=X$。 |
-| [全単射](proof/equivalence.md) | $E(F(X))=X$ かつ $F(E(M))=M$。 |
-| [像の特徴付け](proof/image.md) | 三行行列全体の中で $F(\mathcal P)=\mathcal S\setminus\{S\}$。 |
-| [順序の一致](proof/order.md) | $X<Y\iff F(X)<_{\mathrm{lex}}F(Y)$。 |
-| [有限回の展開による到達関係](proof/reach.md) | $X\to^+Y\iff F(X)\to^+F(Y)$。 |
-| [双方向の共終性](proof/cofinal.md) | $F(X)\to N$ ならば、ある $Y$ で $X\to Y$ かつ $F(Y)\to^*N$。逆方向も成立する。 |
-| [階数の一致](proof/rank.md) | $\operatorname{rk}(F(X))=\operatorname{rk}(X)=\lVert X\rVert$。 |
+| [評価の下降性と共終性](proof/complete.md) | $`M\ne\varnothing`$ ならば $`E(M[n])\lt E(M)`$。任意の $`X\lt E(M)`$ に対して、ある $`n`$ で $`X\leq E(M[n])`$。 |
+| [探索の停止性と正しさ](proof/graph.md) | $`F(X)`$ は有限回で求まり、$`F(X)=M\iff E(M)=X`$。 |
+| [全単射](proof/equivalence.md) | $`E(F(X))=X`$ かつ $`F(E(M))=M`$。 |
+| [像の特徴付け](proof/image.md) | 三行行列全体の中で $`F(\mathcal P)=\mathcal S\setminus\{S\}`$。 |
+| [順序の一致](proof/order.md) | $`X\lt Y\iff F(X)\lt _{\mathrm{lex}}F(Y)`$。 |
+| [有限回の展開による到達関係](proof/reach.md) | $`X\to^+Y\iff F(X)\to^+F(Y)`$。 |
+| [双方向の共終性](proof/cofinal.md) | $`F(X)\to N`$ ならば、ある $`Y`$ で $`X\to Y`$ かつ $`F(Y)\to^*N`$。逆方向も成立する。 |
+| [階数の一致](proof/rank.md) | $`\mathrm{rk}(F(X))=\mathrm{rk}(X)=\lVert X\rVert`$。 |
 | [一手の保存と可換性への反例](proof/not_one_step.md) | 両方向とも、一手が常に一手に移るとは限らない。 |
-| [標準トリオ数列の停止性](proof/termination.md) | $S$ から始めても、無限に展開を続けることはできない。 |
+| [標準トリオ数列の停止性](proof/termination.md) | $`S`$ から始めても、無限に展開を続けることはできない。 |
 
 最後の停止性は、すでに知られている整礎性を使う。[構成的証明の課題](../README.md#停止性の構成的証明)は引き続き未完成である。
 
@@ -150,8 +156,8 @@ lake build Inverse.Correspondence
 
 | 著者・資料 | 本稿で参照した内容 |
 |---|---|
-| Googology Wiki, [Extended Buchholz's function](https://googology.miraheze.org/wiki/Extended_Buchholz%27s_function) | Denis Maksudov 氏による拡張。閉包 $C_v(\alpha)$ と崩壊関数 $\psi_v(\alpha)$ の定義。 |
-| P進大好きbot「[拡張Buchholz OCFに伴う順序数表記](https://googology.fandom.com/ja/wiki/ユーザーブログ:P進大好きbot/拡張Buchholz_OCFに伴う順序数表記)」巨大数研究 Wiki、2018年6月9日 | 項とその順序、順序数への評価、標準形、$\operatorname{dom}(X)$ と基本列 $X[Y]$。 |
+| Googology Wiki, [Extended Buchholz's function](https://googology.miraheze.org/wiki/Extended_Buchholz%27s_function) | Denis Maksudov 氏による拡張。閉包 $`C_v(\alpha)`$ と崩壊関数 $`\psi_v(\alpha)`$ の定義。 |
+| P進大好きbot「[拡張Buchholz OCFに伴う順序数表記](https://googology.fandom.com/ja/wiki/ユーザーブログ:P進大好きbot/拡張Buchholz_OCFに伴う順序数表記)」巨大数研究 Wiki、2018年6月9日 | 項とその順序、順序数への評価、標準形、$`\mathrm{dom}(X)`$ と基本列 $`X[Y]`$。 |
 | BashicuHyudora「[BASIC言語による巨大数のまとめ](https://googology.fandom.com/ja/wiki/ユーザーブログ:BashicuHyudora/BASIC言語による巨大数のまとめ?oldid=15603)」巨大数研究 Wiki | バシク行列システムの展開規則 BM4 の原典。 |
 | Koteitan「[バシク行列の数式的定義](https://googology.fandom.com/ja/wiki/ユーザーブログ:Koteitan/バシク行列の数式的定義)」巨大数研究 Wiki、2018年9月22日 | 親、コピーする区間、上昇量、上昇行列。三行の場合を本稿のトリオ数列の展開に用いた。 |
 | Ytosk, [Algorithm that changes BMS matrices into ordinals up to SRO](https://googology.fandom.com/wiki/User_blog:Ytosk/Algorithm_that_changes_BMS_matrices_into_ordinals_up_to_SRO), Googology Wiki, 2020年9月6日 | 端点 $`S`$ と、各列の添字・値から行列を評価する方法。 |

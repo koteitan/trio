@@ -2,24 +2,24 @@
 
 [主定理一覧](../README.md#主定理)
 
-$F:\mathcal P\to\mathcal M$ と $E:\mathcal M\to\mathcal P$ は互いに逆写像である。
+$`F:\mathcal P\to\mathcal M`$ と $`E:\mathcal M\to\mathcal P`$ は互いに逆写像である。
 
-$$
-E\circ F=\operatorname{id}_{\mathcal P},\qquad F\circ E=\operatorname{id}_{\mathcal M}.
-$$
+```math
+E\circ F=\mathrm{id}_{\mathcal P},\qquad F\circ E=\mathrm{id}_{\mathcal M}.
+```
 
 ## 証明
 
-[評価の定理](complete.md)により $E(M)\in\mathcal P$ が一意に定まり、[探索の定理](graph.md)により $F(X)\in\mathcal M$ が一意に定まる。
-同じ同値式 $F(X)=M\iff E(M)=X$ を二通りに使う。
+[評価の定理](complete.md)により $`E(M)\in\mathcal P`$ が一意に定まり、[探索の定理](graph.md)により $`F(X)\in\mathcal M`$ が一意に定まる。
+同じ同値式 $`F(X)=M\iff E(M)=X`$ を二通りに使う。
 
-- $X\in\mathcal P$ に対し、$M=F(X)$ とおく。左辺は成立するので、右辺から $E(F(X))=X$。
-- $M\in\mathcal M$ に対し、$X=E(M)$ とおく。右辺は成立するので、左辺から $F(E(M))=M$。
+- $`X\in\mathcal P`$ に対し、$`M=F(X)`$ とおく。左辺は成立するので、右辺から $`E(F(X))=X`$。
+- $`M\in\mathcal M`$ に対し、$`X=E(M)`$ とおく。右辺は成立するので、左辺から $`F(E(M))=M`$。
 
-$F(X)=F(Y)$ ならば両辺に $E$ を作用させると $X=Y$ となり、$F$ は単射である。
-任意の $M\in\mathcal M$ に対して $E(M)$ が原像なので $F$ は全射である。$E$ についても同様である。
+$`F(X)=F(Y)`$ ならば両辺に $`E`$ を作用させると $`X=Y`$ となり、$`F`$ は単射である。
+任意の $`M\in\mathcal M`$ に対して $`E(M)`$ が原像なので $`F`$ は全射である。$`E`$ についても同様である。
 
-特に $E(\varnothing)=0$ から $F(0)=\varnothing$ を得る。
+特に $`E(\varnothing)=0`$ から $`F(0)=\varnothing`$ を得る。
 
 ## lean へのリンク
 

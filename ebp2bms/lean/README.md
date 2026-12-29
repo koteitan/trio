@@ -21,7 +21,7 @@ open Ytosk.Inverse Ytosk.Inverse.Correspondence
 #print axioms rank_eq_val
 ```
 
-順に $3$、$\omega$、$\psi_0(\Omega_\omega)$ の像を計算し、最後に逆方向を照合する。
+順に $`3`$、$`\omega`$、$`\psi_0(\Omega_\omega)`$ の像を計算し、最後に逆方向を照合する。
 
 ```text
 (000)(000)(000)
@@ -80,7 +80,7 @@ true
 
 - [read_lt と read_ot](Inverse.lean#L51) は `googology-lean` と `Ytosk` の項の順序と標準性を照合する。
 - [bm4_wf と bm4_rank](Inverse.lean#L227) は `googology-lean` の行列の整礎性と階数を利用する。
-  コピー数 $n+1$ は `bmsAllL 2` の添字 $n$ に対応する。コピー数 $0$ で得る接頭辞には末尾の削除を繰り返して到達できる。
+  コピー数 $`n+1`$ は `bmsAllL 2` の添字 $`n`$ に対応する。コピー数 $`0`$ で得る接頭辞には末尾の削除を繰り返して到達できる。
 - [Witness](Inverse.lean#L386) は反例の二つの行列を、[自然数の例](Inverse.lean#L684)は零列を並べた行列を扱う。
 - [search](Inverse.lean#L931) は上限付きの探索である。成功時の正しさは `search_sound`、単射性は `search_injective`、上限を増やしても成功が保たれることは `searchFrom_mono`、成功する上限の存在は `search_total` で確認できる。
 
@@ -95,7 +95,7 @@ cd ebp2bms/lean
 lake env lean /tmp/YtoskExample.lean
 ```
 
-[evaluate_val](Inverse.lean#L882) は列数の $2$ 倍の反復で評価できることを保証する。
+[evaluate_val](Inverse.lean#L882) は列数の $`2`$ 倍の反復で評価できることを保証する。
 [checkTrace_iff](Inverse.lean#L901) は正しい対応には検査を通る展開手順が存在することも示す。
 検査対象は個々の展開手順、標準性、評価値である。Python の探索全体の停止性や文字列解析は含まれない。
 大きな式では計算量の上限に達することがあるので、検査の終了コードが `0` であることを確認する。
